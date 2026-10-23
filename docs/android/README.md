@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**23 October: Android work is deferred.** [Current differences and resume checklist](DEFERRED_PARITY.md).
+
 **Android recognition routing (21 October):** Auto uses GigaAM v3 for Russian, Parakeet v2 for English and Whisper large-v3-turbo Q8 for other supported languages. Preparation, live phrases, file import and full-record verification share this selection; missing weights require a download rather than switching to Parakeet v3 or Android system ASR. Explicit manual selections remain consistent across these paths. The Pixel uses Auto recognition and the existing Index 2B translation selection. [Validation](asr-routing-2026-10-21.md).
 
 Voice preparation loads the selected recognizer before enabling the microphone. Text/Camera release it safely; Voice return prepares it again. Memory-saving mode prepares ASR and defers MT. System recognition checks its service; Android controls its own model residency. The optional Whisper date/time repair setting defaults off and may add another recognition pass when enabled. See [current validation](../benchmarks/date-setting-capture-2026-10-18/README.md).
