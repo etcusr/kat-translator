@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**23 October update:** [Final candidates and upgrade checks](../apple-final-candidates-2026-10-23.md): iOS 74 / direct Mac 69 supersede 73/68 below; Mac Store 79 unchanged. No Store upload.
+
 Prepared 22–23 October 2026. **Not uploaded, submitted or published.** The existing Mac review is untouched. Public version 1.1.0 is proposed for both Store apps; the direct Mac candidate is 0.7.0.
 
 | Candidate | Local result | Installed app |

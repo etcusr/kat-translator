@@ -1,0 +1,36 @@
+{
+  "artifacts": [
+    {
+      "path": "dist/store/ios-1.1.0-74-final/OfflineTranslator.ipa",
+      "bytes": 67219153,
+      "sha256": "d9c10be956c815c9750c0c8986b238bd7b5b3633b9a7c283c73c4ebac2225502"
+    },
+    {
+      "path": "dist/macos/Kat-translator-0.7.0-build69-mac-arm64.dmg",
+      "bytes": 802411309,
+      "sha256": "3095116c4abc3a8ca86c32422ed5a28942456822beadcfd9734bb957a4b5e918"
+    },
+    {
+      "path": "dist/macos/Kat-translator-0.7.0-build69-mac-arm64.zip",
+      "bytes": 509172510,
+      "sha256": "60ecee16f334e503f35d0540b5baa96ad405333aa931ce7556889610e598a582"
+    },
+    {
+      "path": "dist/store/macos-1.1.0-79/Kat translator.pkg",
+      "bytes": 451433607,
+      "sha256": "411ffc438558e6cbb10ff502c14c6fc36058ba28a1747bd3e8bcbd929efc5b36"
+    }
+  ],
+  "ios_components": [
+    {
+      "component": "Payload/OfflineTranslator.app/PlugIns/DownloadActivityExtension.appex/Info.plist",
+      "version": "1.1.0",
+      "build": "74"
+    },
+    {
+      "component": "Payload/OfflineTranslator.app/Info.plist",
+      "version": "1.1.0",
+      "build": "74"
+    }
+  ]
+}
