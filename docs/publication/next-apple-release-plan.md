@@ -4,15 +4,15 @@
 
 **24 October authorization:** additional history-content comparison is explicitly skipped. Proceed with metadata/screenshots, build upload and App Review submission, plus the macOS 15–26 compatibility package. Keep this waiver distinct from a passed test.
 
-**24 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** uploaded and still Processing; previous **1.0 (76)** review cancelled to replace it with the new candidate. The editable version is now **1.1.0**, with all four localized descriptions, prepared AI keywords, promotional text and 12 screenshots saved. Build 79 selection/submission awaits processing. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](apple-store-submission-2026-10-24.md).
+**24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](apple-store-submission-2026-10-24.md).
 
 **Scope, 23 October:** continue Apple only. Android implementation, screenshots and release are deferred and do not block Apple. The differences and resume criteria are recorded in [Android follow-up](../android/DEFERRED_PARITY.md).
 
 **Historical progress, 23 October:** [local 1.1.0 preparation](2026-10-22/README.md): iOS archive/export, direct Mac packages, four-language copy, 28 iPhone screenshots and 12 full Mac window screenshots and 4 Quick setup previews, README/site gallery. No upload or review action. Mac Store 79 export now passes with a separate no-TLS Python runtime. Voice presentation scenes are ready in four languages. The target declares iPhone only; native iPad captures are outside this candidate. The website and owner-approved simulator demo with funk music are published; Android is deferred; candidate installation checks and remaining acceptance limits are recorded in [the final-candidate report](apple-final-candidates-2026-10-23.md). Keep the checklist below incomplete until its full criteria are met.
 
-Requested on 22 October 2026. **Website published; iOS submitted, Mac update awaits build processing.** Public application release remains a separate step. Choose the new public versions when preparing the release; increasing only the build number is not a new public version.
+Requested on 22 October 2026. **Website published; iOS and Mac submitted, both Waiting for Review.** Public application release remains a separate step. Choose the new public versions when preparing the release; increasing only the build number is not a new public version.
 
-**Remaining:** finish Mac 79 processing, select it in the prepared 1.1.0 and submit. Previous 1.0 review was explicitly cancelled; do not submit older builds. Public release is manual. Android and native iPad captures are outside this release. Compatibility packaging is complete; older-OS runtime acceptance remains open.
+**Remaining:** await Apple review for iOS74 and Mac79, then release manually when authorized. Both submissions are confirmed; no further upload is required. Android and native iPad captures are outside this release. Compatibility packaging is complete; older-OS runtime acceptance remains open.
 
 ## 1. Freeze the release scope
 
@@ -32,7 +32,7 @@ Requested on 22 October 2026. **Website published; iOS submitted, Mac update awa
 - [x] Replace iOS/macOS screenshots for each store localization and required device size, using the validated release UI.
 - [x] Review descriptions and other metadata; update only where necessary and preserve deliberate keyword/title decisions unless separately revised.
 - [x] Write concise general release notes for the new update, localized in EN/RU/ES/TR, with platform-specific differences where needed. Match the final shipped changes; do not describe planned work as released.
-- [ ] Create/select the new iOS/macOS public versions and upload their tested builds. Wait for processing, verify the selected build numbers, screenshots, metadata and release notes in each version.
+- [x] Create/select the new iOS/macOS public versions and upload their tested builds. Wait for processing, verify the selected build numbers, screenshots, metadata and release notes in each version.
 - [ ] Check an in-place upgrade preserves existing models, voices, settings and history. Keep upload, review submission and public release as separate recorded steps; submit/release when authorized.
 
 ## 4. Record a short iOS demonstration

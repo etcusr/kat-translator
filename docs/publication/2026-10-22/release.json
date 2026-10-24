@@ -1,5 +1,5 @@
 {
-  "status": "iOS1.1.0(74) Waiting for Review; Mac1.1.0(79) uploaded, Processing; previous Mac1.0 review cancelled; new metadata ready",
+  "status": "iOS 1.1.0 (74) and Mac 1.1.0 (79): Waiting for Review; manual release",
   "store_versions": {
     "ios": {
       "version": "1.1.0",
@@ -24,7 +24,7 @@
     "es",
     "tr"
   ],
-  "mac_review": "Owner authorized cancellation; previous 1.0 review cancelled. Editable version changed to 1.1.0; four locales and 12 screenshots saved. Await build79 processing before selection/submission.",
+  "mac_review": "Build79 processed, selected and submitted 25 October 2026 at 00:23 Europe/Moscow; Waiting for Review confirmed. Previous 1.0 submission cancelled. Four locales and 12 screenshots retained.",
   "validation": {
     "screenshots": "28 iOS simulator captures, including 4 prepared Voice scenes; 12 full Mac window screenshots at 1440x900, 4 Quick setup previews excluded from Store assets",
     "archives": "iOS74 and direct Mac69 packaged 23 October; retained Store79 uploaded 24 October. macOS15–26 build69 packaged 24 October; 83-Mach-O audit and signing passed.",
@@ -35,7 +35,7 @@
     "store": "iOS four locales read back: descriptions, release notes, promo and unchanged keywords match; 7 screenshots each; build74 selected; submission Waiting for Review; manual release. Mac four locale descriptions/keywords/promo and 3 screenshots each verified; first release has no Whats New field."
   },
   "pending": [
-    "Mac79 processing, selection and submission",
+    "Apple review of iOS74 and Mac79",
     "Manual public release after approval",
     "Runtime acceptance on macOS15–26"
   ],

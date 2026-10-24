@@ -16,12 +16,15 @@
   "macStore": {
     "version": "1.1.0",
     "build": 79,
-    "status": "Processing",
+    "status": "Waiting for Review",
     "existingVersion": "1.0",
     "existingStatus": "Cancelled",
     "existingReviewChanged": true,
     "versionMetadata": "1.1.0 saved; four locales verified",
-    "screenshotsPerLocale": 3
+    "screenshotsPerLocale": 3,
+    "submittedAt": "2026-10-25T00:23:00+03:00",
+    "selectedBuild": 79,
+    "release": "manual"
   },
   "compatibility": {
     "version": "0.7.0",
@@ -54,5 +57,6 @@
     "installed": false,
     "olderOSRuntimeTested": false
   },
-  "historyContentComparison": "waived; not passed"
+  "historyContentComparison": "waived; not passed",
+  "lastVerified": "2026-10-25"
 }

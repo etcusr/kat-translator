@@ -3,7 +3,7 @@
 ## Status
 
 - iOS **1.1.0 (74)**: archive upload succeeded; Apple processed the build; selected and submitted. App Store Connect shows **Waiting for Review**, submitted 24 October at 23:33 Europe/Moscow. Manual release remains selected. Submission is not approval or public release.
-- Mac Store **1.1.0 (79)**: upload succeeded; Apple still shows **Processing**. The previous **1.0 (76)** review was explicitly cancelled to replace it with this candidate. Its editable version is now **1.1.0**, with updated metadata and screenshots; build 76 was detached. Build 79 must finish processing before selection and submission. Do not submit an older build.
+- Mac Store **1.1.0 (79)**: processing completed; selected and submitted **25 October at 00:23 Europe/Moscow**. The submission detail confirms **Waiting for Review** and exactly build79. Manual release is retained. The previous 1.0 (76) review was cancelled before replacement; no older build was resubmitted.
 - Direct Mac **0.7.0 (69), macOS 15–26**: DMG/ZIP built, signed and dependency-audited. Kept local; not installed, notarized or tested on macOS 15–26.
 - Additional history-content comparison was explicitly waived. This does not turn the bounded [previous upgrade evidence](apple-final-candidates-2026-10-23.md) into a full history-preservation pass. No application/container or models were deleted in this task. Installed iPhone74 and modern Mac69 were not replaced.
 
@@ -34,6 +34,10 @@ Compatibility packaging used `scripts/build-macos15-26.sh` after the thermal gat
 
 Fresh checks: 10 documentation/runtime-pin/archive regressions passed; local metadata validation passed for 8 localizations, 72 fields and 2 platform reviewer notes; whitespace check passed. Store state was checked through App Store Connect. No push, public app release or device installation was performed.
 
-Remaining: finish Mac79 processing, select it and submit the prepared Mac1.1.0; then await Apple review and release manually when authorized. Older-OS runtime acceptance remains separate. Android is deferred and does not block this release.
+Remaining: await Apple review for both submitted versions and release manually when authorized. Older-OS runtime acceptance remains separate. Android is deferred and does not block this release.
 
 Raw upload/build logs, before/after locale evidence and submission screenshots are retained in ignored `.build/apple-submit-2026-10-24/`. They are not public repository artifacts.
+
+## Follow-up — 25 October
+
+Live TestFlight showed build79 Ready to Submit. The saved 1.1.0 version had no attached build; 79 was selected and saved, added for review, then submitted. The final submission detail shows macOS App1.1.0 /1.1.0(79), Waiting for Review, submitted00:23 MSK. iOS remained Waiting for Review and was not edited. Screenshot: ignored `.build/apple-submit-2026-10-24/mac-submitted-2026-10-25.png`. The scheduled one-time check was paused after completion to prevent redundant follow-up. Documentation parity and metadata validation were rerun; no binary rebuild, installation or Git push.

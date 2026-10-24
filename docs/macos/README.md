@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**24 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** uploaded and still Processing; previous **1.0 (76)** review cancelled to replace it with the new candidate. The editable version is now **1.1.0**, with all four localized descriptions, prepared AI keywords, promotional text and 12 screenshots saved. Build 79 selection/submission awaits processing. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](../publication/apple-store-submission-2026-10-24.md).
+**24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](../publication/apple-store-submission-2026-10-24.md).
 
 **Local development update, 22 October:** Mac **0.6.9 (66)** and iPhone **1.0.1 (71)** add grouped Settings categories. Quick setup sits beside Models and voices; translation, recognition, OCR, voice search and downloads share one hierarchy. Model storage and saved choices are preserved. [Design](../design/apple-settings-2026-10-22.md). DMG/ZIP, compatibility and Store releases below are unchanged.
 
@@ -36,7 +36,7 @@ Native SwiftUI/AppKit application for Apple Silicon. There are two distribution 
 
 | Channel | Version | Bundle ID | Signing | Status |
 |---|---|---|---|---|
-| **Mac App Store** | **1.1.0 / build79** | `app.kattranslator` | Apple Distribution, App Sandbox | Uploaded, Processing; 1.1.0 metadata ready; old review cancelled |
+| **Mac App Store** | **1.1.0 / build79** | `app.kattranslator` | Apple Distribution, App Sandbox | Waiting for Review; submitted 25 October, manual release |
 | Direct download (DMG/ZIP) | **0.7.0 / build69** modern + **macos15-26** | `org.openoffline.translator.mac` | Apple Development | Prepared locally; not notarized |
 
 The direct build requires macOS 27+ (the compatibility download declares macOS 15). Index 9B uses MLX + MTP2; Index 2B uses a separate llama.cpp/Metal backend. The legacy OPUS EN↔RU/UK/BE package uses a PyTorch Metal FP16 worker; catalog directions use CTranslate2 CPU INT8. The initial translation selection is Auto: installed 9B, then 2B on a strong device; otherwise a supported OPUS direction, then 2B and 9B. Saved manual choices persist. Recognition Auto is separate: Parakeet (Core ML) or classic Whisper for supported languages, Meta Omnilingual for additional recognition. See [current state](../CURRENT_STATE.md), [store build report](../publication/macos-appstore-build-2026-10-14.md) and [latest runtime acceptance](../publication/runtime-acceptance-2026-10-14.md).
