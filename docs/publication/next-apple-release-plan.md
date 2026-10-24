@@ -2,32 +2,36 @@
 
 **English** | [Русский](next-apple-release-plan.ru.md)
 
-**Current stage:** iOS 1.1.0 (74) / direct Mac 0.7.0 (69) exported and installed in place; Mac Store 1.1.0 (79) retained. [Evidence and limits](apple-final-candidates-2026-10-23.md). Next: final metadata reconciliation and authorized Store upload; Android is not a release gate.
+**24 October authorization:** additional history-content comparison is explicitly skipped. Proceed with metadata/screenshots, build upload and App Review submission, plus the macOS 15–26 compatibility package. Keep this waiver distinct from a passed test.
+
+**24 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** uploaded and still Processing; previous **1.0 (76)** review cancelled to replace it with the new candidate. The editable version is now **1.1.0**, with all four localized descriptions, prepared AI keywords, promotional text and 12 screenshots saved. Build 79 selection/submission awaits processing. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](apple-store-submission-2026-10-24.md).
 
 **Scope, 23 October:** continue Apple only. Android implementation, screenshots and release are deferred and do not block Apple. The differences and resume criteria are recorded in [Android follow-up](../android/DEFERRED_PARITY.md).
 
-**Progress, 23 October:** [local 1.1.0 preparation](2026-10-22/README.md): iOS archive/export, direct Mac packages, four-language copy, 28 iPhone screenshots and 12 full Mac window screenshots and 4 Quick setup previews, README/site gallery. No upload or review action. Mac Store 79 export now passes with a separate no-TLS Python runtime. Voice presentation scenes are ready in four languages. The target declares iPhone only; native iPad captures are outside this candidate. The website and owner-approved simulator demo with funk music are published; Android is deferred; candidate installation checks and remaining acceptance limits are recorded in [the final-candidate report](apple-final-candidates-2026-10-23.md). Keep the checklist below incomplete until its full criteria are met.
+**Historical progress, 23 October:** [local 1.1.0 preparation](2026-10-22/README.md): iOS archive/export, direct Mac packages, four-language copy, 28 iPhone screenshots and 12 full Mac window screenshots and 4 Quick setup previews, README/site gallery. No upload or review action. Mac Store 79 export now passes with a separate no-TLS Python runtime. Voice presentation scenes are ready in four languages. The target declares iPhone only; native iPad captures are outside this candidate. The website and owner-approved simulator demo with funk music are published; Android is deferred; candidate installation checks and remaining acceptance limits are recorded in [the final-candidate report](apple-final-candidates-2026-10-23.md). Keep the checklist below incomplete until its full criteria are met.
 
-Requested on 22 October 2026. **Website published; application publication remains planned.** The current task does not upload builds, change App Store Connect or submit a review. Choose the new public versions when preparing the release; increasing only the build number is not a new public version.
+Requested on 22 October 2026. **Website published; iOS submitted, Mac update awaits build processing.** Public application release remains a separate step. Choose the new public versions when preparing the release; increasing only the build number is not a new public version.
+
+**Remaining:** finish Mac 79 processing, select it in the prepared 1.1.0 and submit. Previous 1.0 review was explicitly cancelled; do not submit older builds. Public release is manual. Android and native iPad captures are outside this release. Compatibility packaging is complete; older-OS runtime acceptance remains open.
 
 ## 1. Freeze the release scope
 
-- [ ] Review changes since the last published iOS and macOS versions separately. Include only features and fixes actually shipped on each platform; label experimental features honestly.
-- [ ] Update the repository documentation and product descriptions wherever behavior, supported features or limitations have changed. Keep English/Russian living documentation consistent and review store copy in EN/RU/ES/TR.
-- [ ] Select new marketing versions for iOS/macOS and unique build numbers; record the exact source commit and validated artifacts.
+- [x] Review changes since the last published iOS and macOS versions separately. Include only features and fixes actually shipped on each platform; label experimental features honestly.
+- [x] Update the repository documentation and product descriptions wherever behavior, supported features or limitations have changed. Keep English/Russian living documentation consistent and review store copy in EN/RU/ES/TR.
+- [x] Select new marketing versions for iOS/macOS and unique build numbers; record the exact source commit and validated artifacts.
 
 ## 2. Refresh screenshots for every platform and language
 
 - [ ] Capture the final interface on iOS/iPadOS, macOS and Android in all supported interface languages: English, Russian, Spanish and Turkish. Cover translation modes, Settings/Quick setup and Models and voices where available on that platform; do not imply unreleased parity.
-- [ ] Use consistent, representative examples and clean UI states. Exclude personal data, device identifiers, debug overlays and private recordings. Verify long labels, actual language, translation content and platform-specific layout.
-- [ ] Retain selected source screenshots and optimized presentation assets in a clearly indexed repository directory by platform/language. Record capture version and generation/editing steps. Avoid redundant large binaries.
+- [x] Use consistent, representative examples and clean UI states. Exclude personal data, device identifiers, debug overlays and private recordings. Verify long labels, actual language, translation content and platform-specific layout.
+- [x] Retain selected source screenshots and optimized presentation assets in a clearly indexed repository directory by platform/language. Record capture version and generation/editing steps. Avoid redundant large binaries.
 - [x] Present a compact, attractive screenshot gallery on the GitHub repository front page (both README languages), with links to the full platform/language sets. Add the same approved assets to the GitHub-based project website.
 
 ## 3. Prepare App Store Connect
 
-- [ ] Replace iOS/macOS screenshots for each store localization and required device size, using the validated release UI.
-- [ ] Review descriptions and other metadata; update only where necessary and preserve deliberate keyword/title decisions unless separately revised.
-- [ ] Write concise general release notes for the new update, localized in EN/RU/ES/TR, with platform-specific differences where needed. Match the final shipped changes; do not describe planned work as released.
+- [x] Replace iOS/macOS screenshots for each store localization and required device size, using the validated release UI.
+- [x] Review descriptions and other metadata; update only where necessary and preserve deliberate keyword/title decisions unless separately revised.
+- [x] Write concise general release notes for the new update, localized in EN/RU/ES/TR, with platform-specific differences where needed. Match the final shipped changes; do not describe planned work as released.
 - [ ] Create/select the new iOS/macOS public versions and upload their tested builds. Wait for processing, verify the selected build numbers, screenshots, metadata and release notes in each version.
 - [ ] Check an in-place upgrade preserves existing models, voices, settings and history. Keep upload, review submission and public release as separate recorded steps; submit/release when authorized.
 

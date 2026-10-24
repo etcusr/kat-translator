@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-24",
+  "ios": {
+    "version": "1.1.0",
+    "build": 74,
+    "status": "Waiting for Review",
+    "locales": [
+      "en",
+      "ru",
+      "es",
+      "tr"
+    ],
+    "screenshotsPerLocale": 7,
+    "release": "manual"
+  },
+  "macStore": {
+    "version": "1.1.0",
+    "build": 79,
+    "status": "Processing",
+    "existingVersion": "1.0",
+    "existingStatus": "Cancelled",
+    "existingReviewChanged": true,
+    "versionMetadata": "1.1.0 saved; four locales verified",
+    "screenshotsPerLocale": 3
+  },
+  "compatibility": {
+    "version": "0.7.0",
+    "build": 69,
+    "profile": "macos15",
+    "minimumOS": "15.0",
+    "artifacts": [
+      {
+        "path": "dist/macos/Kat-translator-0.7.0-build69-mac-arm64-macos15-26.dmg",
+        "bytes": 779304018,
+        "sha256": "5f99589f0be5d73b157acfb3fa6605e279aee7e82efbf2502f63a6e335447b7b"
+      },
+      {
+        "path": "dist/macos/Kat-translator-0.7.0-build69-mac-arm64-macos15-26.zip",
+        "bytes": 487410553,
+        "sha256": "af2530095833d13c679ca9d35e53dc7a7ed9d68849474a7121d6ec3ec5e81566"
+      }
+    ],
+    "audit": {
+      "machOFiles": 83,
+      "minimumMacOS": "15.0",
+      "externalNonSystemDependencies": [],
+      "externalNonSystemRPaths": [],
+      "librariesExceedingMinimumMacOS": [],
+      "unresolvedBundleDependencies": [],
+      "ignoredTestBundles": [],
+      "nonArm64Binaries": [],
+      "differentSigningTeam": []
+    },
+    "installed": false,
+    "olderOSRuntimeTested": false
+  },
+  "historyContentComparison": "waived; not passed"
+}

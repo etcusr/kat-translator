@@ -10,3 +10,5 @@ Suggested review steps:
 5. After the required packages are downloaded, disable the network and repeat text and voice translation.
 
 Larger translation models require more device memory. The macOS build requires Apple silicon and macOS 27 or later. Microphone access is requested for recording. Screen capture and selected-text shortcuts use the relevant macOS permissions; ordinary typed text does not require them. Speech recordings and translation input are processed locally.
+
+This replaces the previously submitted macOS 1.0 build with version 1.1.0 (79). Changes: grouped Settings with Models and voices and Quick setup; microphone activity bars; recording recovery and audio sharing fixes; steadier Image progress; adaptive long language labels. Optional phrase-by-phrase translation is under Settings > Experimental, off by default, and may omit or misrecognise words; final verification is separately configurable. Ordinary record-then-translate remains available. Existing models, settings and history are retained during ordinary updates.

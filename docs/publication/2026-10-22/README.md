@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
+**24 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** uploaded and still Processing; previous **1.0 (76)** review cancelled to replace it with the new candidate. The editable version is now **1.1.0**, with all four localized descriptions, prepared AI keywords, promotional text and 12 screenshots saved. Build 79 selection/submission awaits processing. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](../apple-store-submission-2026-10-24.md).
+
 **23 October update:** [Final candidates and upgrade checks](../apple-final-candidates-2026-10-23.md): iOS 74 / direct Mac 69 supersede 73/68 below; Mac Store 79 unchanged. No Store upload.
 
-Prepared 22–23 October 2026. **Not uploaded, submitted or published.** The existing Mac review is untouched. Public version 1.1.0 is proposed for both Store apps; the direct Mac candidate is 0.7.0.
+Historical preparation, 22–23 October 2026 (superseded above). **At that time: not uploaded, submitted or published.** The existing Mac review is untouched. Public version 1.1.0 is proposed for both Store apps; the direct Mac candidate is 0.7.0.
 
 | Candidate | Local result | Installed app |
 |---|---|---|
@@ -30,7 +32,7 @@ Four localized iOS UI capture tests passed without skips; short translations wer
 
 Run **one platform at a time**: quit native Kat before booting the simulator, shut down the simulator before Mac tests. The simulator runner enforces the first condition. Concurrent runs exhausted memory on the development Mac. Duo remains installed and shut down.
 
-Before uploading: finish Android captures; the current iOS target and exported IPA declare iPhone only, so native iPad captures are outside this candidate; validate final candidate upgrades on devices and recheck the final copy/build selection. The physical iPhone/Mac update retention evidence currently applies to builds 72/67, not these candidates. No fresh compatibility build for macOS 15–26 was made. Upload, processing, review and public release remain separate, unperformed steps.
+Historical remaining work at preparation time (superseded by the 24 October report): finish Android captures; the current iOS target and exported IPA declare iPhone only, so native iPad captures are outside this candidate; validate final candidate upgrades on devices and recheck the final copy/build selection. The physical iPhone/Mac update retention evidence currently applies to builds 72/67, not these candidates. No fresh compatibility build for macOS 15–26 was made. Upload, processing, review and public release remain separate, unperformed steps.
 
 Final local checks: iOS archive/export, app/widget 1.1.0 (73), no XCTest in IPA, both candidate app signatures; Mac package audit of 83 Mach-O files with no unresolved/external non-system dependencies. Metadata 8/72/2, docs parity 2, Store archive regression 5, simulator memory guard 2 and Mac project profiles passed. Default-sandbox signing/profile probes could not read certificate trust; reruns with system certificate access passed. [Artifact sizes, SHA-256 and build identities](artifacts.json). The ignored ready-to-copy folder is `dist/store/apple-1.1.0-preparation-2026-10-23-selected/`.
 

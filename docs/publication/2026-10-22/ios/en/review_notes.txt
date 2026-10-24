@@ -14,4 +14,7 @@ Larger translation models require more device memory. Microphone and photo acces
 Live Activities and Widget Gallery:
 Kat does not include a Home Screen or Lock Screen widget that users add from the Widget Gallery. The embedded DownloadActivityExtension is used exclusively for an ActivityKit Live Activity showing model-download progress. It is not a gallery widget.
 
-To exercise this feature, allow Live Activities for Kat in system settings, open Kat while connected to the internet, and start downloading a model that is not installed. While the download remains in progress, view the Lock Screen or Notification Center. The activity is requested when the download starts in the foreground; it is not shown just by installing the app, and it ends after the download completes. Tapping the activity opens the Models screen. Updates can be delayed while iOS suspends the app.
+Download progress in this release:
+On iOS 26 and later, user-started model downloads request a system continued-processing task to keep progress updating in the background. Older iOS versions, or cases where the task is unavailable, use the URLSession/ActivityKit fallback; its updates can be delayed while the app is suspended. Start a missing model or voice download from Settings > Models and voices and leave the app to observe progress. The system Stop action preserves resumable partial data. Kat's Cancel all asks for confirmation and removes only files from that batch; previously installed packages remain.
+
+Settings > Experimental includes optional phrase-by-phrase voice translation. Recognition and sentence boundaries may be inaccurate; the ordinary record-then-translate mode remains available.
