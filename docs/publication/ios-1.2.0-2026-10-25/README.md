@@ -2,7 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-Prepared locally on 25 October 2026. No upload, App Store Connect edit, review replacement, website publication, push or physical-device installation is authorized by this preparation. Existing submitted iOS 1.1.0 (74) and macOS 1.1.0 (79) packages/reviews are retained.
+**Upload, 25 October:** iOS **1.2.0 (75)** with the Voice caption fix was uploaded successfully at **04:05 MSK**. App Store Connect shows **Processing**; no new review was submitted and no metadata or screenshots were changed. The previous iOS 1.1.0 is now **Ready for Distribution**; macOS 1.1.0 remains **Waiting for Review**. Neither status was changed by this upload. [Upload record](../ios-1.2.0-upload-2026-10-25.md).
+
+Initial preparation, before the separately authorized upload above, on 25 October 2026. No upload, App Store Connect edit, review replacement, website publication, push or physical-device installation is authorized by this preparation. Existing submitted iOS 1.1.0 (74) and macOS 1.1.0 (79) packages/reviews are retained.
 
 **Later local revision, same unsubmitted build:** Voice now hides From/To captions while scrolled and restores them at the top without resizing language cards. The original screenshot-only workaround below is superseded by the [interface fix and checks](../voice-caption-scroll-2026-10-25.md). `artifact.json` identifies the corrected export; `artifact-initial.json` preserves the first export.
 

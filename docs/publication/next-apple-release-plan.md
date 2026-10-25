@@ -2,7 +2,7 @@
 
 **English** | [Русский](next-apple-release-plan.ru.md)
 
-**25 October, next iOS candidate:** iOS 1.2.0 (75) is exported locally; 28 native iPad screenshots in EN/RU/ES/TR and ten Duo previews are ready. Do not upload or replace the submitted iOS 1.1.0 (74) / Mac 1.1.0 (79) reviews. Earlier submission authorization below applies to those earlier candidates only. [Preparation record](ios-1.2.0-2026-10-25/README.md).
+**Upload, 25 October:** iOS **1.2.0 (75)** with the Voice caption fix was uploaded successfully at **04:05 MSK**. App Store Connect shows **Processing**; no new review was submitted and no metadata or screenshots were changed. The previous iOS 1.1.0 is now **Ready for Distribution**; macOS 1.1.0 remains **Waiting for Review**. Neither status was changed by this upload. [Upload record](ios-1.2.0-upload-2026-10-25.md).
 
 **24 October authorization:** additional history-content comparison is explicitly skipped. Proceed with metadata/screenshots, build upload and App Review submission, plus the macOS 15–26 compatibility package. Keep this waiver distinct from a passed test.
 

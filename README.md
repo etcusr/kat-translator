@@ -4,13 +4,13 @@
 
 Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
 
-Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). Local iOS 1.2.0 (75) is exported with iPad screenshots and Duo previews; it is not uploaded or installed. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
+Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). iOS 1.2.0 (75) is uploaded to App Store Connect and processing; it is not submitted for review or installed. iPad screenshots and Duo previews are prepared locally. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
 
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.
 
-**Next release:** 1.1.0 is being prepared locally. New screenshots, release notes and validation status are tracked in the [release package](docs/publication/2026-10-22/README.md). This is not an upload or publication announcement. The experimental phrase-by-phrase voice mode is optional and may miss or change words.
+**Next release:** iOS 1.2.0 (75) is uploaded and processing; review submission remains pending. [Release package](docs/publication/ios-1.2.0-2026-10-25/README.md). The experimental phrase-by-phrase voice mode is optional and may miss or change words.
 
 **Privacy:** processing and history stay on your device; model downloads require an internet connection. Recognition, translation and speech availability depend on the language, model and hardware. Check important numbers, names and conditions against the original.
 
