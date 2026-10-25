@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**iPad and iPhone Duo (25 October, development source):** the iOS app and download extension now target both iPhone and iPad, with all four orientations and adaptive text columns based on window width. The same bundle identity, models and storage paths are retained. Simulator navigation/rotation acceptance and remaining physical-device limits are recorded in the [device-support report](publication/ios-device-support-2026-10-25.md). The installed apps and the iOS 1.1.0 (74) / Mac 1.1.0 (79) Store submissions are unchanged; this work needs a later candidate and iPad Store screenshots.
+**iPad and iPhone Duo candidate (25 October):** iOS **1.2.0 (75)** is archived, signed and exported locally with universal app/extension targets and adaptive text columns. Prepared 28 iPad screenshots in four languages, seven Duo outer previews and three unfolded Duo previews. Archive/package checks, six presentation cases and 24 Python checks passed; physical-device performance, in-place upgrade and repeated folding remain unverified. Installed apps and the iOS 1.1.0 (74) / Mac 1.1.0 (79) Store submissions are unchanged. No upload or review edit. [Candidate and gallery evidence](publication/ios-1.2.0-2026-10-25/README.md).
 
 **24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](publication/apple-store-submission-2026-10-24.md).
 
@@ -225,7 +225,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.4.6 / code21**, Debug | API 31+, arm64-v8a (ARMv8.2 dotprod/FP16 for Index); compile/target 36 | Installed on Pixel 9 Pro 13.10; native Auto OPUS→2B→OPUS, EN→EN, manual RU↔DE; voice RU/DE via import/microphone with GigaAM/Parakeet and TTS verified |
-| iPhone | **1.1.0 / build74** | iOS 18+, iPhone ARM64 | Archive/export and in-place installation passed; 1,174 app-data file paths/sizes and preferences retained. Waiting for Review; additional history-content comparison waived. |
+| iPhone | **1.2.0 / build75** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Local candidate exported; not installed or uploaded. Installed and submitted version remains 1.1.0 (74). |
 | Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
 | Mac App Store | **1.1.0 / build79** | macOS 27+, Apple Silicon, sandbox | Submitted 25 October at 00:23 MSK; Waiting for Review, manual release. |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |

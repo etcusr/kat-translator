@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-25",
+  "version": "1.2.0",
+  "build": "75",
+  "status": "local-export-only",
+  "shippingBaseCommit": "156802f",
+  "shippingChanges": [
+    "app and extension marketing version/build only; universal UI from base commit"
+  ],
+  "checks": {
+    "releaseArchive": "passed",
+    "appStoreExport": "passed; destination export, no upload",
+    "strictDeepSignature": "passed for archive and exported app",
+    "OpenSSL": {
+      "machOScanned": 72,
+      "markers": 0,
+      "dependencies": 0,
+      "fallbacks": 5
+    },
+    "frameworkDeploymentMetadata": {
+      "checked": 70,
+      "result": "passed"
+    },
+    "pythonRegressionChecks": 24,
+    "presentationCases": {
+      "iPadLocales": 4,
+      "DuoOuter": 1,
+      "DuoInner": 1,
+      "passed": 6
+    },
+    "screenshots": {
+      "iPad": 28,
+      "DuoOuter": 7,
+      "DuoInnerLocalPreviews": 3,
+      "pixelEdits": "none"
+    },
+    "fixtureAbsentFromRelease": true,
+    "priorStorePackageHashes": "unchanged",
+    "unrelatedAndroidFiles": "unchanged",
+    "getTaskAllow": "false for exported app and extension"
+  },
+  "harnessLimitations": [
+    "First inner test assumed width > 800; app frame was 669 by 951 despite landscape screen image.",
+    "A later orientation-frame assertion also failed; returned to validated no-orientation-change test.",
+    "One sandboxed retry could not access CoreSimulator; successful run used normal simulator access."
+  ],
+  "notPerformed": [
+    "Store upload or review edit",
+    "physical device installation or migration acceptance",
+    "physical iPad performance/thermal test",
+    "model inference or live microphone test",
+    "repeated Duo hinge transitions"
+  ],
+  "localGallery": "dist/store/ios-1.2.0-75-preview-v2/index.html",
+  "artifactManifest": "artifact.json",
+  "screenshotsManifest": "screenshot-manifest.json"
+}

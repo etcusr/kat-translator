@@ -2,6 +2,8 @@
 
 **English** | [Русский](next-apple-release-plan.ru.md)
 
+**25 October, next iOS candidate:** iOS 1.2.0 (75) is exported locally; 28 native iPad screenshots in EN/RU/ES/TR and ten Duo previews are ready. Do not upload or replace the submitted iOS 1.1.0 (74) / Mac 1.1.0 (79) reviews. Earlier submission authorization below applies to those earlier candidates only. [Preparation record](ios-1.2.0-2026-10-25/README.md).
+
 **24 October authorization:** additional history-content comparison is explicitly skipped. Proceed with metadata/screenshots, build upload and App Review submission, plus the macOS 15–26 compatibility package. Keep this waiver distinct from a passed test.
 
 **24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](apple-store-submission-2026-10-24.md).
@@ -19,8 +21,9 @@ Requested on 22 October 2026. **Website published; iOS and Mac submitted, both W
 Development support is tracked in the [25 October report](ios-device-support-2026-10-25.md); it is not in the current iOS74 review submission.
 
 - [ ] Verify physical-device memory, recording, camera, background downloads and window/fold transitions; do not use simulator performance as device evidence.
-- [ ] Prepare localized iPad Store screenshots and update device-support copy for the later candidate.
-- [ ] Increment the later iOS version/build, archive/export the universal app, verify app/extension families and in-place data retention, then upload only when authorized.
+- [x] Prepare localized iPad Store screenshots and update device-support copy for the later candidate. See the 1.2.0 report.
+- [x] Increment iOS to 1.2.0 (75), archive/export the universal app and verify app/extension families.
+- [ ] Verify in-place data retention on hardware; upload only when authorized.
 
 
 ## 1. Freeze the release scope

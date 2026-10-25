@@ -9,6 +9,7 @@ import subprocess,tarfile,io,json
 root=Path(__file__).resolve().parents[3]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--extended-scenes',action='store_true',help='Prepared Text and Voice scenes for iPad/Duo; no inference')
 args=parser.parse_args(); work=args.output.resolve()
 if not work.is_relative_to(root/'.build'):parser.error('Output must be under this repository .build directory')
 work.mkdir(parents=True,exist_ok=True)
@@ -78,5 +79,21 @@ change('shared/apple/Conversation/AppModel.swift','''    func openCamera() async
         if ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" { usingCamera = true; camera.publicationFixture(); return }
         #endif
 ''')
-(work/'fixture-provenance.json').write_text(json.dumps({'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=root).strip(),'method':'isolated simulator presentation state; no ASR/MT or microphone/camera acceptance','sourceRoot':str(out),'modifiedSourceFiles':['ConversationPipeline.swift','ImageTranslation.swift','CameraModel.swift','AppModel.swift']},indent=2))
+if args.extended_scenes:
+ change('shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift',
+        '        isReady = true; isRecognitionReady = true; hasOriginalRecording = true',
+        '        textFields.sourceText = "Good afternoon! I\'d like to book a room for two. Is breakfast included?"\n        textFields.translatedText = "Добрый день! Я хотел бы забронировать номер на двоих. Завтрак включён?"\n        textFields.resolvedSource = .english; textFields.resolvedTarget = .russian\n        isReady = true; isRecognitionReady = true; hasOriginalRecording = true')
+ change('shared/apple/Conversation/ConversationView.swift', '@State private var typedText = ""',
+        '@State private var typedText = ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" ? "Good afternoon! I\'d like to book a room for two. Is breakfast included?" : ""')
+ change('shared/apple/Models/PackageDownloadCoordinator.swift',
+        'func canSpeak(_ language: SpeechLanguage) -> Bool { language.hasVoice && voiceDirectories[selectedVoice(language).model.id] != nil }',
+        'func canSpeak(_ language: SpeechLanguage) -> Bool { if ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" { return language.hasVoice }; return language.hasVoice && voiceDirectories[selectedVoice(language).model.id] != nil }')
+ change('shared/apple/Conversation/AppModel.swift', '    var voiceLanguageIssue: String? {',
+        '    var voiceLanguageIssue: String? {\n        if ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" { return nil }')
+ change('shared/apple/Models/PackageDownloadCoordinator.swift', '    var ready: Bool { translationURL != nil }',
+        '    var ready: Bool { ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" || translationURL != nil }')
+ # The source snapshot is committed code; use the explicit current candidate version only.
+ (out/'apps/ios/Info.plist').write_bytes((root/'apps/ios/Info.plist').read_bytes())
+ subprocess.run(['python3',str(out/'scripts/generate-project.py')],cwd=out,check=True)
+(work/'fixture-provenance.json').write_text(json.dumps({'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=root).strip(),'method':'isolated simulator presentation state; no ASR/MT or microphone/camera acceptance','sourceRoot':str(out),'extendedScenes':args.extended_scenes,'modifiedSourceFiles':['ConversationPipeline.swift','ImageTranslation.swift','CameraModel.swift','AppModel.swift'] + (['ConversationView.swift','PackageDownloadCoordinator.swift','Info.plist','project.pbxproj'] if args.extended_scenes else [])},indent=2))
 print(out)

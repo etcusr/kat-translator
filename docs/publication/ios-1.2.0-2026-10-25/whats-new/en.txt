@@ -1,0 +1,1 @@
+Kat now supports iPad, with an interface that adapts to the available screen width. Original text and translation appear side by side on wider screens. We also added layouts for iPhone Duo.

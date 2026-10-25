@@ -13,3 +13,11 @@ Install the fixture only in that simulator, run the four `PublicationScreenshots
 After capture, reinstall the ordinary app from `.build/SimulatorDerivedData/Build/Products/Debug-iphonesimulator/OfflineTranslator.app` over the fixture (no uninstall/data deletion), restore the ordinary test runner, and shut down the simulator. Keep the provenance JSON and local test result. Do not distribute or upload this fixture build.
 
 The collector keeps only Voice captures in the current presentation set; camera screenshots were excluded by the owner on 23 October.
+
+## iPad and Duo
+
+`--extended-scenes` additionally prepares Text results, a ready-to-record appearance and available speech controls; it copies the current candidate Info.plist version and regenerates only the isolated project. No model is loaded or marked installed in the user's store. `TabletScreenshots.swift` captures seven native screens (Voice, Text, Languages, Settings, Models and voices, Voices, Quick setup) with diagnostics off and no Camera screenshot. Run all four locale tests on the dedicated iPad Pro 13 profile, and the Russian test on Duo, sequentially. Use `XCUIScreen.main` captures and restore the ordinary app after each profile. These scenes are not functional inference or playback checks.
+
+Collect the two exported attachment directories with `scripts/publication/collect-device-captures.py --ipad … --duo … --output dist/store/<new-folder>`. It requires 28 iPad and seven Duo PNGs, checks native dimensions/no alpha, preserves pixels and writes a local HTML review gallery and SHA-256 manifest. No website or Store publication is performed.
+
+For the inner display, the owner first opens Duo in Device Hub. Run `DuoUnfoldedScreenshots.swift` without changing the hinge. Pass its exported attachments with `--inner …` to add three Russian local previews. XCTest orientation coordinates and screen rasters differ here; use the actual images, not app-frame width, to identify display orientation. The collector retains exact 2006×2852 rasters/orientation metadata; these three previews are not Store uploads. The Voice capture scrolls to the top so language captions are fully visible.

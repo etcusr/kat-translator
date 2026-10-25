@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**iOS candidate packaging (25 October):** 1.2.0 (75) carries universal iPhone/iPad targets. Simulator presentation sources are isolated under ignored `.build`; they have a compile-time physical-device guard and are never the source of the signed archive. [Candidate evidence](publication/ios-1.2.0-2026-10-25/README.md).
+
 ## Universal iOS layout
 
 The iOS app, download extension and test targets declare iPhone/iPad families (`1,2`), with all four orientations and no full-screen-only restriction. The same app bundle and model store serve iPhone, iPhone Duo and iPad. Text fields use their actual available width: at 840 points or more, original and translation sit side by side; narrower windows and accessibility text sizes retain a vertical layout. `AnyLayout` retains editor identity during these changes. No screen-model name is hard-coded into the shipping UI. Simulator profiles and acceptance limits are documented in the [runner guide](../scripts/simulator/README.md).

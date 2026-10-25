@@ -4,7 +4,7 @@
 
 Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
 
-Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md).
+Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). Local iOS 1.2.0 (75) is exported with iPad screenshots and Duo previews; it is not uploaded or installed. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
 
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
