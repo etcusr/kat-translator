@@ -82,6 +82,9 @@ change('shared/apple/Conversation/AppModel.swift','''    func openCamera() async
 if args.extended_scenes:
  change('shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift',
         '        isReady = true; isRecognitionReady = true; hasOriginalRecording = true',
+        '        if ProcessInfo.processInfo.environment["KAT_PUBLICATION_LONG_VOICE"] == "1" { voiceFields.translatedText = Array(repeating: voiceFields.translatedText, count: 30).joined(separator: "\\n\\n") }\n        isReady = true; isRecognitionReady = true; hasOriginalRecording = true')
+ change('shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift',
+        '        isReady = true; isRecognitionReady = true; hasOriginalRecording = true',
         '        textFields.sourceText = "Good afternoon! I\'d like to book a room for two. Is breakfast included?"\n        textFields.translatedText = "Добрый день! Я хотел бы забронировать номер на двоих. Завтрак включён?"\n        textFields.resolvedSource = .english; textFields.resolvedTarget = .russian\n        isReady = true; isRecognitionReady = true; hasOriginalRecording = true')
  change('shared/apple/Conversation/ConversationView.swift', '@State private var typedText = ""',
         '@State private var typedText = ProcessInfo.processInfo.environment["KAT_PUBLICATION_FIXTURE"] == "1" ? "Good afternoon! I\'d like to book a room for two. Is breakfast included?" : ""')

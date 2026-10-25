@@ -1,0 +1,389 @@
+{
+  "version": "1.2.0",
+  "build": "75",
+  "pixelEdits": "none",
+  "method": "Simulator-only presentation fixture rendered by actual app UI. Prepared text; no inference, audio or camera acceptance.",
+  "duoDisplay": "outer and manually unfolded inner preview; repeated folding not verified",
+  "captures": [
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "01-voice",
+      "path": "screenshots/iPad/en/01-voice.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 209645,
+      "sha256": "61b405b0c2214dde5603dd190e80716a06dd7ab22bc5e5143e3f8086912f18dc"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "02-text",
+      "path": "screenshots/iPad/en/02-text.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 178426,
+      "sha256": "19d6220f4b57f386de02cb663b1c458f6da1425502b7ef6908403dd7c0d9702c"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "03-languages",
+      "path": "screenshots/iPad/en/03-languages.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 290053,
+      "sha256": "869c15bbc92e15b742e5413a681acd02679be3d128b206a4c5d840e563cd482a"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "04-settings",
+      "path": "screenshots/iPad/en/04-settings.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 257454,
+      "sha256": "e3899f9cce97d5072a80a94f7ad23b9a470f4692ea0c098477b16cbbca1c75fd"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "05-models-and-voices",
+      "path": "screenshots/iPad/en/05-models-and-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 252729,
+      "sha256": "42e22fd69c1dc6d822280a5a760943723f9ee653a4c8109569f71c10e08ef45a"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "06-voices",
+      "path": "screenshots/iPad/en/06-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 294046,
+      "sha256": "638ea634efdfd74f29587500e0894b9527bc2e22b56e59f946d4f88c5ec3ebb3"
+    },
+    {
+      "device": "iPad",
+      "language": "en",
+      "scene": "07-quick-setup",
+      "path": "screenshots/iPad/en/07-quick-setup.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 287145,
+      "sha256": "80e595c2411dce676e0b93d109c6fa00386dc5c6531364c4006bde5f090f9463"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "01-voice",
+      "path": "screenshots/iPad/es/01-voice.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 208365,
+      "sha256": "f9716cc0570fb1b31e60a1d9aba29a1061ba05c48d0c6ae8a762fcf58255bfeb"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "02-text",
+      "path": "screenshots/iPad/es/02-text.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 177089,
+      "sha256": "7e8a0017aa88b20b716997b950bcbd269a7e599018316933951de5eddb29875d"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "03-languages",
+      "path": "screenshots/iPad/es/03-languages.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 291636,
+      "sha256": "c266fd14243ebe6c9eb2e0730cc820131aef58e9396ac14f1b38d2e95adc6525"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "04-settings",
+      "path": "screenshots/iPad/es/04-settings.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 258361,
+      "sha256": "baacf2dc5f865907ff8fb7ac459f30852c5f22ea8e150d2b93a6fdec0d105e33"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "05-models-and-voices",
+      "path": "screenshots/iPad/es/05-models-and-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 252895,
+      "sha256": "48acfa0dfadff60fce34fe0f1479236c4d386da53071ecdb2dd9c636780e3e4d"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "06-voices",
+      "path": "screenshots/iPad/es/06-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 291942,
+      "sha256": "51a3ab01f9fb47defa9a3c435fe81a086ea4ef92966a0f61210cd905254c096b"
+    },
+    {
+      "device": "iPad",
+      "language": "es",
+      "scene": "07-quick-setup",
+      "path": "screenshots/iPad/es/07-quick-setup.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 300530,
+      "sha256": "eef11fe45bea714021ce188b9db9cbe766b8c6140c15e3ca55b35e49c0bb59c0"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "01-voice",
+      "path": "screenshots/iPad/ru/01-voice.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 210920,
+      "sha256": "1bde141b3927650feaf49e498f56f63facb7a555d12bf9abd6f26f01ed6422ca"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "02-text",
+      "path": "screenshots/iPad/ru/02-text.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 180931,
+      "sha256": "b66ceb14cf6a67d2861a234416be35dde3812f45be4fd80517a115ef33751985"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "03-languages",
+      "path": "screenshots/iPad/ru/03-languages.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 310674,
+      "sha256": "c9a40b732ef8f83b9ff11d7e986dd8dd71cccf5c402a00381a7ab9a1876b941c"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "04-settings",
+      "path": "screenshots/iPad/ru/04-settings.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 261199,
+      "sha256": "89b998ee4d7db9775a1ce7605c102731bce7c10e8c932ff42bd2c9659c65f679"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "05-models-and-voices",
+      "path": "screenshots/iPad/ru/05-models-and-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 252647,
+      "sha256": "49fe7d897474a0f6de511ed9fbbe88dfac7b6b20add2101af25b55e701e8e613"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "06-voices",
+      "path": "screenshots/iPad/ru/06-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 297945,
+      "sha256": "a4cfd1b275759ecf891cefdc3b9dc4683e6c47b919ea6c94b3c2c5f87c1c1865"
+    },
+    {
+      "device": "iPad",
+      "language": "ru",
+      "scene": "07-quick-setup",
+      "path": "screenshots/iPad/ru/07-quick-setup.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 301599,
+      "sha256": "a74b6591a8d3bbce43ae5a40291988cb46e5070d00d41c71f79dce5efe2eb54f"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "01-voice",
+      "path": "screenshots/iPad/tr/01-voice.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 209758,
+      "sha256": "8195ca1dbc8d100d99c22a863c9f5e50960a057a1508b4b29e577f9c36586b1c"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "02-text",
+      "path": "screenshots/iPad/tr/02-text.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 179547,
+      "sha256": "baf101a7a891e3cd74359652e65bd9408689710eed607f580f69680b1eb5fc01"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "03-languages",
+      "path": "screenshots/iPad/tr/03-languages.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 288325,
+      "sha256": "b127ee9e674bc5de8f83992c29e282634ba53f03ae6e1c8e05f2053b4dca3ff1"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "04-settings",
+      "path": "screenshots/iPad/tr/04-settings.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 250303,
+      "sha256": "a478c49bd8e6152c5b5d7d56c473c17f7e6ea317948433df8e861fd01e3289fa"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "05-models-and-voices",
+      "path": "screenshots/iPad/tr/05-models-and-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 245599,
+      "sha256": "eadc0a146259e662301360952847dd633a310fbb3862ca2c3461de022092daa6"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "06-voices",
+      "path": "screenshots/iPad/tr/06-voices.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 282559,
+      "sha256": "36f68eaac7b16de20f406e82dd57f20057f7fe1e65bd5776678941abb820be37"
+    },
+    {
+      "device": "iPad",
+      "language": "tr",
+      "scene": "07-quick-setup",
+      "path": "screenshots/iPad/tr/07-quick-setup.png",
+      "width": 2064,
+      "height": 2752,
+      "bytes": 272277,
+      "sha256": "bd48e13d01486ac555d96e0930cfd45015bdb8585a1aad30090f5937cb4ea2b7"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "01-voice",
+      "path": "screenshots/Duo/ru/01-voice.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 231608,
+      "sha256": "5b74eaf410a412d27f1eb249ea82c42fad70e051ccd6fc87b49e870579ff8138"
+    },
+    {
+      "device": "Duo — раскрыт",
+      "language": "ru",
+      "scene": "01-voice",
+      "path": "screenshots/Duo-inner/ru/01-voice.png",
+      "width": 2006,
+      "height": 2852,
+      "bytes": 587019,
+      "sha256": "6cec23ad565b6cef7be6cadccb17346b12b58c60cb1b54f347527531dec39c3c"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "02-text",
+      "path": "screenshots/Duo/ru/02-text.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 235831,
+      "sha256": "8c8ebd1680d1a32cc57fe81b7e6bd2a0ea902cf7dc63b1f580b80e9fd6176d52"
+    },
+    {
+      "device": "Duo — раскрыт",
+      "language": "ru",
+      "scene": "02-text",
+      "path": "screenshots/Duo-inner/ru/02-text.png",
+      "width": 2006,
+      "height": 2852,
+      "bytes": 328825,
+      "sha256": "118a2977223274d869a06ca7ff42e181fb0334efc633834ad33358d3f053768f"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "03-languages",
+      "path": "screenshots/Duo/ru/03-languages.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 246041,
+      "sha256": "89069daadb8bde01625077e215e98f67f8ba74b2fc3f29588136fcb28cbc7ac1"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "04-settings",
+      "path": "screenshots/Duo/ru/04-settings.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 229141,
+      "sha256": "e321b42768b87d56cf7951ced6e8724c4167b20b8a80f17c8aa834eb18e4a9f5"
+    },
+    {
+      "device": "Duo — раскрыт",
+      "language": "ru",
+      "scene": "04-settings",
+      "path": "screenshots/Duo-inner/ru/04-settings.png",
+      "width": 2006,
+      "height": 2852,
+      "bytes": 302529,
+      "sha256": "3da83acbedad732deed4512f90c7bce95002df73cb5df6980850c1f762ce0e67"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "05-models-and-voices",
+      "path": "screenshots/Duo/ru/05-models-and-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 207272,
+      "sha256": "b8edbcace45521fc299069b4fa13f9af5b482c6a7f4dc1a994a6332c02b372af"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "06-voices",
+      "path": "screenshots/Duo/ru/06-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 270522,
+      "sha256": "325a353a21820ffd35aa5a460cc2f0b5b5005aa2bbc671e1a43f27c63502995f"
+    },
+    {
+      "device": "Duo",
+      "language": "ru",
+      "scene": "07-quick-setup",
+      "path": "screenshots/Duo/ru/07-quick-setup.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 235240,
+      "sha256": "04bfdc4d4a38cfa60ba4c1682bcb6b1d5b70d31ff8974dafd7851fdc9fcf1f47"
+    }
+  ]
+}

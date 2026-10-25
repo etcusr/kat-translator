@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**Voice scroll captions (25 October):** the iOS Voice viewport supplies a normalized-offset Boolean to the language picker; caption opacity/accessibility changes without modifying layout height or auto-reveal. Text and Mac retain their defaults. [Checks](publication/voice-caption-scroll-2026-10-25.md).
+
 **iOS candidate packaging (25 October):** 1.2.0 (75) carries universal iPhone/iPad targets. Simulator presentation sources are isolated under ignored `.build`; they have a compile-time physical-device guard and are never the source of the signed archive. [Candidate evidence](publication/ios-1.2.0-2026-10-25/README.md).
 
 ## Universal iOS layout

@@ -1,7 +1,7 @@
 {
-  "path": "dist/store/ios-1.2.0-75/OfflineTranslator.ipa",
-  "bytes": 67274388,
-  "sha256": "06444ba926fa07d35af2e28fce4b99c074bdab0576798e8df3c6dd28364fa846",
+  "path": "dist/store/ios-1.2.0-75-caption-fix/OfflineTranslator.ipa",
+  "bytes": 67281028,
+  "sha256": "5cdeb9a437711e588af091d9df795eabe3b2968e223534f1855ead12164ba813",
   "bundles": [
     {
       "CFBundleIdentifier": "app.kattranslator",
@@ -25,5 +25,7 @@
     }
   ],
   "fixtureMarkers": false,
-  "testBundles": false
+  "testBundles": false,
+  "replacesLocalCandidate": "artifact-initial.json",
+  "change": "Hide Voice language captions while scrolled without changing row height."
 }

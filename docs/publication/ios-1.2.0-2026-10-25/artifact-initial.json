@@ -1,0 +1,29 @@
+{
+  "path": "dist/store/ios-1.2.0-75/OfflineTranslator.ipa",
+  "bytes": 67274388,
+  "sha256": "06444ba926fa07d35af2e28fce4b99c074bdab0576798e8df3c6dd28364fa846",
+  "bundles": [
+    {
+      "CFBundleIdentifier": "app.kattranslator",
+      "CFBundleShortVersionString": "1.2.0",
+      "CFBundleVersion": "75",
+      "UIDeviceFamily": [
+        1,
+        2
+      ],
+      "MinimumOSVersion": "18.0"
+    },
+    {
+      "CFBundleIdentifier": "app.kattranslator.downloads",
+      "CFBundleShortVersionString": "1.2.0",
+      "CFBundleVersion": "75",
+      "UIDeviceFamily": [
+        1,
+        2
+      ],
+      "MinimumOSVersion": "18.0"
+    }
+  ],
+  "fixtureMarkers": false,
+  "testBundles": false
+}

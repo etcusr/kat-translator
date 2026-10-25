@@ -3,9 +3,10 @@
   "version": "1.2.0",
   "build": "75",
   "status": "local-export-only",
-  "shippingBaseCommit": "156802f",
+  "shippingBaseCommit": "519e33b",
   "shippingChanges": [
-    "app and extension marketing version/build only; universal UI from base commit"
+    "app and extension marketing version/build only; universal UI from base commit",
+    "Voice captions hide when normalized scroll offset exceeds 1 point; retained layout height; Text/Mac unchanged."
   ],
   "checks": {
     "releaseArchive": "passed",
@@ -37,7 +38,14 @@
     "fixtureAbsentFromRelease": true,
     "priorStorePackageHashes": "unchanged",
     "unrelatedAndroidFiles": "unchanged",
-    "getTaskAllow": "false for exported app and extension"
+    "getTaskAllow": "false for exported app and extension",
+    "captionUIRegression": {
+      "unfoldedDuoCasesPassed": 2,
+      "shortAndLongResults": true,
+      "cardHeightStable": true,
+      "clippedCaptionBandPixelsBefore": 402,
+      "clippedCaptionBandPixelsAfter": 0
+    }
   },
   "harnessLimitations": [
     "First inner test assumed width > 800; app frame was 669 by 951 despite landscape screen image.",
@@ -51,7 +59,8 @@
     "model inference or live microphone test",
     "repeated Duo hinge transitions"
   ],
-  "localGallery": "dist/store/ios-1.2.0-75-preview-v2/index.html",
+  "localGallery": "dist/store/ios-1.2.0-75-preview-v3/index.html",
   "artifactManifest": "artifact.json",
-  "screenshotsManifest": "screenshot-manifest.json"
+  "screenshotsManifest": "screenshot-manifest.json",
+  "initialArtifactManifest": "artifact-initial.json"
 }

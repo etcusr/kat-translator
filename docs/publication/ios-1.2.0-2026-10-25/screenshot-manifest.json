@@ -302,8 +302,9 @@
       "path": "screenshots/Duo-inner/ru/01-voice.png",
       "width": 2006,
       "height": 2852,
-      "bytes": 587019,
-      "sha256": "6cec23ad565b6cef7be6cadccb17346b12b58c60cb1b54f347527531dec39c3c"
+      "bytes": 509940,
+      "sha256": "e76b1a28cdaf3bd2713891f15e082bd9cb8202bbb3f1055f870e297e07f0988c",
+      "note": "After caption visibility fix; automatic result reveal, no manual scroll before capture."
     },
     {
       "device": "Duo",
@@ -385,5 +386,6 @@
       "bytes": 235240,
       "sha256": "04bfdc4d4a38cfa60ba4c1682bcb6b1d5b70d31ff8974dafd7851fdc9fcf1f47"
     }
-  ]
+  ],
+  "note": "Duo inner Voice refreshed after caption fix; other scenes retained from initial capture."
 }

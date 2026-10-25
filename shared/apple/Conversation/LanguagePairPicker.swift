@@ -10,6 +10,7 @@ struct LanguagePairPicker: View {
     @State private var side: LanguageSide?
     var compact = false
     var showsDetails = true
+    var showsCaptions = true
     var singleLine = false
     var detectedSource: SpeechLanguage? = nil
     var body: some View {
@@ -32,7 +33,13 @@ struct LanguagePairPicker: View {
         let detected = automatic ? detectedSource : nil
         return Button { side = source ? .source : .target } label: {
             VStack(alignment: .leading, spacing: 4) {
-                if !singleLine { Text(source ? L10n.text("С языка") : L10n.text("На язык")).font(.caption).foregroundStyle(.secondary) }
+                if !singleLine {
+                    Text(source ? L10n.text("С языка") : L10n.text("На язык"))
+                        .font(.caption).foregroundStyle(.secondary)
+                        // Keep the label's space so scrolling never changes row height.
+                        .opacity(showsCaptions ? 1 : 0)
+                        .accessibilityHidden(!showsCaptions)
+                }
                 HStack(spacing: 6) {
                     if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
                     else if automatic { Image(systemName: "globe") }

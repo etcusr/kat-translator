@@ -4,6 +4,8 @@
 
 Prepared locally on 25 October 2026. No upload, App Store Connect edit, review replacement, website publication, push or physical-device installation is authorized by this preparation. Existing submitted iOS 1.1.0 (74) and macOS 1.1.0 (79) packages/reviews are retained.
 
+**Later local revision, same unsubmitted build:** Voice now hides From/To captions while scrolled and restores them at the top without resizing language cards. The original screenshot-only workaround below is superseded by the [interface fix and checks](../voice-caption-scroll-2026-10-25.md). `artifact.json` identifies the corrected export; `artifact-initial.json` preserves the first export.
+
 ## Scope
 
 The candidate includes universal iPhone/iPad app and extension targets, all interface orientations, and adaptive original/translation text columns from `156802f`. Marketing version is 1.2.0 and build number is 75, aligned between app and extension. The minimum remains iOS/iPadOS 18. Bundle identities, model/catalog hashes, model paths, settings and history logic are unchanged. Mac and Android sources are outside this release.
@@ -14,11 +16,11 @@ Seven iPad Pro 13 screens in EN/RU/ES/TR: Voice, Text, Languages, Settings, Mode
 
 Actual SwiftUI screens render prepared original/translation and ready-state controls in an isolated simulator source copy. No microphone, translation, speech synthesis or camera result is measured by these screenshots. This fixture is compile-time restricted to Simulator, is not the source of the Release archive and must not be distributed. The ordinary simulator app is restored afterward without uninstalling or deleting app data.
 
-Local gallery and originals: `dist/store/ios-1.2.0-75-preview-v2/index.html` and `screenshots/`. SHA-256 evidence is in `screenshot-manifest.json`. Existing iPhone screenshots remain in the 1.1.0 presentation package; they were not recaptured or uploaded in this task.
+Local gallery and originals: `dist/store/ios-1.2.0-75-preview-v3/index.html` and `screenshots/`. SHA-256 evidence is in `screenshot-manifest.json`. Existing iPhone screenshots remain in the 1.1.0 presentation package; they were not recaptured or uploaded in this task.
 
 Three additional Russian views show the manually unfolded Duo inner display: Voice, Text and Settings. XCTest exported 2006×2852 PNG rasters with orientation metadata (one pixel below the native dimensions); these are unmodified local previews, **not Store-ready inner-display assets**. The iPad and outer-display assets above keep their required dimensions.
 
-The clipped green text reported above the language names was the “From language” / “To language” labels at a partially scrolled position. A fresh launch reproduced it; scrolling the voice viewport to the top revealed the complete labels. The gallery uses that top position. Shipping scroll behavior was not changed. Raw before/after captures are retained locally in `duo-inner/portrait-captures`; the directory name reflects the XCTest coordinate orientation, not the displayed screenshot orientation. XCTest app-frame orientation did not match the screen image, so the two width/orientation assertions were discarded as invalid harness assumptions. No repeated hinge or orientation-transition acceptance is claimed.
+Initial capture diagnosis (before the follow-up fix): the clipped green text reported above the language names was the “From language” / “To language” labels at a partially scrolled position. A fresh launch reproduced it; scrolling the voice viewport to the top revealed the complete labels. The gallery uses that top position. Shipping scroll behavior was not changed. Raw before/after captures are retained locally in `duo-inner/portrait-captures`; the directory name reflects the XCTest coordinate orientation, not the displayed screenshot orientation. XCTest app-frame orientation did not match the screen image, so the two width/orientation assertions were discarded as invalid harness assumptions. No repeated hinge or orientation-transition acceptance is claimed.
 
 ## Validation and remaining acceptance
 

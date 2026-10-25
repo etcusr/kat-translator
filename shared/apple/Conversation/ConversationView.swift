@@ -47,6 +47,7 @@ struct ConversationView: View {
     @State private var voiceHeaderHeight: CGFloat = 220
     @State private var voiceReadingScroll = VoiceReadingScrollState()
     @State private var voiceScrollInteracting = false
+    @State private var voiceLanguageCaptionsHidden = false
     @State private var readingField: ReadingField?
     init(model: AppModel) {
         self.model = model; session = model.session; recorder = model.recorder; packages = model.packages; history = model.history
@@ -352,7 +353,7 @@ struct ConversationView: View {
                     #if os(macOS)
                     LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsDetails: false, detectedSource: input == .text ? textSource : nil).disabled(busy)
                     #else
-                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true).disabled(busy)
+                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden).disabled(busy)
                     #endif
                     if let issue = shownIssue {
                         if let shortcut = input == .voice ? model.voiceIssueShortcut : PackageShortcut.translation {
@@ -529,6 +530,12 @@ struct ConversationView: View {
                     }.frame(height: voiceShowsResults ? area.size.height : headerHeight)
                         .frame(maxHeight: .infinity, alignment: .top)
                         .accessibilityIdentifier("voice.reading")
+                        .onScrollGeometryChange(for: Bool.self) { geometry in
+                            geometry.contentOffset.y + geometry.contentInsets.top > 1
+                        } action: { _, scrolled in
+                            // Also covers programmatic reveal; manual-scrolling state alone misses it.
+                            voiceLanguageCaptionsHidden = scrolled
+                        }
                         .onScrollPhaseChange { _, phase in
                             voiceScrollInteracting = phase == .interacting || phase == .decelerating
                         }
