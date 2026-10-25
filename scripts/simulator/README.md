@@ -12,7 +12,7 @@ Use the project's configured Xcode and prepared native dependencies. Install the
 xcodebuild -downloadPlatform iOS -buildVersion 27.0 -architectureVariant arm64
 ```
 
-The runner requires the exact iPhone 17 Pro device profile. It selects the newest installed runtime advertising support for that profile (iOS 27.0 with the current Xcode). The iOS 27.1 runtime here supports only iPhone Duo; existing Duo devices/runtimes are retained and are not silently substituted.
+By default, the runner requires the exact iPhone 17 Pro device profile. It selects the newest installed runtime advertising support for that profile (iOS 27.0 with the current Xcode). The iOS 27.1 runtime here supports only iPhone Duo; existing Duo devices/runtimes are retained and are not silently substituted.
 
 The runtime download can be several gigabytes, with additional disk space needed for installation. `run.py` does not silently download a runtime or models. Native XCFrameworks must contain their iOS Simulator variants; a successful device build alone does not establish simulator support.
 
@@ -22,12 +22,23 @@ From the repository root:
 python3 scripts/simulator/run.py
 ```
 
-The command selects the newest installed iOS runtime supporting iPhone 17 Pro, boots its dedicated simulator, opens Simulator or Device Hub (depending on Xcode) and runs two XCTest cases:
+The command selects the newest installed iOS runtime supporting iPhone 17 Pro, boots its dedicated simulator, opens Simulator or Device Hub (depending on Xcode) and runs three XCTest cases:
 
 1. Settings categories, Quick setup opening/closing, model/recognition/OCR/download pages, voice-language search and a voice detail page. Category rows are tapped on their trailing side, outside the title.
 2. Voice/Text/Camera navigation, language-menu search, text retained across mode changes and a simulated Home/return, and opening/closing history.
+3. Russian Text/settings/language-picker layouts in both landscape orientations and portrait, retaining entered text and reachable controls.
 
 Tests use synthetic English text. Launch arguments select English and suppress automatic model loading and the first-launch wizard **for the simulator process**. Quick setup is still opened through Settings. No weights are downloaded and no recording or translation is started. This is UI coverage, not inference or first-install onboarding acceptance.
+
+## Device profiles
+
+```sh
+python3 scripts/simulator/run.py --device duo --headless
+python3 scripts/simulator/run.py --device ipad-mini --headless
+python3 scripts/simulator/run.py --device ipad13 --headless
+```
+
+Each profile creates/reuses a dedicated Kat simulator and selects a runtime that explicitly supports that device type. No runtime is downloaded automatically. Shut down the previous simulator before changing profiles. `--skip-build` may reuse a build only after the latest source was built. Model seeding remains restricted to the original iPhone 17 Pro profile.
 
 ## Repeated runs and results
 
@@ -39,7 +50,7 @@ python3 scripts/simulator/run.py --skip-build
 python3 scripts/simulator/run.py --headless
 ```
 
-The app build is in `.build/SimulatorDerivedData`. The generated, simulator-only test project is in `.build/KatSimulatorUITests`; each run has a timestamped directory under `runs/`, containing logs, `Navigation.xcresult`, a machine-readable result summary and exported screenshots. The command reports success only if both tests passed with no skips. Tests and results do not modify the checked-in Xcode projects or shipping app version.
+The app build is in `.build/SimulatorDerivedData`. The generated, simulator-only test project is in `.build/KatSimulatorUITests`; each run has a timestamped directory under `runs/`, containing logs, `Navigation.xcresult`, a machine-readable result summary and exported screenshots. The command reports success only if all three navigation tests passed with no skips. Tests and results do not modify the checked-in Xcode projects or shipping app version.
 
 For interactive use, select **Kat iPhone 17 Pro** in Simulator/Device Hub. For UI work on the owner's Mac, place Simulator on the built-in MacBook display; determine it from the current display layout rather than relying on a remembered display number. Do not overwrite system Accessibility permissions to work around an automation failure.
 
@@ -58,10 +69,10 @@ Simulator Whisper and Index use CPU because the current MTLSimDevice mapped-buff
 
 ## Limits
 
-The simulator uses the Mac's CPU, memory and graphics environment. Its timing, memory pressure and thermal behavior cannot be reported as iPhone measurements. Camera hardware is absent; entering/leaving the camera screen does not prove capture or OCR quality. Microphone routes, interruptions, phone background suspension, Live Activities and background download behavior still need physical-device acceptance. iPad, accessibility sizes and all locale layouts require additional explicit scenarios.
+The simulator uses the Mac's CPU, memory and graphics environment. Its timing, memory pressure and thermal behavior cannot be reported as iPhone measurements. Camera hardware is absent; entering/leaving the camera screen does not prove capture or OCR quality. Microphone routes, interruptions, phone background suspension, Live Activities and background download behavior still need physical-device acceptance. Device profiles cover iPhone 17 Pro, iPhone Duo, iPad mini and iPad Pro 13. Resizing/folding, accessibility sizes and all locale layouts need their own explicit scenarios; rotation is not a folding test.
 
 No App Store upload, device installation, model copying or cleanup is part of this command.
 
 ## Memory: one platform at a time
 
-Quit native Kat and its model workers before booting the iPhone simulator. The runner refuses to start while they are running. After simulator tests, shut down the dedicated simulator before running Mac Kat or hosted Mac tests. On the development Mac, concurrent native Kat and simulator use exhausted memory; do not overlap inference or large builds across platforms. Duo stays installed but shut down.
+Quit native Kat and its model workers before booting the iPhone simulator. The runner refuses to start while they are running. After simulator tests, shut down the dedicated simulator before running Mac Kat or hosted Mac tests. On the development Mac, concurrent native Kat and simulator use exhausted memory; do not overlap inference or large builds across platforms. Only one simulator may run at a time; the runner refuses to start if a different simulator is booted.

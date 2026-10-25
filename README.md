@@ -4,6 +4,8 @@
 
 Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
 
+Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md).
+
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.

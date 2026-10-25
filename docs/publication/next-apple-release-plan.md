@@ -14,6 +14,15 @@ Requested on 22 October 2026. **Website published; iOS and Mac submitted, both W
 
 **Remaining:** await Apple review for iOS74 and Mac79, then release manually when authorized. Both submissions are confirmed; no further upload is required. Android and native iPad captures are outside this release. Compatibility packaging is complete; older-OS runtime acceptance remains open.
 
+## Following iOS update: iPad and iPhone Duo
+
+Development support is tracked in the [25 October report](ios-device-support-2026-10-25.md); it is not in the current iOS74 review submission.
+
+- [ ] Verify physical-device memory, recording, camera, background downloads and window/fold transitions; do not use simulator performance as device evidence.
+- [ ] Prepare localized iPad Store screenshots and update device-support copy for the later candidate.
+- [ ] Increment the later iOS version/build, archive/export the universal app, verify app/extension families and in-place data retention, then upload only when authorized.
+
+
 ## 1. Freeze the release scope
 
 - [x] Review changes since the last published iOS and macOS versions separately. Include only features and fixes actually shipped on each platform; label experimental features honestly.

@@ -30,11 +30,17 @@ struct TextTranslationFields: View {
     var editorHeight: CGFloat = AppPlatform.editorHeight
     var timing: TranslationTiming?
     var submit: (() -> Void)? = nil
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var wideWindow = false
+    #endif
     private var layout: AnyLayout {
         #if os(macOS)
         return AnyLayout(HStackLayout(alignment: .top, spacing: 16))
         #else
-        return AnyLayout(VStackLayout(spacing: 16))
+        return wideWindow && !dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+            : AnyLayout(VStackLayout(spacing: 16))
         #endif
     }
     var body: some View {
@@ -49,6 +55,13 @@ struct TextTranslationFields: View {
                            editing: editing, clear: clearTarget, paused: paused, speed: speed, pauseResume: pauseResume, selectSpeed: selectSpeed, expand: expandTarget, editorHeight: editorHeight, timing: timing)
                 .id("text.result")
         }
+        #if os(iOS)
+        // Use the available window width, including iPad multitasking and Duo resizing.
+        // AnyLayout preserves editor identity/focus as the arrangement changes.
+        .onGeometryChange(for: Bool.self) { $0.size.width >= 840 } action: { wideWindow = $0 }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("text.panels")
+        #endif
     }
 }
 private struct TextFieldPanel: View {
@@ -169,6 +182,14 @@ private struct TextFieldPanel: View {
             #if os(macOS)
             .frame(minHeight: 36, alignment: .bottom)
             #endif
-        }.padding(14).background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 18))
+        }
+        #if os(iOS)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        #endif
+        .padding(14).background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 18))
+        #if os(iOS)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(editable == nil ? "text.target.panel" : "text.source.panel")
+        #endif
     }
 }

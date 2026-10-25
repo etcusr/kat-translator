@@ -2,6 +2,10 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+## Universal iOS layout
+
+The iOS app, download extension and test targets declare iPhone/iPad families (`1,2`), with all four orientations and no full-screen-only restriction. The same app bundle and model store serve iPhone, iPhone Duo and iPad. Text fields use their actual available width: at 840 points or more, original and translation sit side by side; narrower windows and accessibility text sizes retain a vertical layout. `AnyLayout` retains editor identity during these changes. No screen-model name is hard-coded into the shipping UI. Simulator profiles and acceptance limits are documented in the [runner guide](../scripts/simulator/README.md).
+
 **Simulator validation:** dedicated iPhone 17 Pro UI runner uses CPU ASR/translation, APFS model clones and no physical-device container. Native Kat must be closed before simulator startup; shut down the simulator before Mac tests. Publication captures are separate from device performance acceptance. [Workflow](../scripts/simulator/README.md).
 
 ## Microphone activity

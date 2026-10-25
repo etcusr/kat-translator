@@ -7,25 +7,25 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запись речи для распознавания непосредственно на iPhone. Голос не отправляется на сервер."
+            "value": "Запись речи для распознавания непосредственно на устройстве. Голос не отправляется на сервер."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record speech for recognition on your iPhone. Your voice is not sent to a server."
+            "value": "Record speech for recognition on your device. Your voice is not sent to a server."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grabar voz para reconocerla en su iPhone. Su voz no se envía a un servidor."
+            "value": "Grabar voz para reconocerla en su dispositivo. Su voz no se envía a un servidor."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konuşmayı iPhone üzerinde tanımak için kaydeder. Sesiniz sunucuya gönderilmez."
+            "value": "Konuşmayı cihazınızda tanımak için kaydeder. Sesiniz sunucuya gönderilmez."
           }
         }
       }
@@ -36,25 +36,25 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Камера для распознавания и перевода текста на iPhone. Изображения не отправляются на сервер."
+            "value": "Камера для распознавания и перевода текста на устройстве. Изображения не отправляются на сервер."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recognize and translate text using the camera on your iPhone. Images are not sent to a server."
+            "value": "Recognize and translate text using the camera on your device. Images are not sent to a server."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reconocer y traducir texto con la cámara del iPhone. Las imágenes no se envían a un servidor."
+            "value": "Reconocer y traducir texto con la cámara del dispositivo. Las imágenes no se envían a un servidor."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone kamerasıyla metin tanıma ve çeviri. Görüntüler sunucuya gönderilmez."
+            "value": "Cihaz kamerasıyla metin tanıma ve çeviri. Görüntüler sunucuya gönderilmez."
           }
         }
       }

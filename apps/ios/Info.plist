@@ -49,9 +49,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера для распознавания и перевода текста на iPhone. Изображения не отправляются на сервер.</string>
+	<string>Камера для распознавания и перевода текста на устройстве. Изображения не отправляются на сервер.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Запись речи для распознавания непосредственно на iPhone. Голос не отправляется на сервер.</string>
+	<string>Запись речи для распознавания непосредственно на устройстве. Голос не отправляется на сервер.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Сохранение выбранного снимка с переводом в Фото.</string>
 	<key>NSSupportsLiveActivities</key>
@@ -66,6 +66,7 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>

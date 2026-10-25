@@ -105,7 +105,7 @@ final class SettingsNavigationUITests: XCTestCase {
         board.clearContents(); board.setString("Russian", forType: .string)
         search.typeKey("v", modifierFlags: .command)
         #else
-        search.typeText("Russian")
+        search.typeText("Russian\n")
         #endif
         print("SETTINGS_SEARCH " + String(describing: search.value))
         tap("voices.language.ru", in: app)
@@ -157,7 +157,8 @@ final class SettingsNavigationUITests: XCTestCase {
         #if os(macOS)
         let button = app.buttons.matching(NSPredicate(format: "label IN %@", ["Назад", "Back"])).firstMatch
         #else
-        let button = app.navigationBars.buttons.matching(identifier: "BackButton").firstMatch
+        // Newer iOS layouts can put the native back button in a side toolbar.
+        let button = app.buttons.matching(identifier: "BackButton").firstMatch
         #endif
         XCTAssertTrue(button.waitForExistence(timeout: 5))
         click(button)
