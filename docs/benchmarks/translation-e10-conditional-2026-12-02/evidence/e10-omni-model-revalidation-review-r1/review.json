@@ -1,0 +1,89 @@
+{
+  "schema": "kat.omni.saved-r2-independent-review.v1",
+  "created_utc": "2026-12-02T15:44:58.018093+00:00",
+  "status": "PASS_scoped_technical_sidecar",
+  "r3_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-revalidation-r3/source-manifest.json",
+    "bytes": 2804,
+    "sha256": "f1ceaffffa26d95935968080dff853231b299ba52bf5b02fb9256010f1777a6b"
+  },
+  "r3_freeze": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-revalidation-r3/freeze.json",
+    "bytes": 557,
+    "sha256": "af26cee812c80ed20238164f5190175bcfe934958ff9bdf663c3776df7b2e5cf"
+  },
+  "r3_files_verified": [
+    "README.ru.md",
+    "author-review.json",
+    "candidate-validation.json",
+    "checks-original.py",
+    "checks_guard_only.py",
+    "extraction.json",
+    "generation_defaults.py",
+    "guard-only.diff",
+    "prepare_validation.py",
+    "source-evidence.json",
+    "test_validation.initial.py",
+    "test_validation.py",
+    "tests-attempt-r1.json",
+    "tests-attempt-r1.stderr.txt",
+    "tests-result.json",
+    "validate_saved.py"
+  ],
+  "original_runner": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/run_model.py",
+    "bytes": 37780,
+    "sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e"
+  },
+  "actual_r2_function_equivalence": [
+    "need",
+    "finite_number",
+    "contract",
+    "verify_report",
+    "verify_origins"
+  ],
+  "non_guard_AST_equivalence": [
+    "need",
+    "finite_number",
+    "contract",
+    "verify_report",
+    "verify_origins"
+  ],
+  "changed_guard_statements": 1,
+  "tests": {
+    "run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "negative_report_mutations": 23,
+    "details": "test_absent_and_null_config_use_source_defaults (test_validation.DefaultsTests.test_absent_and_null_config_use_source_defaults) ... ok\ntest_actual_kwargs_override_static_sampling (test_validation.DefaultsTests.test_actual_kwargs_override_static_sampling) ... ok\ntest_explicit_config_defaults_accepted (test_validation.DefaultsTests.test_explicit_config_defaults_accepted) ... ok\ntest_explicit_kwargs_have_last_priority (test_validation.DefaultsTests.test_explicit_kwargs_have_last_priority) ... ok\ntest_explicit_kwargs_null_does_not_inherit (test_validation.DefaultsTests.test_explicit_kwargs_null_does_not_inherit) ... ok\ntest_false_and_one_have_strict_types (test_validation.DefaultsTests.test_false_and_one_have_strict_types) ... ok\ntest_missing_captured_kwargs_rejected (test_validation.DefaultsTests.test_missing_captured_kwargs_rejected) ... ok\ntest_missing_source_defaults_rejected (test_validation.DefaultsTests.test_missing_source_defaults_rejected) ... ok\ntest_nondefault_beams_not_overridden_by_official_call (test_validation.DefaultsTests.test_nondefault_beams_not_overridden_by_official_call) ... ok\ntest_nondefault_config_is_not_silently_normalized (test_validation.DefaultsTests.test_nondefault_config_is_not_silently_normalized) ... ok\ntest_unexpected_capture_schema_rejected (test_validation.DefaultsTests.test_unexpected_capture_schema_rejected) ... ok\ntest_all_extracted_non_guard_checks_identical (test_validation.SavedReportTests.test_all_extracted_non_guard_checks_identical) ... ok\ntest_exact_input_binding_rejects_changed_hash (test_validation.SavedReportTests.test_exact_input_binding_rejects_changed_hash) ... ok\ntest_exact_saved_r2_all_other_checks_pass (test_validation.SavedReportTests.test_exact_saved_r2_all_other_checks_pass) ... ok\ntest_historical_generations_not_retroactively_hashed (test_validation.SavedReportTests.test_historical_generations_not_retroactively_hashed) ... ok\ntest_origin_verifier_passes_exact_capture_and_rejects_wrong_module (test_validation.SavedReportTests.test_origin_verifier_passes_exact_capture_and_rejects_wrong_module) ... ok\ntest_original_static_guard_still_rejects_saved_r2 (test_validation.SavedReportTests.test_original_static_guard_still_rejects_saved_r2) ... ok\ntest_retained_report_guards_reject_concrete_regressions (test_validation.SavedReportTests.test_retained_report_guards_reject_concrete_regressions) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.100s\n\nOK\n"
+  },
+  "actual_saved_validation": {
+    "calls": 8,
+    "unique_audio_inputs": 2,
+    "all_other_report_origin_checks_pass": true,
+    "static_outer_remains": "fail",
+    "ml_imports": [],
+    "new_inference_calls": 0,
+    "original_small_input_pins_unchanged": 20,
+    "r3_unchanged": true
+  },
+  "findings": [],
+  "reasoning": [
+    "Pinned GenerationConfig constructor initializes the three fields as None. Its update(defaults_only=True) fills only None; _prepare_generation_config merges model config, then global defaults1/1/False, then explicit kwargs.",
+    "Pinned official 2B audio path calls generate_one with256tokens and temperature0; generate_one has no beam/return/generation_config kwargs. Actual eight captured do_sample values are False. No beam override or new sampling assumption is introduced.",
+    "Actual source extraction matches r2 exactly for all five functions. Only the invalid static-null guard is replaced; dtype/device/tokens/EOS/nonempty/provenance/timing/memory/origin checks retain literal source logic.",
+    "Effective greedy is source-derived inference, not runtime GenerationConfig capture. Historical generation/utils and configuration file hashes were not separately captured; present file/RECORD checks are explicitly newer evidence.",
+    "Independent tests include absent/null/default/nondefault/kwargs priority/strict types and rejection of23 concrete report mutations; historical static guard still rejects exact r2."
+  ],
+  "limits": [
+    "No inference or runtime benchmark was repeated; no full weight rehash or new ML imports.",
+    "Semantic gate remains negative,4wrong-target translations on2unique synthetic audio; no functional32/app-baseline/integration/redistribution admission.",
+    "This technical sidecar does not rewrite the historical outer failure or prove all Omni/CUDA profiles."
+  ],
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-revalidation-review-r1/review.py",
+    "bytes": 6479,
+    "sha256": "3ab6b67b57d37d8dd3a5f0c7b679c1e3befd290f24a7477a7028354f939d679e"
+  }
+}

@@ -4,7 +4,14 @@ from pathlib import Path
 import subprocess, shutil, sys, os, runpy
 root=Path(__file__).resolve().parent.parent
 store_sandbox=os.environ.get('ENABLE_APP_SANDBOX') == 'YES'
-mac_profile=runpy.run_path(str(root/'scripts/mac-build-profile.py'))['profile'](os.environ.get('KAT_MAC_PROFILE','modern'), store=store_sandbox)
+profile_name=os.environ.get('KAT_MAC_PROFILE','modern')
+mac_profile=runpy.run_path(str(root/'scripts/mac-build-profile.py'))['profile'](profile_name, store=store_sandbox)
+# Fail before changing a build product when a frozen runtime is missing, stale, or mixed.
+index_checks=runpy.run_path(str(root/'scripts/prepare-index-mlx.py'))
+try:
+ index_checks['validate_prepared'](root/'Dependencies/build'/mac_profile['runtime'], profile_name, root)
+except (RuntimeError, OSError, ValueError, KeyError) as error:
+ raise RuntimeError('Prepare the verified '+profile_name+' Index runtime before bundling: '+str(error)) from error
 contents=Path(sys.argv[1]); fw=contents/'Frameworks';res=contents/'Resources'
 fw.mkdir(parents=True,exist_ok=True);res.mkdir(parents=True,exist_ok=True)
 # Mac App Store build (sandboxed): ship no TLS/crypto libraries. Downloads use URLSession,
@@ -40,7 +47,7 @@ if store_sandbox:
   if (fw/stale).exists(): (fw/stale).unlink()
 copytree(root/'Dependencies/build/wayu/WayuPython',res/'WayuPython')
 index_source=root/'Dependencies/build'/mac_profile['runtime']/'IndexPython'
-if not index_source.is_dir(): raise RuntimeError('Prepare Index runtime: python3 scripts/prepare-index-mlx.py')
+if not index_source.is_dir(): raise RuntimeError('Prepare verified Index runtime inputs: see docs/macos/README.md#verified-index-runtime-inputs')
 copytree(index_source,res/'IndexPython')
 if store_sandbox:
  # SwiftPM resource bundles carry no executable but arrive development-signed; export does

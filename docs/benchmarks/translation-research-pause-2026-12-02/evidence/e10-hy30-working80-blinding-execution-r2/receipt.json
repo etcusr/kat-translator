@@ -1,0 +1,80 @@
+{
+  "schema": "kat.hy30.working80-mask-retry.v1",
+  "host_id": "m1-max",
+  "status": "completed",
+  "argv": [
+    "/usr/bin/python3",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-schema-r2/blind_finalist.py",
+    "--phase",
+    "working80",
+    "--plan",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+    "--plan-sha256",
+    "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03",
+    "--source-manifest-sha256",
+    "25e2523900a7e74345bdb4439139feb492334ffb06b77d5f95d5d81cc373b716",
+    "--output",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-blind-r2",
+    "--execute-after-completion"
+  ],
+  "cwd": "<REPO>",
+  "input_pins": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-schema-r2/blind_finalist.py",
+      "bytes": 22355,
+      "sha256": "4f0c9da1ccb5499ab63fb1f06777f0e0a8c9ecded0d22c0090695b2ac02e2b31"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-schema-r2/source-manifest.json",
+      "bytes": 2538,
+      "sha256": "25e2523900a7e74345bdb4439139feb492334ffb06b77d5f95d5d81cc373b716"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+      "bytes": 14779,
+      "sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/freeze-manifest.json",
+      "bytes": 2520,
+      "sha256": "6969dce5aecf6535913cafeb43e2e76a8e5d94aded9aac9ca10cdfb5f692be5d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+      "bytes": 552879,
+      "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258"
+    }
+  ],
+  "started": "2026-12-02T04:09:42.222257-08:00",
+  "root_approved_diff_sha256": "fe8a0da65b88400a699f42294b3343fbe3b62edc28dfe7ec1dd1e4acba8289a7",
+  "root_approval": "Explicit source diff approval and one retry authorization before execution",
+  "analyzer_rerun": false,
+  "analysis_contents_read": false,
+  "final100_new20_opened": false,
+  "model_runtime_generation": false,
+  "private_mapping_or_timing_displayed": false,
+  "exit_code": 0,
+  "public_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-blind-r2/packet-manifest.json",
+    "bytes": 1522,
+    "sha256": "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a"
+  },
+  "finished": "2026-12-02T04:09:42.410782-08:00",
+  "driver": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r2/run_mask_retry.py",
+    "bytes": 3489,
+    "sha256": "37dcc5b4f4382c6c3f8b4c494adf54806f5c3b6fa41bdbabdc3faef8a95fb976"
+  },
+  "stdout": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r2/stdout.log",
+    "bytes": 888,
+    "sha256": "371cf35f6bc7b4dfbb4d3ad387d5ed676312e517066eac497fb0018f599cd7a5"
+  },
+  "stderr": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r2/stderr.private.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

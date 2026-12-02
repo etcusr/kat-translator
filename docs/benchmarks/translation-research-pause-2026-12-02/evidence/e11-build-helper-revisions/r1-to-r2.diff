@@ -1,0 +1,21 @@
+--- root-build-r1
++++ root-build-r2
+@@ -9,7 +9,7 @@
+ config=json.loads(preparation.read_text())
+ host=Path(config["host_root"])
+ assert host==preparation.parent and host.name.startswith("KatMLXAcceptance-E11-")
+-assert config["variant"] in ("b0-reconstruction","bn-reconstruction","selected")
++assert config["variant"] in ("b0-reconstruction","bn-reconstruction","selected-combination")
+ assert config["runtime_input_verified"] is True
+ argv=config["build_argv"]
+ assert argv[0]=="xcodebuild" and "build-for-testing" in argv and "-jobs" in argv and argv[argv.index("-jobs")+1]=="4"
+@@ -31,7 +31,8 @@
+          "preparation":{"path":str(preparation),"bytes":preparation.stat().st_size,"sha256":sha(preparation)},
+          "argv":argv,"command_environment":config["command_environment"],"cwd":str(source),
+          "started":datetime.datetime.now().astimezone().isoformat(),
+-         "scope":"Compile/link/build-for-testing only, no test execution, model inference, installation or publication"}
++         "scope":"Compile/link/build-for-testing only, no test execution, model inference, installation or publication",
++         "operation_helper":{"path":str(Path(__file__).resolve()),"sha256":sha(Path(__file__))}}
+ def save(): (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+ save()
+ try:

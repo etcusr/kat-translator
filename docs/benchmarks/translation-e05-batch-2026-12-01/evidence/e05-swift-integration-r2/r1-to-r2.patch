@@ -1,0 +1,46 @@
+--- r1/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift
++++ r2/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift
+@@ -1572,20 +1572,39 @@
+     }
+ 
+     func testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar() async {
+-        for model in [TranslationModel.opusBig, .opusDirections] {
++        let profiles: [(TranslationModel, SpeechLanguage)] = [(.opusBig, .english), (.opusDirections, .german)]
++        for (model, target) in profiles {
+             let calls = Calls(); let mt = TestMT(calls)
+             let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+             let opus = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: model)
+             await pipeline.prepare(opus, memorySaving: false, resultMode: .text)
+-            await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: .english,
++            XCTAssertTrue(pipeline.isReady)
++            XCTAssertNil(pipeline.error)
++            if !model.supports(source: .russian, target: target) {
++                // SwiftPM has no app direction catalog. Keep the real availability guard enabled;
++                // the fresh Mac app test supplies that catalog and exercises native RU↔DE.
++                XCTAssertEqual(model, .opusDirections)
++                XCTAssertTrue(OpusDirectionRoutes.all.isEmpty, "A populated app catalog must support the RU-DE fixture")
++                await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
++                    speakResult: false, inputMode: "text", thermal: "nominal")
++                XCTAssertEqual(pipeline.error, PipelineError.modelLanguageUnavailable.localizedDescription)
++                let ready = await mt.readyInputs, scalar = await mt.translatedInputs
++                XCTAssertTrue(ready.isEmpty); XCTAssertTrue(scalar.isEmpty)
++                await pipeline.unload()
++                continue
++            }
++            await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
+                 speakResult: false, inputMode: "text", thermal: "nominal")
++            XCTAssertNil(pipeline.error)
+             let textCalls = await mt.readyInputs
+             XCTAssertEqual(textCalls, [["Первое предложение. Второе предложение."]])
+             XCTAssertEqual(pipeline.fields(for: .text).translatedText, TestMT.result.text)
+-            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
++            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: target,
+                 speakResult: false, inputMode: "audio-file", thermal: "nominal")
+-            await pipeline.run(audio: nil, text: "Быстрая реплика.", source: .russian, target: .english,
++            XCTAssertNil(pipeline.error)
++            await pipeline.run(audio: nil, text: "Быстрая реплика.", source: .russian, target: target,
+                 speakResult: false, inputMode: "quick", thermal: "nominal", resultMode: .quick)
++            XCTAssertNil(pipeline.error)
+             let afterVoiceAndQuick = await mt.readyInputs
+             XCTAssertEqual(afterVoiceAndQuick, textCalls, "Voice/audio import/Quick must never collect ready batches")
+             let inputs = await mt.translatedInputs

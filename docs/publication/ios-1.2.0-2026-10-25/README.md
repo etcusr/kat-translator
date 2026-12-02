@@ -1,8 +1,10 @@
-# iOS 1.2.0 (75) — local iPad and Duo candidate
+# iOS 1.2.0 (75) — iPad and Duo candidate
 
 **English** | [Русский](README.ru.md)
 
-**Upload, 25 October:** iOS **1.2.0 (75)** with the Voice caption fix was uploaded successfully at **04:05 MSK**. App Store Connect shows **Processing**; no new review was submitted and no metadata or screenshots were changed. The previous iOS 1.1.0 is now **Ready for Distribution**; macOS 1.1.0 remains **Waiting for Review**. Neither status was changed by this upload. [Upload record](../ios-1.2.0-upload-2026-10-25.md).
+**App Review, 25 October at 04:31 MSK:** iOS **1.2.0 (75)** is submitted and **Waiting for Review**. The version contains 28 iPad screenshots and release notes in EN/RU/ES/TR; existing iPhone assets and metadata are retained. Manual release remains selected. macOS was not changed. [Submission record](../ios-1.2.0-review-2026-10-25.md).
+
+**Earlier upload, before submission above:** iOS **1.2.0 (75)** with the Voice caption fix was uploaded successfully at **04:05 MSK**. App Store Connect shows **Processing**; no new review was submitted and no metadata or screenshots were changed. The previous iOS 1.1.0 is now **Ready for Distribution**; macOS 1.1.0 remains **Waiting for Review**. Neither status was changed by this upload. [Upload record](../ios-1.2.0-upload-2026-10-25.md).
 
 Initial preparation, before the separately authorized upload above, on 25 October 2026. No upload, App Store Connect edit, review replacement, website publication, push or physical-device installation is authorized by this preparation. Existing submitted iOS 1.1.0 (74) and macOS 1.1.0 (79) packages/reviews are retained.
 
@@ -30,4 +32,8 @@ Build/export and capture results are recorded in `release.json`. Raw local evide
 
 The preceding [device-support checks](../ios-device-support-2026-10-25.md) exercise navigation and rotations, with limits explicitly recorded there. Screenshot tests are presentation checks. Simulator timing is not iPhone/iPad performance. Repeated Duo folding/window transitions, physical iPad memory/thermal behavior, camera/microphone and background transfers still need hardware acceptance. No new in-place device upgrade was performed, and no model/history preservation claim is inferred from archive success.
 
-Localized short release notes are in `whats-new/`. Names, subtitles, keywords and descriptions already submitted for 1.1.0 are not changed. Before a later submission, review the gallery, complete relevant hardware acceptance, carry forward approved metadata and select this candidate only after separate authorization. Keep the current reviews untouched.
+Localized short release notes are in `whats-new/`. Names, subtitles, keywords and descriptions already submitted for 1.1.0 are not changed. The separately authorized submission is recorded above; remaining hardware acceptance limitations still apply. macOS remains unchanged.
+
+## Duo Store correction
+
+The follow-up task adds 31 Duo Store assets: seven outer-display screenshots per EN/RU/ES/TR and three Russian unfolded views. The inner images are orientation-normalized and padded by one black pixel to the required dimensions; every original RGB pixel is preserved. See the [correction report](../ios-duo-store-2026-10-25.md) and [Store asset manifest](duo-store-manifest.json). The original preview files and their historical manifest remain unchanged.

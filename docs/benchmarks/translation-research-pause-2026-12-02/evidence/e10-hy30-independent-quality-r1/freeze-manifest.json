@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "FROZEN_BEFORE_UNMASKING",
+  "frozen_at_utc": "2026-12-02T10:45:26Z",
+  "reviewer": "/root/ct2_continue",
+  "host_id": "m1-max",
+  "case_count": 40,
+  "distinct_answer_count": 135,
+  "source_public_sha_recheck": "PASS six permitted files only",
+  "public_packet_manifest_sha256": "e02d93441591226222791a7c6498da410e77d414536048ca5a0d68944dea7ad9",
+  "current_mapping_key_audit_timing_raw_parent_review_read": false,
+  "files": [
+    {
+      "path": "review.json",
+      "bytes": 267425,
+      "sha256": "30e23230315801e17b0900c91099ce05081487484cff5116b9844ad4633b70c7"
+    },
+    {
+      "path": "coverage-audit.json",
+      "bytes": 5693,
+      "sha256": "95e296270b4982fa8295a9e7df792ea1e3de3fbb4fa14e4d916a651495400f79"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4484,
+      "sha256": "ccf21669fb728dbf5bb3ee20dded97a88b97e1aa714914bfe850214693aa47ec"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 7946,
+      "sha256": "ffdaf98fc287226fa0cb7a8a434941b344dcb3c7fe8c0aa17bf4de418815d901"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "review-progress.json",
+      "reason": "Preserved incomplete working draft from before stress/warm review; not a final assessment or publication input."
+    }
+  ],
+  "no_model_or_runtime_execution": true,
+  "edit_policy": "Final listed files are immutable. Any later correction must be a separate version with a reason; this freeze is retained."
+}

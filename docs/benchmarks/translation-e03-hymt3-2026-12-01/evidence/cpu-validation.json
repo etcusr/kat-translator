@@ -1,0 +1,12 @@
+[
+  {
+    "suite": "test_hy_translation_profile.py",
+    "exit_code": 0,
+    "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.021s\n\nOK\n"
+  },
+  {
+    "suite": "test_translation_bench_harness.py",
+    "exit_code": 0,
+    "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.146s\n\nOK\n"
+  }
+]

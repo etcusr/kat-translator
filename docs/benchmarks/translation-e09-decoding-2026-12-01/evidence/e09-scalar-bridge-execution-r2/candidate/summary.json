@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "variant": "candidate",
+  "actual_pid": 32096,
+  "started_unix": 1796202585.8288379,
+  "finished_unix": 1796202621.524298,
+  "prepared": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "bytes": 16312,
+    "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+  },
+  "before_verification": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/before/verified.json",
+    "bytes": 8042,
+    "sha256": "e431205cd39b0c32460761fda5765705546c20fbbe5b2a6ae33b9457e233e30a"
+  },
+  "raw": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate/requests.jsonl",
+    "bytes": 265411,
+    "sha256": "c38c077de46fa7a78038d4acca83f1ae68f86944994da7a375700e4d45b5a07c"
+  },
+  "confirmation_requests": 100,
+  "routing_requests": 6,
+  "lifecycle_requests": 4,
+  "total_scalar_run_requests": 110,
+  "additional_count_calls": 110,
+  "scope": "Functional source bridge only; scalar RU/EN candidate3, other scalar5, ready5 unchanged; no speed/app/Voice/UK-BE quality adoption."
+}

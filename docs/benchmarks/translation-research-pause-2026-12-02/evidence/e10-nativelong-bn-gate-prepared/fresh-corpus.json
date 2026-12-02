@@ -1,0 +1,124 @@
+{
+  "origin": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-fresh-documents.json",
+  "origin_sha256": "6f756ef814404707c45c9c0914d96944e5d238c59bfececf04a221d8522ebb6a",
+  "cases": [
+    {
+      "id": "e10-new-ru-commissioning",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "title": "Передача водяного стенда между сменами",
+      "blocks": [
+        "Передача стенда W-47",
+        "В понедельник инженер Вера приняла стенд W-47 после замены измерительного шкафа. Сам водяной контур не переделывали: насос, фильтр и теплообменник остались прежними. Новый шкаф только собирает показания приборов и передаёт их в журнал. В акте передачи нужно отдельно перечислить заменённые компоненты и оборудование, которое продолжает работать без изменений. Назвать весь стенд новым было бы неверно.",
+        "До начала измерений Вера попросила техника Илью проверить маркировку двух датчиков. Датчик П-1 установлен перед фильтром, а П-2 — после него. В прошлой версии схемы эти обозначения были переставлены местами, хотя провода подключили правильно. Илья исправил подписи на бумажной схеме и оставил электрические соединения нетронутыми. Она проверила исправленную схему и подписала только этот лист, а не окончательный акт приёмки.",
+        "Во время первой серии насос работал с постоянной скоростью. Расход воды составлял 16 литров в минуту; потребляемая насосом мощность колебалась от 210 до 218 ватт. В отчёте эти величины должны находиться в разных столбцах. Изменение мощности нельзя автоматически называть изменением расхода. Установка отдельного счётчика электроэнергии запланирована позже, поэтому показания за всю смену пока не складывали в расход энергии.",
+        "Через двадцать минут давление перед фильтром выросло, а давление после него почти не изменилось. Разность давлений стала больше. Илья предложил немедленно заменить насос, но Вера попросила сначала осмотреть фильтр. После остановки стенда они нашли в нём остатки упаковочного материала. Насос оказался исправным. Фильтрующий элемент очистили, а не заменили новым; это различие нужно сохранить в списке выполненных работ.",
+        "Повторную серию начали после перерыва в 35 минут. В журнале перерыв оставили пустым интервалом с пояснением. Нулевые значения давления и расхода туда не вписывали, поскольку приборы в это время были отключены и измерений не было. Оператор следующей смены должен видеть отсутствие данных, а не считать, что измеренное давление всё это время равнялось нулю.",
+        "После очистки фильтра расход вернулся к 16 литрам в минуту, а разность давлений снизилась. Вторая серия продолжалась 50 минут. Средняя температура воды на выходе составляла 24,8 градуса, но одно показание достигло 31,2. Контрольный термометр такого скачка не подтвердил. Вера пометила одиночное показание как требующее проверки и не исключила его из исходного файла. В итоговое среднее оно не вошло по заранее установленному правилу проверки датчиков.",
+        "Заказчик попросил подтвердить, что фильтр теперь не придётся обслуживать в течение года. Вера отказалась делать такой вывод из двух коротких серий. В письме она описала только наблюдения и попросила сведения о составе воды в реальной установке. Результат лабораторного испытания не должен превратиться при переводе в обещание срока службы. Предварительный график обслуживания останется предварительным до получения этих сведений.",
+        "В конце смены Илья передал Вере два файла: исходные показания и таблицу с отмеченными исключениями. Она сохранила оба в папке испытания. Редактировать исходный файл вместо таблицы исключений нельзя, иначе следующий инженер не сможет воспроизвести расчёт. Для электронной переписки подготовили копию таблицы, но оригиналы остались на локальном диске. Отправка копии не означает переноса или удаления оригиналов.",
+        "На вторник запланировали проверку сигнализации, а на среду — окончательное оформление акта. Если запасной разъём не поступит к полудню вторника, проверку перенесут на четверг, и акт подпишут после неё. Менять местами проверку и подписание нельзя. Заказчик согласовал перенос даты, но не разрешил принимать стенд с непроверенной сигнализацией. Это согласование не касается уже выполненной проверки маркировки датчиков.",
+        "Перед уходом Вера попросила следующую смену сохранить насос выключенным до осмотра кабеля сигнализации. Водяной контур при этом должен оставаться заполненным. Речь идёт о состоянии стенда между испытаниями, а не о процедуре ремонта любого насоса. Следующая смена должна подтвердить получение этой записи. Последнее указание: в окончательном отчёте сохранить сведения о пустом интервале и не выдавать перенесённую проверку за выполненную."
+      ],
+      "checks": [
+        "Cabinet replaced; pump/filter/heat exchanger not replaced as a system",
+        "P-1 before filter / P-2 after; fix labels without rewiring; Vera signs only the corrected sheet",
+        "16 L/min differs from 210–218 W; energy was not yet totalled",
+        "Cleaned filter after debris, healthy pump retained; 35-minute absence of readings is not measured zero",
+        "31.2 spike unconfirmed, retained in raw data but excluded by a preset rule; no year-long warranty inferred",
+        "Preserve both raw and exclusions files, copies do not move originals",
+        "Signal test precedes final acceptance; Tuesday noon deadline, Thursday fallback; not a completed test",
+        "Final instruction and filled circuit/off pump state retained"
+      ],
+      "cohort": "new-e10-document-screen"
+    },
+    {
+      "id": "e10-new-en-archive",
+      "source": "en",
+      "target": "ru",
+      "layout": "text",
+      "title": "Archive relocation and responsibility chain",
+      "blocks": [
+        "Archive move: the north room",
+        "The municipal archive plans to move its photograph collection into the north room while the south room is repaired. The move concerns storage boxes and their location records. It does not transfer ownership of the photographs to the building contractor. The curator, Maya, remains responsible for access to the collection. The contractor is responsible for repairing the room and must arrange any visit through her.",
+        "Each box has a permanent collection number and a temporary shelf label. The collection number stays with the box wherever it is stored. The shelf label identifies its current position and may change during the move. Some labels contain the same digits by coincidence, so staff must not assume that one identifier can replace the other. The revised catalogue has separate fields for both.",
+        "Maya asked Daniel to photograph the old shelves before moving anything. He made the photographs, then gave her a printed list of the boxes. She marked four boxes for inspection because their lids were loose. This did not mean that all photographs inside those boxes were damaged. The list records a concern about packaging; the condition of individual photographs is recorded separately after inspection.",
+        "The first trolley carried twelve boxes. The second was scheduled to carry another twelve, but two were removed from it when a wheel began to stick. Those two boxes stayed in the south room under supervision. Ten boxes reached the north room on the second trip. A note that says twenty-four boxes arrived would therefore be wrong: twenty-two arrived, and two remained at their original location.",
+        "Daniel reported the problem to Leila, the facilities coordinator. She asked him to put the empty trolley aside and attach a warning tag. He was not asked to open or repair the wheel assembly. The contractor later replaced the trolley with a different one. Neither the warning tag nor the replacement trolley should be described as a repair to the photograph collection.",
+        "Humidity is recorded in both rooms every ten minutes. Before the move, the north room was at 43 percent and the south room at 48 percent. These were readings from different rooms, not two successive readings from one sensor. They do not prove that the humidity fell by five percentage points during transport. To assess a change over time, the report must compare readings from the same room and instrument.",
+        "The monitoring system lost its network connection for forty minutes. Its local recorder continued to store readings, so the gap on the central screen was not a gap in the underlying measurements. When the connection returned, staff imported the stored readings once. They must not import them again merely because the screen still shows an old warning. The warning can remain visible until the monitoring log has been reviewed.",
+        "During that review, Maya found that one box appeared twice in the movement list. Daniel had entered it manually and then imported the same entry from the scanner. There was still only one physical box. Deleting the duplicate catalogue entry must not delete either the collection record or the photograph files. The correction will retain a note explaining why the duplicate was removed.",
+        "The four boxes with loose lids were inspected before being placed on the new shelves. Three needed new outer covers, while the fourth needed only its existing cover secured. The covers are protective packaging, not replacements for the original photographic mounts. No photograph was discarded. The report should distinguish a replaced cover from a repaired mount and should not call either of them a new photograph.",
+        "Public appointments will resume on Thursday if the location check is complete by Wednesday afternoon. If the check is unfinished, appointments move to the following Monday. This change affects supervised visits only. Staff may continue cataloguing in the north room, but they must not lend items to visitors before the curator approves access. Approval to enter the room is not approval to remove material from it.",
+        "The contractor asked for copies of two plans showing the room layout. Maya supplied the plans after removing collection numbers from the copies. The original plans in the archive retained those numbers. This was a change to the shared copies, not a renumbering of the boxes. Later readers must still be able to connect the original shelf photographs, the permanent collection numbers and the corrected movement list.",
+        "At the end of the move, Daniel will count the physical boxes with Leila. Maya will check their location records independently. If the two checks disagree, the team will first resolve the discrepancy and only then sign the completion record. A signature must not be used to hide an unresolved mismatch. The two boxes left behind after the trolley problem must be included explicitly in the final check.",
+        "The south room can be handed to the contractor only after all collection material has been moved out and the curator has confirmed that no box remains. The planned repair date is not evidence that this confirmation has already happened. Keep the final instruction in the translated report: record where the two delayed boxes ultimately went, and do not describe the collection move as complete until that record has been verified."
+      ],
+      "checks": [
+        "Collection ownership remains unchanged; Maya controls access, contractor repairs room",
+        "Permanent collection IDs differ from temporary shelf locations",
+        "Loose lids are not proof that all contained photos are damaged",
+        "First12 plus second10 equals22 arrived, two stayed; final check includes those two",
+        "Room humidity43/48 is spatial comparison, not temporal five-point drop",
+        "Forty-minute network gap retains local readings; import once, no invented missing data",
+        "Duplicate movement record does not imply duplicate box or authorize deleting photo files",
+        "Three replaced covers vs one secured cover; no discarded photo or replaced mount claimed",
+        "Thursday conditional on Wednesday check, otherwise Monday; room access differs from loans",
+        "Shared copies omit IDs while original plans retain them; completion follows resolved counts and verified delayed boxes"
+      ],
+      "cohort": "new-e10-document-screen"
+    },
+    {
+      "id": "e10-new-ru-ocr-courier",
+      "source": "ru",
+      "target": "en",
+      "layout": "ocr",
+      "title": "Распознанные блоки накладной и пояснения",
+      "blocks": [
+        "Поставка С-218\nПояснение к акту, страница 1",
+        "Получатель — мастерская «Север». Отправитель — склад «Юг».\nПеревозчик доставляет груз, но не становится получателем товара.\nОсновная партия: 36 направляющих. Дополнительная партия: 8 крепёжных наборов.\nНомер С-218 обозначает всю поставку; номер С-218/2 относится только ко второй машине.",
+        "Первая машина прибыла в 09:20 и привезла 20 направляющих. Вторую ожидали к 11:00, но она прибыла в 12:35 с оставшимися 16 направляющими и всеми крепёжными наборами. Эти времена обозначают прибытие машин, а не начало и конец разгрузки. Водитель второй машины передал документы кладовщице Оксане. Она попросила его дождаться проверки числа мест.",
+        "На двух упаковках обнаружены следы влаги. До осмотра их отделили от остальных. Самих направляющих внутри этих упаковок шесть; нельзя записывать «повреждены две направляющие» только по числу упаковок. Осмотр показал, что одна из шести деталей имеет повреждение поверхности. Остальные пять допущены к работе. Повреждённую деталь вернут после оформления отдельного документа.",
+        "Пояснение к акту, страница 2\nОплаченные восемь крепёжных наборов получены полностью. Возврат одной направляющей не меняет это количество и не отменяет оплату наборов. Поставщик обещал заменить возвращаемую деталь, но обещание не считается фактической поставкой замены. В акте оставить 35 годных направляющих и одну подлежащую возврату.",
+        "Оксана передала копию акта начальнику мастерской Роману. Он подтвердил число годных деталей, но не подписал за перевозчика. Для подписи перевозчика предназначена отдельная строка. Если водитель уже уехал, эту строку нужно оставить неподписанной и связаться с диспетчером. Нельзя переносить подпись Романа в обе строки.",
+        "Последнее указание.\nЗамену ожидают до 18 мая включительно. При задержке монтаж перенесут, а не проведут с повреждённой направляющей.\nСохраните обе страницы пояснения вместе. Копия второй страницы без первой не подтверждает, кто был отправителем и получателем."
+      ],
+      "checks": [
+        "Sender south, recipient north workshop, carrier remains carrier",
+        "20+16=36 guides and eight full kits; arrival times distinct from unloading times",
+        "Two damp packages contain six guides; one damaged, five usable, final35+1",
+        "Replacement promise is not a delivered replacement and does not cancel paid kits",
+        "Oksana hands a copy to Roman; his signature does not substitute for carrier",
+        "Keep both pages, final inclusiveMay18 deadline and delay installation retained"
+      ],
+      "cohort": "new-e10-document-screen"
+    },
+    {
+      "id": "e10-new-en-ocr-exhibit",
+      "source": "en",
+      "target": "ru",
+      "layout": "ocr",
+      "title": "Recognized exhibition panels with distant referents",
+      "blocks": [
+        "Exhibition loan — working notes\nPanel A: the original and the replica",
+        "The brass compass marked L-62 is the original instrument. The plastic compass displayed beside it is a replica made for visitors to handle. In these notes, the word instrument refers to the original unless the replica is named explicitly. Cleaning instructions for the replica must not be applied to the original.",
+        "Panel B: custody\nThe lending museum still owns the original. The receiving museum is responsible for its care during the exhibition. The transport company carries the sealed crate between them and does not become an owner. Irene signs the receiving record for the museum; her colleague Sam checks the crate number.",
+        "Panel C: arrival\nThe crate arrived on 6 September at 14:40. The exhibition opened on 8 September at 10:00. These events should remain separate in the report. Sam found a scratch on the outside of the crate and photographed it before opening. The photograph does not establish that the instrument inside was scratched.",
+        "Panel D: inspection\nIrene inspected the original and found no new damage. She asked Sam to keep the photograph with the transport record. He placed a copy in the exhibition folder. The original image file remained in the transport archive. Keeping a copy in a second folder did not move the original or create a second damage report.",
+        "Panel E: visitor activity\nOnly the replica may be removed from its stand during the handling session. It can be wiped with the supplied cloth after each group. The original remains behind glass. A note that says 'wipe it after each group' refers to the replica in this activity, not to the original mentioned on the first panel.",
+        "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+      ],
+      "checks": [
+        "Original brass L-62 differs from plastic handled replica",
+        "Ownership lender, care receiving museum, carrier neither owner",
+        "September6 14:40 arrival separate September8 10:00 opening",
+        "Scratch on crate not damage to instrument; original found no new damage",
+        "Copy photo in second folder retains original and does not duplicate damage report",
+        "Wipe/remove only replica; both museums receive condition record before original return",
+        "October30 booking conditional on noon previous-day check; later collection does not waive check"
+      ],
+      "cohort": "new-e10-document-screen"
+    }
+  ]
+}

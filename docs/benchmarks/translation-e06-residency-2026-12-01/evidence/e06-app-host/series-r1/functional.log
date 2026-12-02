@@ -1,0 +1,28 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional.xctestrun -destination platform=macOS,arch=arm64 -parallel-testing-enabled NO -jobs 4 -resultBundlePath <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult
+
+Writing result bundle at path:
+	<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:<MAC_DEVICE_ID>, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:<MAC_DEVICE_ID>, name:My Mac }
+{ platform:macOS, arch:arm64, variant:DriverKit, id:<MAC_DEVICE_ID>, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:<MAC_DEVICE_ID>, name:My Mac }
+
+
+*** If you believe this error represents a bug, please attach the result bundle at <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult
+
+2026-12-01 21:07:47.040 xcodebuild[7580:6967489] [MT] IDETestOperationsObserverDebug: 331.888 elapsed -- Testing started completed.
+2026-12-01 21:07:47.040 xcodebuild[7580:6967489] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-01 21:07:47.040 xcodebuild[7580:6967489] [MT] IDETestOperationsObserverDebug: 331.888 sec, +331.888 sec -- end
+
+Test session results, code coverage, and logs:
+	<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult
+
+Testing failed:
+	Kat translator (7584) encountered an error (The test runner hung before establishing connection.)
+
+** TEST EXECUTE FAILED **
+
+Testing started

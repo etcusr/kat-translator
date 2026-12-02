@@ -1,0 +1,88 @@
+{
+  "schema": "kat.omni.saved-r2-scoped-acceptance.v1",
+  "created_utc": "2026-12-02T16:01:58.051125+00:00",
+  "host_id": "m1-max",
+  "decision": "accepted_scoped_technical_sidecar",
+  "accepted_scope": "Pure saved-data technical validation: source-derived generation defaults plus captured kwargs repair only the static-null guard on exact r2 evidence. No model promotion.",
+  "historical_outer_status": "fail",
+  "historical_outer_failure": "Unexpected generation configuration",
+  "frozen_r3_status_preserved": "technical_pass_pending_independent_review",
+  "independent_review_status": "PASS_scoped_technical_sidecar",
+  "semantic_decision": "stop_current_MPS_profile_after_technical_revalidation",
+  "semantic_counts": {
+    "unique_audio_inputs": 2,
+    "repeat_count": 2,
+    "ASR_pass_calls": 4,
+    "wrong_target_translation_calls": 4
+  },
+  "technical_counts": {
+    "calls": 8,
+    "unique_audio_inputs": 2,
+    "all_other_report_origin_checks_pass": true,
+    "static_outer_remains": "fail",
+    "ml_imports": [],
+    "new_inference_calls": 0,
+    "original_small_input_pins_unchanged": 20,
+    "r3_unchanged": true
+  },
+  "test_summary": {
+    "run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "negative_report_mutations": 23
+  },
+  "effective_greedy_claim": "Inference from pinned code/default merge and actual captured kwargs; not runtime GenerationConfig capture.",
+  "provenance_limit": "Current per-file generation source hashes plus RECORD are newer evidence; historical preflight did not separately hash those two files. Official loader/audio_generation historical hashes remain bound.",
+  "remaining_report_and_origin_guards": "Unchanged source/AST; only one guard statement replaced, independently reviewed.",
+  "blocked_followups": [
+    "functional32",
+    "app-baseline",
+    "integration",
+    "redistribution"
+  ],
+  "inference_repeated": false,
+  "original_r2_modified": false,
+  "frozen_r3_modified": false,
+  "not_generalized_to": [
+    "all Omni profiles",
+    "CUDA"
+  ],
+  "evidence": {
+    "independent_review": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-review-r1/review.json",
+      "bytes": 6505,
+      "sha256": "4a75f1d80e954e60b543c89fc46ac2a192308d5f760739f5961f42de7e8bc5f6"
+    },
+    "independent_freeze": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-review-r1/freeze.json",
+      "bytes": 585,
+      "sha256": "8bde170173e0a9badeb4f3198e2583a2de69ae6f659e8684f75300f69fc7e20d"
+    },
+    "r3_manifest": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-r3/source-manifest.json",
+      "bytes": 2804,
+      "sha256": "f1ceaffffa26d95935968080dff853231b299ba52bf5b02fb9256010f1777a6b"
+    },
+    "r3_freeze": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-r3/freeze.json",
+      "bytes": 557,
+      "sha256": "af26cee812c80ed20238164f5190175bcfe934958ff9bdf663c3776df7b2e5cf"
+    },
+    "candidate_validation": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-r3/candidate-validation.json",
+      "bytes": 7495,
+      "sha256": "a93db42ea839413bd9cf132d1923e72cd75f5aff27c1db27a7a2c8ed5ce1eb01"
+    },
+    "r2_run": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/run.json",
+      "bytes": 8218,
+      "sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884"
+    },
+    "quality_review": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-minimal8-quality-r1/review.json",
+      "bytes": 11246,
+      "sha256": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5"
+    }
+  }
+}

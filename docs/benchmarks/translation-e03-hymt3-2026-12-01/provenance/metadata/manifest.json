@@ -1,0 +1,60 @@
+{
+  "retrieved_at": "2026-12-01T17:06:32.670644-08:00",
+  "host": "m1-max",
+  "files": [
+    {
+      "file": "config.json",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/config.json",
+      "sha256": "fde831b202d5e43429c43a425d9d3d139e9453502a2dd84f64e362fa0dac983a",
+      "bytes": 1349
+    },
+    {
+      "file": "generation_config.json",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/generation_config.json",
+      "sha256": "f786ed6734246caf78549360455c8bd56f6a8dae891a8e276235edb4a02bef47",
+      "bytes": 217
+    },
+    {
+      "file": "tokenizer_config.json",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/tokenizer_config.json",
+      "sha256": "1fffdb809549222938f4a732645dd984c7c0b2973d592c2d01e05425274317da",
+      "bytes": 37763
+    },
+    {
+      "file": "special_tokens_map.json",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/special_tokens_map.json",
+      "sha256": "c6571f2ee67c36fa93d7f688ee6fd43f5b84784e895f3e6a4eb8c2657379758e",
+      "bytes": 431
+    },
+    {
+      "file": "chat_template.jinja",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/chat_template.jinja",
+      "sha256": "788ac16c5d7bfefc28655928ad524c8f378a44cb24d24fb125d6a5859b167677",
+      "bytes": 662
+    },
+    {
+      "file": "LICENSE.txt",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/LICENSE.txt",
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+      "bytes": 9673
+    },
+    {
+      "file": "README.md",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/resolve/769b1a2c00af445807aa1b623a43f21549b9feae/README.md",
+      "sha256": "dcba51d1b15ba208a4646ba96440ddae40ba748402051e7c738d20267fca575a",
+      "bytes": 21221
+    },
+    {
+      "file": "gguf-model-api.json",
+      "url": "https://huggingface.co/api/models/tencent/Hy-MT3-7B-GGUF?blobs=true",
+      "sha256": "680f9117c6ff94c84bb48a183e9a7dba0613de8713b6ee94b6957f8c575c4e03",
+      "bytes": 4062
+    },
+    {
+      "file": "base-model-api.json",
+      "url": "https://huggingface.co/api/models/tencent/Hy-MT3-7B?blobs=true",
+      "sha256": "0c599a976da9fdaddf8adb1f9d7e7603ee71624f74569b7ac93ebc20050fca2e",
+      "bytes": 6339
+    }
+  ]
+}

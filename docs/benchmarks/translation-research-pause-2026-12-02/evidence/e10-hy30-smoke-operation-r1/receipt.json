@@ -1,0 +1,27 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/research/mac-index-runtime/hy30_native_smoke.py",
+    "--prepared-root",
+    ".build/translation-continuation-2026-12-01/e10-prep/hy30-product-source",
+    "--model",
+    "model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+    "--corpus",
+    ".build/translation-continuation-2026-12-01/e10-prep/hy30-smoke-counts-corpus.json",
+    "--output",
+    ".build/translation-continuation-2026-12-01/e10-hy30-native-smoke.jsonl"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T01:57:41.099478-08:00",
+  "timeout_seconds": 1800.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 36653,
+  "exit_code": 0,
+  "finished": "2026-12-02T01:58:18.617741-08:00",
+  "elapsed_seconds": 37.517919416
+}

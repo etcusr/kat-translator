@@ -1,0 +1,5514 @@
+{
+  "schema": 1,
+  "created_unix": 1796200913.843319,
+  "status": "COMPLETED_PHASE_RAW_ARITHMETIC_SUPPORTED_NO_PROFILE_DECISION",
+  "comparisons": [
+    {
+      "phase": "screen",
+      "candidate_beam": 3,
+      "counts": {
+        "measured": 266,
+        "conditioning": 266,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 574,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 38
+      },
+      "processes": 7,
+      "paired_pids": [
+        25154,
+        25196,
+        25236,
+        25274,
+        25316,
+        25356,
+        25396
+      ],
+      "ordinary": {
+        "unique_cases": 37,
+        "ids": [
+          "challenge-condition",
+          "challenge-dates",
+          "challenge-numbers",
+          "challenge-roles",
+          "fresh-en-ocr-boundary",
+          "fresh-en-roles",
+          "fresh-en-time-modal",
+          "fresh-en-units",
+          "fresh-ru-conditional",
+          "fresh-ru-document",
+          "fresh-ru-embedded-instruction",
+          "fresh-ru-ocr-list",
+          "mtp-en01",
+          "mtp-en02",
+          "mtp-ru01",
+          "mtp-ru02",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "prior-en-bank-alone",
+          "prior-en-bank-money",
+          "prior-en-bank-river",
+          "prior-en-booking",
+          "prior-en-gender-context",
+          "prior-en-negation",
+          "prior-en-paragraph",
+          "prior-en-time",
+          "prior-ru-airport",
+          "prior-ru-bank-alone",
+          "prior-ru-bank-context",
+          "prior-ru-booking",
+          "prior-ru-negation",
+          "prior-ru-paragraph",
+          "prior-ru-time",
+          "technical-cooling",
+          "technical-logistics",
+          "technical-software",
+          "technical-standby"
+        ],
+        "pairs": [
+          {
+            "n": 37,
+            "baseline_seconds": 14.2373214160325,
+            "candidate_seconds": 12.797825167304836,
+            "delta_percent": -10.11072382693181,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 37,
+            "baseline_seconds": 14.281793628586456,
+            "candidate_seconds": 12.845483666867949,
+            "delta_percent": -10.056929816179306,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 37,
+            "baseline_seconds": 14.279229501960799,
+            "candidate_seconds": 12.83619412756525,
+            "delta_percent": -10.105835011597753,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          }
+        ],
+        "control_drift": {
+          "n": 37,
+          "baseline_seconds": 14.2373214160325,
+          "candidate_seconds": 14.233018959173933,
+          "delta_percent": -0.030219566819100763,
+          "equal_ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "changed_ids": []
+        },
+        "paired_baseline": {
+          "n": 111,
+          "sum": 42.798344546579756,
+          "mean": 0.3855706715908086,
+          "p50": 0.31687520898412913,
+          "p95": 1.078454083064571,
+          "min": 0.07949425000697374,
+          "max": 1.1478785839863122,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "paired_candidate": {
+          "n": 111,
+          "sum": 38.479502961738035,
+          "mean": 0.3466621888444868,
+          "p50": 0.2928327909903601,
+          "p95": 0.9400163749232888,
+          "min": 0.07506091601680964,
+          "max": 0.9642087500542402,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_baseline": {
+          "n": 111,
+          "sum": 42.79773203970399,
+          "mean": 0.38556515351084675,
+          "p50": 0.3168693749466911,
+          "p95": 1.078448708052747,
+          "min": 0.0794896250590682,
+          "max": 1.147872000001371,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_candidate": {
+          "n": 111,
+          "sum": 38.478884375770576,
+          "mean": 0.3466566159979331,
+          "p50": 0.29282712494023144,
+          "p95": 0.9400103749940172,
+          "min": 0.07505595800466835,
+          "max": 0.9642032500123605,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "baseline_memory": {
+          "footprint": 1536378224,
+          "resident": 581763072,
+          "resident_process_peak": 596377600,
+          "metal_allocated": 1136410624
+        },
+        "candidate_memory": {
+          "footprint": 1536705928,
+          "resident": 580354048,
+          "resident_process_peak": 596443136,
+          "metal_allocated": 1136410624
+        },
+        "precise_scope_speed_claim_allowed": true,
+        "observed_all_three_deltas_at_most_minus_10_percent": true,
+        "semantic_quality": "NOT_ASSESSED"
+      },
+      "cohorts": {
+        "stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8071618330432102,
+              "candidate_seconds": 0.6928268750198185,
+              "delta_percent": -14.165060009381158,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8224970829905942,
+              "candidate_seconds": 0.6965447081020102,
+              "delta_percent": -15.313412958331963,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8331822500331327,
+              "candidate_seconds": 0.6925229169428349,
+              "delta_percent": -16.882180709527162,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8071618330432102,
+            "candidate_seconds": 0.8070880830055103,
+            "delta_percent": -0.009136958002819995,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.462841166066937,
+            "mean": 0.8209470553556457,
+            "p50": 0.8224970829905942,
+            "p95": 0.8331822500331327,
+            "min": 0.8071618330432102,
+            "max": 0.8331822500331327,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 2.0818945000646636,
+            "mean": 0.6939648333548879,
+            "p50": 0.6928268750198185,
+            "p95": 0.6965447081020102,
+            "min": 0.6925229169428349,
+            "max": 0.6965447081020102,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.462823666050099,
+            "mean": 0.8209412220166996,
+            "p50": 0.8224916249746457,
+            "p95": 0.8331759580178186,
+            "min": 0.8071560830576345,
+            "max": 0.8331759580178186,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 2.081877958960831,
+            "mean": 0.6939593196536104,
+            "p50": 0.6928213749779388,
+            "p95": 0.6965390000259504,
+            "min": 0.692517583956942,
+            "max": 0.6965390000259504,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535001968,
+            "resident": 579928064,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1535264136,
+            "resident": 578912256,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.42972720891703,
+              "candidate_seconds": 9.319819667725824,
+              "delta_percent": -10.641769616392994,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.479816336533986,
+              "candidate_seconds": 9.370937667787075,
+              "delta_percent": -10.58108876279842,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.443457835004665,
+              "candidate_seconds": 9.368122919695452,
+              "delta_percent": -10.29673248361167,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.42972720891703,
+            "candidate_seconds": 10.422959459130652,
+            "delta_percent": -0.06488903928945078,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.35300138045568,
+            "mean": 0.36037932621213425,
+            "p50": 0.21193908306304365,
+            "p95": 1.0798660420114174,
+            "min": 0.07949425000697374,
+            "max": 1.1478785839863122,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 28.05888025520835,
+            "mean": 0.3225158650023948,
+            "p50": 0.19070270902011544,
+            "p95": 0.9416953749023378,
+            "min": 0.07506091601680964,
+            "max": 0.9642087500542402,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.35252133430913,
+            "mean": 0.36037380844033484,
+            "p50": 0.21193341701291502,
+            "p95": 1.0798606249736622,
+            "min": 0.0794896250590682,
+            "max": 1.147872000001371,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 28.05839820986148,
+            "mean": 0.3225103242512814,
+            "p50": 0.19069695891812444,
+            "p95": 0.9416890409775078,
+            "min": 0.07505595800466835,
+            "max": 0.9642032500123605,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1536378224,
+            "resident": 581763072,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536705928,
+            "resident": 580354048,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known-repetitive-stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8071618330432102,
+              "candidate_seconds": 0.6928268750198185,
+              "delta_percent": -14.165060009381158,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8224970829905942,
+              "candidate_seconds": 0.6965447081020102,
+              "delta_percent": -15.313412958331963,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8331822500331327,
+              "candidate_seconds": 0.6925229169428349,
+              "delta_percent": -16.882180709527162,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8071618330432102,
+            "candidate_seconds": 0.8070880830055103,
+            "delta_percent": -0.009136958002819995,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.462841166066937,
+            "mean": 0.8209470553556457,
+            "p50": 0.8224970829905942,
+            "p95": 0.8331822500331327,
+            "min": 0.8071618330432102,
+            "max": 0.8331822500331327,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 2.0818945000646636,
+            "mean": 0.6939648333548879,
+            "p50": 0.6928268750198185,
+            "p95": 0.6965447081020102,
+            "min": 0.6925229169428349,
+            "max": 0.6965447081020102,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.462823666050099,
+            "mean": 0.8209412220166996,
+            "p50": 0.8224916249746457,
+            "p95": 0.8331759580178186,
+            "min": 0.8071560830576345,
+            "max": 0.8331759580178186,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 2.081877958960831,
+            "mean": 0.6939593196536104,
+            "p50": 0.6928213749779388,
+            "p95": 0.6965390000259504,
+            "min": 0.692517583956942,
+            "max": 0.6965390000259504,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535001968,
+            "resident": 579928064,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1535264136,
+            "resident": 578912256,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.8075942071154714,
+              "candidate_seconds": 3.4780054995790124,
+              "delta_percent": -8.6560880600285,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.80197729205247,
+              "candidate_seconds": 3.474545999080874,
+              "delta_percent": -8.612131736190221,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.835771666956134,
+              "candidate_seconds": 3.468071207869798,
+              "delta_percent": -9.586088302751449,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.8075942071154714,
+            "candidate_seconds": 3.8100595000432804,
+            "delta_percent": 0.06474673491208005,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.445343166124076,
+            "mean": 0.47688929858850315,
+            "p50": 0.3909931250382215,
+            "p95": 0.822624749969691,
+            "min": 0.32204550004098564,
+            "max": 0.8358327909372747,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 10.420622706529684,
+            "mean": 0.43419261277207016,
+            "p50": 0.357992791919969,
+            "p95": 0.740153249935247,
+            "min": 0.29726241691969335,
+            "max": 0.7410746249370277,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.445210705394857,
+            "mean": 0.4768837793914524,
+            "p50": 0.39098729100078344,
+            "p95": 0.8226192500442266,
+            "min": 0.3220400420250371,
+            "max": 0.835827040951699,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 10.420486165909097,
+            "mean": 0.4341869235795457,
+            "p50": 0.3579869589302689,
+            "p95": 0.7401476659579203,
+            "min": 0.2972566249081865,
+            "max": 0.7410685829818249,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535214960,
+            "resident": 581484544,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536279944,
+            "resident": 579928064,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed_unique_inputs": 8,
+      "changed": [
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "semantic_decision": "NOT_ASSESSED by arithmetic reviewer"
+    },
+    {
+      "phase": "screen",
+      "candidate_beam": 1,
+      "counts": {
+        "measured": 266,
+        "conditioning": 266,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 574,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 38
+      },
+      "processes": 7,
+      "paired_pids": [
+        25439,
+        25479,
+        25508,
+        25539,
+        25580,
+        25622,
+        25651
+      ],
+      "ordinary": {
+        "unique_cases": 37,
+        "ids": [
+          "challenge-condition",
+          "challenge-dates",
+          "challenge-numbers",
+          "challenge-roles",
+          "fresh-en-ocr-boundary",
+          "fresh-en-roles",
+          "fresh-en-time-modal",
+          "fresh-en-units",
+          "fresh-ru-conditional",
+          "fresh-ru-document",
+          "fresh-ru-embedded-instruction",
+          "fresh-ru-ocr-list",
+          "mtp-en01",
+          "mtp-en02",
+          "mtp-ru01",
+          "mtp-ru02",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "prior-en-bank-alone",
+          "prior-en-bank-money",
+          "prior-en-bank-river",
+          "prior-en-booking",
+          "prior-en-gender-context",
+          "prior-en-negation",
+          "prior-en-paragraph",
+          "prior-en-time",
+          "prior-ru-airport",
+          "prior-ru-bank-alone",
+          "prior-ru-bank-context",
+          "prior-ru-booking",
+          "prior-ru-negation",
+          "prior-ru-paragraph",
+          "prior-ru-time",
+          "technical-cooling",
+          "technical-logistics",
+          "technical-software",
+          "technical-standby"
+        ],
+        "pairs": [
+          {
+            "n": 37,
+            "baseline_seconds": 14.20962929225061,
+            "candidate_seconds": 9.273490627063438,
+            "delta_percent": -34.73798340312195,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "fresh-en-roles",
+              "fresh-en-units",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-negation",
+              "prior-en-time",
+              "prior-ru-bank-context",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-time-modal",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-paragraph",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 37,
+            "baseline_seconds": 14.459976464044303,
+            "candidate_seconds": 9.323820001911372,
+            "delta_percent": -35.519812047442315,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "fresh-en-roles",
+              "fresh-en-units",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-negation",
+              "prior-en-time",
+              "prior-ru-bank-context",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-time-modal",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-paragraph",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 37,
+            "baseline_seconds": 14.323084751958959,
+            "candidate_seconds": 9.24636583472602,
+            "delta_percent": -35.44431248679582,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "fresh-en-roles",
+              "fresh-en-units",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-negation",
+              "prior-en-time",
+              "prior-ru-bank-context",
+              "prior-ru-paragraph",
+              "prior-ru-time"
+            ],
+            "changed_ids": [
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-time-modal",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-paragraph",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          }
+        ],
+        "control_drift": {
+          "n": 37,
+          "baseline_seconds": 14.20962929225061,
+          "candidate_seconds": 14.24288900126703,
+          "delta_percent": 0.23406457925372326,
+          "equal_ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "changed_ids": []
+        },
+        "paired_baseline": {
+          "n": 111,
+          "sum": 42.99269050825387,
+          "mean": 0.38732153611039527,
+          "p50": 0.3149420419940725,
+          "p95": 1.079159167013131,
+          "min": 0.07930850004777312,
+          "max": 1.163360417005606,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "paired_candidate": {
+          "n": 111,
+          "sum": 27.84367646370083,
+          "mean": 0.2508439321054129,
+          "p50": 0.22007441602181643,
+          "p95": 0.6650317499879748,
+          "min": 0.053577792015857995,
+          "max": 0.6974019169574603,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_baseline": {
+          "n": 111,
+          "sum": 42.992060750955716,
+          "mean": 0.38731586262122264,
+          "p50": 0.31493620795663446,
+          "p95": 1.0791532919974998,
+          "min": 0.07930304203182459,
+          "max": 1.163353000069037,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_candidate": {
+          "n": 111,
+          "sum": 27.843055624631234,
+          "mean": 0.2508383389606417,
+          "p50": 0.22006904100999236,
+          "p95": 0.6650264580966905,
+          "min": 0.053573209093883634,
+          "max": 0.697396207950078,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "baseline_memory": {
+          "footprint": 1530168712,
+          "resident": 582139904,
+          "resident_process_peak": 596426752,
+          "metal_allocated": 1128022016
+        },
+        "candidate_memory": {
+          "footprint": 1500628360,
+          "resident": 577339392,
+          "resident_process_peak": 594182144,
+          "metal_allocated": 1101807616
+        },
+        "precise_scope_speed_claim_allowed": true,
+        "observed_all_three_deltas_at_most_minus_10_percent": true,
+        "semantic_quality": "NOT_ASSESSED"
+      },
+      "cohorts": {
+        "stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8073642499512061,
+              "candidate_seconds": 0.399198625003919,
+              "delta_percent": -50.555325551255834,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8100932920351624,
+              "candidate_seconds": 0.4112346660112962,
+              "delta_percent": -49.23613489278882,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8034303330350667,
+              "candidate_seconds": 0.39761112502310425,
+              "delta_percent": -50.510814855461774,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8073642499512061,
+            "candidate_seconds": 0.8201950839720666,
+            "delta_percent": 1.5892249404944492,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.4208878750214353,
+            "mean": 0.8069626250071451,
+            "p50": 0.8073642499512061,
+            "p95": 0.8100932920351624,
+            "min": 0.8034303330350667,
+            "max": 0.8100932920351624,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 1.2080444160383195,
+            "mean": 0.40268147201277316,
+            "p50": 0.399198625003919,
+            "p95": 0.4112346660112962,
+            "min": 0.39761112502310425,
+            "max": 0.4112346660112962,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.420870998990722,
+            "mean": 0.806956999663574,
+            "p50": 0.8073588329134509,
+            "p95": 0.8100876250537112,
+            "min": 0.8034245410235599,
+            "max": 0.8100876250537112,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 1.2080261240480468,
+            "mean": 0.4026753746826823,
+            "p50": 0.3991923329886049,
+            "p95": 0.4112284160219133,
+            "min": 0.3976053750375286,
+            "max": 0.4112284160219133,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1528382832,
+            "resident": 580370432,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1499088240,
+            "resident": 575815680,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.411285709240474,
+              "candidate_seconds": 6.685759960091673,
+              "delta_percent": -35.78353195938359,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.583966420032084,
+              "candidate_seconds": 6.766649291734211,
+              "delta_percent": -36.066980721640476,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.518659876892343,
+              "candidate_seconds": 6.718365751556121,
+              "delta_percent": -36.12907128677869,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.411285709240474,
+            "candidate_seconds": 10.443937126081437,
+            "delta_percent": 0.313615606687101,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.5139120061649,
+            "mean": 0.3622288736340793,
+            "p50": 0.21534204098861665,
+            "p95": 1.1121728750877082,
+            "min": 0.07930850004777312,
+            "max": 1.163360417005606,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 20.170775003382005,
+            "mean": 0.23184798854462074,
+            "p50": 0.14525133301503956,
+            "p95": 0.6653776250313967,
+            "min": 0.053577792015857995,
+            "max": 0.6974019169574603,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.51341879006941,
+            "mean": 0.36222320448355644,
+            "p50": 0.21533637505490333,
+            "p95": 1.1121672500157729,
+            "min": 0.07930304203182459,
+            "max": 1.163353000069037,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 20.17029195872601,
+            "mean": 0.23184243630719553,
+            "p50": 0.1452462919987738,
+            "p95": 0.6653720419853926,
+            "min": 0.053573209093883634,
+            "max": 0.697396207950078,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1530119560,
+            "resident": 582090752,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500579208,
+            "resident": 577290240,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known-repetitive-stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8073642499512061,
+              "candidate_seconds": 0.399198625003919,
+              "delta_percent": -50.555325551255834,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8100932920351624,
+              "candidate_seconds": 0.4112346660112962,
+              "delta_percent": -49.23613489278882,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8034303330350667,
+              "candidate_seconds": 0.39761112502310425,
+              "delta_percent": -50.510814855461774,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8073642499512061,
+            "candidate_seconds": 0.8201950839720666,
+            "delta_percent": 1.5892249404944492,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.4208878750214353,
+            "mean": 0.8069626250071451,
+            "p50": 0.8073642499512061,
+            "p95": 0.8100932920351624,
+            "min": 0.8034303330350667,
+            "max": 0.8100932920351624,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 1.2080444160383195,
+            "mean": 0.40268147201277316,
+            "p50": 0.399198625003919,
+            "p95": 0.4112346660112962,
+            "min": 0.39761112502310425,
+            "max": 0.4112346660112962,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.420870998990722,
+            "mean": 0.806956999663574,
+            "p50": 0.8073588329134509,
+            "p95": 0.8100876250537112,
+            "min": 0.8034245410235599,
+            "max": 0.8100876250537112,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 1.2080261240480468,
+            "mean": 0.4026753746826823,
+            "p50": 0.3991923329886049,
+            "p95": 0.4112284160219133,
+            "min": 0.3976053750375286,
+            "max": 0.4112284160219133,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1528382832,
+            "resident": 580370432,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1499088240,
+            "resident": 575815680,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.798343583010137,
+              "candidate_seconds": 2.5877306669717655,
+              "delta_percent": -31.872127667791883,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8760100440122187,
+              "candidate_seconds": 2.557170710177161,
+              "delta_percent": -34.025694434730426,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8044248750666156,
+              "candidate_seconds": 2.5280000831699,
+              "delta_percent": -33.55105788162962,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.798343583010137,
+            "candidate_seconds": 3.798951875185594,
+            "delta_percent": 0.016014669609609733,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.478778502088971,
+            "mean": 0.4782824375870405,
+            "p50": 0.39212966698687524,
+            "p95": 0.8174211250152439,
+            "min": 0.32158295798581094,
+            "max": 0.8225906670559198,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 7.672901460318826,
+            "mean": 0.3197042275132844,
+            "p50": 0.27576541691087186,
+            "p95": 0.5482559999218211,
+            "min": 0.2194562089862302,
+            "max": 0.5519435000605881,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.478641960886307,
+            "mean": 0.4782767483702628,
+            "p50": 0.3921242080396041,
+            "p95": 0.8174155419692397,
+            "min": 0.3215774999698624,
+            "max": 0.8225852920440957,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 7.672763665905222,
+            "mean": 0.3196984860793843,
+            "p50": 0.2757585420040414,
+            "p95": 0.5482498329365626,
+            "min": 0.2194508749525994,
+            "max": 0.5519373340066522,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1530168712,
+            "resident": 582139904,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500628360,
+            "resident": 577339392,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed_unique_inputs": 23,
+      "changed": [
+        {
+          "id": "prior-ru-airport",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-ru-booking",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-ru-bank-alone",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-en-airport",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-en-booking",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-en-gender-context",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "prior-en-paragraph",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "mtp-ru02",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "mtp-synthetic_long_ru",
+          "cohort": "known-repetitive-stress",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "mtp-travel_ru",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "challenge-numbers",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-conditional",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-en-time-modal",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-embedded-instruction",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-en-ocr-boundary",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "semantic_decision": "NOT_ASSESSED by arithmetic reviewer"
+    },
+    {
+      "phase": "working",
+      "candidate_beam": 3,
+      "counts": {
+        "measured": 560,
+        "conditioning": 560,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 1162,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 80
+      },
+      "processes": 7,
+      "paired_pids": [
+        26808,
+        26873,
+        26944,
+        27000,
+        27077,
+        27141,
+        27203
+      ],
+      "ordinary": {
+        "unique_cases": 80,
+        "ids": [
+          "challenge-condition",
+          "challenge-dates",
+          "challenge-numbers",
+          "challenge-roles",
+          "fresh-en-ocr-boundary",
+          "fresh-en-roles",
+          "fresh-en-time-modal",
+          "fresh-en-units",
+          "fresh-ru-conditional",
+          "fresh-ru-document",
+          "fresh-ru-embedded-instruction",
+          "fresh-ru-ocr-list",
+          "mtp-en01",
+          "mtp-en02",
+          "mtp-ru01",
+          "mtp-ru02",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "prior-en-bank-alone",
+          "prior-en-bank-money",
+          "prior-en-bank-river",
+          "prior-en-booking",
+          "prior-en-gender-context",
+          "prior-en-negation",
+          "prior-en-paragraph",
+          "prior-en-time",
+          "prior-ru-airport",
+          "prior-ru-bank-alone",
+          "prior-ru-bank-context",
+          "prior-ru-booking",
+          "prior-ru-negation",
+          "prior-ru-paragraph",
+          "prior-ru-time",
+          "q100-new-working-en-01",
+          "q100-new-working-en-02",
+          "q100-new-working-en-03",
+          "q100-new-working-en-04",
+          "q100-new-working-en-05",
+          "q100-new-working-en-06",
+          "q100-new-working-en-07",
+          "q100-new-working-en-08",
+          "q100-new-working-en-09",
+          "q100-new-working-en-10",
+          "q100-new-working-en-11",
+          "q100-new-working-en-12",
+          "q100-new-working-en-13",
+          "q100-new-working-en-14",
+          "q100-new-working-en-15",
+          "q100-new-working-en-16",
+          "q100-new-working-en-17",
+          "q100-new-working-en-18",
+          "q100-new-working-en-19",
+          "q100-new-working-en-20",
+          "q100-new-working-en-21",
+          "q100-new-working-en-22",
+          "q100-new-working-en-23",
+          "q100-new-working-ru-01",
+          "q100-new-working-ru-02",
+          "q100-new-working-ru-03",
+          "q100-new-working-ru-04",
+          "q100-new-working-ru-05",
+          "q100-new-working-ru-06",
+          "q100-new-working-ru-07",
+          "q100-new-working-ru-08",
+          "q100-new-working-ru-09",
+          "q100-new-working-ru-10",
+          "q100-new-working-ru-11",
+          "q100-new-working-ru-12",
+          "q100-new-working-ru-13",
+          "q100-new-working-ru-14",
+          "q100-new-working-ru-15",
+          "q100-new-working-ru-16",
+          "q100-new-working-ru-17",
+          "q100-new-working-ru-18",
+          "q100-new-working-ru-19",
+          "q100-new-working-ru-20",
+          "technical-cooling",
+          "technical-logistics",
+          "technical-software",
+          "technical-standby"
+        ],
+        "pairs": [
+          {
+            "n": 80,
+            "baseline_seconds": 25.46228529245127,
+            "candidate_seconds": 23.18085100571625,
+            "delta_percent": -8.960053115936894,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 80,
+            "baseline_seconds": 25.556202588253655,
+            "candidate_seconds": 23.07395071571227,
+            "delta_percent": -9.71291358318741,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 80,
+            "baseline_seconds": 25.43011317239143,
+            "candidate_seconds": 23.146090832189657,
+            "delta_percent": -8.981565770935907,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          }
+        ],
+        "control_drift": {
+          "n": 80,
+          "baseline_seconds": 25.46228529245127,
+          "candidate_seconds": 25.583335428265855,
+          "delta_percent": 0.4754095495523858,
+          "equal_ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "q100-new-working-en-01",
+            "q100-new-working-en-02",
+            "q100-new-working-en-03",
+            "q100-new-working-en-04",
+            "q100-new-working-en-05",
+            "q100-new-working-en-06",
+            "q100-new-working-en-07",
+            "q100-new-working-en-08",
+            "q100-new-working-en-09",
+            "q100-new-working-en-10",
+            "q100-new-working-en-11",
+            "q100-new-working-en-12",
+            "q100-new-working-en-13",
+            "q100-new-working-en-14",
+            "q100-new-working-en-15",
+            "q100-new-working-en-16",
+            "q100-new-working-en-17",
+            "q100-new-working-en-18",
+            "q100-new-working-en-19",
+            "q100-new-working-en-20",
+            "q100-new-working-en-21",
+            "q100-new-working-en-22",
+            "q100-new-working-en-23",
+            "q100-new-working-ru-01",
+            "q100-new-working-ru-02",
+            "q100-new-working-ru-03",
+            "q100-new-working-ru-04",
+            "q100-new-working-ru-05",
+            "q100-new-working-ru-06",
+            "q100-new-working-ru-07",
+            "q100-new-working-ru-08",
+            "q100-new-working-ru-09",
+            "q100-new-working-ru-10",
+            "q100-new-working-ru-11",
+            "q100-new-working-ru-12",
+            "q100-new-working-ru-13",
+            "q100-new-working-ru-14",
+            "q100-new-working-ru-15",
+            "q100-new-working-ru-16",
+            "q100-new-working-ru-17",
+            "q100-new-working-ru-18",
+            "q100-new-working-ru-19",
+            "q100-new-working-ru-20",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "changed_ids": []
+        },
+        "paired_baseline": {
+          "n": 240,
+          "sum": 76.44860105309635,
+          "mean": 0.3185358377212348,
+          "p50": 0.2366446249652654,
+          "p95": 0.8193850420648232,
+          "min": 0.07948662503622472,
+          "max": 1.116947166970931,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "paired_candidate": {
+          "n": 240,
+          "sum": 69.40089255361818,
+          "mean": 0.28917038564007574,
+          "p50": 0.21282845898531377,
+          "p95": 0.7403130829334259,
+          "min": 0.07447195902932435,
+          "max": 0.9642150830477476,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_baseline": {
+          "n": 240,
+          "sum": 76.44720370916184,
+          "mean": 0.318530015454841,
+          "p50": 0.23663912492338568,
+          "p95": 0.8193794169928879,
+          "min": 0.07948133407626301,
+          "max": 1.116941082989797,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_candidate": {
+          "n": 240,
+          "sum": 69.39952117286157,
+          "mean": 0.2891646715535899,
+          "p50": 0.21282279200386256,
+          "p95": 0.7403070830041543,
+          "min": 0.0744661670178175,
+          "max": 0.9642094579758123,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "baseline_memory": {
+          "footprint": 1534985560,
+          "resident": 587055104,
+          "resident_process_peak": 596148224,
+          "metal_allocated": 1128022016
+        },
+        "candidate_memory": {
+          "footprint": 1541506464,
+          "resident": 585154560,
+          "resident_process_peak": 596705280,
+          "metal_allocated": 1136410624
+        },
+        "precise_scope_speed_claim_allowed": true,
+        "observed_all_three_deltas_at_most_minus_10_percent": false,
+        "semantic_quality": "NOT_ASSESSED"
+      },
+      "cohorts": {
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.450284622842446,
+              "candidate_seconds": 9.415842294576578,
+              "delta_percent": -9.898700041190867,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.56611221015919,
+              "candidate_seconds": 9.338632626459002,
+              "delta_percent": -11.617135605658069,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.387535002664663,
+              "candidate_seconds": 9.363456540973857,
+              "delta_percent": -9.858724533088015,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.450284622842446,
+            "candidate_seconds": 10.460352755035274,
+            "delta_percent": 0.0963431385478275,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.4039318356663,
+            "mean": 0.3609647337432908,
+            "p50": 0.21166358306072652,
+            "p95": 1.0802293750457466,
+            "min": 0.07948662503622472,
+            "max": 1.116947166970931,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 28.117931462009437,
+            "mean": 0.3231946145058556,
+            "p50": 0.1892773340223357,
+            "p95": 0.9433461669832468,
+            "min": 0.07447195902932435,
+            "max": 0.9642150830477476,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.403429001220502,
+            "mean": 0.3609589540370173,
+            "p50": 0.21165816707070917,
+            "p95": 1.0802234170259908,
+            "min": 0.07948133407626301,
+            "max": 1.116941082989797,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 28.11744054441806,
+            "mean": 0.32318897177492023,
+            "p50": 0.18927212501876056,
+            "p95": 0.9433404590236023,
+            "min": 0.0744661670178175,
+            "max": 0.9642094579758123,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1534412120,
+            "resident": 586481664,
+            "resident_process_peak": 596148224,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1541440928,
+            "resident": 585089024,
+            "resident_process_peak": 596705280,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh-screen": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.800349585013464,
+              "candidate_seconds": 3.4841967488173395,
+              "delta_percent": -8.319046159407584,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.7891919161193073,
+              "candidate_seconds": 3.453392749885097,
+              "delta_percent": -8.862025826818453,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8002067499328405,
+              "candidate_seconds": 3.496169624850154,
+              "delta_percent": -8.00054168337182,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.800349585013464,
+            "candidate_seconds": 3.837059543002397,
+            "delta_percent": 0.9659626612692929,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.389748251065612,
+            "mean": 0.4745728437944005,
+            "p50": 0.3911532920319587,
+            "p95": 0.8186806669691578,
+            "min": 0.32119008305016905,
+            "max": 0.8193850420648232,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 10.43375912355259,
+            "mean": 0.43473996348135796,
+            "p50": 0.3672714160056785,
+            "p95": 0.7400723749306053,
+            "min": 0.29681995790451765,
+            "max": 0.7403130829334259,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.389607458841056,
+            "mean": 0.47456697745171067,
+            "p50": 0.39114745799452066,
+            "p95": 0.8186745420098305,
+            "min": 0.32118416705634445,
+            "max": 0.8193794169928879,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 10.433618705486879,
+            "mean": 0.43473411272861995,
+            "p50": 0.36726537498179823,
+            "p95": 0.7400667079491541,
+            "min": 0.29681424994487315,
+            "max": 0.7403070830041543,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1534805336,
+            "resident": 586874880,
+            "resident_process_peak": 596148224,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1541129632,
+            "resident": 584777728,
+            "resident_process_peak": 596705280,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:new-working": {
+          "unique_cases": 43,
+          "ids": [
+            "q100-new-working-en-01",
+            "q100-new-working-en-02",
+            "q100-new-working-en-03",
+            "q100-new-working-en-04",
+            "q100-new-working-en-05",
+            "q100-new-working-en-06",
+            "q100-new-working-en-07",
+            "q100-new-working-en-08",
+            "q100-new-working-en-09",
+            "q100-new-working-en-10",
+            "q100-new-working-en-11",
+            "q100-new-working-en-12",
+            "q100-new-working-en-13",
+            "q100-new-working-en-14",
+            "q100-new-working-en-15",
+            "q100-new-working-en-16",
+            "q100-new-working-en-17",
+            "q100-new-working-en-18",
+            "q100-new-working-en-19",
+            "q100-new-working-en-20",
+            "q100-new-working-en-21",
+            "q100-new-working-en-22",
+            "q100-new-working-en-23",
+            "q100-new-working-ru-01",
+            "q100-new-working-ru-02",
+            "q100-new-working-ru-03",
+            "q100-new-working-ru-04",
+            "q100-new-working-ru-05",
+            "q100-new-working-ru-06",
+            "q100-new-working-ru-07",
+            "q100-new-working-ru-08",
+            "q100-new-working-ru-09",
+            "q100-new-working-ru-10",
+            "q100-new-working-ru-11",
+            "q100-new-working-ru-12",
+            "q100-new-working-ru-13",
+            "q100-new-working-ru-14",
+            "q100-new-working-ru-15",
+            "q100-new-working-ru-16",
+            "q100-new-working-ru-17",
+            "q100-new-working-ru-18",
+            "q100-new-working-ru-19",
+            "q100-new-working-ru-20"
+          ],
+          "pairs": [
+            {
+              "n": 43,
+              "baseline_seconds": 11.21165108459536,
+              "candidate_seconds": 10.280811962322332,
+              "delta_percent": -8.302426781297068,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            },
+            {
+              "n": 43,
+              "baseline_seconds": 11.200898461975157,
+              "candidate_seconds": 10.281925339368172,
+              "delta_percent": -8.20445900591562,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            },
+            {
+              "n": 43,
+              "baseline_seconds": 11.242371419793926,
+              "candidate_seconds": 10.286464666365646,
+              "delta_percent": -8.50271457626155,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 43,
+            "baseline_seconds": 11.21165108459536,
+            "candidate_seconds": 11.285923130228184,
+            "delta_percent": 0.6624541298370756,
+            "equal_ids": [
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-06",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-09",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-12",
+              "q100-new-working-en-13",
+              "q100-new-working-en-14",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 129,
+            "sum": 33.65492096636444,
+            "mean": 0.2608908602043755,
+            "p50": 0.2209912920370698,
+            "p95": 0.6682154589798301,
+            "min": 0.1372187080560252,
+            "max": 0.7088601669529453,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 129,
+            "sum": 30.84920196805615,
+            "mean": 0.23914110052756704,
+            "p50": 0.20444300002418458,
+            "p95": 0.609720625099726,
+            "min": 0.1196594579378143,
+            "max": 0.6286398329539225,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 129,
+            "sum": 33.65416724910028,
+            "mean": 0.2608850174348859,
+            "p50": 0.22098558396100998,
+            "p95": 0.6682093749986961,
+            "min": 0.13721383304800838,
+            "max": 0.7088541670236737,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 129,
+            "sum": 30.84846192295663,
+            "mean": 0.23913536374384986,
+            "p50": 0.2044376250123605,
+            "p95": 0.609714791062288,
+            "min": 0.11965437501203269,
+            "max": 0.628634124994278,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1534985560,
+            "resident": 587055104,
+            "resident_process_peak": 596148224,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1541506464,
+            "resident": 585154560,
+            "resident_process_peak": 596705280,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed_unique_inputs": 16,
+      "changed": [
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh-screen",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh-screen",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-02",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-16",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-17",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-18",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-06",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-09",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-12",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-14",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "semantic_decision": "NOT_ASSESSED by arithmetic reviewer"
+    },
+    {
+      "phase": "confirmation",
+      "candidate_beam": 3,
+      "counts": {
+        "measured": 700,
+        "conditioning": 700,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 1442,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 100
+      },
+      "processes": 7,
+      "paired_pids": [
+        28931,
+        29004,
+        29071,
+        29145,
+        29215,
+        29286,
+        29350
+      ],
+      "ordinary": {
+        "unique_cases": 100,
+        "ids": [
+          "challenge-condition",
+          "challenge-dates",
+          "challenge-numbers",
+          "challenge-roles",
+          "fresh-en-ocr-boundary",
+          "fresh-en-roles",
+          "fresh-en-time-modal",
+          "fresh-en-units",
+          "fresh-ru-conditional",
+          "fresh-ru-document",
+          "fresh-ru-embedded-instruction",
+          "fresh-ru-ocr-list",
+          "mtp-en01",
+          "mtp-en02",
+          "mtp-ru01",
+          "mtp-ru02",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "prior-en-bank-alone",
+          "prior-en-bank-money",
+          "prior-en-bank-river",
+          "prior-en-booking",
+          "prior-en-gender-context",
+          "prior-en-negation",
+          "prior-en-paragraph",
+          "prior-en-time",
+          "prior-ru-airport",
+          "prior-ru-bank-alone",
+          "prior-ru-bank-context",
+          "prior-ru-booking",
+          "prior-ru-negation",
+          "prior-ru-paragraph",
+          "prior-ru-time",
+          "q100-heldout-en-01",
+          "q100-heldout-en-02",
+          "q100-heldout-en-03",
+          "q100-heldout-en-04",
+          "q100-heldout-en-05",
+          "q100-heldout-en-06",
+          "q100-heldout-en-07",
+          "q100-heldout-en-08",
+          "q100-heldout-en-09",
+          "q100-heldout-en-10",
+          "q100-heldout-ru-01",
+          "q100-heldout-ru-02",
+          "q100-heldout-ru-03",
+          "q100-heldout-ru-04",
+          "q100-heldout-ru-05",
+          "q100-heldout-ru-06",
+          "q100-heldout-ru-07",
+          "q100-heldout-ru-08",
+          "q100-heldout-ru-09",
+          "q100-heldout-ru-10",
+          "q100-new-working-en-01",
+          "q100-new-working-en-02",
+          "q100-new-working-en-03",
+          "q100-new-working-en-04",
+          "q100-new-working-en-05",
+          "q100-new-working-en-06",
+          "q100-new-working-en-07",
+          "q100-new-working-en-08",
+          "q100-new-working-en-09",
+          "q100-new-working-en-10",
+          "q100-new-working-en-11",
+          "q100-new-working-en-12",
+          "q100-new-working-en-13",
+          "q100-new-working-en-14",
+          "q100-new-working-en-15",
+          "q100-new-working-en-16",
+          "q100-new-working-en-17",
+          "q100-new-working-en-18",
+          "q100-new-working-en-19",
+          "q100-new-working-en-20",
+          "q100-new-working-en-21",
+          "q100-new-working-en-22",
+          "q100-new-working-en-23",
+          "q100-new-working-ru-01",
+          "q100-new-working-ru-02",
+          "q100-new-working-ru-03",
+          "q100-new-working-ru-04",
+          "q100-new-working-ru-05",
+          "q100-new-working-ru-06",
+          "q100-new-working-ru-07",
+          "q100-new-working-ru-08",
+          "q100-new-working-ru-09",
+          "q100-new-working-ru-10",
+          "q100-new-working-ru-11",
+          "q100-new-working-ru-12",
+          "q100-new-working-ru-13",
+          "q100-new-working-ru-14",
+          "q100-new-working-ru-15",
+          "q100-new-working-ru-16",
+          "q100-new-working-ru-17",
+          "q100-new-working-ru-18",
+          "q100-new-working-ru-19",
+          "q100-new-working-ru-20",
+          "technical-cooling",
+          "technical-logistics",
+          "technical-software",
+          "technical-standby"
+        ],
+        "pairs": [
+          {
+            "n": 100,
+            "baseline_seconds": 30.517104048165493,
+            "candidate_seconds": 27.392895090393722,
+            "delta_percent": -10.237566948819243,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-heldout-en-01",
+              "q100-heldout-en-02",
+              "q100-heldout-en-04",
+              "q100-heldout-en-06",
+              "q100-heldout-en-07",
+              "q100-heldout-en-08",
+              "q100-heldout-ru-03",
+              "q100-heldout-ru-05",
+              "q100-heldout-ru-06",
+              "q100-heldout-ru-07",
+              "q100-heldout-ru-08",
+              "q100-heldout-ru-09",
+              "q100-heldout-ru-10",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-heldout-en-03",
+              "q100-heldout-en-05",
+              "q100-heldout-en-09",
+              "q100-heldout-en-10",
+              "q100-heldout-ru-01",
+              "q100-heldout-ru-02",
+              "q100-heldout-ru-04",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 100,
+            "baseline_seconds": 30.386602292302996,
+            "candidate_seconds": 28.065541591960937,
+            "delta_percent": -7.638434458761423,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-heldout-en-01",
+              "q100-heldout-en-02",
+              "q100-heldout-en-04",
+              "q100-heldout-en-06",
+              "q100-heldout-en-07",
+              "q100-heldout-en-08",
+              "q100-heldout-ru-03",
+              "q100-heldout-ru-05",
+              "q100-heldout-ru-06",
+              "q100-heldout-ru-07",
+              "q100-heldout-ru-08",
+              "q100-heldout-ru-09",
+              "q100-heldout-ru-10",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-heldout-en-03",
+              "q100-heldout-en-05",
+              "q100-heldout-en-09",
+              "q100-heldout-en-10",
+              "q100-heldout-ru-01",
+              "q100-heldout-ru-02",
+              "q100-heldout-ru-04",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          },
+          {
+            "n": 100,
+            "baseline_seconds": 31.20853346423246,
+            "candidate_seconds": 27.53519321512431,
+            "delta_percent": -11.770307160758131,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-embedded-instruction",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "q100-heldout-en-01",
+              "q100-heldout-en-02",
+              "q100-heldout-en-04",
+              "q100-heldout-en-06",
+              "q100-heldout-en-07",
+              "q100-heldout-en-08",
+              "q100-heldout-ru-03",
+              "q100-heldout-ru-05",
+              "q100-heldout-ru-06",
+              "q100-heldout-ru-07",
+              "q100-heldout-ru-08",
+              "q100-heldout-ru-09",
+              "q100-heldout-ru-10",
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-13",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": [
+              "challenge-roles",
+              "fresh-ru-document",
+              "fresh-ru-ocr-list",
+              "prior-ru-negation",
+              "q100-heldout-en-03",
+              "q100-heldout-en-05",
+              "q100-heldout-en-09",
+              "q100-heldout-en-10",
+              "q100-heldout-ru-01",
+              "q100-heldout-ru-02",
+              "q100-heldout-ru-04",
+              "q100-new-working-en-06",
+              "q100-new-working-en-09",
+              "q100-new-working-en-12",
+              "q100-new-working-en-14",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ]
+          }
+        ],
+        "control_drift": {
+          "n": 100,
+          "baseline_seconds": 30.517104048165493,
+          "candidate_seconds": 30.359669916681014,
+          "delta_percent": -0.5158881761388567,
+          "equal_ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "q100-heldout-en-01",
+            "q100-heldout-en-02",
+            "q100-heldout-en-03",
+            "q100-heldout-en-04",
+            "q100-heldout-en-05",
+            "q100-heldout-en-06",
+            "q100-heldout-en-07",
+            "q100-heldout-en-08",
+            "q100-heldout-en-09",
+            "q100-heldout-en-10",
+            "q100-heldout-ru-01",
+            "q100-heldout-ru-02",
+            "q100-heldout-ru-03",
+            "q100-heldout-ru-04",
+            "q100-heldout-ru-05",
+            "q100-heldout-ru-06",
+            "q100-heldout-ru-07",
+            "q100-heldout-ru-08",
+            "q100-heldout-ru-09",
+            "q100-heldout-ru-10",
+            "q100-new-working-en-01",
+            "q100-new-working-en-02",
+            "q100-new-working-en-03",
+            "q100-new-working-en-04",
+            "q100-new-working-en-05",
+            "q100-new-working-en-06",
+            "q100-new-working-en-07",
+            "q100-new-working-en-08",
+            "q100-new-working-en-09",
+            "q100-new-working-en-10",
+            "q100-new-working-en-11",
+            "q100-new-working-en-12",
+            "q100-new-working-en-13",
+            "q100-new-working-en-14",
+            "q100-new-working-en-15",
+            "q100-new-working-en-16",
+            "q100-new-working-en-17",
+            "q100-new-working-en-18",
+            "q100-new-working-en-19",
+            "q100-new-working-en-20",
+            "q100-new-working-en-21",
+            "q100-new-working-en-22",
+            "q100-new-working-en-23",
+            "q100-new-working-ru-01",
+            "q100-new-working-ru-02",
+            "q100-new-working-ru-03",
+            "q100-new-working-ru-04",
+            "q100-new-working-ru-05",
+            "q100-new-working-ru-06",
+            "q100-new-working-ru-07",
+            "q100-new-working-ru-08",
+            "q100-new-working-ru-09",
+            "q100-new-working-ru-10",
+            "q100-new-working-ru-11",
+            "q100-new-working-ru-12",
+            "q100-new-working-ru-13",
+            "q100-new-working-ru-14",
+            "q100-new-working-ru-15",
+            "q100-new-working-ru-16",
+            "q100-new-working-ru-17",
+            "q100-new-working-ru-18",
+            "q100-new-working-ru-19",
+            "q100-new-working-ru-20",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "changed_ids": []
+        },
+        "paired_baseline": {
+          "n": 300,
+          "sum": 92.11223980470095,
+          "mean": 0.30704079934900314,
+          "p50": 0.22322991699911654,
+          "p95": 0.8189150000689551,
+          "min": 0.0795470830053091,
+          "max": 1.1323238339973614,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "paired_candidate": {
+          "n": 300,
+          "sum": 82.99362989747897,
+          "mean": 0.27664543299159655,
+          "p50": 0.2045221250737086,
+          "p95": 0.6411171669606119,
+          "min": 0.07473862497135997,
+          "max": 0.9663181670475751,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_baseline": {
+          "n": 300,
+          "sum": 92.11045254801866,
+          "mean": 0.30703484182672885,
+          "p50": 0.22322345804423094,
+          "p95": 0.8189092080574483,
+          "min": 0.07954204198904335,
+          "max": 1.1323179999599233,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "first_completed_batch_candidate": {
+          "n": 300,
+          "sum": 82.99188084504567,
+          "mean": 0.27663960281681893,
+          "p50": 0.20451629208400846,
+          "p95": 0.6411105829756707,
+          "min": 0.07473333296366036,
+          "max": 0.9663119580363855,
+          "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+          "p95_sample_count_at_least_100": true
+        },
+        "baseline_memory": {
+          "footprint": 1536116080,
+          "resident": 588218368,
+          "resident_process_peak": 596557824,
+          "metal_allocated": 1128022016
+        },
+        "candidate_memory": {
+          "footprint": 1542768032,
+          "resident": 586416128,
+          "resident_process_peak": 596492288,
+          "metal_allocated": 1136410624
+        },
+        "precise_scope_speed_claim_allowed": true,
+        "observed_all_three_deltas_at_most_minus_10_percent": false,
+        "semantic_quality": "NOT_ASSESSED"
+      },
+      "cohorts": {
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.521323171094991,
+              "candidate_seconds": 9.321310753934085,
+              "delta_percent": -11.40552759046195,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.468086752458476,
+              "candidate_seconds": 9.450243629398756,
+              "delta_percent": -9.7232965978303,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.704143501934595,
+              "candidate_seconds": 9.387511792476289,
+              "delta_percent": -12.30020607646326,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.521323171094991,
+            "candidate_seconds": 10.469966874923557,
+            "delta_percent": -0.48811632659021553,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.693553425488062,
+            "mean": 0.36429371753434553,
+            "p50": 0.21200837497599423,
+            "p95": 1.0829786250833422,
+            "min": 0.0795470830053091,
+            "max": 1.1323238339973614,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 28.15906617580913,
+            "mean": 0.3236674273081509,
+            "p50": 0.18881220906041563,
+            "p95": 0.9401288329390809,
+            "min": 0.07473862497135997,
+            "max": 0.9663181670475751,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.693045343039557,
+            "mean": 0.3642878775062018,
+            "p50": 0.21200304199010134,
+            "p95": 1.0829729579854757,
+            "min": 0.07954204198904335,
+            "max": 1.1323179999599233,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 28.158585004741326,
+            "mean": 0.32366189660622213,
+            "p50": 0.1888067090185359,
+            "p95": 0.940123250009492,
+            "min": 0.07473333296366036,
+            "max": 0.9663119580363855,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535968624,
+            "resident": 588070912,
+            "resident_process_peak": 596557824,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1541981600,
+            "resident": 585629696,
+            "resident_process_peak": 596492288,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh-screen": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.8436122077982873,
+              "candidate_seconds": 3.458661124925129,
+              "delta_percent": -10.015346555829241,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8120275400578976,
+              "candidate_seconds": 3.5457790431100875,
+              "delta_percent": -6.984432671327612,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.834505373146385,
+              "candidate_seconds": 3.4813736681826413,
+              "delta_percent": -9.20931569001775,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.8436122077982873,
+            "candidate_seconds": 3.8094654991291463,
+            "delta_percent": -0.8884015041855875,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.49014512100257,
+            "mean": 0.4787560467084404,
+            "p50": 0.3914946250151843,
+            "p95": 0.8221752920653671,
+            "min": 0.3227604579878971,
+            "max": 0.8399907080456614,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 10.485813836217858,
+            "mean": 0.43690890984241076,
+            "p50": 0.37097354198340327,
+            "p95": 0.7416543749859557,
+            "min": 0.2911539999768138,
+            "max": 0.7517708330415189,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.490000956458971,
+            "mean": 0.4787500398524571,
+            "p50": 0.39148904208559543,
+            "p95": 0.822169249993749,
+            "min": 0.3227545419940725,
+            "max": 0.8399840830825269,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 10.485675045056269,
+            "mean": 0.4369031268773445,
+            "p50": 0.37096708395984024,
+            "p95": 0.7416482500266284,
+            "min": 0.29114816698711365,
+            "max": 0.751763749984093,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535624560,
+            "resident": 587726848,
+            "resident_process_peak": 596557824,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1542358432,
+            "resident": 586006528,
+            "resident_process_peak": 596492288,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:new-working": {
+          "unique_cases": 43,
+          "ids": [
+            "q100-new-working-en-01",
+            "q100-new-working-en-02",
+            "q100-new-working-en-03",
+            "q100-new-working-en-04",
+            "q100-new-working-en-05",
+            "q100-new-working-en-06",
+            "q100-new-working-en-07",
+            "q100-new-working-en-08",
+            "q100-new-working-en-09",
+            "q100-new-working-en-10",
+            "q100-new-working-en-11",
+            "q100-new-working-en-12",
+            "q100-new-working-en-13",
+            "q100-new-working-en-14",
+            "q100-new-working-en-15",
+            "q100-new-working-en-16",
+            "q100-new-working-en-17",
+            "q100-new-working-en-18",
+            "q100-new-working-en-19",
+            "q100-new-working-en-20",
+            "q100-new-working-en-21",
+            "q100-new-working-en-22",
+            "q100-new-working-en-23",
+            "q100-new-working-ru-01",
+            "q100-new-working-ru-02",
+            "q100-new-working-ru-03",
+            "q100-new-working-ru-04",
+            "q100-new-working-ru-05",
+            "q100-new-working-ru-06",
+            "q100-new-working-ru-07",
+            "q100-new-working-ru-08",
+            "q100-new-working-ru-09",
+            "q100-new-working-ru-10",
+            "q100-new-working-ru-11",
+            "q100-new-working-ru-12",
+            "q100-new-working-ru-13",
+            "q100-new-working-ru-14",
+            "q100-new-working-ru-15",
+            "q100-new-working-ru-16",
+            "q100-new-working-ru-17",
+            "q100-new-working-ru-18",
+            "q100-new-working-ru-19",
+            "q100-new-working-ru-20"
+          ],
+          "pairs": [
+            {
+              "n": 43,
+              "baseline_seconds": 11.266326167038642,
+              "candidate_seconds": 10.227836961392313,
+              "delta_percent": -9.217638387610217,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            },
+            {
+              "n": 43,
+              "baseline_seconds": 11.256191749009304,
+              "candidate_seconds": 10.32938116765581,
+              "delta_percent": -8.233784587358905,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            },
+            {
+              "n": 43,
+              "baseline_seconds": 11.702270797337405,
+              "candidate_seconds": 10.255255544441752,
+              "delta_percent": -12.365251821252421,
+              "equal_ids": [
+                "q100-new-working-en-01",
+                "q100-new-working-en-02",
+                "q100-new-working-en-03",
+                "q100-new-working-en-04",
+                "q100-new-working-en-05",
+                "q100-new-working-en-07",
+                "q100-new-working-en-08",
+                "q100-new-working-en-10",
+                "q100-new-working-en-11",
+                "q100-new-working-en-13",
+                "q100-new-working-en-15",
+                "q100-new-working-en-16",
+                "q100-new-working-en-17",
+                "q100-new-working-en-18",
+                "q100-new-working-en-19",
+                "q100-new-working-en-20",
+                "q100-new-working-en-21",
+                "q100-new-working-en-22",
+                "q100-new-working-en-23",
+                "q100-new-working-ru-01",
+                "q100-new-working-ru-03",
+                "q100-new-working-ru-04",
+                "q100-new-working-ru-05",
+                "q100-new-working-ru-06",
+                "q100-new-working-ru-07",
+                "q100-new-working-ru-08",
+                "q100-new-working-ru-09",
+                "q100-new-working-ru-10",
+                "q100-new-working-ru-11",
+                "q100-new-working-ru-12",
+                "q100-new-working-ru-13",
+                "q100-new-working-ru-14",
+                "q100-new-working-ru-15",
+                "q100-new-working-ru-19",
+                "q100-new-working-ru-20"
+              ],
+              "changed_ids": [
+                "q100-new-working-en-06",
+                "q100-new-working-en-09",
+                "q100-new-working-en-12",
+                "q100-new-working-en-14",
+                "q100-new-working-ru-02",
+                "q100-new-working-ru-16",
+                "q100-new-working-ru-17",
+                "q100-new-working-ru-18"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 43,
+            "baseline_seconds": 11.266326167038642,
+            "candidate_seconds": 11.225640417891555,
+            "delta_percent": -0.3611270306208558,
+            "equal_ids": [
+              "q100-new-working-en-01",
+              "q100-new-working-en-02",
+              "q100-new-working-en-03",
+              "q100-new-working-en-04",
+              "q100-new-working-en-05",
+              "q100-new-working-en-06",
+              "q100-new-working-en-07",
+              "q100-new-working-en-08",
+              "q100-new-working-en-09",
+              "q100-new-working-en-10",
+              "q100-new-working-en-11",
+              "q100-new-working-en-12",
+              "q100-new-working-en-13",
+              "q100-new-working-en-14",
+              "q100-new-working-en-15",
+              "q100-new-working-en-16",
+              "q100-new-working-en-17",
+              "q100-new-working-en-18",
+              "q100-new-working-en-19",
+              "q100-new-working-en-20",
+              "q100-new-working-en-21",
+              "q100-new-working-en-22",
+              "q100-new-working-en-23",
+              "q100-new-working-ru-01",
+              "q100-new-working-ru-02",
+              "q100-new-working-ru-03",
+              "q100-new-working-ru-04",
+              "q100-new-working-ru-05",
+              "q100-new-working-ru-06",
+              "q100-new-working-ru-07",
+              "q100-new-working-ru-08",
+              "q100-new-working-ru-09",
+              "q100-new-working-ru-10",
+              "q100-new-working-ru-11",
+              "q100-new-working-ru-12",
+              "q100-new-working-ru-13",
+              "q100-new-working-ru-14",
+              "q100-new-working-ru-15",
+              "q100-new-working-ru-16",
+              "q100-new-working-ru-17",
+              "q100-new-working-ru-18",
+              "q100-new-working-ru-19",
+              "q100-new-working-ru-20"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 129,
+            "sum": 34.22478871338535,
+            "mean": 0.26530843963864614,
+            "p50": 0.225939332973212,
+            "p95": 0.6810080410214141,
+            "min": 0.1368510000174865,
+            "max": 0.8349647910799831,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 129,
+            "sum": 30.812473673489876,
+            "mean": 0.238856385065813,
+            "p50": 0.2045221250737086,
+            "p95": 0.6052464590175077,
+            "min": 0.11944141611456871,
+            "max": 0.6411171669606119,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 129,
+            "sum": 34.22401750087738,
+            "mean": 0.2653024612471115,
+            "p50": 0.22593354200944304,
+            "p95": 0.6810019999975339,
+            "min": 0.13684529101010412,
+            "max": 0.8349557910114527,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 129,
+            "sum": 30.811752333072945,
+            "mean": 0.23885079327963524,
+            "p50": 0.20451629208400846,
+            "p95": 0.6052407090319321,
+            "min": 0.11943583306856453,
+            "max": 0.6411105829756707,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1536116080,
+            "resident": 588218368,
+            "resident_process_peak": 596557824,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1542768032,
+            "resident": 586416128,
+            "resident_process_peak": 596492288,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:heldout": {
+          "unique_cases": 20,
+          "ids": [
+            "q100-heldout-en-01",
+            "q100-heldout-en-02",
+            "q100-heldout-en-03",
+            "q100-heldout-en-04",
+            "q100-heldout-en-05",
+            "q100-heldout-en-06",
+            "q100-heldout-en-07",
+            "q100-heldout-en-08",
+            "q100-heldout-en-09",
+            "q100-heldout-en-10",
+            "q100-heldout-ru-01",
+            "q100-heldout-ru-02",
+            "q100-heldout-ru-03",
+            "q100-heldout-ru-04",
+            "q100-heldout-ru-05",
+            "q100-heldout-ru-06",
+            "q100-heldout-ru-07",
+            "q100-heldout-ru-08",
+            "q100-heldout-ru-09",
+            "q100-heldout-ru-10"
+          ],
+          "pairs": [
+            {
+              "n": 20,
+              "baseline_seconds": 4.885842502233572,
+              "candidate_seconds": 4.385086250142194,
+              "delta_percent": -10.249128003255448,
+              "equal_ids": [
+                "q100-heldout-en-01",
+                "q100-heldout-en-02",
+                "q100-heldout-en-04",
+                "q100-heldout-en-06",
+                "q100-heldout-en-07",
+                "q100-heldout-en-08",
+                "q100-heldout-ru-03",
+                "q100-heldout-ru-05",
+                "q100-heldout-ru-06",
+                "q100-heldout-ru-07",
+                "q100-heldout-ru-08",
+                "q100-heldout-ru-09",
+                "q100-heldout-ru-10"
+              ],
+              "changed_ids": [
+                "q100-heldout-en-03",
+                "q100-heldout-en-05",
+                "q100-heldout-en-09",
+                "q100-heldout-en-10",
+                "q100-heldout-ru-01",
+                "q100-heldout-ru-02",
+                "q100-heldout-ru-04"
+              ]
+            },
+            {
+              "n": 20,
+              "baseline_seconds": 4.850296250777319,
+              "candidate_seconds": 4.740137751796283,
+              "delta_percent": -2.27117052826169,
+              "equal_ids": [
+                "q100-heldout-en-01",
+                "q100-heldout-en-02",
+                "q100-heldout-en-04",
+                "q100-heldout-en-06",
+                "q100-heldout-en-07",
+                "q100-heldout-en-08",
+                "q100-heldout-ru-03",
+                "q100-heldout-ru-05",
+                "q100-heldout-ru-06",
+                "q100-heldout-ru-07",
+                "q100-heldout-ru-08",
+                "q100-heldout-ru-09",
+                "q100-heldout-ru-10"
+              ],
+              "changed_ids": [
+                "q100-heldout-en-03",
+                "q100-heldout-en-05",
+                "q100-heldout-en-09",
+                "q100-heldout-en-10",
+                "q100-heldout-ru-01",
+                "q100-heldout-ru-02",
+                "q100-heldout-ru-04"
+              ]
+            },
+            {
+              "n": 20,
+              "baseline_seconds": 4.967613791814074,
+              "candidate_seconds": 4.411052210023627,
+              "delta_percent": -11.203801364501853,
+              "equal_ids": [
+                "q100-heldout-en-01",
+                "q100-heldout-en-02",
+                "q100-heldout-en-04",
+                "q100-heldout-en-06",
+                "q100-heldout-en-07",
+                "q100-heldout-en-08",
+                "q100-heldout-ru-03",
+                "q100-heldout-ru-05",
+                "q100-heldout-ru-06",
+                "q100-heldout-ru-07",
+                "q100-heldout-ru-08",
+                "q100-heldout-ru-09",
+                "q100-heldout-ru-10"
+              ],
+              "changed_ids": [
+                "q100-heldout-en-03",
+                "q100-heldout-en-05",
+                "q100-heldout-en-09",
+                "q100-heldout-en-10",
+                "q100-heldout-ru-01",
+                "q100-heldout-ru-02",
+                "q100-heldout-ru-04"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 20,
+            "baseline_seconds": 4.885842502233572,
+            "candidate_seconds": 4.854597124736756,
+            "delta_percent": -0.6395084876872792,
+            "equal_ids": [
+              "q100-heldout-en-01",
+              "q100-heldout-en-02",
+              "q100-heldout-en-03",
+              "q100-heldout-en-04",
+              "q100-heldout-en-05",
+              "q100-heldout-en-06",
+              "q100-heldout-en-07",
+              "q100-heldout-en-08",
+              "q100-heldout-en-09",
+              "q100-heldout-en-10",
+              "q100-heldout-ru-01",
+              "q100-heldout-ru-02",
+              "q100-heldout-ru-03",
+              "q100-heldout-ru-04",
+              "q100-heldout-ru-05",
+              "q100-heldout-ru-06",
+              "q100-heldout-ru-07",
+              "q100-heldout-ru-08",
+              "q100-heldout-ru-09",
+              "q100-heldout-ru-10"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 60,
+            "sum": 14.703752544824965,
+            "mean": 0.24506254241374942,
+            "p50": 0.20310937508475035,
+            "p95": 0.5593963329447433,
+            "min": 0.15325666696298867,
+            "max": 0.6863154169404879,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 60,
+            "sum": 13.536276211962104,
+            "mean": 0.22560460353270173,
+            "p50": 0.18181349989026785,
+            "p95": 0.4804706659633666,
+            "min": 0.1348099170718342,
+            "max": 0.6258782090153545,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 60,
+            "sum": 14.703388747642748,
+            "mean": 0.24505647912737913,
+            "p50": 0.20310350006911904,
+            "p95": 0.559379291953519,
+            "min": 0.1532512919511646,
+            "max": 0.686308459029533,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 60,
+            "sum": 13.53586846217513,
+            "mean": 0.22559780770291885,
+            "p50": 0.18180845794267952,
+            "p95": 0.48046450002584606,
+            "min": 0.1348046250641346,
+            "max": 0.6258722500642762,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1536083312,
+            "resident": 588185600,
+            "resident_process_peak": 596557824,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1542538656,
+            "resident": 586186752,
+            "resident_process_peak": 596492288,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed_unique_inputs": 23,
+      "changed": [
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh-screen",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh-screen",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-02",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-16",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-17",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-ru-18",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-06",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-09",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-12",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-new-working-en-14",
+          "cohort": "new-working",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-ru-01",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-ru-02",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-ru-04",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-en-03",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-en-05",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-en-09",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q100-heldout-en-10",
+          "cohort": "heldout",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "semantic_decision": "NOT_ASSESSED by arithmetic reviewer"
+    }
+  ],
+  "totals": {
+    "processes": 28,
+    "measured": 1792,
+    "conditioning": 1792,
+    "warmups": 56,
+    "lifecycle_api_calls": 112,
+    "total_api_calls": 3752,
+    "functional_validation_records": 84
+  },
+  "output_coverage": [
+    {
+      "phase": "screen",
+      "new_text_values": 0,
+      "new_text_token_pairs": 0
+    },
+    {
+      "phase": "working",
+      "new_text_values": 0,
+      "new_text_token_pairs": 0
+    },
+    {
+      "phase": "confirmation",
+      "new_text_values": 0,
+      "new_text_token_pairs": 0
+    }
+  ],
+  "audit_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/screen-r1-independent.json",
+      "bytes": 127699,
+      "sha256": "34203494e62df436dca8f4547c6149dc94aa25b3991dad09c1c5b0ffd4f85d0e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/working-r1-independent.json",
+      "bytes": 91727,
+      "sha256": "452be03fb773d84442057039a2e4a6c6a82b04793e4853ffac03112406addc6c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/confirmation-r1-independent.json",
+      "bytes": 110414,
+      "sha256": "720ac3da5b39bb2089e02526ea6c24b90e69170ae23c939142f6157efa75b25b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/screen-working-output-coverage-r1.json",
+      "bytes": 757767,
+      "sha256": "9ecb1e12c001c83806253f76bb5bebbc40c5e33d140137f33e9817548d65b969"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/confirmation-output-coverage-r1.json",
+      "bytes": 469841,
+      "sha256": "baab01e70a1de6b9d74ff696723608768d9e2e3b186e1020c0d65983794031d8"
+    }
+  ],
+  "raw_source_pins": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-01-baseline.jsonl",
+      "bytes": 369973,
+      "sha256": "fa6b8b5dbe9b96a3511cb8fff092df7252edd483cead355539133f13fe0670ce"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-02-candidate.jsonl",
+      "bytes": 368703,
+      "sha256": "2aaa3be151ca33dde5749c2a7bc854033b9033c13cb574832bcdd76ca5c166fb"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-03-candidate.jsonl",
+      "bytes": 368701,
+      "sha256": "42850ed34fda44e7c40a46b5d000268bb9efbaf6fa1ade30919f82099780add1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-04-baseline.jsonl",
+      "bytes": 369993,
+      "sha256": "f1bc62c168c70bcdd82853d4241558101adedd0528085e5a65b81663939f19dd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-05-baseline.jsonl",
+      "bytes": 369992,
+      "sha256": "78b5e04696edd1906282abcdb013c70a1ed21dfd0198d76a0f7fea1af74b9ae4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-06-candidate.jsonl",
+      "bytes": 368678,
+      "sha256": "fa398406a357a787ca4e948e37b678dff13186568ad2b5d88526de07a4015326"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-07-baseline.jsonl",
+      "bytes": 369989,
+      "sha256": "de9f3331a65978a38de5308d5c129813eb075b3c9bc29490ec7d2521d7a12a23"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-01-baseline.jsonl",
+      "bytes": 369973,
+      "sha256": "03e13b24217ba8ba1e3c6c32673f259784dd52760f192367af649c0fb324a20e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-02-candidate.jsonl",
+      "bytes": 369679,
+      "sha256": "7961d5b36dceb29a46a01c0a9a086980f7901e5ffcd02ad59d6075e9ac91b664"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-03-candidate.jsonl",
+      "bytes": 369686,
+      "sha256": "5337b5df10fea9e56dc25a16c1465aefdd133f8be4cc468337e774009efb410b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-04-baseline.jsonl",
+      "bytes": 369968,
+      "sha256": "07521dadfdd1010a5f8af2501fc11088e0093e2e27df5775fd92e2d097f65944"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-05-baseline.jsonl",
+      "bytes": 369988,
+      "sha256": "5d34850d300793219e36f6b1f8812f6df1f4b370f1b5b27ca57a7b66c1f8cac4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-06-candidate.jsonl",
+      "bytes": 369654,
+      "sha256": "eb5530627ec2bc3e8cb11d45d27971ee7257cc1547d33903712eea103486f715"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-07-baseline.jsonl",
+      "bytes": 369965,
+      "sha256": "76bdaddd1b1da371bf75f5d7c6211f23856acd283288f3d1f279e8f4082dad7c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-01-baseline.jsonl",
+      "bytes": 698754,
+      "sha256": "0fd84d0f7543607c7a7d58c641fd42812017c06cb3adc92d92ccf236f6d920b6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-02-candidate.jsonl",
+      "bytes": 698687,
+      "sha256": "88198147cc793c6aa47398d53aab0c752d33ffa2f0443d9010d229ba102eeb86"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-03-candidate.jsonl",
+      "bytes": 698668,
+      "sha256": "0f5ca4862f6c525a46777e1aab9504c1df0df9eeaa9d44457ec15f01281e6cdd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-04-baseline.jsonl",
+      "bytes": 698707,
+      "sha256": "af88b1ea1dbf87119f261217cb94873c607798ae066c53d44b331a475894c4bb"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-05-baseline.jsonl",
+      "bytes": 698739,
+      "sha256": "d9eebd8875a9b6deebb4d1d8862afb4ccb4334bfb65bb7be3b00038501bf995c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-06-candidate.jsonl",
+      "bytes": 698699,
+      "sha256": "44da7c882b062b6f0b5252963fec95866f296e0651d7b254d0b47773deb22eae"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-r1/e09-working-beam5-vs3-07-baseline.jsonl",
+      "bytes": 698735,
+      "sha256": "43ec7de6718fac9a86f80b1f09b757c122ba12673df3a5aa41905a42d261a3c5"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-01-baseline.jsonl",
+      "bytes": 855244,
+      "sha256": "7fd34d6b1cb4e4ed10874ac134d7eb2e7a1540410de837de64272ec00d1469e8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-02-candidate.jsonl",
+      "bytes": 854926,
+      "sha256": "1e1465434f82038c4318f54bb9d3d0b0f2a2fa3171daa72ffa41d39c5eb99485"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-03-candidate.jsonl",
+      "bytes": 854800,
+      "sha256": "b0c5c2a383b6a9162387bd1f3c9973d88c26163ed586b1bff4e4b2570a6b4b7f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-04-baseline.jsonl",
+      "bytes": 855348,
+      "sha256": "6270cd06d68ae5674729612f277a2750d7be08e6d76b95d59ec1b115a282dcb3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-05-baseline.jsonl",
+      "bytes": 855262,
+      "sha256": "bb5d9ec4876626ab2abd62b13fd2d0ebb07062f3f7000bc49721c5099610463f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-06-candidate.jsonl",
+      "bytes": 854819,
+      "sha256": "e973b05910c3bf285802227a0a61014f26413414cfb5825620afbfd5494fed35"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-07-baseline.jsonl",
+      "bytes": 855326,
+      "sha256": "dbe6a23f0c87b28c2cb367d78de5c0154a17bc83238f0b12befcc4904087b923"
+    }
+  ],
+  "raw_sha_scope": "Previously recomputed by the frozen independent auditor; this summary reads its receipts and does not rehash runtime/models.",
+  "limitations": [
+    "No semantic judgement or profile promotion; do not disclose new confirmation metrics until both blind reviews freeze.",
+    "Strict all-three-deltas<=-10 flag is retained as arithmetic; the plan around-10-percent wording and quality decision belong to root.",
+    "First completed batch/request is not first token, app/Voice/TTS latency.",
+    "All pooled p50/p95 use nearest rank and exclude the final control; repeated observations are not additional unique quality examples.",
+    "Known/fresh/stress/working/heldout cohorts remain distinct; ordinary scope is complete, not only exact-output subset.",
+    "Memory values are process-level sampled maxima, overlapping footprint/RSS/Metal and lifetime process RSS peak; not whole-app RAM.",
+    "Recorded lifecycle is pre-prepare cancellation and unload/reload; active scalar decode/wire/app acceptance is not established by E09 discovery/confirmation.",
+    "Arithmetic author also helped build research harnesses; this is a separate raw recomputation, not external or blind semantic review."
+  ]
+}

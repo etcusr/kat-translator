@@ -1,0 +1,268 @@
+{
+  "status": "completed",
+  "started": 1796178251.567318,
+  "commands": [
+    {
+      "name": "baseline-configure",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/shared/native/OpusRuntime",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-DCT2_SOURCE=<REPO>/Dependencies/vendor/CTranslate2",
+        "-DSPM_SOURCE=<REPO>/Dependencies/vendor/sentencepiece",
+        "-DWITH_MPS=OFF"
+      ],
+      "started": 1796178253.0493171,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/baseline-configure.log",
+      "pid": 88811,
+      "exit_code": 0,
+      "finished": 1796178254.450908
+    },
+    {
+      "name": "baseline-build",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0",
+        "--target",
+        "OpusRuntime",
+        "--parallel",
+        "4"
+      ],
+      "started": 1796178254.451394,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/baseline-build.log",
+      "pid": 89013,
+      "exit_code": 0,
+      "finished": 1796178288.700617
+    },
+    {
+      "name": "trace-build-baseline",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_trace_build.py",
+        "--build-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-baseline"
+      ],
+      "started": 1796178288.70644,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-build-baseline.log",
+      "pid": 90273,
+      "exit_code": 0,
+      "finished": 1796178289.904947
+    },
+    {
+      "name": "trace-build-candidate",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_trace_build.py",
+        "--build-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate"
+      ],
+      "started": 1796178289.905699,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-build-candidate.log",
+      "pid": 90279,
+      "exit_code": 0,
+      "finished": 1796178291.052078
+    },
+    {
+      "name": "lifecycle-baseline",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_lifecycle.py",
+        "--library",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "--model",
+        "<REPO>/model-store/downloads/opus-big",
+        "--metrics",
+        "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/lifecycle-baseline.jsonl",
+        "--label",
+        "e04a-baseline",
+        "--trace-library",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-baseline/libOpusTrace.dylib"
+      ],
+      "started": 1796178291.052671,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/lifecycle-baseline.log",
+      "pid": 90285,
+      "exit_code": 0,
+      "finished": 1796178300.260622
+    },
+    {
+      "name": "lifecycle-candidate",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_lifecycle.py",
+        "--library",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "--model",
+        "<REPO>/model-store/downloads/opus-big",
+        "--metrics",
+        "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/lifecycle-candidate.jsonl",
+        "--label",
+        "e04a-candidate",
+        "--trace-library",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/libOpusTrace.dylib"
+      ],
+      "started": 1796178300.2612422,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/lifecycle-candidate.log",
+      "pid": 90295,
+      "exit_code": 0,
+      "finished": 1796178308.779674
+    },
+    {
+      "name": "series-legacy-big",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/legacy-big-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/legacy-big-receipts"
+      ],
+      "started": 1796178308.7810612,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/series-legacy-big.log",
+      "pid": 90306,
+      "exit_code": 0,
+      "finished": 1796178410.2617102
+    },
+    {
+      "name": "analysis-legacy-big",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/legacy-big-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/legacy-big-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/legacy-big-summary.json",
+        "--drift",
+        "e04a-legacy-big-01-baseline:e04a-legacy-big-07-baseline",
+        "--pair",
+        "e04a-legacy-big-01-baseline:e04a-legacy-big-02-candidate",
+        "--pair",
+        "e04a-legacy-big-04-baseline:e04a-legacy-big-03-candidate",
+        "--pair",
+        "e04a-legacy-big-05-baseline:e04a-legacy-big-06-candidate"
+      ],
+      "started": 1796178410.2631412,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/analysis-legacy-big.log",
+      "pid": 90439,
+      "exit_code": 0,
+      "finished": 1796178410.337537
+    },
+    {
+      "name": "series-directions",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/directions-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/directions-receipts"
+      ],
+      "started": 1796178410.338593,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/series-directions.log",
+      "pid": 90440,
+      "exit_code": 0,
+      "finished": 1796178433.951963
+    },
+    {
+      "name": "analysis-directions",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/directions-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/directions-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/directions-summary.json",
+        "--drift",
+        "e04a-directions-01-baseline:e04a-directions-07-baseline",
+        "--pair",
+        "e04a-directions-01-baseline:e04a-directions-02-candidate",
+        "--pair",
+        "e04a-directions-04-baseline:e04a-directions-03-candidate",
+        "--pair",
+        "e04a-directions-05-baseline:e04a-directions-06-candidate"
+      ],
+      "started": 1796178433.952618,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/analysis-directions.log",
+      "pid": 90487,
+      "exit_code": 0,
+      "finished": 1796178434.002203
+    },
+    {
+      "name": "ios-configure",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/shared/native/OpusRuntime",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-ios-4.9.1",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_SYSTEM_NAME=iOS",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=18.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk",
+        "-DCT2_SOURCE=<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1",
+        "-DSPM_SOURCE=<REPO>/Dependencies/vendor/sentencepiece",
+        "-DWITH_MPS=OFF"
+      ],
+      "started": 1796178435.044408,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/ios-configure.log",
+      "pid": 90492,
+      "exit_code": 0,
+      "finished": 1796178436.355424
+    },
+    {
+      "name": "ios-build",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-ios-4.9.1",
+        "--target",
+        "OpusRuntime",
+        "--parallel",
+        "4"
+      ],
+      "started": 1796178436.356041,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/ios-build.log",
+      "pid": 90645,
+      "exit_code": 0,
+      "finished": 1796178476.726058
+    }
+  ],
+  "finished": 1796178476.815205
+}

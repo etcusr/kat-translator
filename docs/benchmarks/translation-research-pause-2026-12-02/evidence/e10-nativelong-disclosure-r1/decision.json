@@ -1,0 +1,35 @@
+{
+  "schema": "kat.nativelong.screen-decision.v1",
+  "created": "2026-12-02T04:10:33.058960-08:00",
+  "status": "not_promoted_from_limited_document_screen",
+  "evidence": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-disclosure-r1/joined-review.json",
+    "bytes": 50665,
+    "sha256": "191c59859471e6be5f90829c6d276e835fb70f48678ba9e8922b6ae4bc09826e"
+  },
+  "launch_conditions": {
+    "document_scenario": true,
+    "official_specific_routes": true,
+    "fresh_bn_review_before_candidate": true,
+    "technical_smoke_pass": true,
+    "full7x2_documents": true
+  },
+  "decision": {
+    "product_integration": false,
+    "finalist100": false,
+    "expanded_long_document_series": false,
+    "retain_current_bn_chunking": true
+  },
+  "reason": [
+    "The candidate preserves all source blocks and repairs several Bn wording/terminology defects, but adds a confirmed operational qualifier signed upon unloading on the known logistics document.",
+    "The two independent frozen readings disagree materially about the net case-level benefit: root sees Bn2 versus candidate1 major-error documents, peer sees Bn2 versus candidate3. Shared backup timing, candidate Wednesday afternoon shift and Bn identifier severity remain explicit disputes.",
+    "RU->EN contains the new confirmed logistics error; EN->RU improved terms coexist with a disputed earlier acceptance deadline. No sufficiently clear improvement across the intended mandatory document routes supports selecting a new long-document profile now.",
+    "No reliable resource advantage supports adoption: both control series drift beyond5%, there are no paired candidate/control blocks, and memory scopes/accounting differ.",
+    "Seven mostly short-to-medium documents, one process per model and two repeats do not demonstrate the advertised maximum context or whole-app behavior. Preserve this negative/mixed screen without expanding or retuning to seek a favorable result."
+  ],
+  "return_condition": "A concrete changed model/runtime/profile or a newly defined user document need addresses the observed tradeoffs; use a new preregistered experiment and fresh controls.",
+  "scope": "Decision applies to this pinned Q4_K_M native MTP0/8192 context profile versus current Bn chunking; not a claim about every NativeLong configuration or direction.",
+  "timing_claim_allowed": false,
+  "raw_and_reviews_preserved": true,
+  "all_source_blocks_retained": true
+}

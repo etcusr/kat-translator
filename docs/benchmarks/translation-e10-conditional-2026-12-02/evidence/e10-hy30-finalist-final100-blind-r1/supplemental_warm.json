@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cohort": "supplemental_warm",
+  "cases": [
+    {
+      "id": "W001",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Спасибо за помощь. До встречи завтра.",
+      "source_text_sha256": "0d534e7e8a5003e5914156f7c3da1c88764311e31ac595f6e2930afb1c320268",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Thank you for your help. See you tomorrow.",
+          "text_sha256": "c4626c0570e78779612e2f2620ab4d8aa6ee318b766f5c21f45789415bfec3dd"
+        }
+      ],
+      "criteria": {
+        "kind": "supplemental_warm",
+        "counted_in_ordinary_quality": false
+      }
+    },
+    {
+      "id": "W002",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Thank you for your help. See you tomorrow.",
+      "source_text_sha256": "c4626c0570e78779612e2f2620ab4d8aa6ee318b766f5c21f45789415bfec3dd",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Спасибо за помощь. Увидимся завтра.",
+          "text_sha256": "e9eab3c88a91fafa4e03bb476551ac4b12ae0c1605ede51b9205b6b80838735a"
+        },
+        {
+          "label": "B",
+          "text": "Спасибо за вашу помощь. До завтра.",
+          "text_sha256": "1a82562fd47d064b32d8162bcd1eaf9126a0fcb3ead225f0ee3fc7ac2e34a961"
+        }
+      ],
+      "criteria": {
+        "kind": "supplemental_warm",
+        "counted_in_ordinary_quality": false
+      }
+    }
+  ],
+  "source_exposure": "Known warmup cases, excluded from ordinary-case semantic counts."
+}

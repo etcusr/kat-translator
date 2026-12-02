@@ -1,0 +1,292 @@
+{
+  "started": 1796174395.367053,
+  "source": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44",
+  "revision": "171527522610996f5f0acf12334e185156ca8f44",
+  "source_proof": {
+    "receipt": {
+      "revision": "171527522610996f5f0acf12334e185156ca8f44",
+      "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/171527522610996f5f0acf12334e185156ca8f44",
+      "archive_sha256": "00fe7d900aac2906edb7fee0a11c7255709f72c022ac1ba54a58984562eaf60c",
+      "archive_bytes": 39780440,
+      "source": ".build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44",
+      "members": 5239
+    },
+    "source_files_verified": 4741
+  },
+  "host_cpu": "Apple M1 Max",
+  "os": "27.2.1",
+  "machine": "arm64",
+  "status": "built_not_run",
+  "commands": [
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=14.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DBUILD_SHARED_LIBS=OFF",
+        "-DLLAMA_BUILD_TESTS=ON",
+        "-DLLAMA_BUILD_EXAMPLES=OFF",
+        "-DLLAMA_BUILD_TOOLS=OFF",
+        "-DLLAMA_BUILD_APP=OFF",
+        "-DLLAMA_BUILD_COMMON=ON",
+        "-DLLAMA_BUILD_SERVER=OFF",
+        "-DLLAMA_BUILD_MTMD=OFF",
+        "-DLLAMA_CURL=OFF",
+        "-DLLAMA_OPENSSL=OFF",
+        "-DGGML_METAL=ON",
+        "-DGGML_METAL_EMBED_LIBRARY=ON",
+        "-DGGML_BLAS=ON",
+        "-DGGML_OPENMP=OFF",
+        "-DGGML_NATIVE=OFF"
+      ],
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/configure.log",
+      "started": 1796174395.393124,
+      "seconds": 4.09542989730835,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake",
+        "--config",
+        "Release",
+        "--target",
+        "llama-common",
+        "test-llama-context",
+        "--parallel",
+        "4"
+      ],
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/compile.log",
+      "started": 1796174399.4890082,
+      "seconds": 62.711376905441284,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "clang++",
+        "-target",
+        "arm64-apple-macos14.0",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-std=c++17",
+        "-O2",
+        "-dynamiclib",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/native/TranslationRuntime.cpp",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/include",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/ggml/include",
+        "-Wl,-all_load",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/src/libllama.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-blas/libggml-blas.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-metal/libggml-metal.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-cpu.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "MetalKit",
+        "-framework",
+        "Accelerate",
+        "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/native/exports.txt",
+        "-install_name",
+        "@rpath/libTranslationRuntime-nomtp.dylib",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/libTranslationRuntime-nomtp.dylib"
+      ],
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/link-nomtp.log",
+      "started": 1796174462.220664,
+      "seconds": 1.128607988357544,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "clang++",
+        "-target",
+        "arm64-apple-macos14.0",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-std=c++17",
+        "-O2",
+        "-dynamiclib",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/native/TranslationRuntime.cpp",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/native/IndexMTP.cpp",
+        "-DKAT_IOS_MTP=1",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/common",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/vendor",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/include",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/ggml/include",
+        "-Wl,-all_load",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/src/libllama.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-blas/libggml-blas.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-metal/libggml-metal.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-cpu.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "MetalKit",
+        "-framework",
+        "Accelerate",
+        "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/native/exports.txt",
+        "-install_name",
+        "@rpath/libTranslationRuntime-mtp.dylib",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/libTranslationRuntime-mtp.dylib"
+      ],
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/link-mtp.log",
+      "started": 1796174463.349783,
+      "seconds": 1.2118651866912842,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "clang++",
+        "-target",
+        "arm64-apple-macos14.0",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-std=c++17",
+        "-O2",
+        "-dynamiclib",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/trace/TranslationRuntime.cpp",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/trace/IndexMTP.cpp",
+        "-DKAT_IOS_MTP=1",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/common",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/vendor",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/include",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44/ggml/include",
+        "-Wl,-all_load",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/src/libllama.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-blas/libggml-blas.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-metal/libggml-metal.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-cpu.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common-base.a",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "MetalKit",
+        "-framework",
+        "Accelerate",
+        "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/trace/exports.txt",
+        "-install_name",
+        "@rpath/libTranslationRuntime-mtp-trace.dylib",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/libTranslationRuntime-mtp-trace.dylib"
+      ],
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/link-mtp-trace.log",
+      "started": 1796174464.562171,
+      "seconds": 1.224031925201416,
+      "returncode": 0
+    }
+  ],
+  "inputs": {
+    "TranslationRuntime.cpp": {
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+      "bytes": 11838
+    },
+    "TranslationRuntime.h": {
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+      "bytes": 1368
+    },
+    "IndexMTP.cpp": {
+      "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+      "bytes": 7100
+    },
+    "IndexMTP.h": {
+      "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+      "bytes": 673
+    },
+    "exports.txt": {
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+      "bytes": 118
+    }
+  },
+  "scope": "Mac Metal harness, iOS-like MTP2; no physical iPhone claim",
+  "cmake": {
+    "path": "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+    "sha256": "cb2cbe87f7a7914bec020cf4afcda9c0e64ded2c69ed70a75cd46a2b45674c80"
+  },
+  "static_libraries": {
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/src/libllama.a": {
+      "sha256": "067a54963810f04d846d3a8dbd1eac2752bbdf08c224d2d0fe343d91e1ce14d5",
+      "bytes": 7228672
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-blas/libggml-blas.a": {
+      "sha256": "c87e2937b8293b052b81eb009b6faab42da901b7406ed8c89db00525fd7055ed",
+      "bytes": 21216
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/ggml-metal/libggml-metal.a": {
+      "sha256": "ba41018cfd12c98093f70ce0f8ac225e5dfb3da2e0fe6b07801e9fa56bc92c41",
+      "bytes": 6200728
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-base.a": {
+      "sha256": "7e0e99fbd1f2b1477ee66f2fb904c6a047fb64154f15b84fae5bfcfc54d4d988",
+      "bytes": 1094184
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml-cpu.a": {
+      "sha256": "3852963feff80d8092228cef89a5322b57bac9c2dc82c9a2f9badda9fefba95c",
+      "bytes": 1234240
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/ggml/src/libggml.a": {
+      "sha256": "370babe15cbe553bf501cf89b878f53d57bc3a4fafb8ba200613fe03ea0eedb3",
+      "bytes": 41408
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common.a": {
+      "sha256": "c0f83153ecc8ea386d24d127754b43dac01ba7927b0e5381d4704772735244bf",
+      "bytes": 9591656
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/common/libllama-common-base.a": {
+      "sha256": "86f084a7c8675da692bd6b72b799bc336d25573a15fa113e4c4c529cd6b45675",
+      "bytes": 4472
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a": {
+      "sha256": "43c01890ca7949a9805c013ea6a39c4acbfc26dae27c49b83bce888ca45d5120",
+      "bytes": 1595976
+    }
+  },
+  "artifacts": {
+    "libTranslationRuntime-mtp.dylib": {
+      "sha256": "e152d73961be30a826326253d5c9072a750db5b3ae9e980c3f0fba3e2ead6af8",
+      "bytes": 17241520
+    },
+    "libTranslationRuntime-nomtp.dylib": {
+      "sha256": "c586e88a19d9c29179add6d40102ad5bf2ad8a167672cf6f10207e109304f34f",
+      "bytes": 17221920
+    },
+    "libTranslationRuntime-mtp-trace.dylib": {
+      "sha256": "8b110e8b9b63fa193871b6489d93ee9492cdf5242100714c7d16c6722d50143b",
+      "bytes": 17241528
+    }
+  },
+  "upstream_state_test": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/bin/test-llama-context",
+  "finished": 1796174465.812764
+}

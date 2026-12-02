@@ -1,0 +1,580 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "baseline_scalar_complete",
+      "passed": true
+    },
+    {
+      "name": "production_reference_complete",
+      "passed": true
+    },
+    {
+      "name": "baseline_scalar_exact_for_probe_inputs",
+      "passed": true
+    },
+    {
+      "name": "reversed_item_order_exact",
+      "passed": true
+    },
+    {
+      "name": "output_capacity_is_per_item",
+      "passed": true
+    },
+    {
+      "name": "mixed_input_limit_within_group_budget",
+      "passed": true
+    },
+    {
+      "name": "input_limit_is_per_item",
+      "passed": true
+    },
+    {
+      "name": "oversized_group_rejected_empty",
+      "passed": true
+    },
+    {
+      "name": "token_budget_rejected_empty",
+      "passed": true
+    },
+    {
+      "name": "pre_cancel_empty",
+      "passed": true
+    },
+    {
+      "name": "production_same_input_recovery",
+      "passed": true
+    },
+    {
+      "name": "production_trace_exact",
+      "passed": true
+    },
+    {
+      "name": "active_decode_cancel_empty",
+      "passed": true
+    },
+    {
+      "name": "trace_same_context_recovery_exact",
+      "passed": true
+    },
+    {
+      "name": "explicit_unload_empty_context",
+      "passed": true
+    },
+    {
+      "name": "explicit_reload_exact",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "name": "baseline_scalar",
+      "value": [
+        {
+          "input": {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          "code": 0,
+          "output": "El archivo se cerrará el 14 de marzo a las 17:20.",
+          "error": null
+        },
+        {
+          "input": {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          },
+          "code": 0,
+          "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "production_reference",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_reversed_order",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_output_capacity",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 1,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          1,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_mixed_input_limit",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 1,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example ",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_oversized_group",
+      "value": {
+        "code": -1,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": -1,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": -1,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "code": -1,
+            "output": ""
+          }
+        ],
+        "error": "unknown native error",
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_oversized_budget",
+      "value": {
+        "code": -1,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": -1,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "code": -1,
+            "output": ""
+          }
+        ],
+        "error": "unknown native error",
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example ",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example example ",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_pre_cancel",
+      "value": {
+        "code": 2,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 2,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 2,
+            "output": ""
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "production_pre_cancel_recovery",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "trace_reference",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ],
+        "decoder_steps": 26,
+        "scope_active_after": 0
+      }
+    },
+    {
+      "name": "trace_decode_cancel",
+      "value": {
+        "code": 2,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 2,
+            "output": ""
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 2,
+            "output": ""
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ],
+        "decoder_steps": 3,
+        "scope_active_after": 0
+      }
+    },
+    {
+      "name": "trace_same_input_recovery",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ],
+        "decoder_steps": 26,
+        "scope_active_after": 0
+      }
+    },
+    {
+      "name": "production_unload_reload",
+      "value": {
+        "code": 0,
+        "outputs": [
+          {
+            "id": "e05-en-es-archive-1",
+            "code": 0,
+            "output": "El archivo se cerrará el 14 de marzo a las 17:20."
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "code": 0,
+            "output": "Devuelva las carpetas numeradas al gabinete C, pero deje las carpetas sin numerar en el escritorio."
+          }
+        ],
+        "error": null,
+        "input": [
+          {
+            "id": "e05-en-es-archive-1",
+            "text": "The archive will close on 14 March at 17:20.",
+            "source": "en",
+            "target": "es"
+          },
+          {
+            "id": "e05-en-es-archive-2",
+            "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+            "source": "en",
+            "target": "es"
+          }
+        ],
+        "capacities": [
+          65536,
+          65536
+        ]
+      }
+    }
+  ],
+  "original_two_segment_input": [
+    {
+      "id": "e05-en-es-archive-1",
+      "text": "The archive will close on 14 March at 17:20.",
+      "source": "en",
+      "target": "es"
+    },
+    {
+      "id": "e05-en-es-archive-2",
+      "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk.",
+      "source": "en",
+      "target": "es"
+    }
+  ],
+  "limits": [
+    "Trace diagnostic sets the ordinary cancellation flag at actual decode step3; not external/UI latency.",
+    "Trace library never appears in timing schedules.",
+    "Explicit context unload/reload is not OS memory-pressure or app lifecycle acceptance.",
+    "Production ABI exposes no true load counter; context reuse is established, load transitions are source-informed."
+  ]
+}

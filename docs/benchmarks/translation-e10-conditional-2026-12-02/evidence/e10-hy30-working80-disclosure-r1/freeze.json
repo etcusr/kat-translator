@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-02T15:31:20.548112+00:00",
+  "files": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/joined-review.json",
+      "bytes": 438862,
+      "sha256": "0227f1b0a9d93d9a37200176693cd44fcf4dd3cecb95c6b5a7b39580d99ea2a7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/metrics-from-existing-analysis.json",
+      "bytes": 31174,
+      "sha256": "2eb08057a66d58b571d37d77fb321cb30368001c3fbee1943278ca6783b95d83"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/working-review-decision.json",
+      "bytes": 3816,
+      "sha256": "e76256c64239595b141d3fee3ffd3420dae4d2475128bc381540c5565aed27bf"
+    }
+  ],
+  "join_helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/resume-2026-12-02-r1/disclose_working80.py",
+    "bytes": 10229,
+    "sha256": "e1b154412cc898927d55442b67f327e6b14140fc3070e598055184b93d186855"
+  },
+  "new_heldout20_read": false,
+  "final100_admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-admission-r1.json",
+    "bytes": 4632,
+    "sha256": "49f7cb9a6fa3590abafd510f025022205c0c9ca83158efbaa94a0867b7655336"
+  }
+}

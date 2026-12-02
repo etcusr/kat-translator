@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_SUPPORTED_FOR_ROOT_FUNCTIONAL_RUN",
+  "host_id": "m1-max",
+  "scope": "Independent source-only review of the exact r1-to-r2 model-root binding patch. Original helper had been read in full; r2 changes were read in full. No helper mode, runtime import, model load, model hash, build or inference executed by this reviewer.",
+  "author_checks": "The author's r2 source-check receipt was read and pinned, not independently rerun. This review separately checked the complete patch and matching run_series and ct2_series source contracts.",
+  "helper": {
+    "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+    "bytes": 35442,
+    "sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405"
+  },
+  "previous_helper_sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e",
+  "resolved_findings": [
+    {
+      "id": "actual_model_root_not_bound_to_verified_manifest",
+      "resolution": [
+        "Prepared schema v2 binds canonical actual model root to exactly 18 accepted artifacts: the exact nine files in each en-zle/zle-en subtree. Missing, duplicate, external or unexpected model records are rejected.",
+        "state, plan, run config and run receipts are bound to accepted audit evidence hashes and retained in prepared reference_metadata_pins. Actual config SHA is cross-checked against the runner receipt.",
+        "All seven actual run slots require beams [5,3,3,5,5,3,5], the same manifest/corpus, matching run IDs, completed status and exit0.",
+        "Prepared validation rebuilds the exact binding. Preflight and postflight hashes must cover the identical canonical path/bytes/SHA records. check_model_layout runs before Engine initialization and checks actual file set, file aliases and stat sizes.",
+        "run_series emits the exact receipt fields required by r2. ct2_series artifact returns canonical path/bytes/SHA, matching the new exact equality check."
+      ],
+      "remaining_blocker": false
+    }
+  ],
+  "unchanged_scope": [
+    "Only scalar EN↔RU num_beams changes to 3; all other scalar routes and run_batch remain beam5. Profile transformation, generation, cancellation and comparison function ASTs are unchanged in r2.",
+    "Actual Engine.run must reproduce complete confirmation outputs and token IDs, scalar/list tokenizer tensors, expected prefixes, count and generation kwargs.",
+    "Third observed stopping-criterion call cancellation, same-input recovery, input guard and logical unload/reload remain required.",
+    "Separate pinned runtime processes, actual process exit receipts, pre/postflight verification and complete comparison remain mandatory before a functional PASS."
+  ],
+  "limitations": [
+    "Source support is not runtime execution, functional PASS, performance improvement, app/Voice/Quick/wire-cancellation acceptance, UK/BE quality acceptance or device acceptance.",
+    "The generate observer retains an original bound model method in a closure, creating a reference cycle. Logical cache clear and reload do not prove immediate release of old model weights; no actual RAM-release claim is supported.",
+    "Pre/postflight file hashes and layout checks support the coordinated non-mutating experiment; they are not a transactional filesystem snapshot against concurrent external edits.",
+    "The separately prepared timing helpers were not broadly reviewed by this narrow source review and remain gated on the functional result."
+  ],
+  "preservation": {
+    "r1_source_and_prepared_inputs_retained": true,
+    "root_r1_was_preparation_only_no_engine_or_inference": true,
+    "r1_inputs_are_superseded_before_execution": true,
+    "no_existing_frozen_review_or_helper_rewritten": true
+  },
+  "remaining_blocking_findings": [],
+  "next_action": "Root may create fresh r2 admission/prepared inputs using the frozen helper, then execute the required preflight, separate baseline/candidate functional probes and postflight. No test result is inferred in advance.",
+  "created_utc": "2026-12-02T09:06:50.150572+00:00",
+  "evidence_pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/model-root-binding-r2.patch",
+      "bytes": 8137,
+      "sha256": "02463d191bb43b5c697b6c7752fade03b8ac4537a0e2ecd8440c5f6bad5d2802"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/source-checks-r2.json",
+      "bytes": 1611,
+      "sha256": "ab46c449406c3f8814c13b30e83188ef6f1ff44da3db3ce740e1bfd968cfc989"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/manifest-r2.json",
+      "bytes": 4668,
+      "sha256": "c6013e2f2cafa1b778e05f392f0604f758d8007ac94d1fc215f20cd29162b3f2"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/snapshot-manifest.json",
+      "bytes": 3864,
+      "sha256": "72286cc20b3efdd0fe779aaf8e61a610b45bfe83c706c76823f202ff6bc2be46"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-independent-review/review-source-7724897f.json",
+      "bytes": 2936,
+      "sha256": "47620aaf904ee5b0146d00719d99169f69878b426a6cee6543886fcf59015486"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    }
+  ]
+}

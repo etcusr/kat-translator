@@ -1,0 +1,135 @@
+--- r1/scalar_bridge.py
++++ r2/scalar_bridge.py
+@@ -77,6 +77,43 @@
+              isinstance(n.func, ast.Attribute) and n.func.attr == "generate"]
+     require(len(calls) == 1, "Exactly one generation call per production method")
+     return fn, calls[0]
++
++def bind_model_files(manifest, model):
++    model = Path(model).resolve()
++    names = {"README.md", "config.json", "generation_config.json", "model.safetensors",
++             "source.spm", "special_tokens_map.json", "target.spm", "tokenizer_config.json", "vocab.json"}
++    expected = {direction + "/" + name for direction in ("en-zle", "zle-en") for name in names}
++    records = manifest.get("artifacts")
++    require(isinstance(records, list) and len(records) == 18, "Exact 18-file accepted Big manifest")
++    mapped = {}
++    for record in records:
++        path = Path(record["path"])
++        path = (path if path.is_absolute() else ROOT / path).resolve()
++        require(path.is_relative_to(model), "Manifest artifact is outside actual model root")
++        relative = path.relative_to(model).as_posix()
++        require(relative in expected and relative not in mapped, "Unexpected/duplicate model manifest path")
++        mapped[relative] = dict(path=str(path), bytes=record["bytes"], sha256=record["sha256"])
++    require(set(mapped) == expected, "Both exact model subtrees must be pinned")
++    return dict(model_root=str(model), files=[mapped[key] for key in sorted(mapped)])
++
++def check_model_layout(p):
++    binding = bind_model_files(read(p["model_manifest"]["path"]), p["model"])
++    require(binding == p["model_binding"], "Prepared model-root/manifest binding changed")
++    root = Path(binding["model_root"])
++    actual = set()
++    for direction in ("en-zle", "zle-en"):
++        folder = root / direction
++        require(folder.is_dir() and not folder.is_symlink(), "Actual model direction directory")
++        for path in folder.rglob("*"):
++            if path.name == ".DS_Store":
++                continue
++            if path.is_file():
++                require(not path.is_symlink() and path.resolve() == path, "Model file alias rejected")
++                actual.add(str(path))
++    require(actual == {x["path"] for x in binding["files"]}, "Actual model file set differs from pinned subtrees")
++    for record in binding["files"]:
++        require(Path(record["path"]).stat().st_size == record["bytes"], "Actual model size changed")
++    return binding
+ 
+ def candidate_source(raw):
+     source = raw.decode("utf-8")
+@@ -152,16 +189,27 @@
+     source = bounded(plan["runtime"]["path"])
+     candidate = candidate_source(source)
+     scenario = state["scenarios"]["beam3"]
++    audit_inputs = {x["path"]: x["sha256"] for x in audit["evidence_inputs"]}
++    bound_evidence = [pin(stage / "state.json"), pin(stage / "predeclared-plan.json"),
++                      pin(scenario["result"]["config"]), pin(scenario["result"]["receipts"])]
++    for record in bound_evidence:
++        require(audit_inputs.get(record["path"]) == record["sha256"], "Audited reference metadata changed")
+     cfg = read(scenario["result"]["config"])
+     receipts = read(scenario["result"]["receipts"])
+-    require(len(cfg["runs"]) == len(receipts["runs"]) == 7 and receipts["status"] == "completed",
+-            "Seven completed process references")
+-    audit_inputs = {x["path"]: x["sha256"] for x in audit["evidence_inputs"]}
++    require(len(cfg["runs"]) == len(receipts["runs"]) == 7 and receipts["status"] == "completed" and
++            receipts["config_sha256"] == pin(scenario["result"]["config"])["sha256"],
++            "Seven completed process references with exact config receipt")
+     references = {"baseline": {}, "candidate": {}}
+     raw_inputs = []
+     models = set()
+     for index, (run, receipt) in enumerate(zip(cfg["runs"], receipts["runs"])):
+         models.add(str(Path(argument(run["argv"], "--model")).resolve()))
++        expected_beam = 3 if index in (1, 2, 5) else 5
++        require(int(argument(run["argv"], "--beam")) == expected_beam and
++                str(Path(argument(run["argv"], "--manifest")).resolve()) == plan["manifest"]["path"] and
++                str(Path(argument(run["argv"], "--corpus")).resolve()) == plan["corpus"]["path"] and
++                run["id"] == receipt["id"] and receipt["status"] == "completed" and receipt["exit_code"] == 0,
++                "Exact audited beam slots, manifest/corpus and run receipt")
+         if index == 6:
+             continue
+         role = "candidate" if index in (1, 2, 5) else "baseline"
+@@ -178,6 +226,7 @@
+             require(old == value, "Unstable reference value requires a separate diagnosis")
+     require(len(models) == 1 and all(set(v) == {x["id"] for x in cases} for v in references.values()),
+             "Same exact model root and complete references")
++    model_binding = bind_model_files(read(plan["manifest"]["path"]), next(iter(models)))
+     out = fresh(a.output)
+     (out / "baseline_opus_gpu.py").write_bytes(source)
+     (out / "candidate_scalar_ruen_opus_gpu.py").write_bytes(candidate)
+@@ -186,8 +235,9 @@
+     save(out / "references.json", references)
+     inputs = [pin(out / name) for name in
+               ("baseline_opus_gpu.py", "candidate_scalar_ruen_opus_gpu.py", "cases.json", "references.json")]
+-    fixed = dict(schema="kat.e09.scalar-bridge-prepared.v1", prepared_unix=time.time(),
+-        model=next(iter(models)), confirmation=str(stage),
++    fixed = dict(schema="kat.e09.scalar-bridge-prepared.v2", prepared_unix=time.time(),
++        model=next(iter(models)), model_binding=model_binding, confirmation=str(stage),
++        reference_metadata_pins=bound_evidence,
+         source_worker=plan["runtime"], runtime_receipt=plan["runtime_input_receipt"],
+         model_manifest=plan["manifest"], model_manifest_base=str(ROOT),
+         admission=pin(a.admission), quality_decision=admission["quality_decision"],
+@@ -206,13 +256,15 @@
+ 
+ def prepared(path):
+     record = read(path)
+-    require(record["schema"] == "kat.e09.scalar-bridge-prepared.v1", "Prepared schema")
++    require(record["schema"] == "kat.e09.scalar-bridge-prepared.v2", "Prepared schema")
+     require(record["helper"] == pin(__file__), "Frozen bridge helper changed")
+-    for item in record["inputs"] + record["source_pins"] + record["reference_raw_inputs"] + [
++    for item in record["inputs"] + record["source_pins"] + record["reference_raw_inputs"] + record["reference_metadata_pins"] + [
+             record["source_worker"], record["runtime_receipt"], record["model_manifest"],
+             record["admission"], record["quality_decision"], record["confirmation_plan"],
+             record["confirmation_audit"]]:
+         check(item)
++    require(bind_model_files(read(record["model_manifest"]["path"]), record["model"]) == record["model_binding"],
++            "Model root must remain bound to the exact accepted manifest")
+     return record
+ 
+ def verify(a):
+@@ -226,7 +278,11 @@
+     from ct2_series import verify_manifest
+     started = time.time()
+     runtime = verify_runtime_inputs(Path(p["runtime_receipt"]["path"]))
++    binding = check_model_layout(p)
+     model_files = verify_manifest(Path(p["model_manifest"]["path"]), Path(p["model_manifest_base"]))
++    require(sorted(model_files["artifacts"], key=lambda x:x["path"]) ==
++            sorted(binding["files"], key=lambda x:x["path"]), "Live model hashes must cover the actual bound subtrees")
++    check_model_layout(p)
+     prepared(a.prepared)
+     save(out / "verified.json", dict(schema="kat.e09.scalar-bridge-verification.v1", status="verified",
+         phase=a.phase, prepared=pin(a.prepared), started_unix=started, finished_unix=time.time(),
+@@ -262,6 +318,7 @@
+     spec.loader.exec_module(module)
+     require(str(Path(module.__file__).resolve()) == worker["path"] and pin(module.__file__) == worker,
+             "Actual isolated worker origin before Engine init")
++    check_model_layout(p)  # Exact loaded root/file layout before Engine init; pre/postflight hash these bytes.
+     rows_path = out / "requests.jsonl"
+     rows_file = rows_path.open("x")
+     records = []

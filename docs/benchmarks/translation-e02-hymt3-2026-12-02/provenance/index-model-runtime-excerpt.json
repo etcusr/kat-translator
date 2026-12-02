@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "original_manifest": ".build/translation-experiments-2026-12-01/local-existing-model-manifest.json",
+  "original_manifest_sha256": "fc80308e196bb84809e2f02fc4e5d2f401e6eee6674b05e44e17ba6fd828a284",
+  "original_scope": "E00 local artifact verification; source code has separately recorded harness changes",
+  "original_revision": "50c22c5",
+  "artifacts": [
+    {
+      "path": "model-store/research/index-2b/Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "bytes": 1312164352
+    },
+    {
+      "path": "Dependencies/build/macos/libTranslationRuntime.dylib",
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "bytes": 10310152
+    }
+  ],
+  "profile": "production Mac no-MTP default",
+  "note": "Excerpt only: unrelated OPUS artifacts omitted. Existing GGUF library reused without native rebuild."
+}

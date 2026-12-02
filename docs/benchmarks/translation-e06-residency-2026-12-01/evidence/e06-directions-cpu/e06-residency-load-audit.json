@@ -1,0 +1,438 @@
+{
+  "kind": "residency",
+  "strict_series_status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+    "bytes": 21372,
+    "sha256": "07f00650aa450fffc07545781c962091aec911cf29c6207e6a314e3c458d7bc6"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts/state.json",
+    "bytes": 4563,
+    "sha256": "f1776e072ab5f55d91391fca1f73bad0ce047305758042e5305e0edbafec608a"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/corpus.json",
+    "bytes": 956,
+    "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1"
+  },
+  "auditor": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+    "bytes": 7215,
+    "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+  },
+  "independent_quality_cases": 4,
+  "unique_nested_segments": 4,
+  "interpretation": "Document/turn is the independent quality unit. Nested segments and repeated passes are not independent samples.",
+  "changed_unique_documents": [],
+  "changed_unique_segments": [],
+  "all_segment_outputs_byte_equal": true,
+  "runs": {
+    "e06-residency-01-baseline": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 40,
+      "cache_hits": 0,
+      "total_prepare_seconds": 2.5103206711355597,
+      "prepare_fraction_percent": 37.267104306542976,
+      "loading_request_prepare_seconds": 2.5103206711355597,
+      "loading_prepare_fraction_percent": 37.267104306542976,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 6.734744792571291,
+        "mean": 0.16836861981428228,
+        "p50": 0.16075987496878952,
+        "p95": 0.19983116700313985,
+        "min": 0.15021908294875175,
+        "max": 0.23041433410253376
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 478462912,
+      "process_peak_resident_bytes": 494043136,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-02-candidate": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 0,
+      "cache_hits": 40,
+      "total_prepare_seconds": 0.00039637601003050804,
+      "prepare_fraction_percent": 0.0095860847622345,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 4.133525085868314,
+        "mean": 0.10333812714670784,
+        "p50": 0.0929380829911679,
+        "p95": 0.13668066600803286,
+        "min": 0.08218054194003344,
+        "max": 0.13768720801454037
+      },
+      "max_live_contexts": 2,
+      "process_peak_footprint_bytes": 666649680,
+      "process_peak_resident_bytes": 682131456,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-03-candidate": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 0,
+      "cache_hits": 40,
+      "total_prepare_seconds": 0.0004196708323433995,
+      "prepare_fraction_percent": 0.010059523753654431,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 4.170424920856021,
+        "mean": 0.10426062302140053,
+        "p50": 0.09281400009058416,
+        "p95": 0.13711554207839072,
+        "min": 0.08813766704406589,
+        "max": 0.14456062496174127
+      },
+      "max_live_contexts": 2,
+      "process_peak_footprint_bytes": 665699384,
+      "process_peak_resident_bytes": 681197568,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-04-baseline": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 40,
+      "cache_hits": 0,
+      "total_prepare_seconds": 2.4689502037363127,
+      "prepare_fraction_percent": 37.226775730089265,
+      "loading_request_prepare_seconds": 2.4689502037363127,
+      "loading_prepare_fraction_percent": 37.226775730089265,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 6.630913958419114,
+        "mean": 0.16577284896047786,
+        "p50": 0.15382445906288922,
+        "p95": 0.19890004210174084,
+        "min": 0.1490795409772545,
+        "max": 0.20022462506312877
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 470680512,
+      "process_peak_resident_bytes": 486260736,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-05-baseline": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 40,
+      "cache_hits": 0,
+      "total_prepare_seconds": 2.509337209747173,
+      "prepare_fraction_percent": 37.397468495776145,
+      "loading_request_prepare_seconds": 2.509337209747173,
+      "loading_prepare_fraction_percent": 37.397468495776145,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 6.708653663285077,
+        "mean": 0.16771634158212692,
+        "p50": 0.15395750000607222,
+        "p95": 0.20139108295552433,
+        "min": 0.14890799997374415,
+        "max": 0.21187545906286687
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 471679936,
+      "process_peak_resident_bytes": 487260160,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-06-candidate": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 0,
+      "cache_hits": 40,
+      "total_prepare_seconds": 0.000400458462536335,
+      "prepare_fraction_percent": 0.009592985654330236,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 4.173062453512102,
+        "mean": 0.10432656133780256,
+        "p50": 0.09204524999950081,
+        "p95": 0.13736720790620893,
+        "min": 0.08860241703223437,
+        "max": 0.14207233290653676
+      },
+      "max_live_contexts": 2,
+      "process_peak_footprint_bytes": 665076816,
+      "process_peak_resident_bytes": 680558592,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e06-residency-07-baseline": {
+      "unique_documents_or_turns": 4,
+      "measured_requests": 40,
+      "actual_model_loads": 40,
+      "cache_hits": 0,
+      "total_prepare_seconds": 2.4829776701517403,
+      "prepare_fraction_percent": 37.26157152813739,
+      "loading_request_prepare_seconds": 2.4829776701517403,
+      "loading_prepare_fraction_percent": 37.26157152813739,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 6.662400628090836,
+        "mean": 0.1665600157022709,
+        "p50": 0.15680841694120318,
+        "p95": 0.1992117080371827,
+        "min": 0.1513647079700604,
+        "max": 0.20350095897447318
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 469500864,
+      "process_peak_resident_bytes": 485081088,
+      "metal_allocated_peak_bytes": 65536
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "e06-residency-01-baseline",
+      "candidate": "e06-residency-02-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 6.734744792571291,
+      "first_complete_batch_sum_candidate": 4.133525085868314,
+      "first_complete_batch_delta_percent": -38.623879401818364
+    },
+    {
+      "baseline": "e06-residency-04-baseline",
+      "candidate": "e06-residency-03-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 6.630913958419114,
+      "first_complete_batch_sum_candidate": 4.170424920856021,
+      "first_complete_batch_delta_percent": -37.106333350006274
+    },
+    {
+      "baseline": "e06-residency-05-baseline",
+      "candidate": "e06-residency-06-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 6.708653663285077,
+      "first_complete_batch_sum_candidate": 4.173062453512102,
+      "first_complete_batch_delta_percent": -37.795828150284215
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e06-residency-01-baseline",
+    "candidate": "e06-residency-07-baseline",
+    "baseline_variant": "ct2-4.6.0-cpu-int8-directions-residency1",
+    "candidate_variant": "ct2-4.6.0-cpu-int8-directions-residency1",
+    "time_key": "request_seconds",
+    "corpus_sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1",
+    "expected_ids": [
+      "e06-en-es-one",
+      "e06-es-en-one",
+      "e06-en-es-two",
+      "e06-es-en-two"
+    ],
+    "expected_passes": 10,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 40,
+      "baseline_sum_seconds": 6.736022875527851,
+      "candidate_sum_seconds": 6.663641838822514,
+      "delta_seconds": -0.07238103670533746,
+      "delta_percent": -1.074536681998206,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 40,
+      "baseline_sum_seconds": 6.736022875527851,
+      "candidate_sum_seconds": 6.663641838822514,
+      "delta_seconds": -0.07238103670533746,
+      "delta_percent": -1.074536681998206,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 40,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 40,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 1,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 1,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 1,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 2,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 2,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 2,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 2,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 3,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 3,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 3,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 3,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 4,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 4,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 4,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 4,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 5,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 5,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 5,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 5,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 6,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 6,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 6,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 6,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 7,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 7,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 7,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 7,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 8,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 8,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 8,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 8,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 9,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 9,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 9,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 9,
+          "id": "e06-es-en-two"
+        },
+        {
+          "pass_number": 10,
+          "id": "e06-en-es-one"
+        },
+        {
+          "pass_number": 10,
+          "id": "e06-en-es-two"
+        },
+        {
+          "pass_number": 10,
+          "id": "e06-es-en-one"
+        },
+        {
+          "pass_number": 10,
+          "id": "e06-es-en-two"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  },
+  "limits": "First complete batch is not first token/TTS. Explicit runtime unload does not establish OS memory-pressure or app lifecycle acceptance. Process metrics are separate and non-additive."
+}

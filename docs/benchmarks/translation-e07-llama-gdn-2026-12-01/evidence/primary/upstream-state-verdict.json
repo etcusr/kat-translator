@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "totals": {
+    "cases": 3,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0
+  },
+  "verdicts": {
+    "rollback": "OK",
+    "rollback_bound": "OK",
+    "replay": "OK"
+  },
+  "executable": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/bin/test-llama-context",
+    "bytes": 17395840,
+    "sha256": "4143d77c5cbf95d12c37585c50f3e3e44bef17ec02c6813d469f3db7311d3d0d"
+  },
+  "source_revision": "171527522610996f5f0acf12334e185156ca8f44",
+  "banner_commit": "7539b10",
+  "banner_not_source_identity": true,
+  "stdout": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/upstream-recurrent-state.stdout.log",
+    "bytes": 11,
+    "sha256": "e01849054cbb01744eb9cf3944bc39358a83e7260058baefae69a6ffeda34330"
+  },
+  "stderr": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/upstream-recurrent-state.stderr.log",
+    "bytes": 143,
+    "sha256": "11d947e4796edb2bd092a566b23d38733f5f02761cfef84bc2fcab83329e7135"
+  }
+}

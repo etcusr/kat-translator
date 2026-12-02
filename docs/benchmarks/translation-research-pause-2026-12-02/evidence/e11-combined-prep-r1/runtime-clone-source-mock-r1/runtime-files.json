@@ -1,0 +1,1 @@
+{"files": {"a.txt": {"bytes": 3, "sha256": "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed"}, "sub/b.txt": {"bytes": 3, "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3"}}, "inventory_sha256": "0b4005344921a78c18e564f08ee21c5c3741a148ed94d239df508caa1e151cff"}

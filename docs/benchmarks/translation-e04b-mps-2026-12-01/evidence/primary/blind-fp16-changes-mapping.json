@@ -1,0 +1,23 @@
+[
+  {
+    "id": "prior-ru-paragraph",
+    "variants": {
+      "candidate": "A",
+      "baseline": "B"
+    }
+  },
+  {
+    "id": "technical-cooling",
+    "variants": {
+      "baseline": "A",
+      "candidate": "B"
+    }
+  },
+  {
+    "id": "technical-standby",
+    "variants": {
+      "baseline": "A",
+      "candidate": "B"
+    }
+  }
+]

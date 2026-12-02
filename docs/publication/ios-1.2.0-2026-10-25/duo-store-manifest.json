@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-25",
+  "platform": "iOS",
+  "version": "1.2.0",
+  "build": "75",
+  "counts": {
+    "en": 7,
+    "ru": 10,
+    "es": 7,
+    "tr": 7
+  },
+  "device": "iPhone Duo",
+  "files": [
+    {
+      "locale": "en",
+      "file": "01-voice.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/01-voice.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 233957,
+      "sha256": "2d70c3c6d9104d8ff3c2b9e87800cd3e706f565853e403297313c918272e467b",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "02-text.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/02-text.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 231934,
+      "sha256": "428b206ad4ce32c96f973d50f0e788acc715098fa929bd35dad350f709cea991",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "03-languages.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/03-languages.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 239831,
+      "sha256": "64122a8e6f33892d6b8c73907801c5c1f4ef8d2f671904f4910bd4ce915a1b7e",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "04-settings.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/04-settings.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 225985,
+      "sha256": "5c012c5fa6c10f39dd212a2099e9e24ddc6fcf1d454454f90c1970abeb1b68e5",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "05-models-and-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/05-models-and-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 211977,
+      "sha256": "47b290cf5272b398680f2925401de8bc49a2d2907f264edf6046cae890556326",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "06-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/06-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 269007,
+      "sha256": "acad042e7116b84137c817ad4ebd24cfdb6c1206977de275cfb63be37063e401",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "en",
+      "file": "07-quick-setup.png",
+      "path": "dist/store/ios-1.2.0-75-duo/en/07-quick-setup.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 226558,
+      "sha256": "43fe8e3d77f5c6c5e2724dd4538eac075a80350e4de3d819c7fd753b5b66bdd5",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "01-voice.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/01-voice.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 234001,
+      "sha256": "b083f54d7278eea7a474f11ead9cebeffca1474ae6a649b933d27d81d6668b3f",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "02-text.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/02-text.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 230018,
+      "sha256": "36607576f15051aa14abe8c3144862af8da3e1024ec938d87eb7dd9778b372ad",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "03-languages.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/03-languages.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 239995,
+      "sha256": "93844cffd5c0a9f590c2f9a70a99c16b41d36568d48fe467ae390fec5cca8c32",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "04-settings.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/04-settings.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 230540,
+      "sha256": "e61316f599cb78c9ca05b9ed41328871e27566a0b43d2f07a2ac2e318f6b4fea",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "05-models-and-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/05-models-and-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 213070,
+      "sha256": "5cfc05dbd31d4efc2e0cc678572b1b82a9df14cb126f25422d327546cd9b9823",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "06-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/06-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 267985,
+      "sha256": "5abd5e77d829072db4fee6db21a5d39ccc4ff45b78762d3469a4b509b3b229c5",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "es",
+      "file": "07-quick-setup.png",
+      "path": "dist/store/ios-1.2.0-75-duo/es/07-quick-setup.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 241120,
+      "sha256": "2ea7ec333e68bd531d501d2474573a32cb03031427f9aa5722ce824f46f509f5",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "01-voice.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/01-voice.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 231608,
+      "sha256": "5b74eaf410a412d27f1eb249ea82c42fad70e051ccd6fc87b49e870579ff8138",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "02-text.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/02-text.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 235831,
+      "sha256": "8c8ebd1680d1a32cc57fe81b7e6bd2a0ea902cf7dc63b1f580b80e9fd6176d52",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "03-languages.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/03-languages.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 246041,
+      "sha256": "89069daadb8bde01625077e215e98f67f8ba74b2fc3f29588136fcb28cbc7ac1",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "04-settings.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/04-settings.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 229141,
+      "sha256": "e321b42768b87d56cf7951ced6e8724c4167b20b8a80f17c8aa834eb18e4a9f5",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "05-models-and-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/05-models-and-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 207272,
+      "sha256": "b8edbcace45521fc299069b4fa13f9af5b482c6a7f4dc1a994a6332c02b372af",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "06-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/06-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 270522,
+      "sha256": "325a353a21820ffd35aa5a460cc2f0b5b5005aa2bbc671e1a43f27c63502995f",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "07-quick-setup.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/07-quick-setup.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 235240,
+      "sha256": "04bfdc4d4a38cfa60ba4c1682bcb6b1d5b70d31ff8974dafd7851fdc9fcf1f47",
+      "capture": "approved Russian outer capture, unchanged"
+    },
+    {
+      "locale": "ru",
+      "file": "08-unfolded-voice.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/08-unfolded-voice.png",
+      "width": 2853,
+      "height": 2007,
+      "bytes": 296619,
+      "sha256": "3fc69972457737bf42f8859e4f1a689c81dd5efbb19d0e92e1fd0737edfb7f66",
+      "capture": "approved Russian capture with orientation baked and one-pixel black right/bottom padding; source RGB pixels identical"
+    },
+    {
+      "locale": "ru",
+      "file": "09-unfolded-text.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/09-unfolded-text.png",
+      "width": 2853,
+      "height": 2007,
+      "bytes": 253062,
+      "sha256": "88760f2d9ca666804725f2e14591d13d218b8269a9851d90d07b834a86975647",
+      "capture": "approved Russian capture with orientation baked and one-pixel black right/bottom padding; source RGB pixels identical"
+    },
+    {
+      "locale": "ru",
+      "file": "10-unfolded-settings.png",
+      "path": "dist/store/ios-1.2.0-75-duo/ru/10-unfolded-settings.png",
+      "width": 2853,
+      "height": 2007,
+      "bytes": 289243,
+      "sha256": "0665f03e6bd3ebc1f339c0fca098db042493ab09ad72d8d345fef9e4db1d165a",
+      "capture": "approved Russian capture with orientation baked and one-pixel black right/bottom padding; source RGB pixels identical"
+    },
+    {
+      "locale": "tr",
+      "file": "01-voice.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/01-voice.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 232063,
+      "sha256": "a43c2d1683a414bb7c740c9a4731d1c3cdf26dbe269be52ad490c2ffb15134cc",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "02-text.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/02-text.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 234623,
+      "sha256": "05a32edd62691cc134412a2068e63d585d45f5bb3f7d2177ef4690e279aa8894",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "03-languages.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/03-languages.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 236070,
+      "sha256": "f97d6e6b9af0430943383d411e7cffcd370d1c17f5a469e0ed5ecbf97ae312f2",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "04-settings.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/04-settings.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 214997,
+      "sha256": "17a3328cc8bdbac62fc51c82b2af0b390988aea479846aa7fe44d18b6ee7cb31",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "05-models-and-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/05-models-and-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 201474,
+      "sha256": "88d13d9cc4995cfc85b12bfe035b538b0d2da9c16c1752a9a2f26d1c9650da76",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "06-voices.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/06-voices.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 249928,
+      "sha256": "62a24e50d821f48bbb64dcdfd07a0e4a902b5d17ad0b15b54bb5c0646eb2feb2",
+      "capture": "new localized simulator presentation capture, unchanged"
+    },
+    {
+      "locale": "tr",
+      "file": "07-quick-setup.png",
+      "path": "dist/store/ios-1.2.0-75-duo/tr/07-quick-setup.png",
+      "width": 1398,
+      "height": 2034,
+      "bytes": 216403,
+      "sha256": "f016a8c9439ecd212488342436da8f8754b3e3b427543e078bc7583a78a769c5",
+      "capture": "new localized simulator presentation capture, unchanged"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "kat.omni.audio-fixtures.v1",
+  "corpus": "fresh E10 own texts; not prior E00/E03 or public benchmark",
+  "live_microphone": false,
+  "speaker_playback": false,
+  "synthesized": false,
+  "usage": "Local research; system-voice synthesized audio is not licensed here for redistribution",
+  "cases": [
+    {
+      "id": "omni-fresh-en-01",
+      "source": "en",
+      "target": "zh",
+      "transcript": "The train leaves at nine. Please wait at the north entrance.",
+      "text_file": "omni-fresh-en-01.txt",
+      "text_sha256": "909e56ddacd4a92b13f5778d89b411f5fa439105d19bf157e74651e065675e82",
+      "semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Samantha (English (US))",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-en-01.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-en-02",
+      "source": "en",
+      "target": "zh",
+      "transcript": "Do not restart the pump. The backup valve is still open.",
+      "text_file": "omni-fresh-en-02.txt",
+      "text_sha256": "0989fa1c701d88d6c1d34613fdb20cece0ddfa000aab41edfd1c1b4b08c7a9a7",
+      "semantic_checks": [
+        "do not restart",
+        "backup valve",
+        "still open"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Samantha (English (US))",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-en-02.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-en-03",
+      "source": "en",
+      "target": "zh",
+      "transcript": "My reservation is for two nights, not three. Breakfast is included.",
+      "text_file": "omni-fresh-en-03.txt",
+      "text_sha256": "cd8792f6207cf71e3dfc1a0dbbbba04f070aa70c10bc7d5d44a86886fdbfd013",
+      "semantic_checks": [
+        "two, not three nights",
+        "breakfast included"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Samantha (English (US))",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-en-03.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-en-04",
+      "source": "en",
+      "target": "zh",
+      "transcript": "Change the order from fifteen to fifty units, and keep the original price.",
+      "text_file": "omni-fresh-en-04.txt",
+      "text_sha256": "626e04e8e140e3a43ec3b81eb1bd2afa8d6409b4924f4985e7e07cb484be448a",
+      "semantic_checks": [
+        "15 to 50",
+        "unchanged price"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Samantha (English (US))",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-en-04.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-zh-01",
+      "source": "zh",
+      "target": "en",
+      "transcript": "火车九点出发。请在北门等我。",
+      "text_file": "omni-fresh-zh-01.txt",
+      "text_sha256": "d47df7a8763283629e5a3e816da045af988a228cbd48f04f7bb208f5c9ba94de",
+      "semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Tingting",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-zh-01.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-zh-02",
+      "source": "zh",
+      "target": "en",
+      "transcript": "不要重启水泵。备用阀门还开着。",
+      "text_file": "omni-fresh-zh-02.txt",
+      "text_sha256": "00fae7364d651ff3050813ae0ed00d39a580d32fb313b064c728db00c8d8c11d",
+      "semantic_checks": [
+        "do not restart pump",
+        "backup valve still open"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Tingting",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-zh-02.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-zh-03",
+      "source": "zh",
+      "target": "en",
+      "transcript": "我预订了两个晚上，不是三个。房费包含早餐。",
+      "text_file": "omni-fresh-zh-03.txt",
+      "text_sha256": "fdaf9ed0a1f70351766d1c120603e286126d105b14d9d5df949d84d19ca9b15e",
+      "semantic_checks": [
+        "two, not three nights",
+        "breakfast included"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Tingting",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-zh-03.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    },
+    {
+      "id": "omni-fresh-zh-04",
+      "source": "zh",
+      "target": "en",
+      "transcript": "请把订单从十五件改成五十件，价格保持不变。",
+      "text_file": "omni-fresh-zh-04.txt",
+      "text_sha256": "0e7ada004ca714b4a28a4029e9008aacd3dd1da296a383d589db9731966d55ea",
+      "semantic_checks": [
+        "15 to 50",
+        "unchanged price"
+      ],
+      "origin": "synthetic-local-system-voice",
+      "voice": "Tingting",
+      "words_per_minute": 170,
+      "wav": "omni-fresh-zh-04.wav",
+      "wav_sha256": null,
+      "duration_seconds": null
+    }
+  ]
+}

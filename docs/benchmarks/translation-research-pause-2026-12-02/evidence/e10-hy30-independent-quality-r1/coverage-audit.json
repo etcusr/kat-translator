@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "reviewer": "/root/ct2_continue",
+  "scope": "Public packet and own frozen review only; no private mapping/timing or runtime files",
+  "case_count": 40,
+  "distinct_answer_count": 135,
+  "case_id_coverage_exact": true,
+  "case_label_coverage_exact": true,
+  "source_strings_preserved": true,
+  "answer_strings_preserved": true,
+  "source_sha_fields_preserved": true,
+  "answer_sha_fields_preserved": true,
+  "all_finding_quotes_are_exact_substrings": true,
+  "all_confirmed_scores_have_same_severity_evidence": true,
+  "all_required_axes_present": true,
+  "cohorts": {
+    "known29": {
+      "cases": 29,
+      "distinct_answers": 95,
+      "answer_scores": {
+        "pass": 87,
+        "minor": 2,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 5
+      },
+      "case_scores": {
+        "pass": 23,
+        "minor": 2,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 3
+      }
+    },
+    "fresh8": {
+      "cases": 8,
+      "distinct_answers": 32,
+      "answer_scores": {
+        "pass": 30,
+        "minor": 0,
+        "major": 2,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "case_scores": {
+        "pass": 7,
+        "minor": 0,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 0
+      }
+    },
+    "stress1": {
+      "cases": 1,
+      "distinct_answers": 5,
+      "answer_scores": {
+        "pass": 0,
+        "minor": 0,
+        "major": 5,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "case_scores": {
+        "pass": 0,
+        "minor": 0,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 0
+      }
+    },
+    "supplemental_warm": {
+      "cases": 2,
+      "distinct_answers": 3,
+      "answer_scores": {
+        "pass": 3,
+        "minor": 0,
+        "major": 0,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "case_scores": {
+        "pass": 2,
+        "minor": 0,
+        "major": 0,
+        "critical": 0,
+        "uncertain": 0
+      }
+    }
+  },
+  "stress_counts": {
+    "source_unit": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера.",
+    "source_complete_units": 12,
+    "source_exact_reconstruction": true,
+    "answer_counts": [
+      {
+        "label": "A",
+        "complete_units": 18,
+        "unit": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table; the rest are on the shelf. Today the library is open until evening.",
+        "exact_identical_unit_reconstruction": true,
+        "all_units_equal": true,
+        "missing_units": 0,
+        "extra_units": 6,
+        "sentence_marker_counts": {
+          "synthetic": 18,
+          "twenty_books": 18,
+          "ten_books": 18,
+          "open_until_evening": 18
+        }
+      },
+      {
+        "label": "B",
+        "complete_units": 11,
+        "unit": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table; the rest are on the shelf. Today the library is open until evening.",
+        "exact_identical_unit_reconstruction": true,
+        "all_units_equal": true,
+        "missing_units": 1,
+        "extra_units": 0,
+        "sentence_marker_counts": {
+          "synthetic": 11,
+          "twenty_books": 11,
+          "ten_books": 11,
+          "open_until_evening": 11
+        }
+      },
+      {
+        "label": "C",
+        "complete_units": 9,
+        "unit": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today.",
+        "exact_identical_unit_reconstruction": true,
+        "all_units_equal": true,
+        "missing_units": 3,
+        "extra_units": 0,
+        "sentence_marker_counts": {
+          "synthetic": 9,
+          "twenty_books": 9,
+          "ten_books": 9,
+          "open_until_evening": 9
+        }
+      },
+      {
+        "label": "D",
+        "complete_units": 18,
+        "unit": "This is a synthetic test text. There are twenty books in the library. Ten books are lying on the table; the rest are standing on the shelf. Today the library is open until evening.",
+        "exact_identical_unit_reconstruction": true,
+        "all_units_equal": true,
+        "missing_units": 0,
+        "extra_units": 6,
+        "sentence_marker_counts": {
+          "synthetic": 18,
+          "twenty_books": 18,
+          "ten_books": 18,
+          "open_until_evening": 18
+        }
+      },
+      {
+        "label": "E",
+        "complete_units": 13,
+        "unit": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table; the rest are on the shelf. Today the library is open until evening.",
+        "exact_identical_unit_reconstruction": true,
+        "all_units_equal": true,
+        "missing_units": 0,
+        "extra_units": 1,
+        "sentence_marker_counts": {
+          "synthetic": 13,
+          "twenty_books": 13,
+          "ten_books": 13,
+          "open_until_evening": 13
+        }
+      }
+    ]
+  },
+  "problems": [],
+  "sha_validation": "Public file SHA values checked separately using only the six allowed small public files; source/output strings and SHA fields are exact copies from them.",
+  "nonclaims": [
+    "Does not independently reconstruct private origin mapping or verify its hidden occurrence assignments.",
+    "Does not establish profile identity, numerical performance, product admission or a human-expert rating."
+  ]
+}

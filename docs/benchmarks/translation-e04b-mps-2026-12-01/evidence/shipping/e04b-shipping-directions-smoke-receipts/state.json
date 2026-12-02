@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "ddb112369ec46b34b136458d313f0c2b28866b01f956368a72357673a853da4f",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796180460.2253351,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e04b-shipping-directions-smoke-01-baseline",
+      "variant": "ct2-4.9.1-cpu-int8-same-shipping",
+      "started": 1796180460.2255318,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-01-baseline.jsonl",
+      "pid": 94447,
+      "exit_code": 0,
+      "measured_results": 4,
+      "skipped_results": 0,
+      "jsonl_sha256": "0dfb50914575c13bfb6645242b7c8b1dd0dfa2fc4994527534c70d081f21cf81",
+      "finished": 1796180464.0920398,
+      "elapsed_seconds": 3.8665080070495605
+    },
+    {
+      "id": "e04b-shipping-directions-smoke-02-candidate",
+      "variant": "ct2-4.9.1-mps-float16-from-shipping-int8",
+      "started": 1796180464.092441,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-02-candidate.jsonl",
+      "pid": 94452,
+      "exit_code": 0,
+      "measured_results": 4,
+      "skipped_results": 0,
+      "jsonl_sha256": "97dfcbb8c6df5b04e98fdf0e57133148f218ac3d425e493da5c3582237838e88",
+      "finished": 1796180471.972045,
+      "elapsed_seconds": 7.879603862762451
+    }
+  ],
+  "finished": 1796180471.972476
+}

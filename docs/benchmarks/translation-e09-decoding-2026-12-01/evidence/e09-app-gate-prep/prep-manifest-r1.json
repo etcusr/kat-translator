@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "E09 app gate source preparation final",
+  "status": "reviewed_source_only_not_registered_not_built_not_executed",
+  "source_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/source-manifest-r3.json",
+    "bytes": 3372,
+    "sha256": "147f5761c501d023b7afb46413846b389453d7bc98b8b1eb48821fd021da43ec"
+  },
+  "readme": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/README.ru.md",
+    "bytes": 18392,
+    "sha256": "aa7e199443400f05de394348a9ce90148e01937108769bf859e283c0b570d3e0"
+  },
+  "review_receipts": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-review/source-review-final-r3.json",
+      "bytes": 9253,
+      "sha256": "5ab701e0bc0b2bc4a89dfb6e1fa16293f229e707bad68ba349457ba3401fd3a8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-review/freeze-manifest-r3.json",
+      "bytes": 564,
+      "sha256": "e01aadc79710dca46dc00f5a948f1836ef29d11253721b4699083a464ca33303"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-oracle-review/source-review-final-r2.json",
+      "bytes": 5714,
+      "sha256": "2fd958db44c4d2506bc4e38843fbdedb66a8017613f3b6f10d9c66ed6011d1d9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-oracle-review/freeze-manifest-r2.json",
+      "bytes": 620,
+      "sha256": "295f3f35dbf25571d4f9d86de7f466b2ad69ac93d0ccb5cb113fc9ed3a690624"
+    }
+  ],
+  "existing_builder": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+    "bytes": 24153,
+    "sha256": "9c328a243ca5e308d9b203cdb141f9f7cbbe85c7113041312c5566366b52c936"
+  },
+  "registered_prefix": {
+    "path": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+    "bytes": 34166,
+    "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+  },
+  "future_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1",
+  "admission": "Root actual scalar timing decision required before product/test append and app execution",
+  "checks": {
+    "all_source_manifest_pins_match": true,
+    "registered_source_unchanged": true,
+    "only_owned_preparation_files_written": true,
+    "swift_frontend": "not_run",
+    "build_runtime_inference": "not_run",
+    "model_tree_hashes": "not_run",
+    "actual_oracles": "Only six bridge routing rows and retained E05 batch8/beam5 metadata"
+  }
+}

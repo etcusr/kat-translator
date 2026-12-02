@@ -1,0 +1,114 @@
+{
+  "checks": {
+    "audioCorpusByteIdentical": true,
+    "build": false,
+    "modelHashes": false,
+    "modelImports": false,
+    "oldFilesUnchanged": true,
+    "pythonAST": 3,
+    "swiftFrontend": false
+  },
+  "files": {
+    "e11_candidate_checks.swift": {
+      "bytes": 25824,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_candidate_checks.swift",
+      "sha256": "9acb082d6ffdc5b963a03304915e6225fe6080c86f99daf4ca11f094612e9a84"
+    },
+    "e11_candidate_checks.swift.diff": {
+      "bytes": 11837,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_candidate_checks.swift.diff",
+      "sha256": "a649039bcbf975abed4c20d7f4924ffe255d638f1c01c3883a72100d38d1b2cc"
+    },
+    "e11_closed_audio_cases.json": {
+      "bytes": 2606,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_closed_audio_cases.json",
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    "e11_fullchain_common.swift": {
+      "bytes": 39017,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_fullchain_common.swift",
+      "sha256": "39ac89bbae98936352ed6c6d2f48df30bf38d49b8b6594923e77623d01824ed6"
+    },
+    "e11_fullchain_common.swift.diff": {
+      "bytes": 5282,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_fullchain_common.swift.diff",
+      "sha256": "413b1bbef6f9512c62dd1ec77867c14275a4237a9c23b7de1f4201682c13407c"
+    },
+    "e11_guard_support.swift": {
+      "bytes": 5435,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_guard_support.swift",
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb"
+    },
+    "e11_prepare_app_host.py": {
+      "bytes": 36290,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_app_host.py",
+      "sha256": "dea15b5ba79144ef3c1e94260d910f4e2f93c06c2d5b1a1c0a7c4dc3447ef196"
+    },
+    "e11_prepare_app_host.py.diff": {
+      "bytes": 7767,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_app_host.py.diff",
+      "sha256": "8db7cfd8b7e56e42602417f1e6dd6cbdcbc257ca053d420e3f0d0a095e4d537f"
+    },
+    "e11_prepare_fixtures.py": {
+      "bytes": 11646,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_fixtures.py",
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    "opus_selected_oracles.json": {
+      "bytes": 12157,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/opus_selected_oracles.json",
+      "sha256": "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
+    },
+    "packaged_runtime_probe.py": {
+      "bytes": 14290,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/packaged_runtime_probe.py",
+      "sha256": "60d9c41c1233da0bfe93835e0c5d8211f334f634fa7bcfc2261f9eccc0ee762f"
+    },
+    "packaged_runtime_probe.py.diff": {
+      "bytes": 7958,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/packaged_runtime_probe.py.diff",
+      "sha256": "0dc9f740c0827818ed900ea941a26c76f05263ad664c016b784fea110c4be939"
+    }
+  },
+  "knownOracleSHA256": "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306",
+  "originals": {
+    "e11_candidate_checks.swift": {
+      "bytes": 22699,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "sha256": "25e26e0b6ea65892b284d73ac8ce8ba6bd4c4b27a51dc8e033afad6c12b50be1"
+    },
+    "e11_closed_audio_cases.json": {
+      "bytes": 2606,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    "e11_fullchain_common.swift": {
+      "bytes": 35476,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "sha256": "5000caef652ee829f420d70ace5a4e72c9d5d05c84e4bfa24fec4c7bd34fc49c"
+    },
+    "e11_guard_support.swift": {
+      "bytes": 5435,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb"
+    },
+    "e11_prepare_app_host.py": {
+      "bytes": 34315,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658"
+    },
+    "e11_prepare_fixtures.py": {
+      "bytes": 11646,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    "packaged_runtime_probe.py": {
+      "bytes": 12121,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-prep/packaged_runtime_probe.py",
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    }
+  },
+  "schema": 1,
+  "scope": "Selected committed HEAD only; historical helpers/hosts/receipts and registered file remain untouched",
+  "status": "source_only_not_typechecked_not_prepared_not_run"
+}

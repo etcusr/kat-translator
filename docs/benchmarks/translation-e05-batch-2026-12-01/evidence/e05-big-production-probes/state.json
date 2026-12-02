@@ -1,0 +1,13 @@
+{
+  "stage": "E05 production MPS batch functional probes",
+  "status": "completed",
+  "started": 1796182913.159938,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [],
+  "scenarios": {},
+  "mode": "both",
+  "finished": 1796182926.083942
+}

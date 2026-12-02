@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_DOCUMENT_SOURCE_AND_TRACE_COVERAGE",
+  "raw_results": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+    "bytes": 752840,
+    "sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+  },
+  "record_counts": {
+    "metadata": 1,
+    "load": 1,
+    "control": 6,
+    "native-output": 88,
+    "planner-event": 102,
+    "document": 14,
+    "completed": 1
+  },
+  "documents": 14,
+  "cases": 7,
+  "unique_output_variants": 7,
+  "native_codes": {
+    "0": 88
+  },
+  "per_run_checks": [
+    {
+      "run_id": "e10-new-en-ocr-exhibit-r1",
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 7,
+      "retries": 0,
+      "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+    },
+    {
+      "run_id": "cooling-r1",
+      "case_id": "cooling",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+    },
+    {
+      "run_id": "support_dialogue-r1",
+      "case_id": "support_dialogue",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+    },
+    {
+      "run_id": "e10-new-ru-ocr-courier-r1",
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 7,
+      "retries": 0,
+      "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+    },
+    {
+      "run_id": "e10-new-ru-commissioning-r1",
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 9,
+      "retries": 0,
+      "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+    },
+    {
+      "run_id": "e10-new-en-archive-r1",
+      "case_id": "e10-new-en-archive",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 9,
+      "retries": 0,
+      "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+    },
+    {
+      "run_id": "logistics-r1",
+      "case_id": "logistics",
+      "repeat": 1,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+    },
+    {
+      "run_id": "support_dialogue-r2",
+      "case_id": "support_dialogue",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+    },
+    {
+      "run_id": "e10-new-ru-ocr-courier-r2",
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 7,
+      "retries": 0,
+      "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+    },
+    {
+      "run_id": "e10-new-en-archive-r2",
+      "case_id": "e10-new-en-archive",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 9,
+      "retries": 0,
+      "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+    },
+    {
+      "run_id": "logistics-r2",
+      "case_id": "logistics",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+    },
+    {
+      "run_id": "e10-new-ru-commissioning-r2",
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 9,
+      "retries": 0,
+      "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+    },
+    {
+      "run_id": "cooling-r2",
+      "case_id": "cooling",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 4,
+      "retries": 0,
+      "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+    },
+    {
+      "run_id": "e10-new-en-ocr-exhibit-r2",
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 2,
+      "source_coverage": true,
+      "native_trace_matches": true,
+      "fragments": 7,
+      "retries": 0,
+      "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+    }
+  ],
+  "metadata_versions": {
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "no_timing_claim": true
+}

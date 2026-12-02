@@ -1,0 +1,91 @@
+{
+  "stage": "E05 direct production confirmation",
+  "status": "completed",
+  "started": 1796182749.13457,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e05-production-batch1-vs8-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-receipts"
+      ],
+      "started": 1796182965.4068081,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-series.log",
+      "pid": 98863,
+      "exit_code": 0,
+      "finished": 1796183258.903358
+    },
+    {
+      "name": "e05-production-batch1-vs8-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-summary.json",
+        "--pair",
+        "e05-production-batch1-vs8-01-baseline:e05-production-batch1-vs8-02-candidate",
+        "--pair",
+        "e05-production-batch1-vs8-04-baseline:e05-production-batch1-vs8-03-candidate",
+        "--pair",
+        "e05-production-batch1-vs8-05-baseline:e05-production-batch1-vs8-06-candidate",
+        "--drift",
+        "e05-production-batch1-vs8-01-baseline:e05-production-batch1-vs8-07-baseline"
+      ],
+      "started": 1796183258.90388,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-analysis.log",
+      "pid": 99226,
+      "exit_code": 0,
+      "finished": 1796183258.9826188
+    },
+    {
+      "name": "e05-production-batch1-vs8-nested-audit",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "--kind",
+        "batch",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-receipts/state.json",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/corpus.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/nested-audit-document-shapes.json"
+      ],
+      "started": 1796183258.983135,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-nested-audit.log",
+      "pid": 99227,
+      "exit_code": 0,
+      "finished": 1796183259.1144981
+    }
+  ],
+  "scenarios": {},
+  "prepared": 1796182749.1454022,
+  "config": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+  "corpus": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/corpus.json",
+  "pins": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/pins.json",
+  "execution": "Awaiting root's exclusive M1 measurement window",
+  "finished": 1796183260.0152059,
+  "summary": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-summary.json",
+  "nested_audit": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/nested-audit.json",
+  "decision": "Review direct deltas, drift, exact outputs and separate app/cancellation gates; no automatic adoption"
+}

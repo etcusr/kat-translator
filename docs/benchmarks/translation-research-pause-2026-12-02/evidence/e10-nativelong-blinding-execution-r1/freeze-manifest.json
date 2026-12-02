@@ -1,0 +1,86 @@
+{
+  "schema": "kat.nativelong.masking-execution-freeze.v1",
+  "host_id": "m1-max",
+  "status": "COMPLETE_FIRST_EXTRACTION_EXIT0",
+  "source_freeze_sha256": "bea8d59174f44463ccb2ec049d3b408ef81584a0edddb6e32b9155d7fd140ef7",
+  "independent_source_review_sha256": "b97286e86bc4d1e7ebf77d84823a578762b1755053b64979d44591664ce690c9",
+  "files": [
+    {
+      "path": "e10-nativelong-blind-r1/known3.json",
+      "bytes": 31569,
+      "sha256": "8047c21a30b2222c8ba8302ea27c985eb3505b012373554372963d71f86a3ebd",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blind-r1/fresh4.json",
+      "bytes": 84185,
+      "sha256": "8845662813437b94e608a2dd1b46261978d38d0e53a9b5130cc994cc627a3e03",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blind-r1/coverage.json",
+      "bytes": 579,
+      "sha256": "1a5a5187e6d873a67f223e2ddf85860b012513b9a52b34abe9a9b901f21ba2e6",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blind-r1/packet-manifest.json",
+      "bytes": 676,
+      "sha256": "579c99d93bc22c9d56d0f7855d06471847399e4deb8caa396303010711e65e83",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blind-r1/mapping.private-until-review.json",
+      "bytes": 4709308,
+      "sha256": "e981178e9f2ace0d879eb170db248dc86b0bbfb2e665f63331c5f7e620f99a98",
+      "private": true
+    },
+    {
+      "path": "e10-nativelong-blind-r1/audit.private-until-review.json",
+      "bytes": 813336,
+      "sha256": "0c1befbf6715092d1e51b72fe16456e1d832acc91d9da95a5f45df1ea6e503d9",
+      "private": true
+    },
+    {
+      "path": "e10-nativelong-blinding-execution-r1/run_extract.py",
+      "bytes": 3372,
+      "sha256": "73184860ce59e41b458025f7414b21b9b1eb52e0afff5a3010eb7be2071fef13",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blinding-execution-r1/receipt.json",
+      "bytes": 2899,
+      "sha256": "411f45d45b6727a4b25e29dfdee884519ddc198ca8b249aba6ce2f3347f48d1a",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blinding-execution-r1/stdout.log",
+      "bytes": 589,
+      "sha256": "d59e00ad1714ed02168abd0ee5e208b5912585d1bdbb9aae5a88db0972b44b30",
+      "private": false
+    },
+    {
+      "path": "e10-nativelong-blinding-execution-r1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private": false
+    }
+  ],
+  "coverage": {
+    "cases": 7,
+    "known": 3,
+    "fresh": 4,
+    "source_blocks": 57,
+    "preserved_document_occurrences": 28,
+    "unique_answers": 14
+  },
+  "original_inputs_unchanged_by_extractor": true,
+  "all_input_pins_and_technical_checks": "e10-nativelong-blind-r1/audit.private-until-review.json",
+  "all_origin_mapping": "e10-nativelong-blind-r1/mapping.private-until-review.json",
+  "public_packet_manifest": "e10-nativelong-blind-r1/packet-manifest.json",
+  "private_files_closed_until_semantic_reviews_frozen": true,
+  "model_runtime_executed": false,
+  "timing_analysis_performed": false,
+  "semantic_quality_claim": false,
+  "preparer_blind_review_claim": false
+}

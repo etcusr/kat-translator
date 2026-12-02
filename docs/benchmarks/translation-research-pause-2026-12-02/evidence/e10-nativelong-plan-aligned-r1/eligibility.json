@@ -1,0 +1,181 @@
+{
+  "schema": "kat.nativelong.eligibility.v1",
+  "status": "research_eligibility_supported_not_model_acceptance",
+  "long_document_need": true,
+  "scenarios": [
+    "Text document translation",
+    "OCR multi-block document replay"
+  ],
+  "need_basis": "The agreed E10 plan and already measured/accepted E05 Text/OCR document workflows establish a concrete document use case; no baseline major error is a prerequisite.",
+  "confirmed_directions": [
+    "ru-en",
+    "en-ru"
+  ],
+  "official_client_routes": [
+    "zh-en",
+    "en-zh",
+    "zh-ja",
+    "ja-zh",
+    "en-ja",
+    "ja-en",
+    "en-ru",
+    "ja-ru",
+    "zh-ru",
+    "ru-en",
+    "ru-ja",
+    "ru-zh"
+  ],
+  "direction_basis": "Pinned official document client DIRECTIONS plus exact RU→EN and EN→RU templates. This establishes stated route support, not measured long-RU/EN quality.",
+  "official_client_revision": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+  "plan_rule": "Нужен длинный документ и подтверждена поддержка конкретного направления",
+  "baseline_policy": "Fresh completed Bn document measurement/review remains mandatory for the comparison. Baseline defects are reported observations, including an empty list; their severity does not decide eligibility.",
+  "promotion_policy": "No automatic promotion. Compare completeness/coherence/terminology/resources; finalist and app/device gates remain separate.",
+  "evidence_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/TRANSLATION_TEST_PLAN.ru.md",
+      "bytes": 56597,
+      "sha256": "b629ddcd669126fae970a907f2edd6dfea2a6bcb32e55a7cacab90912250cbdf"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/E05-README.ru.md",
+      "bytes": 17598,
+      "sha256": "11cbe7ecb92bc6a19fff4a3f19db457a73e965d8d68569eee8193578fa49480f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/index-doc-translate.py.txt",
+      "bytes": 5334,
+      "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nailong_ru-en.txt",
+      "bytes": 534,
+      "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nailong_en-ru.txt",
+      "bytes": 534,
+      "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nativelong-README.md",
+      "bytes": 8000,
+      "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nativelong-gguf-README.md",
+      "bytes": 5455,
+      "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/index-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    }
+  ],
+  "evidence_originals": [
+    {
+      "original": {
+        "path": "<REPO>/docs/research/TRANSLATION_TEST_PLAN.ru.md",
+        "bytes": 56597,
+        "sha256": "b629ddcd669126fae970a907f2edd6dfea2a6bcb32e55a7cacab90912250cbdf"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/TRANSLATION_TEST_PLAN.ru.md",
+        "bytes": 56597,
+        "sha256": "b629ddcd669126fae970a907f2edd6dfea2a6bcb32e55a7cacab90912250cbdf"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/docs/benchmarks/translation-e05-batch-2026-12-01/README.ru.md",
+        "bytes": 17598,
+        "sha256": "11cbe7ecb92bc6a19fff4a3f19db457a73e965d8d68569eee8193578fa49480f"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/E05-README.ru.md",
+        "bytes": 17598,
+        "sha256": "11cbe7ecb92bc6a19fff4a3f19db457a73e965d8d68569eee8193578fa49480f"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/index-doc-translate.py.txt",
+        "bytes": 5334,
+        "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/index-doc-translate.py.txt",
+        "bytes": 5334,
+        "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_ru-en.txt",
+        "bytes": 534,
+        "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nailong_ru-en.txt",
+        "bytes": 534,
+        "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_en-ru.txt",
+        "bytes": 534,
+        "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nailong_en-ru.txt",
+        "bytes": 534,
+        "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-README.md",
+        "bytes": 8000,
+        "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nativelong-README.md",
+        "bytes": 8000,
+        "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-gguf-README.md",
+        "bytes": 5455,
+        "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/nativelong-gguf-README.md",
+        "bytes": 5455,
+        "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae"
+      }
+    },
+    {
+      "original": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/index-LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+      },
+      "frozen": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/evidence/index-LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+      }
+    }
+  ],
+  "not_executed": [
+    "weight download",
+    "native build",
+    "model load",
+    "inference",
+    "Swift/frontend",
+    "large model/tokenizer hashing"
+  ]
+}

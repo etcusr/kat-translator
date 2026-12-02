@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CHECKS_ONLY_PASS",
+  "host_id": "m1-max",
+  "files": [
+    {
+      "path": "run_model.py",
+      "bytes": 37780,
+      "sha256": "3c20af14c1c7ee171bb7247101e3cbca9e088b0f7ac58b873b0e744804fcbd8a",
+      "top_level_nodes": 70,
+      "functions": 21,
+      "imports": [
+        "argparse",
+        "array",
+        "datetime",
+        "hashlib",
+        "importlib.util",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "platform",
+        "signal",
+        "struct",
+        "subprocess",
+        "sys",
+        "time",
+        "traceback",
+        "wave"
+      ]
+    },
+    {
+      "path": "child_origins.py",
+      "bytes": 3110,
+      "sha256": "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c",
+      "top_level_nodes": 11,
+      "functions": 1,
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "runpy",
+        "sys",
+        "traceback"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "run_model.py: AST/compile without execution",
+      "pass": true
+    },
+    {
+      "name": "run_model.py: stdlib source imports only",
+      "pass": true
+    },
+    {
+      "name": "child_origins.py: AST/compile without execution",
+      "pass": true
+    },
+    {
+      "name": "child_origins.py: stdlib source imports only",
+      "pass": true
+    },
+    {
+      "name": "exact phase selection (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "EOS nonempty and immutable generation kwargs (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "separate functional32 root semantic gate (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "bounded owned child and exact environment (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "exact complete model binding (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "all eight original fixture identities (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "pre-post stable full evidence (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "child unchanged helper execution with finally import origins (source assertion only)",
+      "pass": true
+    },
+    {
+      "name": "immutable ops guard and smoke helper small source SHA unchanged",
+      "pass": true
+    }
+  ],
+  "not_run": [
+    "runner import/execute/dry run",
+    "child",
+    "ML/runtime imports",
+    "model loading/inference",
+    "audio synthesis",
+    "audio/weight reads or hashes",
+    "builds/downloads"
+  ],
+  "limitation": "AST compilation and source assertions are not runtime/API/model compatibility or semantic acceptance."
+}

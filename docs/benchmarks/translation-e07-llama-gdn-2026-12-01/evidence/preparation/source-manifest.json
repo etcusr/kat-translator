@@ -1,0 +1,94 @@
+{
+  "revision": "171527522610996f5f0acf12334e185156ca8f44",
+  "tag": "v1.1.0",
+  "retrieved": "2026-12-01T17:04:02.588846-08:00",
+  "files": {
+    "include/llama.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/include/llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0",
+      "bytes": 91980
+    },
+    "common/speculative.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/common/speculative.h",
+      "sha256": "88bd3f48df0a6beb2b48b78ef61b51eab6686648bcb496185566f26ff9fa5efd",
+      "bytes": 5321
+    },
+    "common/common.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/common/common.h",
+      "sha256": "3bfedeaa66ee282a6352b5cbee77f339a73440e8f7b54381222f4bd0955d20c7",
+      "bytes": 60714
+    },
+    "src/llama-memory-recurrent.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/src/llama-memory-recurrent.cpp",
+      "sha256": "fbb7581273cd83185f3eb852727fe9dd1d6a0bc8fa1fdde909e2264d24dfed23",
+      "bytes": 52422
+    },
+    "src/llama-memory-recurrent.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/src/llama-memory-recurrent.h",
+      "sha256": "d7641f3038ccc6b1aff77de60542557aca4909406a48a5aabff244f45719a2f6",
+      "bytes": 7505
+    },
+    "src/llama-cparams.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/src/llama-cparams.h",
+      "sha256": "a6b362ae99243d575016b520f5d3c7dd8d0c1a098f4a3ec3e7bdd0895575f163",
+      "bytes": 2757
+    },
+    "src/models/delta-net-base.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/src/models/delta-net-base.cpp",
+      "sha256": "39f61af6e36f3ceccf3bd4cf5431da42e5875c0dede3038cdc3d9f79dc7ac7d4",
+      "bytes": 13980
+    },
+    "ggml/src/ggml-metal/ggml-metal-device.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/ggml/src/ggml-metal/ggml-metal-device.cpp",
+      "sha256": "76a70b6e055be92e56bbd4025c5cd97b0d2e0bc1d03a9c7aae69151f2e24cb8a",
+      "bytes": 99425
+    },
+    "tests/test-llama-context.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/tests/test-llama-context.cpp",
+      "sha256": "1ca2ce26281996938cc8d12b14baa2b42e2f6a4b1d199d0a59efba6bc308f092",
+      "bytes": 20290
+    },
+    "CMakeLists.txt": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/CMakeLists.txt",
+      "sha256": "1e6e5befa3d91f0109b323c4d744539d1e1502867d6a112af79736c4f82817dc",
+      "bytes": 11160
+    },
+    "common/CMakeLists.txt": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/common/CMakeLists.txt",
+      "sha256": "a75f926c104d654b25a13c02d92731bbcefc5c2e91b18af01bb7e677d05b091f",
+      "bytes": 5254
+    },
+    "common/sampling.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/common/sampling.h",
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29",
+      "bytes": 6443
+    },
+    "common/speculative.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/common/speculative.cpp",
+      "sha256": "2aa4b3b954c9658b276a3e4476b167fc8643bfb49e45e36b251cf333ed681e8e",
+      "bytes": 152704
+    },
+    "src/llama-context.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/src/llama-context.cpp",
+      "sha256": "f9cf3ba07ea190fad164e02d0518882274844cffb6aead52a0a79741615fc626",
+      "bytes": 188470
+    },
+    "tests/test-llama-context.h": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/tests/test-llama-context.h",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "tests/test-llama-context-rollback.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/tests/test-llama-context-rollback.cpp",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "tests/test-llama-context-replay.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/tests/test-llama-context-replay.cpp",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "ggml/src/ggml-vulkan/ggml-vulkan.cpp": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/171527522610996f5f0acf12334e185156ca8f44/ggml/src/ggml-vulkan/ggml-vulkan.cpp",
+      "sha256": "982a79140d4212855609db6fd313a02a1570a9c20e2994b38ba339d4ea56245d",
+      "bytes": 961482
+    }
+  }
+}

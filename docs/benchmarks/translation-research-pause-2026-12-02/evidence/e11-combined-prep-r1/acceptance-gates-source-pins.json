@@ -1,0 +1,47 @@
+{
+  "schema": "kat.e11.acceptance-gates.source-pins.v1",
+  "created": "2026-12-01T22:43:56.045295-08:00",
+  "scope": "small local source metadata only; no installed-app/device/runtime/model/fixture scan performed",
+  "files": [
+    {
+      "path": "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+      "bytes": 54947,
+      "sha256": "f358d16ca03066022c7341f3bcca31f1946bd49e44d9f81f33cdb9df6f6eb7bc"
+    },
+    {
+      "path": "scripts/mac-build-profile.py",
+      "bytes": 868,
+      "sha256": "894c9d478ef8ad6050104ba0646af22c63de02264c3831ef1b105cc42daacbb6"
+    },
+    {
+      "path": "scripts/generate-macos-project.py",
+      "bytes": 13905,
+      "sha256": "6bebf341378decbbb91075d47f9e859a40381cc6cf66886b50d97c8ff285cb5f"
+    },
+    {
+      "path": "scripts/bundle-macos-runtimes.py",
+      "bytes": 12200,
+      "sha256": "ee5d5e26e005748d71b8b316a5f5066e1497d9f12238a6391cde4c9da5217658"
+    },
+    {
+      "path": "scripts/archive-macos-appstore.sh",
+      "bytes": 6068,
+      "sha256": "ffe2b152e15a431f4ac28b99238f983d0d0922a3d609d1f12631f61e863cdb7a"
+    },
+    {
+      "path": "scripts/validation/smoke-macos-store-python.py",
+      "bytes": 4411,
+      "sha256": "9beb8b646e0dfb289158b21fb361fb038c9a92861dd7ed05c29b5f283dd11d4a"
+    },
+    {
+      "path": "shared/apple/History/HistoryModel.swift",
+      "bytes": 7304,
+      "sha256": "60a6dcaa5d064c0252f587010c63d3797d0d2ed625b273f0b79907d7a2afa10e"
+    },
+    {
+      "path": "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "bytes": 115878,
+      "sha256": "58e76f856dc23d329a7141390914dbc47bcae4f2443f653268dc1a053ef5f147"
+    }
+  ]
+}

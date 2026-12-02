@@ -1,0 +1,632 @@
+{
+  "status": "passed_separate_raw_recalculation",
+  "generated": 1796186270.317524,
+  "authorship": "Separate stdlib-only recomputation of retained raw records. The reviewer also authored part of the harness; this is not an independent blinded quality panel.",
+  "scope": "Completed native CPU4.6 residency screening and separate functional pool probe; no native load, inference, builds or model-content hashing in this audit.",
+  "source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/audit_screening.py",
+    "bytes": 15526,
+    "sha256": "9e7adf256f0b56a27fe8db6478b1168a88456ec9795e9c820a97c1ef7375812a"
+  },
+  "inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/state.json",
+      "bytes": 9516,
+      "sha256": "9e1495e4eacc1d73e0f9104f7aea3f576bcaa41343c5113de9c0fc63b3fea671"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/corpus.json",
+      "bytes": 956,
+      "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-schedule.json",
+      "bytes": 3656,
+      "sha256": "56792475727072872a80c8302a9a8ac5bb4d408a2ec5baab6ca23a5c17cad319"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-receipts/state.json",
+      "bytes": 915,
+      "sha256": "cecfa09678e142ac3ef8270560e90879816014a5400904b8af9fd40055293257"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-01-baseline.jsonl",
+      "bytes": 66808,
+      "sha256": "89e949c9809bb04444d71ad310796765f1127236e567bebcbe06fadc2b42ff93"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+      "bytes": 50864,
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/model-pins.json",
+      "bytes": 6179,
+      "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3520872,
+      "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/direction-map.json",
+      "bytes": 812,
+      "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+      "bytes": 21372,
+      "sha256": "07f00650aa450fffc07545781c962091aec911cf29c6207e6a314e3c458d7bc6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts/state.json",
+      "bytes": 4563,
+      "sha256": "f1776e072ab5f55d91391fca1f73bad0ce047305758042e5305e0edbafec608a"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-01-baseline.jsonl",
+      "bytes": 143595,
+      "sha256": "3cc5a17b9d49e9f2b83bb0cad2ef53460cef67dd8a01135aaaee03ed5d65c65f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-02-candidate.jsonl",
+      "bytes": 162109,
+      "sha256": "a197ee4a5b1547171d6eaaffbac3e9531eb53ccb4344d04c1cf6d14e59f526a9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-03-candidate.jsonl",
+      "bytes": 162145,
+      "sha256": "ead2da805cd3267447837e8abadc6625a8ecd6d0c168d411e66a1a75a7c2f2f6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-04-baseline.jsonl",
+      "bytes": 143596,
+      "sha256": "dec9c5a6ee84986ffb0c3ca13c2fbccd44de1277db4abe972505720120ab3680"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-05-baseline.jsonl",
+      "bytes": 143589,
+      "sha256": "7d8bc2d372ac36bae49c0674178965da9f059ec69015e906dd399e9d0df74aeb"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-06-candidate.jsonl",
+      "bytes": 162110,
+      "sha256": "c5d742c58b70e981225270cb350bbb53e089d2d33585dea45dead1d4081e20cf"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-07-baseline.jsonl",
+      "bytes": 143588,
+      "sha256": "6d17e05fe12c4234152396a924290feb78b2b199dbcd93a1647ad705c549ffa1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-summary.json",
+      "bytes": 1052684,
+      "sha256": "e65b1345a1b183ce8a569c74115c1cb4d85a20af609a85059d1a43e443009c1e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-load-audit.json",
+      "bytes": 13616,
+      "sha256": "55e41de3dbbfa676d485e23e5439fca6132e07958104aad6e4392888d4651836"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/loading-gate.json",
+      "bytes": 804,
+      "sha256": "944a48dff84fcd8917b31caca85685c280f61d24e34712bb48864d2523d52c25"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/result.json",
+      "bytes": 62634,
+      "sha256": "f0590dcd2b8c2138e7abddb266a857578e860a6db40438933acf650d08b12156"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/state.json",
+      "bytes": 484,
+      "sha256": "035562fa721b1299479ccbe51fa1109168b1f5ceda129697813db7f2cbe4dc32"
+    }
+  ],
+  "runs": [
+    {
+      "id": "e06-loading-pilot-01-baseline",
+      "capacity": 1,
+      "pid": 4139,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-01-baseline.jsonl",
+        "bytes": 66808,
+        "sha256": "89e949c9809bb04444d71ad310796765f1127236e567bebcbe06fadc2b42ff93"
+      },
+      "measured": 12,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 12,
+      "measured_cache_hits": 0,
+      "max_live_contexts": 1,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 12,
+        "sum": 1.9869758760323748,
+        "p50": 0.15277708298526704,
+        "p95": 0.1980735840043053,
+        "min": 0.1497863749973476,
+        "max": 0.1980735840043053
+      },
+      "first_complete_batch": {
+        "n": 12,
+        "sum": 1.9866042940411717,
+        "p50": 0.15274616703391075,
+        "p95": 0.19804508402012289,
+        "min": 0.14975404203869402,
+        "max": 0.19804508402012289
+      },
+      "memory_peaks": {
+        "footprint": 468222912,
+        "resident": 483803136,
+        "resident_process_peak": 483803136,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-01-baseline",
+      "capacity": 1,
+      "pid": 4146,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-01-baseline.jsonl",
+        "bytes": 143595,
+        "sha256": "3cc5a17b9d49e9f2b83bb0cad2ef53460cef67dd8a01135aaaee03ed5d65c65f"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 40,
+      "measured_cache_hits": 0,
+      "max_live_contexts": 1,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 6.736022875527851,
+        "p50": 0.16079195903148502,
+        "p95": 0.19986595900263637,
+        "min": 0.1502494999440387,
+        "max": 0.23044700000900775
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 6.734744792571291,
+        "p50": 0.16075987496878952,
+        "p95": 0.19983116700313985,
+        "min": 0.15021908294875175,
+        "max": 0.23041433410253376
+      },
+      "memory_peaks": {
+        "footprint": 478462912,
+        "resident": 494043136,
+        "resident_process_peak": 494043136,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-02-candidate",
+      "capacity": 2,
+      "pid": 4156,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-02-candidate.jsonl",
+        "bytes": 162109,
+        "sha256": "a197ee4a5b1547171d6eaaffbac3e9531eb53ccb4344d04c1cf6d14e59f526a9"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 0,
+      "measured_cache_hits": 40,
+      "max_live_contexts": 2,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 4.1349103399552405,
+        "p50": 0.09297424997203052,
+        "p95": 0.13671799993608147,
+        "min": 0.0822134999325499,
+        "max": 0.13772154203616083
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 4.133525085868314,
+        "p50": 0.0929380829911679,
+        "p95": 0.13668066600803286,
+        "min": 0.08218054194003344,
+        "max": 0.13768720801454037
+      },
+      "memory_peaks": {
+        "footprint": 666649680,
+        "resident": 682131456,
+        "resident_process_peak": 682147840,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-03-candidate",
+      "capacity": 2,
+      "pid": 4165,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-03-candidate.jsonl",
+        "bytes": 162145,
+        "sha256": "ead2da805cd3267447837e8abadc6625a8ecd6d0c168d411e66a1a75a7c2f2f6"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 0,
+      "measured_cache_hits": 40,
+      "max_live_contexts": 2,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 4.171875752974302,
+        "p50": 0.0928577920421958,
+        "p95": 0.13714704208541662,
+        "min": 0.08817825000733137,
+        "max": 0.1446003339951858
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 4.170424920856021,
+        "p50": 0.09281400009058416,
+        "p95": 0.13711554207839072,
+        "min": 0.08813766704406589,
+        "max": 0.14456062496174127
+      },
+      "memory_peaks": {
+        "footprint": 665699384,
+        "resident": 681197568,
+        "resident_process_peak": 681197568,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-04-baseline",
+      "capacity": 1,
+      "pid": 4175,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-04-baseline.jsonl",
+        "bytes": 143596,
+        "sha256": "dec9c5a6ee84986ffb0c3ca13c2fbccd44de1277db4abe972505720120ab3680"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 40,
+      "measured_cache_hits": 0,
+      "max_live_contexts": 1,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 6.632189211435616,
+        "p50": 0.15385800006333739,
+        "p95": 0.19893341709394008,
+        "min": 0.1491116249235347,
+        "max": 0.2002592079807073
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 6.630913958419114,
+        "p50": 0.15382445906288922,
+        "p95": 0.19890004210174084,
+        "min": 0.1490795409772545,
+        "max": 0.20022462506312877
+      },
+      "memory_peaks": {
+        "footprint": 470680512,
+        "resident": 486260736,
+        "resident_process_peak": 486260736,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-05-baseline",
+      "capacity": 1,
+      "pid": 4185,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-05-baseline.jsonl",
+        "bytes": 143589,
+        "sha256": "7d8bc2d372ac36bae49c0674178965da9f059ec69015e906dd399e9d0df74aeb"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 40,
+      "measured_cache_hits": 0,
+      "max_live_contexts": 1,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 6.709911955753341,
+        "p50": 0.1539882079232484,
+        "p95": 0.20142312499228865,
+        "min": 0.14893987495452166,
+        "max": 0.21190795896109194
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 6.708653663285077,
+        "p50": 0.15395750000607222,
+        "p95": 0.20139108295552433,
+        "min": 0.14890799997374415,
+        "max": 0.21187545906286687
+      },
+      "memory_peaks": {
+        "footprint": 471679936,
+        "resident": 487260160,
+        "resident_process_peak": 487260160,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-06-candidate",
+      "capacity": 2,
+      "pid": 4196,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-06-candidate.jsonl",
+        "bytes": 162110,
+        "sha256": "c5d742c58b70e981225270cb350bbb53e089d2d33585dea45dead1d4081e20cf"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 0,
+      "measured_cache_hits": 40,
+      "max_live_contexts": 2,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 4.174492456950247,
+        "p50": 0.09208062500692904,
+        "p95": 0.13741462491452694,
+        "min": 0.08864025003276765,
+        "max": 0.14210958289913833
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 4.173062453512102,
+        "p50": 0.09204524999950081,
+        "p95": 0.13736720790620893,
+        "min": 0.08860241703223437,
+        "max": 0.14207233290653676
+      },
+      "memory_peaks": {
+        "footprint": 665076816,
+        "resident": 680558592,
+        "resident_process_peak": 680574976,
+        "metal_allocated": 65536
+      }
+    },
+    {
+      "id": "e06-residency-07-baseline",
+      "capacity": 1,
+      "pid": 4204,
+      "artifact": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-07-baseline.jsonl",
+        "bytes": 143588,
+        "sha256": "6d17e05fe12c4234152396a924290feb78b2b199dbcd93a1647ad705c549ffa1"
+      },
+      "measured": 40,
+      "warmup_conditioning": 6,
+      "validations": 3,
+      "exit_code": 0,
+      "actual_measured_loads": 40,
+      "measured_cache_hits": 0,
+      "max_live_contexts": 1,
+      "maximum_thermal": 0,
+      "latency": {
+        "n": 40,
+        "sum": 6.663641838822514,
+        "p50": 0.15683841693680733,
+        "p95": 0.1992397919530049,
+        "min": 0.1513948329957202,
+        "max": 0.2035310419742018
+      },
+      "first_complete_batch": {
+        "n": 40,
+        "sum": 6.662400628090836,
+        "p50": 0.15680841694120318,
+        "p95": 0.1992117080371827,
+        "min": 0.1513647079700604,
+        "max": 0.20350095897447318
+      },
+      "memory_peaks": {
+        "footprint": 469500864,
+        "resident": 485081088,
+        "resident_process_peak": 485081088,
+        "metal_allocated": 65536
+      }
+    }
+  ],
+  "totals": {
+    "processes": 8,
+    "measured": 292,
+    "warmup_conditioning": 48,
+    "screening_lifecycle_checks": 24,
+    "pool_functional_checks": 27,
+    "skipped": 0
+  },
+  "pilot": {
+    "requests": 12,
+    "actual_loads": 12,
+    "loading_prepare_fraction_percent": 37.19501816820867,
+    "eligible": true
+  },
+  "pairs": [
+    {
+      "baseline": "e06-residency-01-baseline",
+      "candidate": "e06-residency-02-candidate",
+      "delta_percent": -38.614959949475846,
+      "requests": 40,
+      "per_case_delta_percent": {
+        "e06-en-es-one": -31.57778786680471,
+        "e06-es-en-one": -38.93486660681674,
+        "e06-en-es-two": -44.356954811080065,
+        "e06-es-en-two": -41.38611000747818
+      }
+    },
+    {
+      "baseline": "e06-residency-04-baseline",
+      "candidate": "e06-residency-03-candidate",
+      "delta_percent": -37.09655107877645,
+      "requests": 40,
+      "per_case_delta_percent": {
+        "e06-en-es-one": -30.89635103520122,
+        "e06-es-en-one": -37.74725807443481,
+        "e06-en-es-two": -40.50401330939475,
+        "e06-es-en-two": -41.094682286191095
+      }
+    },
+    {
+      "baseline": "e06-residency-05-baseline",
+      "candidate": "e06-residency-06-candidate",
+      "delta_percent": -37.78618133177032,
+      "requests": 40,
+      "per_case_delta_percent": {
+        "e06-en-es-one": -31.67107770627622,
+        "e06-es-en-one": -39.82674089139287,
+        "e06-en-es-two": -40.615838115004856,
+        "e06-es-en-two": -40.79085856824781
+      }
+    }
+  ],
+  "drift_percent": -1.074536681998206,
+  "per_case_drift_percent": {
+    "e06-en-es-one": -0.060411242431845924,
+    "e06-es-en-one": -0.13895728572662636,
+    "e06-en-es-two": -5.275555880927152,
+    "e06-es-en-two": 1.0588883428404694
+  },
+  "pooled": {
+    "baseline": {
+      "requests": 120,
+      "latency": {
+        "n": 120,
+        "sum": 20.07812404271681,
+        "p50": 0.15997250005602837,
+        "p95": 0.20017970795743167,
+        "min": 0.14893987495452166,
+        "max": 0.23044700000900775
+      },
+      "first_complete_batch": {
+        "n": 120,
+        "sum": 20.074312414275482,
+        "p50": 0.15994108305312693,
+        "p95": 0.20014787500258535,
+        "min": 0.14890799997374415,
+        "max": 0.23041433410253376
+      },
+      "memory_peaks": {
+        "footprint": 478462912,
+        "resident": 494043136,
+        "resident_process_peak": 494043136,
+        "metal_allocated": 65536
+      }
+    },
+    "candidate": {
+      "requests": 120,
+      "latency": {
+        "n": 120,
+        "sum": 12.48127854987979,
+        "p50": 0.09297424997203052,
+        "p95": 0.13736499997321516,
+        "min": 0.0822134999325499,
+        "max": 0.1446003339951858
+      },
+      "first_complete_batch": {
+        "n": 120,
+        "sum": 12.477012460236438,
+        "p50": 0.0929380829911679,
+        "p95": 0.1373281249543652,
+        "min": 0.08218054194003344,
+        "max": 0.14456062496174127
+      },
+      "memory_peaks": {
+        "footprint": 666649680,
+        "resident": 682131456,
+        "resident_process_peak": 682147840,
+        "metal_allocated": 65536
+      }
+    }
+  },
+  "quality": {
+    "unique_inputs": 4,
+    "new_independent_examples_from_repeats": 0,
+    "all_outputs_byte_equal": true,
+    "answers": [
+      {
+        "input": {
+          "id": "e06-en-es-one",
+          "source": "en",
+          "target": "es",
+          "text": "Please leave the small suitcase beside door four."
+        },
+        "output": "Por favor, deje la pequeña maleta al lado de la puerta cuatro."
+      },
+      {
+        "input": {
+          "id": "e06-es-en-one",
+          "source": "es",
+          "target": "en",
+          "text": "La maleta grande está en la oficina de Elena."
+        },
+        "output": "The big suitcase is in Elena's office."
+      },
+      {
+        "input": {
+          "id": "e06-en-es-two",
+          "source": "en",
+          "target": "es",
+          "text": "Our appointment starts at ten past nine."
+        },
+        "output": "Nuestra cita comienza a las diez y nueve."
+      },
+      {
+        "input": {
+          "id": "e06-es-en-two",
+          "source": "es",
+          "target": "en",
+          "text": "No cambie la reserva del jueves."
+        },
+        "output": "Don't change Thursday's reservation."
+      }
+    ],
+    "root_review": "Shared major time error in e06-en-es-two: 'at ten past nine' is rendered 'a las diez y nueve' instead of 'a las nueve y diez'. Both capacities are byte-identical; this is not a cache regression.",
+    "quality_claim": "Output preservation on four fixed turns, not general translation quality."
+  },
+  "pool": {
+    "checks": 27,
+    "passed": true,
+    "expected_evictions": [
+      "B",
+      "A"
+    ],
+    "maximum_live_contexts": 2,
+    "cancellation_scope": "Pre-cancel/recovery of both resident handles; no active-decode observation."
+  },
+  "decision": "Candidate residency2 admitted to actual Swift implementation and fresh hosted-app confirmation only. Not product acceptance.",
+  "limits": [
+    "Sampled native harness process memory, not hosted app or combined ASR+MT+TTS memory.",
+    "First complete native batch is not first token, Voice or audible TTS.",
+    "Explicit unload and injected/pre-cancel checks do not prove OS memory-pressure delivery or device lifecycle."
+  ]
+}

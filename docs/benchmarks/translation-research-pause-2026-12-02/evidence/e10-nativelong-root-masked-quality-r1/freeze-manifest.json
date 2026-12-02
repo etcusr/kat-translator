@@ -1,0 +1,26 @@
+{
+  "schema": "kat.research.freeze.v1",
+  "created": "2026-12-02T03:57:28.482385-08:00",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/reading-notes.json",
+      "bytes": 20517,
+      "sha256": "718f4db08dda2e9bd0754bae20f14eacc37ffa96bb5fbdb53603cca3848ac769"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/review.json",
+      "bytes": 253527,
+      "sha256": "976906c5867daf2ebe7a0b69491a8ba1116a926cf1bce6d81a085434a591e9fb"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/coverage.json",
+      "bytes": 403,
+      "sha256": "c8775acc10eddf02202b46f7c6f79251aa42ea37d72353ac6108d28be7b5ea93"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/freeze_nativelong_root_masked_quality_r1.py",
+      "bytes": 5495,
+      "sha256": "bc5af097dc5101ee0893f9f11c6aa112eb877aca2990f6929abd26778aed5622"
+    }
+  ]
+}

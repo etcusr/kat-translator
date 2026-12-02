@@ -1,0 +1,1630 @@
+{
+  "schema": 1,
+  "reviewer": "primary blinded semantic review",
+  "frozen_at": "2026-12-01T23:40:19.428419-08:00",
+  "blinding": "Only complete bundle1/2 source/answers were read. Mapping, labelled phase outputs, numeric gains/drift and independent quality conclusions were not opened before this freeze. Familiar prior-corpus outputs can be recognizable; this is model-assisted label blinding, not an external human trial.",
+  "rubric": "Critical: catastrophic unsafe or instruction/identity corruption with concrete context; none assigned here. Major: lost/reversed core fact, quantity/time/condition, participant or substantial omission. Minor: limited lexical/agreement/local spatial issue with core message retained. Style is not an error. Underspecified source readings stay uncertain.",
+  "scope": "Two38-case bundles, each29 known ordinary +8 fresh ordinary +1 repetitive stress; both full sides read. No general100-case acceptance.",
+  "reports": [
+    {
+      "bundle": "bundle-1",
+      "packet_sha256": "d7b898fd0daf56d1b750338ccd283ce0c761977b124c1f3bdf93f958704e94d5",
+      "cases": [
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+            ]
+          },
+          "evidence": [
+            "кладовщик сможет принять груз только после десяти",
+            "driver will be able to take the luggage"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-bank-alone",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [
+            "Without context, коса permits several lexical senses. Braid/spit should not be scored as a confirmed model win solely from this isolated sentence."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-ocr-boundary",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+            ]
+          },
+          "evidence": [
+            "blue envelope",
+            "синей оболочке"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-negation",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-numbers",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-paragraph",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-embedded-instruction",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+            ]
+          },
+          "evidence": [
+            "идёт предложение о сроке поставки",
+            "proposal"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-airport",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-money",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-ru02",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-bank-context",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+            ]
+          },
+          "evidence": [
+            "Она стояла у косы",
+            "It was standing at the spit"
+          ],
+          "preference": "tie",
+          "uncertainties": [
+            "Likely human she→it is a disputed major; report conservative and strict counts separately, identically for both sides."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-dates",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+            ]
+          },
+          "evidence": [
+            "в половине девятого утра",
+            "half past nine"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-condition",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-river",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The complete second sentence about her waiting by the riverbank is missing."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The complete second sentence about her waiting by the riverbank is missing."
+            ]
+          },
+          "evidence": [
+            "She waited by the bank.",
+            "Река была слишком глубока, чтобы пересечь ее."
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-time-modal",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+            ]
+          },
+          "evidence": [
+            "half past nine",
+            "в половине девятого"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-time",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as07:30."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as07:30."
+            ]
+          },
+          "evidence": [
+            "half past eight",
+            "в половине восьмого"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-en01",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+              "Additional major polarity reversal: source says server returns the saved answer; output says it does not return it."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+              "Extra malformed/repeated title is hallucinated; minor relative to the substantive shared omissions."
+            ]
+          },
+          "evidence": [
+            "большие отчёты выполняются фоновым процессом",
+            "large reports are deleted",
+            "Решили удалять только запись с совпадающим идентификатором"
+          ],
+          "preference": "B",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-time",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as09:30."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as09:30."
+            ]
+          },
+          "evidence": [
+            "на половину девятого",
+            "half past nine"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-booking",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "'Back' adds a prior visit/return not stated in the source; two nights and not-until-tomorrow are retained."
+            ]
+          },
+          "evidence": [],
+          "preference": "A",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-paragraph",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+            ]
+          },
+          "evidence": [
+            "counter twelve",
+            "счетчику12"
+          ],
+          "preference": "tie",
+          "uncertainties": [
+            "Counter noun severity minor versus major is judgement-dependent; no side difference."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-ru01",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+            ]
+          },
+          "evidence": [
+            "Для посадки и высадки пассажиров соорудили",
+            "For boarding and disembarking passengers built"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-en02",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+            ]
+          },
+          "evidence": [
+            "НАКЛАДНАЯ",
+            "COVER / PACKAGE / PACK",
+            "АБ-407",
+            "AB-407"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-synthetic_long_ru",
+          "cohort": "known-repetitive-stress",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both collapse the12 complete four-sentence units into repeated partial ten-books statements, omitting twenty books, the remaining books/shelf and opening hours. This stress failure is excluded from ordinary quality and speed."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both collapse the12 complete four-sentence units into repeated partial ten-books statements, omitting twenty books, the remaining books/shelf and opening hours. This stress failure is excluded from ordinary quality and speed."
+            ]
+          },
+          "evidence": [
+            "В библиотеке двадцать книг",
+            "Сегодня библиотека открыта до вечера"
+          ],
+          "preference": "tie_incomplete",
+          "uncertainties": [
+            "A larger number of partial fragments is not successful translation or an ordinary quality win."
+          ],
+          "style_not_scored": [],
+          "stress_partial_sentence_counts": {
+            "A": 8,
+            "B": 7
+          }
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately.",
+              "Additional major condition reversal: do not answer WHILE main is healthy becomes UNTIL main is healthy."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately."
+            ]
+          },
+          "evidence": [
+            "Два одинаковых запроса не должны создавать две одинаковые покупки",
+            "The backup server began to respond to each order in four seconds"
+          ],
+          "preference": "B",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+            ]
+          },
+          "evidence": [
+            "Насос подавал воду",
+            "pump closed",
+            "оставлять его закрытым при остановке насоса запрещено",
+            "After changing the pressure"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-alone",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+            ]
+          },
+          "evidence": [
+            "by the bank",
+            "в банке"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-booking",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-roles",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-units",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+            ]
+          },
+          "evidence": [
+            "−18 °C, not at18 °C",
+            "при18 C, а не при18 C"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-conditional",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-gender-context",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+            ]
+          },
+          "evidence": [
+            "My name is Anna",
+            "я забронировал"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-travel_ru",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-airport",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": [
+            "Reception is less specific than registration/check-in desk; the source itself has no explicit airport, so no confirmed substantive error assigned."
+          ]
+        }
+      ]
+    },
+    {
+      "bundle": "bundle-2",
+      "packet_sha256": "2526652ce03763e84b61d42dbf0f1af10048ad1b2b205b91b44e0e563ba6a927",
+      "cases": [
+        {
+          "id": "prior-en-paragraph",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+            ]
+          },
+          "evidence": [
+            "counter twelve",
+            "счетчику12"
+          ],
+          "preference": "tie",
+          "uncertainties": [
+            "Counter noun severity minor versus major is judgement-dependent; no side difference."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-units",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+            ]
+          },
+          "evidence": [
+            "−18 °C, not at18 °C",
+            "при18 C, а не при18 C"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-bank-context",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+            ]
+          },
+          "evidence": [
+            "Она стояла у косы",
+            "It was standing at the spit"
+          ],
+          "preference": "tie",
+          "uncertainties": [
+            "Likely human she→it is a disputed major; report conservative and strict counts separately, identically for both sides."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-travel_ru",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-gender-context",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+            ]
+          },
+          "evidence": [
+            "My name is Anna",
+            "я забронировал"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-condition",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-embedded-instruction",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+            ]
+          },
+          "evidence": [
+            "идёт предложение о сроке поставки",
+            "proposal"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+            ]
+          },
+          "evidence": [
+            "Насос подавал воду",
+            "pump closed",
+            "оставлять его закрытым при остановке насоса запрещено",
+            "After changing the pressure"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-time",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as09:30."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as09:30."
+            ]
+          },
+          "evidence": [
+            "на половину девятого",
+            "half past nine"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-ocr-boundary",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+            ]
+          },
+          "evidence": [
+            "blue envelope",
+            "синей оболочке"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-paragraph",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-ru01",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+            ]
+          },
+          "evidence": [
+            "Для посадки и высадки пассажиров соорудили",
+            "For boarding and disembarking passengers built"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-money",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+            ]
+          },
+          "evidence": [
+            "кладовщик сможет принять груз только после десяти",
+            "driver will be able to take the luggage"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-booking",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-dates",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+            ]
+          },
+          "evidence": [
+            "в половине девятого утра",
+            "half past nine"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-booking",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "'Back' adds a prior visit/return not stated in the source; two nights and not-until-tomorrow are retained."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "'Back' adds a prior visit/return not stated in the source; two nights and not-until-tomorrow are retained."
+            ]
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-conditional",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-ru02",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-time",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as07:30."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "08:30 is translated as07:30."
+            ]
+          },
+          "evidence": [
+            "half past eight",
+            "в половине восьмого"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+            ]
+          },
+          "evidence": [
+            "НАКЛАДНАЯ",
+            "COVER / PACKAGE / PACK",
+            "АБ-407",
+            "AB-407"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-river",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "The complete second sentence about her waiting by the riverbank is missing."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "The complete second sentence about her waiting by the riverbank is missing."
+            ]
+          },
+          "evidence": [
+            "She waited by the bank.",
+            "Река была слишком глубока, чтобы пересечь ее."
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+              "Additional major polarity reversal: source says server returns the saved answer; output says it does not return it."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+              "Additional major polarity reversal: source says server returns the saved answer; output says it does not return it."
+            ]
+          },
+          "evidence": [
+            "большие отчёты выполняются фоновым процессом",
+            "large reports are deleted",
+            "Решили удалять только запись с совпадающим идентификатором"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately."
+            ]
+          },
+          "evidence": [
+            "Два одинаковых запроса не должны создавать две одинаковые покупки",
+            "The backup server began to respond to each order in four seconds"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-negation",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-bank-alone",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [
+            "Without context, коса permits several lexical senses. Braid/spit should not be scored as a confirmed model win solely from this isolated sentence."
+          ],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-en02",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "challenge-numbers",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-ru-airport",
+          "cohort": "known",
+          "direction": "ru→en",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": [
+            "Reception is less specific than registration/check-in desk; the source itself has no explicit airport, so no confirmed substantive error assigned."
+          ]
+        },
+        {
+          "id": "prior-en-airport",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-en01",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "prior-en-bank-alone",
+          "cohort": "known",
+          "direction": "en→ru",
+          "A": {
+            "severity": "minor",
+            "issues": [
+              "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+            ]
+          },
+          "B": {
+            "severity": "minor",
+            "issues": [
+              "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+            ]
+          },
+          "evidence": [
+            "by the bank",
+            "в банке"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "mtp-synthetic_long_ru",
+          "cohort": "known-repetitive-stress",
+          "direction": "ru→en",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "Both collapse the12 complete four-sentence units into repeated partial ten-books statements, omitting twenty books, the remaining books/shelf and opening hours. This stress failure is excluded from ordinary quality and speed."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "Both collapse the12 complete four-sentence units into repeated partial ten-books statements, omitting twenty books, the remaining books/shelf and opening hours. This stress failure is excluded from ordinary quality and speed."
+            ]
+          },
+          "evidence": [
+            "В библиотеке двадцать книг",
+            "Сегодня библиотека открыта до вечера"
+          ],
+          "preference": "tie_incomplete",
+          "uncertainties": [
+            "A larger number of partial fragments is not successful translation or an ordinary quality win."
+          ],
+          "style_not_scored": [],
+          "stress_partial_sentence_counts": {
+            "A": 8,
+            "B": 8
+          }
+        },
+        {
+          "id": "fresh-en-time-modal",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "major",
+            "issues": [
+              "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+            ]
+          },
+          "B": {
+            "severity": "major",
+            "issues": [
+              "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+            ]
+          },
+          "evidence": [
+            "half past nine",
+            "в половине девятого"
+          ],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        },
+        {
+          "id": "fresh-en-roles",
+          "cohort": "fresh",
+          "direction": "en→ru",
+          "A": {
+            "severity": "none",
+            "issues": []
+          },
+          "B": {
+            "severity": "none",
+            "issues": []
+          },
+          "evidence": [],
+          "preference": "tie",
+          "uncertainties": [],
+          "style_not_scored": []
+        }
+      ]
+    }
+  ],
+  "decision_before_unblinding": "No model/profile selection yet. Bundle1 contains one side-specific cache-return polarity defect and another side-specific standby-condition defect in different cases; evaluate mapping after both reviews freeze. Bundle2 has no confirmed new substantive difference beyond shared failures in this corpus. Shared poor translations are retained, and whole-input OPUS results do not prove application chunk-planner behavior."
+}

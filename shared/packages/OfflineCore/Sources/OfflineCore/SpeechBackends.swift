@@ -13,6 +13,19 @@ public struct TranslationResult: Sendable {
         self.text = text; self.firstTokenSeconds = firstTokenSeconds; self.processingSeconds = processingSeconds; self.fragments = fragments
     }
 }
+/// A complete ready item. Batch wall time belongs to TranslationReadyResult, not to every row.
+public struct TranslationReadyItem: Sendable, Equatable {
+    public let text: String
+    public let fragments: Int
+    public init(text: String, fragments: Int) { self.text = text; self.fragments = fragments }
+}
+public struct TranslationReadyResult: Sendable {
+    public let items: [TranslationReadyItem]
+    public let processingSeconds: Double
+    public init(items: [TranslationReadyItem], processingSeconds: Double) {
+        self.items = items; self.processingSeconds = processingSeconds
+    }
+}
 public struct SpeechPCM: Sendable {
     public let samples: [Float]
     public let sampleRate: Int
@@ -35,10 +48,37 @@ public protocol TranslationBackend: AnyObject, Sendable {
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, document: TranslationDocument,
                    progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult
+    /// Only callers with all inputs already available opt in. Ordinary Voice calls stay scalar.
+    /// Indices refer to the supplied texts; completed items and the result keep that order.
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult
     func cancel()
     func unload() async
 }
 public extension TranslationBackend {
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        try await translateReadySequentially(texts: texts, source: source, target: target, progress: progress, completed: completed)
+    }
+    /// Explicit fallback for a backend that only batches a subset of its routes.
+    func translateReadySequentially(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                                    progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                                    completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        var items: [TranslationReadyItem] = [], seconds = 0.0
+        for (index, text) in texts.enumerated() {
+            try Task.checkCancellation()
+            let result = try await translate(text: text, source: source, target: target, progress: { progress(index, $0) })
+            try Task.checkCancellation()
+            guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
+            let item = TranslationReadyItem(text: result.text, fragments: result.fragments)
+            items.append(item); seconds += max(0, result.processingSeconds)
+            completed(index, item)
+        }
+        return TranslationReadyResult(items: items, processingSeconds: seconds)
+    }
+
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, document: TranslationDocument,
                    progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {

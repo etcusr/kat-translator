@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "FROZEN_READ_ONLY_EVIDENCE_AUDIT",
+  "created_utc": "2026-12-02T09:51:23.198035+00:00",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-independent-review/audit.json",
+      "bytes": 14390,
+      "sha256": "e475dae4ae1333de48b7acb802686083ffc94543e55dda29607cf0f4a3393ced"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-independent-review/README.ru.md",
+      "bytes": 2819,
+      "sha256": "7dcc19a9c0deec3f3b1f7bfd5e4ff7034e1ffdfcd886160053923d57c5ea30b5"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-independent-review/README.md",
+      "bytes": 1918,
+      "sha256": "c6d101a1fc870816c641a1ab73bce85c1c1db46a7af63dd3475b9fa481c0bfa3"
+    }
+  ]
+}

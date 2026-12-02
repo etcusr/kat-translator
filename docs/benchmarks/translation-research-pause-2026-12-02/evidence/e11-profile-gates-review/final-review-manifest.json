@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "frozen": true,
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_FRESH_BUILD_AND_RUNTIME",
+  "files": [
+    {
+      "path": "packaged_runtime_probe.reviewed-final.py",
+      "bytes": 12121,
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    },
+    {
+      "path": "snapshot_product_inputs.reviewed-final.py",
+      "bytes": 5771,
+      "sha256": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6"
+    },
+    {
+      "path": "source-review-final.json",
+      "bytes": 5471,
+      "sha256": "4a665e88f92d2748c02d8ccf2833d1872a096fed7b90038f754b22bca797f204"
+    }
+  ]
+}

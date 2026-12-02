@@ -1,0 +1,60 @@
+{
+  "schema": "kat.hy30.masker-schema-successor.v1",
+  "status": "FROZEN_SOURCE_ROOT_DIFF_APPROVED_EXTRACTION_PENDING",
+  "helper_sha256": "4f0c9da1ccb5499ab63fb1f06777f0e0a8c9ecded0d22c0090695b2ac02e2b31",
+  "descriptor_sha256": "4ada666b98f5ae1e38b002962dbd5514457f5af8f14824728843d4fff758c3cd",
+  "prior_source_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/source-manifest-r2.json",
+    "sha256": "03c2554e6d32657248ca4154a81bd893890a2aaf37d330faee15985292362d09"
+  },
+  "prior_helper_sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335",
+  "prior_failed_execution": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/freeze-manifest.json",
+    "bytes": 2520,
+    "sha256": "6969dce5aecf6535913cafeb43e2e76a8e5d94aded9aac9ca10cdfb5f692be5d"
+  },
+  "files": [
+    {
+      "path": "blind_finalist.py",
+      "bytes": 22355,
+      "sha256": "4f0c9da1ccb5499ab63fb1f06777f0e0a8c9ecded0d22c0090695b2ac02e2b31"
+    },
+    {
+      "path": "blind_finalist.before.py",
+      "bytes": 21340,
+      "sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335"
+    },
+    {
+      "path": "check_schema.py",
+      "bytes": 4339,
+      "sha256": "6bf3ed669e566edcd4e25c63d13b47a661c4b8394d2398cd804471264f9fd5d5"
+    },
+    {
+      "path": "source-checks.json",
+      "bytes": 2032,
+      "sha256": "e12b93afd13e37bde1fe1f2c235754887865269f54ca806f6b7ac2e382419f6e"
+    },
+    {
+      "path": "schema-correction.patch",
+      "bytes": 4908,
+      "sha256": "fe8a0da65b88400a699f42294b3343fbe3b62edc28dfe7ec1dd1e4acba8289a7"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 3131,
+      "sha256": "a38c48b6045f4f9012ad72cb5354da9e0dfd4e2f5b3b080be778582e283246b3"
+    }
+  ],
+  "root_approved_diff_sha256": "fe8a0da65b88400a699f42294b3343fbe3b62edc28dfe7ec1dd1e4acba8289a7",
+  "amendment": "Source schema correction only: optional annotations preserve exact presence/value; no retroactive gold or corpus change.",
+  "unchanged": [
+    "working80 corpus SHA and case values",
+    "plan/schedule/complete receipts",
+    "profile/runtime/model/source identity gates",
+    "all raw output/occurrence coverage",
+    "original descriptor and per-phase label keys",
+    "all historical sources and first failure"
+  ],
+  "new20_final100_opened": false,
+  "actual_model_outputs_or_timing_read_by_preparer": false
+}

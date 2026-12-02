@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "status": "PASS",
+  "created": "2026-12-02T02:07:43.190943-08:00",
+  "started": 1796206059.667326,
+  "ended": 1796206063.190967,
+  "hardware": "Apple M1 Max",
+  "files": [
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython",
+      "file_count": 6574,
+      "inventory_sha256": "b898fbe348f151576f9f34dec594921023bc093df5ce01f1bd780fb107f9e8b0",
+      "mismatches": [],
+      "unexpected_files": [],
+      "missing_files": [],
+      "excluded_only": [
+        "undeclared Finder .DS_Store; declared files always hash-checked"
+      ]
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/model.safetensors",
+      "bytes": 5223280226,
+      "sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/config.json",
+      "bytes": 2741,
+      "sha256": "fa8a56873cf965eaabbca9a142cec6ff0e8c5ddac3dace954d66e0db3028cb72"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/tokenizer_config.json",
+      "bytes": 1164,
+      "sha256": "a778ef4fe2a8be4e55782abdaa66dcf66ba7e96828940150607264420fb3a7cf"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/model.safetensors.index.json",
+      "bytes": 83549,
+      "sha256": "3aa3d264edc9d049fe09c5fba0043cb1f348a52d6141b92f399c0bb9111d8cd7"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/LICENSE",
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": ".build/mac-index-runtime/libmetrics.dylib",
+      "bytes": 50864,
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+    },
+    {
+      "path": "Dependencies/index-mlx.lock.json",
+      "bytes": 6741,
+      "sha256": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    {
+      "path": "scripts/research/index-quantization/corpus.json",
+      "bytes": 20524,
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+      "bytes": 10310152,
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "scope": "Preserved d812 native comparator, not MLX execution backend"
+    }
+  ],
+  "Bn": "Index9B / MLX0.32.5 / MTP2",
+  "B0_preserved": ".build/translation-experiments-2026-12-01/baseline/IndexPython",
+  "scope": "Fresh full actual runtime/model hash audit, exact declared runtime file set including declared .DS_Store, ignoring only undeclared Finder .DS_Store; no model load",
+  "reference": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+    "sha256": "87a725b0cbc9464ea8e8991500419d38472c62917a489148c615e3f9b46a2018"
+  },
+  "model_manifest": {
+    "path": "<REPO>/.build/translation-experiments-2026-12-01/model-manifest.json",
+    "sha256": "c6ff9929f8d46a0be6ab768b36fb453af1ee933cfb48d572c48fcfab07d9cf3e"
+  },
+  "runtime_manifest": {
+    "path": "<REPO>/Dependencies/build/index-mlx/runtime-files.json",
+    "sha256": "e6757e22b931444b33f5f765245ff982aa151361b3948c7e5ad43f256821f7d0"
+  },
+  "helper_sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0"
+}

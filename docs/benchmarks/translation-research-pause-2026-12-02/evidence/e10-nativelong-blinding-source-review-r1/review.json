@@ -1,0 +1,76 @@
+{
+  "schema": "kat.nativelong.masker-independent-source-review.v1",
+  "status": "SOURCE_REVIEW_SUPPORTED_FOR_ROOT_AUTHORIZED_EXTRACTION",
+  "reviewer": "/root/ct2_continue",
+  "host_id": "m1-max",
+  "files_read": [
+    {
+      "path": "blind_documents.py",
+      "sha256": "6381a3c1831f63dd0259393bd2fa2f9453758395f28badd9f920810e4934c40c"
+    },
+    {
+      "path": "README.ru.md",
+      "sha256": "2b706ee67cd96976b2ef5997a901b48f25da5c39054249193e3d6560a89e5377"
+    },
+    {
+      "path": "source-checks-r2.json",
+      "sha256": "e6165fc027525c9e98aca2543e5b2b84a0bd59230e4eadb0a353767d3622763d"
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "bea8d59174f44463ccb2ec049d3b408ef81584a0edddb6e32b9155d7fd140ef7"
+    }
+  ],
+  "all_four_small_source_pins_matched": true,
+  "concrete_blockers": [],
+  "findings": [
+    {
+      "area": "Completion and order",
+      "result": "supported",
+      "evidence": "completed_rows requires one metadata first and one completed last, no failed row, exact frozen 14-document schedule and exactly seven cases × repeats1/2 for each series; control phases/order are checked."
+    },
+    {
+      "area": "Input and actual producer binding",
+      "result": "supported",
+      "evidence": "Frozen source/descriptor entries, corpus composition, schedule/control equality, actual operation argv/cwd/plan/producer, final raw SHA, MLX inventory, candidate admission, recorded weight verification, bridge build and 14-check smoke are linked before output writes. Native stop/context/budget metadata is checked. No model or binary rehash occurs."
+    },
+    {
+      "area": "Complete source and output capture",
+      "result": "supported",
+      "evidence": "Bn planner planned_pieces reconstruct every source input, joined block_outputs equal the complete planner output, and native attempts match the saved Swift trace. Candidate source_text and Bn references must match. Every complete, budget-rejected or retained incomplete row contributes its original output, including empty/partial text; status totals must match completion."
+    },
+    {
+      "area": "Exact deduplication",
+      "result": "supported",
+      "evidence": "masked groups only utf8(origin.output) within one source case; selected count4/case and total28 are asserted. No strip, replacement or best-repeat selection is applied. Full origin rows, line SHA and file references stay in private mapping."
+    },
+    {
+      "area": "Public blinding",
+      "result": "supported",
+      "evidence": "Per-case HMAC sorting includes case identity and exact answer bytes; labels are local. Public answer keys are only label/output/output_sha256. Source blocks/languages/layout/cohort and aggregate coverage are public; model/profile origins, repeat frequencies, run IDs, execution status and numerical metrics are excluded."
+    },
+    {
+      "area": "Publication and bounds",
+      "result": "supported",
+      "evidence": "Bounded strict JSON/JSONL reads reject duplicate keys/nonfinite values, retain original output strings, and recheck all read evidence before creating a fresh output directory. Original evidence is not overwritten. A partial failed output remains preserved; complete packet manifest is created last."
+    }
+  ],
+  "checks_not_repeated": "Author's 12 synthetic-only checks receipt read and pinned; helper/self-check/extraction was not executed by this reviewer.",
+  "scope_limits": [
+    "Source-only review; actual extraction/runtime/semantic quality is not certified.",
+    "Private input descriptor/key, actual candidate/Bn/raw/quality/timing and future private mapping/audit were not read.",
+    "The checker uses producer/build/smoke verification receipts; it does not independently inspect weight/native binaries.",
+    "Technical statuses are private by design; semantic reviewers must evaluate every public full answer, including empty or partial text, without inferring model identity.",
+    "Public source case IDs are independently masked; criterion association must use full source content and public provenance, not private model mapping."
+  ],
+  "actions": {
+    "helper_imported": false,
+    "helper_executed": false,
+    "self_check_reexecuted": false,
+    "models_loaded": false,
+    "runtime_imported": false,
+    "large_files_hashed": false,
+    "source_files_changed": false
+  },
+  "next_step": "Existing root PACKETS GO may proceed with this exact frozen helper after completion. Extraction belongs to the preparation author/root. This reviewer awaits only the public packet for semantic review."
+}

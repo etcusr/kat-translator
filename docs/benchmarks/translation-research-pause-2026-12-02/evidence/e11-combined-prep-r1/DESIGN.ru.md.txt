@@ -1,0 +1,159 @@
+# E11 — подготовка совместной приёмки MLX + E05 + E06
+
+Статус: source review и проект проверки; код нового теста, аудиофайлы, окружения, сборки и запуски этим файлом не создаются. Дата по M1: 2026-12-01. Работа только через Commander host_id=m1-max. Эта записка не закрывает E11 и не является новым измерением.
+
+## Решение для root
+
+Минимальная полезная добавка — две проверки в настоящем hosted Mac app: реальный ConversationPipeline с файловым ASR→MT→TTS и совместной памятью; затем ready Text/OCR и жизненный цикл после голосового запроса. Ранее выполненные E01/MLX, E05 и E06 не повторять целиком. Их результаты нужны как исходные доказательства отдельных изменений. Для окончательной комбинации фиксировать новый source/resource receipt и фактические runtime paths.
+
+Рекомендуемый путь реализации после отдельного разрешения root: расширить уже зарегистрированный apps/macos/tests/runtime/MacMLXIntegrationTests.swift двумя новыми opt-in методами. Это позволяет вызвать находящийся в том же файле private mlxAcceptanceModel() и не менять Xcode project/signing settings. Названия ниже проектные — этих методов сейчас нет:
+
+- MacRuntimeTests/MacMLXIntegrationTests/testE11ClosedAudioSelectedBackendsAndCombinedMemory
+- MacRuntimeTests/MacMLXIntegrationTests/testE11ReadyTextOCRAndLifecycleAfterSpeech
+
+Каждый метод запускать точным фильтром в свежем app PID и отдельном xcresult; zero skipped. Не запускать всю старую test class.
+
+## Что уже есть в исходниках и что это доказывает
+
+| Existing selector | Реальное покрытие | Ограничение / применение |
+|---|---|---|
+| MacRuntimeTests/StreamedSpeechIntegrationTests/testDefaultMLXStartsRealSpeechBeforeTranslationCompletes | ConversationPipeline, real RoutedTranslationBackend/MLX и Sherpa Irina, порядок partial→PCM scheduling, отсутствие повторения слов | ASR заменён UnusedRecognition; CapturedSpeechPlayer не воспроизводит звук. Можно выбрать отдельно после проверки pinned Irina, но это не полная ASR→MT→TTS приёмка |
+| MacRuntimeTests/OpusGPUIntegrationTests/testRealReadyBatchesTextOCRAndScalarVoiceParity | Реальные Big MPS ready Text, ImageTranslationSession blocks, scalar parity, отмена/reuse; packed resource guard | Пройден E05; OCR blocks заданы текстом, распознавание изображения не вызывается; scalar Voice API не является ASR/TTS |
+| MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity | Реальный directions native batch2, scalar parity, cancel/recovery | Пройден E05; повторять лишь если меняется relevant source/runtime или для нужного взаимодействия |
+| MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle | Реальные A/B/A/C/B, cache LRU, injected pressure, request cancellation | E06; injected pressure не доказывает доставку OS warning/critical |
+| MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery | Queued request before activation, cancel без native load, следующий запрос | E06; не active native decode |
+| MacRuntimeTests/MacMLXIntegrationTests/testIsolatedAppModelTranslationLifecycle | AppModel с настоящим MLX; смена направления, observed partial cancel, late-output guard, reuse/reload/shutdown | Уже принят E01; ASR/TTS намеренно запрещены. Его старый fixture guard несовместим с E06 child layout — не выбирать механически |
+| MacRuntimeTests/MacRuntimeTests/testNativeBackendsWithExistingModels | MT, затем отдельно ASR, затем отдельно TTS | MT выгружается до ASR; ASR выгружается до TTS. Это не combined memory. Использует PackageDownloadCoordinator.shared и installed-store lookup |
+| MacRuntimeTests/MacRuntimeTests/testInstalledSpeechAndThaiFrontend | ASR и TTS по отдельности, Thai frontend | Нет MT/совместной цепочки; ModelStore lookup |
+| MacRuntimeTests/MacRuntimeTests/testImageImportAndTranslation | CameraModel + HybridOCR + Index MT и UI state | Сам выбирает installed package и временно меняет selected model/defaults. Не брать в минимальный прогон без отдельной проверки fixture isolation |
+| MacRuntimeTests/MacRuntimeTests/testDesktopResourceSampling | Доступность ResourceMonitor | Не измерение пика combined Voice |
+
+scripts/research/mac-index-runtime/omni_AppBaseline.swift пригоден как источник WAV/hash/PCM-помощников. Его текущий тест выполняет backend calls последовательно, помечает appEndToEndAcceptance=false, не использует ConversationPipeline streaming и не измеряет совместную память. Нельзя переименовать его результат в E11 whole-app acceptance. Поле inputReceipt в нём только сохраняется; новый E11 guard должен действительно проверять receipt и входы.
+
+## Правильный host layout при прежней подписи
+
+Существующий E06 host:
+
+<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1
+
+Он годится для точных уже скомпилированных E05/E06 filters, при неизменных hashes. В нём нет предложенных новых E11 методов.
+
+mlxAcceptanceModel() сохраняет следующие требования:
+
+- Bundle ID — прежний disposable app.kattranslator.mlxacceptance.* и фактически совпадает с Bundle.main.
+- KAT_ACCEPTANCE_HOST_ROOT после resolvingSymlinks имеет lastPathComponent с prefix KatMLXAcceptance-; путь вне Downloads.
+- ModelDownloader.root = HOST/test-data.
+- Фактический private sandbox tmp совпадает с прежним контейнером.
+- KAT_MLX_MODEL_PATH после resolvingSymlinks = HOST/model.
+- KAT_ACCEPTANCE_RESOURCE_RECEIPT = HOST/resource-freeze.json; SHA, model_files, runtime metadata и ресурсы проверяются.
+
+E06 env даёт root e05-e06-..., model прежнего parent/model и base-index-resources.json. Поэтому старый guard правильно откажет; это не регрессия MLX.
+
+Новый предлагаемый root:
+
+<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-20261201-r1
+
+Он остаётся дочерним существующего разрешённого parent. Прежние entitlements уже задают write exception на parent; расширения прав не нужны.
+
+Порядок будущей подготовки:
+
+1. Новый отдельный E11 adapter читает frozen E06 preparation/source receipt, сохраняет все прежние evidence и копирует только receipt-listed source/config bytes. Frozen e05_prepare_app_host.py не менять: его owned_output намеренно принимает только e05-* имена, новый root ему не соответствует.
+2. Добавить новые методы в существующий зарегистрированный test source. Сохранить одинаковые project/xcconfig/entitlements/bundle/signing settings. Меняется только owned source/data-root wiring и новая source receipt.
+3. Создать HOST/test-data. В двух существующих acceptance-specific source hooks заменить только прежний test-data path на новый до запуска AppModel.
+4. Создать настоящий HOST/model через APFS clone восьми уже закреплённых Index файлов. Symlink на parent/model не подходит: resolvingSymlinks нарушит исходный guard. Clone/hash — только в выделенном root compute-окне, не сейчас.
+5. Сохранить оригинальный Bn resource receipt как HOST/resource-freeze.json; проверить его согласованность с новым packaged MLX. Дополнительный E11 receipt закрепляет выбранные ASR/TTS, native/worker, корпуса, будущие WAV и свежие source/settings pins.
+6. Compile один MacRuntimeTests target в новой DerivedData: прежний xcodebuild build-for-testing argv с изменёнными только source/DerivedData paths и двумя exact only-testing selectors. Нативный Opus не пересобирать без отдельного основания; использовать принятый E05 r2 framework.
+7. Новый seal сверяет unchanged signing/entitlements и все packed resources. Для launch использовать исправление E06 r2: verified bundled Contents/Frameworks первым в DYLD_FRAMEWORK_PATH/DYLD_LIBRARY_PATH, actual DYLD_PRINT_LIBRARIES proof для app PID. Это выбор собственных упакованных ресурсов, без TCC/signing изменений.
+8. Свежие result/output/admission/receipt paths. Не перезаписывать E05/E06, не делать uninstall/reset/clean, не менять пользовательские ModelStore/defaults/history, не публиковать.
+
+Если после E06 меняются production sources в E07–E10, перед E11 freeze включить именно выбранную окончательную комбинацию. Старый построенный app не доказывает исполнение новых source bytes.
+
+## Предложенный тест A: реальная файловая цепочка и память
+
+Реальные backends: RoutedASRBackend с явным Whisper large-v3-turbo F16, RoutedTranslationBackend, SherpaSpeechBackend. Выполнение через ConversationPipeline.run(audio:..., source:..., target:.english, speakResult:true, inputMode:"audio-file", resultMode:.voice). memorySaving=false. Auto и микрофон не использовать.
+
+Обёртки наблюдают load/unload, фактические transcript/translation, scalar/ready call counts, начало/конец синтеза, PCM scheduling и отмену; они не заменяют результат модели. CapturedSpeechPlayer сохраняет реальные finite/nonempty PCM и не играет звук. Сохранять sample rate, длительность, peak amplitude, SHA WAV и слова, отправленные в TTS.
+
+Минимальная матрица:
+
+| Профиль | Свежий аудио-вход | MT→TTS | Зачем |
+|---|---|---|---|
+| Index 9B / MLX0.32.5 / MTP2 | RU→EN | Настоящий MLX → Lessac | Основной выбранный Mac путь с ASR/TTS одновременно |
+| OPUS Big / текущий PyTorch MPS | Тот же RU→EN файл | Настоящий Big scalar → Lessac | E05 не должен перевести Voice/audio import на ready batch |
+| OPUS directions / CT2 CPU4.6 / capacity2 | ES→EN | Настоящий catalog direction → Lessac | Совместная память ASR + два direction contexts + TTS |
+
+Для последней строки сначала прогреть EN→ES текст без speech, затем ES→EN audio+Lessac. Это нагружает обе стороны E06 и не требует нового Spanish TTS пакета. Явно пометить forward turn как text, а не speech. Следующий reverse voice turn обязан сохранить оба prepared contexts при normal state; счётчики API не называть прямым измерением внутренних native loads.
+
+Для каждого профиля: первый запрос после cold preparation; второй на тех же готовых backends; повтор после явной unload/reload. Полные ответы и ASR ошибки сохранять. Первый transcript всегда поступает от ASR; подготовленный ground truth нужен только для оценки. Для каждого completed voice запроса ready-call delta=0, TTS получает текст именно этого запроса, нет повторов/потерь слов, pipeline error=nil.
+
+Это небольшой функциональный screen. Он не даёт нового p95 и не заменяет длительный Voice-сеанс или парные около100 завершённых запросов при заявлении точного выигрыша.
+
+## Собственные новые тексты для будущих closed audio
+
+Это проект корпуса; аудио ещё нет. Перед генерацией сохранить тексты как отдельный source-controlled research JSON, отделённый от E03/E05/E06 и Omni8. Возможные файлы после разрешения root — scripts/research/mac-index-runtime/e11_closed_audio_cases.json плюс отдельный explicit fixture helper.
+
+- e11-fresh-ru-delivery: «Доставка назначена на пятницу после двух часов дня. Не оставляйте посылку у красной двери.» Проверки: Friday; after two; запрет оставлять посылку у красной двери.
+- e11-fresh-ru-tickets: «Вместо пяти билетов нужны только два. Обратную поездку не отменяйте.» Проверки: two instead of five; сохранить обратную поездку.
+- e11-fresh-es-visit: «La visita empieza el jueves a las diez y cuarto. No cambie la fecha de regreso.» Проверки: Thursday 10:15; не менять дату возврата.
+- e11-fresh-es-boxes: «Deje las dos cajas azules junto a la puerta siete. La caja roja debe quedarse aquí.» Проверки: two blue boxes; door seven; red box stays here.
+
+Сохранённый voice inventory перечисляет Milena ru_RU и Mónica es_ES. Это прежний snapshot, не новая проверка доступности. Будущий explicit say -o + afconvert генерирует own synthetic AIFF/WAV без playback/mic/download. Закрепить voice ID/name, rate, argv, system build, input text SHA, AIFF/WAV SHA, mono PCM16/16k, длину и waveform metadata. Если нужного голоса нет — записать blocker, не скачивать голос автоматически.
+
+Синтетика годится для воспроизводимой функциональной связи ASR→MT→TTS; она не является независимым human-speech benchmark. Публикация OS-synthesized audio этим дизайном не допускается.
+
+## Существующие pins для будущего preflight
+
+Сведения взяты только из .build/e10-omni-prep/baseline-inputs.json; актуальные файлы не читались:
+
+- Whisper large-v3-turbo F16: 1 624 555 275 B; SHA256 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69.
+- Lessac medium archive: 67 230 653 B; SHA256 9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e.
+- Unpacked voice file pins находятся в .build/e10-omni-prep/baseline-voice-manifests.json.
+- Bn Index9B/MLX0.32.5/MTP2 — accepted parent model/resource freeze; B0 0.32.2 сохраняется отдельно.
+- Big/directions — frozen E05/E06 public fixtures и receipts. Это не пользовательские скачанные модели.
+
+baseline-inputs.json содержит дореформенный RoutedTranslationBackend source SHA до E06: не использовать его как свежий source pin. Для E11 нужны текущий выбранный source freeze и новый receipt. Прежние expected weight pins переиспользуются; свежая целостность проверяется позже root.
+
+## Совместная память и время
+
+Один sampler в app, monotonic uptime, pid и phase labels; цель 100 ms плюс точки до/после load, ASR, MT, TTS, queue drain и unload. Сохранять raw phys_footprint, RSS, lifetime peaks и thermal state раздельно. Для Big worker также сохранить PID и отдельные process samples; не складывать RSS/footprint и не представлять сумму разных процессов точной уникальной памятью. При worker route только app footprint не является полной памятью цепочки — это существенная граница, которую новый тест должен закрыть внешним process sampler/явным отдельным worker evidence.
+
+После первого completed request нужно свидетельство simultaneous residency: ASR loaded, выбранный MT loaded/worker жив, TTS voice loaded; для E06 оба native prepared contexts. Если API не выдаёт resident state напрямую, пометить load/unload observation как observation и не выдавать его за измерение всех allocator allocations.
+
+Измеряем:
+- full awaited pipeline request, отдельно cold preparation;
+- ASR/MT/TTS timing и первый PCM scheduling callback;
+- PCM duration;
+- peak sampled app/worker footprint/RSS и lifetime values отдельно.
+
+Время от конца файла до PCM scheduling не равно end-of-utterance→audible TTS: отсутствуют live capture/endpointing/audio device. Captured player не ждёт реальной длительности playback. Это должно быть в каждом report scope.
+
+Для итогового общего ускорения нужен свежий matched B0/Bn full-chain контроль на тех же audio inputs/voice/profile. Выигрыши E01/E05/E06 не суммировать. Сборку текущего кода с toggles нельзя без оговорки назвать неизменяемым историческим B0. Functional E11 может завершить свой scope без точного speedup; непроведённое сравнительное измерение указывается отдельно.
+
+## Предложенный тест B: взаимодействие ready Text/OCR и lifecycle
+
+В том же окончательном hosted build использовать реальные router/pipeline после voice run; select модель явно:
+
+1. Для Big и directions подать новый Text с несколькими готовыми фрагментами. Наблюдать actual ready path, лимиты8/2, общий budget960, порядок/completeness. Сравнить с scalar outputs на тех же фрагментах. Не требовать равенства whole-document/сегментированного текста при разной семантике входов.
+2. Создать NSImage из own свежего текста, actual HybridOCR, затем actual ImageTranslationSession.submit(result.blocks,...). Сохранить распознанные blocks/boxes/order и переводы. Не подменять OCR заранее заданными текстовыми blocks. Для отчёта отделить OCR ошибки от MT.
+3. Отмена на наблюдаемой request/progress boundary; дождаться drain, убедиться в отсутствии поздних partial/completed callbacks, выполнить следующий тот же запрос и сравнить output.
+4. AppModel.background(), memoryWarning(), unload/reload/shutdown проверять только после fixture guard и на отдельном AppModel с собственным pipeline. Программный вызов обработчика — injected lifecycle, не фактическая смена macOS foreground или OS pressure delivery. Старый history/defaults sentinel snapshot должен сохраниться.
+5. Model switch Index→Big→directions→Index освобождает предыдущий выбранный engine. Никаких prefetched ASR/MT из автоматической startup selection.
+6. Реальная cancellation во время model load и active native decode, если её не покрывает нужный новый маршрут/предыдущее доказательство, требует отдельно наблюдаемого marker. Не называть случайный timer или pre-cancel доказательством active decode.
+
+Полезный небольшой fresh OCR/Text пример: два отдельно расположенных абзаца «Keep valve C closed until the yellow indicator goes out.» и «Move the two blue boxes to door seven. Leave the red box here.» Закрепить image rendering/font/size; сохранить фактический OCR output. Наличие чисел, запретов, порядка и отсутствия лишних действий оценивается по полным ответам.
+
+## Что останется самостоятельными E11 gates
+
+- Реальный live microphone, endpointing, слышимый speaker и end-of-utterance→audible TTS.
+- Фактические foreground/background transitions и OS memory-pressure delivery. Не создавать неконтролируемое давление ради приёмки.
+- Длительный совместный Voice-сеанс; короткий screen не доказывает многоминутную/многочасовую устойчивость.
+- Затронутые direct/Store/compatible профили и версии ОС: research adhoc host на M1/macOS27.2.1 не является подписанным production release.
+- Обновление поверх установленной версии с before/after model/defaults/history inventory, без удаления данных и повторного скачивания неизменённых весов.
+- Физический iPhone/iPad и применимый Android: доступность проверить на соответствующем этапе и согласовать с соседней сессией. Здесь device scan не выполнялся. Simulator/simulated device не заменяет реальный телефон.
+- Окончательный набор E07–E10 изменений зависит от их gates; не обещать принятие ещё не испытанного кандидата.
+
+## Проверки этой подготовки
+
+Прочитаны актуальный план E11, existing Mac runtime tests, ConversationPipeline/AppModel lifecycle и frozen E05 host helper. Установлено, что original MLX guards не подходят E06 child и что существующие native-backends tests не измеряют совместную цепочку. Сведения о pins/voice availability взяты только из сохранённой metadata.
+
+Не выполнялись: новая сборка, Swift/Python ML imports, inference, synthesis/playback, model/fixture reads или hashes, device inventory, запуск/остановка процессов, signing/TCC/account/profile изменения, коммит/push. Создан только этот preparation note.

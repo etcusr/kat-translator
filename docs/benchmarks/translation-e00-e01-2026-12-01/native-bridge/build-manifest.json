@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "created_unix": 1796163025.27136,
+  "hardware": "Apple M1 Max",
+  "memory_bytes": 68719476736,
+  "test_kind": "headless_production_native_bridge",
+  "full_app_ui_tested": false,
+  "swift_routing_tested": false,
+  "ipc_tested": false,
+  "working_directory": "<REPO>",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "build_command": [
+    "xcrun",
+    "clang",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-arch",
+    "arm64",
+    "-mmacosx-version-min=27.0",
+    "-DOT_MACOS=1",
+    "-I<REPO>/Dependencies/build/macos15/StandalonePython/python/include/python3.11",
+    "-I<REPO>/shared/native/app/Translation",
+    "<REPO>/scripts/research/mac-index-runtime/native_mlx_smoke.c",
+    "<REPO>/shared/native/app/Translation/MLXRuntime.c",
+    "<REPO>/shared/native/app/Speech/WayuFrontend.c",
+    "-L<REPO>/Dependencies/build/macos15/StandalonePython/python/lib",
+    "-lpython3.11",
+    "-Wl,-rpath,<REPO>/Dependencies/build/macos15/StandalonePython/python/lib",
+    "-o",
+    "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/native_mlx_smoke"
+  ],
+  "model": "<REPO>/model-store/research/index9b-mlx-60fdfb",
+  "model_revision": "60fdfb05568b8a370cf0d95b0959fd8ac9877533",
+  "model_bytes": 5223280226,
+  "model_hash_source": "previously verified model-manifest.json; not rehashed by this host",
+  "python_root": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+  "shipping_worker": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+  "resource_overlay": "Identical current shipping index_mlx.py and index_glossary.py, frozen B0 or candidate B1 dependencies via shallow symlinks; original trees unchanged.",
+  "source_and_binary_sha256": {
+    "scripts/research/mac-index-runtime/native_mlx_smoke.c": "0346bb7e8a3eb4bc02c5372c78e069a0dbc11331fc2b45720e90e0d15c59438f",
+    "shared/native/app/Translation/MLXRuntime.c": "3ab6204b997913b5b3e1a3c4c692ba3f85354cab98fe2fa4d323b0c4f0b0651e",
+    "shared/native/app/Speech/WayuFrontend.c": "87232e22a5f68400a68ae0bbd0b34836d82e031f49b8af474361ac1dc6c921d6",
+    "shared/native/IndexMLX/index_mlx.py": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+    "shared/native/IndexMLX/index_glossary.py": "d22e94b7a60a911f4400f303a134a0c79727c191eb31747beb1616f586e7df09",
+    "Dependencies/build/index-mlx/IndexPython/index_mlx.py": "49aacc0c64f6f7dd3029b2eec142ee3655e1a6e1ef94a9e634382e08d3712927",
+    ".build/translation-experiments-2026-12-01/candidate/IndexPython/index_mlx.py": "49aacc0c64f6f7dd3029b2eec142ee3655e1a6e1ef94a9e634382e08d3712927",
+    "Dependencies/build/macos15/StandalonePython/python/lib/libpython3.11.dylib": "adcb95bbc68382030948b85bc73de2d2ba79328ec6d42b42568206309483f735",
+    ".build/translation-experiments-2026-12-01/native-bridge/native_mlx_smoke": "31073cf3990ad79fb087ef1c3629ac40426d09643e6edae7d6c0c753f266fca9"
+  },
+  "source_commit": "50c22c5ecee3fc88261e7e2997483edc66926404",
+  "runs": [
+    {
+      "label": "b0",
+      "runtime": "<REPO>/Dependencies/build/index-mlx/IndexPython",
+      "resources": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0/Resources",
+      "version": "0.32.2",
+      "receipt": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.json",
+      "stdout": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.stdout.log",
+      "stderr": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.stderr.log",
+      "command": [
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/native_mlx_smoke",
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0/Resources",
+        "<REPO>/model-store/research/index9b-mlx-60fdfb",
+        "<REPO>/Dependencies/build/index-mlx/IndexPython",
+        "0.32.2",
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.json"
+      ]
+    },
+    {
+      "label": "b1",
+      "runtime": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+      "resources": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1/Resources",
+      "version": "0.32.5",
+      "receipt": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.json",
+      "stdout": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.stdout.log",
+      "stderr": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.stderr.log",
+      "command": [
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/native_mlx_smoke",
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1/Resources",
+        "<REPO>/model-store/research/index9b-mlx-60fdfb",
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+        "0.32.5",
+        "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.json"
+      ]
+    }
+  ]
+}

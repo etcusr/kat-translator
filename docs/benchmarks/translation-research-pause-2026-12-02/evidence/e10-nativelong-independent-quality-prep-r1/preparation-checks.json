@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_INPUT_COVERAGE_PASS",
+  "prereg_sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2",
+  "case_count": 7,
+  "criterion_count": 52,
+  "source_blocks": 57,
+  "all_original_case_fields_and_checks_unchanged": true,
+  "all_cases_not_scored": true,
+  "all_opaque_answer_lists_empty": true,
+  "all_criterion_ids_unique_within_case": true,
+  "all_block_references_in_range": true,
+  "actual_output_files_read": 0,
+  "models_runtime_inference_builds_downloads": 0,
+  "scope": "Small preregistration/protocol JSON and own Markdown only"
+}

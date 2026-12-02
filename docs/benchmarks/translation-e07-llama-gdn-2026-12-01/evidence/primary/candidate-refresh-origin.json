@@ -1,0 +1,15 @@
+{
+  "seed_build": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2",
+  "seed_receipt": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/build-receipt.json",
+    "bytes": 18228,
+    "sha256": "e3361c815598904b461970223a3402533567f7923066768b7ebc4ade8e63aa83"
+  },
+  "refreshed_receipt": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/candidate-wrapper-refresh/build-receipt.json",
+    "bytes": 20256,
+    "sha256": "bdaa80b9c597f1d00454fedff4540a6feb3c35ba30a60803ff4e02f26be83408"
+  },
+  "static_tree_reused": true,
+  "retained_seed_artifacts_unchanged": true
+}

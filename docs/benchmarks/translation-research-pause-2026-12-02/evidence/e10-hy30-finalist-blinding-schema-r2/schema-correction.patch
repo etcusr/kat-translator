@@ -1,0 +1,76 @@
+--- frozen-r1/blind_finalist.py
++++ schema-r2/blind_finalist.py
+@@ -8,6 +8,7 @@
+ ROOT=P("<REPO>")
+ BASE=ROOT/".build/translation-continuation-2026-12-01"
+ HERE=BASE/"e10-hy30-finalist-blinding-prep-r1"
++REVISION=BASE/"e10-hy30-finalist-blinding-schema-r2"
+ INPUT_SHA="4ada666b98f5ae1e38b002962dbd5514457f5af8f14824728843d4fff758c3cd"
+ COHORTS=("known29","fresh_screen8","new_working43","new_heldout20","supplemental_warm")
+ def need(ok,message):
+@@ -17,9 +18,32 @@
+     module=types.ModuleType(name);module.__file__=str(path)
+     exec(compile(source,str(path),"exec"),module.__dict__)
+     return module
++def frozen_criteria(raw):
++    """Preserve optional annotations exactly; full frozen source is authoritative."""
++    need(isinstance(raw,dict),"Corpus case must be an object")
++    for field in ("id","source","target","text","cohort"):
++        need(isinstance(raw.get(field),str) and raw[field].strip(),
++             "Missing/empty/invalid required source field: "+field)
++    need(raw["source"] in ("ru","en") and raw["target"] in ("ru","en") and
++         raw["source"]!=raw["target"],"Unsupported source/target pair")
++    fields=("kind","essential_meaning","reference")
++    presence={field:field in raw for field in fields}
++    for field in fields:
++        if not presence[field]:continue
++        value=raw[field]
++        need((field=="reference" and value is None) or
++             (isinstance(value,str) and bool(value.strip())),
++             "Empty/unexpected optional criterion: "+field)
++    result={field:raw[field] for field in fields if presence[field]}
++    result.update(criteria_available=any(
++        isinstance(raw.get(field),str) and bool(raw[field].strip())
++        for field in ("essential_meaning","reference")),
++        criteria_presence=presence,
++        source="exact frozen corpus; absent annotations remain absent; assess full source; no new gold")
++    return result
+ def build(a):
+-    need(P(__file__).resolve()==HERE/"blind_finalist.py","Use the frozen adapter path")
+-    manifest_path=HERE/"source-manifest-r2.json"
++    need(P(__file__).resolve()==REVISION/"blind_finalist.py","Use the frozen versioned adapter path")
++    manifest_path=REVISION/"source-manifest.json"
+     manifest_bytes=manifest_path.read_bytes()
+     need(digest(manifest_bytes)==a.source_manifest_sha256,"Wrong masker source freeze")
+     manifest=json.loads(manifest_bytes)
+@@ -120,13 +144,10 @@
+     cases=[];criteria={};counters=collections.Counter()
+     for raw in raw_cases:
+         cohort="new_heldout20" if raw["id"] in heldout else cohort_map[raw["cohort"]]
+-        need(raw["target"] in ("ru","en") and isinstance(raw.get("essential_meaning"),str) and
+-             raw["essential_meaning"].strip() and
+-             (raw.get("reference") is None or isinstance(raw["reference"],str)),"Frozen meaning criteria missing")
++        exact_criteria=frozen_criteria(raw)
+         counters[cohort]+=1;public=prefixes[cohort]+"%03d"%counters[cohort]
+         cases.append(dict(original_id=raw["id"],public_id=public,cohort=cohort,text=raw["text"],target=raw["target"]))
+-        criteria[public]=dict(kind=raw["kind"],essential_meaning=raw["essential_meaning"],reference=raw.get("reference"),
+-                              source="exact frozen corpus; not generated from observed answers")
++        criteria[public]=exact_criteria
+     for raw in descriptor["warm_cases"]:
+         cohort="supplemental_warm";counters[cohort]+=1;public="W%03d"%counters[cohort]
+         cases.append(dict(original_id=raw["id"],public_id=public,cohort=cohort,text=raw["text"],target=raw["target"]))
+@@ -237,7 +258,7 @@
+         text_policy="Exact full raw_output where present, otherwise exact output; no normalization.",
+         deduplication="Only byte-identical complete answers for the same case; every occurrence retained privately.",
+         masking="Independent per-case/per-phase HMAC order; no profile/seed/frequency/timing fields in public cases.",
+-        criteria="Exact essential_meaning/reference/kind from frozen corpus; supplemental warm separate.",
++        criteria="Exact optional presence/value of essential_meaning/reference/kind; explicit availability; full source authoritative; supplemental warm separate.",
+         review="Review every unique answer and shared error; state prior exposure; freeze semantic reviews before opening private files.")
+     public.append(write("coverage.json",coverage))
+     audit=dict(schema="kat.hy30.finalist-mask-audit.v1",status="COMPLETE_STRUCTURE_AND_PROVENANCE_AUDIT",
+@@ -266,4 +287,4 @@
+     need(platform.system()=="Darwin" and subprocess.check_output(["/usr/sbin/sysctl","-n","machdep.cpu.brand_string"],
+          text=True,timeout=10).strip()=="Apple M1 Max","M1 Max only")
+     print(json.dumps(build(a),ensure_ascii=False))
+-if __name__=="__main__":main()
++if __name__=="__main__":main()

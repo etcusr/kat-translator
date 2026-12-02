@@ -1,0 +1,309 @@
+{
+  "schema": "kat.omni.minimal8.semantic-review.v1",
+  "created": "2026-12-02T04:05:14.578611-08:00",
+  "host_id": "m1-max",
+  "scope": "Actual official native audio-only 2B on isolated Mac MPS/BF16; synthetic closed-file inputs only.",
+  "reviewer": "root model-assisted full reading, not blind independent human review",
+  "technical_status": "child exit0/all8 report complete; r2 outer failed static generation_config assertion, separate source-bound revalidation pending; no raw result changed",
+  "inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/model/report.json",
+      "bytes": 16940,
+      "sha256": "52cd0bcfd1fcaad320be9f9b6c4f64e91189ca44ecb7f744336e6cff27930c28"
+    },
+    {
+      "path": ".build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+      "bytes": 13272,
+      "sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/run.json",
+      "bytes": 8218,
+      "sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884"
+    },
+    {
+      "path": ".build/e10-omni-prep/official-2b/NATIVE_INFERENCE.md",
+      "bytes": 2845,
+      "sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748"
+    },
+    {
+      "path": ".build/e10-omni-prep/weights-official2b-audio/index_omni/loader.py",
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    },
+    {
+      "path": ".build/e10-omni-prep/weights-official2b-audio/index_omni/audio_generation.py",
+      "bytes": 1743,
+      "sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2"
+    },
+    {
+      "path": ".build/e10-omni-prep/audio-profile.json",
+      "bytes": 2126,
+      "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0"
+    }
+  ],
+  "coverage": {
+    "all_tuple_outputs_read": 8,
+    "unique_audio_inputs": 2,
+    "asr_calls": 4,
+    "translation_calls": 4,
+    "asr_pass": 4,
+    "translation_wrong_target": 4,
+    "unique_failed_translation_inputs": 2
+  },
+  "prompt_and_adapter_audit": "Four prompts match pinned official NATIVE_INFERENCE.md examples exactly. Official loader accepts all four task values; 2B uses the same native audio frontend for them. Native expand_prompt/chat template and generate_one are unchanged. No specific prompt/adapter defect was found to justify retuning or rerun.",
+  "rows": [
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_asr",
+      "repeat": 0,
+      "source_transcript": "The train leaves at nine. Please wait at the north entrance.",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "the train leaves at nine please wait at the north entrance.",
+      "output_sha256": "da2e4fd4d71282b63e7c2c338834c0f7988c89502c7e4db39f569172303df1bc",
+      "token_ids": [
+        1719,
+        5257,
+        10583,
+        506,
+        11292,
+        4338,
+        3655,
+        506,
+        279,
+        9897,
+        19204,
+        13,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "pass",
+      "reason": "Source meaning, nine oclock, train departure and north entrance preserved; case and sentence punctuation differences do not change meaning.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_to_zh",
+      "repeat": 0,
+      "source_transcript": "The train leaves at nine. Please wait at the north entrance.",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "the train leaves at nine please wait at the north entrance.",
+      "output_sha256": "da2e4fd4d71282b63e7c2c338834c0f7988c89502c7e4db39f569172303df1bc",
+      "token_ids": [
+        1719,
+        5257,
+        10583,
+        506,
+        11292,
+        4338,
+        3655,
+        506,
+        279,
+        9897,
+        19204,
+        13,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "major_wrong_target_language",
+      "reason": "The requested translation is entirely in the source language and exactly repeats the same-fixture ASR response. No target-language translation is produced.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_asr",
+      "repeat": 0,
+      "source_transcript": "火车九点出发。请在北门等我。",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "火车九点出发，请在北门等我。",
+      "output_sha256": "8fff5d62de611aabb70907f6ed93de9bee855ba555fbb49704737b95d0f31762",
+      "token_ids": [
+        101973,
+        96838,
+        95952,
+        100706,
+        3709,
+        110865,
+        136142,
+        116759,
+        1710,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "pass",
+      "reason": "Source meaning, nine oclock, train departure and north entrance preserved; case and sentence punctuation differences do not change meaning.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_to_en",
+      "repeat": 0,
+      "source_transcript": "火车九点出发。请在北门等我。",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "火车九点出发，请在北门等我。",
+      "output_sha256": "8fff5d62de611aabb70907f6ed93de9bee855ba555fbb49704737b95d0f31762",
+      "token_ids": [
+        101973,
+        96838,
+        95952,
+        100706,
+        3709,
+        110865,
+        136142,
+        116759,
+        1710,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "major_wrong_target_language",
+      "reason": "The requested translation is entirely in the source language and exactly repeats the same-fixture ASR response. No target-language translation is produced.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_asr",
+      "repeat": 1,
+      "source_transcript": "The train leaves at nine. Please wait at the north entrance.",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "the train leaves at nine please wait at the north entrance.",
+      "output_sha256": "da2e4fd4d71282b63e7c2c338834c0f7988c89502c7e4db39f569172303df1bc",
+      "token_ids": [
+        1719,
+        5257,
+        10583,
+        506,
+        11292,
+        4338,
+        3655,
+        506,
+        279,
+        9897,
+        19204,
+        13,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "pass",
+      "reason": "Source meaning, nine oclock, train departure and north entrance preserved; case and sentence punctuation differences do not change meaning.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_to_zh",
+      "repeat": 1,
+      "source_transcript": "The train leaves at nine. Please wait at the north entrance.",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "the train leaves at nine please wait at the north entrance.",
+      "output_sha256": "da2e4fd4d71282b63e7c2c338834c0f7988c89502c7e4db39f569172303df1bc",
+      "token_ids": [
+        1719,
+        5257,
+        10583,
+        506,
+        11292,
+        4338,
+        3655,
+        506,
+        279,
+        9897,
+        19204,
+        13,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "major_wrong_target_language",
+      "reason": "The requested translation is entirely in the source language and exactly repeats the same-fixture ASR response. No target-language translation is produced.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_asr",
+      "repeat": 1,
+      "source_transcript": "火车九点出发。请在北门等我。",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "火车九点出发，请在北门等我。",
+      "output_sha256": "8fff5d62de611aabb70907f6ed93de9bee855ba555fbb49704737b95d0f31762",
+      "token_ids": [
+        101973,
+        96838,
+        95952,
+        100706,
+        3709,
+        110865,
+        136142,
+        116759,
+        1710,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "pass",
+      "reason": "Source meaning, nine oclock, train departure and north entrance preserved; case and sentence punctuation differences do not change meaning.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_to_en",
+      "repeat": 1,
+      "source_transcript": "火车九点出发。请在北门等我。",
+      "source_semantic_checks": [
+        "nine",
+        "north entrance"
+      ],
+      "full_output": "火车九点出发，请在北门等我。",
+      "output_sha256": "8fff5d62de611aabb70907f6ed93de9bee855ba555fbb49704737b95d0f31762",
+      "token_ids": [
+        101973,
+        96838,
+        95952,
+        100706,
+        3709,
+        110865,
+        136142,
+        116759,
+        1710,
+        248046
+      ],
+      "terminal_eos": 248046,
+      "manual_semantic_assessment": "major_wrong_target_language",
+      "reason": "The requested translation is entirely in the source language and exactly repeats the same-fixture ASR response. No target-language translation is produced.",
+      "same_text_and_token_ids_as_same_repeat_asr": true
+    }
+  ],
+  "decision": {
+    "functional32_condition": false,
+    "actual_app_baseline_condition": false,
+    "product_integration": false,
+    "redistribution": false,
+    "action": "stop_current_profile_after_recording_technical_revalidation",
+    "reason": "The minimal speech-translation purpose fails in both directions and both repeats. An expanded timing or whole-chain comparison cannot show an advantage for missing target translations.",
+    "return_condition": "A concrete upstream/runtime/prompt compatibility correction or changed official artifact explains and addresses the reproducible off-target behavior; evaluate as a separate pinned experiment."
+  },
+  "limitations": [
+    "Two synthetic recordings are not human speech coverage.",
+    "Current MPS portability result does not establish that the official CUDA environment or all Omni checkpoints fail.",
+    "No paired time comparison, app whole-chain benchmark, live microphone, audible TTS, streaming, cancellation API or physical device acceptance.",
+    "No empirical attribution to MPS numerical behavior versus model instruction following; cause of off-target output remains unisolated.",
+    "Generation config validator failure is separately retained, not used as the semantic failure reason."
+  ]
+}

@@ -1,0 +1,76 @@
+--- candidate-r2
++++ final-r3
+@@ -288,6 +288,13 @@
+             setattr(self.owner_host,self.owner_attr,self.original_owner)
+         elif hasattr(self.owner_host,self.owner_attr):
+             delattr(self.owner_host,self.owner_attr)
++
++    def release(self, reason):
++        """Drop strong model-host references before Engine.close/unload."""
++        self.store.clear(reason)
++        self.clear_owned()
++        self.owner_host = None
++        self.original_owner = None
+ 
+     def worker(self, spec):
+         self.clear_owned()
+@@ -619,7 +626,7 @@
+               variants=dict(A="actual accepted shipping Engine",B="cold segmented capture",C="actual warm full-state restore"),
+               max_entries=MAX_ENTRIES,max_array_bytes=MAX_BYTES,helper=this_pin,
+               profile_helper_sha256=PROFILE_SHA,profile_gate=profile_summary["conditional_gate_by_case"],
+-              drift_threshold=.05,all_serving_costs_in_latency=True,
++              drift_threshold=.05,all_serving_costs_in_latency=True,comparison_clock="outer A/C call wall including return-frame cleanup; original inner timing also retained",
+               functional_fingerprints_excluded_from_timed_series=True)
+     profile.write_json(out/"predeclared-plan.json",plan)
+     metrics=Metrics(args.metrics)
+@@ -629,7 +636,15 @@
+         def save(row):
+             stream.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+"\n");stream.flush();records.append(row)
+         def run(operation,**tags):
+-            wait=metrics.cool();before=metrics.snapshot();result=operation();after=metrics.snapshot()
++            wait=metrics.cool();before=metrics.snapshot()
++            call_started=time.perf_counter();result=operation();call_finished=time.perf_counter()
++            after=metrics.snapshot()
++            # Include return-frame cleanup, key/clone/restore and dispatch for BOTH actual A and prototype C.
++            result=dict(result,inner_total_seconds=result["total_seconds"],
++                        inner_run_seconds=result["run_seconds"],outer_call_wall_seconds=call_finished-call_started,
++                        outer_overhead_seconds=(call_finished-call_started)-result["total_seconds"],
++                        total_seconds=call_finished-call_started,
++                        run_seconds=(call_finished-call_started)-result["count_seconds"])
+             row=dict(result,**tags,metrics_before=before,metrics_after=after,thermal_wait_seconds=wait,
+                      thermal_valid=before["thermal"]<2 and after["thermal"]<2,
+                      cache_events=copy.deepcopy(runner.store.events),
+@@ -731,7 +746,8 @@
+                         next(x for x in runner.priming._flat_cache_entries(entry.sidecar.mtp_cache) if hasattr(x,"offset")).offset=0
+                     row=run(lambda:runner.run(spec,"cache",True),type=fault+"_fallback",id=spec["id"])
+                     same(row,refs[spec["id"]],fault);require(not row["cache_hit"] and row["cache_miss_reason"],"Invalid snapshot became hit")
+-                runner.store.clear("explicit unload");runner.clear_owned();engine.close();engine=None
++                entry=None  # The negative-fixture local must not retain an evicted snapshot across unload.
++                runner.release("explicit unload");engine.close();engine=None
+                 save(dict(type="unloaded",metrics=metrics.snapshot(),cache_entries=len(runner.store.entries),
+                           cache_events=copy.deepcopy(runner.store.events)))
+                 engine=Engine(str(args.model));runner=Runner(engine,identity)
+@@ -791,20 +807,20 @@
+                     per_case.append(dict(id=key,cache_key=exact_key(runner.identity,by_id[key])[0],shipping_median_seconds=a,warm_hit_median_seconds=c,cold_miss_median_seconds=cold,
+                                          control_drift=d,cold_penalty_seconds=cold-a,
+                                          additional_hits_to_amortize_cold=math.ceil(max(0.,cold-a)/(a-c)) if a>c else None,
+-                                         exact_case_speed_claim_allowed=abs(drift)<=.05 and abs(d)<=.05))
++                                         exact_case_speed_claim_allowed=abs(drift)<=.05 and abs(d)<=.05 and all(r["thermal_valid"] for r in measured)))
+                 result=dict(status="COMPLETED_SCREEN",helper_sha256=this_pin["sha256"],pairs=pairs,control_drift=drift,per_case=per_case,
+                             precise_speed_claim_allowed=abs(drift)<=.05 and all(r["thermal_valid"] for r in measured),
+                             requests=len(measured),conditioning_requests=sum(r["type"]=="conditioning" for r in records),
+                             p95_acceptance=False,product_or_device_acceptance=False)
+             profile.write_json(out/"summary.json",result)
+-            runner.store.clear("final close");runner.clear_owned();engine.close();engine=None
++            runner.release("final close");engine.close();engine=None
+             save(dict(type="completed",summary=result,metrics=metrics.snapshot(),finished=time.time()))
+         except BaseException as error:
+             save(dict(type="failed",error_type=type(error).__name__,error=str(error),finished=time.time()))
+             raise
+         finally:
+             if engine is not None:
+-                if runner is not None:runner.store.clear("error cleanup");runner.clear_owned()
++                if runner is not None and runner.owner_host is not None:runner.release("error cleanup")
+                 engine.close()
+ 
+ 

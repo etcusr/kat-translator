@@ -1,0 +1,39 @@
+{
+  "schema": "kat.e09.scalar-bridge-admission.v1",
+  "allow_functional_bridge": true,
+  "production_adoption": false,
+  "candidate_routes": [
+    [
+      "en",
+      "ru"
+    ],
+    [
+      "ru",
+      "en"
+    ]
+  ],
+  "candidate_beam": 3,
+  "other_scalar_beam": 5,
+  "ready_beam": 5,
+  "confirmation_plan_sha256": "d9b6df18cc7dfd47043fccd3103728739126fac167720699c8a793e00921062d",
+  "confirmation_audit_sha256": "720ac3da5b39bb2089e02526ea6c24b90e69170ae23c939142f6157efa75b25b",
+  "quality_decision": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-decision.json",
+    "bytes": 6248,
+    "sha256": "245efb5a7672146d8f5342a4258624b06ed2eb3bbecf39657b4aa60999e0ab9f"
+  },
+  "reason": "Both confirmation100 reviews frozen before unmasking: same24 major cases/profile, no new confirmed major/critical, disclosed minor tradeoffs. Final pooled time−9.8995%, three pairs faster, control drift−0.5159%. Admit only the exact actual scalar RUEN3 bridge, other scalar/ready5; product/app acceptance remains gated.",
+  "created": "2026-12-02T01:08:37.178687-08:00",
+  "helper_sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405",
+  "supersedes_preparation_only": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/prepared.json",
+    "sha256": "c998d9c353ac635c8f48df2f7abc64dabc28a5e07ef611ff26140f9076e2ded9",
+    "model_execution_occurred": false,
+    "reason": "R2 closes actual model-root/manifest and audited config/receipt binding before any model execution."
+  },
+  "independent_source_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-independent-review/review-final-r2.json",
+    "bytes": 5665,
+    "sha256": "f74df36de45a3d06a6e476381f907c5e587d4420548025329128fea44d430793"
+  }
+}

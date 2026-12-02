@@ -1,0 +1,23 @@
+{
+  "schema": "kat.hy30.finalist-mask-root-source-review.v1",
+  "status": "SOURCE_REVIEW_PASS_EXECUTION_PENDING",
+  "created": "2026-12-02T03:33:43.384684-08:00",
+  "helper_sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335",
+  "source_manifest_sha256": "03c2554e6d32657248ca4154a81bd893890a2aaf37d330faee15985292362d09",
+  "scope": "Root read the entire adapter; no execution, results, private key/mapping or heldout text read. The previously reviewed frozen base functions are reused.",
+  "checks": [
+    "All seven exact fresh-process receipts require completed/exit0/expected counts/zero skips before corpus disclosure.",
+    "Whole command templates/order/seed/current runtime/model provenance and every raw line hash are checked.",
+    "Only complete byte-identical answers per case deduplicate; every warm/measured occurrence stays in the private mapping.",
+    "Final100 needs frozen successful working-review chain before reading its corpus.",
+    "Known29/formerE03fresh8/formerE09working43/newE10heldout20/warm remain separate, with explicit exposure notes.",
+    "Separate E10 screen8 evidence remains binding for the later decision.",
+    "No runtime import, model-byte verification or timing calculations are performed by the masker."
+  ],
+  "limits": [
+    "Static source review does not prove first real extraction succeeds.",
+    "Root also requires completed outer operation with exit0 before extraction.",
+    "Prior known-source/model familiarity limits semantic blinding."
+  ],
+  "blockers": []
+}

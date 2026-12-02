@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Source generation only, no compilation",
+  "checks": {
+    "compiled_library_absent": true,
+    "build_receipt_absent": true,
+    "exports": true,
+    "limits_in_source": true
+  },
+  "manifest_sha256": "c11811a2c51e43dd65553496d9e090b522507301f8b7f1b1a556b6a36d0a03c9"
+}

@@ -1,0 +1,30 @@
+{
+  "repository": "tencent/Hy-MT3-1.8B",
+  "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+  "files": [
+    {
+      "filename": "chat_template.jinja",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/resolve/3e6f986e50bc409f31168973183bf653b236174d/chat_template.jinja",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 654,
+      "sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee",
+      "published_full": true
+    },
+    {
+      "filename": "generation_config.json",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/resolve/3e6f986e50bc409f31168973183bf653b236174d/generation_config.json",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 221,
+      "sha256": "726f6353ca88628275c13ecab6e7f337c8573a9aa70776eae0bbd3eed6888035",
+      "published_full": true
+    },
+    {
+      "filename": "README.md",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/resolve/3e6f986e50bc409f31168973183bf653b236174d/README.md",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 21239,
+      "sha256": "06adce777dddecf6d12e73a2fca686649875448bcecda8401d535fe306f010d4",
+      "published_full": false
+    }
+  ]
+}

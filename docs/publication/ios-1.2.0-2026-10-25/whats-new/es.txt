@@ -1,1 +1,3 @@
 Kat ahora es compatible con iPad y adapta la interfaz al ancho disponible. En pantallas más anchas, el texto original y la traducción aparecen uno al lado del otro. También añadimos diseños para iPhone Duo.
+
+Se corrigió el recorte de las etiquetas de idioma al desplazarse en el modo Voz.

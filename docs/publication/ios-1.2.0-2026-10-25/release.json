@@ -2,7 +2,7 @@
   "date": "2026-10-25",
   "version": "1.2.0",
   "build": "75",
-  "status": "uploaded-processing",
+  "status": "waiting-for-review",
   "shippingBaseCommit": "115f0bf",
   "shippingChanges": [
     "app and extension marketing version/build only; universal UI from base commit",
@@ -53,7 +53,7 @@
     "One sandboxed retry could not access CoreSimulator; successful run used normal simulator access."
   ],
   "notPerformed": [
-    "new review submission or existing review edit",
+    "macOS review edit",
     "physical device installation or migration acceptance",
     "physical iPad performance/thermal test",
     "model inference or live microphone test",
@@ -66,9 +66,55 @@
   "upload": {
     "completedAt": "2026-10-25T04:05:25+03:00",
     "result": "Upload succeeded; EXPORT SUCCEEDED",
-    "appleBuildStatus": "Processing",
-    "reviewSubmitted": false,
-    "metadataOrScreenshotsChanged": false,
+    "appleBuildStatus": "Ready to Submit",
+    "reviewSubmitted": true,
+    "metadataOrScreenshotsChanged": true,
     "report": "../ios-1.2.0-upload-2026-10-25.md"
+  },
+  "reviewPreparation": {
+    "date": "2026-10-25",
+    "versionCreated": "1.2.0",
+    "selectedBuild": "75",
+    "iPadScreenshots": {
+      "en": 7,
+      "ru": 7,
+      "es": 7,
+      "tr": 7
+    },
+    "notesLocales": [
+      "en",
+      "ru",
+      "es",
+      "tr"
+    ],
+    "manualRelease": true,
+    "initialSubmissionAttempt": "Apple requires screenshot processing to finish",
+    "macChanged": false,
+    "submittedAt": "2026-10-25T04:31:00+03:00",
+    "appleStatus": "Waiting for Review",
+    "screenshotProcessing": "all four sets verified; English Quick setup reuploaded",
+    "report": "../ios-1.2.0-review-2026-10-25.md"
+  },
+  "duoCorrection": {
+    "date": "2026-10-25",
+    "counts": {
+      "en": 7,
+      "ru": 10,
+      "es": 7,
+      "tr": 7
+    },
+    "total": 31,
+    "outer": 28,
+    "innerRussian": 3,
+    "manifest": "duo-store-manifest.json",
+    "report": "../ios-duo-store-2026-10-25.md",
+    "screenshotTestsPassed": 4,
+    "innerPixelComparison": "zero changed RGB channels in original region; one black right/bottom pixel added after orientation normalization",
+    "binaryChanged": false,
+    "macChanged": false,
+    "status": "Waiting for Review",
+    "resubmittedAt": "2026-10-25T04:52:00+03:00",
+    "allAssetsProcessed": true,
+    "manualRelease": true
   }
 }

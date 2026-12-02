@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "completed_unix": 1796164040.448765,
+  "results": [
+    {
+      "test": "test_translation_bench_harness.py",
+      "exit_code": 0,
+      "log": ".build/translation-experiments-2026-12-01/validation-test_translation_bench_harness.py.log",
+      "log_sha256": "deef5c358305c7e6ffbc68683bdb8a440b4a8af491093604152dd2338b3d2640",
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.136s\n\nOK"
+    },
+    {
+      "test": "test_index_mlx_runtime.py",
+      "exit_code": 0,
+      "log": ".build/translation-experiments-2026-12-01/validation-test_index_mlx_runtime.py.log",
+      "log_sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1",
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+    },
+    {
+      "test": "test_index_mlx_streaming.py",
+      "exit_code": 0,
+      "log": ".build/translation-experiments-2026-12-01/validation-test_index_mlx_streaming.py.log",
+      "log_sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1",
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+    },
+    {
+      "test": "test_docs_app_parity.py",
+      "exit_code": 0,
+      "log": ".build/translation-experiments-2026-12-01/validation-test_docs_app_parity.py.log",
+      "log_sha256": "b0efba1f37a079d5e5943aa8ae5e5d29bd83526fefeacd379e84a0f79c8cbce5",
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.025s\n\nOK"
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "46a3a8e4ae8dbf9b9ea6252666f7cacaabbb3fd451c7b5c39eb86e8bb3c2925a",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796162299.450974,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e01-confirm-01-b1",
+      "variant": "mlx0325",
+      "started": 1796162299.451155,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-experiments-2026-12-01/e01-confirm-01-b1.jsonl",
+      "pid": 37673,
+      "exit_code": 0,
+      "measured_results": 30,
+      "skipped_results": 0,
+      "jsonl_sha256": "d6bc368a9f78c240e157971704d6c719c0478a624d1679d5ab78f9cd9a79dcc8",
+      "finished": 1796162348.3031669,
+      "elapsed_seconds": 48.852011919021606
+    },
+    {
+      "id": "e01-confirm-02-b0",
+      "variant": "mlx0322",
+      "started": 1796162348.303584,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-experiments-2026-12-01/e01-confirm-02-b0.jsonl",
+      "pid": 37727,
+      "exit_code": 0,
+      "measured_results": 30,
+      "skipped_results": 0,
+      "jsonl_sha256": "83102b0ab6273697b73de3f8d0eb868b9a7ac08fabce859aa06512d2c941d8a9",
+      "finished": 1796162409.688002,
+      "elapsed_seconds": 61.38441801071167
+    }
+  ],
+  "finished": 1796162409.688423
+}

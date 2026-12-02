@@ -1,0 +1,44 @@
+{
+  "stage": "E08",
+  "attempt": "r1",
+  "process_pid": 16061,
+  "process_exit_code": 1,
+  "status": "failed_before_any_translation",
+  "result_types": [
+    "metadata",
+    "loaded",
+    "failed"
+  ],
+  "translation_requests": 0,
+  "error": {
+    "type": "failed",
+    "finished": 1796192095.541986,
+    "error_type": "AttributeError",
+    "error": "'Engine' object has no attribute '_prefix'"
+  },
+  "cause": "The research harness put frozen runtime before the accepted worker directory, selecting legacy runtime/index_mlx.py without _prefix/partial APIs. Exact accepted worker precedence and origin validation will be restored; no product/runtime bytes are changed.",
+  "raw_preserved": true,
+  "recorded": "2026-12-01T22:18:18.641698-08:00",
+  "artifacts": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-prefix-profile/predeclared-plan.json",
+      "bytes": 4913,
+      "sha256": "4d64f06e1a15ad17af6513fbc0dc9b363406a632fa67e45b05f03e90d5c405eb"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-prefix-profile/results.jsonl",
+      "bytes": 13991,
+      "sha256": "f14fb482127bf2602d3dd09b8931451a3ba26abc1ee8a7fc7441ab3c5dd0a903"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-prefix-profile/runtime-inventory.json",
+      "bytes": 1016875,
+      "sha256": "dfb3103db180f7ebfc38304016536f06582c28ad606264b16a138e9624be4045"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-prefix-profile-launch.log",
+      "bytes": 991,
+      "sha256": "b8d535dbedf71be441512841b069c59643a5223406e75e3796b3061ceef5b509"
+    }
+  ]
+}

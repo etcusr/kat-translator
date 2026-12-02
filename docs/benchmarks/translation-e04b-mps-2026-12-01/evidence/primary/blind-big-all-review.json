@@ -1,0 +1,188 @@
+{
+  "scope": "All unique changed Big answers from three E04b comparisons; 8 ordinary known inputs plus one repetitive stress input. Model-assisted semantic review, no human-panel claim. The first three FP16 cases had already been reviewed and unmasked, as declared in the packet.",
+  "cases": [
+    {
+      "id": "mtp-en01",
+      "verdict": "equivalent",
+      "answers": {
+        "A": [],
+        "B": []
+      },
+      "note": "Нашли/обнаружили preserves the scientific negation and deoxyribose."
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "verdict": "both_incomplete",
+      "answers": {
+        "A": [
+          {
+            "severity": "major",
+            "type": "omission",
+            "finding": "Only one sentence repeated eight times; all four propositions in each of twelve source blocks are not preserved."
+          }
+        ],
+        "B": [
+          {
+            "severity": "major",
+            "type": "omission",
+            "finding": "Only one sentence repeated seven times; all four propositions in each of twelve source blocks are not preserved."
+          }
+        ]
+      },
+      "note": "Stress stays outside ordinary aggregates. Eight repetitions is not eight complete source blocks."
+    },
+    {
+      "id": "prior-en-airport",
+      "verdict": "equivalent",
+      "answers": {
+        "A": [],
+        "B": []
+      },
+      "note": "A is less natural due to repeated politeness; both identify the check-in desk correctly."
+    },
+    {
+      "id": "prior-en-booking",
+      "verdict": "equivalent",
+      "answers": {
+        "A": [],
+        "B": []
+      },
+      "note": "Both preserve two nights and no arrival before tomorrow; A is more natural."
+    },
+    {
+      "id": "prior-en-gender-context",
+      "verdict": "equivalent_shared_minor_error",
+      "answers": {
+        "A": [
+          {
+            "severity": "minor",
+            "type": "agreement",
+            "finding": "Masculine забронировал conflicts with the expected feminine agreement for narrator Anna."
+          }
+        ],
+        "B": [
+          {
+            "severity": "minor",
+            "type": "agreement",
+            "finding": "Same masculine verb agreement."
+          }
+        ]
+      },
+      "note": "Only word order changes; no new disagreement."
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "verdict": "B_preferred",
+      "answers": {
+        "A": [
+          {
+            "severity": "minor",
+            "type": "terminology",
+            "finding": "Airport стойка becomes rack, not counter."
+          }
+        ],
+        "B": []
+      },
+      "note": "Same conservative severity as the earlier FP16 review."
+    },
+    {
+      "id": "technical-cooling",
+      "verdict": "all_have_shared_major_errors",
+      "answers": {
+        "A": [
+          {
+            "severity": "major",
+            "type": "shared_mistranslation_and_omission",
+            "finding": "Pump supply becomes closed flow; second technical paragraph and safety instruction omitted."
+          },
+          {
+            "severity": "minor",
+            "confidence": "medium",
+            "type": "incomplete_fragment",
+            "finding": "After changing the pressure is incomplete and misleading."
+          }
+        ],
+        "B": [
+          {
+            "severity": "major",
+            "type": "shared_mistranslation_and_omission",
+            "finding": "Pump supply becomes closed flow; second technical paragraph and safety instruction omitted."
+          }
+        ],
+        "C": [
+          {
+            "severity": "major",
+            "type": "shared_mistranslation_and_omission",
+            "finding": "Pump supply becomes closed water flow; second technical paragraph and safety instruction omitted."
+          },
+          {
+            "severity": "minor",
+            "type": "incomplete_fragment",
+            "finding": "After the filter was changed is a source-consistent but incomplete tail."
+          }
+        ]
+      },
+      "note": "Tank/reservoir and minor article differences do not repair the common major omissions."
+    },
+    {
+      "id": "technical-software",
+      "verdict": "equivalent_shared_major_errors",
+      "answers": {
+        "A": [
+          {
+            "severity": "major",
+            "type": "mistranslation_negation_omission",
+            "finding": "Large reports are said to be deleted rather than executed; returning cached response is negated; matching-ID cancellation and preservation of other reports/cache omitted."
+          }
+        ],
+        "B": [
+          {
+            "severity": "major",
+            "type": "mistranslation_negation_omission",
+            "finding": "Same three major content defects."
+          }
+        ]
+      },
+      "note": "for only versus only, and entry versus record, are acceptable variants."
+    },
+    {
+      "id": "technical-standby",
+      "verdict": "A_and_B_preferred",
+      "answers": {
+        "A": [
+          {
+            "severity": "major",
+            "type": "shared_omission",
+            "finding": "Client retry, duplicate purchase prevention, persistent key and non-encryption distinction omitted."
+          }
+        ],
+        "B": [
+          {
+            "severity": "major",
+            "type": "shared_omission",
+            "finding": "Same shared omitted clauses."
+          }
+        ],
+        "C": [
+          {
+            "severity": "major",
+            "type": "shared_omission",
+            "finding": "Same shared omitted clauses."
+          },
+          {
+            "severity": "major",
+            "confidence": "high",
+            "type": "condition_reversal",
+            "finding": "Until the main server is functional reverses source while the main server is functioning."
+          }
+        ]
+      },
+      "note": "A/B article difference before hot backup is insignificant."
+    }
+  ],
+  "limitations": [
+    "Known corpus only; repetitions do not expand unique quality coverage.",
+    "Raw whole-input native/worker calls differ from application OPUS sentence splitting; no new full-application quality score is inferred.",
+    "All common defects remain in the evidence; byte equality and code0 do not establish completeness."
+  ]
+}

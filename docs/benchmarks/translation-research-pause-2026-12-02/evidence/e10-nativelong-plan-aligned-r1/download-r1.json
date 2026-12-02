@@ -1,0 +1,21 @@
+{
+  "schema": "kat.nativelong.download.v1",
+  "url": "https://huggingface.co/IndexTeam/Index-Nailong-9B-GGUF/resolve/6a495efa273b70f41ac94ce649b1bdb2465dc520/Index-Nailong-9B.Q4_K_M.gguf",
+  "model": "<REPO>/model-store/research/nativelong9b-6a495efa/Index-Nailong-9B.Q4_K_M.gguf",
+  "bytes": 5629108800,
+  "sha256": "8ae7b1b66f52a854a3bfb65fff30ffc6bbda6db071b3c4d98972c2a3e61525f7",
+  "admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/admission-r1.json",
+    "bytes": 16222,
+    "sha256": "2348a3eee707f6d1d5dd5871c1cc3edf24da268bd71e60092e69ad6742284f20"
+  },
+  "execute": true,
+  "status": "downloaded_verified",
+  "verification": {
+    "path": "<REPO>/model-store/research/nativelong9b-6a495efa/Index-Nailong-9B.Q4_K_M.gguf",
+    "bytes": 5629108800,
+    "sha256": "8ae7b1b66f52a854a3bfb65fff30ffc6bbda6db071b3c4d98972c2a3e61525f7",
+    "full_sha_verified": true
+  },
+  "seconds": 529.3487739562988
+}

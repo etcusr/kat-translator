@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "created": "2026-12-02T02:07:26.697285-08:00",
+  "original": ".build/translation-continuation-2026-12-01/verify_bn_e10.py",
+  "original_sha256": "4dd72eadc0a907434f5e839ec9e8a220cc581ecdbcd47e1ae70ef51e3c0ffa88",
+  "successor": ".build/translation-continuation-2026-12-01/verify_bn_e10_r2.py",
+  "successor_sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0",
+  "original_failure": ".build/translation-continuation-2026-12-01/e10-hy30-bn-verification.json",
+  "reason": "Set-accounting bug: 2 declared Finder files passed SHA and size audit, but actual set excluded them and falsely marked missing. Successor includes every declared file and excludes only undeclared Finder files from unexpected. Full declared-file hash loop unchanged; no runtime or manifest edits.",
+  "unchanged_scope": "6574 declared files; full 8 model artifacts; accepted small pins; native comparator; no imports or inference",
+  "schedule_preparation_attempt": ".build/translation-continuation-2026-12-01/e10-hy30-schedule-preparation.log",
+  "schedule_effect": "Rejected FAIL Bn before output directory or inference"
+}

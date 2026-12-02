@@ -1,0 +1,22 @@
+{
+  "probe": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_probe.py",
+    "bytes": 11075,
+    "sha256": "b707e54f35ed4bbb6837bebbbcaa2f22782af26978174d50d7851c3930b75793"
+  },
+  "confirmation": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/pins.json",
+    "bytes": 6347,
+    "sha256": "f3077906acf6001381da260a89acd2f6603c972d79d73a8de5901fe674a73566"
+  },
+  "worker": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/inputs/candidate_opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  },
+  "actual_production_source": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  }
+}

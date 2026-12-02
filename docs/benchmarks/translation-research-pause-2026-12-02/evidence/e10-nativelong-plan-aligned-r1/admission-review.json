@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "PLAN_CONDITION_CONFIRMED_SUCCESSOR_PREPARED_NOT_EXECUTED",
+  "host_id": "m1-max",
+  "finding": {
+    "id": "extra_baseline_major_error_gate",
+    "severity": "workflow_blocker",
+    "plan": "Need for a long document plus confirmed direction support",
+    "old_guards": [
+      "nativelong_download.py:18",
+      "nativelong_document.py:108"
+    ],
+    "conclusion": "Nonempty Bn material defects is not required by the agreed E10 condition; its absence must not cause NativeLong to be skipped."
+  },
+  "eligibility": {
+    "document_workflows": true,
+    "official_client_routes": 12,
+    "scope_confirmed": [
+      "ru-en",
+      "en-ru"
+    ],
+    "quality_claim": false
+  },
+  "resolution": "Separate copied helpers and admission.v2 use pinned eligibility evidence. Fresh completed Bn baseline/results/review remain required. Empty material-defect observations are valid.",
+  "baseline_small_source_pins": {
+    "checked": 14,
+    "matched": 14,
+    "large_runtime_weights_tokenizer_hashing": false
+  },
+  "scientific_change": false,
+  "original_files_modified": false,
+  "cancellation_scope": {
+    "strict_observed_partial_predicate_retained": true,
+    "watchdog_does_not_pass": true,
+    "native_code2_required": true,
+    "metal_kernel_phase_not_proven": true,
+    "load_cancellation_supported": false,
+    "unresponsive_handle_not_freed_during_native_call": true,
+    "next_short_input_and_reload_check": true,
+    "same_cancelled_long_input_replay_proven": false
+  },
+  "remaining_execution_requirements": [
+    "root review of successor admission/diff",
+    "fresh completed Bn document baseline and frozen semantic review",
+    "explicit completed admission.v2",
+    "exact weight/build provenance",
+    "actual GGUF/tokenizer/template/EOG/native smoke",
+    "limited whole-document screen",
+    "separate paired timing/finalist/app gates if warranted"
+  ],
+  "not_executed": [
+    "download",
+    "model/runtime import",
+    "inference",
+    "Swift/frontend/build",
+    "large hashes",
+    "Hy30 heldout read"
+  ],
+  "created_utc": "2026-12-02T09:43:26.653778+00:00"
+}

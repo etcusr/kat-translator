@@ -2,6 +2,21 @@ import XCTest
 @testable import OfflineCore
 
 private actor CameraMT: TranslationBackend {
+    var readyInputs: [[String]] = []
+    var readySeconds: Double?
+    func setReadySeconds(_ value: Double) { readySeconds = value }
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        readyInputs.append(texts)
+        let result = try await translateReadySequentially(texts: texts, source: source, target: target, progress: progress, completed: completed)
+        return TranslationReadyResult(items: result.items, processingSeconds: readySeconds ?? result.processingSeconds)
+    }
+    func translate(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                   progress: @escaping @Sendable (TranslationProgress) -> Void) async throws -> TranslationResult {
+        progressCallback = progress
+        return try await translate(text: text, source: source, target: target)
+    }
     var progressCallback: (@Sendable (TranslationProgress) -> Void)?
     func emitProgress(_ value: TranslationProgress) { progressCallback?(value) }
     var holdEveryRequest = false
@@ -38,6 +53,26 @@ private actor CameraMT: TranslationBackend {
     func unload() async { unloaded = true }
 }
 @MainActor final class ImageTranslationTests: XCTestCase {
+
+    func testOpusReadyBlocksPreserveBoxesAndChargeBatchTimeOnce() async {
+        let backend = CameraMT(); await backend.finish(); await backend.setReadySeconds(0.5)
+        let session = ImageTranslationSession(backend: RetainedTranslationBackend(base: backend))
+        await session.prepare(URL(fileURLWithPath: "/fixture"), model: .opusBig)
+        let first = block("First paragraph. Still the same block.")
+        let second = block("Second block.", x: 0.5)
+        let repeated = ImageTextBlock(text: first.text, box: .init(x: 0, y: 0.5, width: 0.4, height: 0.1))
+        session.submit([first, second, repeated], source: .english, target: .russian)
+        await session.waitForIdle()
+        let requests = await backend.readyInputs
+        XCTAssertEqual(requests, [[first.text, second.text]], "Ready OCR uses the existing block boundaries and one copy of a cache key")
+        XCTAssertEqual(session.translated.map(\.original), [first.text, second.text, repeated.text])
+        XCTAssertEqual(session.translated.map(\.box), [first.box, second.box, repeated.box])
+        XCTAssertEqual(session.translated.map(\.translation), ["translated " + first.text, "translated " + second.text, "translated " + first.text])
+        XCTAssertEqual(session.timing?.translationSeconds, 0.5, "Shared batch time is charged once, not once per box")
+        XCTAssertTrue(session.complete)
+        await session.close()
+    }
+
     func testDocumentContextAcrossBlocksAndNoCacheFromDifferentScene() async throws {
         let backend = CameraMT(); await backend.finish()
         let session = ImageTranslationSession(backend: RetainedTranslationBackend(base: backend))
@@ -66,41 +101,44 @@ private actor CameraMT: TranslationBackend {
     }
 
     func testWholeImageProgressSurvivesLocalChunkResetsAndCachedBlocks() async throws {
-        let backend = CameraMT(); await backend.holdRequests()
-        let session = ImageTranslationSession(backend: backend)
-        await session.prepare(URL(fileURLWithPath: "/fixture"))
-        session.submit([block("aaaa"), block("bbbbbbbbbbbb", x: 0.5)], source: .english, target: .russian)
-        while !(await backend.waiting) { await Task.yield() }
-        XCTAssertEqual(session.progress?.totalCharacters, 16)
-        XCTAssertEqual(session.progress?.totalParts, 2)
-        await backend.emitProgress(.init(completedCharacters: 2, totalCharacters: 4, completedParts: 1, totalParts: 2, revision: 1))
-        for _ in 0..<20 { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 2)
-        XCTAssertEqual(session.progress?.completedParts, 0, "Inner chunks are not image blocks")
-        await backend.finish()
-        while await backend.inputs.count < 2 { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 4, "Do not hide progress between blocks")
-        await backend.emitProgress(.init(completedCharacters: 0, totalCharacters: 12, completedParts: 0, totalParts: 1, revision: 0))
-        for _ in 0..<20 { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 4, "Next local request must not reset global progress")
-        XCTAssertEqual(session.progress?.completedParts, 1)
-        await backend.emitProgress(.init(completedCharacters: 6, totalCharacters: 12, completedParts: 1, totalParts: 2, revision: 1))
-        for _ in 0..<20 { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 10)
-        await backend.emitProgress(.init(completedCharacters: 0, totalCharacters: 12, completedParts: 0, totalParts: 3, revision: 2))
-        for _ in 0..<20 { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 10, "Retries must not rewind progress")
-        await backend.finish(); await session.waitForIdle()
-        XCTAssertTrue(session.complete)
-        session.submit([block("aaaa"), block("cccccccccccc", x: 0.5)], source: .english, target: .russian)
-        while !(await backend.waiting) { await Task.yield() }
-        XCTAssertEqual(session.progress?.completedCharacters, 4, "Cached work counts immediately")
-        XCTAssertEqual(session.progress?.totalCharacters, 16)
-        session.clearScene()
-        await backend.emitProgress(.init(completedCharacters: 12, totalCharacters: 12, completedParts: 1, totalParts: 1, revision: 1))
-        for _ in 0..<20 { await Task.yield() }
-        XCTAssertNil(session.progress, "Old callbacks must not revive a cleared scene")
-        await backend.finish(); await session.waitForIdle(); await session.close()
+        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+            let backend = CameraMT(); await backend.holdRequests()
+            let session = ImageTranslationSession(backend: backend)
+            await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
+            session.submit([block("aaaa"), block("bbbbbbbbbbbb", x: 0.5)], source: .english, target: .russian)
+            while !(await backend.waiting) { await Task.yield() }
+            XCTAssertEqual(session.progress?.totalCharacters, 16)
+            XCTAssertEqual(session.progress?.totalParts, 2)
+            await backend.emitProgress(.init(completedCharacters: 2, totalCharacters: 4, completedParts: 1, totalParts: 2, revision: 1))
+            for _ in 0..<20 { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 2)
+            XCTAssertEqual(session.progress?.completedParts, 0, "Inner chunks are not image blocks")
+            await backend.finish()
+            while await backend.inputs.count < 2 { await Task.yield() }
+            for _ in 0..<20 where session.progress?.completedCharacters != 4 { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 4, "Do not hide progress between blocks")
+            await backend.emitProgress(.init(completedCharacters: 0, totalCharacters: 12, completedParts: 0, totalParts: 1, revision: 0))
+            for _ in 0..<20 { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 4, "Next local request must not reset global progress")
+            XCTAssertEqual(session.progress?.completedParts, 1)
+            await backend.emitProgress(.init(completedCharacters: 6, totalCharacters: 12, completedParts: 1, totalParts: 2, revision: 1))
+            for _ in 0..<20 { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 10)
+            await backend.emitProgress(.init(completedCharacters: 0, totalCharacters: 12, completedParts: 0, totalParts: 3, revision: 2))
+            for _ in 0..<20 { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 10, "Retries must not rewind progress")
+            await backend.finish(); await session.waitForIdle()
+            XCTAssertTrue(session.complete)
+            session.submit([block("aaaa"), block("cccccccccccc", x: 0.5)], source: .english, target: .russian)
+            while !(await backend.waiting) { await Task.yield() }
+            XCTAssertEqual(session.progress?.completedCharacters, 4, "Cached work counts immediately")
+            XCTAssertEqual(session.progress?.totalCharacters, 16)
+            session.clearScene()
+            await backend.emitProgress(.init(completedCharacters: 12, totalCharacters: 12, completedParts: 1, totalParts: 1, revision: 1))
+            for _ in 0..<20 { await Task.yield() }
+            XCTAssertNil(session.progress, "Old callbacks must not revive a cleared scene")
+            await backend.finish(); await session.waitForIdle(); await session.close()
+        }
     }
 
     func testImagePartialsNeverBecomeCompletedOrCachedAndIgnoreLateCallbacks() async {
@@ -225,20 +263,22 @@ private actor CameraMT: TranslationBackend {
         ImageTextBlock(text: text, box: ImageTextBox(x: x, y: 0.2, width: 0.4, height: 0.1))
     }
     func testLatestSceneNeverGetsOldLabelsAndRepeatedTextUsesCache() async {
-        let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
-        await session.prepare(URL(fileURLWithPath: "/fixture"))
-        session.submit([block("old")], source: .english)
-        while !(await backend.waiting) { await Task.yield() }
-        session.submit([block("new")], source: .english)
-        XCTAssertTrue(session.translated.isEmpty)
-        await backend.finish(); await session.waitForIdle()
-        XCTAssertEqual(session.translated.map(\.translation), ["translated new"])
-        session.submit([block("new", x: 0.5)], source: .english)
-        await session.waitForIdle()
-        let inputs = await backend.inputs
-        XCTAssertEqual(inputs, ["en:old", "en:new"])
-        XCTAssertEqual(session.translated.first?.box.x, 0.5)
-        session.clearScene(); XCTAssertTrue(session.translated.isEmpty)
+        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+            let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
+            await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
+            session.submit([block("old")], source: .english)
+            while !(await backend.waiting) { await Task.yield() }
+            session.submit([block("new")], source: .english)
+            XCTAssertTrue(session.translated.isEmpty)
+            await backend.finish(); await session.waitForIdle()
+            XCTAssertEqual(session.translated.map(\.translation), ["translated new"])
+            session.submit([block("new", x: 0.5)], source: .english)
+            await session.waitForIdle()
+            let inputs = await backend.inputs
+            XCTAssertEqual(inputs, ["en:old", "en:new"])
+            XCTAssertEqual(session.translated.first?.box.x, 0.5)
+            session.clearScene(); XCTAssertTrue(session.translated.isEmpty)
+        }
     }
     func testLanguageChangeDoesNotReuseOppositeTranslation() async {
         let backend = CameraMT(); await backend.finish()
@@ -251,16 +291,18 @@ private actor CameraMT: TranslationBackend {
         XCTAssertTrue(session.complete)
     }
     func testCloseWaitsForNativeWorkAndDoesNotPublishItsResult() async {
-        let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
-        await session.prepare(URL(fileURLWithPath: "/fixture"))
-        session.submit([block("old")], source: .english)
-        while !(await backend.waiting) { await Task.yield() }
-        let closing = Task { await session.close() }
-        for _ in 0..<20 { await Task.yield() }
-        let early = await backend.unloaded
-        XCTAssertFalse(early)
-        await backend.finish(); await closing.value
-        XCTAssertTrue(session.translated.isEmpty); XCTAssertFalse(session.ready)
+        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+            let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
+            await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
+            session.submit([block("old")], source: .english)
+            while !(await backend.waiting) { await Task.yield() }
+            let closing = Task { await session.close() }
+            for _ in 0..<20 { await Task.yield() }
+            let early = await backend.unloaded
+            XCTAssertFalse(early)
+            await backend.finish(); await closing.value
+            XCTAssertTrue(session.translated.isEmpty); XCTAssertFalse(session.ready)
+        }
     }
     func testTargetChangeInvalidatesCameraCache() async {
         let backend = CameraMT(); await backend.finish()

@@ -1,0 +1,23 @@
+{
+  "status": "prepared_not_run",
+  "source": "audit_app.py",
+  "sha256": "37d634370e16fe26f5aa90b01d1f3eb559050765a866724f7d6557dd2091a093",
+  "validation": [
+    "AST parse PASS",
+    "compile in memory PASS; no execution",
+    "stdlib-only imports; no inference/native/model imports",
+    "reviewed drift gate fix; AST/compile in memory PASS; audit not run"
+  ],
+  "required_completed_series": true,
+  "expected_helper_sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa",
+  "expected_corpus_sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1",
+  "scope": "Independent arithmetic and raw integrity recomputation; author also prepared parts of harness; not blinded independent quality review",
+  "run_after_completed_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/audit_app.py",
+    "--series",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2"
+  ],
+  "source_review": "e10_e11_prepare: counts/schema/pressure/memory source review; per-case precise claim now requires overall AND per-case drift <=5%; original source retained"
+}

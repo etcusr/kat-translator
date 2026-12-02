@@ -1,0 +1,14 @@
+{
+  "mode": "ops-only",
+  "execute": true,
+  "repeats": 2,
+  "weights_loaded": false,
+  "native_generation": {
+    "sample": false,
+    "max_new_tokens": 256,
+    "EOS": [
+      248044,
+      248046
+    ]
+  }
+}

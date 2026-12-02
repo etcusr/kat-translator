@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "created_unix": 1796161492.633112,
+  "test_hardware": "Apple M1 Max",
+  "test_memory_bytes": 68719476736,
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131",
+  "source_commit": "50c22c5ecee3fc88261e7e2997483edc66926404",
+  "schedule_sha256": "5194e01f93915abac7c9e8bba41fa971edd1d050e9d74bad4ef7d11b1ec2e6a5",
+  "protocol": "Three paired same-order blocks, alternating order, then B0 drift repeat; fresh processes, two fixed warmups, all 30 cases; ordinary 29 and repetitive stress analysed separately. Standalone process metrics, not whole app.",
+  "artifacts": {
+    "model-manifest.json": {
+      "sha256": "c6ff9929f8d46a0be6ab768b36fb453af1ee933cfb48d572c48fcfab07d9cf3e",
+      "bytes": 2002
+    },
+    "local-existing-model-manifest.json": {
+      "sha256": "fc80308e196bb84809e2f02fc4e5d2f401e6eee6674b05e44e17ba6fd828a284",
+      "bytes": 6997
+    },
+    "opus-model-manifest.json": {
+      "sha256": "81a15ee1784826eab21943fa01059127ab79cf93691b3f7167715ca1adefec8e",
+      "bytes": 5833
+    },
+    "baseline-source-artifacts.json": {
+      "sha256": "39d3713ae673212110a94c6bfcf0b4d56a6e503345c0c0978d3407e88ab10610",
+      "bytes": 1287
+    },
+    "candidate/manifest.json": {
+      "sha256": "1e5ee96f5f30883c1e9c4b9279a300896fa1118b3829a51cddb1000d03f722aa",
+      "bytes": 4595
+    },
+    "candidate/status.json": {
+      "sha256": "c9f0d23873e6ec013abe44858b34e4af72e2fc8f6e34643f1efac3ea59dd8777",
+      "bytes": 194
+    },
+    "candidate/candidate-diff.json": {
+      "sha256": "77db774b717688cbd7046388330dba12eb64924f0fbe66df5c405c40bd353900",
+      "bytes": 58984
+    },
+    "candidate/preserved-metallibs.json": {
+      "sha256": "85b027177eea65b8b3a375ef8719995f628d8a885a0252273fc6b8ce5e8b65bb",
+      "bytes": 597
+    },
+    "mlx-smoke-receipts/state.json": {
+      "sha256": "4d263c37468d1f3dadefc375e02cddc7adfc085139d17a32a965af19df923734",
+      "bytes": 1361
+    }
+  },
+  "power": "Now drawing from 'AC Power'",
+  "candidate_scope": "MLX and mlx-metal 0.32.5 plus mandatory native ABI rebuild and one C++ API adaptation; three unchanged metallibs; original worker and model hashes identical."
+}

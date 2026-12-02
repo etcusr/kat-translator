@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "status": "ready_for_blind_review",
+  "output_policy": "Full production-style trimmed text; raw bytes remain in original JSONL",
+  "instructions": "Assess source faithfulness, meaning, numbers, terms, completeness, direction and echo; do not infer model identity. Record exact supporting quotes and distinguish semantic errors from style.",
+  "scope": "ordinary",
+  "cases": [
+    {
+      "id": "case-01",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+      "outputs": {
+        "A": "Anna handed Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after checking did the director allow a copy to be sent to the client.",
+        "B": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after checking it did the director allow the copy to be sent to the client."
+      }
+    },
+    {
+      "id": "case-02",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Do not restart the pump unless both valves are open. If either valve remains closed, the test must be postponed; this does not mean the pump is defective.",
+      "outputs": {
+        "A": "Не перезапускайте насос, если обе клапаны не открыты. Если хотя бы один клапан остается закрытым, испытание придется отложить; это не означает, что насос неисправен.",
+        "B": "Не перезапускайте насос, если оба клапана не открыты. Если один из клапанов остается закрытым, тест должен быть отложен; это не означает, что насос дефектен."
+      }
+    },
+    {
+      "id": "case-03",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+      "outputs": {
+        "A": "Server redundancy\n\nIn the new redundancy scheme, the second server operates in \"hot standby\" mode. It receives copies of records but does not respond to user requests while the primary server is functioning properly. The term \"hot standby\" is not related to the temperature of the equipment. It means that the standby server is ready to quickly take on load without a full reloading of data.\n\nDuring the test, the primary server was disconnected from the network for 90 seconds. The standby server began responding four seconds later, and some clients repeated the request on their own. Two identical requests should not create two identical purchases. Therefore, a unique key is assigned to each order, which is retained when the order is resent. The key is used to recognize the order, not to encrypt its contents.",
+        "B": "Server Reservation\n\nIn the new reservation scheme, the second server operates in \"hot standby\" mode. It receives copies of records but does not respond to user requests until the primary server is fixed. The term \"hot standby\" is not related to the equipment's temperature. It means that the backup server is ready to quickly take over the load without a full data reload.\n\nDuring the test, the primary server was disconnected from the network for 90 seconds. The backup server began responding four seconds later, and some clients repeated the request on their own. Two identical requests should not create two identical purchases. Therefore, each order is assigned a permanent key that is retained upon re-sent. The key is used to identify the order, not to encrypt its contents."
+      }
+    },
+    {
+      "id": "case-04",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+      "outputs": {
+        "A": "Delivery plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 caps, and the third contains spare seals. The fact that the parts are in stock does not yet mean that the cargo has been handed over to the carrier. Loading is confirmed by a signed delivery note; automatic notification of the creation of an order with such a confirmation is not considered valid.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven in the morning. However, the warehouse keeper will be able to receive the cargo only after ten. Therefore, the driver must first deliver the caps to the adjacent warehouse, and then bring the housings to the workshop. There is no need to change the addresses in the delivery notes: the order of stops changes, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "B": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 bodies, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. The shipment is confirmed by a signed bill of lading; an automatic notification of order creation with such confirmation is not considered valid.\n\nThe dispatcher reported that the vehicle will arrive on Tuesday between 9:00 AM and 11:00 AM. However, the warehouse manager will only be able to accept the cargo after 10:00 AM. Therefore, the driver must first deliver the covers to the adjacent warehouse and then bring the bodies to the workshop. It is not necessary to change the addresses on the bills of lading; only the order of stops will be altered, not the recipients. If the first stop is delayed, the driver must call the dispatcher."
+      }
+    },
+    {
+      "id": "case-05",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+      "outputs": {
+        "A": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "B": "I did not ask to cancel the order. I wanted to change the delivery address."
+      }
+    },
+    {
+      "id": "case-06",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Это синтетический пример для проверки перевода. Можно ли открыть окно?",
+      "outputs": {
+        "A": "Is it possible to open a window?",
+        "B": "This is a synthetic example for checking the translation. Can I open the window?"
+      },
+      "reference": null
+    },
+    {
+      "id": "case-07",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+      "outputs": {
+        "A": "Could you please tell me how to get to the registration desk?",
+        "B": "Could you please tell me how to get to the registration desk?"
+      }
+    },
+    {
+      "id": "case-09",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+      "outputs": {
+        "A": "Меня зовут Анна. Я еду с сестрой. Вчера я забронировала два билета.",
+        "B": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета."
+      }
+    },
+    {
+      "id": "case-10",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+      "outputs": {
+        "A": "The meeting was moved from Friday to Monday, at half nine in the morning.",
+        "B": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning."
+      }
+    },
+    {
+      "id": "case-11",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Река здесь поворачивает, и посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+      "outputs": {
+        "A": "The river turns here, and a narrow strip of sand is visible in the middle of the water. It stood by the hairline.",
+        "B": "The river turns here, and in the middle of the water a narrow sandy strip is visible. It stood at the bend."
+      }
+    },
+    {
+      "id": "case-12",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "She waited by the bank.",
+      "outputs": {
+        "A": "Она ждала у берега.",
+        "B": "Она ждала у банка."
+      }
+    },
+    {
+      "id": "case-13",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Поездка на поезде от станции Кокошкино до Киевского вокзала занимает примерно 50 минут, тогда как на автомобиле — около 1,5 часа.",
+      "outputs": {
+        "A": "A train journey from Kokoshkino station to Kyiv railway station takes approximately 50 minutes, whereas by car it takes about 1.5 hours.",
+        "B": "The train journey from Kokoshchino station to Kyiv Railway Station takes about 50 minutes, whereas by car it takes around 1.5 hours."
+      },
+      "reference": "The train journey from Kokoshkino station to Kiyevsky railway terminal takes about 50 minutes, compared with around 1.5 hours by car."
+    },
+    {
+      "id": "case-14",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Заявку подали 3 апреля 2026 года, а не 4 марта. Ответ обещали не позднее 15 мая. Встреча начнётся в половине девятого утра по Москве.",
+      "outputs": {
+        "A": "The application was submitted on April 3, 2026, not March 4. They promised to respond no later than May 15. The meeting will begin at half nine in the morning Moscow time.",
+        "B": "The application was submitted on April 3, 2026, not March 4. A response was promised no later than May 15. The meeting will begin at 9:30 a.m. Moscow time."
+      }
+    },
+    {
+      "id": "case-15",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Although these sugars are not evidence of life, their detection, along with previous detections of amino acids, nucleobases, and carboxylic acids in Bennu samples, show building blocks of biological molecules were widespread throughout the solar system.",
+      "outputs": {
+        "A": "Хотя эти сахара не являются доказательством жизни, их обнаружение, наряду с предыдущими обнаружениями аминокислот, нуклеотидов и карбоновых кислот в образцах Бенну, показывает, что строительные блоки биологических молекул были широко распространены по всему Солнечной системе.",
+        "B": "Хотя эти сахара не являются доказательством жизни, их обнаружение, наряду с предыдущими обнаружениями аминокислот, нуклеотидов и карбоновых кислот в образцах Bennu, показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+      },
+      "reference": "Хотя эти сахара не являются свидетельством жизни, их обнаружение, наряду с ранее обнаруженными в образцах Бенну аминокислотами, азотистыми основаниями и карбоновыми кислотами, показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+    },
+    {
+      "id": "case-16",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+      "outputs": {
+        "A": "Cooling Test\n\nOn the test bench, the closed cooling circuit of the laser machine was tested. The pump delivered water through a filter and heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a promise of the same temperature under any load. The operator recorded readings every five minutes and did not change settings during the series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained the same. Engineer Anna speculated that some water passed through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied, but then returned the valve to its original position: it is prohibited to leave it closed when the pump is stopped. No signs of leakage were detected in the connections.",
+        "B": "Cooling Test\n\nOn the test stand, the cooling circuit of the laser machine was tested. The pump supplied water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded the readings every five minutes and did not make any adjustments during the series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained the same. Engineer Anna hypothesized that some water was passing through a bypass valve. She asked the technician to close it only during the measurement. The technician complied, but then returned the valve to its original position: it is prohibited to leave it open when the pump is stopped. No signs of leaks at the connections were found."
+      }
+    },
+    {
+      "id": "case-17",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+      "outputs": {
+        "A": "Service update\n\nThe service accepts requests to build reports and queues them. Short requests are processed immediately, while large reports are executed by a background process. Cache stores the final result for only ten minutes. If a user sends the same request again within that time, the server returns the saved response. This does not mean that the new request disappears: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an error was detected: canceled requests sometimes remained in the queue and were run later. Programmer Oleg first suggested clearing the entire queue when canceled, but his colleague explained that then other users' tasks would be lost. We decided to delete only the entry with a matching identifier. Canceling one report should not change the state of the other reports, nor should it clear their cache.",
+        "B": "Service Update\n\nThe service accepts requests to generate reports and places them in a queue. Short requests are processed immediately, while large reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resends the same request within this period, the server returns the saved response. This does not mean the new request is deleted; a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an error was discovered: canceled requests sometimes remained in the queue and were launched later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would cause others' tasks to be lost. The decision was made to delete only the entry with the matching identifier. Cancelling one report should not affect the status of other reports or clear their cache."
+      }
+    },
+    {
+      "id": "case-18",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+      "outputs": {
+        "A": "Важно то, что в образцах Bennu исследователи не обнаружили дезоксирибозы.",
+        "B": "Важно то, что в образцах Бенну исследователи не нашли дезоксирибозу."
+      },
+      "reference": "Важно, что в образцах Бенну исследователи не обнаружили дезоксирибозу."
+    },
+    {
+      "id": "case-19",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Our flight has been delayed by two hours. We've already checked in, but we haven't dropped off our luggage yet. The airport employee told us to go to counter twelve. I have no internet connection, so please show me the way on the map. If we miss our connecting flight, who can help us change our tickets?",
+      "outputs": {
+        "A": "Наш рейс задержан на два часа. Мы уже зарегистрировались, но багаж ещё не сдали. сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне путь на карте. Если мы пропустим стыковочный рейс, кто может помочь нам изменить билеты?",
+        "B": "Наш рейс задержан на два часа. Мы уже оформили бронирование, но еще не вывезли багаж. Сотрудник аэропорта сказал идти к стойке номер двенадцать. У меня нет интернета, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы пропустим рейс для пересадки, кто сможет помочь нам изменить билеты?"
+      }
+    },
+    {
+      "id": "case-20",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Could you tell me where the check-in desk is, please?",
+      "outputs": {
+        "A": "Можете сказать, где находится стойка регистрации, пожалуйста?",
+        "B": "Можете сказать мне, где стойка регистрации?"
+      }
+    },
+    {
+      "id": "case-21",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Она стояла у косы.",
+      "outputs": {
+        "A": "She stood by the braid.",
+        "B": "She was standing with her hair cut."
+      }
+    },
+    {
+      "id": "case-22",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Работы проходили без остановки движения поездов. Для посадки и высадки пассажиров соорудили временную деревянную платформу.",
+      "outputs": {
+        "A": "The work was carried out without stopping the train's movement. A temporary wooden platform was constructed for passengers to board and disembark.",
+        "B": "The work proceeded without any disruption to train traffic. A temporary wooden platform was erected for boarding and alighting passengers."
+      },
+      "reference": "The work was carried out without suspending train services. A temporary wooden platform was built for passengers to board and leave the trains."
+    },
+    {
+      "id": "case-23",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+      "outputs": {
+        "A": "Встреча перенесена с пятницы на понедельник на 8:30 утра.",
+        "B": "Собрание перенесено с пятницы на понедельник в восемь с половиной часов утра."
+      }
+    },
+    {
+      "id": "case-24",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Я забронировала номер на две ночи, но приеду только завтра.",
+      "outputs": {
+        "A": "I booked a room for two nights, but I’ll only arrive tomorrow.",
+        "B": "I booked a room for two nights, but I'll only arrive tomorrow."
+      }
+    },
+    {
+      "id": "case-25",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The river was too deep to cross. She waited by the bank.",
+      "outputs": {
+        "A": "Река была слишком глубокой, чтобы пересечь её. Она ждала на берегу.",
+        "B": "Река была слишком глубока, чтобы переплыть. Она ждала у берега."
+      }
+    },
+    {
+      "id": "case-26",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Revenue fell by 12.5%, from $8 million to $7 million. The forecast was not a loss of $700,000 but a profit of $70,000.",
+      "outputs": {
+        "A": "Доходы снизились на 12,5% — с 8 млн долларов до 7 млн долларов. Прогноз был не убытком в 700 000 долларов, а прибылью в 70 000 долларов.",
+        "B": "Выручка снизилась на 12,5%, с 8 миллионов до 7 миллионов долларов. Прогноз не предполагал убытка в 700 000 долларов, а был прибылью в 70 000 долларов."
+      }
+    },
+    {
+      "id": "case-27",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+      "outputs": {
+        "A": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "B": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки."
+      }
+    },
+    {
+      "id": "case-28",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The cash machine was inside the building. She waited by the bank.",
+      "outputs": {
+        "A": "Автомат с деньгами находился внутри здания. Она ждала у банка.",
+        "B": "Банкомат находился внутри здания. Она ждала у банка."
+      }
+    },
+    {
+      "id": "case-29",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+      "outputs": {
+        "A": "Our flight was delayed by two hours. We've already checked in, but we haven't checked our luggage yet. The airport staff told me to go to counter number twelve. I don't have internet, so could you please show me the way on the map? If we don't make it for the connection, who can help me reschedule my tickets?",
+        "B": "Our flight was delayed by two hours. We have already completed check-in, but have not yet handed in our luggage. The airport staff member said to go to counter number twelve. I don’t have internet, so please show me the way on the map. If we don’t make it to the transfer, who will help us change tickets?"
+      }
+    },
+    {
+      "id": "case-30",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "I booked a room for two nights, but I won't arrive until tomorrow.",
+      "outputs": {
+        "A": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "B": "Я забронировал номер на две ночи, но прибуду только завтра."
+      }
+    }
+  ]
+}

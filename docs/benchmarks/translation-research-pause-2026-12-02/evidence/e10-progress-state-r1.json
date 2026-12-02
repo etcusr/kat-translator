@@ -1,0 +1,17 @@
+{
+  "created": "2026-12-02T03:34:51.751997-08:00",
+  "head": "7885015544a640d638a643b8637d782829d7771b",
+  "protected_files_exact": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": true,
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": true,
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": true,
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": true,
+    "docs/licensing/2026-10-14/piper-provenance.csv": true
+  },
+  "active_operation": "e10-hy30-working80-series-operation-r2",
+  "outer_pid": 43205,
+  "working_plan_sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03",
+  "nativelong_results_sha256": "1dbe2d54e1b3dcecc06311c1424987494d1192fe4f5434a49c2f3f7f21c276fe",
+  "omni_fixtures_sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2",
+  "stage": "E10 active; E11 source preparation only"
+}

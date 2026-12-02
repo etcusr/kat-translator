@@ -1,0 +1,1862 @@
+{
+  "schema": "kat.nativelong.disclosed-results.v1",
+  "created": "2026-12-02T04:10:33.058960-08:00",
+  "disclosure_after_both_freezes": true,
+  "inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/review.json",
+      "bytes": 253527,
+      "sha256": "976906c5867daf2ebe7a0b69491a8ba1116a926cf1bce6d81a085434a591e9fb"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/freeze-manifest.json",
+      "bytes": 1020,
+      "sha256": "9914a94a298bb13e95d5b498874cd69f441916d15dcf600b7dc6e72ee1a9f3a1"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-r1/review.json",
+      "bytes": 305344,
+      "sha256": "7d4e306a70ec5423e1253ec803f9d70002ba4f5d9e948006f690761163682103"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-r1/freeze-manifest.json",
+      "bytes": 1523,
+      "sha256": "92090873198317b020ee87df400f0d9ac1b188058949c425fdbe89bc9993ebed"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/mapping.private-until-review.json",
+      "bytes": 4709308,
+      "sha256": "e981178e9f2ace0d879eb170db248dc86b0bbfb2e665f63331c5f7e620f99a98"
+    }
+  ],
+  "coverage": {
+    "unique_answers": 14,
+    "origins": 28,
+    "criterion_label_comparisons": 104,
+    "same_scores": 90,
+    "different_scores": 14
+  },
+  "answers": [
+    {
+      "id": "K01",
+      "original_id": "support_dialogue",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "A",
+      "variant": "candidate",
+      "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "support_dialogue",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 8,
+          "row_sha256": "ecd57c117a0ef1229eb43fe04a3bffabeb5ae4e0b93b99f2ceadd0398d1e49e3"
+        },
+        {
+          "series": "candidate",
+          "case_id": "support_dialogue",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 13,
+          "row_sha256": "ce8455626a0a0e8b94d5c840da50307251663d31c111e5330f9c99db925bc9e1"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "major",
+      "criteria": [
+        {
+          "id": "s1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s5",
+          "root": "minor",
+          "peer": "major",
+          "confirmed_major": false
+        },
+        {
+          "id": "s6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "K01",
+      "original_id": "support_dialogue",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "B",
+      "variant": "bn",
+      "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "support_dialogue",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 42,
+          "row_sha256": "bb09d48011a34fd0b57fd980ee8afeb3992d401f541d482f904f8aa1f3a3a626"
+        },
+        {
+          "series": "bn",
+          "case_id": "support_dialogue",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 118,
+          "row_sha256": "1508de61acf239ad23dba0c606c6195552aaaf6b800dd6a133c813ec736ab61a"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "major",
+      "criteria": [
+        {
+          "id": "s1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "s5",
+          "root": "minor",
+          "peer": "major",
+          "confirmed_major": false
+        },
+        {
+          "id": "s6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "original_id": "cooling",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "A",
+      "variant": "candidate",
+      "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "cooling",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 7,
+          "row_sha256": "3689d34aff650f0f3e59d97979a792412a35b5795d14edb8325e152bf984149d"
+        },
+        {
+          "series": "candidate",
+          "case_id": "cooling",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 18,
+          "row_sha256": "91f8246565dae54a61ed34dd37ca8b0490bab8a5c4d61b4cc1927b6a0e61fffb"
+        }
+      ],
+      "root_case_severity": "pass",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "c1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "original_id": "cooling",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "B",
+      "variant": "bn",
+      "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "cooling",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 32,
+          "row_sha256": "276675a27473a0657d4e01fa224afc1fc1531c05534dae7cf5eeb3ed96a9f88d"
+        },
+        {
+          "series": "bn",
+          "case_id": "cooling",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 194,
+          "row_sha256": "e444aa757278bda00729d732a8b9578fd21f9b12e17bd58b4fc1368a00763f0c"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "minor",
+      "criteria": [
+        {
+          "id": "c1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c2",
+          "root": "minor",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "c3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "c5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "original_id": "logistics",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "A",
+      "variant": "candidate",
+      "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "logistics",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 12,
+          "row_sha256": "9214114f6cdf10a6d4460cdccf92457d7e051718cacf34caf28cbef9ca711db3"
+        },
+        {
+          "series": "candidate",
+          "case_id": "logistics",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 16,
+          "row_sha256": "ee84504292da7a816c7ada137f9bfca4c676ee1997250b97e54b1823d14e89f2"
+        }
+      ],
+      "root_case_severity": "major",
+      "peer_case_severity": "major",
+      "criteria": [
+        {
+          "id": "l1",
+          "root": "major",
+          "peer": "major",
+          "confirmed_major": true
+        },
+        {
+          "id": "l2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "original_id": "logistics",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "label": "B",
+      "variant": "bn",
+      "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "logistics",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 108,
+          "row_sha256": "c660f564c5a2068d12d6bc830fc6e4c1f8aba01d970bd38c0bbb4644b959b254"
+        },
+        {
+          "series": "bn",
+          "case_id": "logistics",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 164,
+          "row_sha256": "a5ad29d689aaea2d5e22a2e026f595a385e3549918a44a8e6706da46754fbc7b"
+        }
+      ],
+      "root_case_severity": "pass",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "l1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "l5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "original_id": "e10-new-ru-ocr-courier",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "label": "A",
+      "variant": "bn",
+      "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 58,
+          "row_sha256": "9b3bfb5f6c594343cb1eaf6269d90b31c9ec72853525e899d7e2069fdcb780a1"
+        },
+        {
+          "series": "bn",
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 134,
+          "row_sha256": "dc1ccfc144997d64590cb0f8700e40cbac420778fe32d06800693f116834566a"
+        }
+      ],
+      "root_case_severity": "major",
+      "peer_case_severity": "minor",
+      "criteria": [
+        {
+          "id": "d1",
+          "root": "major",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "d2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d6",
+          "root": "minor",
+          "peer": "uncertain",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "original_id": "e10-new-ru-ocr-courier",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "label": "B",
+      "variant": "candidate",
+      "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 9,
+          "row_sha256": "049c64d93e840ff2d22b02affa8bd87067a72c011cefdd6871b81b2e381a2d15"
+        },
+        {
+          "series": "candidate",
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 14,
+          "row_sha256": "4c74f17c9d013ad9c26da08e67646baadfdfb06509b8c2047846e6c98f8ffabc"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "d1",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "d6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "original_id": "e10-new-en-ocr-exhibit",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "label": "A",
+      "variant": "bn",
+      "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 22,
+          "row_sha256": "bb20f3cdb7a609585539c1aedf9134c44b8269f0d86f2425565f06e823637ed0"
+        },
+        {
+          "series": "bn",
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 210,
+          "row_sha256": "1375313c39660b611248c882442188aa619c1f516d146c7059424fb2453be617"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "e1",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e2",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "original_id": "e10-new-en-ocr-exhibit",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "label": "B",
+      "variant": "candidate",
+      "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 6,
+          "row_sha256": "9c9af022df5e700008f1ab73202b12d8e99e9aadd2ca473bff8e4bfa2331c9bf"
+        },
+        {
+          "series": "candidate",
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 19,
+          "row_sha256": "cb31ddcae699b639e983972d9192ef1850afa5c39db340d98a110e611bb3a348"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "e1",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e6",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "e7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "original_id": "e10-new-ru-commissioning",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "label": "A",
+      "variant": "candidate",
+      "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 10,
+          "row_sha256": "8739edb8c183d521b96a154b25e18f588b4f63a641f08b083be4b1bf644b59c9"
+        },
+        {
+          "series": "candidate",
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 17,
+          "row_sha256": "62388e03d63cc47ea35f3d9dfbc1ce666a43575ec85b264288e9887c0e32c2cc"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "uncertain",
+      "criteria": [
+        {
+          "id": "w1",
+          "root": "pass",
+          "peer": "uncertain",
+          "confirmed_major": false
+        },
+        {
+          "id": "w2",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w8",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w9",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w10",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "original_id": "e10-new-ru-commissioning",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "label": "B",
+      "variant": "bn",
+      "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 78,
+          "row_sha256": "c06769410f5e4bc9a61cdae3db89d0022e7baff2d5e11969e1cbe2f450b380fb"
+        },
+        {
+          "series": "bn",
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 184,
+          "row_sha256": "649c1c11f61b1e9a7f7373b5ae676177ede3f84d32ce7a37abcbfe51e17b5811"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "pass",
+      "criteria": [
+        {
+          "id": "w1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w2",
+          "root": "minor",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w8",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w9",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "w10",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "original_id": "e10-new-en-archive",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "label": "A",
+      "variant": "candidate",
+      "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c",
+      "origins": [
+        {
+          "series": "candidate",
+          "case_id": "e10-new-en-archive",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 11,
+          "row_sha256": "832414356c547973dccb93d9c97dfa6583f89b3d263326636fcfff46932e3a8b"
+        },
+        {
+          "series": "candidate",
+          "case_id": "e10-new-en-archive",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+          "line": 15,
+          "row_sha256": "32fbe451a40e9e401c6d8c8b3223ce30170bfbe562c13ce7a61a328806aea6ad"
+        }
+      ],
+      "root_case_severity": "minor",
+      "peer_case_severity": "major",
+      "criteria": [
+        {
+          "id": "a1",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a4",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a5",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a8",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a9",
+          "root": "minor",
+          "peer": "uncertain",
+          "confirmed_major": false
+        },
+        {
+          "id": "a10",
+          "root": "minor",
+          "peer": "major",
+          "confirmed_major": false
+        },
+        {
+          "id": "a11",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a12",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a13",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "original_id": "e10-new-en-archive",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "label": "B",
+      "variant": "bn",
+      "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+      "origins": [
+        {
+          "series": "bn",
+          "case_id": "e10-new-en-archive",
+          "repeat": 1,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 98,
+          "row_sha256": "5f998c78aeb7063985667c524e1ef7b32f3ccca1484136e1d83ec5134329df6f"
+        },
+        {
+          "series": "bn",
+          "case_id": "e10-new-en-archive",
+          "repeat": 2,
+          "source_file": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+          "line": 154,
+          "row_sha256": "3c18625b5f6ff4fc724e0d6c4d0a2cb6e7ea2ee80a6ab6604d138124d23723b3"
+        }
+      ],
+      "root_case_severity": "major",
+      "peer_case_severity": "major",
+      "criteria": [
+        {
+          "id": "a1",
+          "root": "minor",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "a2",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a3",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a4",
+          "root": "minor",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "a5",
+          "root": "minor",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "a6",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a7",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a8",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a9",
+          "root": "major",
+          "peer": "major",
+          "confirmed_major": true
+        },
+        {
+          "id": "a10",
+          "root": "major",
+          "peer": "major",
+          "confirmed_major": true
+        },
+        {
+          "id": "a11",
+          "root": "pass",
+          "peer": "pass",
+          "confirmed_major": false
+        },
+        {
+          "id": "a12",
+          "root": "minor",
+          "peer": "minor",
+          "confirmed_major": false
+        },
+        {
+          "id": "a13",
+          "root": "major",
+          "peer": "major",
+          "confirmed_major": true
+        }
+      ]
+    }
+  ],
+  "reviewer_summaries": {
+    "root": {
+      "bn": {
+        "cases": {
+          "minor": 4,
+          "pass": 1,
+          "major": 2
+        },
+        "criteria": {
+          "pass": 38,
+          "minor": 10,
+          "major": 4
+        },
+        "by_direction": {
+          "ru->en": {
+            "cases": {
+              "minor": 3,
+              "pass": 1,
+              "major": 1
+            },
+            "criteria": {
+              "pass": 27,
+              "minor": 4,
+              "major": 1
+            }
+          },
+          "en->ru": {
+            "cases": {
+              "minor": 1,
+              "major": 1
+            },
+            "criteria": {
+              "minor": 6,
+              "pass": 11,
+              "major": 3
+            }
+          }
+        },
+        "by_cohort": {
+          "known3": {
+            "minor": 2,
+            "pass": 1
+          },
+          "fresh4": {
+            "major": 2,
+            "minor": 2
+          }
+        }
+      },
+      "candidate": {
+        "cases": {
+          "minor": 5,
+          "pass": 1,
+          "major": 1
+        },
+        "criteria": {
+          "pass": 44,
+          "minor": 7,
+          "major": 1
+        },
+        "by_direction": {
+          "ru->en": {
+            "cases": {
+              "minor": 3,
+              "pass": 1,
+              "major": 1
+            },
+            "criteria": {
+              "pass": 28,
+              "minor": 3,
+              "major": 1
+            }
+          },
+          "en->ru": {
+            "cases": {
+              "minor": 2
+            },
+            "criteria": {
+              "minor": 4,
+              "pass": 16
+            }
+          }
+        },
+        "by_cohort": {
+          "known3": {
+            "minor": 1,
+            "pass": 1,
+            "major": 1
+          },
+          "fresh4": {
+            "minor": 4
+          }
+        }
+      }
+    },
+    "peer": {
+      "bn": {
+        "cases": {
+          "major": 2,
+          "minor": 2,
+          "pass": 3
+        },
+        "criteria": {
+          "pass": 41,
+          "major": 4,
+          "minor": 6,
+          "uncertain": 1
+        },
+        "by_direction": {
+          "ru->en": {
+            "cases": {
+              "major": 1,
+              "minor": 2,
+              "pass": 2
+            },
+            "criteria": {
+              "pass": 28,
+              "major": 1,
+              "minor": 2,
+              "uncertain": 1
+            }
+          },
+          "en->ru": {
+            "cases": {
+              "pass": 1,
+              "major": 1
+            },
+            "criteria": {
+              "pass": 13,
+              "minor": 4,
+              "major": 3
+            }
+          }
+        },
+        "by_cohort": {
+          "known3": {
+            "major": 1,
+            "minor": 1,
+            "pass": 1
+          },
+          "fresh4": {
+            "minor": 1,
+            "pass": 2,
+            "major": 1
+          }
+        }
+      },
+      "candidate": {
+        "cases": {
+          "major": 3,
+          "pass": 3,
+          "uncertain": 1
+        },
+        "criteria": {
+          "pass": 47,
+          "major": 3,
+          "uncertain": 2
+        },
+        "by_direction": {
+          "ru->en": {
+            "cases": {
+              "major": 2,
+              "pass": 2,
+              "uncertain": 1
+            },
+            "criteria": {
+              "pass": 29,
+              "major": 2,
+              "uncertain": 1
+            }
+          },
+          "en->ru": {
+            "cases": {
+              "pass": 1,
+              "major": 1
+            },
+            "criteria": {
+              "pass": 18,
+              "uncertain": 1,
+              "major": 1
+            }
+          }
+        },
+        "by_cohort": {
+          "known3": {
+            "major": 2,
+            "pass": 1
+          },
+          "fresh4": {
+            "pass": 2,
+            "uncertain": 1,
+            "major": 1
+          }
+        }
+      }
+    }
+  },
+  "paired_case_quality": {
+    "root": {
+      "cases": [
+        {
+          "id": "K01",
+          "direction": "ru->en",
+          "bn": "minor",
+          "candidate": "minor",
+          "verdict": "tie"
+        },
+        {
+          "id": "K02",
+          "direction": "ru->en",
+          "bn": "minor",
+          "candidate": "pass",
+          "verdict": "candidate_win"
+        },
+        {
+          "id": "K03",
+          "direction": "ru->en",
+          "bn": "pass",
+          "candidate": "major",
+          "verdict": "candidate_loss"
+        },
+        {
+          "id": "F01",
+          "direction": "ru->en",
+          "bn": "major",
+          "candidate": "minor",
+          "verdict": "candidate_win"
+        },
+        {
+          "id": "F02",
+          "direction": "en->ru",
+          "bn": "minor",
+          "candidate": "minor",
+          "verdict": "tie"
+        },
+        {
+          "id": "F03",
+          "direction": "ru->en",
+          "bn": "minor",
+          "candidate": "minor",
+          "verdict": "tie"
+        },
+        {
+          "id": "F04",
+          "direction": "en->ru",
+          "bn": "major",
+          "candidate": "minor",
+          "verdict": "candidate_win"
+        }
+      ],
+      "by_direction": {
+        "ru->en": {
+          "tie": 2,
+          "candidate_win": 2,
+          "candidate_loss": 1
+        },
+        "en->ru": {
+          "tie": 1,
+          "candidate_win": 1
+        }
+      }
+    },
+    "peer": {
+      "cases": [
+        {
+          "id": "K01",
+          "direction": "ru->en",
+          "bn": "major",
+          "candidate": "major",
+          "verdict": "tie"
+        },
+        {
+          "id": "K02",
+          "direction": "ru->en",
+          "bn": "minor",
+          "candidate": "pass",
+          "verdict": "candidate_win"
+        },
+        {
+          "id": "K03",
+          "direction": "ru->en",
+          "bn": "pass",
+          "candidate": "major",
+          "verdict": "candidate_loss"
+        },
+        {
+          "id": "F01",
+          "direction": "ru->en",
+          "bn": "minor",
+          "candidate": "pass",
+          "verdict": "candidate_win"
+        },
+        {
+          "id": "F02",
+          "direction": "en->ru",
+          "bn": "pass",
+          "candidate": "pass",
+          "verdict": "tie"
+        },
+        {
+          "id": "F03",
+          "direction": "ru->en",
+          "bn": "pass",
+          "candidate": "uncertain",
+          "verdict": "uncertain"
+        },
+        {
+          "id": "F04",
+          "direction": "en->ru",
+          "bn": "major",
+          "candidate": "major",
+          "verdict": "tie"
+        }
+      ],
+      "by_direction": {
+        "ru->en": {
+          "tie": 1,
+          "candidate_win": 2,
+          "candidate_loss": 1,
+          "uncertain": 1
+        },
+        "en->ru": {
+          "tie": 2
+        }
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "case": "K01",
+      "label": "A",
+      "variant": "candidate",
+      "id": "s5",
+      "root": "minor",
+      "peer": "major",
+      "confirmed_major": false
+    },
+    {
+      "case": "K01",
+      "label": "B",
+      "variant": "bn",
+      "id": "s5",
+      "root": "minor",
+      "peer": "major",
+      "confirmed_major": false
+    },
+    {
+      "case": "F01",
+      "label": "A",
+      "variant": "bn",
+      "id": "d1",
+      "root": "major",
+      "peer": "minor",
+      "confirmed_major": false
+    },
+    {
+      "case": "F01",
+      "label": "A",
+      "variant": "bn",
+      "id": "d6",
+      "root": "minor",
+      "peer": "uncertain",
+      "confirmed_major": false
+    },
+    {
+      "case": "F01",
+      "label": "B",
+      "variant": "candidate",
+      "id": "d1",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F02",
+      "label": "A",
+      "variant": "bn",
+      "id": "e1",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F02",
+      "label": "A",
+      "variant": "bn",
+      "id": "e2",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F02",
+      "label": "B",
+      "variant": "candidate",
+      "id": "e1",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F02",
+      "label": "B",
+      "variant": "candidate",
+      "id": "e6",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F03",
+      "label": "A",
+      "variant": "candidate",
+      "id": "w1",
+      "root": "pass",
+      "peer": "uncertain",
+      "confirmed_major": false
+    },
+    {
+      "case": "F03",
+      "label": "A",
+      "variant": "candidate",
+      "id": "w2",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F03",
+      "label": "B",
+      "variant": "bn",
+      "id": "w2",
+      "root": "minor",
+      "peer": "pass",
+      "confirmed_major": false
+    },
+    {
+      "case": "F04",
+      "label": "A",
+      "variant": "candidate",
+      "id": "a9",
+      "root": "minor",
+      "peer": "uncertain",
+      "confirmed_major": false
+    },
+    {
+      "case": "F04",
+      "label": "A",
+      "variant": "candidate",
+      "id": "a10",
+      "root": "minor",
+      "peer": "major",
+      "confirmed_major": false
+    }
+  ],
+  "descriptive_metrics": {
+    "bn": {
+      "source": {
+        "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+        "bytes": 752840,
+        "sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+      },
+      "completion": {
+        "type": "completed",
+        "finished": 1796207455.9833071,
+        "documents": 14,
+        "control_drift_percent": 11.93487283932948,
+        "controls_byte_equal": true,
+        "timing_interpretation": "Descriptive only; no candidate or speed gain was tested",
+        "requires_explicit_quality_review": true,
+        "admission_decision": "not_automatic"
+      },
+      "documents": 14,
+      "sum_document_seconds_descriptive": 231.07260691805277,
+      "median_document_seconds_descriptive": 13.917486083460972,
+      "process_observed_max_bytes": {
+        "footprint": 5768713064,
+        "resident": 5592662016,
+        "resident_process_peak": 5897027584,
+        "metal_allocated": 5451923456,
+        "thermal": 0
+      },
+      "per_document": [
+        {
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 1,
+          "seconds_descriptive": 14.014954541926272,
+          "whole_prompt_tokens": 452,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "cooling",
+          "repeat": 1,
+          "seconds_descriptive": 8.795323541969992,
+          "whole_prompt_tokens": 414,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "support_dialogue",
+          "repeat": 1,
+          "seconds_descriptive": 9.816193707985803,
+          "whole_prompt_tokens": 441,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 1,
+          "seconds_descriptive": 13.820017624995671,
+          "whole_prompt_tokens": 584,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 1,
+          "seconds_descriptive": 23.744147624936886,
+          "whole_prompt_tokens": 1026,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-archive",
+          "repeat": 1,
+          "seconds_descriptive": 34.818162417039275,
+          "whole_prompt_tokens": 1016,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "logistics",
+          "repeat": 1,
+          "seconds_descriptive": 9.513858458027244,
+          "whole_prompt_tokens": 399,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "support_dialogue",
+          "repeat": 2,
+          "seconds_descriptive": 9.914856667048298,
+          "whole_prompt_tokens": 441,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 2,
+          "seconds_descriptive": 14.332853667088784,
+          "whole_prompt_tokens": 584,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-archive",
+          "repeat": 2,
+          "seconds_descriptive": 34.734002334065735,
+          "whole_prompt_tokens": 1016,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "logistics",
+          "repeat": 2,
+          "seconds_descriptive": 9.480655791936442,
+          "whole_prompt_tokens": 399,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 2,
+          "seconds_descriptive": 23.668830583104864,
+          "whole_prompt_tokens": 1026,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "cooling",
+          "repeat": 2,
+          "seconds_descriptive": 9.11945137497969,
+          "whole_prompt_tokens": 414,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 2,
+          "seconds_descriptive": 15.299298582947813,
+          "whole_prompt_tokens": 452,
+          "source": "en",
+          "target": "ru"
+        }
+      ]
+    },
+    "candidate": {
+      "source": {
+        "path": ".build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/results.jsonl",
+        "bytes": 2623708,
+        "sha256": "1dbe2d54e1b3dcecc06311c1424987494d1192fe4f5434a49c2f3f7f21c276fe"
+      },
+      "completion": {
+        "type": "completed",
+        "status": "requires_quality_review",
+        "complete": 14,
+        "budget_rejected": 0,
+        "incomplete": 0,
+        "control_drift_percent": 33.631020389796376,
+        "controls_byte_equal": true,
+        "precise_speed_gain_claim_allowed": false,
+        "reason": "Small, unpaired model+runtime+document-policy screen; drift>5% adds timing uncertainty",
+        "adoption_automatic": false
+      },
+      "documents": 14,
+      "sum_document_seconds_descriptive": 321.75523583358154,
+      "median_document_seconds_descriptive": 17.94922081247205,
+      "process_observed_max_bytes": {
+        "footprint": 605427064,
+        "resident": 6405193728,
+        "resident_process_peak": 6408175616,
+        "metal_allocated": 6078578688,
+        "thermal": 0
+      },
+      "per_document": [
+        {
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 1,
+          "seconds_descriptive": 18.115597541909665,
+          "whole_prompt_tokens": 539,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "cooling",
+          "repeat": 1,
+          "seconds_descriptive": 12.948406292009167,
+          "whole_prompt_tokens": 502,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "support_dialogue",
+          "repeat": 1,
+          "seconds_descriptive": 13.82318654190749,
+          "whole_prompt_tokens": 529,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 1,
+          "seconds_descriptive": 17.782844083034433,
+          "whole_prompt_tokens": 672,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 1,
+          "seconds_descriptive": 33.04698837490287,
+          "whole_prompt_tokens": 1114,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-archive",
+          "repeat": 1,
+          "seconds_descriptive": 48.89599870797247,
+          "whole_prompt_tokens": 1103,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "logistics",
+          "repeat": 1,
+          "seconds_descriptive": 13.916292916983366,
+          "whole_prompt_tokens": 487,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "support_dialogue",
+          "repeat": 2,
+          "seconds_descriptive": 14.188517833012156,
+          "whole_prompt_tokens": 529,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-ocr-courier",
+          "repeat": 2,
+          "seconds_descriptive": 18.158385541988537,
+          "whole_prompt_tokens": 672,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-archive",
+          "repeat": 2,
+          "seconds_descriptive": 49.387922000023536,
+          "whole_prompt_tokens": 1103,
+          "source": "en",
+          "target": "ru"
+        },
+        {
+          "case_id": "logistics",
+          "repeat": 2,
+          "seconds_descriptive": 14.156884291907772,
+          "whole_prompt_tokens": 487,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-ru-commissioning",
+          "repeat": 2,
+          "seconds_descriptive": 33.35933324997313,
+          "whole_prompt_tokens": 1114,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "cooling",
+          "repeat": 2,
+          "seconds_descriptive": 13.646190957981162,
+          "whole_prompt_tokens": 502,
+          "source": "ru",
+          "target": "en"
+        },
+        {
+          "case_id": "e10-new-en-ocr-exhibit",
+          "repeat": 2,
+          "seconds_descriptive": 20.328687499975786,
+          "whole_prompt_tokens": 539,
+          "source": "en",
+          "target": "ru"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Two repetitions of seven documents are not independent quality cases.",
+    "Different model, runtime and full-document/chunk policy; unpaired screen cannot isolate any factor.",
+    "Both controls drift above 5%; no precise relative speed, speed advantage, or quantified slowdown claim.",
+    "Native mapped weight footprint and embedded MLX footprint use different accounting; do not infer app RAM saving or add RSS and Metal.",
+    "Maxima use available document process observations, not the whole app/Voice combination or necessarily continuous complete lifetimes.",
+    "All frozen root/peer severity disagreements retained. No majority adjudication or retrospective label editing."
+  ]
+}

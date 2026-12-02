@@ -1,0 +1,41 @@
+W model has unused tensor blk.32.attn_norm.weight (size = 16384 bytes) -- ignoring
+W model has unused tensor blk.32.post_attention_norm.weight (size = 16384 bytes) -- ignoring
+W model has unused tensor blk.32.attn_q.weight (size = 18874368 bytes) -- ignoring
+W model has unused tensor blk.32.attn_k.weight (size = 2359296 bytes) -- ignoring
+W model has unused tensor blk.32.attn_v.weight (size = 3440640 bytes) -- ignoring
+W model has unused tensor blk.32.attn_output.weight (size = 9437184 bytes) -- ignoring
+W model has unused tensor blk.32.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+W model has unused tensor blk.32.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+W model has unused tensor blk.32.ffn_gate.weight (size = 28311552 bytes) -- ignoring
+W model has unused tensor blk.32.ffn_down.weight (size = 41287680 bytes) -- ignoring
+W model has unused tensor blk.32.ffn_up.weight (size = 28311552 bytes) -- ignoring
+W model has unused tensor blk.32.nextn.eh_proj.weight (size = 18874368 bytes) -- ignoring
+W model has unused tensor blk.32.nextn.enorm.weight (size = 16384 bytes) -- ignoring
+W model has unused tensor blk.32.nextn.hnorm.weight (size = 16384 bytes) -- ignoring
+W model has unused tensor blk.32.nextn.shared_head_norm.weight (size = 16384 bytes) -- ignoring
+I prepare_tokens: no prompt provided, generating 100 random tokens
+I prepare_tokens: the input prompt is 100 tokens
+I rollback
+I (fill 0x00)
+I run: recurrent rollback checkpoint restored successfully
+I (fill 0x3e)
+I run: recurrent rollback checkpoint restored successfully
+I (fill 0xff)
+I run: recurrent rollback checkpoint restored successfully
+I rollback_bound
+I (fill 0x00)
+I run: rollback bounds hold for ubatches of 1, 2, 9 and 10 tokens
+I (fill 0x3e)
+I run: rollback bounds hold for ubatches of 1, 2, 9 and 10 tokens
+I (fill 0xff)
+I run: rollback bounds hold for ubatches of 1, 2, 9 and 10 tokens
+I replay
+I (fill 0x00)
+I run: multi-seq split replay matched (max diff 0.0238934, nmse 3.56422e-06)
+I run: seq-1-only decode is independent of seq 0 (max diff 0, nmse 0)
+I (fill 0x3e)
+I run: multi-seq split replay matched (max diff 0.0238934, nmse 3.56422e-06)
+I run: seq-1-only decode is independent of seq 0 (max diff 0, nmse 0)
+I (fill 0xff)
+I run: multi-seq split replay matched (max diff 0.0238934, nmse 3.56422e-06)
+I run: seq-1-only decode is independent of seq 0 (max diff 0, nmse 0)

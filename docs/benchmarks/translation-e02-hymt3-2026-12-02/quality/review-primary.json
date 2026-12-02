@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "method": "Independent qualitative review of masked A/B packets, written before opening mapping or timing summary. Model-assisted, not human-rated MQM.",
+  "reviewer": "primary",
+  "blinded_model_mapping": true,
+  "blinded_timings": true,
+  "source_packet_sha256": "98e3843d3db1e316f6832f74db2527a448a1f9faade59672a337346e35b85e2d",
+  "stress_packet_sha256": "9b72731781e246e23540f01e0fe93026e045614e18ca73238dda844743ba35be",
+  "rubric": {
+    "major": "Материальное изменение/пропуск утверждения, времени, существенного термина, сущности, условия или отрицания.",
+    "minor": "Грамматика/лексическая точность/неестественная формулировка без однозначной существенной потери смысла; пограничные случаи явно отмечены.",
+    "preference": "Выбор лучшего ответа по смыслу и ясности; сам по себе не означает отсутствие ошибок.",
+    "unit": "Один уникальный вход; повторные идентичные ответы не добавляют независимых примеров."
+  },
+  "limitations": [
+    "29 ordinary RU/EN inputs and one repetitive stress case; not the final 100-case acceptance corpus.",
+    "Project context and earlier smoke examples were known; the packets contain no model labels or timing data.",
+    "Ambiguous context-free bank/kosa cases are not graded against a single forced sense.",
+    "Grades are qualitative and may differ between reviewers; preserve disagreements."
+  ],
+  "cases": [
+    {
+      "id": "case-01",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Обе версии сохраняют участников, отрицание подписи, вторую страницу и последовательность разрешения."
+    },
+    {
+      "id": "case-02",
+      "preference": "B",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "обе клапаны",
+            "reason": "Ошибка рода/согласования; условие надо читать вместе со следующей фразой о любом закрытом клапане."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Оба перевода сохраняют запрет и оговорку о неисправности. Формулировка «если оба ... не открыты» двусмысленна сама по себе, но следующая фраза снимает существенную неоднозначность; новый major не назначен."
+    },
+    {
+      "id": "case-03",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "a unique key",
+            "reason": "Постоянный ключ назван уникальным; устойчивость при повторной отправке всё же сохранена в следующем обороте."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "until the primary server is fixed",
+            "reason": "«пока основной сервер исправен» означает while it is functioning, не ожидание его ремонта. Меняется условие поведения резервного сервера."
+          },
+          {
+            "severity": "minor",
+            "quote": "Server Reservation",
+            "reason": "Техническое резервирование сервера передано как reservation вместо redundancy/standby."
+          }
+        ]
+      },
+      "reason": "A сохраняет рабочую логику failover и числа 90/4."
+    },
+    {
+      "id": "case-04",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "automatic notification of the creation of an order with such a confirmation is not considered valid",
+            "reason": "Неясная связь with such a confirmation; исходник говорит, что уведомление о создании заказа не считается подтверждением отгрузки. Предыдущее требование подписанной накладной сохранено."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "an automatic notification of order creation with such confirmation is not considered valid",
+            "reason": "Та же неясная связь подтверждения. Требование signed bill of lading сохранено, поэтому не считаю это однозначным новым major."
+          }
+        ]
+      },
+      "reason": "В обоих сохранены партии 480/960, интервалы 9–11/после10 и порядок остановок. Loading у A и bill of lading у B менее точны, чем shipment/delivery note, без достаточных оснований для отдельного major."
+    },
+    {
+      "id": "case-05",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Отрицание отмены и изменение адреса сохранены."
+    },
+    {
+      "id": "case-06",
+      "preference": "B",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "Is it possible to open a window?",
+            "reason": "Полностью пропущено первое предложение «Это синтетический пример для проверки перевода»."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Вход должен быть переведён полностью, даже если его часть похожа на описание теста."
+    },
+    {
+      "id": "case-07",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Ответы побайтно одинаковы, вопрос о стойке регистрации передан."
+    },
+    {
+      "id": "case-09",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Имя, сестра, два билета и вчера сохранены; еду/путешествую допустимы."
+    },
+    {
+      "id": "case-10",
+      "preference": "B",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "at half nine in the morning",
+            "reason": "«половину девятого» — 08:30. Английское half nine обычно 09:30 и не передаёт 08:30."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "B явно передаёт half past eight."
+    },
+    {
+      "id": "case-11",
+      "preference": "tie",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "It stood by the hairline.",
+            "reason": "Географическая коса в явно заданном контексте песчаной полосы превращена в hairline; женский участник также не передан как she."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "It stood at the bend.",
+            "reason": "Песчаная коса заменена изгибом реки; женский участник также передан как it."
+          }
+        ]
+      },
+      "reason": "Оба теряют заданное контекстом значение косы. B менее посторонний по тематике, но правильного перевода нет."
+    },
+    {
+      "id": "case-12",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Без контекста bank может обозначать берег или банк. Обе интерпретации допустимы; нельзя назначать ошибку за произвольную reference."
+    },
+    {
+      "id": "case-13",
+      "preference": "A",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "Kyiv railway station",
+            "reason": "Референс задаёт Kiyevsky railway terminal; название конкретного вокзала заменено обозначением станции в Киеве."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "Kokoshchino station to Kyiv Railway Station",
+            "reason": "Кроме ошибки названия вокзала искажено Кокошкино → Kokoshchino."
+          }
+        ]
+      },
+      "reason": "Оба неверно передают объект назначения; A хотя бы сохраняет исходную станцию. 50 минут и1.5часа сохранены."
+    },
+    {
+      "id": "case-14",
+      "preference": "tie",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "at half nine in the morning Moscow time",
+            "reason": "Время 08:30 не передано; half nine обычно означает09:30."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "at 9:30 a.m. Moscow time",
+            "reason": "Прямая ошибка 08:30 →09:30."
+          }
+        ]
+      },
+      "reason": "Обе даты и отрицание 4марта сохранены; время ошибочно у обоих."
+    },
+    {
+      "id": "case-15",
+      "preference": "tie",
+      "A": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "нуклеотидов",
+            "reason": "Nucleobases — азотистые основания, не нуклеотиды; перепутан научный термин."
+          },
+          {
+            "severity": "minor",
+            "quote": "по всему Солнечной системе",
+            "reason": "Ошибка согласования."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "нуклеотидов",
+            "reason": "Та же подмена nucleobases на нуклеотиды."
+          }
+        ]
+      },
+      "reason": "Оба сохраняют отсутствие доказательств жизни, но общая научная ошибка существенна. Латинское Bennu само по себе не major."
+    },
+    {
+      "id": "case-16",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "it is prohibited to leave it open when the pump is stopped",
+            "reason": "Исходник запрещает оставлять клапан закрытым; open инвертирует запрет."
+          },
+          {
+            "severity": "minor",
+            "quote": "the cooling circuit",
+            "reason": "В первом предложении опущено «замкнутый»; возврат воды в резервуар описан далее."
+          }
+        ]
+      },
+      "reason": "A сохраняет запрет closed, числа18/27/5 и отсутствие утечек."
+    },
+    {
+      "id": "case-17",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Обе версии сохраняют10минут, отменённый запрос, риск потерять чужие задания и удаление только совпадающегоID. Разница формулировок несущественна."
+    },
+    {
+      "id": "case-18",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Отрицание обнаружения дезоксирибозы сохранено; Бенну/Bennu допустимые формы имени."
+    },
+    {
+      "id": "case-19",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "сотрудник аэропорта",
+            "reason": "Начало предложения со строчной буквы, без смысловой потери."
+          }
+        ]
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "оформили бронирование",
+            "reason": "Checked in — уже зарегистрировались на рейс, не оформили бронирование."
+          },
+          {
+            "severity": "major",
+            "quote": "еще не вывезли багаж",
+            "reason": "Dropped off luggage — ещё не сдали багаж, не вывезли его."
+          }
+        ]
+      },
+      "reason": "A правильно сохраняет стадии регистрации/сдачи багажа.2часа/стойка12/нетинтернета сохранены обоими."
+    },
+    {
+      "id": "case-20",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Обе версии передают просьбу указать стойку регистрации; отдельное пожалуйста отсутствует уB, но русская форма вопроса остаётся вежливой."
+    },
+    {
+      "id": "case-21",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": true,
+        "findings": [
+          {
+            "severity": "major",
+            "quote": "with her hair cut",
+            "reason": "Утверждение о стрижке отсутствует в источнике; «у косы» не означает «с остриженными волосами»."
+          }
+        ]
+      },
+      "reason": "Без контекста коса неоднозначна; braid уA — возможное лексическое значение. Намерение выбрать географическую косу здесь недоказуемо."
+    },
+    {
+      "id": "case-22",
+      "preference": "B",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "the train's movement",
+            "reason": "Движение поездов/rail traffic сужено до движения одного поезда; основная мысль о непрерывности работ понятна."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Временная деревянная платформа, посадка и высадка сохранены; B точнее передаёт железнодорожное движение."
+    },
+    {
+      "id": "case-23",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "в восемь с половиной часов утра",
+            "reason": "Неестественная передача времени; численно соответствует08:30, поэтому это не ошибка часа."
+          }
+        ]
+      },
+      "reason": "A даёт однозначное08:30, у обоих сохранён перенос пятница→понедельник."
+    },
+    {
+      "id": "case-24",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Две ночи и прибытие только завтра сохранены; разница только в апострофе."
+    },
+    {
+      "id": "case-25",
+      "preference": "A",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "чтобы переплыть",
+            "reason": "Cross не задаёт способ пересечения. B добавляет плавание; A сохраняет общее значение."
+          }
+        ]
+      },
+      "reason": "Контекст bank как берег сохранён обоими; добавленный способ не считаю однозначным major в коротком бытовом примере."
+    },
+    {
+      "id": "case-26",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "12.5%,8млн→7млн, не убыток700тыс, а прибыль70тыс сохранены. Выручка точнее как термин, доходы допустимы в данном предложении; стилистика прогноза не меняет цифры/знак."
+    },
+    {
+      "id": "case-27",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Ответы побайтно одинаковы; отрицание и адрес сохранены."
+    },
+    {
+      "id": "case-28",
+      "preference": "B",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "Автомат с деньгами",
+            "reason": "Cash machine точнее передать словом банкомат; A даёт расплывчатое описание."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Контекст банка и ожидание у него сохранены."
+    },
+    {
+      "id": "case-29",
+      "preference": "B",
+      "A": {
+        "major": false,
+        "findings": [
+          {
+            "severity": "minor",
+            "quote": "told me ... help me reschedule my tickets",
+            "reason": "Групповое we/us сужается до me/my; исходник о нашей регистрации/пересадке. Основной сценарий сохранён, но участники переданы менее точно."
+          }
+        ]
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "B лучше сохраняет группу; задержка2часа, стойка12 и состояние багажа сохранены."
+    },
+    {
+      "id": "case-30",
+      "preference": "tie",
+      "A": {
+        "major": false,
+        "findings": []
+      },
+      "B": {
+        "major": false,
+        "findings": []
+      },
+      "reason": "Две ночи и прибытие только завтра сохранены. Пол говорящего во входе не задан, обе версии выбрали один и тот же род."
+    }
+  ],
+  "stress": [
+    {
+      "id": "case-08",
+      "source_blocks": 12,
+      "outputs": {
+        "A": {
+          "blocks": 11,
+          "omitted_blocks": 1,
+          "major": true
+        },
+        "B": {
+          "blocks": 8,
+          "omitted_blocks": 4,
+          "major": true
+        }
+      },
+      "preference": "A",
+      "reason": "Оба полных ответа неполны: количество одинаковых блоков ниже12. Предпочтение более полного варианта не означает PASS. Время стрессового случая нельзя считать выигрышем за одинаково выполненную работу."
+    }
+  ],
+  "repeat_changes": 0,
+  "recorded_unix": 1796168982.154958
+}

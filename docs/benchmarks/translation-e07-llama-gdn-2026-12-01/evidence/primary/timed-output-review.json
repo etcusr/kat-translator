@@ -1,0 +1,6 @@
+{
+  "corpus": "known corpus; separate from new functional cases",
+  "changed": [],
+  "requires_review": false,
+  "note": "Full raw outputs preserved. Repeats are not independent translation-quality examples."
+}

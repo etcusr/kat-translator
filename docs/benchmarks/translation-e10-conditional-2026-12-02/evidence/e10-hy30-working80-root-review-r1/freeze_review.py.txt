@@ -1,0 +1,70 @@
+from pathlib import Path
+import json, hashlib
+from datetime import datetime, timezone
+w=Path(__file__).resolve().parent.parent
+out=Path(__file__).resolve().parent
+packet=w/'e10-hy30-finalist-working80-blind-r2'
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+manifest=packet/'packet-manifest.json'
+assert sha(manifest)=='b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a'
+m=json.loads(manifest.read_text())
+for item in m['public_files']:
+ p=packet/item['path']; assert sha(p)==item['sha256'] and p.stat().st_size==item['bytes']
+notes=json.loads((out/'annotations-draft.json').read_text())
+cases=[]
+linguistic={('K028','B'),('F004','A'),('N022','A'),('N022','B')}
+for name in ['known29.json','fresh_screen8.json','new_working43.json','supplemental_warm.json']:
+ for c in json.loads((packet/name).read_text())['cases']:
+  n=notes[c['id']]; assessments=[]
+  assert hashlib.sha256(c['source'].encode()).hexdigest()==c['source_text_sha256']
+  assert set(n)=={'*'} or set(n)=={a['label'] for a in c['answers']}
+  for a in c['answers']:
+   assert hashlib.sha256(a['text'].encode()).hexdigest()==a['text_sha256']
+   v=n.get(a['label'],n.get('*'))
+   assert v[0] in ('pass','minor','major','critical') and isinstance(v[1],bool) and len(v[2])>30
+   if len(v)>3: assert v[3] in a['text'], (c['id'],a['label'],'quote missing')
+   semantic='pass' if (c['id'],a['label']) in linguistic else v[0]
+   assessments.append({'label':a['label'],'text':a['text'],'text_sha256':a['text_sha256'],'overall_severity':v[0],'semantic_severity':semantic,'linguistic_severity':'minor' if (c['id'],a['label']) in linguistic else 'none','uncertain':v[1],'rationale_ru':v[2],'evidence_quote':v[3] if len(v)>3 else None})
+  ranks={'pass':0,'minor':1,'major':2,'critical':3}
+  cert=[a for a in assessments if not a['uncertain']]
+  unique_ranks={ranks[a['semantic_severity']] for a in assessments}
+  outcome='tie_same_complete_answer' if len(assessments)==1 else 'tie_no_confirmed_substantive_difference'
+  preferred=[]
+  if len(unique_ranks)>1 and len(cert)==len(assessments):
+   best=min(ranks[a['semantic_severity']] for a in assessments)
+   preferred=[a['label'] for a in assessments if ranks[a['semantic_severity']]==best];outcome='semantic_preference'
+  elif len(unique_ranks)>1:
+   outcome='uncertain_minor_tradeoff';preferred=[]
+  cases.append({'id':c['id'],'cohort':name.removesuffix('.json') if hasattr(name,'removesuffix') else name[:-5],'source_language':c['source_language'],'target_language':c['target_language'],'source':c['source'],'source_text_sha256':c['source_text_sha256'],'frozen_criteria':c['criteria'],'counted_in_ordinary':not c['id'].startswith('W'),'assessments':assessments,'outcome':outcome,'preferred_labels':preferred})
+assert {c['id'] for c in cases}==set(notes) and len(cases)==82
+assert sum(c['counted_in_ordinary'] for c in cases)==80
+draft=w/'pause-checkpoint-2026-12-02-r1/root-hy30-working80-review-draft.md'
+reconciliation={
+ 'draft_sha256':sha(draft),'draft_status':'reconstruction_not_original_freeze','verified_against_all_public_full_sources_and_answers':True,'previous69_all_rechecked':True,'newly_completed':['N033-N043','W001-W002'],
+ 'material_reconciliations':[
+  'All prior confirmed major findings K018 A and F002 B agree with direct rereading; all remaining old69 receive exact answer hashes now.',
+  'K020 B retained as uncertain minor proper-name narrowing, not a confirmed geographic major.',
+  'K025 A retains power/network ambiguity and within4 shift; no new confirmed major. Reinitialization vs reload is a secondary minor wording issue.',
+  'K022-K024: title plus two substantive paragraphs are all fully read; old note calls these3 paragraphs.',
+  'F004 A and N022 A/B have linguistic minor only, semantic pass; K028 B same separation. No quality gain claimed from grammar.',
+  'N003 until/by remains unresolved source ambiguity; N017 B uncertainty retained without asserting cause was resolved.',
+  'N026 original report signed by Mei is distinguished from copy requested for Mei; no claim that copy was signed or returned.',
+  'N033-N043 and bothwarm fully read afresh; N039 B terminology and N041 A code-decimal regression newly assessed.'
+ ]}
+review={'schema':'kat.blind-semantic-review.v1','status':'FROZEN','reviewer':'primary_resume_full_reread','created_utc':datetime.now(timezone.utc).isoformat(),'phase':'working80','packet_manifest_sha256':sha(manifest),'prior_exposure':'Prior project sources and screen outcomes known through supplied history; all80 sources exposed historically; entire current public packet reread before consulting reconstructed69 notes. No working80 mapping/audit/key/raw/timing or new20 opened. Primary is not absolutely blind to historical screen.','method':'Full reading of all82sources and every exact unique public answer; critical/major/minor/pass separated from linguistic-only minor and uncertainty; no model guesses. Repetitions and2warm not independent measured quality cases. Model-assisted review, not expert certification.','coverage':{'measured_cases':80,'warm_cases':2,'unique_public_answers':sum(len(c['assessments']) for c in cases),'complete_sources_and_answers_read':True},'reconciliation':reconciliation,'cases':cases}
+review_path=out/'review.json'
+with review_path.open('x') as f: json.dump(review,f,ensure_ascii=False,indent=2);f.write('\n')
+summary=['# Полный основной маскированный разбор working80','', '80 measured + 2 warm; все публичные ответы прочитаны полностью. Mapping/timing закрыты. Warm отдельно.','', '## Сверка перенесённого черновика','']+['- '+v for v in reconciliation['material_reconciliations']]+['','## Полные оценки','']
+for c in cases:
+ summary += ['### '+c['id']+' '+c['source_language']+'→'+c['target_language'],'']
+ for a in c['assessments']:
+  summary+=['- '+a['label']+' — semantic '+a['semantic_severity']+', linguistic '+a['linguistic_severity']+(', uncertain' if a['uncertain'] else '')+': '+a['rationale_ru']+' SHA '+a['text_sha256']]
+ summary+=['']
+notes_path=out/'REVIEW.ru.md'
+with notes_path.open('x') as f:f.write('\n'.join(summary)+'\n')
+files=[]
+for p in [review_path,notes_path,out/'annotations-draft.json',Path(__file__)]:
+ files.append({'path':p.name,'sha256':sha(p),'bytes':p.stat().st_size})
+freeze={'schema':'kat.review-freeze.v1','created_utc':datetime.now(timezone.utc).isoformat(),'status':'FROZEN_BEFORE_PRIVATE_DISCLOSURE','files':files,'packet_manifest_sha256':sha(manifest),'public_input_files':m['public_files'],'coverage':review['coverage'],'no_private_mapping_raw_timings_or_heldout_read':True,'other_reviewer_results_read':False,'original_reconstructed_draft_sha256':sha(draft),'inference_performed':False}
+with (out/'freeze.json').open('x') as f:json.dump(freeze,f,ensure_ascii=False,indent=2);f.write('\n')
+print(json.dumps({'freeze_sha256':sha(out/'freeze.json'),'review_sha256':sha(review_path),'coverage':review['coverage']},ensure_ascii=False))

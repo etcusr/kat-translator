@@ -1,0 +1,41 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "scripts/research/mac-index-runtime/e06_app_confirmation.py",
+      "template",
+      "--output",
+      "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/template.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+      "freeze",
+      "--template",
+      "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/template.json",
+      "--host-root",
+      "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1",
+      "--opus-framework",
+      "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework",
+      "--output",
+      "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/freeze-r1.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+      "prepare",
+      "--freeze",
+      "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/freeze-r1.json"
+    ],
+    "exit": 0
+  }
+]

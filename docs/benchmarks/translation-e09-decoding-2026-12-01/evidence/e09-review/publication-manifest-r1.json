@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "created_unix": 1796202411.5793412,
+  "status": "FROZEN_REVIEW_AND_SOURCE_PREPARATION",
+  "scope": "E09 arithmetic/coverage/source analysis plus isolated scalar bridge and timing source preparation. No semantic severity decision is assigned by these numerical audits.",
+  "independence": "Independent means a separate recomputation from raw; reviewer also authored portions of the harness. It is not a blind independent linguistic review.",
+  "runtime_or_model_rehashed_for_manifest": false,
+  "raw_source_pins_location": "e09-review/audit-summary-r1.json raw_sources; copied from independently verified per-phase auditors",
+  "files": [
+    {
+      "path": "e09-review/audit-summary-r1.json",
+      "bytes": 187829,
+      "sha256": "cd0210559d11d79f98bdd062639b3db6f08dfb9b3bcbf28d59583c1db32f34b0"
+    },
+    {
+      "path": "e09-review/audit-summary-r1.md",
+      "bytes": 2359,
+      "sha256": "72783ecaf967c286f0de41d9a387254788a2a7dae5d864579217a31563854dcf"
+    },
+    {
+      "path": "e09-review/audit-summary-r1.ru.md",
+      "bytes": 2695,
+      "sha256": "47c35fc275f6fc47cf2b099e25c4ced6e4d89e4b0577a8328719a34db736088f"
+    },
+    {
+      "path": "e09-review/audit_e09.py",
+      "bytes": 28168,
+      "sha256": "e2b1713c9f1c14d45c194c00d4ae1ac61fc8e8a2bb9574a3353cf4905319aec8"
+    },
+    {
+      "path": "e09-review/confirmation-output-coverage-r1.json",
+      "bytes": 469841,
+      "sha256": "baab01e70a1de6b9d74ff696723608768d9e2e3b186e1020c0d65983794031d8"
+    },
+    {
+      "path": "e09-review/confirmation-r1-independent.json",
+      "bytes": 110414,
+      "sha256": "720ac3da5b39bb2089e02526ea6c24b90e69170ae23c939142f6157efa75b25b"
+    },
+    {
+      "path": "e09-review/coverage-summary-r1.ru.md",
+      "bytes": 3545,
+      "sha256": "3043f479ca96e336aaa1f6dc15856af9232a464661ff487298d9b417c479ab0e"
+    },
+    {
+      "path": "e09-review/coverage_addendum.py",
+      "bytes": 11964,
+      "sha256": "fae41fd7e6ca234e399c2aaaafdefbac31d38e3120a6d22db47a877d6e5adb35"
+    },
+    {
+      "path": "e09-review/scalar-production-bridge-plan.ru.md",
+      "bytes": 9980,
+      "sha256": "fdbe00c9154221efb40afdb8420d3d50384410d1542de1f495ecea7152d6df78"
+    },
+    {
+      "path": "e09-review/scalar-production-bridge-source.json",
+      "bytes": 3072,
+      "sha256": "b5c25221664d95f2303af0e432d52c7796e0b703e5d3d95b9a33427bf5d8d02d"
+    },
+    {
+      "path": "e09-review/screen-r1-independent.json",
+      "bytes": 127699,
+      "sha256": "34203494e62df436dca8f4547c6149dc94aa25b3991dad09c1c5b0ffd4f85d0e"
+    },
+    {
+      "path": "e09-review/screen-working-output-coverage-r1.json",
+      "bytes": 757767,
+      "sha256": "9ecb1e12c001c83806253f76bb5bebbc40c5e33d140137f33e9817548d65b969"
+    },
+    {
+      "path": "e09-review/source-preparation-r1.json",
+      "bytes": 1990,
+      "sha256": "6b93dbbb9c8dcb893dad3b6790944dbedaad5a26c003da86bd6b43685aba19ec"
+    },
+    {
+      "path": "e09-review/working-r1-independent.json",
+      "bytes": 91727,
+      "sha256": "452be03fb773d84442057039a2e4a6c6a82b04793e4853ffac03112406addc6c"
+    },
+    {
+      "path": "e09-review/working-review-manifest-r1.json",
+      "bytes": 1716,
+      "sha256": "fff7d0acb12753eec768127b8f4dcbd2ac29a5108a38e9ae2c737f39f6d0a697"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/README.ru.md",
+      "bytes": 11206,
+      "sha256": "a926fa14ed3bdf03976f11d644133eb23f639d978cdb59a344ca31b1801a23a6"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/SERIES.ru.md",
+      "bytes": 5308,
+      "sha256": "89bd851df57a8e143dfe73c9504d12c34c15bae630192b6b8619ba8841afc531"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/admission-template.json",
+      "bytes": 693,
+      "sha256": "2363063bad8ac46a1329adc848ddf7aed3d4ff5c446ae6365a3626d1748a3d58"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/manifest-r2.json",
+      "bytes": 4668,
+      "sha256": "c6013e2f2cafa1b778e05f392f0604f758d8007ac94d1fc215f20cd29162b3f2"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/model-root-binding-r2.patch",
+      "bytes": 8137,
+      "sha256": "02463d191bb43b5c697b6c7752fade03b8ac4537a0e2ecd8440c5f6bad5d2802"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/inputs-r1/baseline_opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/inputs-r1/candidate_scalar_ruen_opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/inputs-r1/cases.json",
+      "bytes": 47635,
+      "sha256": "d8b502a3bbaf32de0d3d4bc756fdbdac9156a9b2297c39468310049c72348473"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/inputs-r1/prepared.json",
+      "bytes": 10515,
+      "sha256": "c998d9c353ac635c8f48df2f7abc64dabc28a5e07ef611ff26140f9076e2ded9"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/inputs-r1/references.json",
+      "bytes": 160085,
+      "sha256": "6b1b65cb126a0eddd9492780336fe04f7aa116860121572f733bc8cfb5f9b412"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/README.ru.md",
+      "bytes": 8608,
+      "sha256": "2754749cbcbb556b313bc5ce2a538d2445aaca7f92819479cf89c57d5fc2fc79"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/admission-template.json",
+      "bytes": 693,
+      "sha256": "2363063bad8ac46a1329adc848ddf7aed3d4ff5c446ae6365a3626d1748a3d58"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/scalar_bench.py",
+      "bytes": 8647,
+      "sha256": "64388024862a912c1d338a1e9e9922df1dae31f6e07824e7150dcd880ea0b7ff"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/scalar_bridge.py",
+      "bytes": 31571,
+      "sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/preparation/source-checks-r1.json",
+      "bytes": 2536,
+      "sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/revisions/r1-before-model-root-binding/snapshot-manifest.json",
+      "bytes": 3864,
+      "sha256": "72286cc20b3efdd0fe779aaf8e61a610b45bfe83c706c76823f202ff6bc2be46"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/scalar_bench.py",
+      "bytes": 8688,
+      "sha256": "d932eae77499518da0f42ace86578980e291772f2f4b69b128d5bd2e7b99bc8c"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/scalar_bridge.py",
+      "bytes": 35442,
+      "sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/source-checks-r1.json",
+      "bytes": 2536,
+      "sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12"
+    },
+    {
+      "path": "e09-scalar-bridge-prep/source-checks-r2.json",
+      "bytes": 1611,
+      "sha256": "ab46c449406c3f8814c13b30e83188ef6f1ff44da3db3ce740e1bfd968cfc989"
+    }
+  ]
+}

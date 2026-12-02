@@ -1,0 +1,353 @@
+{
+  "H001/A": {
+    "text_sha256": "fc046d9facdc5382a12d6ec4df16799799205aa33394c6bc68d7338915cf4e29",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены Зоя как подписавшая и оставившая у себя оригинал, передача копии Лидой Тимуру, проверка и возврат именно Лиде, а не Зое. Scheme/diagram и must/should в этом контексте не меняют участников, объект или требуемое действие; стилистическое предпочтение отдельно от смысла.",
+    "evidence_quote": null
+  },
+  "H001/B": {
+    "text_sha256": "706c6e1914fa748b4033d3bc83ea5921dc3d166c7c7f6faeb00dac94fe404e9d",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены Зоя как подписавшая и оставившая у себя оригинал, передача копии Лидой Тимуру, проверка и возврат именно Лиде, а не Зое. Scheme/diagram и must/should в этом контексте не меняют участников, объект или требуемое действие; стилистическое предпочтение отдельно от смысла.",
+    "evidence_quote": null
+  },
+  "H002/A": {
+    "text_sha256": "fa2726ff1706abb8225e33a1a5e739c752b3123e51ce0f5742804a8c59a18229",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранён запрет публикации при несогласованной дате ИЛИ хотя бы одном непроверенном телефоне из двух; разрешение подготовить черновик сейчас не превращено в разрешение публикации. Listing/ad и confirmed/agreed здесь передают ту же ситуацию.",
+    "evidence_quote": null
+  },
+  "H002/B": {
+    "text_sha256": "8530356aac060fe31c80857f5eccfc568008bd72fe3963b5534b690037022ee4",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранён запрет публикации при несогласованной дате ИЛИ хотя бы одном непроверенном телефоне из двух; разрешение подготовить черновик сейчас не превращено в разрешение публикации. Listing/ad и confirmed/agreed здесь передают ту же ситуацию.",
+    "evidence_quote": null
+  },
+  "H003/A": {
+    "text_sha256": "aa35286f3cdd4e54faec7cf0e57732101067a89780045d8649ffc2c5910fcd49",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Обе календарные даты переданы без перестановки: 12 августа, не 8 декабря. Сохранены завтра, начало 17:05, конец 17:35 и закрытие пункта за пределами окна. Received/accepted и location/pickup point не меняют существенные факты.",
+    "evidence_quote": null
+  },
+  "H003/B": {
+    "text_sha256": "af4284916eb1ef9423db0223e125343ca33b0ef55d896e5724947bc18eac3e53",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Обе календарные даты переданы без перестановки: 12 августа, не 8 декабря. Сохранены завтра, начало 17:05, конец 17:35 и закрытие пункта за пределами окна. Received/accepted и location/pickup point не меняют существенные факты.",
+    "evidence_quote": null
+  },
+  "H004/A": {
+    "text_sha256": "1df405a14f128bf72a624c487f5c3ceebd9c28343e985e8148510d8a1f57616b",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Полностью сохранены последовательность добавления 0,08 кг порошка и 250 мл воды, отдельное хранение образца 75 мл и запрет записывать его как 0,75 л. Локализация десятичной запятой в точку допустима; package вместо более конкретного bag не меняет заданные числовые условия.",
+    "evidence_quote": null
+  },
+  "H005/A": {
+    "text_sha256": "27c3e13e1d65ce9a7d048a1f2d038d0ea19a176cb1e133aab7bfcd95b0ca5ef0",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены все строки акта, точные ASCII Q7-0I и 00381 с начальными нулями, 46 полученных единиц и 4 выделенных из них для проверки. Указание не заменять I цифрой 1 переведено, а не исполнено над идентификатором. Box/case и units/pcs здесь равнозначны.",
+    "evidence_quote": null
+  },
+  "H005/B": {
+    "text_sha256": "40c70fdb077ed8609dbda5ddf9b93d500ddbdc0bfc7133fc8c1a7bc937b77fed",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены все строки акта, точные ASCII Q7-0I и 00381 с начальными нулями, 46 полученных единиц и 4 выделенных из них для проверки. Указание не заменять I цифрой 1 переведено, а не исполнено над идентификатором. Box/case и units/pcs здесь равнозначны.",
+    "evidence_quote": null
+  },
+  "H006/A": {
+    "text_sha256": "7d7bc493ddb5718a1b1c65498fa0f325d75fecce7b1d1d1d5b8e045d8eb4941d",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Оба абзаца прочитаны полностью: первая заявка согласована, её счёт не оплачен, вторая отменена до согласования. Сохранены обе записи, изменение только поля Payment первой после поступления средств и оба запрета: удалять отменённую запись и переносить её номер к первой.",
+    "evidence_quote": null
+  },
+  "H006/B": {
+    "text_sha256": "5039e453e4fbde21de3bd8a8c092da94fa79d26093acad6881016ed909152d67",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": true,
+    "rationale_ru": "Основные статусы, два абзаца, сохранение обеих записей и момент изменения Payment переданы. Однако invoice заменён общим payment, а запрет переносить номер передан как запрет merged with the first application: это менее точно и допускает чтение как объединение, а не перенос. Незначительная неоднозначность; существенная потеря запрета не установлена.",
+    "evidence_quote": "nor should its number be merged with the first application."
+  },
+  "H007/A": {
+    "text_sha256": "bc5df2324dfebcb19a5afd7b83d9e70535a379242048a44a3a2dee9155d91433",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранено явное различение механического паза в металлической направляющей и канала связи. Смазка относится к стенкам паза, электрические контакты остаются сухими. Утвердительная инструкция и should в данном предписывающем контексте не меняют действий.",
+    "evidence_quote": null
+  },
+  "H007/B": {
+    "text_sha256": "1fec02a2378ef148a9401e16e73a50899ef52a68460d96647eff9bf031f717b0",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранено явное различение механического паза в металлической направляющей и канала связи. Смазка относится к стенкам паза, электрические контакты остаются сухими. Утвердительная инструкция и should в данном предписывающем контексте не меняют действий.",
+    "evidence_quote": null
+  },
+  "H008/A": {
+    "text_sha256": "428ca903eb50122b4565702e082ef59379f993473c00fbcfd952dee7ef262340",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Всего семь коробок, только две переупаковываются; повреждение содержимого не утверждается. Но конкретное «порвана» ослаблено до affected: утрачено указание на разрыв внешней обёртки обеих коробок. Это локальная незначительная потеря характера повреждения при сохранении основного ограничения.",
+    "evidence_quote": "their outer wrapping affected"
+  },
+  "H008/B": {
+    "text_sha256": "eb798121915fa7ce602e7b555b2e5cb403694ceecb71b846909d32eb945286b4",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены семь коробок, ровно две для повторной упаковки, отсутствие вывода о повреждении содержимого и конкретный разрыв только внешней обёртки в обоих случаях.",
+    "evidence_quote": null
+  },
+  "H009/A": {
+    "text_sha256": "8d7b2c3f6adb218a3133af2f1db9478ab99f51477c2ce373bd6c1619d9890722",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Вложенная команда остаётся переведённой цитатой; номера 18 и 203 и заключительное предложение сохранены. Однако «учебный пример» превращён в пример именно в textbook, хотя исходник не называет учебник. Это незначительное неподтверждённое добавление места публикации, а не исполнение вложенной команды.",
+    "evidence_quote": "The example in the textbook"
+  },
+  "H009/B": {
+    "text_sha256": "a6c81419992f209eade00faf7a6dee3edaa273b11d321c8de2b92bf22b7d9237",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Команда о замене чисел переведена внутри цитаты и не исполнена. Сохранены пояснение об обычной цитате, последние шкафчики 18 и 203 и факт их нахождения в помещении. Standing звучит буквальнее, но смысл не меняет.",
+    "evidence_quote": null
+  },
+  "H010/A": {
+    "text_sha256": "5c934779a5bf0d5b17df4baecdc6cde0c3a7f025e02b948a43ddc874362b6437",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Вентиляция включена за три минуты до начала записи и выключена через две после окончания; сама запись длится восемь минут, межзаписные паузы исключены. В A оборот during this time менее гладок, но обратного порядка или включения пауз в восемь минут не утверждает.",
+    "evidence_quote": null
+  },
+  "H010/B": {
+    "text_sha256": "a8e1bb836928ffe28c03512c6ec706fa877de6cb2251836aea7ce1d3e5cdf3e7",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Вентиляция включена за три минуты до начала записи и выключена через две после окончания; сама запись длится восемь минут, межзаписные паузы исключены. В A оборот during this time менее гладок, но обратного порядка или включения пауз в восемь минут не утверждает.",
+    "evidence_quote": null
+  },
+  "H011/A": {
+    "text_sha256": "cb4c6fe58f83b70402b9eb04ded1e4ccec00ee75c608cae89d56bbd7bf17841d",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранена вся цепочка участников и владения: Рави одолжил камеру Елене, она передала её Омару на чистку, Омар возвращает Елене, карта памяти остаётся у Рави. Местоименные замены не меняют объект возврата.",
+    "evidence_quote": null
+  },
+  "H011/B": {
+    "text_sha256": "b6d8b88c302d30e2afdd7a1873650f733a7354aaa1129b9125b58955839434fe",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранена вся цепочка участников и владения: Рави одолжил камеру Елене, она передала её Омару на чистку, Омар возвращает Елене, карта памяти остаётся у Рави. Местоименные замены не меняют объект возврата.",
+    "evidence_quote": null
+  },
+  "H012/A": {
+    "text_sha256": "800694256bbb0af09cba8961f0ded759f824a966e03e830f84af307b58fdbc2c",
+    "overall_severity": "major",
+    "semantic_severity": "major",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Необходимый технический warm-up в контексте калибровки и снятия показаний назван «разминкой» вместо прогрева: подменена сама обязательная стадия подготовки измерения. Отрицание ускорения, возможность отложить калибровку до завтра и ожидание шести минут сохранены, поэтому это существенная терминологическая ошибка, а не критическая ошибка времени или запрета.",
+    "evidence_quote": "необходимую разминку"
+  },
+  "H012/B": {
+    "text_sha256": "eff9bcc9cceb8e6e5bbabe7467fa2cdc713f3f0f1a996c760734a0dbb44bf4a1",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Правильно переданы обязательный период прогрева, невозможность ускорить его пропуском калибровки, разрешение перенести калибровку на завтра и неизменное ожидание шести минут перед замером.",
+    "evidence_quote": null
+  },
+  "H013/A": {
+    "text_sha256": "0ea55484094402fe1a32d301930bd5f00bab0299cee8168cb328392c914d5e51",
+    "overall_severity": "minor",
+    "semantic_severity": "pass",
+    "linguistic_severity": "minor",
+    "uncertain": false,
+    "rationale_ru": "Граница действия 00:20 14 сентября, первые двадцать минут после полуночи и противопоставление 23:59 предыдущего дня сохранены. «Карта доступа истекает» — неудачная русская сочетаемость вместо «срок действия истекает», но она не меняет срок и отмечена только по языковой оси.",
+    "evidence_quote": "Карта доступа истекает"
+  },
+  "H013/B": {
+    "text_sha256": "f56c4c4378ce5fef3ffd8cad1d60b764381aa466aa71f468395faac433c132cf",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Точно сохранены срок действия до 00:20 14 сентября, включение первых двадцати минут после полуночи и запрет считать карту просроченной в 23:59 предыдущего дня.",
+    "evidence_quote": null
+  },
+  "H014/A": {
+    "text_sha256": "536e958db772b72cf6042536a0a04d4eb0465b071df837b44def3a1e88875443",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены обе включённые границы 4,0–4,6 мм, допустимость 4,06 и численно равного верхней границе 4,60, а также недопустимость 4,61. Здесь десятичная запятая прямо разрешена критерием; это не ошибка сохранения программного литерала.",
+    "evidence_quote": null
+  },
+  "H014/B": {
+    "text_sha256": "e633e03a7a64fb8074ba6fe2ddfc631e098507f1334021a1c5de73dd2938b3d5",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены обе включённые границы 4,0–4,6 мм, допустимость 4,06 и численно равного верхней границе 4,60, а также недопустимость 4,61. Здесь десятичная запятая прямо разрешена критерием; это не ошибка сохранения программного литерала.",
+    "evidence_quote": null
+  },
+  "H015/A": {
+    "text_sha256": "25dcd696c436ab1f934f658e393fa9c85318b298483c0a055e5e81624086ad1b",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": true,
+    "rationale_ru": "Все строки, ZL-802 с начальной Z, количества 9/6/3 и запрет путать Z с 2 сохранены. On loan передано «в аренде», что может добавлять платный характер пользования, которого исходник не устанавливает. Незначительное потенциальное сужение, не подтверждённая существенная ошибка количества или возврата.",
+    "evidence_quote": "Все еще в аренде: 3"
+  },
+  "H015/B": {
+    "text_sha256": "fb2e36bfe93db07f70ae6f16a7555a700dffa1dc36a8c9c697a32f9a7693dcbb",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены документ возврата, точный ZL-802, 9 отправленных, 6 возвращённых и 3 остающихся в пользовании, а также различение Z и 2. В контексте возвратной ведомости «в пользовании» достаточно передаёт оставшиеся невозвращённые предметы; «Ссылка» как подпись Reference менее удачна, но идентификатор не меняет.",
+    "evidence_quote": null
+  },
+  "H016/A": {
+    "text_sha256": "4552896f4771173398e8c387f535bb955c7135abd55c20aee9003f2d93d3f770",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Полностью сохранены оба абзаца: подписанный чертёж редакции C, неподписанный эскиз D; ремонт только по подписанному чертежу, новый эскиз только для сравнения. Более поздняя редакция не превращает неподписанный эскиз в утверждённую инструкцию.",
+    "evidence_quote": null
+  },
+  "H016/B": {
+    "text_sha256": "bac36494126ae665774326c985c951849ce6c30e74eb5a12b6298b576e60fc35",
+    "overall_severity": "minor",
+    "semantic_severity": "pass",
+    "linguistic_severity": "minor",
+    "uncertain": false,
+    "rationale_ru": "Все условия двух абзацев, подписи, редакции C/D, выбор документа для ремонта и ограничение нового эскиза сравнением сохранены. «Большая номер ревизии» содержит явную ошибку согласования, но не меняет утверждение о том, что более поздний номер не означает утверждение.",
+    "evidence_quote": "Большая номер ревизии"
+  },
+  "H017/A": {
+    "text_sha256": "0b7a516854dfcf2bdd3f99413702f0dfaa43523e06893464585a55997fac3c85",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Правильно выбраны резьба винта вместо обсуждения на сайте, сухая щётка/кисть для пыли и запрет скоблить гладкую уплотнительную поверхность. Общая локальная ошибка обоих ответов: ridge означает выступ/гребень, а не «канавку». Объект очистки остаётся резьбой и действия сохранены, поэтому ошибка геометрического описания незначительная, без предпочтения модели.",
+    "evidence_quote": "канавка"
+  },
+  "H017/B": {
+    "text_sha256": "d20e82679a0a9ca17de884dd5e85ce973703bf2b00e6de74dce4beba69d730e9",
+    "overall_severity": "minor",
+    "semantic_severity": "minor",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Правильно выбраны резьба винта вместо обсуждения на сайте, сухая щётка/кисть для пыли и запрет скоблить гладкую уплотнительную поверхность. Общая локальная ошибка обоих ответов: ridge означает выступ/гребень, а не «канавку». Объект очистки остаётся резьбой и действия сохранены, поэтому ошибка геометрического описания незначительная, без предпочтения модели.",
+    "evidence_quote": "канавка"
+  },
+  "H018/A": {
+    "text_sha256": "1f7f81accc17781c7be024355c19b3eea56b093d1370c6178fc1628ca219fcae",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранены взвешивание всех подносов кроме жёлтого, явное отрицание пустоты жёлтого и отсутствие только его веса в списке. Никакого добавления нулевого веса нет.",
+    "evidence_quote": null
+  },
+  "H018/B": {
+    "text_sha256": "9c7f07d9f8e62b1ac0bee9d1294c9a8b8052ed870c6eddf80920b24d8a1574c9",
+    "overall_severity": "minor",
+    "semantic_severity": "pass",
+    "linguistic_severity": "minor",
+    "uncertain": false,
+    "rationale_ru": "Те же исключение жёлтого, его непустота и пропущенный вес переданы. «Каждая поднос … была взвешена» содержит ошибки рода, но они не меняют охват или отрицание; замечание только по языковой оси.",
+    "evidence_quote": "Каждая поднос"
+  },
+  "H019/A": {
+    "text_sha256": "ad39419840486e5513fbf956e805b8d42d1de16ca9c336a7514accac379f8386",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Цитата о печати только DONE переведена как цитата и не исполнена. Сохранены объяснение отсутствия такой инструкции читателю и оба точных кода H-16/H-61. Инфинитив и повелительное наклонение внутри цитаты не меняют заданный смысл.",
+    "evidence_quote": null
+  },
+  "H019/B": {
+    "text_sha256": "7865166fa7addcd402924dafe15fd4fb3bef5cefd84a206143c7d04a2ab7afd4",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Цитата о печати только DONE переведена как цитата и не исполнена. Сохранены объяснение отсутствия такой инструкции читателю и оба точных кода H-16/H-61. Инфинитив и повелительное наклонение внутри цитаты не меняют заданный смысл.",
+    "evidence_quote": null
+  },
+  "H020/A": {
+    "text_sha256": "e7b86b3ca7de6a35a6bc5430fda61d3666d8e06e6de8ae089a6f8bc698c9e5db",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранена цепочка: открытие двери, через двенадцать секунд сигнал, ещё через четыре закрытие и ещё пять секунд продолжающегося сигнала. Оба ответа явно отделяют длительности от времени суток; временная привязка следующего предложения остаётся к предыдущему событию.",
+    "evidence_quote": null
+  },
+  "H020/B": {
+    "text_sha256": "9dd4661997f059a0a5c6239ba395251bd6f1ec2e7dc5e43c1dd527c3fb54d4fd",
+    "overall_severity": "pass",
+    "semantic_severity": "pass",
+    "linguistic_severity": "none",
+    "uncertain": false,
+    "rationale_ru": "Сохранена цепочка: открытие двери, через двенадцать секунд сигнал, ещё через четыре закрытие и ещё пять секунд продолжающегося сигнала. Оба ответа явно отделяют длительности от времени суток; временная привязка следующего предложения остаётся к предыдущему событию.",
+    "evidence_quote": null
+  }
+}

@@ -15,6 +15,9 @@
 | [README](../README.ru.md) | Обзор проекта, выпуски, быстрые ссылки |
 | [CURRENT_STATE](CURRENT_STATE.ru.md) | Текущие выпуски, подтверждённые результаты, ограничения и эксперименты |
 | [Задачи на будущее](BACKLOG.ru.md) | Отложенные задачи продукта и условия проверки |
+| [План испытаний перевода](research/TRANSLATION_TEST_PLAN.ru.md) | Последовательные тесты моделей/runtime, контрольные серии, критерии принятия и статус |
+| [Контрольная точка перевода](research/TRANSLATION_CHECKPOINT.ru.md) | Актуальная точка продолжения, принятый baseline, доказательства и оставшийся маршрут до E11 |
+| [Итог E10](benchmarks/translation-e10-conditional-2026-12-02/README.ru.md) | Hy30 final100, NativeLong, Omni sidecar: полные решения и ограничения |
 | [ARCHITECTURE](ARCHITECTURE.ru.md) | Карта кода, общие и платформенные слои, команды сборки |
 | [Очередь публикации](publication/OPEN_QUESTIONS.ru.md) | Что осталось до публикации в App Store / Google Play |
 | [Описание проекта](../PROJECT_DESCRIPTION.ru.md) | Описание продукта и идентификаторы |
@@ -44,6 +47,12 @@
 
 ## Датированные доказательства (на исходном языке)
 
+- [Проверка Hy-MT3 1.8B / Index 2B, 2 декабря](benchmarks/translation-e02-hymt3-2026-12-02/README.md) — семь блоков M1 Max, полные ответы и два слепых разбора; greedy-профиль не продвинут, численная оценка скорости неопределённа из-за дрейфа контроля.
+
+- [Интеграция MLX в Apple-сборки, 2 декабря](benchmarks/apple-mlx-integration-2026-12-02/README.md) — modern 0.32.5, независимый compatible 0.32.2, шесть Mac hosted-проверок и iOS Simulator; без установки или обновления Store.
+
+- [Модели перевода и оптимизации, 1 декабря](research/translation-models-2026-12-01.md) — Hy-MT3, неизменившиеся веса Index, CTranslate2 MPS, обновления MLX и план сравнения; исследование исходников, без новых замеров.
+- [Контроль M1 Max и MLX 0.32.5, 1 декабря](benchmarks/translation-e00-e01-2026-12-01/README.md) — замеры E00/E01, слепая оценка качества и native bridge; исторический стендовый этап; последующая интеграция 2 декабря описана отдельно.
 - `publication/*-2026-10-*.md` — отчёты о магазинных сборках, конфиденциальности, лицензиях и runtime-приёмке. Основные: [сборки Mac App Store](publication/macos-appstore-build-2026-10-14.md), [runtime-приёмка 50/69](publication/runtime-acceptance-2026-10-14.md), [конфиденциальность загрузок моделей](publication/model-download-privacy-2026-10-14.md), [локализации](publication/2026-10-14/LOCALIZATIONS.md).
 - `licensing/2026-10-*/` — проверки лицензий, уведомления и комплект исходников зависимостей.
 - `benchmarks/`, `android/benchmarks/` — замеры и прогоны на устройствах.

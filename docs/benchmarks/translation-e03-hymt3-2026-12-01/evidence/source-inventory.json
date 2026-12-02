@@ -1,0 +1,32 @@
+[
+  {
+    "path": "scripts/research/mac-index-runtime/bench.py",
+    "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017",
+    "bytes": 22243
+  },
+  {
+    "path": "scripts/research/mac-index-runtime/hy_sampler_bench.py",
+    "sha256": "c5326a28ace0018dc7461c2da61c424cdef458f74b7eaf604042b4d81b0cbe65",
+    "bytes": 5507
+  },
+  {
+    "path": "scripts/research/mac-index-runtime/prepare_hy_sampler.py",
+    "sha256": "523c0fe0441d7e993aa5d866bc4c822df9c978712c3483128edcaa7261339ca6",
+    "bytes": 23516
+  },
+  {
+    "path": "scripts/validation/test_hy_translation_profile.py",
+    "sha256": "9929c010263164811ba11fbecb9c901cced235acc18e039443b2b811345e2020",
+    "bytes": 14741
+  },
+  {
+    "path": "scripts/research/mac-index-runtime/run_series.py",
+    "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+    "bytes": 8755
+  },
+  {
+    "path": "scripts/research/mac-index-runtime/analyze_series.py",
+    "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+    "bytes": 25047
+  }
+]

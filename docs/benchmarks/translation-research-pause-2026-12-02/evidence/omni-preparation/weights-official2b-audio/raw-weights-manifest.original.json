@@ -1,0 +1,73 @@
+{
+  "schema": "INDEX_OMNI_PUBLISHED_FILE_SHA256_V1",
+  "scale": "2B",
+  "files": [
+    {
+      "path": "release.json",
+      "bytes": 452,
+      "sha256": "874d61cc156798d51ae4c2a906c51d3910cc178e353850c701b8e647bd02ce39"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8536,
+      "sha256": "d9e3eaaa5a523afc8dcfadb7524c84803c424a4d0dbbc763390c9052ddbee336"
+    },
+    {
+      "path": "language/model.safetensors",
+      "bytes": 4780810864,
+      "sha256": "be79b148b97c00990a973eaa536671c002958e642070e4abb3f137e75666c474"
+    },
+    {
+      "path": "modules/audio529.safetensors",
+      "bytes": 1312692284,
+      "sha256": "1241e5e8710579ad79a3a4cef3a627fe4993ed5f4fffe01a99f9fbe0be6e9d05"
+    },
+    {
+      "path": "modules/visual297.safetensors",
+      "bytes": 1325699152,
+      "sha256": "bfbd22080f07f2fb2a83acad9508bfd78e4e297ee16fd0b18b64c4134f49e4a9"
+    },
+    {
+      "path": "language/config.json",
+      "bytes": 2910,
+      "sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71"
+    },
+    {
+      "path": "language/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+    },
+    {
+      "path": "language/merges.txt",
+      "bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    {
+      "path": "language/vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    {
+      "path": "language/tokenizer.json",
+      "bytes": 12807196,
+      "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"
+    },
+    {
+      "path": "language/tokenizer_config.json",
+      "bytes": 16712,
+      "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+    },
+    {
+      "path": "language/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "language/video_preprocessor_config.json",
+      "bytes": 386,
+      "sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085"
+    }
+  ],
+  "LLM_dtype_or_values_changed": false,
+  "original_sources_preserved": true
+}

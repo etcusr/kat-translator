@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "mode": "apply",
+  "registered": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+  "before": {
+    "bytes": 34166,
+    "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+  },
+  "append": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/e09_app_tests_append.swift",
+    "bytes": 17965,
+    "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff"
+  },
+  "after": {
+    "bytes": 52132,
+    "sha256": "fd2a18ba22464e7a67059ae0527879ddd034031d5260ad98f174f14e97772009"
+  },
+  "methods": [
+    "testE09DefaultScalarProfilesAndRecovery",
+    "testE09ObservedGenerateProfilesAndTextParity",
+    "testE09ReadyBigTextOCRCancellationAndReuse"
+  ],
+  "project_settings_modified": false,
+  "runtime_build_tests_executed": false,
+  "scope": "Only exact registered test append; production worker admission is external"
+}

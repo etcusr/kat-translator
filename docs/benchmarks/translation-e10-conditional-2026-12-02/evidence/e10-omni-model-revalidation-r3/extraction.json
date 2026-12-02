@@ -1,0 +1,23 @@
+{
+  "original": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/run_model.py",
+  "original_sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e",
+  "functions": [
+    "need",
+    "finite_number",
+    "contract",
+    "verify_report",
+    "verify_origins"
+  ],
+  "unchanged_functions": [
+    "need",
+    "finite_number",
+    "contract",
+    "verify_origins"
+  ],
+  "change": "Exactly one three-field static configuration need() replaced by source-bound per-call inference",
+  "all_other_report_and_origin_checks_text_identical": true,
+  "new_header": "\"\"\"Pure stdlib extraction of exact r2 report/origin checks; no model runner.\"\"\"\nimport math\nimport pathlib\nfrom generation_defaults import validate_report_generation\n\n# The sidecar assigns these from exact source constants and pinned small files.\nO = None\nSOURCE_DEFAULTS = {}\n",
+  "original_extracted_sha256": "c85ebf28d2406a91d245402454a8d24b1112bba5756e27fbd63e9a1f0fb18e7e",
+  "patched_module_sha256": "f1a9d61f4eacef23d844f386d7aea606ebf31ac733124d2414ded53f95912f4a",
+  "diff_sha256": "07667339f49875eee277eb922f5eabc6b978dbae1284f754ff76c11a039514c6"
+}

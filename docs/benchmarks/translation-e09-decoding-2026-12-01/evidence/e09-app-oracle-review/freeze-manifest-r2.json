@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "created_unix": 1796203360.021431,
+  "status": "FROZEN",
+  "scope": "Narrow E09 app oracle source/provenance review",
+  "files": [
+    {
+      "path": "README.ru.md",
+      "bytes": 2772,
+      "sha256": "efeed1704db6be8cb3e46a434bc7d2909fb566e24e3155e70d222d78795e4b41"
+    },
+    {
+      "path": "source-review-final-r2.json",
+      "bytes": 5714,
+      "sha256": "2fd958db44c4d2506bc4e38843fbdedb66a8017613f3b6f10d9c66ed6011d1d9"
+    },
+    {
+      "path": "source-review-r1.json",
+      "bytes": 2814,
+      "sha256": "77dae08ba937e21ccf83e75857f0121f66cc13ddf5682e0a451586debd15253c"
+    }
+  ]
+}

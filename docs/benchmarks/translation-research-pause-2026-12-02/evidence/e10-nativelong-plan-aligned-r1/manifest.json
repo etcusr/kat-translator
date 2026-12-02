@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_PREPARATION_ONLY_BASELINE_PENDING",
+  "created_utc": "2026-12-02T09:43:26.653778+00:00",
+  "files": [
+    {
+      "path": "README.ru.md",
+      "bytes": 12111,
+      "sha256": "47ce411c91149d7f7d56cc5d9c60ed0a2049167fd9b651a5affb12b94ea4a7b6"
+    },
+    {
+      "path": "admission-review.json",
+      "bytes": 2112,
+      "sha256": "d65aa8d7c41efeaed93a4784a2184bf2fa736cbf920dce20f09f845154a8791e"
+    },
+    {
+      "path": "admission-template.json",
+      "bytes": 1728,
+      "sha256": "27ab455e3db1eca79d6cdadb692d447abb3aaa4a337e2403cc57823da80d707b"
+    },
+    {
+      "path": "admission-v2.patch",
+      "bytes": 4907,
+      "sha256": "e18b7da6f3200542c869328fe4dec5fa1117cc05c77d941b86da04b8ea1ae108"
+    },
+    {
+      "path": "before/document-r3-plan.json",
+      "bytes": 9689,
+      "sha256": "41ca7a78f104745384702e8958c1611b246206b743a877adbe108176b6cc2b26"
+    },
+    {
+      "path": "before/nativelong_document.py",
+      "bytes": 19491,
+      "sha256": "ff6c5abbde5d70a4d42883b15fd7192069a5b09c0ce033ed485cd37d813c28c3"
+    },
+    {
+      "path": "before/nativelong_download.py",
+      "bytes": 3798,
+      "sha256": "ccdf11591b53142f88dae8108aa3b54d11631ad7e31416ef7e5b5c3cef42fa95"
+    },
+    {
+      "path": "before/nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "before/nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    },
+    {
+      "path": "before/nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    {
+      "path": "before/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "before/source-manifest.json",
+      "bytes": 1767,
+      "sha256": "8b5af4b39ecbd90435bd2a6336eae434d246111a38bd826c718885bc6d2bbd5e"
+    },
+    {
+      "path": "document-r1/plan.json",
+      "bytes": 11728,
+      "sha256": "a826d60874e6a192833cc773f51fff4db0608ad0f0fabe37bc582899f9ffa53e"
+    },
+    {
+      "path": "eligibility.json",
+      "bytes": 8642,
+      "sha256": "50393568a230b9233fccfadf2e74ae0cc7e7030ae4e2de263fd09501e92d0c16"
+    },
+    {
+      "path": "evidence/E05-README.ru.md",
+      "bytes": 17598,
+      "sha256": "11cbe7ecb92bc6a19fff4a3f19db457a73e965d8d68569eee8193578fa49480f"
+    },
+    {
+      "path": "evidence/TRANSLATION_TEST_PLAN.ru.md",
+      "bytes": 56597,
+      "sha256": "b629ddcd669126fae970a907f2edd6dfea2a6bcb32e55a7cacab90912250cbdf"
+    },
+    {
+      "path": "evidence/index-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": "evidence/index-doc-translate.py.txt",
+      "bytes": 5334,
+      "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5"
+    },
+    {
+      "path": "evidence/nailong_en-ru.txt",
+      "bytes": 534,
+      "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+    },
+    {
+      "path": "evidence/nailong_ru-en.txt",
+      "bytes": 534,
+      "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+    },
+    {
+      "path": "evidence/nativelong-README.md",
+      "bytes": 8000,
+      "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb"
+    },
+    {
+      "path": "evidence/nativelong-gguf-README.md",
+      "bytes": 5455,
+      "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae"
+    },
+    {
+      "path": "nativelong_document.py",
+      "bytes": 20043,
+      "sha256": "c6562b6a1a0375c9018fb32fc023e6c7623415ecb84cba4238ccabb334326b2b"
+    },
+    {
+      "path": "nativelong_download.py",
+      "bytes": 4457,
+      "sha256": "0e918ea8e184440c5ce045ca107f8a13e97918bbe5bf66ce23f3eb3d8d7a5abf"
+    },
+    {
+      "path": "nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    },
+    {
+      "path": "nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    {
+      "path": "opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "source-checks.json",
+      "bytes": 1189,
+      "sha256": "d4dbe189b35393224e7b65863f9f8af826f98da42b690a973baf2fbd8327db4b"
+    }
+  ],
+  "originals_preserved": true,
+  "models_runtime_builds_not_executed": true,
+  "new_Hy30_heldout_not_read": true
+}

@@ -1,0 +1,62 @@
+{
+  "status": "generic_ios_compile_and_link_passed",
+  "source_revision": "171527522610996f5f0acf12334e185156ca8f44",
+  "artifact": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/libTranslationRuntime-mtp2-ios.dylib",
+    "bytes": 16989432,
+    "sha256": "82a9520255e1122d6715c20cdf0c097c61aaebfc36810620bbe763a08cafe0c2"
+  },
+  "static_archives": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/src/libllama.a",
+      "bytes": 7167928,
+      "sha256": "e470e3d7dcf7458821cae55a67d5aca10a35dfccc32b3a9a5568ba7ab1d35224"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/ggml-blas/libggml-blas.a",
+      "bytes": 21248,
+      "sha256": "6f619e34f7b7a924392d6ad7e958c41fab970474f2a8a8e9cc99cf1298ec65b2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/ggml-metal/libggml-metal.a",
+      "bytes": 6197616,
+      "sha256": "ec9d3dd00216a3f2f2eaa5690cd69186c176978e53d2a002c0a324d571c0942e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml-base.a",
+      "bytes": 1089736,
+      "sha256": "2a34814e7a8deeddb00fdc2e4fae64facf13d6a200e40dd75179be0f3b277342"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml-cpu.a",
+      "bytes": 1166416,
+      "sha256": "f617a900dda21bd5810b6cbfd24378355c120d1bd0cae02a265ccaabd23d4c59"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml.a",
+      "bytes": 41400,
+      "sha256": "73ab87da5faa6bbdde824abf488a18b126965562ded8585985250b8c196a8533"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/common/libllama-common.a",
+      "bytes": 9577304,
+      "sha256": "7d5d85d6b239413a82285a56bc59de706481953650bfe4290b8ecf01b6bc2ade"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/common/libllama-common-base.a",
+      "bytes": 4464,
+      "sha256": "1c4394c03dac3baeffce696f473690a996059f9a581ba8d1a25bf063cfe67836"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a",
+      "bytes": 1593720,
+      "sha256": "dce4077a971ce50d189ce5000cc3500f4a661a1d85c14f90f2dc782e34d61c0b"
+    }
+  ],
+  "platform_inspection": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/libTranslationRuntime-mtp2-ios.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOS\n    minos 18.0\n      sdk 27.2\n   ntools 1\n     tool LD\n  version 27106.1\n",
+  "signing_identity_used": false,
+  "xcode_project_changed": false,
+  "installed": false,
+  "physical_device_run": false,
+  "scope": "Standalone C ABI compile/link for iOS arm64; no Swift/app/package/device acceptance"
+}

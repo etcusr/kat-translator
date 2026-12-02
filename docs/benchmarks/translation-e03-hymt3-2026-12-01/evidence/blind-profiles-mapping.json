@@ -1,0 +1,197 @@
+{
+  "profile_1": "Bn",
+  "profile_2": "Hy greedy HF stops",
+  "profile_3": "Hy README sampled seed2301 HF stops",
+  "mapping": {
+    "prior-ru-airport": {
+      "A": "profile-2",
+      "B": "profile-1",
+      "C": "profile-3"
+    },
+    "prior-ru-booking": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-ru-time": {
+      "A": "profile-3",
+      "B": "profile-2",
+      "C": "profile-1"
+    },
+    "prior-ru-negation": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-ru-bank-alone": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-ru-bank-context": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-ru-paragraph": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "prior-en-airport": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-en-booking": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-en-time": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "prior-en-negation": {
+      "A": "profile-1",
+      "B": "profile-3",
+      "C": "profile-2"
+    },
+    "prior-en-bank-alone": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "prior-en-bank-river": {
+      "A": "profile-3",
+      "B": "profile-2",
+      "C": "profile-1"
+    },
+    "prior-en-bank-money": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "prior-en-gender-context": {
+      "A": "profile-1",
+      "B": "profile-2",
+      "C": "profile-3"
+    },
+    "prior-en-paragraph": {
+      "A": "profile-1",
+      "B": "profile-2",
+      "C": "profile-3"
+    },
+    "mtp-en01": {
+      "A": "profile-2",
+      "B": "profile-1",
+      "C": "profile-3"
+    },
+    "mtp-en02": {
+      "A": "profile-1",
+      "B": "profile-3",
+      "C": "profile-2"
+    },
+    "mtp-ru01": {
+      "A": "profile-3",
+      "B": "profile-2",
+      "C": "profile-1"
+    },
+    "mtp-ru02": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "mtp-synthetic_long_ru": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "mtp-travel_ru": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "technical-cooling": {
+      "A": "profile-2",
+      "B": "profile-1",
+      "C": "profile-3"
+    },
+    "technical-software": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "technical-logistics": {
+      "A": "profile-1",
+      "B": "profile-2",
+      "C": "profile-3"
+    },
+    "technical-standby": {
+      "A": "profile-3",
+      "B": "profile-2",
+      "C": "profile-1"
+    },
+    "challenge-dates": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "challenge-condition": {
+      "A": "profile-2",
+      "B": "profile-1",
+      "C": "profile-3"
+    },
+    "challenge-numbers": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "challenge-roles": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    },
+    "fresh-ru-conditional": {
+      "A": "profile-1",
+      "B": "profile-3",
+      "C": "profile-2"
+    },
+    "fresh-en-roles": {
+      "A": "profile-1",
+      "B": "profile-3",
+      "C": "profile-2"
+    },
+    "fresh-ru-ocr-list": {
+      "A": "profile-3",
+      "B": "profile-2",
+      "C": "profile-1"
+    },
+    "fresh-en-time-modal": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "fresh-ru-embedded-instruction": {
+      "A": "profile-2",
+      "B": "profile-3",
+      "C": "profile-1"
+    },
+    "fresh-en-units": {
+      "A": "profile-1",
+      "B": "profile-2",
+      "C": "profile-3"
+    },
+    "fresh-ru-document": {
+      "A": "profile-1",
+      "B": "profile-2",
+      "C": "profile-3"
+    },
+    "fresh-en-ocr-boundary": {
+      "A": "profile-3",
+      "B": "profile-1",
+      "C": "profile-2"
+    }
+  }
+}

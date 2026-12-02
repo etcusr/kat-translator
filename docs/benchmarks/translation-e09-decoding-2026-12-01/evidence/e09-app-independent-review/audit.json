@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_REVIEW_SUPPORTS_SCOPED_E09_APP_PASS",
+  "created_utc": "2026-12-02T09:50:38.361848+00:00",
+  "host_id": "m1-max",
+  "scope": "Read-only audit of existing results, full output strings, observer data and relevant source/build evidence. No test/build/runtime/model execution and no model-file hashing.",
+  "checks": [
+    {
+      "name": "completed_process_and_four_tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build_exit_and_preparation_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_app_outputs_extracted_exactly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_native_outputs_extracted_exactly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_pass_testE09DefaultScalarProfilesAndRecovery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_pass_testE09ObservedGenerateProfilesAndTextParity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_pass_testE09ReadyBigTextOCRCancellationAndReuse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_pass_testRealDirectionsReadyBatchAndScalarParity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "event_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "six_scalar_and_seven_generations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-en-ru",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-en-uk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-en-be",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-ru-en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-uk-en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_scalar_text_tokens_bridge-be-en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_generate_profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "profile_sequence_and_batch_shape",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_request_routes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_ready_response_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "default_ready_document_and_ocr_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "request_cancel_recovery_scope_and_pid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "trace_provenance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "oracle_staging_resource_and_trace_links",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "app_pid_and_embedded_dyld",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inventory_receipts_25511_byte_identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "runner_preservation_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current_and_built_source_shared/native/OpusGPU/opus_gpu.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current_and_built_source_apps/macos/OpusGPUTranslationBackend.swift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current_and_built_source_apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact_old_prefix_and_reviewed_append",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_small_packaged_worker",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "remaining_blocking_findings": [],
+  "case_checks": [
+    {
+      "id": "bridge-en-ru",
+      "source_sha256": "85c7cb0f4732a89c74f1e5337c698828575032cd7db371f16c9e4bea641a080d",
+      "output_sha256": "e0c96f6aaa1f39ac487e41cd45e2b4e23a3abb50068f4eff8e25f6a40b735d31",
+      "token_count": 20,
+      "beam": 3,
+      "exact": true
+    },
+    {
+      "id": "bridge-en-uk",
+      "source_sha256": "85c7cb0f4732a89c74f1e5337c698828575032cd7db371f16c9e4bea641a080d",
+      "output_sha256": "adc190defe39b84122e32c5cbfbb353a8862281ea5c6afca315741945835ae30",
+      "token_count": 20,
+      "beam": 5,
+      "exact": true
+    },
+    {
+      "id": "bridge-en-be",
+      "source_sha256": "85c7cb0f4732a89c74f1e5337c698828575032cd7db371f16c9e4bea641a080d",
+      "output_sha256": "be60c6a3ff592d974a9098b44019b2521b07cbe4f86eb269858a5bf9f89c74e5",
+      "token_count": 27,
+      "beam": 5,
+      "exact": true
+    },
+    {
+      "id": "bridge-ru-en",
+      "source_sha256": "2b16b3c44260bff2fca7b41de2f34a6fdfca1983139105cf80b51273435d4ff0",
+      "output_sha256": "85c7cb0f4732a89c74f1e5337c698828575032cd7db371f16c9e4bea641a080d",
+      "token_count": 16,
+      "beam": 3,
+      "exact": true
+    },
+    {
+      "id": "bridge-uk-en",
+      "source_sha256": "adc190defe39b84122e32c5cbfbb353a8862281ea5c6afca315741945835ae30",
+      "output_sha256": "85c7cb0f4732a89c74f1e5337c698828575032cd7db371f16c9e4bea641a080d",
+      "token_count": 16,
+      "beam": 5,
+      "exact": true
+    },
+    {
+      "id": "bridge-be-en",
+      "source_sha256": "87c4dbf452b4a5315b74697c467d593c3674d5e3e49ad01ebaf12cc66baf095d",
+      "output_sha256": "0da3a51dadc8529a6d1ed05ee09b21336c7e7872c4217bf859f8dd80cfcf0de6",
+      "token_count": 17,
+      "beam": 5,
+      "exact": true
+    }
+  ],
+  "actual_processes": {
+    "app": 35422,
+    "default_worker": 35439,
+    "observer_worker": 35448,
+    "ready_worker": 35457
+  },
+  "inventory_scope": {
+    "Resources/OpusPython": 24179,
+    "Resources/python": 1332
+  },
+  "preservation_evidence_scope": "The existing runner code and completed receipt record full before/after preservation of 1413 source files, 4 settings, 10 resource pins and 28 retained model files. This reviewer independently rechecked the three changed current/copied sources and the small packaged worker, and compared the two complete runtime inventory receipts. It did not rehash the model files or every underlying runtime file.",
+  "source_diff_scope": [
+    "Python changes only scalar RU↔EN num_beams 5→3; run_batch and UK/BE retain5",
+    "Swift backend log drops stale universal beam5 wording, without behavior change",
+    "Registered test source retains the exact 34166-byte prefix plus the reviewed append"
+  ],
+  "scope_notes": [
+    "App cancellation is request-level. Timing-based requests and same-worker recovery do not prove an active native decode phase in these app tests. The direct functional bridge is a separate evidence source.",
+    "Text uses the actual ready API/router. OCR uses ImageTranslationSession with supplied text blocks/boxes; no Vision/image-recognition execution is established.",
+    "Native RU→DE retains locks→Burgen and packaging-opening→Autopsie errors, with Paulus name rendering also visible. Exact unchanged outputs do not establish translation quality.",
+    "Six scalar route cards are a small technical/routing transfer gate, not broad UK/BE quality acceptance.",
+    "The 25511 figure comprises 24179 OpusPython files and 1332 standalone Python resource files; it is not the OpusPython directory alone.",
+    "Package versions in the receipt are METADATA versions. The trace directly observes MPS device, FP16 dtype, generation kwargs, tokens and exact worker origin; this audit adds no separate module-version import probe.",
+    "Observer trace has 29 flushed events, without observer_finished; deliberate worker unload terminates the serving process. All seven request responses are present. No graceful-EOF or immediate-RAM-release claim is made.",
+    "The existing strict signature verification is a read-only check of the disposable host; it is not production installation, Store/Compatible15 acceptance or release publication.",
+    "No speed, first-audible-Voice, live ASR/TTS/microphone/speaker, physical iPhone, all-app lifecycle or update-preservation conclusion follows from this short functional gate."
+  ],
+  "native_quality_scope": "Known shared errors retained, no automatic new quality approval.",
+  "evidence_pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/state.json",
+      "bytes": 6039,
+      "sha256": "07d0762ae58484a9319fedbf5eae8c37416891425764c3678c825c9ef10886db"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/acceptance.json",
+      "bytes": 5271,
+      "sha256": "694765a997ee94fd0ced0e7da3045e25fc465509e783f60f2540fe84142cda86"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/app-outputs.json",
+      "bytes": 6159,
+      "sha256": "62b9aba240c643a506b53b5c445be770f86a1d3f90f0667a66a6ff484ecc2de8"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/native-outputs.json",
+      "bytes": 1088,
+      "sha256": "77a26918c8e4af77065a0db72b4202c7d3f156ca6db6de1a9dc63edbdab0de53"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "09422b74803298ca8bfa001d133e3538c6cd37686fa38878fa3e10d4a0d1e60e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/actual-dyld.json",
+      "bytes": 312,
+      "sha256": "4f4e0b83911f27d3bfe32beb782669430f5fa8dae28886d330606756ebab8db0"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/strict-signature-read.json",
+      "bytes": 294,
+      "sha256": "b1de234f0eba928b0b7168af64a1b3dcce1831e1a986b9b28c1615e3a417bb0c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/tests.log",
+      "bytes": 428140,
+      "sha256": "6c2f7cd0b69b37c80387bf83fef56d4c0f559dcbcb47307ba8e95d22218628c0"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/packaged-runtime-before.json",
+      "bytes": 4739117,
+      "sha256": "6f412d4a43178dc78f67a7688ecade622e3d678120d8aa52918f44ba300264c3"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/packaged-runtime-after.json",
+      "bytes": 4739117,
+      "sha256": "6f412d4a43178dc78f67a7688ecade622e3d678120d8aa52918f44ba300264c3"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/preparation.json",
+      "bytes": 188852,
+      "sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/root-build-r1/receipt.json",
+      "bytes": 2429,
+      "sha256": "f326f68691468f292a5cddf95d1f106099e73e9f63b4b61bb91798dc9c762e7e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/e05-e09-sealed-r1/e05-resources.json",
+      "bytes": 1865,
+      "sha256": "90ebf35ec55e937c8c323502fc49f49ba44e8464def764d17876f0e4491d317e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/e09-app-launch-r1/launch.json",
+      "bytes": 4976,
+      "sha256": "c9bd2f73092e4ade993c686a9088b657ba5f6c8ae4e9c0a415056a45163f9f38"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/e09-app-inputs-r1/oracle.json",
+      "bytes": 14367,
+      "sha256": "1c7b7a826c4194a4e85d8d041d812d38f9c44a774b3c3fed4cbb8c0351646444"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/e09-app-inputs-r1/staging.json",
+      "bytes": 1460,
+      "sha256": "703044969a2ca5f4c92b61b0ee27b2e1ff43826c2564657f0431d7f70508cf36"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/observer/observe.config.json",
+      "bytes": 892,
+      "sha256": "5f6047f0e821fa990369daa95b3861fceb6e3d5e7741de3d75c467038d5d6f53"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/observer/observe.py",
+      "bytes": 5732,
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/observer/trace.jsonl",
+      "bytes": 13272,
+      "sha256": "e8f180e56d1e3ab9c82c2275348121104c7ab8664c3ed9d234428828af0bf17b"
+    },
+    {
+      "path": "shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/source/shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "path": "apps/macos/OpusGPUTranslationBackend.swift",
+      "bytes": 16165,
+      "sha256": "e309dfa484a8b28963d8fd1b0dd42e60e21aaccff5862c1b4a62ae5e41d8b7d6"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/source/apps/macos/OpusGPUTranslationBackend.swift",
+      "bytes": 16165,
+      "sha256": "e309dfa484a8b28963d8fd1b0dd42e60e21aaccff5862c1b4a62ae5e41d8b7d6"
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "bytes": 52132,
+      "sha256": "fd2a18ba22464e7a67059ae0527879ddd034031d5260ad98f174f14e97772009"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/source/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "bytes": 52132,
+      "sha256": "fd2a18ba22464e7a67059ae0527879ddd034031d5260ad98f174f14e97772009"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09_run_app_gate.py",
+      "bytes": 6450,
+      "sha256": "a5c134bc747f0479d1899e644b48fe7acd92dbf336217c1a9fdad73af3bc6c01"
+    }
+  ],
+  "interpretation": "No substantive contradiction or false app PASS found within this functional scope; keep the listed limits explicit."
+}

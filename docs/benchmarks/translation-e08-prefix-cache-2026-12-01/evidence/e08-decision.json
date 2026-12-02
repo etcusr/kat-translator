@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "stage": "E08",
+  "host_id": "m1-max",
+  "decision": "defer_product_integration",
+  "conditional_entry": "met_by_profile_r2_three_of_four_fixtures",
+  "functional_status": "supported",
+  "performance_status": "inconclusive_control_drift",
+  "production_changed": false,
+  "control": {
+    "model": "Index 9B MLX 4-bit",
+    "model_revision": "60fdfb05568b8a370cf0d95b0959fd8ac9877533",
+    "model_sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05",
+    "runtime": "MLX/MLX-metal 0.32.5 with accepted extensions",
+    "mtp_depth": 2,
+    "worker_sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+  },
+  "attempts": [
+    {
+      "id": "profile-r1",
+      "status": "failed_before_any_translation",
+      "reason": "Legacy import origin lacked _prefix API; no accepted runtime/worker was modified",
+      "preserved": ".build/translation-continuation-2026-12-01/e08-prefix-profile",
+      "receipt": ".build/translation-continuation-2026-12-01/e08-attempt-r1.json"
+    },
+    {
+      "id": "profile-r2",
+      "status": "completed",
+      "requests": 40,
+      "measured": 28,
+      "shipping_anchors": 4,
+      "instrumented_warmups": 8,
+      "drift_percent": 2.4427714184,
+      "prefix_share_percent": [
+        19.418498,
+        9.7915,
+        10.450175,
+        24.195768
+      ],
+      "gate_case_count": 3,
+      "fixture_count": 4,
+      "limitation": "Segmented first-step component including bookkeeping and MTP fence; neither a measured cache gain nor a formal upper bound"
+    },
+    {
+      "id": "cache-smoke",
+      "status": "completed_supported_by_independent_audit",
+      "requests": 75,
+      "complete": 67,
+      "expected_cancelled": 6,
+      "expected_limits": 2,
+      "case_specifications": 8,
+      "unique_source_texts": 7,
+      "new_unique_source_texts": 3,
+      "prototype_success_with_primed_head": 51,
+      "actual_restore_hits_including_cancelled": 29,
+      "fingerprint_records_checked": 230,
+      "limitation": "Fingerprints computed by running harness and audited offline; observed scheduler cancellation boundaries, not in-kernel interruption or app UI"
+    },
+    {
+      "id": "cache-screen",
+      "status": "completed_speed_inconclusive",
+      "requests": 56,
+      "measured": 28,
+      "conditioning": 28,
+      "pairs_candidate_delta_percent": [
+        -8.7788306,
+        -11.5384601,
+        -5.5355526
+      ],
+      "drift_percent": 9.1449422937,
+      "precise_gain_allowed": false,
+      "held_array_bytes": 160653312,
+      "retained_keys": 3,
+      "limitation": "12 measured warm hits and 16 shipping observations; no accepted p95, app peak memory, cold amortization or practical benefit"
+    }
+  ],
+  "drift_diagnosis": {
+    "status": "cause_not_isolated",
+    "existing_data_only": true,
+    "inner_shipping_drift_percent": 9.14325,
+    "inner_share_of_total_change_percent": 99.921,
+    "cleanup_share_of_total_change_percent": 0.0296,
+    "outputs_and_prompt_counts_identical": true,
+    "thermal_snapshots": 0,
+    "limitations": [
+      "No frequency/power measurement or continuous system-load trace",
+      "No alternative windows selected",
+      "No new run scheduled to obtain a lower drift"
+    ]
+  },
+  "prototype": {
+    "profile_helper_sha256": "6050aafedc2ba557770c52e79ce44c380cb4181683b244019e75813a401c26cf",
+    "cache_helper_sha256": "24ba94003ea0888058ee32c69c73560d9dcfabd3d7d7312c478bcb5920d83190",
+    "max_entries": 4,
+    "max_array_bytes": 268435456,
+    "scope": "isolated research singleton prefix cache with full backbone/MTP coupled state; accepted shipping source untouched"
+  },
+  "followup": {
+    "expand_to_111_or_p95": false,
+    "reason": "No confirmed practical gain under the predeclared drift rule",
+    "return_condition": "A concrete correction for instability or a new measured application need, followed by stable fresh paired controls and application acceptance",
+    "next": "E09 beam5 versus3/1 at fixed current OPUS PyTorch MPS batch1"
+  },
+  "limits": [
+    "No production integration or Auto/catalog changes",
+    "No physical device or application acceptance",
+    "Memory observations are held array sizes and boundary snapshots, not sampled app peaks",
+    "Cold break-even values from the screen are descriptive and not an accepted amortization conclusion",
+    "Known corpus and heldout100 were not opened for this failed speed gate"
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "stage": "E05",
+  "status": "completed",
+  "started": 1796181982.936528,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "generate-research-bridge",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_prepare_native.py",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-bridge"
+      ],
+      "started": 1796181984.354707,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/generate-research-bridge.log",
+      "pid": 96293,
+      "exit_code": 0,
+      "finished": 1796181984.395751
+    },
+    {
+      "name": "configure-research",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-bridge",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-DCT2_SOURCE=<REPO>/Dependencies/vendor/CTranslate2",
+        "-DSPM_SOURCE=<REPO>/Dependencies/vendor/sentencepiece",
+        "-DWITH_MPS=OFF"
+      ],
+      "started": 1796181984.404426,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/configure-research.log",
+      "pid": 96295,
+      "exit_code": 0,
+      "finished": 1796181985.769898
+    },
+    {
+      "name": "build-research",
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build",
+        "--target",
+        "OpusRuntime",
+        "--parallel",
+        "4"
+      ],
+      "started": 1796181985.770499,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/build-research.log",
+      "pid": 96495,
+      "exit_code": 0,
+      "finished": 1796182018.936079
+    },
+    {
+      "name": "e05-batch1-vs2-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts"
+      ],
+      "started": 1796182018.98718,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-series.log",
+      "pid": 97755,
+      "exit_code": 0,
+      "finished": 1796182095.915616
+    },
+    {
+      "name": "e05-batch1-vs2-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-summary.json",
+        "--pair",
+        "e05-batch1-vs2-01-baseline:e05-batch1-vs2-02-candidate",
+        "--pair",
+        "e05-batch1-vs2-04-baseline:e05-batch1-vs2-03-candidate",
+        "--pair",
+        "e05-batch1-vs2-05-baseline:e05-batch1-vs2-06-candidate",
+        "--drift",
+        "e05-batch1-vs2-01-baseline:e05-batch1-vs2-07-baseline"
+      ],
+      "started": 1796182095.9163039,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-analysis.log",
+      "pid": 97840,
+      "exit_code": 0,
+      "finished": 1796182095.997417
+    },
+    {
+      "name": "e05-batch1-vs2-nested-audit",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts/state.json",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/corpus.json",
+        "--kind",
+        "batch",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-nested-audit.json"
+      ],
+      "started": 1796182095.9981718,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-nested-audit.log",
+      "pid": 97841,
+      "exit_code": 0,
+      "finished": 1796182096.0894709
+    },
+    {
+      "name": "e05-batch1-vs4-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts"
+      ],
+      "started": 1796182096.0920808,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-series.log",
+      "pid": 97842,
+      "exit_code": 0,
+      "finished": 1796182165.580008
+    },
+    {
+      "name": "e05-batch1-vs4-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-summary.json",
+        "--pair",
+        "e05-batch1-vs4-01-baseline:e05-batch1-vs4-02-candidate",
+        "--pair",
+        "e05-batch1-vs4-04-baseline:e05-batch1-vs4-03-candidate",
+        "--pair",
+        "e05-batch1-vs4-05-baseline:e05-batch1-vs4-06-candidate",
+        "--drift",
+        "e05-batch1-vs4-01-baseline:e05-batch1-vs4-07-baseline"
+      ],
+      "started": 1796182165.5807319,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-analysis.log",
+      "pid": 97923,
+      "exit_code": 0,
+      "finished": 1796182165.630531
+    },
+    {
+      "name": "e05-batch1-vs4-nested-audit",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts/state.json",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/corpus.json",
+        "--kind",
+        "batch",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-nested-audit.json"
+      ],
+      "started": 1796182165.6311,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-nested-audit.log",
+      "pid": 97924,
+      "exit_code": 0,
+      "finished": 1796182165.722421
+    }
+  ],
+  "scenarios": {
+    "batch2": {
+      "status": "completed",
+      "started": 1796182018.986028,
+      "finished": 1796182096.090112,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e05-batch1-vs2-01-baseline",
+            "e05-batch1-vs2-02-candidate"
+          ],
+          [
+            "e05-batch1-vs2-04-baseline",
+            "e05-batch1-vs2-03-candidate"
+          ],
+          [
+            "e05-batch1-vs2-05-baseline",
+            "e05-batch1-vs2-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review.",
+        "nested_audit": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-nested-audit.json"
+      }
+    },
+    "batch4": {
+      "status": "completed",
+      "started": 1796182096.090498,
+      "finished": 1796182165.723029,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e05-batch1-vs4-01-baseline",
+            "e05-batch1-vs4-02-candidate"
+          ],
+          [
+            "e05-batch1-vs4-04-baseline",
+            "e05-batch1-vs4-03-candidate"
+          ],
+          [
+            "e05-batch1-vs4-05-baseline",
+            "e05-batch1-vs4-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review.",
+        "nested_audit": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-nested-audit.json"
+      }
+    }
+  },
+  "decision": "Review quality, progress/cancel behavior and app acceptance before integrating; no automatic promotion.",
+  "finished": 1796182165.725513
+}

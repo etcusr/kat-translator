@@ -1,0 +1,54 @@
+{
+  "status": "metadata_classification_required_before_final_pack",
+  "changes": [
+    {
+      "source": "e10-hy30-finalist-final100-r1/e10-hy30-final100-01-bn.jsonl",
+      "pointer": "/0/manifest/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-finalist-final100-r1/e10-hy30-final100-04-bn.jsonl",
+      "pointer": "/0/manifest/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-finalist-final100-r1/e10-hy30-final100-05-bn.jsonl",
+      "pointer": "/0/manifest/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-finalist-final100-r1/e10-hy30-final100-07-bn.jsonl",
+      "pointer": "/0/manifest/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-finalist-final100-r1/inputs/bn-reference-verification.json",
+      "pointer": "/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-finalist-final100-r1/inputs/bn-verification.json",
+      "pointer": "/reference/path",
+      "value_prefix": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 119
+    },
+    {
+      "source": "e10-hy30-final100-analysis-launch-failure-r1/full-process-output.json",
+      "pointer": "/output",
+      "value_prefix": "Python path configuration:\n  PYTHONHOME = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  PYTHONPATH = (not set)\n  pr",
+      "bytes": 1607
+    },
+    {
+      "source": "e10-hy30-final100-analysis-launch-failure-r1/receipt.json",
+      "pointer": "/process/output",
+      "value_prefix": "  PYTHONHOME = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  PYTHONPATH = (not set)\n  program name = '/Library/Deve",
+      "bytes": 1580
+    }
+  ],
+  "synthetic_answers_must_remain_exact": true
+}

@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "created_unix": 1796177829.140594,
+  "llama_revision": "d81235049384534c167caea52b85a694f6103d14",
+  "scope": "Immutable header/static/source input snapshot only. No build, inference or model weight copy. E03 generated artifacts untouched.",
+  "source_e03_manifest_sha256": "2521d07e60a0eb98d15b71e69163ff0b95a3dceafa58958eb77c87ead0cd3f59",
+  "records": [
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/CMakeCache.txt",
+      "relative_origin": "Dependencies/build/macos/llama/CMakeCache.txt",
+      "frozen": "tree/Dependencies/build/macos/llama/CMakeCache.txt",
+      "bytes": 31589,
+      "sha256": "f5762238632d0d0ea63243aa607319868b2d4a9c4609ee4b3606cc7d6b05a76b"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+      "relative_origin": "Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+      "frozen": "tree/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+      "bytes": 21136,
+      "sha256": "3902e1a4d5d68e37b8043370c36c1db0e8edc2dce7eece8b6a29893e648ec3f4"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+      "relative_origin": "Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+      "frozen": "tree/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+      "bytes": 5616896,
+      "sha256": "3f583b6dda0c261004b7e3ee6394aff60588b88c564473cde52063c6a7098dac"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+      "relative_origin": "Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+      "frozen": "tree/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+      "bytes": 1040352,
+      "sha256": "1ca45e6e88d07190dbc1199c1fa851e5bfb54b78a834251ff7364d257d8e6b31"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+      "relative_origin": "Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+      "frozen": "tree/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+      "bytes": 1210256,
+      "sha256": "f1269233a0a7c13656fadb20718df6dc5b1aa175a755db87b450706469f6e696"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml.a",
+      "relative_origin": "Dependencies/build/macos/llama/ggml/src/libggml.a",
+      "frozen": "tree/Dependencies/build/macos/llama/ggml/src/libggml.a",
+      "bytes": 41928,
+      "sha256": "f2f23fe6c38929162bef4d4a66d4e7f78fdb8de96be76dfb5060ee121667040c"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/src/libllama.a",
+      "relative_origin": "Dependencies/build/macos/llama/src/libllama.a",
+      "frozen": "tree/Dependencies/build/macos/llama/src/libllama.a",
+      "bytes": 5880112,
+      "sha256": "f2aecfa4dcf874cf1c517751c2681e4683e3686bc2d97c03fd034b83097f10ec"
+    },
+    {
+      "origin": "<REPO>/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+      "relative_origin": "Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+      "frozen": "tree/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+      "bytes": 57888,
+      "sha256": "3a8728c397cc542cf5b3a8a14f1fa76efd988dea7b185ecbfeb78c33fa154c9d"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-alloc.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-alloc.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-backend.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-backend.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-backend.h",
+      "bytes": 25776,
+      "sha256": "5791edae1fb7622027621d15bc7a160198bd3b75ed8f96d06cb7b85e2b873756"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-blas.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-blas.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-blas.h",
+      "bytes": 586,
+      "sha256": "e76cb8594dc9866d99e7d63191b9fff6ab8b50244b4a28ce3af0f962964a6b5b"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-cann.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-cann.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cann.h",
+      "bytes": 4553,
+      "sha256": "2cdb134f27fe5c4ec19d52f1eb58f5355aa42b8f54bf385f0e487501c5df7362"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpp.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-cpp.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpp.h",
+      "bytes": 1652,
+      "sha256": "bc15ba002c68685df23faae42df0d2b3d58032011f88b649021ab92485862c72"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpu.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-cpu.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-cuda.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-cuda.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cuda.h",
+      "bytes": 1565,
+      "sha256": "9cbfcea49f6da4d07f41dc22fa8dbf870825faaa2a68e34e65fe30ea6c41e042"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-et.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-et.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-et.h",
+      "bytes": 887,
+      "sha256": "33118c0642b8059a99ea930fd4e4a045e78ccb41760b173ede221f1297c35977"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-hexagon.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-hexagon.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-hexagon.h",
+      "bytes": 351,
+      "sha256": "b2c12bac390f14707b16bdd27c8c75ce4f075ed509c729ee28fd4f03b17e7375"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-metal.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-metal.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-metal.h",
+      "bytes": 2141,
+      "sha256": "322f36cd30f3e9e7aad7b5b9bc63078012fd0b7706ac4e24f5721b604f3d8980"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-opencl.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-opencl.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-opencl.h",
+      "bytes": 581,
+      "sha256": "8e443e1aa9c8bc6e0cf116c4cc3f42f4858938fa15e65b06bc07b26686e1233a"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-openvino.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-openvino.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-openvino.h",
+      "bytes": 1034,
+      "sha256": "c2e3f301e28ad815b4285888aad6130808a77e6acb4e8b558de63a648cf9743e"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-opt.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-opt.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-rpc.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-rpc.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-rpc.h",
+      "bytes": 1184,
+      "sha256": "196d2a7434f0abdb01f13c5360e0b118b9f2d66c6452e3a7a844fbecc890205c"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-sycl.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-sycl.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-sycl.h",
+      "bytes": 2492,
+      "sha256": "728e4f15d0853d63feb95dd596821c750181c26995fff57fe035e964e70fd85f"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-virtgpu.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-virtgpu.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-virtgpu.h",
+      "bytes": 194,
+      "sha256": "ed231e7db3f0f58b84073f5ee67f9ec9d63046d1a7ed091c36a6cfe9f685a463"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-vulkan.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-vulkan.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-vulkan.h",
+      "bytes": 952,
+      "sha256": "7eae5dad2cc7bb4d3eca828539f441816d5fd59fdc7b224d49aa229fc7b7248c"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-webgpu.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-webgpu.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-webgpu.h",
+      "bytes": 328,
+      "sha256": "a91d855313a9e85e75ba597ff869a267247dea936a2c0faef03aeb7f1ea6e79c"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-zdnn.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-zdnn.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-zdnn.h",
+      "bytes": 361,
+      "sha256": "13e42214e6743abeb250b1ec9aa4be386a9f778d644001dbbb51e3f778bd84a9"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml-zendnn.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml-zendnn.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-zendnn.h",
+      "bytes": 498,
+      "sha256": "2cb034b842438281616ce647232d922fb224450323f0d422d2af567c334aa8ff"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/ggml.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/ggml.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/ggml.h",
+      "bytes": 116144,
+      "sha256": "12ee71f99db7db9b353bc02b1fbb57c344ee17c01ac5fb7952b41a637a747ea9"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/ggml/include/gguf.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/ggml/include/gguf.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/ggml/include/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/include/llama-cpp.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/include/llama-cpp.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/include/llama-cpp.h",
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/include/llama.h",
+      "relative_origin": "Dependencies/vendor/llama.cpp/include/llama.h",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/include/llama.h",
+      "bytes": 89978,
+      "sha256": "c9a5f025ad7dbf07eda6660c8ff2c32cd80c07ba440d80728707a9c9d13c1bc3"
+    },
+    {
+      "origin": "<REPO>/Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "relative_origin": "Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "frozen": "tree/Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "bytes": 151751,
+      "sha256": "b40cfaa2337575f9c68c6a291435b20f2d07bc4705484867946680b50db05660"
+    },
+    {
+      "origin": "<REPO>/shared/native/TranslationRuntime/IndexMTP.h",
+      "relative_origin": "shared/native/TranslationRuntime/IndexMTP.h",
+      "frozen": "tree/shared/native/TranslationRuntime/IndexMTP.h",
+      "bytes": 673,
+      "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767"
+    },
+    {
+      "origin": "<REPO>/shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "relative_origin": "shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "frozen": "tree/shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "bytes": 11838,
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39"
+    },
+    {
+      "origin": "<REPO>/shared/native/TranslationRuntime/TranslationRuntime.h",
+      "relative_origin": "shared/native/TranslationRuntime/TranslationRuntime.h",
+      "frozen": "tree/shared/native/TranslationRuntime/TranslationRuntime.h",
+      "bytes": 1368,
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3"
+    },
+    {
+      "origin": "<REPO>/shared/native/TranslationRuntime/exports.txt",
+      "relative_origin": "shared/native/TranslationRuntime/exports.txt",
+      "frozen": "tree/shared/native/TranslationRuntime/exports.txt",
+      "bytes": 118,
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae"
+    }
+  ]
+}

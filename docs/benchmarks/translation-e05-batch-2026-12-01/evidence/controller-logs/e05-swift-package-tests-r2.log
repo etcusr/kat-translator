@@ -1,0 +1,33 @@
+Building for debugging...
+[5 / 14] OfflineCoreTests-product
+[7 / 16] OfflineCoreTests-product
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift:1029:33: [1;33mwarning: [1;39m'preview' mutated after capture by sendable closure[0;0m
+[0;36m1023 |[0;0m             await pipeline.prepare(files, memorySaving: false)
+[0;36m1024 |[0;0m             await asr.setText("Не добавляйте сахар."); await asr.delay()
+[0;36m1025 |[0;0m             var preview = RecordingPreviewResult()
+     [0;36m|[0;0m                 `- [1;39mnote: [1;39mvariable defined here[0;0m
+[0;36m1026 |[0;0m             preview.source = .russian; preview.target = .english
+[0;36m1027 |[0;0m             preview.sourceText = "Добавляйте сахар."; preview.translatedText = "Add sugar."
+[0;36m1028 |[0;0m             preview.translations = [RecordingPreviewBlock(source: preview.sourceText, translation: preview.translatedText)]
+[0;36m1029 |[0;0m             preview.firstSpeech = RecordingPreviewSpeech(text: "Add sugar.", pcm: SpeechPCM(samples: [0.1], sampleRate: 22050), seconds: 0.1)
+     [0;36m|[0;0m                                 `- [1;33mwarning: [1;39m'preview' mutated after capture by sendable closure[0;0m
+[0;36m1030 |[0;0m             let task = Task { await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+     [0;36m|[0;0m                             `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+[0;36m1031 |[0;0m                 inputMode: "fixture", thermal: "nominal", preview: preview, verifyPreview: true) }
+     [0;36m|[0;0m                                                                    `- [1;39mnote: [1;39mcapturing use[0;0m
+[0;36m1032 |[0;0m             while !(await asr.waiting) { await Task.yield() }
+[0;36m1033 |[0;0m             if cancel { pipeline.cancel() }
+[10 / 14] OfflineCoreTests-product
+[12 / 14] OfflineCoreTests-product
+Build complete! (3,63 sec)
+Test Suite 'Selected tests' started at 2026-12-01 19:57:58.602.
+Test Suite 'OfflineCoreTests.xctest' started at 2026-12-01 19:57:58.609.
+Test Suite 'ConversationPipelineTests' started at 2026-12-01 19:57:58.609.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar]' passed (0.005 seconds).
+Test Suite 'ConversationPipelineTests' passed at 2026-12-01 19:57:58.614.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'OfflineCoreTests.xctest' passed at 2026-12-01 19:57:58.614.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 19:57:58.614.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.012) seconds

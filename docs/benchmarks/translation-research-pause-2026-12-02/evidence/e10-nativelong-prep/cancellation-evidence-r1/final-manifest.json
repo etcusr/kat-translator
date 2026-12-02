@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "NativeLong cancellation evidence correction only",
+  "created_unix": 1796190229.4571872,
+  "status": "SOURCE_READY_NATIVE_PENDING",
+  "before": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/before/nativelong_runtime.py",
+      "bytes": 7514,
+      "sha256": "3e8e816c4e7949693dd470afcfa62150f2ed70dd720b2b41a75470466945f768"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/before/README.ru.md",
+      "bytes": 18625,
+      "sha256": "62bcdf828b8d2045c8e0e878ed11c76b5b0c2e9dc5c883441474f606d3cc09d6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/before/document-r1-plan.json",
+      "bytes": 8236,
+      "sha256": "8461c7c5f20ae53d35b948272ea34639ca4cbcba9897e534ad34dce7db781bfd"
+    }
+  ],
+  "after": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r3/plan.json",
+      "bytes": 9689,
+      "sha256": "41ca7a78f104745384702e8958c1611b246206b743a877adbe108176b6cc2b26"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/README.ru.md",
+      "bytes": 22864,
+      "sha256": "fc0f312857f556793321a417aae7040c62cd0975cd88bd41c40e4b62e90cb750"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/source-checks.json",
+      "bytes": 10929,
+      "sha256": "34addd9113e2621104635596b6e5ce1ca14c198d9d30458b4664b2c1b7594312"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/runtime-evidence.patch",
+      "bytes": 5331,
+      "sha256": "93ecb912c6d183c8774d1581de4657e5a3d1366d90aa92befe292c4baadb16dc"
+    }
+  ],
+  "independent_pins_unchanged": true,
+  "old_plan_unchanged": true,
+  "reason": "Timeout must not pass observed-partial cancellation; native outcomes remain unmeasured"
+}

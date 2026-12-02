@@ -1,0 +1,169 @@
+{
+  "source_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/shipping-model-pins.json",
+    "bytes": 6179,
+    "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+  },
+  "artifacts": [
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/model.bin",
+      "bytes": 242630403,
+      "sha256": "fbd24e6fdfa27fb69d4bbce7968eccef693b7a6249ec09733269e96cf2d1a319"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/shared_vocabulary.json",
+      "bytes": 2152164,
+      "sha256": "558fb7414f75540fc3e9f272dac90cb85272083014978e5a8f81c7e35ae2a49b"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/source.spm",
+      "bytes": 802747,
+      "sha256": "3612abfe04bf08344ba91115f0e15e228a7a15a621ea856bfd548097dbaeb43c"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/en-zle/target.spm",
+      "bytes": 1017004,
+      "sha256": "22940e744b3a9fd166a04880938fb61f7dfa8ba4b5d2d3f6371a6c4ba8f3b019"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/model.bin",
+      "bytes": 242053603,
+      "sha256": "860d99f70a826652be43f1f79bcb6dd81e936f8cd5b27c67767b326daa1e21a7"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/shared_vocabulary.json",
+      "bytes": 2137483,
+      "sha256": "ee12302f160cdc16bbdf0c5ebf339d1413ca4e9285d27ee7425cbc1e99a4d86f"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/source.spm",
+      "bytes": 1016851,
+      "sha256": "a982dbb9362861151e36b0db1595b324cd1ce09acf46ce1f4d6d624e11c5807f"
+    },
+    {
+      "path": "<REPO>/model-store/downloads/opus-big/zle-en/target.spm",
+      "bytes": 802387,
+      "sha256": "e69faed7f1e60eec38c64cceba35cc4fb05ec6478082f4c8a14b141fd6596e9e"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/zle-de/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/zle-de/model.bin",
+      "bytes": 242207073,
+      "sha256": "e9468448e61f8ceb2ab819dc0c0cc2a235febc22d5fb3804e3d86c16b6873227"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/zle-de/shared_vocabulary.json",
+      "bytes": 2087259,
+      "sha256": "6af5d5d9ced5fdc4bf84b40c36f19e9e25e251155268be3641e77a14bc15c3f6"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/zle-de/source.spm",
+      "bytes": 1008968,
+      "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/zle-de/target.spm",
+      "bytes": 823197,
+      "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/de-zle/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/de-zle/model.bin",
+      "bytes": 242171023,
+      "sha256": "2534ced3ddba7feeb35745f4039a4133ac660ffcfd615e45a442471097803cf0"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/de-zle/shared_vocabulary.json",
+      "bytes": 2148905,
+      "sha256": "5b8652a61db35b73b254f0390930e7174ed1bfa047acc5b2df082ff97c03c911"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/de-zle/source.spm",
+      "bytes": 822915,
+      "sha256": "dde526685600b958138d2b3863bf9b8be10774bf8a99573aede7db619c9b5eb0"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/de-zle/target.spm",
+      "bytes": 1009491,
+      "sha256": "3341e4c42304e509ef8068c1b0726be116a8ad90b513c62638db210bf47b4fb6"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/en-es/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/en-es/model.bin",
+      "bytes": 235883903,
+      "sha256": "9332e2dd98f10fba1c3cf762d366c76f5f514122e630b074f2e7b9b1cc2072ea"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/en-es/shared_vocabulary.json",
+      "bytes": 1058959,
+      "sha256": "c7a6f1e3f43c2bff87035785f00792c3daeb079272263e4f5715b720c3269065"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/en-es/source.spm",
+      "bytes": 804235,
+      "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/en-es/target.spm",
+      "bytes": 824118,
+      "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/model.bin",
+      "bytes": 235576963,
+      "sha256": "01db09bd751bf4f835180f8ff811997d431eedce25c8c5b7921bbc3f90b53f88"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/shared_vocabulary.json",
+      "bytes": 1048434,
+      "sha256": "9079b872ce91bd50f78b7eca04e6fe72ff295a7ef2c726d177b43b23aeb6d126"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/source.spm",
+      "bytes": 820182,
+      "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134"
+    },
+    {
+      "path": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/target.spm",
+      "bytes": 802657,
+      "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e"
+    }
+  ]
+}

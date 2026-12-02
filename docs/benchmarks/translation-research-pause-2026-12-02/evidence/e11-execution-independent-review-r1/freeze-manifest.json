@@ -1,0 +1,28 @@
+{
+  "schema": "kat.e11.execution-independent-freeze.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:11:29-08:00",
+  "status": "SOURCE_REVIEW_FROZEN_NO_CONCRETE_BLOCKER_EXECUTION_PENDING",
+  "source_manifest_sha256": "1c251beadc65f2e49fb9fe7c94c77c91555c996a0f64a2f27329a4cc2299403d",
+  "supervisor_sha256": "fd899163eaf2ae72a257f1050d09422196e44791a7865a4f908afd6a2910ca24",
+  "files": [
+    {
+      "path": "review.json",
+      "bytes": 7851,
+      "sha256": "f83c0fc9a630b1d1cad758f5005a65e8fb7d184836eaa9ef3d0d17e873874e2e"
+    },
+    {
+      "path": "pin-checks.json",
+      "bytes": 7414,
+      "sha256": "2223b76f82c32bd778c08b73038d78f774150723873dfd97fc49a91274745fbf"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 6549,
+      "sha256": "2ceee78e10efaa9ba80f24e0a5869291677ae248755b0da828b8ab6525cd3222"
+    }
+  ],
+  "inputs_and_live_sources_unchanged": true,
+  "reviewed_helpers_executed": false,
+  "models_or_runtimes_hashed": false
+}

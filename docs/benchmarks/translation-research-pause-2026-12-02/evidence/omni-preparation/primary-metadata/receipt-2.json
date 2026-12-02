@@ -1,0 +1,47 @@
+{
+  "when": "2026-12-02T03:15:28.553408+00:00",
+  "files": [
+    {
+      "file": "transformers-v5.6.0-tag.json",
+      "url": "https://api.github.com/repos/huggingface/transformers/git/tags/cad9aa9f72c27583e437a2ca4726ab1294025844",
+      "bytes": 675,
+      "sha256": "e1785a18ac273d3d3c9f9453b7db21d1e23d265e25f046d60344dab121c24b41",
+      "ok": true
+    },
+    {
+      "file": "index2-README.md",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-2B/resolve/9bc08445315723eb9b77d1b93505915eb03c3f01/README.md",
+      "bytes": 24454,
+      "sha256": "26ae36182a7ed07b2f29838c51f6e3db0f2a25078200e3c712ca3ae5f9770052",
+      "ok": true
+    },
+    {
+      "file": "qwen35-2-README.md",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/15852e8c16360a2fea060d615a32b45270f8a8fc/README.md",
+      "bytes": 62814,
+      "sha256": "c0e83a849c776e6fa843d011f023132d942a0f0140d903205bf1c363adad2275",
+      "ok": true
+    },
+    {
+      "file": "qwen35-2-LICENSE.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "ok": true
+    },
+    {
+      "file": "qwenomni30-README.md",
+      "url": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct/resolve/26291f793822fb6be9555850f06dfe95f2d7e695/README.md",
+      "bytes": 90295,
+      "sha256": "0e44065c4c4a27071f7239afd5b5a33af5bc2e437dd7ea9950e51aafabfde3df",
+      "ok": true
+    },
+    {
+      "file": "librosa-0.11.0-pypi.json",
+      "url": "https://pypi.org/pypi/librosa/0.11.0/json",
+      "bytes": 10476,
+      "sha256": "79d3f6563def6ec637052356c3ff750144e1c865e47b0212a5ae818e370b0380",
+      "ok": true
+    }
+  ]
+}

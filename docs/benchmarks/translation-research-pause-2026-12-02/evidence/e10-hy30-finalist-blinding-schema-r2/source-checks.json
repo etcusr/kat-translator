@@ -1,0 +1,59 @@
+{
+  "schema": "kat.hy30.masker-schema-correction-checks.v1",
+  "status": "SOURCE_SCHEMA_CHECKS_PASS",
+  "host_id": "m1-max",
+  "original_helper_sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335",
+  "helper_sha256": "4f0c9da1ccb5499ab63fb1f06777f0e0a8c9ecded0d22c0090695b2ac02e2b31",
+  "patch_sha256": "fe8a0da65b88400a699f42294b3343fbe3b62edc28dfe7ec1dd1e4acba8289a7",
+  "actual_working80": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/corpus.json",
+    "bytes": 38895,
+    "sha256": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8"
+  },
+  "frozen_original_working80": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/working.json",
+    "bytes": 38895,
+    "sha256": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8"
+  },
+  "whole_file_bytes_equal": true,
+  "actual_cases_checked": 80,
+  "optional_presence": {
+    "kind": {
+      "str": 72,
+      "missing": 8
+    },
+    "essential_meaning": {
+      "missing": 76,
+      "str": 4
+    },
+    "reference": {
+      "missing": 75,
+      "str": 4,
+      "null": 1
+    }
+  },
+  "malformed_cases_rejected": 17,
+  "rejections": [
+    "missing-id",
+    "missing-source",
+    "missing-target",
+    "missing-text",
+    "missing-cohort",
+    "invalid-text-str",
+    "invalid-target-str",
+    "invalid-source-str",
+    "invalid-id-int",
+    "invalid-cohort-list",
+    "invalid-kind-str",
+    "invalid-kind-int",
+    "invalid-essential_meaning-str",
+    "invalid-essential_meaning-list",
+    "invalid-essential_meaning-NoneType",
+    "invalid-reference-str",
+    "invalid-reference-dict"
+  ],
+  "exact_absence_null_and_existing_values_preserved": true,
+  "model_output_private_mapping_timing_read": false,
+  "final100_new20_read": false,
+  "executed_scope": "Only AST-isolated need/frozen_criteria on authoritative working80 source data and malformed copies."
+}

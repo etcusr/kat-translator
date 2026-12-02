@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "created_unix": 1796206098.076386,
+  "entry_gate": {
+    "schema": "kat.hy30.admission.v1",
+    "eligible": true,
+    "host_id": "m1-max",
+    "created": "2026-12-01T22:25:24.103822-08:00",
+    "reason": "E03 is completed: accepted Index9B Bn still has material nucleobases/nucleosides and participant-role errors on the frozen ordinary inputs, while Hy7B retains three material errors and is not accepted. The agreed E10 plan permits investigation of a separate Mac quality profile; M1 Max64GiB can screen the official19.5GB Q4 artifact. This authorizes isolated preparation and evaluation, not automatic default or catalogue integration.",
+    "scope": "isolated_research_separate_mac_quality_profile",
+    "evidence": {
+      "e03_report": "docs/benchmarks/translation-e03-hymt3-2026-12-01/README.ru.md",
+      "e03_report_sha256": "0a7cd5a1a71e89e9402d81c4d509da1bbcb2d77a622b7a080c9747cb0ccb530b",
+      "e03_commit": "c2eef2698df254e0d87f700e09c1d61c8141b245"
+    },
+    "model": {
+      "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+      "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+      "file": "Hy-MT3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 19502694048,
+      "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "source": ".build/translation-continuation-2026-12-01/e10-prep/hy30-LICENSE.txt",
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    "schedule_note": "Preparation only in an idle M1 window while E08 prototype is developed. No download/build may overlap measurements. E10 inference follows E08/E09 decisions.",
+    "constraints": [
+      "No production catalogue/Auto changes by admission",
+      "No other Mac inference/build/download",
+      "Greedy/native versus HF stopping versus sampling are separate factors",
+      "Fresh paired Bn controls required",
+      "Finalist requires working/heldout confirmation and target-app acceptance"
+    ]
+  },
+  "admission_sha256": "48a74859ea94e2ced424a57b06158c41af398851e4b937c13fea19ff5783a8b5",
+  "hypothesis": "A separate Mac quality profile is useful only if important remaining errors decrease across obligatory directions and heldout/seed checks.",
+  "budget": {
+    "name": "product2048",
+    "context": 2048,
+    "prompt_cap": 1536,
+    "max_generated": 0,
+    "meaning": "remaining context; unchanged Kat product limit"
+  },
+  "comparison": "Model plus its actual supported runtime; greedy/native and sampler/stop changes kept separate.",
+  "native_smoke_sha256": "2c483275893507a1a0973db704335b657c474092df6476588bcf7edea5459c73",
+  "model_manifest_sha256": "3bbae1f98b061f9c252468e394a9c24ba934d55ac63434227631b081930a276e",
+  "bn_manifest_sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464",
+  "control_description": "Index9B / MLX0.32.5 / MTP2",
+  "criteria": {
+    "speed_percent": 10,
+    "absolute_drift_percent": 5,
+    "critical_regressions": 0
+  },
+  "quality": {
+    "known_ordinary": 29,
+    "known_stress": 1,
+    "fresh": 8,
+    "finalists_unique": 100,
+    "heldout": 20,
+    "sampled_seeds": [
+      2301,
+      2302,
+      2303
+    ],
+    "no_best_of_seed": true,
+    "finalist_run": "Separate confirmation after profile selection; never automatically open heldout cases"
+  },
+  "sequence": [
+    "greedy",
+    "fresh",
+    "profiles"
+  ],
+  "commands": [
+    [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "--config",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-schedule.json",
+      "--output-dir",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-receipts"
+    ],
+    [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "--config",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/fresh-schedule.json",
+      "--output-dir",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/fresh-receipts"
+    ],
+    [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "--config",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-schedule.json",
+      "--output-dir",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-receipts"
+    ]
+  ],
+  "evidence_policy": "Keep original raw outputs, all failed attempts, exact corpus/command/runtime pins; masking precedes identity/timing disclosure",
+  "analysis_argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+    "--config",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-schedule.json",
+    "--receipts",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-receipts/state.json",
+    "--output",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-summary.json",
+    "--drift",
+    "e10-hy30-01-bn:e10-hy30-07-bn",
+    "--pair",
+    "e10-hy30-01-bn:e10-hy30-02-production",
+    "--pair",
+    "e10-hy30-04-bn:e10-hy30-03-production",
+    "--pair",
+    "e10-hy30-05-bn:e10-hy30-06-production"
+  ],
+  "profile_drift_argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+    "--config",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-schedule.json",
+    "--receipts",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-receipts/state.json",
+    "--output",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-summary.json",
+    "--drift",
+    "e10-hy30-profiles-bn-start:e10-hy30-profiles-bn-end"
+  ],
+  "harness_inputs": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_profile.py",
+      "sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+      "sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_native_smoke.py",
+      "sha256": "73d8bb3999a56447c59b7b1de647dad0a16b7d73188419c507720e0d8574eaec"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    }
+  ],
+  "corpus_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/known-corpus.json",
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/fresh-corpus.json",
+      "sha256": "1a1aae731fe319237369b2240786835b2e43aac20b21da87f3714348e5b3f3f0"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profile-screen-corpus.json",
+      "sha256": "0f68eee12ed376e7cbbfa0b74920b4cbf976d6c08f47385969af0c17f37a6629"
+    }
+  ],
+  "script_sha256": "8013571be3f1616e7fff223e7e5523ee1e4661640c4553ee79f8f63071c0d060"
+}

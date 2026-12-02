@@ -1,0 +1,72 @@
+{
+  "selected_product_opus": {
+    "path": "<REPO>/Dependencies/build/opus/OpusRuntime.xcframework/macos-arm64/OpusRuntime.framework/OpusRuntime",
+    "resolved": "<REPO>/Dependencies/build/opus/OpusRuntime.xcframework/macos-arm64/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "exists": true,
+    "bytes": 3520456,
+    "metadata": {
+      "architectures": {
+        "exit_code": 0,
+        "output": "arm64\n",
+        "stderr": ""
+      },
+      "dependencies": {
+        "exit_code": 0,
+        "output": "<REPO>/Dependencies/build/opus/OpusRuntime.xcframework/macos-arm64/OpusRuntime.framework/OpusRuntime:\n\t@rpath/OpusRuntime.framework/Versions/A/OpusRuntime (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.32.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+        "stderr": ""
+      },
+      "load_commands": {
+        "exit_code": 0,
+        "output": "          cmd LC_ID_DYLIB\n      cmdsize 80\n         name @rpath/OpusRuntime.framework/Versions/A/OpusRuntime (offset 24)\n   time stamp 1 Wed Dec 31 16:00:01 1969\n      current version 0.0.0\ncompatibility version 0.0.0\n\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 1\n    minos 15.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1\n",
+        "stderr": ""
+      }
+    }
+  },
+  "retained_e05_r2": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/OpusRuntime",
+    "resolved": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "exists": true,
+    "bytes": 3520456,
+    "metadata": {
+      "architectures": {
+        "exit_code": 0,
+        "output": "arm64\n",
+        "stderr": ""
+      },
+      "dependencies": {
+        "exit_code": 0,
+        "output": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/OpusRuntime:\n\t@rpath/OpusRuntime.framework/Versions/A/OpusRuntime (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.32.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+        "stderr": ""
+      },
+      "load_commands": {
+        "exit_code": 0,
+        "output": "          cmd LC_ID_DYLIB\n      cmdsize 80\n         name @rpath/OpusRuntime.framework/Versions/A/OpusRuntime (offset 24)\n   time stamp 1 Wed Dec 31 16:00:01 1969\n      current version 0.0.0\ncompatibility version 0.0.0\n\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 1\n    minos 15.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1\n",
+        "stderr": ""
+      }
+    }
+  },
+  "before_e05": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-product-install/before-OpusRuntime.framework/OpusRuntime",
+    "resolved": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-product-install/before-OpusRuntime.framework/Versions/A/OpusRuntime",
+    "exists": true,
+    "bytes": 3519928,
+    "metadata": {
+      "architectures": {
+        "exit_code": 0,
+        "output": "arm64\n",
+        "stderr": ""
+      },
+      "dependencies": {
+        "exit_code": 0,
+        "output": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-product-install/before-OpusRuntime.framework/OpusRuntime:\n\t@rpath/OpusRuntime.framework/OpusRuntime (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n",
+        "stderr": ""
+      },
+      "load_commands": {
+        "exit_code": 0,
+        "output": "          cmd LC_ID_DYLIB\n      cmdsize 72\n         name @rpath/OpusRuntime.framework/OpusRuntime (offset 24)\n   time stamp 1 Wed Dec 31 16:00:01 1969\n      current version 0.0.0\ncompatibility version 0.0.0\n\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 1\n    minos 15.0\n      sdk 27.0\n   ntools 1\n     tool 3\n  version 27037.1\n",
+        "stderr": ""
+      }
+    }
+  }
+}
+

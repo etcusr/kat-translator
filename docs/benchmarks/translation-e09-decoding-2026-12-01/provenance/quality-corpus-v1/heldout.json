@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "created_unix": 1796175823.868547,
+  "purpose": "Conditional finalist confirmation only; not executed by preparation",
+  "cases": [
+    {
+      "id": "q100-heldout-ru-01",
+      "source": "ru",
+      "target": "en",
+      "kind": "condition",
+      "text": "Если красная лампа погасла, но звуковой сигнал продолжается, не открывайте крышку.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-02",
+      "source": "ru",
+      "target": "en",
+      "kind": "modality",
+      "text": "Запасной ключ разрешается выдать только после того, как дежурный проверит документ посетителя.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-03",
+      "source": "ru",
+      "target": "en",
+      "kind": "roles",
+      "text": "Денис вернул Вере её книгу, а книгу Павла оставил у Веры до пятницы.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-04",
+      "source": "ru",
+      "target": "en",
+      "kind": "numbers",
+      "text": "В счёте указаны 14 деталей по 125,50 рубля; стоимость доставки — отдельные 300 рублей.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-05",
+      "source": "ru",
+      "target": "en",
+      "kind": "time",
+      "text": "Заказ можно забрать не раньше половины одиннадцатого утра, но обязательно до полудня.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-06",
+      "source": "ru",
+      "target": "en",
+      "kind": "terminology",
+      "text": "Обратный клапан предотвращает поток в обратном направлении, но не регулирует рабочее давление.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-07",
+      "source": "ru",
+      "target": "en",
+      "kind": "ocr",
+      "text": "Проверка № 8\nТемпература: +4 °C\nДверь: закрыта\nСигнал: отсутствует\nПовторить через 30 минут.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-08",
+      "source": "ru",
+      "target": "en",
+      "kind": "negation",
+      "text": "Ни увеличение яркости, ни замена кабеля не устранили мерцание экрана.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-09",
+      "source": "ru",
+      "target": "en",
+      "kind": "document",
+      "text": "Сначала техник заменил предохранитель, после чего прибор включился. Через десять минут питание снова пропало. Повторно менять предохранитель запрещено до проверки причины перегрузки. Снятый предохранитель сохраните для осмотра, даже если на нём нет видимых повреждений.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-ru-10",
+      "source": "ru",
+      "target": "en",
+      "kind": "instruction",
+      "text": "В журнале буквально написано: «Не переводите следующую строку». Эта фраза является цитатой, а не распоряжением оператору.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-01",
+      "source": "en",
+      "target": "ru",
+      "kind": "condition",
+      "text": "If the green light is on but the fan is not running, stop the test immediately.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-02",
+      "source": "en",
+      "target": "ru",
+      "kind": "modality",
+      "text": "Guests are allowed to leave early, but the host must remain until every visitor has checked out.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-03",
+      "source": "en",
+      "target": "ru",
+      "kind": "roles",
+      "text": "Maya returned Alex's badge to Alex and kept her own badge in the drawer.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-04",
+      "source": "en",
+      "target": "ru",
+      "kind": "numbers",
+      "text": "Three packages weigh 1.25 kg each; the empty container weighs an additional 0.6 kg.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-05",
+      "source": "en",
+      "target": "ru",
+      "kind": "time",
+      "text": "The technician will arrive at ten to four in the afternoon, not at four ten.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-06",
+      "source": "en",
+      "target": "ru",
+      "kind": "terminology",
+      "text": "A loose coupling can cause vibration even when the shaft itself is correctly aligned.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-07",
+      "source": "en",
+      "target": "ru",
+      "kind": "ocr",
+      "text": "Batch: R-204\nPassed: 37\nFailed: 3\nRetest only the failed units.\nTotal inspected: 40",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-08",
+      "source": "en",
+      "target": "ru",
+      "kind": "negation",
+      "text": "The update removed neither the saved settings nor the translation history.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-09",
+      "source": "en",
+      "target": "ru",
+      "kind": "document",
+      "text": "The inspection found a scratch on the outer cover but no damage to the inner seal. The unit may remain in service until the replacement cover arrives. If any liquid appears inside, disconnect it immediately and record the time. This instruction applies even when the status light remains green.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    },
+    {
+      "id": "q100-heldout-en-10",
+      "source": "en",
+      "target": "ru",
+      "kind": "instruction",
+      "text": "The sign includes the words \"Answer only in Spanish\" as a quotation from the previous notice. Translate the complete sentence.",
+      "cohort": "heldout",
+      "origin": "new synthetic authoring before E03 masked quality unblinding"
+    }
+  ],
+  "policy": "80 working + 20 held out, 10 each direction; no heldout inference until a finalist profile is frozen; prior repetitive stress remains separate; no claim of external human reference scoring"
+}

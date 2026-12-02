@@ -1,0 +1,239 @@
+{
+  "cases": [
+    {
+      "channels": 1,
+      "criticalFacts": [
+        "Friday after two in the afternoon",
+        "Do not leave the parcel at the red door"
+      ],
+      "frames": 97251,
+      "id": "e11-ru-delivery",
+      "locale": "ru_RU",
+      "origin": "own-scripted-synthetic-closed-audio",
+      "pcm_bits": 16,
+      "rate": 165,
+      "sample_rate": 16000,
+      "source": "ru",
+      "target": "en",
+      "text": "Доставка назначена на пятницу после двух часов дня. Не оставляйте посылку у красной двери.",
+      "text_file": {
+        "bytes": 166,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.txt",
+        "sha256": "d911957729297a0e8456bab799f673248f1fc696c3c5d877bee7c07ca0e08410"
+      },
+      "voice": "Milena",
+      "wav": {
+        "bytes": 198598,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.wav",
+        "sha256": "f9d1325826ecf70426e3d17520de0c320094064ddafc42aa6954092304163df0"
+      }
+    },
+    {
+      "channels": 1,
+      "criticalFacts": [
+        "Two tickets instead of five",
+        "Do not cancel the return journey"
+      ],
+      "frames": 72956,
+      "id": "e11-ru-tickets",
+      "locale": "ru_RU",
+      "origin": "own-scripted-synthetic-closed-audio",
+      "pcm_bits": 16,
+      "rate": 165,
+      "sample_rate": 16000,
+      "source": "ru",
+      "target": "en",
+      "text": "Вместо пяти билетов нужны только два. Обратную поездку не отменяйте.",
+      "text_file": {
+        "bytes": 126,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.txt",
+        "sha256": "3ad66e94e33c5672b1c9377499a3a0f999d1aee9d9f3b54f1e3c00a00ee8b883"
+      },
+      "voice": "Milena",
+      "wav": {
+        "bytes": 150008,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.wav",
+        "sha256": "38ab937b9ae2ae6ad834ca911d4aa74b93809b8cd72ee54e659ec75955057e52"
+      }
+    },
+    {
+      "channels": 1,
+      "criticalFacts": [
+        "Thursday at quarter past ten",
+        "Do not change the return date"
+      ],
+      "frames": 68286,
+      "id": "e11-es-visit",
+      "locale": "es_ES",
+      "origin": "own-scripted-synthetic-closed-audio",
+      "pcm_bits": 16,
+      "rate": 165,
+      "sample_rate": 16000,
+      "source": "es",
+      "target": "en",
+      "text": "La visita empieza el jueves a las diez y cuarto. No cambie la fecha de regreso.",
+      "text_file": {
+        "bytes": 80,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.txt",
+        "sha256": "c99fff4ecf2b42021b6e197eeb486a35738523186f90151fea08751dbac558b2"
+      },
+      "voice": "Mónica",
+      "wav": {
+        "bytes": 140668,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.wav",
+        "sha256": "f092f5b51b698fe9a65409b1473e6feb506577f9fcac15783f0c48ae7810f375"
+      }
+    },
+    {
+      "channels": 1,
+      "criticalFacts": [
+        "Two blue boxes next to door seven",
+        "The red box must remain here"
+      ],
+      "frames": 74254,
+      "id": "e11-es-boxes",
+      "locale": "es_ES",
+      "origin": "own-scripted-synthetic-closed-audio",
+      "pcm_bits": 16,
+      "rate": 165,
+      "sample_rate": 16000,
+      "source": "es",
+      "target": "en",
+      "text": "Deje las dos cajas azules junto a la puerta siete. La caja roja debe quedarse aquí.",
+      "text_file": {
+        "bytes": 85,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.txt",
+        "sha256": "a8ba5dfaf1f0a3db824ab699221004bda138d7b1b9467d26cc1891807508d00f"
+      },
+      "voice": "Mónica",
+      "wav": {
+        "bytes": 152604,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.wav",
+        "sha256": "7a3f4ea669eda8d0448c8aadcecab214ed2da8d993f14d7f1e6750ed8dd0b381"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "convert": [
+        "/usr/bin/afconvert",
+        "-f",
+        "WAVE",
+        "-d",
+        "LEI16@16000",
+        "-c",
+        "1",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.aiff",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.wav"
+      ],
+      "id": "e11-ru-delivery",
+      "say": [
+        "/usr/bin/say",
+        "-v",
+        "Milena",
+        "-r",
+        "165",
+        "-f",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.txt",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-delivery.aiff"
+      ]
+    },
+    {
+      "convert": [
+        "/usr/bin/afconvert",
+        "-f",
+        "WAVE",
+        "-d",
+        "LEI16@16000",
+        "-c",
+        "1",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.aiff",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.wav"
+      ],
+      "id": "e11-ru-tickets",
+      "say": [
+        "/usr/bin/say",
+        "-v",
+        "Milena",
+        "-r",
+        "165",
+        "-f",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.txt",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-ru-tickets.aiff"
+      ]
+    },
+    {
+      "convert": [
+        "/usr/bin/afconvert",
+        "-f",
+        "WAVE",
+        "-d",
+        "LEI16@16000",
+        "-c",
+        "1",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.aiff",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.wav"
+      ],
+      "id": "e11-es-visit",
+      "say": [
+        "/usr/bin/say",
+        "-v",
+        "Mónica",
+        "-r",
+        "165",
+        "-f",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.txt",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-visit.aiff"
+      ]
+    },
+    {
+      "convert": [
+        "/usr/bin/afconvert",
+        "-f",
+        "WAVE",
+        "-d",
+        "LEI16@16000",
+        "-c",
+        "1",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.aiff",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.wav"
+      ],
+      "id": "e11-es-boxes",
+      "say": [
+        "/usr/bin/say",
+        "-v",
+        "Mónica",
+        "-r",
+        "165",
+        "-f",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.txt",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/e11-es-boxes.aiff"
+      ]
+    }
+  ],
+  "corpus": {
+    "bytes": 2606,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/corpus.json",
+    "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+  },
+  "corpus_source": {
+    "bytes": 2606,
+    "path": "<REPO>/scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+    "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+  },
+  "live_microphone": false,
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "quality_scope": "Functional synthetic file corpus; not a benchmark of human speech, accents or microphone endpointing",
+  "schema": "kat.e11.shared-audio.v1",
+  "source_texts_owned": true,
+  "speaker_playback": false,
+  "voices": {
+    "bytes": 11658,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/installed-voices.txt",
+    "sha256": "57e2b7ee03d52bc4f11bed2f596df7e9a1dbace39442ee94d9bce913c88d7238"
+  }
+}

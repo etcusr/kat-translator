@@ -1,0 +1,129 @@
+{
+  "baseline_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-integration-baseline/manifest.json",
+    "bytes": 5549,
+    "sha256": "50ec90d6e428c890dd5cd323e5f90daf3a153607d48115ce458ae148d62710e7"
+  },
+  "baseline_live_snapshot": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-integration-baseline/tree/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 6128,
+    "sha256": "cf969d13cbe5a0934c4dd4a439557d81a29be879380d25ee569badfe1d2e9cab"
+  },
+  "candidate_live": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  },
+  "baseline": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/inputs/baseline_opus_gpu.py",
+    "bytes": 6128,
+    "sha256": "cf969d13cbe5a0934c4dd4a439557d81a29be879380d25ee569badfe1d2e9cab"
+  },
+  "candidate": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/inputs/candidate_opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/corpus.json",
+    "bytes": 11924,
+    "sha256": "c078fb4075ab58993193f94be5029d1dad30cdd95a36f70966ac0506a50f7388"
+  },
+  "manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/pytorch-model-pins.json",
+    "bytes": 3531,
+    "sha256": "34e291851d78c049c0bdff3debb1e42a0ff50b3da8fb39fae75b1b9d139f4b4c"
+  },
+  "discovery": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/state.json",
+      "bytes": 18409,
+      "sha256": "7c46c4422c2b28a227ea8e2f3225c35b2d4dd959776a79b7e7a4e24fabea7a7b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/batch8-gate.json",
+      "bytes": 389,
+      "sha256": "f947abd4da083117cda60d19d78914de4238391456b52013268b768bb6d7fa0d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-summary.json",
+      "bytes": 194011,
+      "sha256": "d23fe844e7e23bff39c83d8d0978ccd9967c9a1a92716f7f7fff99f1d47fd06d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-nested-audit.json",
+      "bytes": 11014,
+      "sha256": "fbb1501746ef1d2533664b21abe452720d69822ebb5e1fbe83e3a626e1034d2c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-summary.json",
+      "bytes": 179202,
+      "sha256": "7c5b61c095ba179a8717560d44d5472319401ce2e975efce04e5e94a5159857c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-nested-audit.json",
+      "bytes": 10781,
+      "sha256": "206cb9e2de62066e7f3b5889cbe894dff4027db9f3550118386eabe9248d4f27"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/corpus.json",
+      "bytes": 6181,
+      "sha256": "e8e0fe8357b80c625d0270cf2ef69434bc7a9997a93de31603c1a6475b36de01"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/batch8-derived-corpus.json",
+      "bytes": 5911,
+      "sha256": "5552496e6e60bbe54e7ca38bc4a3c5e4363966df3b5777bfcb6a0d28154e64bc"
+    }
+  ],
+  "helpers": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_confirm.py",
+      "bytes": 13171,
+      "sha256": "63fe1000c6414728c4fb146710355492f46598b64a2079231193341b00fa319c"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_bench.py",
+      "bytes": 12659,
+      "sha256": "61782a6c9f1e8ac59d81efd212d9ffe09ba15a3286fa196fdfec9b666783b978"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+      "bytes": 7215,
+      "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+    }
+  ],
+  "metrics": {
+    "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+    "bytes": 50864,
+    "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+  },
+  "model": "<REPO>/model-store/research/opus-gpu-pinned",
+  "scalar_contract_unchanged": true,
+  "frozen_preimplementation_commit": "f1dbf2f25ad7940b175cf4cb06237cf4946a88c0"
+}

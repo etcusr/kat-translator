@@ -1,0 +1,5441 @@
+{
+  "schema_version": 1,
+  "generated_unix": 1796182165.621022,
+  "status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-schedule.json",
+    "sha256": "48c27ed522bc613253c1b99daacb16056cd33aa357947492cf229dd9bca622fb"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts/state.json",
+    "sha256": "7b49e557f0de5c02239375bb60ae7485d91d78b06724b64a193610a03306e629"
+  },
+  "analyzer_sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+  "quantile_method": "nearest rank: sorted[ceil(p*n)-1]; p50 is not averaged for even n; p95 is descriptive",
+  "scopes": {
+    "ordinary": "all expected case IDs except mtp-synthetic_long_ru",
+    "stress": "mtp-synthetic_long_ru"
+  },
+  "outputs_policy": "Full translations remain unchanged in raw JSONL. Summary contains exact UTF-8 output hashes and locations; no truncation/normalization.",
+  "statistics_policy": "Warmups and functional checks excluded. Means/ranges describe observed blocks; no CI, causal claim or translation-quality score.",
+  "runs": [
+    {
+      "id": "e05-batch1-vs4-01-baseline",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-01-baseline.jsonl",
+      "jsonl_sha256": "ea2b95ee9d78087cdce365852c69152260634fccb49be5ec680c7ff37db42efc",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4342
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-de-ru-rental",
+          "e05-es-en-travel",
+          "e05-en-es-archive",
+          "e05-es-en-workshop",
+          "e05-de-ru-museum",
+          "e05-en-es-library",
+          "e05-ru-de-equipment",
+          "e05-ru-de-delivery"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.264984289882705,
+            "mean": 0.6581230362353381,
+            "p50": 0.6303629579488188,
+            "p95": 0.7996493329992518,
+            "min": 0.5702034999849275,
+            "max": 0.7996493329992518,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005594998365268111,
+              "mean": 6.993747956585139e-05,
+              "p50": 6.683298852294683e-05,
+              "p95": 8.608296047896147e-05,
+              "min": 6.174994632601738e-05,
+              "max": 8.608296047896147e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3895109578734264,
+              "mean": 0.0486888697341783,
+              "p50": 0.062168915988877416,
+              "p95": 0.06916608288884163,
+              "min": 1.0624993592500687e-05,
+              "max": 0.06916608288884163,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.874431875068694,
+              "mean": 0.6093039843835868,
+              "p50": 0.5978635000064969,
+              "p95": 0.7373392500448972,
+              "min": 0.5450315000489354,
+              "max": 0.7373392500448972,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 557876208,
+              "resident": 573423616,
+              "resident_process_peak": 573423616,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 557876208,
+            "process_footprint_sampled_peak_mib": 532.0322113037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.264984289882705,
+            "mean": 0.6581230362353381,
+            "p50": 0.6303629579488188,
+            "p95": 0.7996493329992518,
+            "min": 0.5702034999849275,
+            "max": 0.7996493329992518,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005594998365268111,
+              "mean": 6.993747956585139e-05,
+              "p50": 6.683298852294683e-05,
+              "p95": 8.608296047896147e-05,
+              "min": 6.174994632601738e-05,
+              "max": 8.608296047896147e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3895109578734264,
+              "mean": 0.0486888697341783,
+              "p50": 0.062168915988877416,
+              "p95": 0.06916608288884163,
+              "min": 1.0624993592500687e-05,
+              "max": 0.06916608288884163,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.874431875068694,
+              "mean": 0.6093039843835868,
+              "p50": 0.5978635000064969,
+              "p95": 0.7373392500448972,
+              "min": 0.5450315000489354,
+              "max": 0.7373392500448972,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 557876208,
+              "resident": 573423616,
+              "resident_process_peak": 573423616,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 557876208,
+            "process_footprint_sampled_peak_mib": 532.0322113037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-01-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.264984289882705,
+                "mean": 0.6581230362353381,
+                "p50": 0.6303629579488188,
+                "p95": 0.7996493329992518,
+                "min": 0.5702034999849275,
+                "max": 0.7996493329992518,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005594998365268111,
+                  "mean": 6.993747956585139e-05,
+                  "p50": 6.683298852294683e-05,
+                  "p95": 8.608296047896147e-05,
+                  "min": 6.174994632601738e-05,
+                  "max": 8.608296047896147e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3895109578734264,
+                  "mean": 0.0486888697341783,
+                  "p50": 0.062168915988877416,
+                  "p95": 0.06916608288884163,
+                  "min": 1.0624993592500687e-05,
+                  "max": 0.06916608288884163,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.874431875068694,
+                  "mean": 0.6093039843835868,
+                  "p50": 0.5978635000064969,
+                  "p95": 0.7373392500448972,
+                  "min": 0.5450315000489354,
+                  "max": 0.7373392500448972,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 557876208,
+                  "resident": 573423616,
+                  "resident_process_peak": 573423616,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 557876208,
+                "process_footprint_sampled_peak_mib": 532.0322113037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.264984289882705,
+                "mean": 0.6581230362353381,
+                "p50": 0.6303629579488188,
+                "p95": 0.7996493329992518,
+                "min": 0.5702034999849275,
+                "max": 0.7996493329992518,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005594998365268111,
+                  "mean": 6.993747956585139e-05,
+                  "p50": 6.683298852294683e-05,
+                  "p95": 8.608296047896147e-05,
+                  "min": 6.174994632601738e-05,
+                  "max": 8.608296047896147e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3895109578734264,
+                  "mean": 0.0486888697341783,
+                  "p50": 0.062168915988877416,
+                  "p95": 0.06916608288884163,
+                  "min": 1.0624993592500687e-05,
+                  "max": 0.06916608288884163,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.874431875068694,
+                  "mean": 0.6093039843835868,
+                  "p50": 0.5978635000064969,
+                  "p95": 0.7373392500448972,
+                  "min": 0.5450315000489354,
+                  "max": 0.7373392500448972,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 557876208,
+                  "resident": 573423616,
+                  "resident_process_peak": 573423616,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 557876208,
+                "process_footprint_sampled_peak_mib": 532.0322113037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 557876208,
+          "resident": 573423616,
+          "resident_process_peak": 573423616,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 557876208,
+        "process_footprint_sampled_peak_mib": 532.0322113037109,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6",
+              "utf8_bytes": 304,
+              "characters": 304
+            }
+          ],
+          "distinct_successful_hashes": [
+            "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5",
+              "utf8_bytes": 447,
+              "characters": 246
+            }
+          ],
+          "distinct_successful_hashes": [
+            "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-02-candidate",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-02-candidate.jsonl",
+      "jsonl_sha256": "be9a989c7ffcc78775c1a0199e40498eda225da194dd34e638e6675bafd5c998",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4342
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-de-ru-rental",
+          "e05-es-en-travel",
+          "e05-en-es-archive",
+          "e05-es-en-workshop",
+          "e05-de-ru-museum",
+          "e05-en-es-library",
+          "e05-ru-de-equipment",
+          "e05-ru-de-delivery"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.5845764161786065,
+            "mean": 0.3230720520223258,
+            "p50": 0.31310337502509356,
+            "p95": 0.42482125002425164,
+            "min": 0.2472585419891402,
+            "max": 0.42482125002425164,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0004762078169733286,
+              "mean": 5.9525977121666074e-05,
+              "p50": 5.879194941371679e-05,
+              "p95": 6.779201794415712e-05,
+              "min": 4.87080542370677e-05,
+              "max": 6.779201794415712e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3881479168776423,
+              "mean": 0.048518489609705284,
+              "p50": 0.06248579197563231,
+              "p95": 0.06909683393314481,
+              "min": 1.0207993909716606e-05,
+              "max": 0.06909683393314481,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.19556533487048,
+              "mean": 0.27444566685881,
+              "p50": 0.259398499969393,
+              "p95": 0.3622307500336319,
+              "min": 0.24463762494269758,
+              "max": 0.3622307500336319,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 623854648,
+              "resident": 639352832,
+              "resident_process_peak": 639352832,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 623854648,
+            "process_footprint_sampled_peak_mib": 594.9541549682617,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.5845764161786065,
+            "mean": 0.3230720520223258,
+            "p50": 0.31310337502509356,
+            "p95": 0.42482125002425164,
+            "min": 0.2472585419891402,
+            "max": 0.42482125002425164,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0004762078169733286,
+              "mean": 5.9525977121666074e-05,
+              "p50": 5.879194941371679e-05,
+              "p95": 6.779201794415712e-05,
+              "min": 4.87080542370677e-05,
+              "max": 6.779201794415712e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3881479168776423,
+              "mean": 0.048518489609705284,
+              "p50": 0.06248579197563231,
+              "p95": 0.06909683393314481,
+              "min": 1.0207993909716606e-05,
+              "max": 0.06909683393314481,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.19556533487048,
+              "mean": 0.27444566685881,
+              "p50": 0.259398499969393,
+              "p95": 0.3622307500336319,
+              "min": 0.24463762494269758,
+              "max": 0.3622307500336319,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 623854648,
+              "resident": 639352832,
+              "resident_process_peak": 639352832,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 623854648,
+            "process_footprint_sampled_peak_mib": 594.9541549682617,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-02-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.5845764161786065,
+                "mean": 0.3230720520223258,
+                "p50": 0.31310337502509356,
+                "p95": 0.42482125002425164,
+                "min": 0.2472585419891402,
+                "max": 0.42482125002425164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0004762078169733286,
+                  "mean": 5.9525977121666074e-05,
+                  "p50": 5.879194941371679e-05,
+                  "p95": 6.779201794415712e-05,
+                  "min": 4.87080542370677e-05,
+                  "max": 6.779201794415712e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3881479168776423,
+                  "mean": 0.048518489609705284,
+                  "p50": 0.06248579197563231,
+                  "p95": 0.06909683393314481,
+                  "min": 1.0207993909716606e-05,
+                  "max": 0.06909683393314481,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.19556533487048,
+                  "mean": 0.27444566685881,
+                  "p50": 0.259398499969393,
+                  "p95": 0.3622307500336319,
+                  "min": 0.24463762494269758,
+                  "max": 0.3622307500336319,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623854648,
+                  "resident": 639352832,
+                  "resident_process_peak": 639352832,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623854648,
+                "process_footprint_sampled_peak_mib": 594.9541549682617,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.5845764161786065,
+                "mean": 0.3230720520223258,
+                "p50": 0.31310337502509356,
+                "p95": 0.42482125002425164,
+                "min": 0.2472585419891402,
+                "max": 0.42482125002425164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0004762078169733286,
+                  "mean": 5.9525977121666074e-05,
+                  "p50": 5.879194941371679e-05,
+                  "p95": 6.779201794415712e-05,
+                  "min": 4.87080542370677e-05,
+                  "max": 6.779201794415712e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3881479168776423,
+                  "mean": 0.048518489609705284,
+                  "p50": 0.06248579197563231,
+                  "p95": 0.06909683393314481,
+                  "min": 1.0207993909716606e-05,
+                  "max": 0.06909683393314481,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.19556533487048,
+                  "mean": 0.27444566685881,
+                  "p50": 0.259398499969393,
+                  "p95": 0.3622307500336319,
+                  "min": 0.24463762494269758,
+                  "max": 0.3622307500336319,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623854648,
+                  "resident": 639352832,
+                  "resident_process_peak": 639352832,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623854648,
+                "process_footprint_sampled_peak_mib": 594.9541549682617,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 623854648,
+          "resident": 639352832,
+          "resident_process_peak": 639352832,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 623854648,
+        "process_footprint_sampled_peak_mib": 594.9541549682617,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b",
+              "utf8_bytes": 307,
+              "characters": 307
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e",
+              "utf8_bytes": 437,
+              "characters": 241
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-03-candidate",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-03-candidate.jsonl",
+      "jsonl_sha256": "6ea1dabbf04ee7b0f34dab784eaa6d2e68f4527e3711df69d551dd9c50e9da10",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4343
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-ru-de-delivery",
+          "e05-ru-de-equipment",
+          "e05-es-en-workshop",
+          "e05-de-ru-museum",
+          "e05-de-ru-rental",
+          "e05-es-en-travel",
+          "e05-en-es-archive",
+          "e05-en-es-library"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.439040207886137,
+            "mean": 0.30488002598576713,
+            "p50": 0.2821209999965504,
+            "p95": 0.4179337499663234,
+            "min": 0.24250041600316763,
+            "max": 0.4179337499663234,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005237909499555826,
+              "mean": 6.547386874444783e-05,
+              "p50": 6.429199129343033e-05,
+              "p95": 7.850001566112041e-05,
+              "min": 4.99580055475235e-05,
+              "max": 7.850001566112041e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.2545840000966564,
+              "mean": 0.03182300001208205,
+              "p50": 1.166702713817358e-05,
+              "p95": 0.06863812496885657,
+              "min": 1.0791001841425896e-05,
+              "max": 0.06863812496885657,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.1834974591620266,
+              "mean": 0.27293718239525333,
+              "p50": 0.25742587505374104,
+              "p95": 0.3555531670572236,
+              "min": 0.24238641699776053,
+              "max": 0.3555531670572236,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 592774152,
+              "resident": 608305152,
+              "resident_process_peak": 608305152,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 592774152,
+            "process_footprint_sampled_peak_mib": 565.3134841918945,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.439040207886137,
+            "mean": 0.30488002598576713,
+            "p50": 0.2821209999965504,
+            "p95": 0.4179337499663234,
+            "min": 0.24250041600316763,
+            "max": 0.4179337499663234,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005237909499555826,
+              "mean": 6.547386874444783e-05,
+              "p50": 6.429199129343033e-05,
+              "p95": 7.850001566112041e-05,
+              "min": 4.99580055475235e-05,
+              "max": 7.850001566112041e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.2545840000966564,
+              "mean": 0.03182300001208205,
+              "p50": 1.166702713817358e-05,
+              "p95": 0.06863812496885657,
+              "min": 1.0791001841425896e-05,
+              "max": 0.06863812496885657,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.1834974591620266,
+              "mean": 0.27293718239525333,
+              "p50": 0.25742587505374104,
+              "p95": 0.3555531670572236,
+              "min": 0.24238641699776053,
+              "max": 0.3555531670572236,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 592774152,
+              "resident": 608305152,
+              "resident_process_peak": 608305152,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 592774152,
+            "process_footprint_sampled_peak_mib": 565.3134841918945,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-03-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.439040207886137,
+                "mean": 0.30488002598576713,
+                "p50": 0.2821209999965504,
+                "p95": 0.4179337499663234,
+                "min": 0.24250041600316763,
+                "max": 0.4179337499663234,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005237909499555826,
+                  "mean": 6.547386874444783e-05,
+                  "p50": 6.429199129343033e-05,
+                  "p95": 7.850001566112041e-05,
+                  "min": 4.99580055475235e-05,
+                  "max": 7.850001566112041e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.2545840000966564,
+                  "mean": 0.03182300001208205,
+                  "p50": 1.166702713817358e-05,
+                  "p95": 0.06863812496885657,
+                  "min": 1.0791001841425896e-05,
+                  "max": 0.06863812496885657,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1834974591620266,
+                  "mean": 0.27293718239525333,
+                  "p50": 0.25742587505374104,
+                  "p95": 0.3555531670572236,
+                  "min": 0.24238641699776053,
+                  "max": 0.3555531670572236,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 592774152,
+                  "resident": 608305152,
+                  "resident_process_peak": 608305152,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 592774152,
+                "process_footprint_sampled_peak_mib": 565.3134841918945,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.439040207886137,
+                "mean": 0.30488002598576713,
+                "p50": 0.2821209999965504,
+                "p95": 0.4179337499663234,
+                "min": 0.24250041600316763,
+                "max": 0.4179337499663234,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005237909499555826,
+                  "mean": 6.547386874444783e-05,
+                  "p50": 6.429199129343033e-05,
+                  "p95": 7.850001566112041e-05,
+                  "min": 4.99580055475235e-05,
+                  "max": 7.850001566112041e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.2545840000966564,
+                  "mean": 0.03182300001208205,
+                  "p50": 1.166702713817358e-05,
+                  "p95": 0.06863812496885657,
+                  "min": 1.0791001841425896e-05,
+                  "max": 0.06863812496885657,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1834974591620266,
+                  "mean": 0.27293718239525333,
+                  "p50": 0.25742587505374104,
+                  "p95": 0.3555531670572236,
+                  "min": 0.24238641699776053,
+                  "max": 0.3555531670572236,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 592774152,
+                  "resident": 608305152,
+                  "resident_process_peak": 608305152,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 592774152,
+                "process_footprint_sampled_peak_mib": 565.3134841918945,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 592774152,
+          "resident": 608305152,
+          "resident_process_peak": 608305152,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 592774152,
+        "process_footprint_sampled_peak_mib": 565.3134841918945,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b",
+              "utf8_bytes": 307,
+              "characters": 307
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e",
+              "utf8_bytes": 437,
+              "characters": 241
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-04-baseline",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-04-baseline.jsonl",
+      "jsonl_sha256": "87c2d2301b59b6b2a9ed2faae1bda40c2f501c780abd9a21f239add283448f23",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4343
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-ru-de-delivery",
+          "e05-ru-de-equipment",
+          "e05-es-en-workshop",
+          "e05-de-ru-museum",
+          "e05-de-ru-rental",
+          "e05-es-en-travel",
+          "e05-en-es-archive",
+          "e05-en-es-library"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.150220541050658,
+            "mean": 0.6437775676313322,
+            "p50": 0.6309402920305729,
+            "p95": 0.80992300005164,
+            "min": 0.5495328330434859,
+            "max": 0.80992300005164,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005630438681691885,
+              "mean": 7.038048352114856e-05,
+              "p50": 6.78749056532979e-05,
+              "p95": 8.31669894978404e-05,
+              "min": 5.53749268874526e-05,
+              "max": 8.31669894978404e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.26154366484843194,
+              "mean": 0.03269295810605399,
+              "p50": 1.154094934463501e-05,
+              "p95": 0.07578795799054205,
+              "min": 1.0874937288463116e-05,
+              "max": 0.07578795799054205,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.8876224991399795,
+              "mean": 0.6109528123924974,
+              "p50": 0.5975977090420201,
+              "p95": 0.7478311660233885,
+              "min": 0.5493979160673916,
+              "max": 0.7478311660233885,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 558941168,
+              "resident": 574488576,
+              "resident_process_peak": 574488576,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 558941168,
+            "process_footprint_sampled_peak_mib": 533.0478363037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.150220541050658,
+            "mean": 0.6437775676313322,
+            "p50": 0.6309402920305729,
+            "p95": 0.80992300005164,
+            "min": 0.5495328330434859,
+            "max": 0.80992300005164,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005630438681691885,
+              "mean": 7.038048352114856e-05,
+              "p50": 6.78749056532979e-05,
+              "p95": 8.31669894978404e-05,
+              "min": 5.53749268874526e-05,
+              "max": 8.31669894978404e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.26154366484843194,
+              "mean": 0.03269295810605399,
+              "p50": 1.154094934463501e-05,
+              "p95": 0.07578795799054205,
+              "min": 1.0874937288463116e-05,
+              "max": 0.07578795799054205,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.8876224991399795,
+              "mean": 0.6109528123924974,
+              "p50": 0.5975977090420201,
+              "p95": 0.7478311660233885,
+              "min": 0.5493979160673916,
+              "max": 0.7478311660233885,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 558941168,
+              "resident": 574488576,
+              "resident_process_peak": 574488576,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 558941168,
+            "process_footprint_sampled_peak_mib": 533.0478363037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-04-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.150220541050658,
+                "mean": 0.6437775676313322,
+                "p50": 0.6309402920305729,
+                "p95": 0.80992300005164,
+                "min": 0.5495328330434859,
+                "max": 0.80992300005164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005630438681691885,
+                  "mean": 7.038048352114856e-05,
+                  "p50": 6.78749056532979e-05,
+                  "p95": 8.31669894978404e-05,
+                  "min": 5.53749268874526e-05,
+                  "max": 8.31669894978404e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26154366484843194,
+                  "mean": 0.03269295810605399,
+                  "p50": 1.154094934463501e-05,
+                  "p95": 0.07578795799054205,
+                  "min": 1.0874937288463116e-05,
+                  "max": 0.07578795799054205,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8876224991399795,
+                  "mean": 0.6109528123924974,
+                  "p50": 0.5975977090420201,
+                  "p95": 0.7478311660233885,
+                  "min": 0.5493979160673916,
+                  "max": 0.7478311660233885,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 558941168,
+                  "resident": 574488576,
+                  "resident_process_peak": 574488576,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 558941168,
+                "process_footprint_sampled_peak_mib": 533.0478363037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.150220541050658,
+                "mean": 0.6437775676313322,
+                "p50": 0.6309402920305729,
+                "p95": 0.80992300005164,
+                "min": 0.5495328330434859,
+                "max": 0.80992300005164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005630438681691885,
+                  "mean": 7.038048352114856e-05,
+                  "p50": 6.78749056532979e-05,
+                  "p95": 8.31669894978404e-05,
+                  "min": 5.53749268874526e-05,
+                  "max": 8.31669894978404e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26154366484843194,
+                  "mean": 0.03269295810605399,
+                  "p50": 1.154094934463501e-05,
+                  "p95": 0.07578795799054205,
+                  "min": 1.0874937288463116e-05,
+                  "max": 0.07578795799054205,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8876224991399795,
+                  "mean": 0.6109528123924974,
+                  "p50": 0.5975977090420201,
+                  "p95": 0.7478311660233885,
+                  "min": 0.5493979160673916,
+                  "max": 0.7478311660233885,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 558941168,
+                  "resident": 574488576,
+                  "resident_process_peak": 574488576,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 558941168,
+                "process_footprint_sampled_peak_mib": 533.0478363037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 558941168,
+          "resident": 574488576,
+          "resident_process_peak": 574488576,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 558941168,
+        "process_footprint_sampled_peak_mib": 533.0478363037109,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6",
+              "utf8_bytes": 304,
+              "characters": 304
+            }
+          ],
+          "distinct_successful_hashes": [
+            "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5",
+              "utf8_bytes": 447,
+              "characters": 246
+            }
+          ],
+          "distinct_successful_hashes": [
+            "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-05-baseline",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-05-baseline.jsonl",
+      "jsonl_sha256": "a12fcbd7096e74b466d1f8969f06da3439039de6770ac65215a2784c12c5de77",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4344
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-en-es-archive",
+          "e05-en-es-library",
+          "e05-de-ru-rental",
+          "e05-ru-de-delivery",
+          "e05-ru-de-equipment",
+          "e05-de-ru-museum",
+          "e05-es-en-workshop",
+          "e05-es-en-travel"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.142363709164783,
+            "mean": 0.6427954636455979,
+            "p50": 0.6425611249869689,
+            "p95": 0.7406723750755191,
+            "min": 0.5455190830398351,
+            "max": 0.7406723750755191,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005596659611910582,
+              "mean": 6.995824514888227e-05,
+              "p50": 6.454193498939276e-05,
+              "p95": 9.337498340755701e-05,
+              "min": 5.6165968999266624e-05,
+              "max": 9.337498340755701e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.27231733209919184,
+              "mean": 0.03403966651239898,
+              "p50": 1.1958996765315533e-05,
+              "p95": 0.07085420796647668,
+              "min": 1.129100564867258e-05,
+              "max": 0.07085420796647668,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.8689925849903375,
+              "mean": 0.6086240731237922,
+              "p50": 0.5961006249999627,
+              "p95": 0.7405300419777632,
+              "min": 0.5453814169159159,
+              "max": 0.7405300419777632,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 542376944,
+              "resident": 557924352,
+              "resident_process_peak": 557924352,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 542376944,
+            "process_footprint_sampled_peak_mib": 517.2509613037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.142363709164783,
+            "mean": 0.6427954636455979,
+            "p50": 0.6425611249869689,
+            "p95": 0.7406723750755191,
+            "min": 0.5455190830398351,
+            "max": 0.7406723750755191,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005596659611910582,
+              "mean": 6.995824514888227e-05,
+              "p50": 6.454193498939276e-05,
+              "p95": 9.337498340755701e-05,
+              "min": 5.6165968999266624e-05,
+              "max": 9.337498340755701e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.27231733209919184,
+              "mean": 0.03403966651239898,
+              "p50": 1.1958996765315533e-05,
+              "p95": 0.07085420796647668,
+              "min": 1.129100564867258e-05,
+              "max": 0.07085420796647668,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.8689925849903375,
+              "mean": 0.6086240731237922,
+              "p50": 0.5961006249999627,
+              "p95": 0.7405300419777632,
+              "min": 0.5453814169159159,
+              "max": 0.7405300419777632,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 542376944,
+              "resident": 557924352,
+              "resident_process_peak": 557924352,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 542376944,
+            "process_footprint_sampled_peak_mib": 517.2509613037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-05-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.142363709164783,
+                "mean": 0.6427954636455979,
+                "p50": 0.6425611249869689,
+                "p95": 0.7406723750755191,
+                "min": 0.5455190830398351,
+                "max": 0.7406723750755191,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005596659611910582,
+                  "mean": 6.995824514888227e-05,
+                  "p50": 6.454193498939276e-05,
+                  "p95": 9.337498340755701e-05,
+                  "min": 5.6165968999266624e-05,
+                  "max": 9.337498340755701e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.27231733209919184,
+                  "mean": 0.03403966651239898,
+                  "p50": 1.1958996765315533e-05,
+                  "p95": 0.07085420796647668,
+                  "min": 1.129100564867258e-05,
+                  "max": 0.07085420796647668,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8689925849903375,
+                  "mean": 0.6086240731237922,
+                  "p50": 0.5961006249999627,
+                  "p95": 0.7405300419777632,
+                  "min": 0.5453814169159159,
+                  "max": 0.7405300419777632,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 542376944,
+                  "resident": 557924352,
+                  "resident_process_peak": 557924352,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 542376944,
+                "process_footprint_sampled_peak_mib": 517.2509613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.142363709164783,
+                "mean": 0.6427954636455979,
+                "p50": 0.6425611249869689,
+                "p95": 0.7406723750755191,
+                "min": 0.5455190830398351,
+                "max": 0.7406723750755191,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005596659611910582,
+                  "mean": 6.995824514888227e-05,
+                  "p50": 6.454193498939276e-05,
+                  "p95": 9.337498340755701e-05,
+                  "min": 5.6165968999266624e-05,
+                  "max": 9.337498340755701e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.27231733209919184,
+                  "mean": 0.03403966651239898,
+                  "p50": 1.1958996765315533e-05,
+                  "p95": 0.07085420796647668,
+                  "min": 1.129100564867258e-05,
+                  "max": 0.07085420796647668,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8689925849903375,
+                  "mean": 0.6086240731237922,
+                  "p50": 0.5961006249999627,
+                  "p95": 0.7405300419777632,
+                  "min": 0.5453814169159159,
+                  "max": 0.7405300419777632,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 542376944,
+                  "resident": 557924352,
+                  "resident_process_peak": 557924352,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 542376944,
+                "process_footprint_sampled_peak_mib": 517.2509613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 542376944,
+          "resident": 557924352,
+          "resident_process_peak": 557924352,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 542376944,
+        "process_footprint_sampled_peak_mib": 517.2509613037109,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6",
+              "utf8_bytes": 304,
+              "characters": 304
+            }
+          ],
+          "distinct_successful_hashes": [
+            "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5",
+              "utf8_bytes": 447,
+              "characters": 246
+            }
+          ],
+          "distinct_successful_hashes": [
+            "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-06-candidate",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-06-candidate.jsonl",
+      "jsonl_sha256": "75d062848b6d87e1c297036d473cba7a1333c64586542b30e89873ef4a5627a9",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4344
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-en-es-archive",
+          "e05-en-es-library",
+          "e05-de-ru-rental",
+          "e05-ru-de-delivery",
+          "e05-ru-de-equipment",
+          "e05-de-ru-museum",
+          "e05-es-en-workshop",
+          "e05-es-en-travel"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.4468674157978967,
+            "mean": 0.3058584269747371,
+            "p50": 0.31293862499296665,
+            "p95": 0.35025000001769513,
+            "min": 0.2371843330329284,
+            "max": 0.35025000001769513,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005143770249560475,
+              "mean": 6.429712811950594e-05,
+              "p50": 6.16670586168766e-05,
+              "p95": 7.65420263633132e-05,
+              "min": 4.9875001423060894e-05,
+              "max": 7.65420263633132e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.26972395728807896,
+              "mean": 0.03371549466100987,
+              "p50": 1.258309930562973e-05,
+              "p95": 0.06906454102136195,
+              "min": 9.666080586612225e-06,
+              "max": 0.06906454102136195,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.1761861669365317,
+              "mean": 0.27202327086706646,
+              "p50": 0.2724239999661222,
+              "p95": 0.35012808407191187,
+              "min": 0.23707366699818522,
+              "max": 0.35012808407191187,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 623248416,
+              "resident": 638763008,
+              "resident_process_peak": 638763008,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 623248416,
+            "process_footprint_sampled_peak_mib": 594.3760070800781,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 2.4468674157978967,
+            "mean": 0.3058584269747371,
+            "p50": 0.31293862499296665,
+            "p95": 0.35025000001769513,
+            "min": 0.2371843330329284,
+            "max": 0.35025000001769513,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005143770249560475,
+              "mean": 6.429712811950594e-05,
+              "p50": 6.16670586168766e-05,
+              "p95": 7.65420263633132e-05,
+              "min": 4.9875001423060894e-05,
+              "max": 7.65420263633132e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.26972395728807896,
+              "mean": 0.03371549466100987,
+              "p50": 1.258309930562973e-05,
+              "p95": 0.06906454102136195,
+              "min": 9.666080586612225e-06,
+              "max": 0.06906454102136195,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 2.1761861669365317,
+              "mean": 0.27202327086706646,
+              "p50": 0.2724239999661222,
+              "p95": 0.35012808407191187,
+              "min": 0.23707366699818522,
+              "max": 0.35012808407191187,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 623248416,
+              "resident": 638763008,
+              "resident_process_peak": 638763008,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 623248416,
+            "process_footprint_sampled_peak_mib": 594.3760070800781,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-06-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.4468674157978967,
+                "mean": 0.3058584269747371,
+                "p50": 0.31293862499296665,
+                "p95": 0.35025000001769513,
+                "min": 0.2371843330329284,
+                "max": 0.35025000001769513,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005143770249560475,
+                  "mean": 6.429712811950594e-05,
+                  "p50": 6.16670586168766e-05,
+                  "p95": 7.65420263633132e-05,
+                  "min": 4.9875001423060894e-05,
+                  "max": 7.65420263633132e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26972395728807896,
+                  "mean": 0.03371549466100987,
+                  "p50": 1.258309930562973e-05,
+                  "p95": 0.06906454102136195,
+                  "min": 9.666080586612225e-06,
+                  "max": 0.06906454102136195,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1761861669365317,
+                  "mean": 0.27202327086706646,
+                  "p50": 0.2724239999661222,
+                  "p95": 0.35012808407191187,
+                  "min": 0.23707366699818522,
+                  "max": 0.35012808407191187,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623248416,
+                  "resident": 638763008,
+                  "resident_process_peak": 638763008,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623248416,
+                "process_footprint_sampled_peak_mib": 594.3760070800781,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.4468674157978967,
+                "mean": 0.3058584269747371,
+                "p50": 0.31293862499296665,
+                "p95": 0.35025000001769513,
+                "min": 0.2371843330329284,
+                "max": 0.35025000001769513,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005143770249560475,
+                  "mean": 6.429712811950594e-05,
+                  "p50": 6.16670586168766e-05,
+                  "p95": 7.65420263633132e-05,
+                  "min": 4.9875001423060894e-05,
+                  "max": 7.65420263633132e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26972395728807896,
+                  "mean": 0.03371549466100987,
+                  "p50": 1.258309930562973e-05,
+                  "p95": 0.06906454102136195,
+                  "min": 9.666080586612225e-06,
+                  "max": 0.06906454102136195,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1761861669365317,
+                  "mean": 0.27202327086706646,
+                  "p50": 0.2724239999661222,
+                  "p95": 0.35012808407191187,
+                  "min": 0.23707366699818522,
+                  "max": 0.35012808407191187,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623248416,
+                  "resident": 638763008,
+                  "resident_process_peak": 638763008,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623248416,
+                "process_footprint_sampled_peak_mib": 594.3760070800781,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 623248416,
+          "resident": 638763008,
+          "resident_process_peak": 638763008,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 623248416,
+        "process_footprint_sampled_peak_mib": 594.3760070800781,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b",
+              "utf8_bytes": 307,
+              "characters": 307
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1e7d2eb062d991638a8bd12de9c1f3843d592ea422ebca6682a344b47dac632b"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e",
+              "utf8_bytes": 437,
+              "characters": 241
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ac25acb5cb3f983a21be58674f290f36d5525a013f8947ee952d8a38227bd21e"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    },
+    {
+      "id": "e05-batch1-vs4-07-baseline",
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-07-baseline.jsonl",
+      "jsonl_sha256": "b7aaa3a6b49be2fff4ba9dd70774d19f6b421043e456cc14ac7fcb3eaf40e500",
+      "receipt_status": "completed",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          4342
+        ]
+      },
+      "observed_orders": [
+        [
+          "e05-de-ru-rental",
+          "e05-es-en-travel",
+          "e05-en-es-archive",
+          "e05-es-en-workshop",
+          "e05-de-ru-museum",
+          "e05-en-es-library",
+          "e05-ru-de-equipment",
+          "e05-ru-de-delivery"
+        ]
+      ],
+      "measured_count": 8,
+      "skipped_count": 0,
+      "warmup_count": 12,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.2648564162664115,
+            "mean": 0.6581070520333014,
+            "p50": 0.6305830830242485,
+            "p95": 0.8013667080085725,
+            "min": 0.5660583750577644,
+            "max": 0.8013667080085725,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005283739883452654,
+              "mean": 6.604674854315817e-05,
+              "p50": 6.979191675782204e-05,
+              "p95": 7.508299313485622e-05,
+              "min": 4.9625057727098465e-05,
+              "max": 7.508299313485622e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3916547510307282,
+              "mean": 0.04895684387884103,
+              "p50": 0.0625574589939788,
+              "p95": 0.06952274998184294,
+              "min": 1.12500274553895e-05,
+              "max": 0.06952274998184294,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.872207166976295,
+              "mean": 0.6090258958720369,
+              "p50": 0.5966146669816226,
+              "p95": 0.7366627090377733,
+              "min": 0.543048582971096,
+              "max": 0.7366627090377733,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 551683056,
+              "resident": 567230464,
+              "resident_process_peak": 567230464,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 551683056,
+            "process_footprint_sampled_peak_mib": 526.1259613037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 8,
+          "expected_requests": 8,
+          "successful_requests": 8,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 8,
+            "sum": 5.2648564162664115,
+            "mean": 0.6581070520333014,
+            "p50": 0.6305830830242485,
+            "p95": 0.8013667080085725,
+            "min": 0.5660583750577644,
+            "max": 0.8013667080085725,
+            "time_key": "request_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 8,
+              "sum": 0.0005283739883452654,
+              "mean": 6.604674854315817e-05,
+              "p50": 6.979191675782204e-05,
+              "p95": 7.508299313485622e-05,
+              "min": 4.9625057727098465e-05,
+              "max": 7.508299313485622e-05,
+              "missing": 0
+            },
+            "prepare_seconds": {
+              "n": 8,
+              "sum": 0.3916547510307282,
+              "mean": 0.04895684387884103,
+              "p50": 0.0625574589939788,
+              "p95": 0.06952274998184294,
+              "min": 1.12500274553895e-05,
+              "max": 0.06952274998184294,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 8,
+              "sum": 4.872207166976295,
+              "mean": 0.6090258958720369,
+              "p50": 0.5966146669816226,
+              "p95": 0.7366627090377733,
+              "min": 0.543048582971096,
+              "max": 0.7366627090377733,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 551683056,
+              "resident": 567230464,
+              "resident_process_peak": 567230464,
+              "thermal": 0,
+              "metal_allocated": 65536
+            },
+            "process_footprint_sampled_peak_bytes": 551683056,
+            "process_footprint_sampled_peak_mib": 526.1259613037109,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 0,
+          "expected_requests": 0,
+          "successful_requests": 0,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 0,
+            "sum": null,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "min": null,
+            "max": null,
+            "time_key": "request_seconds"
+          },
+          "components": {},
+          "memory": {
+            "sampled_peak_by_metric": {},
+            "process_footprint_sampled_peak_bytes": null,
+            "process_footprint_sampled_peak_mib": null,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-07-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.2648564162664115,
+                "mean": 0.6581070520333014,
+                "p50": 0.6305830830242485,
+                "p95": 0.8013667080085725,
+                "min": 0.5660583750577644,
+                "max": 0.8013667080085725,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005283739883452654,
+                  "mean": 6.604674854315817e-05,
+                  "p50": 6.979191675782204e-05,
+                  "p95": 7.508299313485622e-05,
+                  "min": 4.9625057727098465e-05,
+                  "max": 7.508299313485622e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3916547510307282,
+                  "mean": 0.04895684387884103,
+                  "p50": 0.0625574589939788,
+                  "p95": 0.06952274998184294,
+                  "min": 1.12500274553895e-05,
+                  "max": 0.06952274998184294,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.872207166976295,
+                  "mean": 0.6090258958720369,
+                  "p50": 0.5966146669816226,
+                  "p95": 0.7366627090377733,
+                  "min": 0.543048582971096,
+                  "max": 0.7366627090377733,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 551683056,
+                  "resident": 567230464,
+                  "resident_process_peak": 567230464,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 551683056,
+                "process_footprint_sampled_peak_mib": 526.1259613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.2648564162664115,
+                "mean": 0.6581070520333014,
+                "p50": 0.6305830830242485,
+                "p95": 0.8013667080085725,
+                "min": 0.5660583750577644,
+                "max": 0.8013667080085725,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005283739883452654,
+                  "mean": 6.604674854315817e-05,
+                  "p50": 6.979191675782204e-05,
+                  "p95": 7.508299313485622e-05,
+                  "min": 4.9625057727098465e-05,
+                  "max": 7.508299313485622e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3916547510307282,
+                  "mean": 0.04895684387884103,
+                  "p50": 0.0625574589939788,
+                  "p95": 0.06952274998184294,
+                  "min": 1.12500274553895e-05,
+                  "max": 0.06952274998184294,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.872207166976295,
+                  "mean": 0.6090258958720369,
+                  "p50": 0.5966146669816226,
+                  "p95": 0.7366627090377733,
+                  "min": 0.543048582971096,
+                  "max": 0.7366627090377733,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 551683056,
+                  "resident": 567230464,
+                  "resident_process_peak": 567230464,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 551683056,
+                "process_footprint_sampled_peak_mib": 526.1259613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 551683056,
+          "resident": 567230464,
+          "resident_process_peak": 567230464,
+          "thermal": 0,
+          "metal_allocated": 65536
+        },
+        "process_footprint_sampled_peak_bytes": 551683056,
+        "process_footprint_sampled_peak_mib": 526.1259613037109,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 8,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 8
+        },
+        "warmup": {
+          "0": 12
+        },
+        "checks": {
+          "2": 1,
+          "0": 1
+        }
+      },
+      "skipped": [],
+      "output_hashes": {
+        "e05-en-es-archive": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813",
+              "utf8_bytes": 293,
+              "characters": 289
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b41b56990493daad776b8fc555f30375263515489306fde9f1a7efd01684b813"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-workshop": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff",
+              "utf8_bytes": 249,
+              "characters": 248
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bafe31bf7c25b63282d57fe029b6b7dce89704485fb772b028725b24fa6f77ff"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-delivery": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4",
+              "utf8_bytes": 288,
+              "characters": 284
+            }
+          ],
+          "distinct_successful_hashes": [
+            "45d6ff4d489f53a06c06af43e44c913839350829d9a679658b36b3bb0d2491a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-museum": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46",
+              "utf8_bytes": 402,
+              "characters": 223
+            }
+          ],
+          "distinct_successful_hashes": [
+            "56e6b57029c8069428274862f0b486857420ba04594cb1d7b03f1c103bb9cb46"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-en-es-library": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8",
+              "utf8_bytes": 259,
+              "characters": 256
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b04a8ca3ff0ae146ab3c2dd4c6e11254aa5da392189063673180c77f6b0ac7f8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-es-en-travel": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3",
+              "utf8_bytes": 248,
+              "characters": 247
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cbbbc1ccde81f3a3310b8fe77ab7948abf09e9c5ce4c21d44997cee6583fefa3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-ru-de-equipment": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6",
+              "utf8_bytes": 304,
+              "characters": 304
+            }
+          ],
+          "distinct_successful_hashes": [
+            "79b0dd784e23ffbf95561d6007c984c4fe72ef1b22ce89583bb26ba9df970db6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "e05-de-ru-rental": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5",
+              "utf8_bytes": 447,
+              "characters": 246
+            }
+          ],
+          "distinct_successful_hashes": [
+            "42022d457ac1ccff98c31c24cfc2df6c1635fd1fb010f643206d7a9d9ca459d5"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "Engine: tokenize + prepare + complete batch(es); no UI, ASR, TTS or document segmentation",
+      "functional_checks": [
+        {
+          "name": "cancel_before_prepare",
+          "passed": true
+        },
+        {
+          "name": "recovery_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "unload_reload",
+          "passed": true
+        }
+      ],
+      "load_records": []
+    }
+  ],
+  "groups": [
+    {
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-01-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.264984289882705,
+                "mean": 0.6581230362353381,
+                "p50": 0.6303629579488188,
+                "p95": 0.7996493329992518,
+                "min": 0.5702034999849275,
+                "max": 0.7996493329992518,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005594998365268111,
+                  "mean": 6.993747956585139e-05,
+                  "p50": 6.683298852294683e-05,
+                  "p95": 8.608296047896147e-05,
+                  "min": 6.174994632601738e-05,
+                  "max": 8.608296047896147e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3895109578734264,
+                  "mean": 0.0486888697341783,
+                  "p50": 0.062168915988877416,
+                  "p95": 0.06916608288884163,
+                  "min": 1.0624993592500687e-05,
+                  "max": 0.06916608288884163,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.874431875068694,
+                  "mean": 0.6093039843835868,
+                  "p50": 0.5978635000064969,
+                  "p95": 0.7373392500448972,
+                  "min": 0.5450315000489354,
+                  "max": 0.7373392500448972,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 557876208,
+                  "resident": 573423616,
+                  "resident_process_peak": 573423616,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 557876208,
+                "process_footprint_sampled_peak_mib": 532.0322113037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.264984289882705,
+                "mean": 0.6581230362353381,
+                "p50": 0.6303629579488188,
+                "p95": 0.7996493329992518,
+                "min": 0.5702034999849275,
+                "max": 0.7996493329992518,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005594998365268111,
+                  "mean": 6.993747956585139e-05,
+                  "p50": 6.683298852294683e-05,
+                  "p95": 8.608296047896147e-05,
+                  "min": 6.174994632601738e-05,
+                  "max": 8.608296047896147e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3895109578734264,
+                  "mean": 0.0486888697341783,
+                  "p50": 0.062168915988877416,
+                  "p95": 0.06916608288884163,
+                  "min": 1.0624993592500687e-05,
+                  "max": 0.06916608288884163,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.874431875068694,
+                  "mean": 0.6093039843835868,
+                  "p50": 0.5978635000064969,
+                  "p95": 0.7373392500448972,
+                  "min": 0.5450315000489354,
+                  "max": 0.7373392500448972,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 557876208,
+                  "resident": 573423616,
+                  "resident_process_peak": 573423616,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 557876208,
+                "process_footprint_sampled_peak_mib": 532.0322113037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        },
+        {
+          "run_id": "e05-batch1-vs4-04-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.150220541050658,
+                "mean": 0.6437775676313322,
+                "p50": 0.6309402920305729,
+                "p95": 0.80992300005164,
+                "min": 0.5495328330434859,
+                "max": 0.80992300005164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005630438681691885,
+                  "mean": 7.038048352114856e-05,
+                  "p50": 6.78749056532979e-05,
+                  "p95": 8.31669894978404e-05,
+                  "min": 5.53749268874526e-05,
+                  "max": 8.31669894978404e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26154366484843194,
+                  "mean": 0.03269295810605399,
+                  "p50": 1.154094934463501e-05,
+                  "p95": 0.07578795799054205,
+                  "min": 1.0874937288463116e-05,
+                  "max": 0.07578795799054205,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8876224991399795,
+                  "mean": 0.6109528123924974,
+                  "p50": 0.5975977090420201,
+                  "p95": 0.7478311660233885,
+                  "min": 0.5493979160673916,
+                  "max": 0.7478311660233885,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 558941168,
+                  "resident": 574488576,
+                  "resident_process_peak": 574488576,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 558941168,
+                "process_footprint_sampled_peak_mib": 533.0478363037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.150220541050658,
+                "mean": 0.6437775676313322,
+                "p50": 0.6309402920305729,
+                "p95": 0.80992300005164,
+                "min": 0.5495328330434859,
+                "max": 0.80992300005164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005630438681691885,
+                  "mean": 7.038048352114856e-05,
+                  "p50": 6.78749056532979e-05,
+                  "p95": 8.31669894978404e-05,
+                  "min": 5.53749268874526e-05,
+                  "max": 8.31669894978404e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26154366484843194,
+                  "mean": 0.03269295810605399,
+                  "p50": 1.154094934463501e-05,
+                  "p95": 0.07578795799054205,
+                  "min": 1.0874937288463116e-05,
+                  "max": 0.07578795799054205,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8876224991399795,
+                  "mean": 0.6109528123924974,
+                  "p50": 0.5975977090420201,
+                  "p95": 0.7478311660233885,
+                  "min": 0.5493979160673916,
+                  "max": 0.7478311660233885,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 558941168,
+                  "resident": 574488576,
+                  "resident_process_peak": 574488576,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 558941168,
+                "process_footprint_sampled_peak_mib": 533.0478363037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        },
+        {
+          "run_id": "e05-batch1-vs4-05-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.142363709164783,
+                "mean": 0.6427954636455979,
+                "p50": 0.6425611249869689,
+                "p95": 0.7406723750755191,
+                "min": 0.5455190830398351,
+                "max": 0.7406723750755191,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005596659611910582,
+                  "mean": 6.995824514888227e-05,
+                  "p50": 6.454193498939276e-05,
+                  "p95": 9.337498340755701e-05,
+                  "min": 5.6165968999266624e-05,
+                  "max": 9.337498340755701e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.27231733209919184,
+                  "mean": 0.03403966651239898,
+                  "p50": 1.1958996765315533e-05,
+                  "p95": 0.07085420796647668,
+                  "min": 1.129100564867258e-05,
+                  "max": 0.07085420796647668,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8689925849903375,
+                  "mean": 0.6086240731237922,
+                  "p50": 0.5961006249999627,
+                  "p95": 0.7405300419777632,
+                  "min": 0.5453814169159159,
+                  "max": 0.7405300419777632,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 542376944,
+                  "resident": 557924352,
+                  "resident_process_peak": 557924352,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 542376944,
+                "process_footprint_sampled_peak_mib": 517.2509613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.142363709164783,
+                "mean": 0.6427954636455979,
+                "p50": 0.6425611249869689,
+                "p95": 0.7406723750755191,
+                "min": 0.5455190830398351,
+                "max": 0.7406723750755191,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005596659611910582,
+                  "mean": 6.995824514888227e-05,
+                  "p50": 6.454193498939276e-05,
+                  "p95": 9.337498340755701e-05,
+                  "min": 5.6165968999266624e-05,
+                  "max": 9.337498340755701e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.27231733209919184,
+                  "mean": 0.03403966651239898,
+                  "p50": 1.1958996765315533e-05,
+                  "p95": 0.07085420796647668,
+                  "min": 1.129100564867258e-05,
+                  "max": 0.07085420796647668,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.8689925849903375,
+                  "mean": 0.6086240731237922,
+                  "p50": 0.5961006249999627,
+                  "p95": 0.7405300419777632,
+                  "min": 0.5453814169159159,
+                  "max": 0.7405300419777632,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 542376944,
+                  "resident": 557924352,
+                  "resident_process_peak": 557924352,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 542376944,
+                "process_footprint_sampled_peak_mib": 517.2509613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        },
+        {
+          "run_id": "e05-batch1-vs4-07-baseline",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.2648564162664115,
+                "mean": 0.6581070520333014,
+                "p50": 0.6305830830242485,
+                "p95": 0.8013667080085725,
+                "min": 0.5660583750577644,
+                "max": 0.8013667080085725,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005283739883452654,
+                  "mean": 6.604674854315817e-05,
+                  "p50": 6.979191675782204e-05,
+                  "p95": 7.508299313485622e-05,
+                  "min": 4.9625057727098465e-05,
+                  "max": 7.508299313485622e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3916547510307282,
+                  "mean": 0.04895684387884103,
+                  "p50": 0.0625574589939788,
+                  "p95": 0.06952274998184294,
+                  "min": 1.12500274553895e-05,
+                  "max": 0.06952274998184294,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.872207166976295,
+                  "mean": 0.6090258958720369,
+                  "p50": 0.5966146669816226,
+                  "p95": 0.7366627090377733,
+                  "min": 0.543048582971096,
+                  "max": 0.7366627090377733,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 551683056,
+                  "resident": 567230464,
+                  "resident_process_peak": 567230464,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 551683056,
+                "process_footprint_sampled_peak_mib": 526.1259613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 5.2648564162664115,
+                "mean": 0.6581070520333014,
+                "p50": 0.6305830830242485,
+                "p95": 0.8013667080085725,
+                "min": 0.5660583750577644,
+                "max": 0.8013667080085725,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005283739883452654,
+                  "mean": 6.604674854315817e-05,
+                  "p50": 6.979191675782204e-05,
+                  "p95": 7.508299313485622e-05,
+                  "min": 4.9625057727098465e-05,
+                  "max": 7.508299313485622e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3916547510307282,
+                  "mean": 0.04895684387884103,
+                  "p50": 0.0625574589939788,
+                  "p95": 0.06952274998184294,
+                  "min": 1.12500274553895e-05,
+                  "max": 0.06952274998184294,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 4.872207166976295,
+                  "mean": 0.6090258958720369,
+                  "p50": 0.5966146669816226,
+                  "p95": 0.7366627090377733,
+                  "min": 0.543048582971096,
+                  "max": 0.7366627090377733,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 551683056,
+                  "resident": 567230464,
+                  "resident_process_peak": 567230464,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 551683056,
+                "process_footprint_sampled_peak_mib": 526.1259613037109,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "scope_block_sums": {
+        "all": {
+          "n": 4,
+          "values": [
+            5.264984289882705,
+            5.150220541050658,
+            5.142363709164783,
+            5.2648564162664115
+          ],
+          "mean": 5.205606239091139,
+          "min": 5.142363709164783,
+          "max": 5.264984289882705,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "ordinary": {
+          "n": 4,
+          "values": [
+            5.264984289882705,
+            5.150220541050658,
+            5.142363709164783,
+            5.2648564162664115
+          ],
+          "mean": 5.205606239091139,
+          "min": 5.142363709164783,
+          "max": 5.264984289882705,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "stress": {
+          "n": 0,
+          "values": [],
+          "mean": null,
+          "min": null,
+          "max": null,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": [
+            {
+              "run_id": "e05-batch1-vs4-01-baseline",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            },
+            {
+              "run_id": "e05-batch1-vs4-04-baseline",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            },
+            {
+              "run_id": "e05-batch1-vs4-05-baseline",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            },
+            {
+              "run_id": "e05-batch1-vs4-07-baseline",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            }
+          ]
+        }
+      },
+      "note": "One block is one measured pass; includes scheduled drift controls. Repeats within one process are not independent device samples."
+    },
+    {
+      "variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "engine": "ct2-cpu",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "blocks": [
+        {
+          "run_id": "e05-batch1-vs4-02-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.5845764161786065,
+                "mean": 0.3230720520223258,
+                "p50": 0.31310337502509356,
+                "p95": 0.42482125002425164,
+                "min": 0.2472585419891402,
+                "max": 0.42482125002425164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0004762078169733286,
+                  "mean": 5.9525977121666074e-05,
+                  "p50": 5.879194941371679e-05,
+                  "p95": 6.779201794415712e-05,
+                  "min": 4.87080542370677e-05,
+                  "max": 6.779201794415712e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3881479168776423,
+                  "mean": 0.048518489609705284,
+                  "p50": 0.06248579197563231,
+                  "p95": 0.06909683393314481,
+                  "min": 1.0207993909716606e-05,
+                  "max": 0.06909683393314481,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.19556533487048,
+                  "mean": 0.27444566685881,
+                  "p50": 0.259398499969393,
+                  "p95": 0.3622307500336319,
+                  "min": 0.24463762494269758,
+                  "max": 0.3622307500336319,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623854648,
+                  "resident": 639352832,
+                  "resident_process_peak": 639352832,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623854648,
+                "process_footprint_sampled_peak_mib": 594.9541549682617,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.5845764161786065,
+                "mean": 0.3230720520223258,
+                "p50": 0.31310337502509356,
+                "p95": 0.42482125002425164,
+                "min": 0.2472585419891402,
+                "max": 0.42482125002425164,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0004762078169733286,
+                  "mean": 5.9525977121666074e-05,
+                  "p50": 5.879194941371679e-05,
+                  "p95": 6.779201794415712e-05,
+                  "min": 4.87080542370677e-05,
+                  "max": 6.779201794415712e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.3881479168776423,
+                  "mean": 0.048518489609705284,
+                  "p50": 0.06248579197563231,
+                  "p95": 0.06909683393314481,
+                  "min": 1.0207993909716606e-05,
+                  "max": 0.06909683393314481,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.19556533487048,
+                  "mean": 0.27444566685881,
+                  "p50": 0.259398499969393,
+                  "p95": 0.3622307500336319,
+                  "min": 0.24463762494269758,
+                  "max": 0.3622307500336319,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623854648,
+                  "resident": 639352832,
+                  "resident_process_peak": 639352832,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623854648,
+                "process_footprint_sampled_peak_mib": 594.9541549682617,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        },
+        {
+          "run_id": "e05-batch1-vs4-03-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.439040207886137,
+                "mean": 0.30488002598576713,
+                "p50": 0.2821209999965504,
+                "p95": 0.4179337499663234,
+                "min": 0.24250041600316763,
+                "max": 0.4179337499663234,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005237909499555826,
+                  "mean": 6.547386874444783e-05,
+                  "p50": 6.429199129343033e-05,
+                  "p95": 7.850001566112041e-05,
+                  "min": 4.99580055475235e-05,
+                  "max": 7.850001566112041e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.2545840000966564,
+                  "mean": 0.03182300001208205,
+                  "p50": 1.166702713817358e-05,
+                  "p95": 0.06863812496885657,
+                  "min": 1.0791001841425896e-05,
+                  "max": 0.06863812496885657,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1834974591620266,
+                  "mean": 0.27293718239525333,
+                  "p50": 0.25742587505374104,
+                  "p95": 0.3555531670572236,
+                  "min": 0.24238641699776053,
+                  "max": 0.3555531670572236,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 592774152,
+                  "resident": 608305152,
+                  "resident_process_peak": 608305152,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 592774152,
+                "process_footprint_sampled_peak_mib": 565.3134841918945,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.439040207886137,
+                "mean": 0.30488002598576713,
+                "p50": 0.2821209999965504,
+                "p95": 0.4179337499663234,
+                "min": 0.24250041600316763,
+                "max": 0.4179337499663234,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005237909499555826,
+                  "mean": 6.547386874444783e-05,
+                  "p50": 6.429199129343033e-05,
+                  "p95": 7.850001566112041e-05,
+                  "min": 4.99580055475235e-05,
+                  "max": 7.850001566112041e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.2545840000966564,
+                  "mean": 0.03182300001208205,
+                  "p50": 1.166702713817358e-05,
+                  "p95": 0.06863812496885657,
+                  "min": 1.0791001841425896e-05,
+                  "max": 0.06863812496885657,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1834974591620266,
+                  "mean": 0.27293718239525333,
+                  "p50": 0.25742587505374104,
+                  "p95": 0.3555531670572236,
+                  "min": 0.24238641699776053,
+                  "max": 0.3555531670572236,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 592774152,
+                  "resident": 608305152,
+                  "resident_process_peak": 608305152,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 592774152,
+                "process_footprint_sampled_peak_mib": 565.3134841918945,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        },
+        {
+          "run_id": "e05-batch1-vs4-06-candidate",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.4468674157978967,
+                "mean": 0.3058584269747371,
+                "p50": 0.31293862499296665,
+                "p95": 0.35025000001769513,
+                "min": 0.2371843330329284,
+                "max": 0.35025000001769513,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005143770249560475,
+                  "mean": 6.429712811950594e-05,
+                  "p50": 6.16670586168766e-05,
+                  "p95": 7.65420263633132e-05,
+                  "min": 4.9875001423060894e-05,
+                  "max": 7.65420263633132e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26972395728807896,
+                  "mean": 0.03371549466100987,
+                  "p50": 1.258309930562973e-05,
+                  "p95": 0.06906454102136195,
+                  "min": 9.666080586612225e-06,
+                  "max": 0.06906454102136195,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1761861669365317,
+                  "mean": 0.27202327086706646,
+                  "p50": 0.2724239999661222,
+                  "p95": 0.35012808407191187,
+                  "min": 0.23707366699818522,
+                  "max": 0.35012808407191187,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623248416,
+                  "resident": 638763008,
+                  "resident_process_peak": 638763008,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623248416,
+                "process_footprint_sampled_peak_mib": 594.3760070800781,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 8,
+              "expected_requests": 8,
+              "successful_requests": 8,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 8,
+                "sum": 2.4468674157978967,
+                "mean": 0.3058584269747371,
+                "p50": 0.31293862499296665,
+                "p95": 0.35025000001769513,
+                "min": 0.2371843330329284,
+                "max": 0.35025000001769513,
+                "time_key": "request_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 8,
+                  "sum": 0.0005143770249560475,
+                  "mean": 6.429712811950594e-05,
+                  "p50": 6.16670586168766e-05,
+                  "p95": 7.65420263633132e-05,
+                  "min": 4.9875001423060894e-05,
+                  "max": 7.65420263633132e-05,
+                  "missing": 0
+                },
+                "prepare_seconds": {
+                  "n": 8,
+                  "sum": 0.26972395728807896,
+                  "mean": 0.03371549466100987,
+                  "p50": 1.258309930562973e-05,
+                  "p95": 0.06906454102136195,
+                  "min": 9.666080586612225e-06,
+                  "max": 0.06906454102136195,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 8,
+                  "sum": 2.1761861669365317,
+                  "mean": 0.27202327086706646,
+                  "p50": 0.2724239999661222,
+                  "p95": 0.35012808407191187,
+                  "min": 0.23707366699818522,
+                  "max": 0.35012808407191187,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 623248416,
+                  "resident": 638763008,
+                  "resident_process_peak": 638763008,
+                  "thermal": 0,
+                  "metal_allocated": 65536
+                },
+                "process_footprint_sampled_peak_bytes": 623248416,
+                "process_footprint_sampled_peak_mib": 594.3760070800781,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 0,
+              "expected_requests": 0,
+              "successful_requests": 0,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 0,
+                "sum": null,
+                "mean": null,
+                "p50": null,
+                "p95": null,
+                "min": null,
+                "max": null,
+                "time_key": "request_seconds"
+              },
+              "components": {},
+              "memory": {
+                "sampled_peak_by_metric": {},
+                "process_footprint_sampled_peak_bytes": null,
+                "process_footprint_sampled_peak_mib": null,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "scope_block_sums": {
+        "all": {
+          "n": 3,
+          "values": [
+            2.5845764161786065,
+            2.439040207886137,
+            2.4468674157978967
+          ],
+          "mean": 2.49016134662088,
+          "min": 2.439040207886137,
+          "max": 2.5845764161786065,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "ordinary": {
+          "n": 3,
+          "values": [
+            2.5845764161786065,
+            2.439040207886137,
+            2.4468674157978967
+          ],
+          "mean": 2.49016134662088,
+          "min": 2.439040207886137,
+          "max": 2.5845764161786065,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "stress": {
+          "n": 0,
+          "values": [],
+          "mean": null,
+          "min": null,
+          "max": null,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": [
+            {
+              "run_id": "e05-batch1-vs4-02-candidate",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            },
+            {
+              "run_id": "e05-batch1-vs4-03-candidate",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            },
+            {
+              "run_id": "e05-batch1-vs4-06-candidate",
+              "pass_number": 1,
+              "reason": "empty or incomplete scope"
+            }
+          ]
+        }
+      },
+      "note": "One block is one measured pass; includes scheduled drift controls. Repeats within one process are not independent device samples."
+    }
+  ],
+  "pairs": [
+    {
+      "kind": "pair",
+      "baseline": "e05-batch1-vs4-01-baseline",
+      "candidate": "e05-batch1-vs4-02-candidate",
+      "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "identity_checks": {
+        "expected_ids": true,
+        "expected_passes": true,
+        "corpus_hash": true,
+        "order_seed": true,
+        "actual_order": true
+      },
+      "ordinary_full": {
+        "available": true,
+        "requests": 8,
+        "baseline_sum_seconds": 5.264984289882705,
+        "candidate_sum_seconds": 2.5845764161786065,
+        "delta_seconds": -2.680407873704098,
+        "delta_percent": -50.910083033957406,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "ordinary_exact_output_subset": {
+        "available": true,
+        "requests": 6,
+        "baseline_sum_seconds": 3.9879280398599803,
+        "candidate_sum_seconds": 1.9894156660884619,
+        "delta_seconds": -1.9985123737715185,
+        "delta_percent": -50.11405305702779,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "stress": {
+        "available": false,
+        "reason": "empty subset",
+        "requests": 0
+      },
+      "outputs": {
+        "byte_equal": 6,
+        "byte_different": 2,
+        "not_compared": 0,
+        "ordinary_byte_equal": 6,
+        "ordinary_byte_different": 2,
+        "equal": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-museum"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-archive"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-library"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-travel"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-workshop"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-delivery"
+          }
+        ],
+        "changed": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-rental"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-equipment"
+          }
+        ],
+        "not_compared_cases": []
+      },
+      "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+    },
+    {
+      "kind": "pair",
+      "baseline": "e05-batch1-vs4-04-baseline",
+      "candidate": "e05-batch1-vs4-03-candidate",
+      "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "identity_checks": {
+        "expected_ids": true,
+        "expected_passes": true,
+        "corpus_hash": true,
+        "order_seed": true,
+        "actual_order": true
+      },
+      "ordinary_full": {
+        "available": true,
+        "requests": 8,
+        "baseline_sum_seconds": 5.150220541050658,
+        "candidate_sum_seconds": 2.439040207886137,
+        "delta_seconds": -2.7111803331645206,
+        "delta_percent": -52.64202399789725,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "ordinary_exact_output_subset": {
+        "available": true,
+        "requests": 6,
+        "baseline_sum_seconds": 3.9438071250915527,
+        "candidate_sum_seconds": 1.9049959578551352,
+        "delta_seconds": -2.0388111672364175,
+        "delta_percent": -51.69652324691432,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "stress": {
+        "available": false,
+        "reason": "empty subset",
+        "requests": 0
+      },
+      "outputs": {
+        "byte_equal": 6,
+        "byte_different": 2,
+        "not_compared": 0,
+        "ordinary_byte_equal": 6,
+        "ordinary_byte_different": 2,
+        "equal": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-museum"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-archive"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-library"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-travel"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-workshop"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-delivery"
+          }
+        ],
+        "changed": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-rental"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-equipment"
+          }
+        ],
+        "not_compared_cases": []
+      },
+      "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+    },
+    {
+      "kind": "pair",
+      "baseline": "e05-batch1-vs4-05-baseline",
+      "candidate": "e05-batch1-vs4-06-candidate",
+      "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "identity_checks": {
+        "expected_ids": true,
+        "expected_passes": true,
+        "corpus_hash": true,
+        "order_seed": true,
+        "actual_order": true
+      },
+      "ordinary_full": {
+        "available": true,
+        "requests": 8,
+        "baseline_sum_seconds": 5.142363709164783,
+        "candidate_sum_seconds": 2.4468674157978967,
+        "delta_seconds": -2.6954962933668867,
+        "delta_percent": -52.417457142577064,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "ordinary_exact_output_subset": {
+        "available": true,
+        "requests": 6,
+        "baseline_sum_seconds": 3.8700095422100276,
+        "candidate_sum_seconds": 1.8546929158037528,
+        "delta_seconds": -2.0153166264062747,
+        "delta_percent": -52.075236622166,
+        "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+      },
+      "stress": {
+        "available": false,
+        "reason": "empty subset",
+        "requests": 0
+      },
+      "outputs": {
+        "byte_equal": 6,
+        "byte_different": 2,
+        "not_compared": 0,
+        "ordinary_byte_equal": 6,
+        "ordinary_byte_different": 2,
+        "equal": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-museum"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-archive"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-en-es-library"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-travel"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-es-en-workshop"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-delivery"
+          }
+        ],
+        "changed": [
+          {
+            "pass_number": 1,
+            "id": "e05-de-ru-rental"
+          },
+          {
+            "pass_number": 1,
+            "id": "e05-ru-de-equipment"
+          }
+        ],
+        "not_compared_cases": []
+      },
+      "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+    }
+  ],
+  "pair_groups": [
+    {
+      "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+      "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch4",
+      "time_key": "request_seconds",
+      "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+      "expected_ids": [
+        "e05-en-es-archive",
+        "e05-es-en-workshop",
+        "e05-ru-de-delivery",
+        "e05-de-ru-museum",
+        "e05-en-es-library",
+        "e05-es-en-travel",
+        "e05-ru-de-equipment",
+        "e05-de-ru-rental"
+      ],
+      "expected_passes": 1,
+      "pairs": [
+        {
+          "baseline": "e05-batch1-vs4-01-baseline",
+          "candidate": "e05-batch1-vs4-02-candidate",
+          "ordinary_full": {
+            "available": true,
+            "requests": 8,
+            "baseline_sum_seconds": 5.264984289882705,
+            "candidate_sum_seconds": 2.5845764161786065,
+            "delta_seconds": -2.680407873704098,
+            "delta_percent": -50.910083033957406,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          },
+          "ordinary_exact_output_subset": {
+            "available": true,
+            "requests": 6,
+            "baseline_sum_seconds": 3.9879280398599803,
+            "candidate_sum_seconds": 1.9894156660884619,
+            "delta_seconds": -1.9985123737715185,
+            "delta_percent": -50.11405305702779,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "baseline": "e05-batch1-vs4-04-baseline",
+          "candidate": "e05-batch1-vs4-03-candidate",
+          "ordinary_full": {
+            "available": true,
+            "requests": 8,
+            "baseline_sum_seconds": 5.150220541050658,
+            "candidate_sum_seconds": 2.439040207886137,
+            "delta_seconds": -2.7111803331645206,
+            "delta_percent": -52.64202399789725,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          },
+          "ordinary_exact_output_subset": {
+            "available": true,
+            "requests": 6,
+            "baseline_sum_seconds": 3.9438071250915527,
+            "candidate_sum_seconds": 1.9049959578551352,
+            "delta_seconds": -2.0388111672364175,
+            "delta_percent": -51.69652324691432,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "baseline": "e05-batch1-vs4-05-baseline",
+          "candidate": "e05-batch1-vs4-06-candidate",
+          "ordinary_full": {
+            "available": true,
+            "requests": 8,
+            "baseline_sum_seconds": 5.142363709164783,
+            "candidate_sum_seconds": 2.4468674157978967,
+            "delta_seconds": -2.6954962933668867,
+            "delta_percent": -52.417457142577064,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          },
+          "ordinary_exact_output_subset": {
+            "available": true,
+            "requests": 6,
+            "baseline_sum_seconds": 3.8700095422100276,
+            "candidate_sum_seconds": 1.8546929158037528,
+            "delta_seconds": -2.0153166264062747,
+            "delta_percent": -52.075236622166,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        }
+      ],
+      "ordinary_full_delta_percent": {
+        "n": 3,
+        "values": [
+          -50.910083033957406,
+          -52.64202399789725,
+          -52.417457142577064
+        ],
+        "mean": -51.98985472481058,
+        "min": -52.64202399789725,
+        "max": -50.910083033957406,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      },
+      "ordinary_full_baseline_sum_seconds": {
+        "n": 3,
+        "values": [
+          5.264984289882705,
+          5.150220541050658,
+          5.142363709164783
+        ],
+        "mean": 5.185856180032715,
+        "min": 5.142363709164783,
+        "max": 5.264984289882705,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      },
+      "ordinary_full_candidate_sum_seconds": {
+        "n": 3,
+        "values": [
+          2.5845764161786065,
+          2.439040207886137,
+          2.4468674157978967
+        ],
+        "mean": 2.49016134662088,
+        "min": 2.439040207886137,
+        "max": 2.5845764161786065,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      },
+      "ordinary_exact_output_subset_delta_percent": {
+        "n": 3,
+        "values": [
+          -50.11405305702779,
+          -51.69652324691432,
+          -52.075236622166
+        ],
+        "mean": -51.29527097536937,
+        "min": -52.075236622166,
+        "max": -50.11405305702779,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      },
+      "ordinary_exact_output_subset_baseline_sum_seconds": {
+        "n": 3,
+        "values": [
+          3.9879280398599803,
+          3.9438071250915527,
+          3.8700095422100276
+        ],
+        "mean": 3.933914902387187,
+        "min": 3.8700095422100276,
+        "max": 3.9879280398599803,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      },
+      "ordinary_exact_output_subset_candidate_sum_seconds": {
+        "n": 3,
+        "values": [
+          1.9894156660884619,
+          1.9049959578551352,
+          1.8546929158037528
+        ],
+        "mean": 1.9163681799157832,
+        "min": 1.8546929158037528,
+        "max": 1.9894156660884619,
+        "interpretation": "descriptive observed blocks; no confidence interval"
+      }
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e05-batch1-vs4-01-baseline",
+    "candidate": "e05-batch1-vs4-07-baseline",
+    "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+    "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+    "time_key": "request_seconds",
+    "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+    "expected_ids": [
+      "e05-en-es-archive",
+      "e05-es-en-workshop",
+      "e05-ru-de-delivery",
+      "e05-de-ru-museum",
+      "e05-en-es-library",
+      "e05-es-en-travel",
+      "e05-ru-de-equipment",
+      "e05-de-ru-rental"
+    ],
+    "expected_passes": 1,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 5.264984289882705,
+      "candidate_sum_seconds": 5.2648564162664115,
+      "delta_seconds": -0.0001278736162930727,
+      "delta_percent": -0.0024287558946567422,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 5.264984289882705,
+      "candidate_sum_seconds": 5.2648564162664115,
+      "delta_seconds": -0.0001278736162930727,
+      "delta_percent": -0.0024287558946567422,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 8,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 8,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-equipment"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  }
+}

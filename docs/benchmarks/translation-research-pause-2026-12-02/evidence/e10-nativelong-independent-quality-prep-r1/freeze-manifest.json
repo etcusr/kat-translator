@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_PROTOCOL_FROZEN",
+  "reviewer": "/root/ct2_continue",
+  "host_id": "m1-max",
+  "created_utc": "2026-12-02T11:23:04.987220+00:00",
+  "prereg_sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2",
+  "files": [
+    {
+      "path": "protocol.json",
+      "bytes": 46377,
+      "sha256": "79043ae65b400ae4703845133a874bce7d56e538216b0c1a53274eff461f179b"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 6193,
+      "sha256": "47476c2ff3c4891238b200a0c09aa727f350701378ce70059696f8b47434d8f3"
+    },
+    {
+      "path": "preparation-checks.json",
+      "bytes": 593,
+      "sha256": "3ac72940d4f9d9b2b63300d11f9607d3347c66c6424693d040c186861e60f58d"
+    }
+  ],
+  "actual_candidate_or_Bn_outputs_read": false,
+  "actual_metrics_or_other_review_read": false,
+  "awaiting": "Root GO and exact public masked packet",
+  "prior_context_disclosed": true,
+  "human_expertise_claimed": false
+}

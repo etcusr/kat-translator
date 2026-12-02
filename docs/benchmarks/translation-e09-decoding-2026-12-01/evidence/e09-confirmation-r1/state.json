@@ -1,0 +1,96 @@
+{
+  "stage": "E09",
+  "status": "completed",
+  "started": 1796199771.265399,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e09-confirmation-beam5-vs3-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-receipts"
+      ],
+      "started": 1796199775.245843,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-series.log",
+      "pid": 28930,
+      "exit_code": 0,
+      "finished": 1796200241.249121
+    },
+    {
+      "name": "e09-confirmation-beam5-vs3-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-summary.json",
+        "--pair",
+        "e09-confirmation-beam5-vs3-01-baseline:e09-confirmation-beam5-vs3-02-candidate",
+        "--pair",
+        "e09-confirmation-beam5-vs3-04-baseline:e09-confirmation-beam5-vs3-03-candidate",
+        "--pair",
+        "e09-confirmation-beam5-vs3-05-baseline:e09-confirmation-beam5-vs3-06-candidate",
+        "--drift",
+        "e09-confirmation-beam5-vs3-01-baseline:e09-confirmation-beam5-vs3-07-baseline"
+      ],
+      "started": 1796200241.249652,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-analysis.log",
+      "pid": 29427,
+      "exit_code": 0,
+      "finished": 1796200241.400563
+    }
+  ],
+  "scenarios": {
+    "beam3": {
+      "status": "completed",
+      "started": 1796199775.244689,
+      "finished": 1796200241.518367,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e09-confirmation-beam5-vs3-01-baseline",
+            "e09-confirmation-beam5-vs3-02-candidate"
+          ],
+          [
+            "e09-confirmation-beam5-vs3-04-baseline",
+            "e09-confirmation-beam5-vs3-03-candidate"
+          ],
+          [
+            "e09-confirmation-beam5-vs3-05-baseline",
+            "e09-confirmation-beam5-vs3-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review.",
+        "cohort_review": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-cohort-review.json"
+      }
+    }
+  },
+  "decision": "No automatic profile promotion; heldout requires a separate explicit confirmation invocation after a frozen decision.",
+  "finished": 1796200244.603578
+}

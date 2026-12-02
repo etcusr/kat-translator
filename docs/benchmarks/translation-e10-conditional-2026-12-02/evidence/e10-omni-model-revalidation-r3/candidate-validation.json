@@ -1,0 +1,210 @@
+{
+  "schema": "kat.omni.saved-r2-technical-sidecar.v1",
+  "created_utc": "2026-12-02T15:19:57.846289+00:00",
+  "host_id": "m1-max",
+  "status": "technical_pass_pending_independent_review",
+  "historical_outer_status_preserved": "fail",
+  "historical_outer_sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884",
+  "historical_child_exit": 0,
+  "new_inference_calls": 0,
+  "read_only_source_json_validation": true,
+  "ml_imports": [],
+  "effective_runtime_config_captured": false,
+  "effective_config_interpretation": [
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_asr",
+      "repeat": 0,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_to_zh",
+      "repeat": 0,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_asr",
+      "repeat": 0,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_to_en",
+      "repeat": 0,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_asr",
+      "repeat": 1,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "task": "en_to_zh",
+      "repeat": 1,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_asr",
+      "repeat": 1,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "task": "zh_to_en",
+      "repeat": 1,
+      "inferred_effective": {
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "do_sample": false
+      },
+      "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture"
+    }
+  ],
+  "unchanged_original_report_checks": {
+    "report": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/model/report.json",
+      "bytes": 16940,
+      "sha256": "52cd0bcfd1fcaad320be9f9b6c4f64e91189ca44ecb7f744336e6cff27930c28"
+    },
+    "phase": "minimal8",
+    "generate_calls": 8,
+    "asr_calls": 4,
+    "translation_calls": 4,
+    "unique_audio_inputs": 2,
+    "all_exact_tuples": true,
+    "all_nonempty_terminal_eos": true,
+    "all_generation_args_exact": true,
+    "repeat_comparisons": [
+      {
+        "fixture_id": "omni-fresh-en-01",
+        "task": "en_asr",
+        "text_exact": true,
+        "token_ids_exact": true
+      },
+      {
+        "fixture_id": "omni-fresh-en-01",
+        "task": "en_to_zh",
+        "text_exact": true,
+        "token_ids_exact": true
+      },
+      {
+        "fixture_id": "omni-fresh-zh-01",
+        "task": "zh_asr",
+        "text_exact": true,
+        "token_ids_exact": true
+      },
+      {
+        "fixture_id": "omni-fresh-zh-01",
+        "task": "zh_to_en",
+        "text_exact": true,
+        "token_ids_exact": true
+      }
+    ],
+    "actual": {
+      "language_dtype": "torch.bfloat16",
+      "language_device": "mps:0",
+      "language_attention": "sdpa",
+      "audio_dtype": "torch.bfloat16",
+      "audio_device": "mps:0",
+      "audio_attention": "sdpa"
+    },
+    "observed_checkpoint_dtype_match": true,
+    "quality_review": "pending separate root semantic review; completion is not quality acceptance",
+    "memory_scope": "Standalone model process; sampled MPS allocations and lifetime process RSS, not whole app",
+    "timing_scope": "Functional durations only; no paired speed claim or live/streaming latency"
+  },
+  "unchanged_original_origin_checks": {
+    "receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/model/import-origins.json",
+      "bytes": 202034,
+      "sha256": "8fe3ab90b58d1a688d13257c264874b3a544ff9e56989b96dc797a8eb714070b"
+    },
+    "required_modules": [
+      "torch",
+      "transformers",
+      "index_omni",
+      "index_omni.loader",
+      "index_omni.audio_generation",
+      "index_omni.audio_encoding_2b35b",
+      "index_omni.audio_frontends",
+      "transformers.models.qwen3_5.modeling_qwen3_5",
+      "transformers.models.qwen3_omni_moe.modeling_qwen3_omni_moe"
+    ],
+    "all_recorded_origins_bound": true
+  },
+  "historical_before_after_equal": true,
+  "historical_inputs_sha_unchanged_after_sidecar": true,
+  "independent_source_review": "required; this candidate sidecar does not assert independent acceptance",
+  "semantic_review": {
+    "sha256": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5",
+    "coverage": {
+      "all_tuple_outputs_read": 8,
+      "unique_audio_inputs": 2,
+      "asr_calls": 4,
+      "translation_calls": 4,
+      "asr_pass": 4,
+      "translation_wrong_target": 4,
+      "unique_failed_translation_inputs": 2
+    },
+    "decision": {
+      "functional32_condition": false,
+      "actual_app_baseline_condition": false,
+      "product_integration": false,
+      "redistribution": false,
+      "action": "stop_current_profile_after_recording_technical_revalidation",
+      "reason": "The minimal speech-translation purpose fails in both directions and both repeats. An expanded timing or whole-chain comparison cannot show an advantage for missing target translations.",
+      "return_condition": "A concrete upstream/runtime/prompt compatibility correction or changed official artifact explains and addresses the reproducible off-target behavior; evaluate as a separate pinned experiment."
+    }
+  },
+  "functional32_allowed": false,
+  "app_baseline_allowed": false,
+  "product_integration_allowed": false,
+  "redistribution_allowed": false,
+  "limits": [
+    "Technical completion and greedy inference are not semantic quality acceptance.",
+    "Only two unique synthetic audio inputs and eight original calls, not eight independent examples.",
+    "No new model load, inference, prompt tuning, microphone, audible playback, timing series or app test.",
+    "MPS BF16 profile only; no conclusion about CUDA or all Omni configurations.",
+    "New source hashes/RECORD verification and old actual module paths support inference; old preflight did not hash the two generation files individually."
+  ]
+}

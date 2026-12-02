@@ -1,0 +1,85 @@
+{
+  "schema": "kat.e11.source-checks.v3",
+  "created": "2026-12-01T22:42:29.830946-08:00",
+  "scope": "source checks only; no Swift typecheck/build/runtime/fixture reads",
+  "python_ast": [
+    {
+      "path": "scripts/research/mac-index-runtime/e11_compare_app.py",
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "status": "passed"
+    }
+  ],
+  "swift_autoclosure_scan": [
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "calls_examined": 132,
+      "await_inside_argument": [],
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_baseline_factory.swift",
+      "calls_examined": 0,
+      "await_inside_argument": [],
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "calls_examined": 5,
+      "await_inside_argument": [],
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "calls_examined": 14,
+      "await_inside_argument": [],
+      "status": "passed"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "calls_examined": 8,
+      "await_inside_argument": [],
+      "status": "passed"
+    }
+  ],
+  "original_prefix": {
+    "bytes": 31137,
+    "sha256": "187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791",
+    "preserved": true
+  },
+  "common_mirror_exact": true,
+  "candidate_mirror_exact": true,
+  "commands": [
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "apps/macos/tests/runtime/MacMLXIntegrationTests.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+        "scripts/research/mac-index-runtime/e11_fullchain_common.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "known_valid_pattern": "try await XCTUnwrap(translation.diagnostics)() awaits the returned asynchronous closure after synchronous optional unwrapping; no await appears inside the XCTUnwrap argument.",
+  "passed": true
+}

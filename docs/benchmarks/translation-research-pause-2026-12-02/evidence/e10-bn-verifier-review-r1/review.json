@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CORRECTION_SUPPORTED_PENDING_FRESH_VERIFIER_EXECUTION",
+  "host_id": "m1-max",
+  "created_utc": "2026-12-02T10:09:19.293728+00:00",
+  "blocking_findings": [],
+  "scope": "Read-only source and completed failure-receipt audit; no target helper import/execution, runtime traversal, model/runtime hashing, inference, build or timing. Only new review files written.",
+  "finding": {
+    "cause": "Original actual set removed every basename .DS_Store, although two such paths were declared. The unchanged full declared size/SHA loop had no raw mismatches; only the later set-accounting step generated two false missing entries.",
+    "declared_file_count": 6574,
+    "reported_false_missing": [
+      ".DS_Store",
+      "transformers/.DS_Store"
+    ],
+    "fresh_audit_status_remains": "FAIL; original retained, not relabelled",
+    "model_artifact_count_from_completed_receipt": 8
+  },
+  "correction": {
+    "actual": "Every runtime regular file, including declared Finder files.",
+    "unexpected": "actual minus declared, excluding only undeclared basename .DS_Store.",
+    "missing": "declared minus actual, without exclusions.",
+    "declared_hash_loop_AST_identical": true,
+    "exact_full_source_difference": "Exactly four unique replacements: actual set, extra filtering, excluded_only description, scope description. All other source bytes identical.",
+    "helper_sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0"
+  },
+  "consequences": [
+    "Declared .DS_Store absent: still FAIL; the declared-file loop and missing set both detect it.",
+    "Declared .DS_Store size/SHA mismatch: still FAIL; no content verification exception added.",
+    "Undeclared .DS_Store: ignored only for unexpected-set accounting, consistent with the stated Finder metadata policy.",
+    "Any other undeclared file: still FAIL. Any other declared missing/content mismatch: still FAIL.",
+    "All 6574 declared-file checks, 8 model artifact checks, accepted small pins, preserved native comparator and status/exit behavior remain unchanged."
+  ],
+  "schedule_attempt": {
+    "observed_log": "hy30_schedule.py: error: Bn verification is not PASS",
+    "interpretation": "The failed receipt was rejected at admission. This review does not independently assert output-directory absence; that is reported by the root-owned successor receipt.",
+    "new_inference_or_preparation_run_by_reviewer": false
+  },
+  "limits": [
+    "This source review is not a new successful Bn audit. Root must execute the successor into a fresh output and retain the original failed receipt/log.",
+    "No claim that runtime, weights, lock or manifest were rehashed by the reviewer; completed receipt and verifier source are the evidence.",
+    "No changes to Bn/runtime/manifest/old helpers/old receipts. Existing symlink/filesystem-race semantics are outside this narrow correction and unchanged."
+  ],
+  "evidence": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/verify_bn_e10.py",
+      "bytes": 4483,
+      "sha256": "4dd72eadc0a907434f5e839ec9e8a220cc581ecdbcd47e1ae70ef51e3c0ffa88"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/verify_bn_e10_r2.py",
+      "bytes": 4613,
+      "sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-bn-verification.json",
+      "bytes": 4409,
+      "sha256": "25e2dcf8beae4b60f6ef6da636d8835b9bc6cf977e275ac0f71f8eccd6bc7154"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-bn-verification.log",
+      "bytes": 576,
+      "sha256": "625bd5ba91d42582608ef0f85ed083713c3f2d2c13c7f8160d568a4c1b3b4d62"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-bn-verifier-successor-r2.json",
+      "bytes": 1138,
+      "sha256": "228f183a5c812bde566d2782534c3075d70dd640df9ce0b15f9e0b396be3c8f8"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-schedule-preparation.log",
+      "bytes": 542,
+      "sha256": "6351933299761a265f282211c662e88df51bcef621f995c3cfc36c3394c46801"
+    }
+  ]
+}

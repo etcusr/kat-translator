@@ -1,0 +1,102 @@
+{
+  "schema": "kat.hy30.working80-data-execution-freeze.v1",
+  "status": "ANALYZER_R1_PASS_MASKER_R2_PASS_ALL_EVIDENCE_PRESERVED",
+  "phase": "working80",
+  "files": [
+    {
+      "path": "e10-hy30-working80-blinding-execution-r2/run_mask_retry.py",
+      "bytes": 3489,
+      "sha256": "37dcc5b4f4382c6c3f8b4c494adf54806f5c3b6fa41bdbabdc3faef8a95fb976"
+    },
+    {
+      "path": "e10-hy30-working80-blinding-execution-r2/receipt.json",
+      "bytes": 3953,
+      "sha256": "1cafb47c5181fc86bb753a9c10813aacfd8ecfe5a883b2556203ccae18ee9aee"
+    },
+    {
+      "path": "e10-hy30-working80-blinding-execution-r2/stdout.log",
+      "bytes": 888,
+      "sha256": "371cf35f6bc7b4dfbb4d3ad387d5ed676312e517066eac497fb0018f599cd7a5"
+    },
+    {
+      "path": "e10-hy30-working80-blinding-execution-r2/stderr.private.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/packet-manifest.json",
+      "bytes": 1522,
+      "sha256": "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a"
+    }
+  ],
+  "output_pins": [
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/known29.json",
+      "bytes": 51756,
+      "sha256": "f4c07c6d7ea07b312a76da8bb3320053388803d4098140efa056cd9e6e1939a1",
+      "private": false
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/fresh_screen8.json",
+      "bytes": 14599,
+      "sha256": "07c2e76b5eec318ea4d23061c05376b2dc8dfcf134f07beceb8aca6cd8e049ff",
+      "private": false
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/new_working43.json",
+      "bytes": 59304,
+      "sha256": "562a8f9168969c6186278a3a0602bc4a015eaf6f7160917303e170ccb0e1dfc5",
+      "private": false
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/supplemental_warm.json",
+      "bytes": 1606,
+      "sha256": "eb94b8767af48badd227acead75e295323090f4611503c9e9e3a16ebed0cb559",
+      "private": false
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/coverage.json",
+      "bytes": 1760,
+      "sha256": "fc878bb86a3ffc720b0c3a14cae8e27ade34cfa6ef79db2360f7a4a1b44cacf8",
+      "private": false
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/mapping.private-until-review.json",
+      "bytes": 850050,
+      "sha256": "1c988dec0c1f63e83688aea66b14437c7fbeecde8dc45b57acaa91c874221bd6",
+      "private": true
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/audit.private-until-review.json",
+      "bytes": 38160,
+      "sha256": "98114d852cb02ed9f65cbd71e29875b09630858653d598abc48b9309ab9877c8",
+      "private": true
+    },
+    {
+      "path": "e10-hy30-finalist-working80-blind-r2/label-key.private-until-review.hex",
+      "bytes": 65,
+      "sha256": "c16398fd7880cb1059b6594b25ec47e9a3726a44513148f2c61a8364a78cf45c",
+      "private": true
+    }
+  ],
+  "source_manifest_sha256": "25e2523900a7e74345bdb4439139feb492334ffb06b77d5f95d5d81cc373b716",
+  "parent_failed_attempt": {
+    "path": "e10-hy30-working80-blinding-execution-r1/freeze-manifest.json",
+    "bytes": 2520,
+    "sha256": "6969dce5aecf6535913cafeb43e2e76a8e5d94aded9aac9ca10cdfb5f692be5d"
+  },
+  "analyzer_reused_without_rerun": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+    "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258",
+    "contents_not_opened": true
+  },
+  "coverage": {
+    "ordinary_cases": 80,
+    "supplemental_cases": 2,
+    "measured_occurrences": 560,
+    "warm_occurrences": 14
+  },
+  "private_semantics_mapping_and_timings_not_disclosed": true,
+  "final100_new20_not_opened": true,
+  "notes": "Only public manifest/coverage and the exact working80 source schema were inspected. No semantic review or speed interpretation."
+}

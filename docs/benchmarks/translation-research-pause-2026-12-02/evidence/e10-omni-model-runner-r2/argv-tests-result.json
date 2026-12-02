@@ -1,0 +1,64 @@
+{
+  "schema": "kat.omni.argv-test.v1",
+  "status": "pass",
+  "cases": [
+    {
+      "case": "exact_failed_actual_minimal8_argv",
+      "accepted": true,
+      "tail_byte_values_unchanged": true
+    },
+    {
+      "case": "same_contract_functional32",
+      "accepted": true,
+      "tail_byte_values_unchanged": true
+    },
+    {
+      "case": "missing_separator",
+      "rejected": true,
+      "reason": "Need one explicit helper argument separator after three positional arguments"
+    },
+    {
+      "case": "misplaced_separator",
+      "rejected": true,
+      "reason": "Need one explicit helper argument separator after three positional arguments"
+    },
+    {
+      "case": "duplicate_separator",
+      "rejected": true,
+      "reason": "Need one explicit helper argument separator after three positional arguments"
+    },
+    {
+      "case": "missing_wrapper_positionals",
+      "rejected": true,
+      "reason": "Need one explicit helper argument separator after three positional arguments"
+    },
+    {
+      "case": "empty_helper_tail",
+      "rejected": true,
+      "reason": "This child is only for an explicitly admitted model phase"
+    },
+    {
+      "case": "missing_execute",
+      "rejected": true,
+      "reason": "This child is only for an explicitly admitted model phase"
+    },
+    {
+      "case": "ops_only_not_model_phase",
+      "rejected": true,
+      "reason": "This child is only for an explicitly admitted model phase"
+    }
+  ],
+  "count": 9,
+  "python_executable": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+  "python_version": [
+    3,
+    11,
+    17
+  ],
+  "no_site": true,
+  "old_guard_reproduced": true,
+  "actual_command_fixture_sha256": "eafe352f790d068e1dbe3883a4c3522df7ab3484dc807c9ca3cd3332fcbc6f28",
+  "child_sha256": "acd7f95dd864aab13406c6331f6a5f1a33f812256b7c49ea0c5df0a367d5bd83",
+  "executed_scope": "AST-extracted pure parse_invocation only; no child main/helper/model imports",
+  "ml_modules_imported": []
+}

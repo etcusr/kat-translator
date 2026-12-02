@@ -1,0 +1,65 @@
+{
+  "schema": "kat.review-freeze.v1",
+  "created_utc": "2026-12-02T15:18:31.654704+00:00",
+  "status": "FROZEN_BEFORE_PRIVATE_DISCLOSURE",
+  "files": [
+    {
+      "path": "review.json",
+      "sha256": "9052a735f05a679e4974b171da888d3a2339aff59246148006492d57d15fd3bd",
+      "bytes": 206017
+    },
+    {
+      "path": "REVIEW.ru.md",
+      "sha256": "50d1d98760ddbc3b6b5cfe774665a7510359a588746727c5c17c6492b617925b",
+      "bytes": 50082
+    },
+    {
+      "path": "annotations-draft.json",
+      "sha256": "d5c7b1987230b74832e8fba90a9f74fdc011df5ca3a65f0b758473b1e188779c",
+      "bytes": 27822
+    },
+    {
+      "path": "freeze_review.py",
+      "sha256": "13efa69f2353873370348bb2f62c5ca8e69b7d50018b58e26e6044792d5e8df6",
+      "bytes": 7041
+    }
+  ],
+  "packet_manifest_sha256": "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a",
+  "public_input_files": [
+    {
+      "path": "known29.json",
+      "bytes": 51756,
+      "sha256": "f4c07c6d7ea07b312a76da8bb3320053388803d4098140efa056cd9e6e1939a1"
+    },
+    {
+      "path": "fresh_screen8.json",
+      "bytes": 14599,
+      "sha256": "07c2e76b5eec318ea4d23061c05376b2dc8dfcf134f07beceb8aca6cd8e049ff"
+    },
+    {
+      "path": "new_working43.json",
+      "bytes": 59304,
+      "sha256": "562a8f9168969c6186278a3a0602bc4a015eaf6f7160917303e170ccb0e1dfc5"
+    },
+    {
+      "path": "supplemental_warm.json",
+      "bytes": 1606,
+      "sha256": "eb94b8767af48badd227acead75e295323090f4611503c9e9e3a16ebed0cb559"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 1760,
+      "sha256": "fc878bb86a3ffc720b0c3a14cae8e27ade34cfa6ef79db2360f7a4a1b44cacf8"
+    }
+  ],
+  "coverage": {
+    "measured_cases": 80,
+    "warm_cases": 2,
+    "unique_public_answers": 156,
+    "complete_sources_and_answers_read": true
+  },
+  "no_private_mapping_raw_timings_or_heldout_read": true,
+  "other_reviewer_results_read": false,
+  "original_reconstructed_draft_sha256": "4dff51501b9daefb691f26349ebc5003cea49433efda2ed5f4fc21fb02d1b416",
+  "inference_performed": false
+}

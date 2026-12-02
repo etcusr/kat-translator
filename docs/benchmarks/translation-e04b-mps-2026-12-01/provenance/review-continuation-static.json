@@ -1,0 +1,109 @@
+{
+  "status": "static-review-pass",
+  "host_id": "m1-max",
+  "new_builds": false,
+  "native_execution": false,
+  "model_loading": false,
+  "downloads": false,
+  "checks": [
+    {
+      "check": "AST ct2_product_control.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_e05.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_convert_fp16.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_directions_fp16.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_e04a.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_audit.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_trace_build.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_e04b.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_torch_batch.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_pytorch_control.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_e09.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_series.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_bench.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_e06.py",
+      "passed": true
+    },
+    {
+      "check": "AST ct2_prepare_native.py",
+      "passed": true
+    },
+    {
+      "check": "E09 CLI help",
+      "passed": true
+    },
+    {
+      "check": "confirmation-without-profile",
+      "passed": true,
+      "exit_code": 2,
+      "expected_error": "Confirmation requires an explicit frozen finalist profile"
+    },
+    {
+      "check": "duplicate-beams",
+      "passed": true,
+      "exit_code": 2,
+      "expected_error": "Duplicate candidate beams"
+    }
+  ],
+  "files": {
+    "ct2_product_control.py": "5c2db0d24382304e3904dc0c85984198dd8f520e09b815ec70668482711c2ad9",
+    "ct2_e05.py": "a496ffed7b3ebd159d442568c09417b7b45dcf7bd895f7b83d14b90d03e97015",
+    "ct2_convert_fp16.py": "b511926cbc01c32076e2732409f46795752e04c93d0a3c1f37277735c4407bca",
+    "ct2_directions_fp16.py": "a2850b47071414a2194e68035796381c7ff1591b2f0dab6d4cfa2b280375f1c0",
+    "ct2_e04a.py": "e7894f720b58b9e5ca1ea7031ff546bf44459375be2735209afb650f3fc84276",
+    "ct2_audit.py": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001",
+    "ct2_trace_build.py": "fb9ddd5ed0b657e7fbc2bcd45d05d2d18e312b704742a388a30d574a1d91de41",
+    "ct2_e04b.py": "902bfd3b55d126e962f4f687aabdf37db9a9d8fbbde31b4ce1892a2f5d5e65f4",
+    "ct2_torch_batch.py": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5",
+    "ct2_pytorch_control.py": "b3155736b183716d23a4f285165be2f1c3429b9bd9e84132777386b7ec7828a9",
+    "ct2_e09.py": "60dc43cbd1211f4e1cd1cb63b157ed78ad3e68781b8e82351e7be42e0929ca3c",
+    "ct2_lifecycle.py": "816436959e5fdbc28c49f3d6769ad4d319674e817500049709874ed9deb28c8d",
+    "ct2_series.py": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81",
+    "ct2_bench.py": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f",
+    "ct2_e06.py": "c1ec0e55eff79a9adb57e6e57803fc76594a61c546fb252cfcf074a81cd5a9bc",
+    "ct2_prepare_native.py": "cb4a5b766de5b42d1fd62b4e59678ced0c3c2d5bfeddbaa88b07056e9f02c9df"
+  },
+  "finished_unix": 1796177547.622373
+}

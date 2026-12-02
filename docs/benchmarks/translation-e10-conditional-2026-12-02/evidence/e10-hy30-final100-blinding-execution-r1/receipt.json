@@ -1,0 +1,30 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "python3",
+    "-B",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-schema-r2/blind_finalist.py",
+    "--phase",
+    "final100",
+    "--plan",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/plan.json",
+    "--plan-sha256",
+    "f0ef038ab1dbb7d60e4ec7f07725fe4b233b8fcaeecad688bc356a7f119e0810",
+    "--source-manifest-sha256",
+    "25e2523900a7e74345bdb4439139feb492334ffb06b77d5f95d5d81cc373b716",
+    "--output",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-blind-r1",
+    "--execute-after-completion"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T08:01:41.744958-08:00",
+  "timeout_seconds": 120.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 76832,
+  "exit_code": 0,
+  "finished": "2026-12-02T08:01:41.925217-08:00",
+  "elapsed_seconds": 0.179965083
+}

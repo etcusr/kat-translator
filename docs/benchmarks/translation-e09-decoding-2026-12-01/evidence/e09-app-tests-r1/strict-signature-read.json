@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "codesign",
+    "--verify",
+    "--strict",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "read_only": true
+}

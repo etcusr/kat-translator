@@ -1,0 +1,253 @@
+{
+  "schema": "kat.e11.physical.recipe.v1",
+  "kind": "source-only-future-root-recipe",
+  "host": "m1-max",
+  "executionAuthorizedNow": false,
+  "acceptance": "not-run",
+  "device": {
+    "discoveryPerformed": false,
+    "physicalAvailability": "unknown",
+    "source": "root must freshly verify in coordinated E11 device window",
+    "privateIdentifiers": "local raw receipts only"
+  },
+  "immutablePolicy": {
+    "projectSigningBundleEntitlementsChanges": false,
+    "generator": false,
+    "archiveExportPublication": false,
+    "provisioningUpdates": false,
+    "modelRedownload": false,
+    "deleteUnknownAppOrContainer": false,
+    "protectedIOSProjectSHA256": "34321a1092be473752e7a713ce8274ce30eac301614858d9172774f1af7d3d88"
+  },
+  "productBuild": {
+    "status": "not-run; future new output only",
+    "argvTemplate": [
+      "/usr/bin/xcodebuild",
+      "-project",
+      "<REPO>/apps/ios/OfflineTranslator.xcodeproj",
+      "-scheme",
+      "OfflineTranslator",
+      "-configuration",
+      "Release",
+      "-destination",
+      "generic/platform=iOS",
+      "-derivedDataPath",
+      "<NEW_OWNED_BUILD_ROOT>",
+      "-jobs",
+      "4",
+      "build-for-testing"
+    ],
+    "requiredBefore": [
+      "selected_source_freeze",
+      "project_owner_coordination",
+      "unchanged_existing_signing_settings",
+      "existing_resources_and_native_slice_receipt",
+      "no_competing_measurement"
+    ],
+    "requiredAfter": [
+      "source_settings_equal_before_after",
+      "actual_bundle_id_platform_minos_dependency_closure",
+      "actual_signature_entitlements_verification",
+      "exact_xctestrun_receipt"
+    ],
+    "provesPhysicalExecution": false
+  },
+  "controls": {
+    "shippingIOS": {
+      "index": [
+        "index-translate-9b-q4km",
+        "index-translate-2b-q4km"
+      ],
+      "runtime": "retained current llama.cpp/Metal/MTP2; no MLX",
+      "threads": 4,
+      "gpuLayers": 99,
+      "flashAttention": true,
+      "context": 2048,
+      "batch": 512,
+      "ubatch": 128,
+      "promptCap": 1536,
+      "draftTokens": 2,
+      "sampler": "greedy",
+      "environment": {
+        "GGML_METAL_NO_RESIDENCY": "1"
+      },
+      "e05": "ready sequential fallback",
+      "e06": "one direction context; shared cancellation owner fix"
+    },
+    "nativeMTPConfirmation": "same AppPID load output must contain Kat Index: MTP enabled, 2 draft tokens; absent marker is unconfirmed/fallback until explained",
+    "asr": "pin actual iOS effective package/backend; Q8 override exists; do not identify ASR solely by old lab catalog label",
+    "b0": "requires iOS source/runtime reconstruction with common harness; Mac B0 MLX is not the phone control"
+  },
+  "isolationChoices": [
+    {
+      "case": "current_owned_lab",
+      "precondition": "owner supplies current exact source graph with existing lab settings/entitlements and confirmed own container",
+      "ready": false
+    },
+    {
+      "case": "clean_or_owned_product_container",
+      "precondition": "root explicitly establishes actual product container is absent/own and installation is appropriate",
+      "ready": false
+    },
+    {
+      "case": "personal_existing_product",
+      "action": "do not replace or run preference/history altering tests; preserve and mark physical selected acceptance pending until safe route",
+      "ready": false
+    }
+  ],
+  "currentBlockers": [
+    {
+      "id": "LAB_GRAPH",
+      "evidence": "retained Voice Lab source graph lacks five current app sources and contains obsolete CoreML instrumentation; old Audit Lab project absent",
+      "blocks": "claim that retained lab already builds selected source without project/source-graph work"
+    },
+    {
+      "id": "PERIODIC_APP_MEMORY",
+      "evidence": "shipping MT/TTS trace is stage-boundary only; old 100ms ResearchTrace.configure mutates ASR/defaults",
+      "blocks": "whole-chain sampled stage peak or E07 whole-app memory promotion until side-effect-free instrumentation established"
+    },
+    {
+      "id": "E07_APP_PACKAGE",
+      "evidence": "candidate only standalone generic iOS C ABI dylib, no app-framework package/device receipt",
+      "blocks": "direct candidate installation/promotion"
+    }
+  ],
+  "stages": [
+    {
+      "id": "P0",
+      "name": "coordinated physical inventory, data owner and full immutable input verification",
+      "status": "pending-root-window"
+    },
+    {
+      "id": "P1",
+      "name": "unchanged original product build-for-testing, no install",
+      "status": "not-run"
+    },
+    {
+      "id": "P2",
+      "name": "Text/doc/OCR + OPUS fallback + closed-file fullchain + separate acoustic fullchain",
+      "status": "not-run",
+      "casesReference": "fixtures.json"
+    },
+    {
+      "id": "P3",
+      "name": "load cancel, observed-generation cancel→reuse, foreground/background, unload/reload, actual memory warning if observed",
+      "status": "not-run"
+    },
+    {
+      "id": "P4",
+      "name": "gated E07 app comparison",
+      "status": "conditional-not-admitted"
+    },
+    {
+      "id": "P5",
+      "name": "data integrity/restore, retain raw evidence and baseline",
+      "status": "not-run"
+    }
+  ],
+  "existingTestMap": [
+    {
+      "filter": "TranslatorUITests/TranslatorUITests/testLiveVoiceCycleWithIndex",
+      "env": {
+        "KAT_IOS_VOICE_CYCLE": "1"
+      },
+      "hardcodedIndex": "9B",
+      "boundary": "real mic and playback state; independent audible/full-semantic verification required"
+    },
+    {
+      "filter": "TranslatorUITests/TranslatorUITests/testLiveMicrophoneWithWarmIndex",
+      "env": {
+        "KAT_IOS_LIVE_MIC": "1"
+      },
+      "hardcodedIndex": "9B",
+      "boundary": "microphone restart after MT; no ASR/TTS completion"
+    },
+    {
+      "filter": "TranslatorUITests/TranslatorUITests/testLargeTextProgressAndCancellation",
+      "boundary": "observed UI cancel and new result; does not by itself prove native stage or stale callback absence"
+    },
+    {
+      "filter": "TranslatorUITests/TranslatorUITests/testPreparedVoiceReturnsAfterCamera",
+      "boundary": "camera lifecycle/ready restoration; not OCR semantic test"
+    },
+    {
+      "filter": "TranslatorUITests/OpusUITests/testInstalledOpusTranslatesSixDirections",
+      "boundary": "Big six language routes; no direction-package proof; full semantic review required"
+    }
+  ],
+  "futureTestCommandTemplate": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<EXACT_FROZEN_XCTESTRUN>",
+    "-destination",
+    "id=<PRIVATE_PHYSICAL_ID>",
+    "-only-testing:<ONE_EXACT_ADMITTED_FILTER>",
+    "-resultBundlePath",
+    "<NEW_OWNED_RESULT_PATH>"
+  ],
+  "testsLaunchAllowedOnlyAfter": [
+    "physical_device_confirmed_not_simulated",
+    "coordinator_device_lease",
+    "owned_container_gate",
+    "settings_before_snapshot_and_restore",
+    "exact_model_and_runtime_receipt",
+    "appropriate_fixture_and_audio_window",
+    "explicit_expected_case_count_zero_skip"
+  ],
+  "e07": {
+    "admission": "all gates required; no automatic download/build/install",
+    "receipt": ".build/translation-continuation-2026-12-01/e07/ios-generic/receipt.json",
+    "artifactSHA256": "82a9520255e1122d6715c20cdf0c097c61aaebfc36810620bbe763a08cafe0c2",
+    "sourceRevision": "171527522610996f5f0acf12334e185156ca8f44",
+    "requires": [
+      "baseline_device_functional_pass",
+      "safe_owned_container",
+      "verified_owned_app_framework_candidate_with_unchanged_signing",
+      "retained_baseline_binary_and_fixtures",
+      "same_actual_models_sampler_ASR_TTS",
+      "MTP_state_lifecycle_and_full_output_parity",
+      "natural_context_coverage_explicit",
+      "same_whole_app_sampling_in_both_variants"
+    ],
+    "schedule": [
+      "A_initial_control",
+      "A_pair1",
+      "B_pair1",
+      "B_pair2",
+      "A_pair2",
+      "A_pair3",
+      "B_pair3",
+      "A_final_control"
+    ],
+    "warming": "at least one declared warmup per variant; same exact fixtures; fresh AppPID for app-peak observations",
+    "preciseSpeedClaim": "only controls drift <=5% and effect distinguishable from measured noise",
+    "p95Final": "at least about 100 completed requests per variant; repeated fixture != independent quality",
+    "promotion": "about15% lower whole-app peak or reproduced OOM elimination; no significant semantic defect/lifecycle failure or >about5% first-phrase/p95 regression beyond noise",
+    "nonAdoptionFallback": "retained baseline runtime/config; keep data; no global iOS slice replacement"
+  },
+  "claimBoundaries": {
+    "simulatorEqualsDevice": false,
+    "genericArm64EqualsApp": false,
+    "capturedPCMEqualsAudible": false,
+    "syntheticFileEqualsLiveMic": false,
+    "injectedWarningEqualsOSDelivery": false,
+    "lifetimePeakEqualsSpecificStage": false,
+    "macFootprintSavingsEqualsIphone": false,
+    "isolatedInstallEqualsProductionUpdate": false
+  },
+  "requiredRunEvidence": [
+    "source/project/runtime/model pins",
+    "argv and environment whitelist",
+    "private device and AppPID",
+    "fixture IDs/full input+output",
+    "ASR transcript and actual PCM if audio",
+    "OCR boxes+recognized text",
+    "stage/cancel/late-callback timestamps",
+    "raw footprint/RSS/available-budget/thermal with sampling boundaries",
+    "actual warning provenance",
+    "xcresult expected count zero skip",
+    "before/after own models/settings/history/attachment identities",
+    "failure reason and next independent step"
+  ]
+}

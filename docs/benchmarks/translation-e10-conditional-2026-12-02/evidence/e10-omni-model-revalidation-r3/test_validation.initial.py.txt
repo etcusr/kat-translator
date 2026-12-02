@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Stdlib tests of source defaults and unchanged exact-r2 acceptance boundaries."""
+import ast
+import copy
+import hashlib
+import io
+import json
+import pathlib
+import sys
+import unittest
+
+import generation_defaults as G
+import validate_saved as V
+
+
+class DefaultsTests(unittest.TestCase):
+    def test_absent_and_null_config_use_source_defaults(self):
+        for config in ({}, dict.fromkeys(G.FIELDS)):
+            with self.subTest(config=config):
+                effective = G.resolve_effective(config, {}, G.EXPECTED)
+                self.assertEqual(effective, G.EXPECTED)
+                G.require_greedy(effective)
+
+    def test_explicit_config_defaults_accepted(self):
+        G.require_greedy(G.resolve_effective(dict(G.EXPECTED), {}, G.EXPECTED))
+
+    def test_nondefault_config_is_not_silently_normalized(self):
+        for key, value in (("num_beams", 2), ("num_return_sequences", 2), ("do_sample", True)):
+            with self.subTest(key=key):
+                config = dict(G.EXPECTED, **{key: value})
+                with self.assertRaises(RuntimeError):
+                    G.require_greedy(G.resolve_effective(config, {}, G.EXPECTED))
+
+    def test_explicit_kwargs_have_last_priority(self):
+        config = {"num_beams": 2, "num_return_sequences": 2, "do_sample": True}
+        G.require_greedy(G.resolve_effective(config, G.EXPECTED, G.EXPECTED))
+        effective = G.resolve_effective(G.EXPECTED, {"do_sample": True}, G.EXPECTED)
+        self.assertIs(effective["do_sample"], True)
+        with self.assertRaises(RuntimeError):
+            G.require_greedy(effective)
+
+    def test_explicit_kwargs_null_does_not_inherit(self):
+        for key in G.FIELDS:
+            with self.subTest(key=key):
+                effective = G.resolve_effective(G.EXPECTED, {key: None}, G.EXPECTED)
+                self.assertIsNone(effective[key])
+                with self.assertRaises(RuntimeError):
+                    G.require_greedy(effective)
+
+    def test_false_and_one_have_strict_types(self):
+        for key, value in (("num_beams", True), ("num_beams", 1.0), ("num_return_sequences", True),
+                           ("num_return_sequences", "1"), ("do_sample", 0), ("do_sample", "false")):
+            with self.subTest(key=key, value=value):
+                with self.assertRaises(RuntimeError):
+                    G.require_greedy(dict(G.EXPECTED, **{key: value}))
+
+    def test_missing_source_defaults_rejected(self):
+        for key in G.FIELDS:
+            defaults = dict(G.EXPECTED)
+            del defaults[key]
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                G.resolve_effective({}, {}, defaults)
+
+    def test_missing_captured_kwargs_rejected(self):
+        with self.assertRaisesRegex(RuntimeError, "do_sample was not captured"):
+            G.validate_report_generation({}, [{"generation": {}}], G.EXPECTED)
+
+    def test_actual_kwargs_override_static_sampling(self):
+        G.validate_report_generation({"do_sample": True}, [{"generation": {"do_sample": False}}], G.EXPECTED)
+
+    def test_nondefault_beams_not_overridden_by_official_call(self):
+        for key in ("num_beams", "num_return_sequences"):
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                G.validate_report_generation({key: 2}, [{"generation": {"do_sample": False}}], G.EXPECTED)
+
+    def test_unexpected_capture_schema_rejected(self):
+        with self.assertRaisesRegex(RuntimeError, "schema differs"):
+            G.validate_report_generation({}, [{"generation": {"do_sample": False, "num_beams": 1}}], G.EXPECTED)
+
+
+class SavedReportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.defaults, cls.source = V.source_binding()
+        cls.report, cls.report_pin = V.json_input(V.RUN / "model/report.json")
+        cls.origins, cls.origins_pin = V.json_input(V.RUN / "model/import-origins.json")
+        cls.run, _ = V.json_input(V.RUN / "run.json")
+        cls.before, _ = V.json_input(V.RUN / "before.json")
+        cls.fixture, _ = V.json_input(V.PREP / "fresh-audio-v1/fixtures.json")
+        cls.profile, _ = V.json_input(V.PREP / "audio-profile.json")
+
+    def setUp(self):
+        self.checks = V.load_checks(self.defaults)
+
+    def verify_report(self, report):
+        original = self.checks.O.json_input
+        self.checks.O.json_input = lambda path, expected=None: (
+            (report, self.report_pin) if pathlib.Path(path) == V.RUN / "model/report.json"
+            else original(path, expected))
+        return self.checks.verify_report(
+            V.RUN / "model/report.json", "minimal8", self.run["admission"]["sha256"],
+            self.fixture, self.profile, self.before)
+
+    def test_exact_saved_r2_all_other_checks_pass(self):
+        result = self.verify_report(copy.deepcopy(self.report))
+        self.assertEqual(result["generate_calls"], 8)
+        self.assertEqual(result["unique_audio_inputs"], 2)
+        self.assertTrue(result["all_nonempty_terminal_eos"])
+        self.assertTrue(all(r["text_exact"] and r["token_ids_exact"] for r in result["repeat_comparisons"]))
+
+    def test_original_static_guard_still_rejects_saved_r2(self):
+        source = (V.HERE / "checks-original.py").read_text()
+        namespace = vars(self.checks).copy()
+        exec(compile(source, "immutable-r2-checks", "exec"), namespace)
+        with self.assertRaisesRegex(RuntimeError, "Unexpected generation configuration"):
+            namespace["verify_report"](
+                V.RUN / "model/report.json", "minimal8", self.run["admission"]["sha256"],
+                self.fixture, self.profile, self.before)
+
+    def test_all_extracted_non_guard_checks_identical(self):
+        old = ast.parse((V.HERE / "checks-original.py").read_text())
+        new = ast.parse((V.HERE / "checks_guard_only.py").read_text())
+        old_functions = {n.name: n for n in old.body if isinstance(n, ast.FunctionDef)}
+        new_functions = {n.name: n for n in new.body if isinstance(n, ast.FunctionDef)}
+        self.assertEqual(set(old_functions), set(new_functions))
+        for name in old_functions:
+            left, right = old_functions[name], new_functions[name]
+            if name == "verify_report":
+                old_guard = [i for i,n in enumerate(left.body)
+                             if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
+                             and any(isinstance(a, ast.Constant) and a.value == "Unexpected generation configuration"
+                                     for a in n.value.args)]
+                new_guard = [i for i,n in enumerate(right.body)
+                             if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
+                             and isinstance(n.value.func, ast.Name)
+                             and n.value.func.id == "validate_report_generation"]
+                self.assertEqual(old_guard, new_guard)
+                self.assertEqual(len(old_guard), 1)
+                left.body.pop(old_guard[0])
+                right.body.pop(new_guard[0])
+            self.assertEqual(ast.dump(left), ast.dump(right), name)
+
+    def test_retained_report_guards_reject_concrete_regressions(self):
+        mutations = [
+            ("report_status", ("status",), "fail"),
+            ("environment", ("environment_sha256",), "0"*64),
+            ("MPS_available", ("mps_available",), False),
+            ("unexpected_live_scope", ("live_microphone",), True),
+            ("actual_language_device", ("actual","language_device"), "cpu"),
+            ("actual_audio_dtype", ("actual","audio_dtype"), "torch.float32"),
+            ("load_time", ("load_and_verify_seconds",), -1),
+            ("provenance_prompt", ("cases",0,"prompt"), "Different prompt"),
+            ("source_audio_hash", ("cases",0,"wav_sha256"), "0"*64),
+            ("empty_output", ("cases",0,"text"), ""),
+            ("eos", ("cases",0,"generation","stop"), "limit"),
+            ("token_sequence", ("cases",0,"generation","token_ids"), []),
+            ("max_tokens", ("cases",0,"generation","max_new_tokens"), 257),
+            ("sampling", ("cases",0,"generation","do_sample"), True),
+            ("temperature", ("cases",0,"generation","temperature"), 0.7),
+            ("input_token_count", ("cases",0,"generation","input_embedding_tokens"), 0),
+            ("functional_flag", ("cases",0,"functional_flags","empty"), True),
+            ("connector_device", ("cases",0,"audio_encoding","segments",0,"device"), "cpu"),
+            ("connector_width", ("cases",0,"audio_encoding","segments",0,"shape"), [42,1024]),
+            ("duration", ("cases",0,"seconds"), float("nan")),
+            ("memory", ("cases",0,"process_maxrss_bytes"), -1),
+            ("bool_memory", ("cases",0,"mps_driver_bytes_after"), True),
+            ("tuple_repeat", ("cases",0,"repeat"), 1),
+        ]
+        for name, keys, value in mutations:
+            report = copy.deepcopy(self.report)
+            target = report
+            for key in keys[:-1]:
+                target = target[key]
+            target[keys[-1]] = value
+            with self.subTest(boundary=name), self.assertRaises(RuntimeError):
+                self.verify_report(report)
+
+    def test_origin_verifier_passes_exact_capture_and_rejects_wrong_module(self):
+        result = self.checks.verify_origins(V.RUN / "model/import-origins.json",
+                                            self.run["child_pid"], self.run["helper_argv"])
+        self.assertTrue(result["all_recorded_origins_bound"])
+        bad = copy.deepcopy(self.origins)
+        bad["modules"]["index_omni.loader"] = "/wrong/loader.py"
+        self.checks.O.json_input = lambda path, expected=None: (bad, self.origins_pin)
+        with self.assertRaisesRegex(RuntimeError, "module origin differs"):
+            self.checks.verify_origins(V.RUN / "model/import-origins.json",
+                                       self.run["child_pid"], self.run["helper_argv"])
+
+    def test_historical_generations_not_retroactively_hashed(self):
+        for name in ("transformers.generation.utils", "transformers.generation.configuration_utils"):
+            self.assertFalse(self.source["historical_per_file_sha_capture"][name]["captured"])
+        for name in ("index_omni.audio_generation", "index_omni.loader"):
+            self.assertTrue(self.source["historical_per_file_sha_capture"][name]["captured"])
+
+    def test_exact_input_binding_rejects_changed_hash(self):
+        with self.assertRaisesRegex(RuntimeError, "Pinned input differs"):
+            V.read_pin(V.RUN / "model/report.json", "0"*64)
+
+
+if __name__ == "__main__":
+    stream = io.StringIO()
+    result = unittest.TextTestRunner(stream=stream, verbosity=2).run(
+        unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
+    data = {"tests_run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+            "skipped": len(result.skipped), "successful": result.wasSuccessful(),
+            "details": stream.getvalue(), "ml_imports": [n for n in sys.modules
+            if n.split(".")[0] in ("torch", "transformers", "index_omni", "numpy")]}
+    path = V.HERE / "tests-result.json"
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(stream.getvalue())
+    raise SystemExit(0 if result.wasSuccessful() and not data["ml_imports"] else 1)

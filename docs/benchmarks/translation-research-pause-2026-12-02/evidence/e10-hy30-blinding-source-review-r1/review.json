@@ -1,0 +1,51 @@
+{
+  "schema": "kat.e10.hy30.blinding-source-review.v1",
+  "host_id": "m1-max",
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_PACKET_EXECUTION",
+  "helper": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/blind_screen.py",
+    "sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be"
+  },
+  "source_freeze": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/source-manifest.json",
+    "sha256": "6cc8eada0a17104eb6125417e4ce689e87eda5d4f227eb0368a145cdd460e4bf"
+  },
+  "author_synthetic_checks": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/source-checks-r1.json",
+    "sha256": "ff9a19c93bb0ce37b462fbd8e6746374df5596a786ab4b6426152381018e18f2",
+    "reported_passes": 13,
+    "rerun_by_reviewer": false
+  },
+  "read_scope": [
+    "Full helper source",
+    "Frozen input descriptor (no private permutation-key content)",
+    "Actual bench.py, run_series.py, hy30_bench.py, hy30_native_smoke.py source contracts; no runtime import"
+  ],
+  "confirmed_by_source": [
+    "ROOT derives correctly from the owned preparation directory",
+    "All three schedule states and copied schedules must be completed/matched before any measured JSONL is read",
+    "Each scheduled process must have completed/exit0/no skips and match frozen result/variant identity; result SHA pins and complete raw schema are required",
+    "Expected scope is16runs: greedy7*30 + fresh2*8 + profiles7*38 =492measured;2warm/run=32; 29known+8fresh+1stress+2supplemental cases",
+    "Measured IDs/pass/order and all warm tuples/first-use markers are accounted; no successful subset or best seed is selected",
+    "Full strict UTF8 raw_output is used when saved; hash and raw.strip()==output checked. Bn uses its fullest recorded output string",
+    "Dedup only identical UTF8 bytes within the same case; all result-file/line/run/profile/seed/phase origins remain in private mapping; duplicate occurrence references rejected",
+    "Per-case secret HMAC ordering uses public case ID and full answer bytes, independent of input order; no profile/seed/timing/frequency copied into public answer packets",
+    "Known/fresh/stress/supplemental cohorts remain separate; native smoke examples are explicitly separate technical evidence",
+    "Field names align with actual source: metadata script_sha256=bench, loaded.runtime.versions.mlx, research repetition/readback and max_generated0 limits; raw/source and module paths are bound",
+    "Input files are bounded and checked before/after; fresh output only; no benchmark/model/runtime import or large model rehash"
+  ],
+  "concrete_blockers": [],
+  "limitations": [
+    "This is source review, not a result audit or a semantic review.",
+    "No actual Hy30 raw/result/state/native smoke outputs, timings, private permutation key or E10 new heldout were read.",
+    "13 synthetic checks are author-reported, pinned evidence; reviewer did not rerun them.",
+    "Accepted frozen native smoke source emits one control/research pair per fixture; all output-bearing diagnostic check content remains in original evidence, outside screen semantic packets.",
+    "Text style/history exposure may limit blinding even with hidden labels; review instructions explicitly retain that limitation."
+  ],
+  "actual_output_reads": 0,
+  "permutation_key_read": false,
+  "model_runtime_execution": false,
+  "helper_execution": false,
+  "new_measurements": false,
+  "decision": "No concrete blocker found for root-authorized small-data packet extraction. Preserve private mappings until both semantic reviews freeze."
+}

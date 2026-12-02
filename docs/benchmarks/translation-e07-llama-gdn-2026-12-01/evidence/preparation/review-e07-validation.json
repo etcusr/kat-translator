@@ -1,0 +1,58 @@
+{
+  "scope": "AST, pure guard logic and generated source verification only; no native compilation/execution",
+  "passed": 22,
+  "failed": 0,
+  "checks": [
+    "AST llama_state_smoke.py",
+    "AST llama_build_candidate.py",
+    "AST llama_e07.py",
+    "partial_valid",
+    "watchdog_rejected",
+    "partial_after_cancel_rejected",
+    "partial_missing_rejected",
+    "observed_batch",
+    "timer_is_not_batch_proof",
+    "batch_watchdog_rejected",
+    "complete reference and explicit insufficient context accepted as limited coverage",
+    "missing fresh reference rejected",
+    "false passed watchdog rejected",
+    "wrong same-input recovery rejected",
+    "invalid ordinary output despite passed flag rejected",
+    "wrong library rejected",
+    "duplicate case rejected",
+    "blocked fixture never treated as completed",
+    "all seven trace exports generated",
+    "one prefill hook each profile",
+    "native source bodies preserved",
+    "production native hashes match prior candidate receipt"
+  ],
+  "source_pins": {
+    "llama_state_smoke.py": {
+      "sha256": "929cf214a52046a13e6b440a2cee26f40cd35851ee1d2169c4836c4ae7328394",
+      "bytes": 25868
+    },
+    "llama_build_candidate.py": {
+      "sha256": "68882fa054625713f3a83c4cdf9b8218cb73ba57dbd15407982ccfe816f9204a",
+      "bytes": 16333
+    },
+    "llama_e07.py": {
+      "sha256": "a64779d2aac79bbe3879d4a4ea178cadfe969b9da4072c1149a9fddd30993dc3",
+      "bytes": 39182
+    }
+  },
+  "native_pins": {
+    "TranslationRuntime.cpp": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+    "TranslationRuntime.h": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+    "IndexMTP.cpp": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+    "IndexMTP.h": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+    "exports.txt": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae"
+  },
+  "generated_trace_sources": {
+    "TranslationRuntime.cpp": "ff35128447c58617d0d02f13c46d1d1e6db340d2cc4482e1cb6b5b313c934f28",
+    "TranslationRuntime.h": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+    "IndexMTP.cpp": "c8e47b8e2ede97869d705af054b6d19b8bf4252520eae9ed7a415c559da3e015",
+    "IndexMTP.h": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+    "exports.txt": "45e00d618eaf6712db35d5d4373abb76347e980a58076ebd88c5331dd56af7e2"
+  },
+  "long_fixture_sha256": "4896801fd44fa6fe2a097a30157f6b9c71d8b7c4360fff1ff438cd64f68df0bd"
+}

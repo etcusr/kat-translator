@@ -1,0 +1,57 @@
+{
+  "prepared_unix": 1796173927.676864,
+  "stage": "E03",
+  "hardware": "M1 Max64GiB",
+  "baseline": "Index9B MLX0.32.5 MTP2",
+  "candidate": "Hy-MT3 7B officialQ4_K_M pinnedGGUF / hymt3-7b / existing nativegreedy",
+  "decision_criteria": {
+    "quality": "Fewer major errors for quality profile; no new critical regression. Speed/resource replacement requires noninferiority.",
+    "timing_primary": "Full request sums on original29ordinary; stress excluded before results; fresh8 separate",
+    "drift_threshold_percent": 5,
+    "gain_threshold_percent": 10,
+    "minimum_pairs": 3,
+    "blind_review": "Freeze masked review before mapping or timings, errors by direction",
+    "finalist": "100 unique RUEN (50 each),20heldout; sampled finalist3fixed seeds; device/app gates separate"
+  },
+  "known_corpus": {
+    "path": "<REPO>/scripts/research/index-quantization/corpus.json",
+    "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03",
+    "ordinary": 29,
+    "stress_id": "mtp-synthetic_long_ru",
+    "reuse_warning": "Known corpus already assessed in E01/E02"
+  },
+  "fresh_corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/fresh-corpus.json",
+    "sha256": "181d88dcb6de302bceba5db3a61bddd601f825b77ac992fd9e368b58ab84bd49",
+    "cases": 8,
+    "role": "Independent new screen, not withheld final20"
+  },
+  "profiles": {
+    "greedy_native": {
+      "sampling": "argmax",
+      "stop": "pinnedGGUF+llama EOG; expected127957/127960",
+      "context": 2048,
+      "prompt_max": 1536
+    },
+    "readme_sampled": {
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.6,
+      "repetition_penalty": 1.05,
+      "seed_candidates": [
+        2301,
+        2302,
+        2303
+      ],
+      "stop": [
+        127960,
+        127967
+      ],
+      "separate_bridge": "same pinned llama source, buildgreedy parity check then stop-only check before sampler; does not imply bitwise HF parity"
+    },
+    "generation_config_sampled": {
+      "top_p": 0.8,
+      "status": "recorded alternative, not included to avoid opportunistic profile sweep"
+    }
+  }
+}

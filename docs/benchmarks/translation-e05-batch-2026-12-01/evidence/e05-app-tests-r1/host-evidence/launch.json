@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/e05-run/E05.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "-resultBundlePath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/E05Acceptance.xcresult"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "functional_success_requires": [
+    "selected cases passed",
+    "zero skipped",
+    "real OPUS marker",
+    "new source/resource hashes",
+    "sandbox guards passed",
+    "retain xcresult and before/after source/fixture receipts"
+  ],
+  "prepared": {
+    "bytes": 189381,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/preparation.json",
+    "sha256": "a9d9cc3bedbbbaadd3e8f356804d1736d912fee7235249172b27d9aff67aba01"
+  },
+  "resource_receipt": {
+    "bytes": 1865,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/e05-run/e05-resources.json",
+    "sha256": "41dfde78218bd94b3103d974e4994c56189aa82b477192f6f7b77a3544512320"
+  },
+  "schema": "kat.e05.app-host-launch.v1",
+  "status": "sealed_not_run",
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealReadyBatchesTextOCRAndScalarVoiceParity",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealMetalDirectionsCancellationAndReuse",
+    "MacRuntimeTests/MacIntegrationTests/testOpusCancellationKeepsWarmWorker",
+    "MacRuntimeTests/MacIntegrationTests/testOpusReadyBatchWireRetryCancellationAndReuse",
+    "MacRuntimeTests/MacIntegrationTests/testOpusDirectionRoutingOnQueue",
+    "MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine"
+  ],
+  "xctestrun": {
+    "bytes": 11026,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/e05-run/E05.xctestrun",
+    "sha256": "c8e04ae47e62707dc532c08d9ff95dd32596e5f496afc91e0478b71be3a457a4"
+  }
+}

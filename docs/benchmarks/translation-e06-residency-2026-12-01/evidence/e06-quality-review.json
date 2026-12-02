@@ -1,0 +1,61 @@
+{
+  "reviewed": 1796186285.5767748,
+  "protocol": "Root semantic review after model identities were known; not a blind quality score. Main cache comparison uses exact byte equality across every request.",
+  "source": ".build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-02-candidate.jsonl",
+  "source_sha256": "a197ee4a5b1547171d6eaaffbac3e9531eb53ccb4344d04c1cf6d14e59f526a9",
+  "cases": [
+    {
+      "id": "e06-en-es-one",
+      "input": {
+        "id": "e06-en-es-one",
+        "source": "en",
+        "target": "es",
+        "text": "Please leave the small suitcase beside door four."
+      },
+      "output": "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "severity": "none_observed",
+      "finding": "Source meaning preserved in this limited review.",
+      "new_cache_regression": false
+    },
+    {
+      "id": "e06-es-en-one",
+      "input": {
+        "id": "e06-es-en-one",
+        "source": "es",
+        "target": "en",
+        "text": "La maleta grande está en la oficina de Elena."
+      },
+      "output": "The big suitcase is in Elena's office.",
+      "severity": "none_observed",
+      "finding": "Source meaning preserved in this limited review.",
+      "new_cache_regression": false
+    },
+    {
+      "id": "e06-en-es-two",
+      "input": {
+        "id": "e06-en-es-two",
+        "source": "en",
+        "target": "es",
+        "text": "Our appointment starts at ten past nine."
+      },
+      "output": "Nuestra cita comienza a las diez y nueve.",
+      "severity": "major",
+      "finding": "The source specifies09:10; a las diez y nueve does not preserve that time. The same incorrect answer appears in both capacities.",
+      "new_cache_regression": false
+    },
+    {
+      "id": "e06-es-en-two",
+      "input": {
+        "id": "e06-es-en-two",
+        "source": "es",
+        "target": "en",
+        "text": "No cambie la reserva del jueves."
+      },
+      "output": "Don't change Thursday's reservation.",
+      "severity": "none_observed",
+      "finding": "Source meaning preserved in this limited review.",
+      "new_cache_regression": false
+    }
+  ],
+  "decision": "No changed answer or cache regression. Retain the shared time error; do not call functional/cache PASS error-free translation. Four new sources only; repeats are not independent quality cases."
+}

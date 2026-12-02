@@ -1,0 +1,29 @@
+{
+  "ru->en": {
+    "accepted-bn-index9b-mlx-mtp2": {
+      "critical": [],
+      "major": []
+    },
+    "hy30-finalist-native-control": {
+      "critical": [],
+      "major": []
+    }
+  },
+  "en->ru": {
+    "accepted-bn-index9b-mlx-mtp2": {
+      "critical": [],
+      "major": [
+        "F002",
+        "K018",
+        "N039",
+        "N041"
+      ]
+    },
+    "hy30-finalist-native-control": {
+      "critical": [],
+      "major": [
+        "H012"
+      ]
+    }
+  }
+}

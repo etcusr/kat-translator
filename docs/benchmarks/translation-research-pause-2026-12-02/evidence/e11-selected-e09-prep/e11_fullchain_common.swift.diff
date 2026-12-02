@@ -1,0 +1,97 @@
+--- before/e11_fullchain_common.swift
++++ e11_fullchain_common.swift
+@@ -19,6 +19,40 @@
+     let text: String
+     let wav: String
+     let origin: String
++}
++// Versioned selected-only E09 sampler/oracle inputs. Historical common harnesses are unchanged.
++private struct E11SelectedOpusPolicy: Decodable {
++    let revision: String
++    let scalarRUENBeam: Int
++    let scalarOtherBeam: Int
++    let readyBeam: Int
++    let maxNewTokens: Int
++    let doSample: Bool
++    let workerSHA256: String
++}
++private struct E11SelectedScalarOracle: Decodable {
++    let id: String
++    let source: String
++    let target: String
++    let text: String
++    let expected: String
++    let beam: Int
++    let tokenIDs: [Int]
++}
++private struct E11SelectedReadyOracle: Decodable {
++    let source: String
++    let target: String
++    let inputs: [String]
++    let outputs: [String]
++    let documentOutput: String
++    let corpusStatus: String
++}
++private struct E11SelectedOpusOracles: Decodable {
++    let schema: String
++    let policy: E11SelectedOpusPolicy
++    let scalar: [E11SelectedScalarOracle]
++    let ready: E11SelectedReadyOracle
++    let modelFiles: [String: E11Pin]
+ }
+ private struct E11Inputs: Decodable {
+     let schema: String
+@@ -32,6 +66,7 @@
+     let fixtures: [E11AudioFixture]
+     let textSegments: [String]
+     let ocrText: [String]
++    let opusOracles: E11SelectedOpusOracles
+ }
+ private struct E11Context {
+     let root: URL
+@@ -67,6 +102,33 @@
+         "Unknown E11 input schema/configuration")
+     try e11Require(inputs.mlxVersion == env["KAT_EXPECTED_MLX_VERSION"] &&
+         [1, 2].contains(inputs.directionCapacity), "E11 configuration differs from launch")
++    try e11Require(inputs.variant == "selected-combination", "Versioned E09 harness is selected-only")
++    let opus = inputs.opusOracles
++    try e11Require(opus.schema == "kat.e11.opus-selected-oracles.v1" &&
++        opus.policy.revision == "E09-scalar-RUEN3-other5-ready5" &&
++        opus.policy.scalarRUENBeam == 3 && opus.policy.scalarOtherBeam == 5 &&
++        opus.policy.readyBeam == 5 && opus.policy.maxNewTokens == 512 && !opus.policy.doSample &&
++        opus.policy.workerSHA256 == "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8" &&
++        inputs.resources["Resources/OpusPython/opus_gpu.py"] == opus.policy.workerSHA256,
++        "Selected sampler policy/actual bundled worker differs from the accepted E09 input")
++    let routeIDs = ["bridge-en-ru", "bridge-en-uk", "bridge-en-be", "bridge-ru-en", "bridge-uk-en", "bridge-be-en"]
++    try e11Require(opus.scalar.map(\.id) == routeIDs && opus.scalar.allSatisfy {
++        !$0.text.isEmpty && !$0.expected.isEmpty && !$0.tokenIDs.isEmpty &&
++        $0.id == "bridge-" + $0.source + "-" + $0.target &&
++        $0.beam == ((($0.source == "ru" && $0.target == "en") ||
++                    ($0.source == "en" && $0.target == "ru")) ? 3 : 5)
++    }, "Exact six scalar bridge oracles required")
++    try e11Require(opus.ready.source == "en" && opus.ready.target == "ru" &&
++        opus.ready.inputs.count == 8 && opus.ready.outputs.count == 8 &&
++        opus.ready.inputs.allSatisfy { !$0.isEmpty } && opus.ready.outputs.allSatisfy { !$0.isEmpty } &&
++        opus.ready.documentOutput == opus.ready.outputs.joined(separator: "\n\n") &&
++        opus.ready.corpusStatus == "known-E05-actual-batch8-beam5", "Exact retained batch8/beam5 oracle required")
++    let bigPrefix = try XCTUnwrap(inputs.paths["big"]) + "/"
++    let stagedBig = inputs.files.filter { $0.key.hasPrefix(bigPrefix) }
++    try e11Require(opus.modelFiles.count == 18 && stagedBig.count == 18 && opus.modelFiles.allSatisfy { name, pin in
++        let actual = inputs.files[bigPrefix + name]
++        return actual?.bytes == pin.bytes && actual?.sha256 == pin.sha256
++    }, "Scalar/batch oracles must use the same eighteen pinned Big files")
+     let expectedVersion = inputs.variant == "b0-reconstruction" ? "0.32.2" : "0.32.5"
+     let expectedCapacity = inputs.variant == "selected-combination" ? 2 : 1
+     try e11Require(inputs.mlxVersion == expectedVersion && inputs.directionCapacity == expectedCapacity,
+@@ -404,7 +466,10 @@
+                 "appPID": ProcessInfo.processInfo.processIdentifier, "rows": allRows, "profiles": allProfiles,
+                 "warmPasses": warmPasses, "expectedRows": 6 * passCount,
+                 "requestedProfile": ["MLX": "greedy MTP2; chunking on; glossary off",
+-                    "OPUSVoice": "scalar; pinned historical/selected beam5 worker and native",
++                     "OPUSBigVoice": "scalar RU-en/en-RU beam3; other scalar routes beam5; max512; no sampling",
++                    "OPUSDirectionsVoice": "native scalar beam5; unchanged historical sampler",
++                    "OPUSBigReady": "beam5, independent retained actual batch8 oracle",
++                    "samplerEvidence": "pinned source and separate E09 actual generate observation; this fullchain does not instrument generate",
+                     "directionCapacity": String(context.inputs.directionCapacity)],
+                 "scope": "hosted ConversationPipeline with real file ASR/MT/TTS; captured PCM scheduling",
+                 "liveMicrophone": false, "audiblePlayback": false, "OSPressureDeliveryTest": false,

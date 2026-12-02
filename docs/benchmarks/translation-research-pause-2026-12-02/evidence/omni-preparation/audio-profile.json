@@ -1,0 +1,47 @@
+{
+  "schema": "kat.omni.audio-profile.v1",
+  "repo_revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+  "load_visual": false,
+  "load_zh_asr": false,
+  "device_map": {
+    "": "mps"
+  },
+  "language_dtype": "bfloat16 fixed by loader",
+  "audio_dtype": "preserved checkpoint tensor dtype; inspect actual at smoke",
+  "inference_autocast": "none",
+  "mps_fallback": false,
+  "task_prompts": {
+    "en_asr": "Transcribe the following audio in English: <audio>",
+    "zh_asr": "请将这段音频转写为中文：<audio>",
+    "en_to_zh": "请将这段英语音频翻译成中文：<audio>",
+    "zh_to_en": "Translate the following Chinese audio into English: <audio>"
+  },
+  "native_chat_template": "<|im_start|>user\n{expanded_audio_user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "audio_pad_id": 248076,
+  "EOS": [
+    248044,
+    248046
+  ],
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "temperature": null,
+  "audio_input_hz": 16000,
+  "features": {
+    "mel_bins": 128,
+    "hop_length": 160,
+    "n_fft": 400,
+    "decode": "librosa CPU",
+    "feature_extractor": "WhisperFeatureExtractor; no Whisper weights"
+  },
+  "source_pins": {
+    "assets/2B/image_processor/tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+    "assets/2B/runtime-config.json": "a2c5ebc22bc333e89292b546a7d9c5f59f20544d71e4adc3ee8337e898f7215f",
+    "index_omni/audio_encoding_2b35b.py": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e",
+    "index_omni/audio_frontends.py": "697e8609167f2c6abb82ed7a7cba24903a43576d44c604b495d9bdc7f44f8e73",
+    "index_omni/audio_generation.py": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2",
+    "index_omni/loader.py": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb",
+    "language/config.json": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71",
+    "language/generation_config.json": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f",
+    "language/tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+  }
+}

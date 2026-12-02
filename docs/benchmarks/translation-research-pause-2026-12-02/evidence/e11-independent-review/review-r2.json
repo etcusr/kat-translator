@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "source_review_ready_for_root_build_and_execution",
+  "host_id": "m1-max",
+  "scope": "Independent source-only review; no compile, model load, inference, model hashing, pressure event or device action",
+  "reviewed_manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r2.json",
+    "sha256": "d62c9b53547d9e337e8fd133185160855146a232f067015c4141580f4d598212"
+  },
+  "pins_verified": [
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "sha256": "336cdfc91373b21bc73ecc79dd1f1266642ef4365f135c1062348f0839cc182e",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_baseline_factory.swift",
+      "sha256": "3d9ce3b8e48aba66dd23cf164172299f20ebf862f1734ad1b15b3c3a494b6cf3",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "sha256": "25e26e0b6ea65892b284d73ac8ce8ba6bd4c4b27a51dc8e033afad6c12b50be1",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_compare_app.py",
+      "sha256": "42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "sha256": "a25cdc221d8758f558683f366ea0450d0a5228752806b5e6a8099faf584d29d7",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "sha256": "c561cbccd548cc0fe9499b0f68aa260f7717e14c1b2ffd1b50daf07fe14c2855",
+      "matches": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd",
+      "matches": true
+    }
+  ],
+  "checks": {
+    "all_nine_source_pins": true,
+    "python_ast_parse": true,
+    "registered_original_31137_byte_prefix_unchanged": true,
+    "common_and_candidate_fragments_exact_in_registered_source": true,
+    "old_mlx_factory_initializers_exist_in_50c22c5_and_7539b10": true,
+    "comparison_schedule_roles_pairs_and_drift": true
+  },
+  "blocking_findings": [],
+  "resolved_findings": [
+    "Early candidate setup errors now restore defaults; sampling begins only after sentinel setup.",
+    "Fullchain selected directions bracket a real memory sample with live/prepared2 diagnostics and unchanged prepare/free counters.",
+    "Same stage-boundary app/child memory sampling in all arms; original periodic100ms samples retained.",
+    "Sealed resources now include standalone stdlib, WayuPython, actual app executable and ASR/TTS/native dynamic libraries.",
+    "Repeated launches clone sealed xctestrun and use distinct output paths; interaction sentinel uses a fresh UUID.",
+    "Historical/selected index_mlx.py overlays are checked against the selected frozen source, separately from immutable runtime inventories."
+  ],
+  "source_conclusions": [
+    "Real RoutedASRBackend -> Whisper turbo transcribes pinned mono16k WAV; transcript is not supplied from reference text.",
+    "Real translation router and SherpaSpeechBackend run; player captures PCM only.",
+    "B0/Bn are fresh reconstructions from historical sources/runtimes/native inputs, with common test-only instrumentation; not historical application binaries.",
+    "Candidate directions capacity2 and old capacity1 factories are separate; historical factory does not reference new APIs.",
+    "Owned source/model/result roots and receipt checks exclude production user model stores; lifecycle calls operate on disposable host and research sentinel.",
+    "Two seven-block comparisons use control,candidate,candidate,control,control,candidate,control; pairs1:2,4:3,5:6, drift1:7; outputs are preserved and differences emitted."
+  ],
+  "limits": [
+    "No runtime PASS from source review. Root must build, seal, run and inspect actual XCTest/DYLD/receipts.",
+    "Captured PCM scheduling is not audible onset, microphone input or endpointing.",
+    "warm_passes6 yields108 paired warm mixture rows per variant,36 per profile; per-profile p95 remains preliminary. Only four unique synthetic audio examples.",
+    "App footprint/RSS and child RSS are separate and not summed as unique RAM. Earliest child startup before PID discovery is not sampled; sampled maxima are not guaranteed continuous peaks.",
+    "Two prepared/live CT2 handles establish operational retention, not exact resident physical pages per model.",
+    "Injected memoryWarning callback is not OS delivery or real memory shortage.",
+    "Sentinel/default preservation is not an in-place production update acceptance, iPhone acceptance, production install or publication.",
+    "Changed ASR/MT answers require semantic review; raw audit never auto-promotes the product."
+  ],
+  "next": "Root-only serial build/seal/run of frozen arms; preserve failed attempts and compare against unchanged source/runtime receipts."
+}

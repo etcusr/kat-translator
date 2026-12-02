@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "stage": "E06",
+  "decision": "accept_mac_direction_capacity_two_with_E11_limits",
+  "host_id": "m1-max",
+  "time": 1796188978.979927,
+  "audit_sha256": "87ad45c3759ba2b65cfb707c5f671ef963e6ede3381d6cea9e2215e2f4b1c7d2",
+  "admission_sha256": "3768900a607f3b1ca1083eab818e4a57ce1ffc9cfadaf6a25afec7565068c590",
+  "scope": "Mac catalog CT2 directions, exact existing CPU4.6 weights/beam5; default and iOS capacity one",
+  "rationale": "Loading gate37.195%, positive standalone and independent hosted window, stable outputs, bounded LRU/free/unload and injected-pressure owner tests.",
+  "app_pair_deltas_percent": [
+    -52.05638522682283,
+    -53.39977499533225,
+    -52.18633850350683
+  ],
+  "app_drift_percent": -1.785180767632255,
+  "app_counts": {
+    "actual_test_instances": 18,
+    "unique_test_methods": 12,
+    "functional_tests": 11,
+    "measured_test_instances": 7,
+    "failures": 0,
+    "skipped": 0,
+    "measured_requests": 280,
+    "warmup_requests": 14,
+    "conditioning_requests": 28,
+    "total_timed_block_completed_requests": 322,
+    "paired_requests_per_variant": 120,
+    "drift_control_requests": 40,
+    "unique_measured_inputs": 4,
+    "functional_request_count_not_inferred": true
+  },
+  "app_percentiles": {
+    "method": "nearest rank ceil(p*n), pooled three paired blocks per variant; final drift control excluded",
+    "baseline": {
+      "requests": 120,
+      "full_wall_sum_seconds": 25.636624499689788,
+      "full_wall_mean_ms": 213.6385374974149,
+      "full_wall_p50_ms": 201.95587491616607,
+      "full_wall_p95_ms": 249.89495833870023,
+      "full_wall_min_ms": 188.19683336187154,
+      "full_wall_max_ms": 349.7747916262597,
+      "backend_p50_ms": 201.8336666515097,
+      "backend_p95_ms": 249.75508323404938,
+      "first_token_seconds": null
+    },
+    "candidate": {
+      "requests": 120,
+      "full_wall_sum_seconds": 12.161879041814245,
+      "full_wall_mean_ms": 101.34899201511871,
+      "full_wall_p50_ms": 92.71404170431197,
+      "full_wall_p95_ms": 134.96895832940936,
+      "full_wall_min_ms": 82.30470842681825,
+      "full_wall_max_ms": 172.80299996491522,
+      "backend_p50_ms": 92.56991662550718,
+      "backend_p95_ms": 134.83250001445413,
+      "first_token_seconds": null
+    }
+  },
+  "app_memory": {
+    "1": {
+      "sample_count": 490,
+      "sampled_footprint_peak_bytes": 1056769944,
+      "sampled_resident_peak_bytes": 1140637696,
+      "reported_lifetime_footprint_peak_bytes": 1056835480,
+      "reported_lifetime_resident_peak_bytes": 1140670464,
+      "thermal_states": [
+        0
+      ]
+    },
+    "2": {
+      "sample_count": 354,
+      "sampled_footprint_peak_bytes": 1334380656,
+      "sampled_resident_peak_bytes": 1413300224,
+      "reported_lifetime_footprint_peak_bytes": 1334380656,
+      "reported_lifetime_resident_peak_bytes": 1413300224,
+      "thermal_states": [
+        0
+      ]
+    }
+  },
+  "integration_changes": [
+    "queue-confined two-context prepared LRU on Mac",
+    "memory-pressure latch and safe trim checkpoints",
+    "shared Apple pending-cancellation epoch fix"
+  ],
+  "limits": [
+    "Four timing inputs are not a broad language quality corpus; shared time error retained.",
+    "No actual OS warning/critical delivery, full Voice ASR+MT+TTS, audible TTS or physical phone acceptance.",
+    "No production app installation/update, direct/Store/compatible release or signing-setting change.",
+    "iOS shares cancellation owner changes but retains capacity one; fresh target compilation/device acceptance remains E11."
+  ],
+  "retained_failure": "First hosted launch stalled before main/XCTest while dyld waited on Downloads TCC; zero measured requests. The same sealed app passed after xctestrun embedded-framework-first lookup."
+}

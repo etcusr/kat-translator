@@ -1,0 +1,56 @@
+{
+  "runtime": "baseline",
+  "profile": "nomtp",
+  "cases": 8,
+  "passed": true,
+  "comparisons": [
+    {
+      "id": "en-negation",
+      "ordinary_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "trace_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "equal": true
+    },
+    {
+      "id": "ru-condition",
+      "ordinary_sha256": "25d5e42d8eddc2f83ef057c495a0823710b22f64ea4bba92758fe36b5d8918f0",
+      "trace_sha256": "25d5e42d8eddc2f83ef057c495a0823710b22f64ea4bba92758fe36b5d8918f0",
+      "equal": true
+    },
+    {
+      "id": "en-number",
+      "ordinary_sha256": "5cf4828e1989a8a3724b5ac6eb483a1aee8f5cefcd986b6326dfe5cf0eecd24d",
+      "trace_sha256": "5cf4828e1989a8a3724b5ac6eb483a1aee8f5cefcd986b6326dfe5cf0eecd24d",
+      "equal": true
+    },
+    {
+      "id": "ru-time",
+      "ordinary_sha256": "fa2bf1f2db45a9e78e30bcec561b893234ae18b83558f932f8c71fdf137cadf9",
+      "trace_sha256": "fa2bf1f2db45a9e78e30bcec561b893234ae18b83558f932f8c71fdf137cadf9",
+      "equal": true
+    },
+    {
+      "id": "en-roles",
+      "ordinary_sha256": "e7d6c092bf385adc23a897c588a90ada530b2d75598f5732a0878402811a23a5",
+      "trace_sha256": "e7d6c092bf385adc23a897c588a90ada530b2d75598f5732a0878402811a23a5",
+      "equal": true
+    },
+    {
+      "id": "ru-list",
+      "ordinary_sha256": "8e7c2e62ac7065ae3be2d9abbab46b1c7c956e36b49de4b8e254bb59766e97f8",
+      "trace_sha256": "8e7c2e62ac7065ae3be2d9abbab46b1c7c956e36b49de4b8e254bb59766e97f8",
+      "equal": true
+    },
+    {
+      "id": "en-unicode",
+      "ordinary_sha256": "13de9db4d037cf0777d0f04633c002077d8b7019b448e788043cb6e41bff9ddd",
+      "trace_sha256": "13de9db4d037cf0777d0f04633c002077d8b7019b448e788043cb6e41bff9ddd",
+      "equal": true
+    },
+    {
+      "id": "ru-last-sentence",
+      "ordinary_sha256": "e074e359273060b911d91d5465fd5d5fbe5cb6e931bfdd6d93f0a1d5720e5928",
+      "trace_sha256": "e074e359273060b911d91d5465fd5d5fbe5cb6e931bfdd6d93f0a1d5720e5928",
+      "equal": true
+    }
+  ]
+}

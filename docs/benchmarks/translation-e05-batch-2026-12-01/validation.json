@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "evidence_files": 381,
+  "full_output_fields_preserved": 14405,
+  "diagnostic_path_fields_redacted": 1,
+  "relative_links": 17,
+  "protected": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": true,
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": true,
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": true,
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": true,
+    "docs/licensing/2026-10-14/piper-provenance.csv": true
+  },
+  "code_and_report_whitespace": "pass",
+  "raw_log_whitespace_warnings_preserved": 119
+}

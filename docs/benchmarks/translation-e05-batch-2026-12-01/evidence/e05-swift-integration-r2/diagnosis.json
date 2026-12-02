@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "cause": "SwiftPM Bundle.main does not contain opus-direction-packages.json; OpusDirectionRoutes.all intentionally empty. The old unit fixture incorrectly expected opusDirections RU-EN to pass the real model availability gate.",
+  "root_reported_r1_result": {
+    "build_typecheck": "PASS",
+    "tests": 129,
+    "passed": 128,
+    "failed_methods": 1,
+    "failed_assertions": 3,
+    "log_path": ".build/translation-continuation-2026-12-01/e05-swift-package-tests.log",
+    "log_sha256": "38988fdc7ce88f43c276764febe0ca45003e63dfa953bfe436ac87e2baf7c3e2"
+  },
+  "change": "Only the test fixture: Big RU-EN positive; directions RU-DE positive when an app catalog exists, explicit modelLanguageUnavailable and zero backend calls when the catalog is absent. Assert prepare/run errors. No production support guard change.",
+  "git_diff_check": 0,
+  "rerun_by_this_agent": false,
+  "r1_retained": true
+}

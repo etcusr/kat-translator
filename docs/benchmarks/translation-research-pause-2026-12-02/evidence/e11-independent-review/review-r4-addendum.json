@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "narrow_r4_adapter_source_review_ready_for_root_prepare_build",
+  "host_id": "m1-max",
+  "scope": "Read-only exact diff, frozen historical validator source and metadata/AST; no actual runtime clone, large hash, build or inference",
+  "manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r4.json",
+    "sha256": "c57a81716fd1bae3752893d02c294c8228dbf99cad23dfb666580ac64ba87911"
+  },
+  "patch": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/revisions/r3-before-runtime-clone-fix/patch-to-r4.diff",
+    "sha256": "4f2b51ce30ba3d554f0b540cf077b32b8fdce8865f999fd826cf87007e208442"
+  },
+  "source_checks": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-checks-r4.json",
+    "sha256": "89d1506cf6d3b3f98c82cd168bd712f8e779ee29599fdd0586ddd90d0decab92",
+    "scope": "Author17source/mock checks; actual APFS copy/validation/build remains root-run"
+  },
+  "blocking_findings": [],
+  "verified": [
+    "Only e11_prepare_app_host.py changes between r3 and r4; all9 source pins match; independent Python AST passes",
+    "Frozen Bn/selected revision lock is preserved separately and matches accepted runtime/shader metadata",
+    "Only newly created owned overlay symlinks are unlinked; source runtime/manifest/lock targets are not modified",
+    "cp-cRp creates a real owned IndexPython directory, with copied sibling runtime-files.json and frozen lock; no production validator relaxation",
+    "Exact validate_prepared(parent,modern,source) signature and stdlib-only imports independently verified in7539b10 andHEAD; identical validator SHAe7feabf2f35ab347415e4da0bdf466e46b2a1170e40bebb2f2100a0ba552af9f",
+    "Clone validator checks full inventory/version/ABI/shaders, then source runtime is reverified; seal rechecks owned clone and receipts",
+    "Swift common/candidate/registered source and config/signing data remain unchanged by this adapter fix; B0 successful build is retained without repeat"
+  ],
+  "prior_failure": {
+    "evidence": "Parent/author report Bn r2 build rejected symlink IndexPython before application tests; old host/build failure retained",
+    "interpretation": "Source/mock review did not prove actual prepared-directory acceptance; r4 addresses observed filesystem-layout precondition without bypassing the guard."
+  },
+  "next": "Root prepares a fresh Bn r3 host from r4 freeze and performs real validator/build; no runtime or app PASS inferred."
+}

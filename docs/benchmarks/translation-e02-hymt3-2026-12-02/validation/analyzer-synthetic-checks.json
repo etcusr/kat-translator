@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_stdlib_analyzer_checks",
+  "status": "PASS",
+  "generated_unix": 1796162726.546721,
+  "analyzer": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+  "analyzer_sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+  "checks": [
+    {
+      "name": "ordinary_and_stress_separated",
+      "status": "PASS"
+    },
+    {
+      "name": "nearest_rank_even_p50_and_p95",
+      "status": "PASS"
+    },
+    {
+      "name": "warmups_and_checks_excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "component_availability_explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "block_mean_and_range_without_ci",
+      "status": "PASS"
+    },
+    {
+      "name": "full_and_exact_output_pair_sums",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_utf8_trailing_space_difference",
+      "status": "PASS"
+    },
+    {
+      "name": "drift_same_variant_and_order",
+      "status": "PASS"
+    },
+    {
+      "name": "raw_outputs_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "no_output_text_in_summary",
+      "status": "PASS"
+    },
+    {
+      "name": "exclusive_output_and_utf8_hash",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate_pair_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "jsonl_checksum_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "running_state_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "failed_receipt_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "bool_exit_code_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_case_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate_case_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "failed_jsonl_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "failed_functional_check_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "thermal_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "nonfinite_latency_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "recorded_output_hash_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "different_seed_pair_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "different_corpus_pair_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "different_actual_order_pair_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "allowed_input_limit_skip_accounted",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete_blocks_not_averaged",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized_skip_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "failure_leaves_no_summary",
+      "status": "PASS"
+    }
+  ],
+  "fixture_scope": "Synthetic fixtures only in auto-cleaned temporary directory; no real benchmark results, model imports, inference or GPU.",
+  "preserved_artifacts": "This audit is retained; synthetic translations are not real benchmark outputs."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Adapter-only selfcheck using old allowlisted public82 and own frozen review",
+  "baseline_cases": 82,
+  "baseline_unique_answers": 156,
+  "verified_invariants": [
+    "156 exact pairs and 82 exact fullsets transfer",
+    "case order, case ids, answer order and anonymized labels do not affect transfer",
+    "preferred labels remap through full-answer hashes",
+    "any changed full answer stays pending and invalidates fullset comparison",
+    "any changed source or language blocks transfer",
+    "a subset of old answers cannot inherit the prior comparison",
+    "changed supplied criteria block silent transfer",
+    "incorrect source/answer SHA is rejected",
+    "warm cases remain separate",
+    "inherited reading is never claimed as current-pass reading",
+    "old immutable freeze/review remain byte-identical"
+  ],
+  "new_or_future_packet_read": false,
+  "model_inference_performed": false,
+  "private_mapping_or_other_review_read": false,
+  "prior_review_sha256": "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32",
+  "prior_freeze_sha256": "437d4e938b5ad24830e5d5284e1b06b74e3e0ea213f9403133d2cc389bb77e3b"
+}

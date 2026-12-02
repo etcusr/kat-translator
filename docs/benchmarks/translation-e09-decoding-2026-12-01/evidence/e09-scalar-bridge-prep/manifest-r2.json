@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "created_unix": 1796202346.570356,
+  "status": "SOURCE_FROZEN_PENDING_ROOT_R2_PREPARE_AND_EXECUTION",
+  "functional_helper_sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405",
+  "prepared_schema": "kat.e09.scalar-bridge-prepared.v2",
+  "scope": "Owned isolated functional bridge and subsequent fresh actual scalar timing preparation; no production edits",
+  "r1_attempt": "Root prepare only; no model execution; inputs/source snapshot preserved in revisions/r1-before-model-root-binding",
+  "next_inputs": "e09-scalar-bridge-inputs-r2",
+  "next_execution": "e09-scalar-bridge-execution-r2",
+  "candidate_profile": "Only scalar EN/RU beam3; other scalar and ready remain5",
+  "review_limit": "AST/compile, isolated pure metadata binding and narrow peer source review; not actual runtime execution",
+  "files": [
+    {
+      "path": "README.ru.md",
+      "bytes": 11206,
+      "sha256": "a926fa14ed3bdf03976f11d644133eb23f639d978cdb59a344ca31b1801a23a6"
+    },
+    {
+      "path": "SERIES.ru.md",
+      "bytes": 5308,
+      "sha256": "89bd851df57a8e143dfe73c9504d12c34c15bae630192b6b8619ba8841afc531"
+    },
+    {
+      "path": "admission-template.json",
+      "bytes": 693,
+      "sha256": "2363063bad8ac46a1329adc848ddf7aed3d4ff5c446ae6365a3626d1748a3d58"
+    },
+    {
+      "path": "model-root-binding-r2.patch",
+      "bytes": 8137,
+      "sha256": "02463d191bb43b5c697b6c7752fade03b8ac4537a0e2ecd8440c5f6bad5d2802"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/inputs-r1/baseline_opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/inputs-r1/candidate_scalar_ruen_opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/inputs-r1/cases.json",
+      "bytes": 47635,
+      "sha256": "d8b502a3bbaf32de0d3d4bc756fdbdac9156a9b2297c39468310049c72348473"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/inputs-r1/prepared.json",
+      "bytes": 10515,
+      "sha256": "c998d9c353ac635c8f48df2f7abc64dabc28a5e07ef611ff26140f9076e2ded9"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/inputs-r1/references.json",
+      "bytes": 160085,
+      "sha256": "6b1b65cb126a0eddd9492780336fe04f7aa116860121572f733bc8cfb5f9b412"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/README.ru.md",
+      "bytes": 8608,
+      "sha256": "2754749cbcbb556b313bc5ce2a538d2445aaca7f92819479cf89c57d5fc2fc79"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/admission-template.json",
+      "bytes": 693,
+      "sha256": "2363063bad8ac46a1329adc848ddf7aed3d4ff5c446ae6365a3626d1748a3d58"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/scalar_bench.py",
+      "bytes": 8647,
+      "sha256": "64388024862a912c1d338a1e9e9922df1dae31f6e07824e7150dcd880ea0b7ff"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/scalar_bridge.py",
+      "bytes": 31571,
+      "sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/preparation/source-checks-r1.json",
+      "bytes": 2536,
+      "sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12"
+    },
+    {
+      "path": "revisions/r1-before-model-root-binding/snapshot-manifest.json",
+      "bytes": 3864,
+      "sha256": "72286cc20b3efdd0fe779aaf8e61a610b45bfe83c706c76823f202ff6bc2be46"
+    },
+    {
+      "path": "scalar_bench.py",
+      "bytes": 8688,
+      "sha256": "d932eae77499518da0f42ace86578980e291772f2f4b69b128d5bd2e7b99bc8c"
+    },
+    {
+      "path": "scalar_bridge.py",
+      "bytes": 35442,
+      "sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405"
+    },
+    {
+      "path": "scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "path": "source-checks-r1.json",
+      "bytes": 2536,
+      "sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12"
+    },
+    {
+      "path": "source-checks-r2.json",
+      "bytes": 1611,
+      "sha256": "ab46c449406c3f8814c13b30e83188ef6f1ff44da3db3ce740e1bfd968cfc989"
+    }
+  ]
+}

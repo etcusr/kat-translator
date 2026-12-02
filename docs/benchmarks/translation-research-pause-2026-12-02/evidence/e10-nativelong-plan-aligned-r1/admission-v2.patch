@@ -1,0 +1,51 @@
+--- before/nativelong_document.py
++++ plan-aligned/nativelong_document.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Source preparation, independent template verification and future NativeLong document screen.
+-No implicit weight download/build. Inference requires an explicit reviewed Bn admission receipt.
++No implicit weight download/build. Inference requires plan-aligned admission and a completed Bn baseline.
+ """
+ import argparse, importlib, json, os, platform, shutil, subprocess, sys, time
+ from pathlib import Path
+@@ -101,11 +101,16 @@
+         "note":"Token counts are from exact HF tokenizer; actual GGUF/native IDs remain mandatory"})
+     print(json.dumps({"render":"PASS","documents":len(rows),"within4096":sum(x["fits_prompt_cap"] for x in rows)}))
+ def admission(path,plan_path):
+-    a=read(path);p.require(a.get("schema")=="kat.nativelong.admission.v1" and a.get("decision")=="run_limited_screen","Explicit research admission required")
++    a=read(path);p.require(a.get("schema")=="kat.nativelong.admission.v2" and a.get("decision")=="run_limited_screen","Explicit research admission required")
+     p.require(a.get("allow_inference") is True and a.get("license_reviewed") is True,"Runtime/license gates incomplete")
+-    for key in ("bn_plan","bn_results","quality_review"):p.verify(a[key])
++    for key in ("eligibility","bn_plan","bn_results","quality_review"):p.verify(a[key])
+     p.require(a["bn_plan"]["sha256"]==p.sha(plan_path) and Path(a["bn_plan"]["path"]).resolve()==Path(plan_path).resolve(),"Admission is for another Bn plan")
+-    p.require(a.get("remaining_material_defects"),"Record actual residual Bn document defects before admitting weights/inference")
++    eligibility=json.loads(Path(a["eligibility"]["path"]).read_text())
++    p.require(eligibility.get("schema")=="kat.nativelong.eligibility.v1" and eligibility.get("long_document_need") is True,"Document need must be established")
++    p.require({"ru-en","en-ru"}.issubset(eligibility.get("confirmed_directions",[])),"Official RU/EN document support is required")
++    p.require(eligibility.get("evidence_inputs"),"Pinned plan/workflow/official evidence is required")
++    for record in eligibility["evidence_inputs"]:p.verify(record)
++    p.require(isinstance(a.get("remaining_material_defects"),list),"Baseline defects are observations; an empty list is valid")
+     bnrows=[json.loads(line) for line in Path(a["bn_results"]["path"]).read_text().splitlines() if line.strip()]
+     p.require(bnrows and bnrows[-1].get("type")=="completed","Bn document gate incomplete")
+     p.require(any(x.get("type")=="document" for x in bnrows),"No fresh Bn document outputs")
+--- before/nativelong_download.py
++++ plan-aligned/nativelong_download.py
+@@ -14,9 +14,15 @@
+     p.require(platform.system()=="Darwin" and platform.machine()=="arm64","M1 Max only")
+     p.require(subprocess.check_output(["sysctl","-n","machdep.cpu.brand_string"],text=True).strip()=="Apple M1 Max","Wrong host")
+     gate=json.loads(a.admission.read_text())
+-    p.require(gate.get("schema")=="kat.nativelong.admission.v1" and gate.get("decision")=="run_limited_screen","Explicit Bn review admission required")
+-    p.require(gate.get("allow_weights") is True and gate.get("license_reviewed") is True and gate.get("remaining_material_defects"),"Weight/license/quality gate is incomplete")
+-    for key in ("bn_plan","bn_results","quality_review"):p.verify(gate[key])
++    p.require(gate.get("schema")=="kat.nativelong.admission.v2" and gate.get("decision")=="run_limited_screen","Explicit plan-aligned admission with completed Bn baseline required")
++    p.require(gate.get("allow_weights") is True and gate.get("license_reviewed") is True,"Weight/license gate is incomplete")
++    for key in ("eligibility","bn_plan","bn_results","quality_review"):p.verify(gate[key])
++    eligibility=json.loads(Path(gate["eligibility"]["path"]).read_text())
++    p.require(eligibility.get("schema")=="kat.nativelong.eligibility.v1" and eligibility.get("long_document_need") is True,"Document need must be established")
++    p.require({"ru-en","en-ru"}.issubset(eligibility.get("confirmed_directions",[])),"Official RU/EN document support is required")
++    p.require(eligibility.get("evidence_inputs"),"Pinned plan/workflow/official evidence is required")
++    for record in eligibility["evidence_inputs"]:p.verify(record)
++    p.require(isinstance(gate.get("remaining_material_defects"),list),"Baseline defects are observations; an empty list is valid")
+     rows=[json.loads(line) for line in Path(gate["bn_results"]["path"]).read_text().splitlines() if line.strip()]
+     p.require(rows and rows[-1].get("type")=="completed" and any(x.get("type")=="document" for x in rows),"Fresh completed Bn gate required")
+     directory=a.model_directory.resolve();p.require(directory.is_relative_to(ROOT/"model-store/research"),"Use owned public research storage")

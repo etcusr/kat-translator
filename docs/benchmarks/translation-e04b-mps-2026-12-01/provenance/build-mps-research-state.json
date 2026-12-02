@@ -1,0 +1,51 @@
+{
+  "started": 1796173938.8064792,
+  "status": "completed",
+  "commands": [
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/research-bridge",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-4.9.1",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-DCT2_SOURCE=<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1",
+        "-DSPM_SOURCE=<REPO>/Dependencies/vendor/sentencepiece",
+        "-DWITH_MPS=ON"
+      ],
+      "started": 1796173938.851167,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-0.log",
+      "pid": 79299,
+      "exit_code": 0,
+      "finished": 1796173941.404751
+    },
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-4.9.1",
+        "--target",
+        "OpusRuntime",
+        "--parallel",
+        "4"
+      ],
+      "started": 1796173941.405374,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-1.log",
+      "pid": 79550,
+      "exit_code": 0,
+      "finished": 1796173989.968309
+    }
+  ],
+  "source_pin_sha256": "1e8785caec00a68ecc34487ed6366355952b93e52d570ea207f02b4e9e678641",
+  "artifact": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 4506424,
+    "sha256": "307e5b5481f54b0b73ebbc37314648f70d0918820233a5492c1a9bf4fb6886d0"
+  },
+  "finished": 1796173989.971746
+}

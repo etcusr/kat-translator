@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "protected_jsonl_rows_byte_identical": 226,
+  "measured_rows": 210,
+  "warmup_rows": 14,
+  "functional_smoke_checks": 2,
+  "blind_case_arrays_unchanged": true,
+  "quality_review_hashes_verified": true,
+  "all_original_files_unchanged": true,
+  "private_metadata_scan": "PASS",
+  "transformation_scope": "Metadata paths/hosts/filesystem IDs redacted; published independent reviewer label generalized. Full result/check/validation lines, all blind cases and all review ratings/text unchanged. Original private artifacts unchanged.",
+  "created_unix": 1796169481.852776,
+  "original_file_hashes_checked": 66,
+  "independent_review_change": "reviewer only: generic independent; original and published hashes retained in evidence-index",
+  "reproduction_syntax": {
+    "bash_blocks": 5,
+    "python_blocks": 1,
+    "frozen_python_sources": "AST PASS"
+  },
+  "reproduction_fake_path_replay": {
+    "status": "PASS",
+    "runs": 7,
+    "fresh_results": 7,
+    "cwd_and_environment_expanded": true,
+    "output_and_result_remapped": true,
+    "order_seed_profile_case_ids_preserved": true,
+    "new_receipts_and_summary_paths": true,
+    "existing_replay_rejected": true,
+    "native_inference_download_or_build": false
+  },
+  "native_defaults_source_review": {
+    "path": "shared/native/TranslationRuntime/TranslationRuntime.cpp",
+    "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+    "threads": 4,
+    "gpu_layers": 99,
+    "flash_attention": true,
+    "context": 2048,
+    "batch": 512,
+    "ubatch": 128,
+    "sampler": "llama_sampler_init_greedy",
+    "mtp": "KAT_IOS_MTP branch absent on the recorded Mac build",
+    "evidence_limit": "Defaults verified in source plus original model/native artifact pins; no new native run or binary rebuild."
+  },
+  "local_markdown_links_checked": 38,
+  "updated_unix": 1796171149.948021
+}

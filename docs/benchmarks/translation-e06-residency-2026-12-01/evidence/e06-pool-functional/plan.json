@@ -1,0 +1,58 @@
+{
+  "reference": "One-context sequential A/B/C references, closed before the LRU pool",
+  "sequence": [
+    "A",
+    "B",
+    "A",
+    "C",
+    "B"
+  ],
+  "expected_mru_order": [
+    [
+      "A"
+    ],
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "C",
+      "B"
+    ]
+  ],
+  "expected_evicted_aliases": [
+    null,
+    null,
+    null,
+    "B",
+    "A"
+  ],
+  "expected_request_actual_loads": [
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "expected_total_actual_loads": [
+    1,
+    2,
+    2,
+    3,
+    4
+  ],
+  "maximum_live_contexts": 2,
+  "cancellation": "Pre-cancel before prepare separately for both resident handles; exact same-input recovery and no cross-handle contamination",
+  "unload": "Explicitly unload both resident models, retain tokenizer contexts, reload each once and require exact output",
+  "source_review": "Pool uses OrderedDict.move_to_end on hits and evicts before creating replacement. Alternating two-route screening does not exercise third-route eviction.",
+  "gate": "Completed E06, eligible measured loading share, >=10% gain in all3pairs, <=5% drift, warm-cache proof and exact output parity",
+  "limits": "No timer-based active-decode claim, no performance claim, no OS memory-pressure or app/device acceptance"
+}

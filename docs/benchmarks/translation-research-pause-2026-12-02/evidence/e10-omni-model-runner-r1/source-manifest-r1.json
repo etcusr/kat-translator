@@ -1,0 +1,58 @@
+{
+  "schema": "kat.omni.model-runner-source.v1",
+  "status": "FROZEN_SOURCE_ONLY_PENDING_ROOT_EXECUTION",
+  "host_id": "m1-max",
+  "created_utc": "2026-12-02T11:11:41.445135+00:00",
+  "files": [
+    {
+      "path": "run_model.py",
+      "bytes": 37780,
+      "sha256": "3c20af14c1c7ee171bb7247101e3cbca9e088b0f7ac58b873b0e744804fcbd8a"
+    },
+    {
+      "path": "child_origins.py",
+      "bytes": 3110,
+      "sha256": "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c"
+    },
+    {
+      "path": "source-checks-r1.json",
+      "bytes": 2734,
+      "sha256": "08cd6f5ba7533a64f636bef72c1694f0d78ec6804b6dbd5c1ac2303a7c016721"
+    },
+    {
+      "path": "admission.minimal8.template.json",
+      "bytes": 5056,
+      "sha256": "706beefef3bb6cd9eaeacab3c5f598abcf6e6a903f18a6216cd70cd776524e44"
+    },
+    {
+      "path": "admission.functional32.template.json",
+      "bytes": 5770,
+      "sha256": "2a7bc49dfe5105da2adb0a736d009e3926f45a5a9471f69723e858f0d1294ed5"
+    },
+    {
+      "path": "minimal-review.template.json",
+      "bytes": 1133,
+      "sha256": "4b27fbd4551aac9500498f2f2d502a020ee774d2cbc467a349c31ccd1e5a5794"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 11588,
+      "sha256": "9ca731c61f07e4af1ffcf99ff77f499aac3cea2072e9a434e51c11a119968390"
+    }
+  ],
+  "immutable_helper_sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+  "reused_ops_guard_sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67",
+  "accepted_ops_report_sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326",
+  "source_checks": "AST/compile and 13 source assertions only; no helper import/execute",
+  "model_audio_runtime_operations_during_preparation": 0,
+  "execution_requires": [
+    "fresh exact root phase admission",
+    "completed exact37 download receipt",
+    "synthesized exact8 fixture receipt",
+    "root serial M1 reservation",
+    "for functional32: separately frozen review of exact actual8 outputs"
+  ],
+  "review_status": "Narrow second source read requested; no runtime acceptance inferred",
+  "license_scope": "isolated_local_research_no_redistribution",
+  "change_policy": "Preserve this freeze; only a concrete review/runtime cause may justify a successor"
+}

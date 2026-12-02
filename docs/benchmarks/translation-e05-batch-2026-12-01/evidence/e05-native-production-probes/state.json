@@ -1,0 +1,13 @@
+{
+  "stage": "E05 native production batch2 functional probes",
+  "status": "completed",
+  "started": 1796183327.537667,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [],
+  "scenarios": {},
+  "finished": 1796183333.771817,
+  "checks": 16
+}

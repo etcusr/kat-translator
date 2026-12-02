@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3519928,
+    "sha256": "cab4de08fb50405ee413681acbbc4bf11681ef932912d635371624b12d405c74"
+  },
+  "candidate": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3987624,
+    "sha256": "1372b5d660b9daa34b63c34be22599d3247388c53109338926bd9b0004b9b50f"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "status": "SOURCE_REVIEW_PASS_AFTER_REPAIR",
+  "scope": "No inference/model/GPU/build; source review and separately recorded CPU tokenizer/API checks only",
+  "helper_frozen": true,
+  "source_files": [
+    {
+      "path": "scripts/research/mac-index-runtime/mlx_prefix_profile.py",
+      "bytes": 38630,
+      "sha256": "6050aafedc2ba557770c52e79ce44c380cb4181683b244019e75813a401c26cf"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_glossary.py",
+      "bytes": 7301,
+      "sha256": "d22e94b7a60a911f4400f303a134a0c79727c191eb31747beb1616f586e7df09"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/index_mlx.py",
+      "bytes": 3492,
+      "sha256": "49aacc0c64f6f7dd3029b2eec142ee3655e1a6e1ef94a9e634382e08d3712927"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/mlx_lm/generate.py",
+      "bytes": 76672,
+      "sha256": "4a3bf57f5679dac73791f069268866ab5b9336e58582d436b31133984e4b6971"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/omlx/patches/mlx_lm_mtp/prompt_priming.py",
+      "bytes": 44043,
+      "sha256": "88ec5b5c9861ed49b0a42226d6ddfcc676eeecc18997b3162c79e5dddd148520"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/omlx/patches/mlx_lm_mtp/batch_generator.py",
+      "bytes": 188437,
+      "sha256": "2cd7f61f148f250135a2dfaf48326679882ac81917e935658d6bda6ff1e5f0e2"
+    }
+  ],
+  "validation_receipt": "source-repair-r2.json",
+  "review": "SOURCE_REVIEW.r2.md",
+  "r1_gate_result": null,
+  "r1_translation_requests": 0,
+  "measurement_result_pending": true
+}

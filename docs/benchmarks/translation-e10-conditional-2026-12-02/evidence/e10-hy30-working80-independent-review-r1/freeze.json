@@ -1,0 +1,127 @@
+{
+  "schema": "kat.masked-semantic-review-freeze.v1",
+  "status": "FROZEN_BEFORE_DISCLOSURE",
+  "frozen_at_utc": "2026-12-02T15:26:58.057314+00:00",
+  "date_utc": "2026-12-02",
+  "host_id": "m1-max",
+  "hostname": "<HOSTNAME>",
+  "review_directory": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-independent-review-r1",
+  "prior_context": "fresh independent; no other review or mapping/timings read",
+  "full_read_attestation": {
+    "cases": 82,
+    "measured_cases": 80,
+    "warm_cases": 2,
+    "full_unique_answers": 156,
+    "measured_full_unique_answers": 153,
+    "warm_full_unique_answers": 3,
+    "unique_answer_hashes": 156,
+    "unique_source_hashes": 82,
+    "all_case_labels_covered": true,
+    "all_source_answer_sha256_verified": true,
+    "all_defect_uncertainty_quotes_exact": true,
+    "all_answer_rationales_present": true,
+    "no_sampling": true,
+    "no_text_truncation": true
+  },
+  "blindness_attestation": {
+    "other_review_content_read": false,
+    "private_mapping_audit_or_key_read": false,
+    "model_label_inference_attempted": false,
+    "timings_or_model_labeled_logs_read": false,
+    "heldout_or_final_corpora_read": false,
+    "prior_project_review_notes_read": false,
+    "root_freeze_metadata_received_but_not_review_content": true
+  },
+  "execution_attestation": {
+    "translation_model_inference_performed": false,
+    "builds_performed": false,
+    "downloads_performed": false,
+    "devices_or_ui_used": false,
+    "external_research_performed": false,
+    "files_changed_outside_owned_review_directory": false,
+    "packet_modified": false,
+    "commits_created": false
+  },
+  "artifacts": {
+    "review.json": {
+      "sha256": "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32",
+      "bytes": 273767
+    },
+    "notes.md": {
+      "sha256": "1cc40a08bd1476518927d8167779295fdf57d384964745b8549f02aea4ca734c",
+      "bytes": 173966
+    },
+    "coverage.json": {
+      "sha256": "5f16bd797bab907e018061178b3a3628171729306c943c66e28e4afd2d041658",
+      "bytes": 64388
+    }
+  },
+  "annotation_fragments": {
+    "annotations-01.json": {
+      "sha256": "b573e7c819586a610e84619220ce0122085d6a726c71952e53bfea9faa6acd31",
+      "bytes": 7988
+    },
+    "annotations-02.json": {
+      "sha256": "bed53611a08c10778655c8dfa23dbbca498ab811fc8125c6a1f91553d09e8459",
+      "bytes": 7678
+    },
+    "annotations-03.json": {
+      "sha256": "46e89c5231303d18ad674f2f6952bed9f19504122fe0bd005768ad28080c53f7",
+      "bytes": 11247
+    },
+    "annotations-04.json": {
+      "sha256": "fb45528dd0fbdad3988f3ee168e29280e596c885f73c6192e74066e8dfe76d06",
+      "bytes": 8417
+    },
+    "annotations-05.json": {
+      "sha256": "0753eedc6c3cfd34b6af7227a854ade7fe17be9b168941509590e1ad9b0949c2",
+      "bytes": 12994
+    },
+    "annotations-06.json": {
+      "sha256": "22ee5750d37558fff3076ff487e3c059ddd06a106f0bc19f7f6f48a507757eb8",
+      "bytes": 12386
+    },
+    "annotations-07.json": {
+      "sha256": "9043d29966714b23c9103dda4796e5e074b644d47a00f6820483d8b4a1304d42",
+      "bytes": 12134
+    },
+    "annotations-08.json": {
+      "sha256": "a75c741832a8c6ab78ceb48182786fa04e9df75839b97612213ba933a62cb546",
+      "bytes": 10558
+    },
+    "annotations-09.json": {
+      "sha256": "ee6322ad87c6eb814990851f695e9a5739bc46bae692414f79142cb76b1a3815",
+      "bytes": 8489
+    },
+    "annotations-10.json": {
+      "sha256": "d8f30b8533279ac7576682f2f0abfa31afa72a5ad51988b4b0736402978ffc38",
+      "bytes": 8022
+    }
+  },
+  "public_packet_files": {
+    "known29.json": {
+      "sha256": "f4c07c6d7ea07b312a76da8bb3320053388803d4098140efa056cd9e6e1939a1",
+      "bytes": 51756
+    },
+    "fresh_screen8.json": {
+      "sha256": "07c2e76b5eec318ea4d23061c05376b2dc8dfcf134f07beceb8aca6cd8e049ff",
+      "bytes": 14599
+    },
+    "new_working43.json": {
+      "sha256": "562a8f9168969c6186278a3a0602bc4a015eaf6f7160917303e170ccb0e1dfc5",
+      "bytes": 59304
+    },
+    "supplemental_warm.json": {
+      "sha256": "eb94b8767af48badd227acead75e295323090f4611503c9e9e3a16ebed0cb559",
+      "bytes": 1606
+    },
+    "coverage.json": {
+      "sha256": "fc878bb86a3ffc720b0c3a14cae8e27ade34cfa6ef79db2360f7a4a1b44cacf8",
+      "bytes": 1760
+    },
+    "packet-manifest.json": {
+      "sha256": "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a",
+      "bytes": 1522
+    }
+  }
+}

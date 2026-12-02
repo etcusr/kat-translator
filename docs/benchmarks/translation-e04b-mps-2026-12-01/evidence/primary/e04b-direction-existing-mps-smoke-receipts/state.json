@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "config_sha256": "7bf8b54b8470748b224e8cb62aabd4c79b3af99f4ba96884ea0ea94fbba70f90",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796179917.290658,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e04b-direction-existing-mps-smoke-01-baseline",
+      "variant": "installed-directional-int8-loaded-as-mps-float16-smoke-only",
+      "started": 1796179917.2908318,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-01-baseline.jsonl",
+      "pid": 93754,
+      "exit_code": 0,
+      "measured_results": 4,
+      "skipped_results": 0,
+      "jsonl_sha256": "7281ce599035f92846f7eda2786a52c32c0c12922fbda898c686987fb20a6857",
+      "finished": 1796179925.06346,
+      "elapsed_seconds": 7.772628307342529
+    }
+  ],
+  "finished": 1796179925.063833
+}

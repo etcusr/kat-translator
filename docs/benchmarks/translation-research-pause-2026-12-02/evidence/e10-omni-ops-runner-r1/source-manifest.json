@@ -1,0 +1,49 @@
+{
+  "schema": "kat.omni.ops-runner-source-freeze.v1",
+  "host_id": "m1-max",
+  "status": "SOURCE_FROZEN_SUPPORTED_PENDING_ROOT_EXECUTION",
+  "files": [
+    {
+      "path": "run_ops.py",
+      "bytes": 19579,
+      "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+    },
+    {
+      "path": "admission.template.json",
+      "bytes": 3124,
+      "sha256": "bc129e4d907a097ff5e09a2947c9b4f1293a93babd415a2b45431b878c99bd50"
+    },
+    {
+      "path": "source-checks.json",
+      "bytes": 1629,
+      "sha256": "e0ca3029cf28dff274d7af884ac4f93f380b5efe63dd28a8152c51dc2047dedd"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 6436,
+      "sha256": "af6891cf461347d57b578c293fd504f743b52ec0cc0f8824f0093a0cb4bb0c6e"
+    }
+  ],
+  "immutable_inputs": {
+    "review_source_pins": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json",
+      "sha256": "76c6d438c7deade8cbc026b45c4f258dbfc8b0202c54c09b5c8c0d17f52db9c8"
+    },
+    "helper": {
+      "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    },
+    "environment_receipt": {
+      "path": ".build/e10-omni-prep/env-native-mps/environment-install.json",
+      "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+    }
+  },
+  "peer_review": {
+    "path": ".build/translation-continuation-2026-12-01/e11-execution-review-r1/omni-ops-source-review.json",
+    "sha256": "d4d1c082679e6ade1d04e1022e52d822a78a3d88002650195f28531a4aa510cb",
+    "concrete_blockers": []
+  },
+  "validation": "One stdlib AST-only parse and narrow peer source review; no wrapper/helper execution or ML imports. Runtime PASS not established.",
+  "launch_policy": "New root admission, created within1h, compute_reserved=true after exclusive M1 reservation; unchanged recipe, ops-only; no automatic next phase.",
+  "mutated_production_or_frozen_sources": false
+}

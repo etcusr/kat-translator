@@ -1,0 +1,146 @@
+{
+  "status": "DIAGNOSIS_COMPLETE_CAUSE_NOT_ISOLATED",
+  "source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-cache-screen/results.jsonl",
+    "bytes": 392879,
+    "sha256": "e16ceb5a0a14c1348d84389a932e6cf6b859a04329488d556ef026bab2532ab0"
+  },
+  "scope": "Single inspection of already saved evidence; no new run, process/window selection or model access",
+  "shipping_control_blocks": [
+    {
+      "block": "control-begin",
+      "requests": 4,
+      "sums_seconds": {
+        "count_seconds": 0.0017333340365439653,
+        "inner_run_seconds": 3.8332423750543967,
+        "inner_total_seconds": 3.8349757090909407,
+        "outer_overhead_seconds": 0.0005902099655941129,
+        "total_seconds": 3.8355659190565348
+      },
+      "thermal": [
+        0
+      ],
+      "cache_entries": [
+        0
+      ],
+      "held_array_bytes": [
+        0
+      ]
+    },
+    {
+      "block": "pair2-control",
+      "requests": 4,
+      "sums_seconds": {
+        "count_seconds": 0.0017371659632772207,
+        "inner_run_seconds": 4.15964975010138,
+        "inner_total_seconds": 4.161386916064657,
+        "outer_overhead_seconds": 0.0011341678909957409,
+        "total_seconds": 4.162521083955653
+      },
+      "thermal": [
+        0
+      ],
+      "cache_entries": [
+        0
+      ],
+      "held_array_bytes": [
+        0
+      ]
+    },
+    {
+      "block": "pair3-control",
+      "requests": 4,
+      "sums_seconds": {
+        "count_seconds": 0.0015917501877993345,
+        "inner_run_seconds": 4.155941457953304,
+        "inner_total_seconds": 4.157533208141103,
+        "outer_overhead_seconds": 0.0006145829102024436,
+        "total_seconds": 4.158147791051306
+      },
+      "thermal": [
+        0
+      ],
+      "cache_entries": [
+        0
+      ],
+      "held_array_bytes": [
+        0
+      ]
+    },
+    {
+      "block": "control-end",
+      "requests": 4,
+      "sums_seconds": {
+        "count_seconds": 0.0019068740075454116,
+        "inner_run_seconds": 4.1837253329576924,
+        "inner_total_seconds": 4.185632206965238,
+        "outer_overhead_seconds": 0.0006940020248293877,
+        "total_seconds": 4.186326208990067
+      },
+      "thermal": [
+        0
+      ],
+      "cache_entries": [
+        0
+      ],
+      "held_array_bytes": [
+        0
+      ]
+    }
+  ],
+  "control_components": {
+    "count_seconds": {
+      "begin_seconds": 0.0017333340365439653,
+      "end_seconds": 0.0019068740075454116,
+      "delta_seconds": 0.00017353997100144625,
+      "drift_percent": 10.011917342110333,
+      "share_of_outer_delta_percent": 0.0494753756288465
+    },
+    "inner_run_seconds": {
+      "begin_seconds": 3.8332423750543967,
+      "end_seconds": 4.1837253329576924,
+      "delta_seconds": 0.35048295790329576,
+      "drift_percent": 9.143250637740374,
+      "share_of_outer_delta_percent": 99.92093402868116
+    },
+    "inner_total_seconds": {
+      "begin_seconds": 3.8349757090909407,
+      "end_seconds": 4.185632206965238,
+      "delta_seconds": 0.3506564978742972,
+      "drift_percent": 9.143643258106016,
+      "share_of_outer_delta_percent": 99.97040940431
+    },
+    "outer_overhead_seconds": {
+      "begin_seconds": 0.0005902099655941129,
+      "end_seconds": 0.0006940020248293877,
+      "delta_seconds": 0.00010379205923527479,
+      "drift_percent": 17.585616185046348,
+      "share_of_outer_delta_percent": 0.029590595689991853
+    },
+    "total_seconds": {
+      "begin_seconds": 3.8355659190565348,
+      "end_seconds": 4.186326208990067,
+      "delta_seconds": 0.3507602899335325,
+      "drift_percent": 9.144942293673619,
+      "share_of_outer_delta_percent": 100.0
+    }
+  },
+  "shipping_full_text_stable": true,
+  "shipping_prompt_token_counts_stable": true,
+  "shipping_api_exposes_output_ids": false,
+  "candidate_full_raw_and_emitted_ids_previously_audited_exact": true,
+  "all_candidate_uid_requests_empty": true,
+  "all_candidate_owner_and_patch_restored": true,
+  "all_block_clears_zero_held_array_bytes": true,
+  "all_shipping_requests_zero_cache_entries": true,
+  "thermal_boundary_values": [
+    0
+  ],
+  "conclusion": "The excess drift is already present in the shipping inner run; outer cleanup/key/cache bookkeeping does not explain it. Recorded input/output equality, nominal thermal boundary samples, cache-clear and ownership restoration reveal no concrete repairable cause. Preserve the full predeclared begin/end control and leave timing INCONCLUSIVE.",
+  "unmeasured": [
+    "continuous thermal history",
+    "GPU/CPU frequency and power limits",
+    "system-wide activity throughout every request"
+  ],
+  "return_condition": "A stable control or a newly isolated cause/measurement basis; no expanded111/p95 or product adoption from this screen."
+}

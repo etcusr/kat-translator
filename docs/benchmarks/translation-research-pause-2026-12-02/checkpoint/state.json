@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "user_requested_stop_checkpoint",
+  "date_local": "2026-12-02",
+  "timezone": "America/Los_Angeles",
+  "project": "<REPO>",
+  "host": {
+    "required": "m1-max",
+    "verified_at": "2026-12-02T06:23:27-08:00",
+    "transport_recovered": true
+  },
+  "research_state": "PAUSED_BY_USER",
+  "new_experiments_authorized_in_this_checkpoint": false,
+  "head_before_checkpoint": "7885015544a640d638a643b8637d782829d7771b",
+  "active_task_processes_observed": [],
+  "protected_five_sha_and_size_match": true,
+  "completed_stages": {
+    "E03": "c2eef2698df254e0d87f700e09c1d61c8141b245",
+    "E04a": "9f16a9bff382b19646ea9f335d2faa317102ca43",
+    "E04b": "f1dbf2f25ad7940b175cf4cb06237cf4946a88c0",
+    "E05": "68d1444b1bdad82b268d79bc53d5637223d59910",
+    "E06": "51898bbdc7f7ff120ecc315eada0a3f261191936",
+    "E07": "a2b6b74075f63f5ab6cf843d6ed0487e2f404c3d",
+    "E08": "8e6b22b2f7ef7a12529e0162b501929206d38e8a",
+    "E09": "7885015544a640d638a643b8637d782829d7771b"
+  },
+  "accepted": {
+    "mac_index": "Index9B MLX/MLX-metal0.32.5 verified extensions MTP2",
+    "B0": "immutable MLX0.32.2 separate",
+    "compatible": "separate6561-file MLX0.32.2 inventory; not immutable B06587",
+    "opus_big": "PyTorch MPS: ready Text/OCR max8 beam5; scalar RUEN beam3, UK/BE beam5",
+    "opus_directions": "CT2 CPU4.6 prepared Mac LRU2, ready max2 beam5; iOS capacity1/scalar fallback",
+    "ios_index": "existing llama.cpp/Metal/MTP2; E07 candidate not installed/promoted"
+  },
+  "E10": {
+    "status": "partial_not_closed",
+    "hy30": {
+      "screen": "complete, reviewed, disclosed; greedy/native admitted to working80 only",
+      "screen_counts": {
+        "measured": 492,
+        "warm": 32,
+        "processes": 16
+      },
+      "working80": {
+        "state": "execution_and_masked_extraction_complete_quality_pending",
+        "processes": 7,
+        "measured": 560,
+        "warm": 14,
+        "skips": 0,
+        "root_read_cases": 69,
+        "total_review_cases_including_warm": 82,
+        "remaining": [
+          "N033-N043",
+          "W001-W002"
+        ],
+        "root_draft": "root-hy30-working80-review-draft.md",
+        "root_draft_status": "reconstructed_from_retained_session_notes_not_original_freeze",
+        "peer_review_started": false,
+        "private_mapping_read": false,
+        "analysis_timing_read": false,
+        "new_heldout20_read": false,
+        "packet": "e10-hy30-finalist-working80-blind-r2",
+        "analysis_sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258",
+        "packet_manifest_sha256": "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a",
+        "new_heldout20_sha256": "807f25ed6338f44b441320f5a545d70ba0b5bff47c686551be1f3d4c1fbb9d2d"
+      },
+      "final100_started": false,
+      "integration": false
+    },
+    "nativelong": {
+      "decision": "not_promoted_from_limited_document_screen",
+      "decision_path": "e10-nativelong-disclosure-r1/decision.json",
+      "decision_sha256": "5d45f6bb8937f7f7b6110e57c5238f41d0fba017507feb1a1994255f4ab87aa0",
+      "both_reviews_frozen": true,
+      "mapping_disclosed_after_freezes": true,
+      "documents": 7,
+      "measured_per_arm": 14,
+      "reason": "new operational qualifier and disputed net case-level benefit; both controls drift above5%; no app/full-long proof",
+      "no_more_runs_without_new_basis": true
+    },
+    "omni": {
+      "child_exit": 0,
+      "calls": 8,
+      "unique_synthetic_inputs": 2,
+      "asr_pass": 4,
+      "wrong_target_translation": 4,
+      "outer_historical_status": "fail_static_generation_config_null_guard",
+      "outer_sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884",
+      "quality_sha256": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5",
+      "technical_revalidation_r3": "not_started; uncertain generation_defaults.py write confirmed ABSENT at checkpoint",
+      "functional32_allowed": false,
+      "app_baseline_allowed": false,
+      "product_or_redistribution_allowed": false
+    },
+    "new_base_artifacts": {
+      "condition": false,
+      "reason": "same actual pinned weights; metadata/card changes do not admit rerun"
+    }
+  },
+  "E11": {
+    "status": "prepared_not_executed",
+    "B0_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2",
+    "Bn_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3",
+    "control_builds": "passed_not_executed",
+    "staged_files_each": 395,
+    "common_audio": 4,
+    "sealed": false,
+    "selected_host_created": false,
+    "device_or_installed_app_inventory": "not_performed",
+    "test_patch_applied": false,
+    "selected_prep": "e11-selected-e09-prep",
+    "execution_review": "e11-execution-review-r1",
+    "open_gates": [
+      "selected functional app/actual Vision",
+      "B0 and Bn paired whole-chain ASR→MT→TTS",
+      "Direct/Store/Compatible profiles",
+      "actual OS memory pressure and lifecycle",
+      "physical iPhone and E07 whole-app memory",
+      "data-preserving update and rollback",
+      "microphone/audible TTS/long session"
+    ]
+  },
+  "constraints": [
+    "M1 get_config host_id=m1-max before commands",
+    "serial heavy tasks",
+    "no signing/accounts/keys/profiles changes",
+    "no Store upload/publication",
+    "no push",
+    "preserve protected foreign files and all models/history/settings",
+    "do not read Hy80 private mapping/timing before root and independent full freezes",
+    "new heldout20 remain closed until explicit fixed-profile final100 admission"
+  ],
+  "resume_priority": [
+    "complete Hy80 semantic reviews using current public packet, then disclose and decide conditional final100",
+    "Omni source-bound technical sidecar on existing raw8; no inference rerun or expansion",
+    "close E10 with paired docs and its own commit",
+    "then applicable E11 gates with actual target availability; explicit limits"
+  ],
+  "checkpoint_limits": [
+    "No new research measurements or semantic decisions were made after user STOP",
+    "Partial Hy80 notes are reconstructed carry-forward notes, not the lost original session-store payload or a completed frozen review",
+    "Local Git checkpoint is not an external backup of ignored model/runtime/build files"
+  ]
+}

@@ -1,0 +1,339 @@
+[
+  {
+    "kind": "response",
+    "monotonic": 539853.011937583,
+    "value": {
+      "code": 0,
+      "ready": true,
+      "device": "mps:0"
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539853.012006916,
+    "value": {
+      "command": "run_batch",
+      "id": 1,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539857.141593625,
+    "value": {
+      "code": 0,
+      "items": [
+        {
+          "code": 0,
+          "text": "Receipt No. 73 applies only to the first delivery."
+        },
+        {
+          "code": 0,
+          "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+        },
+        {
+          "code": 0,
+          "text": "Do not re-add the packaging fee."
+        },
+        {
+          "code": 0,
+          "text": "The last box will be delivered on December 18 after 16:30."
+        },
+        {
+          "code": 0,
+          "text": "Entrance from the yard. The stairs are to the left of the elevator."
+        },
+        {
+          "code": 0,
+          "text": "Cabinet 205 is open from 09:15 to 12:45."
+        },
+        {
+          "code": 0,
+          "text": "There is no reception on Tuesday; documents can be left at the duty station."
+        },
+        {
+          "code": 0,
+          "text": "Do not leave the original passport with copies."
+        }
+      ],
+      "id": 1
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.141653708,
+    "value": {
+      "command": "run_batch",
+      "id": 2,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.166710125,
+    "value": {
+      "command": "cancel",
+      "id": 2
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539857.180763541,
+    "value": {
+      "code": 2,
+      "id": 2
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.180795708,
+    "value": {
+      "command": "run_batch",
+      "id": 3,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539857.502251958,
+    "value": {
+      "code": 0,
+      "items": [
+        {
+          "code": 0,
+          "text": "Receipt No. 73 applies only to the first delivery."
+        },
+        {
+          "code": 0,
+          "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+        },
+        {
+          "code": 0,
+          "text": "Do not re-add the packaging fee."
+        },
+        {
+          "code": 0,
+          "text": "The last box will be delivered on December 18 after 16:30."
+        },
+        {
+          "code": 0,
+          "text": "Entrance from the yard. The stairs are to the left of the elevator."
+        },
+        {
+          "code": 0,
+          "text": "Cabinet 205 is open from 09:15 to 12:45."
+        },
+        {
+          "code": 0,
+          "text": "There is no reception on Tuesday; documents can be left at the duty station."
+        },
+        {
+          "code": 0,
+          "text": "Do not leave the original passport with copies."
+        }
+      ],
+      "id": 3
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.502304125,
+    "value": {
+      "command": "cancel",
+      "id": 2
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.502320791,
+    "value": {
+      "command": "run_batch",
+      "id": 4,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539857.820197208,
+    "value": {
+      "code": 0,
+      "items": [
+        {
+          "code": 0,
+          "text": "Receipt No. 73 applies only to the first delivery."
+        },
+        {
+          "code": 0,
+          "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+        },
+        {
+          "code": 0,
+          "text": "Do not re-add the packaging fee."
+        },
+        {
+          "code": 0,
+          "text": "The last box will be delivered on December 18 after 16:30."
+        },
+        {
+          "code": 0,
+          "text": "Entrance from the yard. The stairs are to the left of the elevator."
+        },
+        {
+          "code": 0,
+          "text": "Cabinet 205 is open from 09:15 to 12:45."
+        },
+        {
+          "code": 0,
+          "text": "There is no reception on Tuesday; documents can be left at the duty station."
+        },
+        {
+          "code": 0,
+          "text": "Do not leave the original passport with copies."
+        }
+      ],
+      "id": 4
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.820240708,
+    "value": {
+      "command": "cancel",
+      "id": 5
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.82026025,
+    "value": {
+      "command": "run_batch",
+      "id": 5,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539857.820360541,
+    "value": {
+      "code": 2,
+      "id": 5
+    }
+  },
+  {
+    "kind": "send",
+    "monotonic": 539857.820379041,
+    "value": {
+      "command": "run_batch",
+      "id": 6,
+      "source": "ru",
+      "target": "en",
+      "texts": [
+        "Квитанция № 73 относится только к первой доставке.",
+        "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+        "Не добавляйте повторно плату за упаковку.",
+        "Последний ящик доставят 18 декабря после 16:30.",
+        "Вход со двора.\nЛестница находится слева от лифта.",
+        "Кабинет 205 открыт с 09:15 до 12:45.",
+        "Во вторник приёма нет; документы можно оставить у дежурного.",
+        "Не оставляйте оригинал паспорта вместе с копиями."
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "monotonic": 539858.138739958,
+    "value": {
+      "code": 0,
+      "items": [
+        {
+          "code": 0,
+          "text": "Receipt No. 73 applies only to the first delivery."
+        },
+        {
+          "code": 0,
+          "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+        },
+        {
+          "code": 0,
+          "text": "Do not re-add the packaging fee."
+        },
+        {
+          "code": 0,
+          "text": "The last box will be delivered on December 18 after 16:30."
+        },
+        {
+          "code": 0,
+          "text": "Entrance from the yard. The stairs are to the left of the elevator."
+        },
+        {
+          "code": 0,
+          "text": "Cabinet 205 is open from 09:15 to 12:45."
+        },
+        {
+          "code": 0,
+          "text": "There is no reception on Tuesday; documents can be left at the duty station."
+        },
+        {
+          "code": 0,
+          "text": "Do not leave the original passport with copies."
+        }
+      ],
+      "id": 6
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_REVIEW_ONLY",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/review.json",
+      "bytes": 6671,
+      "sha256": "6bfccbd3e1cc52017adfcda05d446f4c4c079a1dcd02b943fb5e3b9d973552d8"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/computed-checks.json",
+      "bytes": 1246,
+      "sha256": "e54123ea507475adc808fb9190484d3de194cdf7666183df59d136e0e25c81b1"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/README.ru.md",
+      "bytes": 2582,
+      "sha256": "110d132105aefe0f85df18c3cd1a2be35b9efe0d4621c13954df88d3fe61d482"
+    }
+  ]
+}

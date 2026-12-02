@@ -1,0 +1,20 @@
+{
+  "schema": "kat.translation.document-blind-coverage.v1",
+  "status": "complete",
+  "cases": 7,
+  "source_blocks": 57,
+  "cohorts": {
+    "known3": {
+      "cases": 3,
+      "unique_answers": 6
+    },
+    "fresh4": {
+      "cases": 4,
+      "unique_answers": 8
+    }
+  },
+  "preserved_document_occurrences": 28,
+  "unique_answers": 14,
+  "deduplication": "Exact output UTF-8 bytes, within a single case only; no trim/normalization.",
+  "excluded": "Native fragments/controls/smoke stay in unchanged raw and private audit; they are not independent document quality examples."
+}

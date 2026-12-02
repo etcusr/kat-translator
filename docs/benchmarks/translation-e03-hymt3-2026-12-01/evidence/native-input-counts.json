@@ -1,0 +1,152 @@
+[
+  {
+    "id": "prior-ru-airport",
+    "tokens": 49,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-booking",
+    "tokens": 48,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-time",
+    "tokens": 57,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-negation",
+    "tokens": 45,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-bank-alone",
+    "tokens": 33,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-bank-context",
+    "tokens": 68,
+    "fits": true
+  },
+  {
+    "id": "prior-ru-paragraph",
+    "tokens": 151,
+    "fits": true
+  },
+  {
+    "id": "prior-en-airport",
+    "tokens": 36,
+    "fits": true
+  },
+  {
+    "id": "prior-en-booking",
+    "tokens": 39,
+    "fits": true
+  },
+  {
+    "id": "prior-en-time",
+    "tokens": 40,
+    "fits": true
+  },
+  {
+    "id": "prior-en-negation",
+    "tokens": 41,
+    "fits": true
+  },
+  {
+    "id": "prior-en-bank-alone",
+    "tokens": 29,
+    "fits": true
+  },
+  {
+    "id": "prior-en-bank-river",
+    "tokens": 37,
+    "fits": true
+  },
+  {
+    "id": "prior-en-bank-money",
+    "tokens": 37,
+    "fits": true
+  },
+  {
+    "id": "prior-en-gender-context",
+    "tokens": 41,
+    "fits": true
+  },
+  {
+    "id": "prior-en-paragraph",
+    "tokens": 90,
+    "fits": true
+  },
+  {
+    "id": "mtp-en01",
+    "tokens": 42,
+    "fits": true
+  },
+  {
+    "id": "mtp-en02",
+    "tokens": 71,
+    "fits": true
+  },
+  {
+    "id": "mtp-ru01",
+    "tokens": 78,
+    "fits": true
+  },
+  {
+    "id": "mtp-ru02",
+    "tokens": 87,
+    "fits": true
+  },
+  {
+    "id": "mtp-synthetic_long_ru",
+    "tokens": 936,
+    "fits": true
+  },
+  {
+    "id": "mtp-travel_ru",
+    "tokens": 51,
+    "fits": true
+  },
+  {
+    "id": "technical-cooling",
+    "tokens": 401,
+    "fits": true
+  },
+  {
+    "id": "technical-software",
+    "tokens": 369,
+    "fits": true
+  },
+  {
+    "id": "technical-logistics",
+    "tokens": 372,
+    "fits": true
+  },
+  {
+    "id": "technical-standby",
+    "tokens": 328,
+    "fits": true
+  },
+  {
+    "id": "challenge-dates",
+    "tokens": 96,
+    "fits": true
+  },
+  {
+    "id": "challenge-condition",
+    "tokens": 55,
+    "fits": true
+  },
+  {
+    "id": "challenge-numbers",
+    "tokens": 68,
+    "fits": true
+  },
+  {
+    "id": "challenge-roles",
+    "tokens": 89,
+    "fits": true
+  }
+]

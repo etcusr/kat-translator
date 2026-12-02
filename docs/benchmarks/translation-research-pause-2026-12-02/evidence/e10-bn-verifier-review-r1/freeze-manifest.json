@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_REVIEW_ONLY",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-bn-verifier-review-r1/review.json",
+      "bytes": 4169,
+      "sha256": "5962470c0406a3ecac95cfd1558a29e97d692b6af0f9677dd489fcbf21e2bc15"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-bn-verifier-review-r1/README.ru.md",
+      "bytes": 2216,
+      "sha256": "f61026f80cade3425e8f5a62192075f12ddb69c47fb80e674cbd33fd0a29156e"
+    }
+  ]
+}

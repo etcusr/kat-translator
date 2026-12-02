@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "generated_unix": 1796190960.590732,
+  "profiles": 8,
+  "named_checks": 188,
+  "native_call_records": 196,
+  "native_return_codes": {
+    "0": 140,
+    "2": 28,
+    "1": 28
+  },
+  "ordinary_response_records": 64,
+  "full_exact_comparisons": 68,
+  "strict_functional_utf8": true,
+  "four_natural_context_profiles_covered": true,
+  "long_prompt_tokens": 605,
+  "natural_prompt_tokens": 1420,
+  "natural_budget_tokens": 628,
+  "trace": {
+    "baseline": {
+      "counts": {
+        "rounds": 943,
+        "accepted_tokens": 1510,
+        "rejected_tokens": 370,
+        "full_accept_rounds": 601,
+        "partial_accept_rounds": 310,
+        "zero_accept_rounds": 30
+      },
+      "zero_draft_rounds": 2,
+      "reported_rs_buffer_mib": [
+        150.75,
+        150.75,
+        150.75
+      ],
+      "replay_allocation_lines": []
+    },
+    "candidate": {
+      "counts": {
+        "rounds": 943,
+        "accepted_tokens": 1510,
+        "rejected_tokens": 370,
+        "full_accept_rounds": 601,
+        "partial_accept_rounds": 310,
+        "zero_accept_rounds": 30
+      },
+      "zero_draft_rounds": 2,
+      "reported_rs_buffer_mib": [
+        54.21,
+        54.21,
+        54.21
+      ],
+      "replay_allocation_lines": [
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB"
+      ]
+    }
+  },
+  "rs_buffer_difference_mib": -96.53999999999999,
+  "upstream": {
+    "totals": {
+      "cases": 3,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "verdicts": {
+      "rollback": "OK",
+      "rollback_bound": "OK",
+      "replay": "OK"
+    },
+    "source_revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "source_identity_not_banner": true,
+    "scope": "Candidate upstream tests only; exact restored logits, rollback bounds and multi-sequence replay with test-specific n_rs_seq=8/context overrides and dirty fill patterns. No corresponding old/new upstream-result delta is asserted."
+  },
+  "generic_ios": {
+    "status": "generic_ios_compile_and_link_passed",
+    "source_revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "artifact": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/libTranslationRuntime-mtp2-ios.dylib",
+      "bytes": 16989432,
+      "sha256": "82a9520255e1122d6715c20cdf0c097c61aaebfc36810620bbe763a08cafe0c2"
+    },
+    "static_archives": [
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/src/libllama.a",
+        "bytes": 7167928,
+        "sha256": "e470e3d7dcf7458821cae55a67d5aca10a35dfccc32b3a9a5568ba7ab1d35224"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/ggml-blas/libggml-blas.a",
+        "bytes": 21248,
+        "sha256": "6f619e34f7b7a924392d6ad7e958c41fab970474f2a8a8e9cc99cf1298ec65b2"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/ggml-metal/libggml-metal.a",
+        "bytes": 6197616,
+        "sha256": "ec9d3dd00216a3f2f2eaa5690cd69186c176978e53d2a002c0a324d571c0942e"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml-base.a",
+        "bytes": 1089736,
+        "sha256": "2a34814e7a8deeddb00fdc2e4fae64facf13d6a200e40dd75179be0f3b277342"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml-cpu.a",
+        "bytes": 1166416,
+        "sha256": "f617a900dda21bd5810b6cbfd24378355c120d1bd0cae02a265ccaabd23d4c59"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/ggml/src/libggml.a",
+        "bytes": 41400,
+        "sha256": "73ab87da5faa6bbdde824abf488a18b126965562ded8585985250b8c196a8533"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/common/libllama-common.a",
+        "bytes": 9577304,
+        "sha256": "7d5d85d6b239413a82285a56bc59de706481953650bfe4290b8ecf01b6bc2ade"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/common/libllama-common-base.a",
+        "bytes": 4464,
+        "sha256": "1c4394c03dac3baeffce696f473690a996059f9a581ba8d1a25bf063cfe67836"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/llama-cmake/vendor/cpp-httplib/libcpp-httplib.a",
+        "bytes": 1593720,
+        "sha256": "dce4077a971ce50d189ce5000cc3500f4a661a1d85c14f90f2dc782e34d61c0b"
+      }
+    ],
+    "platform_inspection": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/libTranslationRuntime-mtp2-ios.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOS\n    minos 18.0\n      sdk 27.2\n   ntools 1\n     tool LD\n  version 27106.1\n",
+    "signing_identity_used": false,
+    "xcode_project_changed": false,
+    "installed": false,
+    "physical_device_run": false,
+    "scope": "Standalone C ABI compile/link for iOS arm64; no Swift/app/package/device acceptance"
+  },
+  "state_correctness": "No observed old/new correctness difference on the common C ABI fixtures. Both pass; this is bounded coverage, not a universal equivalence proof or a demonstrated correctness fix.",
+  "limits": [
+    "Lifecycle diagnostic timings are excluded from A/B speed.",
+    "Natural accept/reject branches and replay allocation are observed; no forced token decisions.",
+    "Prefill cancellation is between successful batch API returns, not within a Metal kernel.",
+    "Final C output is empty on cancellation/limit; a stable separate partial snapshot can remain.",
+    "3 upstream cases complement the product MTP2 tests; their n_rs_seq=8 overrides are not the shipping profile.",
+    "Generic iOS 18 arm64 C ABI compile/link is not app/device/signing acceptance.",
+    "Large model/archive/binary inputs were not read or rehashed by this reviewer."
+  ],
+  "sources": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/summary-after-08-profiles.json",
+      "bytes": 89087,
+      "sha256": "56c2f742d117d97dbaea779302afe94bba86d6214a8f3517765e252f6ab30891"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/runtime-pins.json",
+      "bytes": 5620,
+      "sha256": "4f0d5b4d3754d7151429bee633180767e6ef43a1f0c4580f29f23256d593c722"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/state.json",
+      "bytes": 27026,
+      "sha256": "c2a69478e267d92d212498f94400e26d01078a8cd328b476b2e468a8d8cb4aa0"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/predeclared-plan.json",
+      "bytes": 4170,
+      "sha256": "3f9ef6df63cb0e58a2aa79d264d31d260435965eeeb1a49878f3c3d4d3b7fa65"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-nomtp.json",
+      "bytes": 64197,
+      "sha256": "cc03e2ca96b6b3958d5717aa4a51292884894cac7374c96abfcd2e7342689fdc"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-nomtp-trace.json",
+      "bytes": 157515,
+      "sha256": "a34651b38a0a00b7a2b008a8901ef9287c5cdd4c5f9bf390b46dcda80baeec4d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-mtp-trace.json",
+      "bytes": 157501,
+      "sha256": "7373dac44182ae2a59b14a233e531e1eb2bdb8c3da4de1cc4f09deb9233ef59d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-mtp.json",
+      "bytes": 64189,
+      "sha256": "f7871365b03f73a1e060704aead0aa27b3cd89c3682c9c356ad2492edc13311c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-candidate-nomtp.json",
+      "bytes": 64235,
+      "sha256": "f1f791b38943fb225a0557d9f905fca8c6f1bdc58d11efa0ac22c817c5c53091"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-candidate-nomtp-trace.json",
+      "bytes": 157561,
+      "sha256": "9722b8ab6e71663b23f5f5196ab8b78c6c35e50600de056930743693fc6d3833"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-candidate-mtp-trace.json",
+      "bytes": 157517,
+      "sha256": "2866e93340ce7e874c173bc7b7981a8286fe3c1391ddfe016427289488a2d744"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-candidate-mtp.json",
+      "bytes": 64208,
+      "sha256": "549152d652b52fabd0a4b5f9b5e9fe2492408a786ca0e4068b6d5d1065a91ebf"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-mtp-trace.stderr.log",
+      "bytes": 79822,
+      "sha256": "f0596a819f898431e355f582021618809d260989c359c7e538f3aa71f59b2cf1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-mtp.stderr.log",
+      "bytes": 258,
+      "sha256": "06ee340588852fdd20b0653eaf926dc53b1eb2b61ebfbde34a9b4067b0a6d7ea"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-candidate-mtp-trace.stderr.log",
+      "bytes": 91317,
+      "sha256": "a4e70426628972048622f5065c84e2b57ca3048c59becfb142695444b2e4f19b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-candidate-mtp.stderr.log",
+      "bytes": 258,
+      "sha256": "06ee340588852fdd20b0653eaf926dc53b1eb2b61ebfbde34a9b4067b0a6d7ea"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/coverage-baseline.json",
+      "bytes": 1403,
+      "sha256": "6fa1c5f9a5496f613f6ac8484b09db4ac24d2aabcaa6fa41ffe30b863c45e99c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/coverage-candidate.json",
+      "bytes": 1933,
+      "sha256": "c46cc50dae346ac0d3ed031e3f254819f83ad4ed0eb92fe0700d4d26a36179e1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/upstream-state-verdict.json",
+      "bytes": 1149,
+      "sha256": "50f67100be99cb8c793aab6de7cf362a90b49e17986e33eb2080c02896ba9464"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/upstream-recurrent-state.stderr.log",
+      "bytes": 143,
+      "sha256": "11d947e4796edb2bd092a566b23d38733f5f02761cfef84bc2fcab83329e7135"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-generic/receipt.json",
+      "bytes": 3494,
+      "sha256": "41cdf927fd1c5deb0c393c9144ba92fd3d3ddbc9ac13e002830e9a4aea6451b8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/ios-platform-inspect.stdout.log",
+      "bytes": 286,
+      "sha256": "8718ecf0c2252198fdce8422f59e4c147dce636261d1d7e552f570384a24fe19"
+    }
+  ]
+}

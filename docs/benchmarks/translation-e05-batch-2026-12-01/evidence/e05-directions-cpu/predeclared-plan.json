@@ -1,0 +1,73 @@
+{
+  "runtime": "ct2-4.6.0-cpu-int8-directions",
+  "backend": "native",
+  "device": "cpu",
+  "compute": "int8_float32",
+  "beam": 5,
+  "batches": [
+    1,
+    2,
+    4
+  ],
+  "token_budget": 960,
+  "input_limit_per_item": 480,
+  "output_limit_per_item": 512,
+  "design": "Batch1 vs2 and batch1 vs4 separately; each has three alternating pairs plus first/end baseline drift.",
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/corpus.json",
+    "bytes": 6326,
+    "sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a"
+  },
+  "direction_map": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/direction-map.json",
+    "bytes": 812,
+    "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+  },
+  "known_corpus": false,
+  "unique_documents": 8,
+  "independent_quality_unit": "document, with nested segment-level order/completeness/parity audit",
+  "first_fragment": "First completed batch only; the engine does not wait for absent segments. UI/TTS/Voice acceptance remains separate.",
+  "batch8_gate": "Enabled explicitly, batch4 >=10% aggregate improvement in all three pairs, <=5% absolute drift, unchanged outputs. Use derived eight-segment documents fixed before inference.",
+  "artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e05.py",
+      "bytes": 8141,
+      "sha256": "c238231e38326d021ed233fcdd2805c37629225b11441ef1f80e58e2ad4c1e32"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_torch_batch.py",
+      "bytes": 4685,
+      "sha256": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+      "bytes": 7215,
+      "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/model-pins.json",
+      "bytes": 6179,
+      "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3520872,
+      "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/direction-map.json",
+      "bytes": 812,
+      "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+    }
+  ]
+}

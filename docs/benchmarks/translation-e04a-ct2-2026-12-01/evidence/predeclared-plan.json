@@ -1,0 +1,79 @@
+{
+  "hypothesis": "Changing only CT2 version may reduce beam5 INT8 CPU request time without output/cancellation regressions.",
+  "versions": {
+    "baseline": "617405f4b050e994e829d527da6caa0e0030afe7",
+    "candidate": "88e735ac42a2a97c7c10daec4e7ce9db49edf562"
+  },
+  "weights": "existing identical INT8 packages",
+  "beam": 5,
+  "threads": 4,
+  "input_limit": 480,
+  "output_limit": 512,
+  "design": "one warmup per language direction, three alternating paired blocks, same-seed first/end control",
+  "primary_metric": "request_seconds: token count + prepare/direction loading + full translation",
+  "acceptance": {
+    "speed_improvement_percent": 10,
+    "drift_max_absolute_percent": 5,
+    "critical_regressions": 0
+  },
+  "known_corpus": true,
+  "quality_policy": "Review every changed output; repeats are not independent quality cases.",
+  "fresh_baseline_reason": "same compiler/SDK as candidate, unchanged production bridge and old CT2 source",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_e04a.py",
+      "bytes": 12626,
+      "sha256": "e7894f720b58b9e5ca1ea7031ff546bf44459375be2735209afb650f3fc84276"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_lifecycle.py",
+      "bytes": 10192,
+      "sha256": "816436959e5fdbc28c49f3d6769ad4d319674e817500049709874ed9deb28c8d"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_trace_build.py",
+      "bytes": 5870,
+      "sha256": "fb9ddd5ed0b657e7fbc2bcd45d05d2d18e312b704742a388a30d574a1d91de41"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    },
+    {
+      "path": "shared/native/OpusRuntime/OpusRuntime.cpp",
+      "bytes": 9412,
+      "sha256": "eac4fd80974d89f5be9cb62ad0e83a5538f2a9da86ba1ea483bbae307925ec9e"
+    },
+    {
+      "path": "shared/native/OpusRuntime/CMakeLists.txt",
+      "bytes": 2387,
+      "sha256": "e07be9d1c9101d7306ccd229839dbb48199e0cab9a48841705e0b8563d379f90"
+    }
+  ],
+  "source_pins": {
+    "baseline": {
+      "revision": "617405f4b050e994e829d527da6caa0e0030afe7",
+      "diff_sha256": "778cfe46a771707970212834ac79efb6d059e6ca601c008421e825f8f68a4880"
+    },
+    "candidate": {
+      "revision": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+      "diff_sha256": "30971ffb00d520fa4c42b9e74ef33836973cd0764cd89966a573aa4cc992ff12"
+    }
+  },
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "mobile_acceptance": "compile only if requested, physical-device behavior separate"
+}

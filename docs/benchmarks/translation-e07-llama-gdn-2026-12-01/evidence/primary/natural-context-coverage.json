@@ -1,0 +1,52 @@
+{
+  "profiles": {
+    "baseline-nomtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "baseline-mtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "candidate-nomtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "candidate-mtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    }
+  },
+  "all_required_profiles_covered": true,
+  "integration_blocked": false,
+  "diagnostic_guard_tokens": 4,
+  "diagnostic_guard_is_context_exhaustion": false
+}

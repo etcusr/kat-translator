@@ -1,0 +1,8 @@
+{
+  "revision": "171527522610996f5f0acf12334e185156ca8f44",
+  "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/171527522610996f5f0acf12334e185156ca8f44",
+  "archive_sha256": "00fe7d900aac2906edb7fee0a11c7255709f72c022ac1ba54a58984562eaf60c",
+  "archive_bytes": 39780440,
+  "source": ".build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44",
+  "members": 5239
+}

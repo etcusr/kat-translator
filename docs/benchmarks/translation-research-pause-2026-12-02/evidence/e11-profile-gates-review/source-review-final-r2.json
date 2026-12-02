@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "created_unix": 1796199650.108486,
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_FRESH_BUILD_AND_RUNTIME",
+  "host_id_verified": "m1-max",
+  "scope": "Narrow independent source reading of two future product-profile helpers, current fixture schemas and production APIs. This review does not execute or import the reviewed helpers.",
+  "reviewed_helpers": [
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-prep/snapshot_product_inputs.py",
+      "reviewed_copy": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-review/snapshot_product_inputs.reviewed-final.py",
+      "bytes": 5771,
+      "sha256": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-prep/packaged_runtime_probe.py",
+      "reviewed_copy": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-review/packaged_runtime_probe.reviewed-final.py",
+      "bytes": 12121,
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    }
+  ],
+  "reference_sources": [
+    {
+      "path": "scripts/build-identity.py",
+      "bytes": 4381,
+      "sha256": "e63996cf56945dbb3ddb1c5cdb1de4038c81eae02d233907a9787a5a4b167d63"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    {
+      "path": "shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "P01",
+      "severity": "P2",
+      "finding": "Probe checked hashes of sealed files but did not reject newly added actual bundle files. An added internal module/resource could otherwise remain outside the seal.",
+      "resolution": "Exact current file-key set equality precedes runtime imports, then each sealed file is size/SHA/containment checked. Model fixture directories now have the analogous exact inventory guard.",
+      "status": "resolved_by_source_reading"
+    },
+    {
+      "id": "P02",
+      "severity": "P2",
+      "finding": "Enumerating only currently existing source_files could miss a tracked shipping file deleted before both before/after snapshots.",
+      "resolution": "Expected committed identity path-set is derived from the Git tree using matching scope/IGNORED rules and required equal to actual source_files. The build-identity helper itself is Git-blob verified before runpy. Existing source blob verification remains.",
+      "status": "resolved_by_source_reading"
+    }
+  ],
+  "remaining_concrete_source_blockers": [],
+  "supported_source_contracts": [
+    "Fixture producer writes index_copies for host/model with eight parts; relative paths.big and files map yield eighteen Big parts.",
+    "Production Index Engine signatures count(prefix,text,suffix), run(prefix,text,suffix,cancelled), close match probe; constructor fails if required native kernels or MTP activation are absent.",
+    "Production Opus Engine scalar/ready/reuse calls match current beam5 source and supported ru/en routes. The two short case shapes are component smoke, not general scalar/ready equivalence or quality coverage.",
+    "Actual executable, -S/-B, exact PYTHONHOME and single PYTHONPATH are guarded; declared offline settings precede runtime imports; reported module origins must stay inside the app.",
+    "Seal requires postbuild unchanged-input snapshot and matches bundled workers to selected source; full built-product resource bytes are pinned.",
+    "Existing profile identity/minimum OS metadata are direct27.0, Store27.0, compatible15.0; probe explicitly records current OS and does not claim macOS15 execution.",
+    "No product main-app launch, user-model installation, account/profile/signing-setting changes, archive/export/upload/publish is performed by these helper entry points. Future normal product builds can sign new outputs with unchanged existing settings; root owns that execution window."
+  ],
+  "limitations": [
+    "Source review is not typecheck/build/runtime/acceptance PASS. Reviewed helper and reference production source files were read; they were not imported or executed. No runtime/model/fixture/app execution or model/fixture data reads occurred. Only small source/metadata was read and hashed.",
+    "Parent must still bind selected commit and run fresh recipe outputs, preserve build exit/full logs, source/build identity, strict signature/entitlement and actual dependency closure/minimum-OS gates. Resource seal alone does not establish compiled-main-app source provenance.",
+    "Store sandbox-inherit helper launch and no-TLS import behavior remain real runtime gates; do not bypass by changing TCC, signing, inheritance, accounts or session.",
+    "Optional component inference is separate from main-app, full Voice, installation/update, physical-device, historical OS and Store-publication acceptance.",
+    "This reviewer also authors some research harnesses; the second source reading is not a blind semantic translation review."
+  ],
+  "clarifies_prior": {
+    "path": "source-review-final.json",
+    "sha256": "4a665e88f92d2748c02d8ccf2833d1872a096fed7b90038f754b22bca797f204",
+    "reason": "Clarify that helper/production source was read; no helper or runtime execution occurred."
+  }
+}

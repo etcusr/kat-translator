@@ -1,0 +1,30 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/env",
+    "PYTHONHOME=<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE=1",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONPATH=",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    ".build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py",
+    "smoke",
+    "--plan",
+    ".build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/plan.json",
+    "--admission",
+    ".build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/admission-r2.json"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T03:19:02.182017-08:00",
+  "timeout_seconds": 1800.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 42310,
+  "exit_code": 0,
+  "finished": "2026-12-02T03:19:16.852990-08:00",
+  "elapsed_seconds": 14.670647333000002
+}

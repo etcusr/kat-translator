@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "request": {
+    "source": "ru",
+    "target": "en",
+    "texts": [
+      "Квитанция № 73 относится только к первой доставке.",
+      "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость.",
+      "Не добавляйте повторно плату за упаковку.",
+      "Последний ящик доставят 18 декабря после 16:30.",
+      "Вход со двора.\nЛестница находится слева от лифта.",
+      "Кабинет 205 открыт с 09:15 до 12:45.",
+      "Во вторник приёма нет; документы можно оставить у дежурного.",
+      "Не оставляйте оригинал паспорта вместе с копиями."
+    ]
+  },
+  "token_counts": [
+    14,
+    16,
+    11,
+    11,
+    18,
+    13,
+    16,
+    12
+  ],
+  "reference": {
+    "code": 0,
+    "items": [
+      {
+        "code": 0,
+        "text": "Receipt No. 73 applies only to the first delivery."
+      },
+      {
+        "code": 0,
+        "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+      },
+      {
+        "code": 0,
+        "text": "Do not re-add the packaging fee."
+      },
+      {
+        "code": 0,
+        "text": "The last box will be delivered on December 18 after 16:30."
+      },
+      {
+        "code": 0,
+        "text": "Entrance from the yard. The stairs are to the left of the elevator."
+      },
+      {
+        "code": 0,
+        "text": "Cabinet 205 is open from 09:15 to 12:45."
+      },
+      {
+        "code": 0,
+        "text": "There is no reception on Tuesday; documents can be left at the duty station."
+      },
+      {
+        "code": 0,
+        "text": "Do not leave the original passport with copies."
+      }
+    ]
+  },
+  "cancelled": {
+    "code": 2
+  },
+  "recovery": {
+    "code": 0,
+    "items": [
+      {
+        "code": 0,
+        "text": "Receipt No. 73 applies only to the first delivery."
+      },
+      {
+        "code": 0,
+        "text": "For three boxes paid 4 800 rubles, packaging is included in the price."
+      },
+      {
+        "code": 0,
+        "text": "Do not re-add the packaging fee."
+      },
+      {
+        "code": 0,
+        "text": "The last box will be delivered on December 18 after 16:30."
+      },
+      {
+        "code": 0,
+        "text": "Entrance from the yard. The stairs are to the left of the elevator."
+      },
+      {
+        "code": 0,
+        "text": "Cabinet 205 is open from 09:15 to 12:45."
+      },
+      {
+        "code": 0,
+        "text": "There is no reception on Tuesday; documents can be left at the duty station."
+      },
+      {
+        "code": 0,
+        "text": "Do not leave the original passport with copies."
+      }
+    ]
+  },
+  "decode_trace": [
+    {
+      "step": 1,
+      "decoder_length": 2,
+      "sequence_count": 80,
+      "cancelled_flag": false,
+      "production_criterion_all_stopped": false,
+      "monotonic": 539850.518072375
+    },
+    {
+      "step": 2,
+      "decoder_length": 3,
+      "sequence_count": 80,
+      "cancelled_flag": false,
+      "production_criterion_all_stopped": false,
+      "monotonic": 539850.533310708
+    },
+    {
+      "step": 3,
+      "decoder_length": 4,
+      "sequence_count": 80,
+      "cancelled_flag": true,
+      "production_criterion_all_stopped": true,
+      "monotonic": 539850.548931208
+    }
+  ],
+  "loads": [
+    "zle-en"
+  ],
+  "actual_device_precision": [
+    [
+      "mps:0",
+      "torch.float16"
+    ]
+  ],
+  "reference_load_count": 1,
+  "final_load_count": 1,
+  "no_partial_content": true,
+  "exact_same_input_recovery": true,
+  "limits": "Step3 observer sets the ordinary cancellation flag inside actual decode; this is not cross-thread/UI cancellation latency."
+}

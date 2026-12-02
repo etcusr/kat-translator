@@ -1,0 +1,18 @@
+{
+  "schema": "kat.e05.app-host-helper-source.v1",
+  "helper": "scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+  "sha256": "9c328a243ca5e308d9b203cdb141f9f7cbbe85c7113041312c5566366b52c936",
+  "checks": {
+    "ast": "PASS",
+    "template_preflight": "PASS",
+    "cli_modes": 4
+  },
+  "notes": [
+    "CMake framework Resources/Info.plist supported",
+    "Verified app bound to selected TestHostPath",
+    "root executes freeze/prepare/build/seal/test independently"
+  ],
+  "status": "source_only_ready",
+  "swift_source_manifest": ".build/translation-continuation-2026-12-01/e05-swift-integration-r2/manifest.json",
+  "swift_source_manifest_sha256": "c83e8460612ecc6b6e9e1492cea92c91871e2115de5e83c20e5e6338a8f610fe"
+}

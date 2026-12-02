@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "NARROW_SOURCE_REVIEW_SUPPORTED_PENDING_BUILD_AND_EXECUTION",
+  "host_id": "m1-max",
+  "reviewed_manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/source-manifest-r2.json",
+    "sha256": "ed12518b8aa820b962f8c378f64f443e4318c50ddf0e5a050c60b176a5dcd07c"
+  },
+  "scope": "Complete review of the four supplied source diffs, the unapplied live Big-test contract patch, and narrow referenced builder/comparator/update interfaces. This is not a repeat audit of the whole historical framework.",
+  "remaining_blocking_findings": [],
+  "supported_findings": [
+    "The new adapter is selected-only, takes committed HEAD and requires the exact admitted E09 worker SHA. B0/Bn are kept on their original helpers and hosts; no live source overlay is used.",
+    "The measured common suffix beginning at the first report(\"running\") is byte-identical. The closed audio corpus and fixture helper are byte-identical. Inline oracle metadata leaves shared files/fixtures/index_model_files comparison intact.",
+    "Six scalar oracles, eight ready outputs and all eighteen Big model-file pins equal the existing actual E09 app oracle, whose ready provenance is retained actual E05. No scalar3/ready5 equality is assumed.",
+    "The selected common guard requires the stated worker/profile, route oracles and exact model pins before tests. Profile probe preserves existing full bundle/import/OS/no-TLS guards, uses independent outputs and emits failure outputs before assertions.",
+    "Actual Vision is still invoked. For Big, eight recognized strings must exactly equal the known input list in order before applying the retained batch8 oracle; the actual recognized blocks/boxes are passed to ImageTranslationSession. No known-source substitution occurs.",
+    "Two-paragraph native OCR geometry and native scalar5/ready2 contract are preserved. Big rendering alone uses a wider eight-line image.",
+    "The live patch changes only the existing Big test body, preserves its selector/opt-in/resource guard, adds exact selected-worker failure and cleanup, and uses independent ready8/scalar2 literal oracles. It remains unapplied.",
+    "New helper relocation retains the correct repository root. e05_module uses the original pinned helper explicitly; the absent baseline factory is correctly excluded for selected helper inputs.",
+    "The existing update helper accepts the unchanged freeze schema/source_tree and verifies supplied helper inputs; its unchanged-catalog guard remains. Update tests do not depend on the new fullchain input decoder."
+  ],
+  "limits": [
+    "No Swift frontend/typecheck, build, model import/inference, runtime execution, actual Vision run or large model hashing was performed. Python AST and small-file consistency checks do not prove app execution.",
+    "The suffix equality is not full compiled-app/harness byte equality: selected input decoding and report metadata add the versioned oracle object. End-to-end results must come from actual paired app runs.",
+    "Exact eight-line Vision recognition is a fixture requirement to be tested. If recognition differs or merges lines, retain the actual output and diagnose it; do not replace recognized text or claim a passing OCR stage.",
+    "The packaged profile probe does not instrument generate; its sampler label comes from pinned source and exact outputs. Actual kwargs observation remains the separate E09 app evidence.",
+    "Fresh fullchain ASR/MT/PCM outputs are not predeclared equal across arms. Captured PCM is not audible playback, file audio is not a live microphone, and injected lifecycle callbacks are not OS pressure delivery.",
+    "The live-test patch requires the exact before SHA and a new source freeze/compiled host if applied. Existing E09/E05 frozen hosts cannot be relabeled as having executed the proposed code.",
+    "Only unchanged model catalogs are covered by the prepared update fixture. A later E10 catalog change requires a concrete follow-up review.",
+    "Store/Compatible15 acceptance, actual macOS15 execution, production installation/update, physical device acceptance and release publication remain separate pending gates."
+  ],
+  "no_mutations_to_author_sources_or_historical_files": true,
+  "new_Hy30_heldout_read": false,
+  "created_utc": "2026-12-02T10:00:57.943868+00:00",
+  "evidence_pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/source-manifest-r2.json",
+      "bytes": 7725,
+      "sha256": "ed12518b8aa820b962f8c378f64f443e4318c50ddf0e5a050c60b176a5dcd07c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_app_host.py.diff",
+      "bytes": 7767,
+      "sha256": "8db7cfd8b7e56e42602417f1e6dd6cbdcbc257ca053d420e3f0d0a095e4d537f"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_fullchain_common.swift.diff",
+      "bytes": 5282,
+      "sha256": "413b1bbef6f9512c62dd1ec77867c14275a4237a9c23b7de1f4201682c13407c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_candidate_checks.swift.diff",
+      "bytes": 11866,
+      "sha256": "3f061dd71e78be7142e8373f08b0670d3bb7519c845909ded64b22506885bf9a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/packaged_runtime_probe.py.diff",
+      "bytes": 7958,
+      "sha256": "0dc9f740c0827818ed900ea941a26c76f05263ad664c016b784fea110c4be939"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/OpusGPUIntegrationTests.live-contract-r1.patch",
+      "bytes": 7126,
+      "sha256": "3a208d96f666c3777f10e88179d4f3145395af8dd47b93b766cbfe984f0a07ac"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/live-contract-patch-r1.json",
+      "bytes": 1516,
+      "sha256": "deb961c203eed515fed0bdc0ddd5473d46046e35508f233c724275794a8feb8d"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/opus_selected_oracles.json",
+      "bytes": 12157,
+      "sha256": "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-prep/README.ru.md",
+      "bytes": 21232,
+      "sha256": "b15295723b6554ce4ab0ccd6149de11e88271afb9cca6a39f6d61c4fab55c694"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/computed-checks.json",
+      "bytes": 1246,
+      "sha256": "e54123ea507475adc808fb9190484d3de194cdf7666183df59d136e0e25c81b1"
+    }
+  ]
+}

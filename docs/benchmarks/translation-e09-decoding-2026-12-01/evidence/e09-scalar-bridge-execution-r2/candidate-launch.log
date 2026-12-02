@@ -1,0 +1,3 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Token indices sequence length is longer than the specified maximum sequence length for this model (1202 > 512). Running this sequence through the model will result in indexing errors
+{"status": "passed", "variant": "candidate", "output": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate", "requests": 110}

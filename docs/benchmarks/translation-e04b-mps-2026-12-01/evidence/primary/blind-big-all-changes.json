@@ -1,0 +1,144 @@
+{
+  "scope": "Every unique changed Big output across the three full comparisons. Labels and timings withheld; root already reviewed/unmasked the three FP16 cases, so those are not newly blinded.",
+  "cases": [
+    {
+      "id": "mtp-en01",
+      "source": {
+        "id": "mtp-en01",
+        "source": "en",
+        "target": "ru",
+        "text": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "excerpt",
+        "reference": "Важно, что в образцах Бенну исследователи не обнаружили дезоксирибозу."
+      },
+      "answers": {
+        "A": "Что важно в образцах Бенну, так это то, что исследователи не нашли дезоксирибозы.",
+        "B": "Что важно в образцах Бенну, так это то, что исследователи не обнаружили дезоксирибозы."
+      }
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "source": {
+        "id": "mtp-synthetic_long_ru",
+        "source": "ru",
+        "target": "en",
+        "text": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. ",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "prior",
+        "reference": null
+      },
+      "answers": {
+        "A": "Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table.",
+        "B": "Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table. Ten books are on the library table."
+      }
+    },
+    {
+      "id": "prior-en-airport",
+      "source": {
+        "id": "prior-en-airport",
+        "source": "en",
+        "target": "ru",
+        "text": "Could you tell me where the check-in desk is, please?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "answers": {
+        "A": "Не подскажете, где стойка регистрации, пожалуйста?",
+        "B": "Подскажите, пожалуйста, где находится стойка регистрации?"
+      }
+    },
+    {
+      "id": "prior-en-booking",
+      "source": {
+        "id": "prior-en-booking",
+        "source": "en",
+        "target": "ru",
+        "text": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "answers": {
+        "A": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "B": "Я забронировал номер на две ночи, но я не приеду до завтра."
+      }
+    },
+    {
+      "id": "prior-en-gender-context",
+      "source": {
+        "id": "prior-en-gender-context",
+        "source": "en",
+        "target": "ru",
+        "text": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "context"
+      },
+      "answers": {
+        "A": "Меня зовут Анна, я путешествую с сестрой, я забронировал два билета вчера.",
+        "B": "Меня зовут Анна, я путешествую с сестрой, я вчера забронировал два билета."
+      }
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "source": {
+        "id": "prior-ru-paragraph",
+        "source": "ru",
+        "target": "en",
+        "text": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "paragraph"
+      },
+      "answers": {
+        "A": "Our flight was delayed for two hours. We have already checked in, but have not yet handed over the luggage. An airport employee said to approach the rack number twelve. I do not have Internet, so please show the road on the map. If we do not have time for a transfer, who will help to change tickets?",
+        "B": "Our flight was delayed for two hours. We have already checked in, but have not yet handed over the luggage. An airport employee said to approach the counter number twelve. I do not have Internet, so please show the road on the map. If we do not have time for a transfer, who will help to change tickets?"
+      }
+    },
+    {
+      "id": "technical-cooling",
+      "source": {
+        "id": "technical-cooling",
+        "source": "ru",
+        "target": "en",
+        "text": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "answers": {
+        "A": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure.",
+        "B": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series.",
+        "C": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the water flow through the filter and the heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After the filter was changed."
+      }
+    },
+    {
+      "id": "technical-software",
+      "source": {
+        "id": "technical-software",
+        "source": "ru",
+        "target": "en",
+        "text": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "answers": {
+        "A": "The service takes requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate record remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue.",
+        "B": "The service takes requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate entry remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue."
+      }
+    },
+    {
+      "id": "technical-standby",
+      "source": {
+        "id": "technical-standby",
+        "source": "ru",
+        "target": "en",
+        "text": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "answers": {
+        "A": "Backup server In the new backup scheme, the second server works in the \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds.",
+        "B": "Backup server In the new backup scheme, the second server works in \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds.",
+        "C": "Backup server In the new backup scheme, the second server works in \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests until the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds."
+      }
+    }
+  ]
+}

@@ -1,0 +1,3653 @@
+{
+  "schema": 1,
+  "status": "RAW_INTEGRITY_SUPPORTED",
+  "created_unix": 1796196907.989166,
+  "stage": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1",
+  "phase": "screen",
+  "candidate_beams": [
+    3,
+    1
+  ],
+  "unique_cases": 38,
+  "cohorts": {
+    "known": {
+      "ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles"
+      ],
+      "unique_cases": 29
+    },
+    "known-repetitive-stress": {
+      "ids": [
+        "mtp-synthetic_long_ru"
+      ],
+      "unique_cases": 1
+    },
+    "fresh": {
+      "ids": [
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "unique_cases": 8
+    }
+  },
+  "runtime": {
+    "receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-runtime-freeze-r1/runtime-input-receipt.json",
+      "bytes": 6350480,
+      "sha256": "03621ed8e32b67be5edc578ef962d37664f06401cf2515f89c6967042e4b2b85"
+    },
+    "observed": {
+      "executable": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "machine": "arm64",
+      "macos": "27.2.1",
+      "mps_available": true,
+      "mps_built": true,
+      "packages": {
+        "numpy": {
+          "metadata_version": "2.4.6",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/numpy/__init__.py",
+          "reported_version": "2.4.6"
+        },
+        "safetensors": {
+          "metadata_version": "0.8.0",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/safetensors/__init__.py",
+          "reported_version": "0.8.0"
+        },
+        "sentencepiece": {
+          "metadata_version": "0.2.2",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sentencepiece/__init__.py",
+          "reported_version": "0.2.2"
+        },
+        "tokenizers": {
+          "metadata_version": "0.22.2",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers/__init__.py",
+          "reported_version": "0.22.2"
+        },
+        "torch": {
+          "metadata_version": "2.14.1",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+          "reported_version": "2.14.1"
+        },
+        "transformers": {
+          "metadata_version": "4.57.6",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/transformers/__init__.py",
+          "reported_version": "4.57.6"
+        }
+      },
+      "prefix": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+      "python_full": "3.11.17 (main, Oct  9 2026, 15:10:32) [Clang 22.1.3 ]",
+      "python_version": "3.11.17",
+      "torch_extension": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/_C.cpython-311-darwin.so"
+    },
+    "inventory_files": 23303,
+    "inventory_bytes": 818822520,
+    "recorded_pre_post_checks": "verified identical; this audit does not rehash runtime/weights"
+  },
+  "comparisons": [
+    {
+      "candidate_beam": 3,
+      "strict_source_summary": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-summary.json",
+      "runs": [
+        {
+          "id": "e09-screen-beam5-vs3-01-baseline",
+          "pid": 25154,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.04448324907571,
+            "mean": 0.395907453923045,
+            "p50": 0.31331295892596245,
+            "p95": 1.078454083064571,
+            "min": 0.08029395795892924,
+            "max": 1.1246839580126107,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1536378224,
+            "resident": 579977216,
+            "resident_process_peak": 595689472,
+            "metal_allocated": 1136410624
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-02-candidate",
+          "pid": 25196,
+          "beam": 3,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 13.490652042324655,
+            "mean": 0.3550171590085435,
+            "p50": 0.2928327909903601,
+            "p95": 0.9400163749232888,
+            "min": 0.07506091601680964,
+            "max": 0.9601581670576707,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1535657256,
+            "resident": 579371008,
+            "resident_process_peak": 595181568,
+            "metal_allocated": 1136410624
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-03-candidate",
+          "pid": 25236,
+          "beam": 3,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 13.54202837496996,
+            "mean": 0.3563691677623673,
+            "p50": 0.29326779197435826,
+            "p95": 0.9453623329754919,
+            "min": 0.07509279204532504,
+            "max": 0.9642087500542402,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1536705928,
+            "resident": 580354048,
+            "resident_process_peak": 595083264,
+            "metal_allocated": 1136410624
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-04-baseline",
+          "pid": 25274,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.10429071157705,
+            "mean": 0.3974813345151855,
+            "p50": 0.32238675002008677,
+            "p95": 1.081119459006004,
+            "min": 0.07949425000697374,
+            "max": 1.1478785839863122,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1528661336,
+            "resident": 580665344,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-05-baseline",
+          "pid": 25316,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.112411751993932,
+            "mean": 0.3976950461051035,
+            "p50": 0.31687520898412913,
+            "p95": 1.0798660420114174,
+            "min": 0.07960533397272229,
+            "max": 1.117434125044383,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1529759064,
+            "resident": 581763072,
+            "resident_process_peak": 596279296,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-06-candidate",
+          "pid": 25356,
+          "beam": 3,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 13.528717044508085,
+            "mean": 0.35601886959231804,
+            "p50": 0.2914557500043884,
+            "p95": 0.9416953749023378,
+            "min": 0.07531216600909829,
+            "max": 0.9614370000781491,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1536083312,
+            "resident": 579747840,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs3-07-baseline",
+          "pid": 25396,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.040107042179443,
+            "mean": 0.39579229058366955,
+            "p50": 0.3153811249649152,
+            "p95": 1.0737723340280354,
+            "min": 0.07920983398798853,
+            "max": 1.111170082935132,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1539278216,
+            "resident": 582860800,
+            "resident_process_peak": 596312064,
+            "metal_allocated": 1136410624
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        }
+      ],
+      "counts": {
+        "measured": 266,
+        "conditioning": 266,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 574,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 38
+      },
+      "scopes": {
+        "all": {
+          "unique_cases": 38,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-synthetic_long_ru",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 38,
+              "baseline_seconds": 15.04448324907571,
+              "candidate_seconds": 13.490652042324655,
+              "delta_percent": -10.328245783028267,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 38,
+              "baseline_seconds": 15.10429071157705,
+              "candidate_seconds": 13.54202837496996,
+              "delta_percent": -10.343169146033826,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 38,
+              "baseline_seconds": 15.112411751993932,
+              "candidate_seconds": 13.528717044508085,
+              "delta_percent": -10.479430639367637,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 38,
+            "baseline_seconds": 15.04448324907571,
+            "candidate_seconds": 15.040107042179443,
+            "delta_percent": -0.029088449392478122,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-synthetic_long_ru",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 114,
+            "sum": 45.26118571264669,
+            "mean": 0.39702794484777804,
+            "p50": 0.32204550004098564,
+            "p95": 1.078454083064571,
+            "min": 0.07949425000697374,
+            "max": 1.1478785839863122,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 114,
+            "sum": 40.5613974618027,
+            "mean": 0.3558017321210763,
+            "p50": 0.29326779197435826,
+            "p95": 0.9400163749232888,
+            "min": 0.07506091601680964,
+            "max": 0.9642087500542402,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 114,
+            "sum": 45.260555705754086,
+            "mean": 0.3970224184715271,
+            "p50": 0.3220400420250371,
+            "p95": 1.078448708052747,
+            "min": 0.0794896250590682,
+            "max": 1.147872000001371,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 114,
+            "sum": 40.56076233473141,
+            "mean": 0.35579616083097726,
+            "p50": 0.29326187493279576,
+            "p95": 0.9400103749940172,
+            "min": 0.07505595800466835,
+            "max": 0.9642032500123605,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1536378224,
+            "resident": 581763072,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536705928,
+            "resident": 580354048,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "ordinary": {
+          "unique_cases": 37,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 37,
+              "baseline_seconds": 14.2373214160325,
+              "candidate_seconds": 12.797825167304836,
+              "delta_percent": -10.11072382693181,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 37,
+              "baseline_seconds": 14.281793628586456,
+              "candidate_seconds": 12.845483666867949,
+              "delta_percent": -10.056929816179306,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 37,
+              "baseline_seconds": 14.279229501960799,
+              "candidate_seconds": 12.83619412756525,
+              "delta_percent": -10.105835011597753,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "fresh-ru-document",
+                "fresh-ru-ocr-list",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 37,
+            "baseline_seconds": 14.2373214160325,
+            "candidate_seconds": 14.233018959173933,
+            "delta_percent": -0.030219566819100763,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 111,
+            "sum": 42.798344546579756,
+            "mean": 0.3855706715908086,
+            "p50": 0.31687520898412913,
+            "p95": 1.078454083064571,
+            "min": 0.07949425000697374,
+            "max": 1.1478785839863122,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 111,
+            "sum": 38.479502961738035,
+            "mean": 0.3466621888444868,
+            "p50": 0.2928327909903601,
+            "p95": 0.9400163749232888,
+            "min": 0.07506091601680964,
+            "max": 0.9642087500542402,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 111,
+            "sum": 42.79773203970399,
+            "mean": 0.38556515351084675,
+            "p50": 0.3168693749466911,
+            "p95": 1.078448708052747,
+            "min": 0.0794896250590682,
+            "max": 1.147872000001371,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 111,
+            "sum": 38.478884375770576,
+            "mean": 0.3466566159979331,
+            "p50": 0.29282712494023144,
+            "p95": 0.9400103749940172,
+            "min": 0.07505595800466835,
+            "max": 0.9642032500123605,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1536378224,
+            "resident": 581763072,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536705928,
+            "resident": 580354048,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8071618330432102,
+              "candidate_seconds": 0.6928268750198185,
+              "delta_percent": -14.165060009381158,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8224970829905942,
+              "candidate_seconds": 0.6965447081020102,
+              "delta_percent": -15.313412958331963,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8331822500331327,
+              "candidate_seconds": 0.6925229169428349,
+              "delta_percent": -16.882180709527162,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8071618330432102,
+            "candidate_seconds": 0.8070880830055103,
+            "delta_percent": -0.009136958002819995,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.462841166066937,
+            "mean": 0.8209470553556457,
+            "p50": 0.8224970829905942,
+            "p95": 0.8331822500331327,
+            "min": 0.8071618330432102,
+            "max": 0.8331822500331327,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 2.0818945000646636,
+            "mean": 0.6939648333548879,
+            "p50": 0.6928268750198185,
+            "p95": 0.6965447081020102,
+            "min": 0.6925229169428349,
+            "max": 0.6965447081020102,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.462823666050099,
+            "mean": 0.8209412220166996,
+            "p50": 0.8224916249746457,
+            "p95": 0.8331759580178186,
+            "min": 0.8071560830576345,
+            "max": 0.8331759580178186,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 2.081877958960831,
+            "mean": 0.6939593196536104,
+            "p50": 0.6928213749779388,
+            "p95": 0.6965390000259504,
+            "min": 0.692517583956942,
+            "max": 0.6965390000259504,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535001968,
+            "resident": 579928064,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1535264136,
+            "resident": 578912256,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.42972720891703,
+              "candidate_seconds": 9.319819667725824,
+              "delta_percent": -10.641769616392994,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.479816336533986,
+              "candidate_seconds": 9.370937667787075,
+              "delta_percent": -10.58108876279842,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.443457835004665,
+              "candidate_seconds": 9.368122919695452,
+              "delta_percent": -10.29673248361167,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "challenge-numbers",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-negation",
+                "prior-en-paragraph",
+                "prior-en-time",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-bank-context",
+                "prior-ru-booking",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-roles",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.42972720891703,
+            "candidate_seconds": 10.422959459130652,
+            "delta_percent": -0.06488903928945078,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.35300138045568,
+            "mean": 0.36037932621213425,
+            "p50": 0.21193908306304365,
+            "p95": 1.0798660420114174,
+            "min": 0.07949425000697374,
+            "max": 1.1478785839863122,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 28.05888025520835,
+            "mean": 0.3225158650023948,
+            "p50": 0.19070270902011544,
+            "p95": 0.9416953749023378,
+            "min": 0.07506091601680964,
+            "max": 0.9642087500542402,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.35252133430913,
+            "mean": 0.36037380844033484,
+            "p50": 0.21193341701291502,
+            "p95": 1.0798606249736622,
+            "min": 0.0794896250590682,
+            "max": 1.147872000001371,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 28.05839820986148,
+            "mean": 0.3225103242512814,
+            "p50": 0.19069695891812444,
+            "p95": 0.9416890409775078,
+            "min": 0.07505595800466835,
+            "max": 0.9642032500123605,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1536378224,
+            "resident": 581763072,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536705928,
+            "resident": 580354048,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known-repetitive-stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8071618330432102,
+              "candidate_seconds": 0.6928268750198185,
+              "delta_percent": -14.165060009381158,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8224970829905942,
+              "candidate_seconds": 0.6965447081020102,
+              "delta_percent": -15.313412958331963,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8331822500331327,
+              "candidate_seconds": 0.6925229169428349,
+              "delta_percent": -16.882180709527162,
+              "equal_ids": [
+                "mtp-synthetic_long_ru"
+              ],
+              "changed_ids": []
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8071618330432102,
+            "candidate_seconds": 0.8070880830055103,
+            "delta_percent": -0.009136958002819995,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.462841166066937,
+            "mean": 0.8209470553556457,
+            "p50": 0.8224970829905942,
+            "p95": 0.8331822500331327,
+            "min": 0.8071618330432102,
+            "max": 0.8331822500331327,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 2.0818945000646636,
+            "mean": 0.6939648333548879,
+            "p50": 0.6928268750198185,
+            "p95": 0.6965447081020102,
+            "min": 0.6925229169428349,
+            "max": 0.6965447081020102,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.462823666050099,
+            "mean": 0.8209412220166996,
+            "p50": 0.8224916249746457,
+            "p95": 0.8331759580178186,
+            "min": 0.8071560830576345,
+            "max": 0.8331759580178186,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 2.081877958960831,
+            "mean": 0.6939593196536104,
+            "p50": 0.6928213749779388,
+            "p95": 0.6965390000259504,
+            "min": 0.692517583956942,
+            "max": 0.6965390000259504,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535001968,
+            "resident": 579928064,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1535264136,
+            "resident": 578912256,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.8075942071154714,
+              "candidate_seconds": 3.4780054995790124,
+              "delta_percent": -8.6560880600285,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.80197729205247,
+              "candidate_seconds": 3.474545999080874,
+              "delta_percent": -8.612131736190221,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.835771666956134,
+              "candidate_seconds": 3.468071207869798,
+              "delta_percent": -9.586088302751449,
+              "equal_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-roles",
+                "fresh-en-time-modal",
+                "fresh-en-units",
+                "fresh-ru-conditional",
+                "fresh-ru-embedded-instruction"
+              ],
+              "changed_ids": [
+                "fresh-ru-document",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.8075942071154714,
+            "candidate_seconds": 3.8100595000432804,
+            "delta_percent": 0.06474673491208005,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.445343166124076,
+            "mean": 0.47688929858850315,
+            "p50": 0.3909931250382215,
+            "p95": 0.822624749969691,
+            "min": 0.32204550004098564,
+            "max": 0.8358327909372747,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 10.420622706529684,
+            "mean": 0.43419261277207016,
+            "p50": 0.357992791919969,
+            "p95": 0.740153249935247,
+            "min": 0.29726241691969335,
+            "max": 0.7410746249370277,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.445210705394857,
+            "mean": 0.4768837793914524,
+            "p50": 0.39098729100078344,
+            "p95": 0.8226192500442266,
+            "min": 0.3220400420250371,
+            "max": 0.835827040951699,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 10.420486165909097,
+            "mean": 0.4341869235795457,
+            "p50": 0.3579869589302689,
+            "p95": 0.7401476659579203,
+            "min": 0.2972566249081865,
+            "max": 0.7410685829818249,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1535214960,
+            "resident": 581484544,
+            "resident_process_peak": 596377600,
+            "metal_allocated": 1136410624
+          },
+          "candidate_memory": {
+            "footprint": 1536279944,
+            "resident": 579928064,
+            "resident_process_peak": 596443136,
+            "metal_allocated": 1136410624
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": false,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed": [
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77"
+          ],
+          "candidate_output_sha256": [
+            "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "44b95166919e983f83d11ba566d1b73c613ecaf0a10021e76afb58dcb931ee65"
+          ],
+          "candidate_output_sha256": [
+            "5c933a9d8d657bdbeb21d02415b434b6b477de1c6824cb08c1e26c48aab43a58"
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "90c4e45e5e3ce7eb05bf50d4a40e69b8a8e032e54f770c9e24c3fd5291d5e371"
+          ],
+          "candidate_output_sha256": [
+            "d7be3b2a5ad100ae0910c64c75cb13b1c666bcf946ac369a4e30c3e1de659ca1"
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "ff5fb87ea6d2cad9db71a61d9a156861d5c30cf56aeda1e76eb8a5ac1d5cb7c3"
+          ],
+          "candidate_output_sha256": [
+            "12d01a33e11dcdd1aab29255b67bfa8ad221be6000a430a452427f816dd498bd"
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "a244bffee43221719874c5dd5bdf727b3ff59a2aafa5310e59c8b87e79ce8727"
+          ],
+          "candidate_output_sha256": [
+            "3fb082f41bc1539c71bac7d6609b29448ac8cb62acdf91f6917a062205401e67"
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "d9d31d0ead9cb813b05fd774bde430dfcd47b716cb56baceaaedb35e5ab0ad1d"
+          ],
+          "candidate_output_sha256": [
+            "e371cf4a0044122f4d276202008b74c9eda47d99b6a855a0b52bd93f39a5957f"
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "0861e35048c822c0f15ddd710402320ec68a0c908818d24d52d3bb1dcd8a5602"
+          ],
+          "candidate_output_sha256": [
+            "f0ee93fbeed80ee3b414b139e5fd2bc31bef475e42a41d0cb4e276ee5bcceb06"
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "31353260c8d0ebe6a0ce3e097df6f3fec20522370064384d80a9ce707b75cff1"
+          ],
+          "candidate_output_sha256": [
+            "d5023278d3bce727def4baf1dbb1a959ada9ec2c7d4611ed5e5cf5dd8f112889"
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "quality_decision": "NOT_ASSESSED; exact-output differences and timing do not determine semantic severity or adoption"
+    },
+    {
+      "candidate_beam": 1,
+      "strict_source_summary": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-summary.json",
+      "runs": [
+        {
+          "id": "e09-screen-beam5-vs1-01-baseline",
+          "pid": 25439,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.016993542201817,
+            "mean": 0.3951840405842583,
+            "p50": 0.3149420419940725,
+            "p95": 1.079159167013131,
+            "min": 0.07930850004777312,
+            "max": 1.1121728750877082,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1529873776,
+            "resident": 581861376,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-02-candidate",
+          "pid": 25479,
+          "beam": 1,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 9.672689252067357,
+            "mean": 0.25454445400177256,
+            "p50": 0.2207966250134632,
+            "p95": 0.6650317499879748,
+            "min": 0.053577792015857995,
+            "max": 0.6653776250313967,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1500530056,
+            "resident": 577241088,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-03-candidate",
+          "pid": 25508,
+          "beam": 1,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 9.735054667922668,
+            "mean": 0.2561856491558597,
+            "p50": 0.2194562089862302,
+            "p95": 0.6666724169626832,
+            "min": 0.05430516600608826,
+            "max": 0.6974019169574603,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1500628360,
+            "resident": 577339392,
+            "resident_process_peak": 593264640,
+            "metal_allocated": 1101807616
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-04-baseline",
+          "pid": 25539,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.270069756079465,
+            "mean": 0.40184394094945963,
+            "p50": 0.31816741707734764,
+            "p95": 1.1138737499713898,
+            "min": 0.08413658291101456,
+            "max": 1.121773709077388,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1530168712,
+            "resident": 582139904,
+            "resident_process_peak": 595886080,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-05-baseline",
+          "pid": 25580,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.126515084994026,
+            "mean": 0.3980661864472112,
+            "p50": 0.31460770801641047,
+            "p95": 1.1167287909192964,
+            "min": 0.07993249990977347,
+            "max": 1.163360417005606,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1527530864,
+            "resident": 579518464,
+            "resident_process_peak": 596312064,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-06-candidate",
+          "pid": 25622,
+          "beam": 1,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 9.643976959749125,
+            "mean": 0.2537888673618191,
+            "p50": 0.22007441602181643,
+            "p95": 0.6671399580081925,
+            "min": 0.05474283406510949,
+            "max": 0.6681514580268413,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1500513696,
+            "resident": 577208320,
+            "resident_process_peak": 593051648,
+            "metal_allocated": 1101807616
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        },
+        {
+          "id": "e09-screen-beam5-vs1-07-baseline",
+          "pid": 25651,
+          "beam": 5,
+          "exit_code": 0,
+          "measured": 38,
+          "conditioning": 38,
+          "warmup": 2,
+          "functional_calls": 4,
+          "thermal_max": 0,
+          "full_request": {
+            "n": 38,
+            "sum": 15.063084085239097,
+            "mean": 0.3963969496115552,
+            "p50": 0.31671654200181365,
+            "p95": 1.0830109999515116,
+            "min": 0.0799932919908315,
+            "max": 1.1166827919660136,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "memory": {
+            "footprint": 1529136520,
+            "resident": 581107712,
+            "resident_process_peak": 595804160,
+            "metal_allocated": 1128022016
+          },
+          "lifecycle": [
+            "cancel_before_prepare",
+            "recovery_after_cancel",
+            "unload_reload"
+          ]
+        }
+      ],
+      "counts": {
+        "measured": 266,
+        "conditioning": 266,
+        "warmups": 14,
+        "lifecycle_api_calls": 28,
+        "total_api_calls": 574,
+        "functional_validation_records": 21,
+        "unique_quality_cases": 38
+      },
+      "scopes": {
+        "all": {
+          "unique_cases": 38,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-synthetic_long_ru",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 38,
+              "baseline_seconds": 15.016993542201817,
+              "candidate_seconds": 9.672689252067357,
+              "delta_percent": -35.588377095025834,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 38,
+              "baseline_seconds": 15.270069756079465,
+              "candidate_seconds": 9.735054667922668,
+              "delta_percent": -36.247477428537245,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 38,
+              "baseline_seconds": 15.126515084994026,
+              "candidate_seconds": 9.643976959749125,
+              "delta_percent": -36.24455530199252,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-synthetic_long_ru",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 38,
+            "baseline_seconds": 15.016993542201817,
+            "candidate_seconds": 15.063084085239097,
+            "delta_percent": 0.3069225734682046,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-synthetic_long_ru",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 114,
+            "sum": 45.41357838327531,
+            "mean": 0.3983647226603097,
+            "p50": 0.31816741707734764,
+            "p95": 1.079159167013131,
+            "min": 0.07930850004777312,
+            "max": 1.163360417005606,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 114,
+            "sum": 29.05172087973915,
+            "mean": 0.25483965683981713,
+            "p50": 0.22054079198278487,
+            "p95": 0.6650317499879748,
+            "min": 0.053577792015857995,
+            "max": 0.6974019169574603,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 114,
+            "sum": 45.41293174994644,
+            "mean": 0.39835905043812664,
+            "p50": 0.3181616250658408,
+            "p95": 1.0791532919974998,
+            "min": 0.07930304203182459,
+            "max": 1.163353000069037,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 114,
+            "sum": 29.05108174867928,
+            "mean": 0.25483405042701124,
+            "p50": 0.2205357919447124,
+            "p95": 0.6650264580966905,
+            "min": 0.053573209093883634,
+            "max": 0.697396207950078,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1530168712,
+            "resident": 582139904,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500628360,
+            "resident": 577339392,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "ordinary": {
+          "unique_cases": 37,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 37,
+              "baseline_seconds": 14.20962929225061,
+              "candidate_seconds": 9.273490627063438,
+              "delta_percent": -34.73798340312195,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 37,
+              "baseline_seconds": 14.459976464044303,
+              "candidate_seconds": 9.323820001911372,
+              "delta_percent": -35.519812047442315,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 37,
+              "baseline_seconds": 14.323084751958959,
+              "candidate_seconds": 9.24636583472602,
+              "delta_percent": -35.44431248679582,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "fresh-en-roles",
+                "fresh-en-units",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 37,
+            "baseline_seconds": 14.20962929225061,
+            "candidate_seconds": 14.24288900126703,
+            "delta_percent": 0.23406457925372326,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 111,
+            "sum": 42.99269050825387,
+            "mean": 0.38732153611039527,
+            "p50": 0.3149420419940725,
+            "p95": 1.079159167013131,
+            "min": 0.07930850004777312,
+            "max": 1.163360417005606,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "paired_candidate": {
+            "n": 111,
+            "sum": 27.84367646370083,
+            "mean": 0.2508439321054129,
+            "p50": 0.22007441602181643,
+            "p95": 0.6650317499879748,
+            "min": 0.053577792015857995,
+            "max": 0.6974019169574603,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_baseline": {
+            "n": 111,
+            "sum": 42.992060750955716,
+            "mean": 0.38731586262122264,
+            "p50": 0.31493620795663446,
+            "p95": 1.0791532919974998,
+            "min": 0.07930304203182459,
+            "max": 1.163353000069037,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "first_completed_batch_candidate": {
+            "n": 111,
+            "sum": 27.843055624631234,
+            "mean": 0.2508383389606417,
+            "p50": 0.22006904100999236,
+            "p95": 0.6650264580966905,
+            "min": 0.053573209093883634,
+            "max": 0.697396207950078,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": true
+          },
+          "baseline_memory": {
+            "footprint": 1530168712,
+            "resident": 582139904,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500628360,
+            "resident": 577339392,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8073642499512061,
+              "candidate_seconds": 0.399198625003919,
+              "delta_percent": -50.555325551255834,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8100932920351624,
+              "candidate_seconds": 0.4112346660112962,
+              "delta_percent": -49.23613489278882,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8034303330350667,
+              "candidate_seconds": 0.39761112502310425,
+              "delta_percent": -50.510814855461774,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8073642499512061,
+            "candidate_seconds": 0.8201950839720666,
+            "delta_percent": 1.5892249404944492,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.4208878750214353,
+            "mean": 0.8069626250071451,
+            "p50": 0.8073642499512061,
+            "p95": 0.8100932920351624,
+            "min": 0.8034303330350667,
+            "max": 0.8100932920351624,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 1.2080444160383195,
+            "mean": 0.40268147201277316,
+            "p50": 0.399198625003919,
+            "p95": 0.4112346660112962,
+            "min": 0.39761112502310425,
+            "max": 0.4112346660112962,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.420870998990722,
+            "mean": 0.806956999663574,
+            "p50": 0.8073588329134509,
+            "p95": 0.8100876250537112,
+            "min": 0.8034245410235599,
+            "max": 0.8100876250537112,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 1.2080261240480468,
+            "mean": 0.4026753746826823,
+            "p50": 0.3991923329886049,
+            "p95": 0.4112284160219133,
+            "min": 0.3976053750375286,
+            "max": 0.4112284160219133,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1528382832,
+            "resident": 580370432,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1499088240,
+            "resident": 575815680,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known": {
+          "unique_cases": 29,
+          "ids": [
+            "challenge-condition",
+            "challenge-dates",
+            "challenge-numbers",
+            "challenge-roles",
+            "mtp-en01",
+            "mtp-en02",
+            "mtp-ru01",
+            "mtp-ru02",
+            "mtp-travel_ru",
+            "prior-en-airport",
+            "prior-en-bank-alone",
+            "prior-en-bank-money",
+            "prior-en-bank-river",
+            "prior-en-booking",
+            "prior-en-gender-context",
+            "prior-en-negation",
+            "prior-en-paragraph",
+            "prior-en-time",
+            "prior-ru-airport",
+            "prior-ru-bank-alone",
+            "prior-ru-bank-context",
+            "prior-ru-booking",
+            "prior-ru-negation",
+            "prior-ru-paragraph",
+            "prior-ru-time",
+            "technical-cooling",
+            "technical-logistics",
+            "technical-software",
+            "technical-standby"
+          ],
+          "pairs": [
+            {
+              "n": 29,
+              "baseline_seconds": 10.411285709240474,
+              "candidate_seconds": 6.685759960091673,
+              "delta_percent": -35.78353195938359,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.583966420032084,
+              "candidate_seconds": 6.766649291734211,
+              "delta_percent": -36.066980721640476,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            },
+            {
+              "n": 29,
+              "baseline_seconds": 10.518659876892343,
+              "candidate_seconds": 6.718365751556121,
+              "delta_percent": -36.12907128677869,
+              "equal_ids": [
+                "challenge-condition",
+                "challenge-dates",
+                "mtp-en01",
+                "mtp-en02",
+                "mtp-ru01",
+                "prior-en-bank-alone",
+                "prior-en-bank-money",
+                "prior-en-bank-river",
+                "prior-en-negation",
+                "prior-en-time",
+                "prior-ru-bank-context",
+                "prior-ru-paragraph",
+                "prior-ru-time"
+              ],
+              "changed_ids": [
+                "challenge-numbers",
+                "challenge-roles",
+                "mtp-ru02",
+                "mtp-travel_ru",
+                "prior-en-airport",
+                "prior-en-booking",
+                "prior-en-gender-context",
+                "prior-en-paragraph",
+                "prior-ru-airport",
+                "prior-ru-bank-alone",
+                "prior-ru-booking",
+                "prior-ru-negation",
+                "technical-cooling",
+                "technical-logistics",
+                "technical-software",
+                "technical-standby"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 29,
+            "baseline_seconds": 10.411285709240474,
+            "candidate_seconds": 10.443937126081437,
+            "delta_percent": 0.313615606687101,
+            "equal_ids": [
+              "challenge-condition",
+              "challenge-dates",
+              "challenge-numbers",
+              "challenge-roles",
+              "mtp-en01",
+              "mtp-en02",
+              "mtp-ru01",
+              "mtp-ru02",
+              "mtp-travel_ru",
+              "prior-en-airport",
+              "prior-en-bank-alone",
+              "prior-en-bank-money",
+              "prior-en-bank-river",
+              "prior-en-booking",
+              "prior-en-gender-context",
+              "prior-en-negation",
+              "prior-en-paragraph",
+              "prior-en-time",
+              "prior-ru-airport",
+              "prior-ru-bank-alone",
+              "prior-ru-bank-context",
+              "prior-ru-booking",
+              "prior-ru-negation",
+              "prior-ru-paragraph",
+              "prior-ru-time",
+              "technical-cooling",
+              "technical-logistics",
+              "technical-software",
+              "technical-standby"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 87,
+            "sum": 31.5139120061649,
+            "mean": 0.3622288736340793,
+            "p50": 0.21534204098861665,
+            "p95": 1.1121728750877082,
+            "min": 0.07930850004777312,
+            "max": 1.163360417005606,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 87,
+            "sum": 20.170775003382005,
+            "mean": 0.23184798854462074,
+            "p50": 0.14525133301503956,
+            "p95": 0.6653776250313967,
+            "min": 0.053577792015857995,
+            "max": 0.6974019169574603,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 87,
+            "sum": 31.51341879006941,
+            "mean": 0.36222320448355644,
+            "p50": 0.21533637505490333,
+            "p95": 1.1121672500157729,
+            "min": 0.07930304203182459,
+            "max": 1.163353000069037,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 87,
+            "sum": 20.17029195872601,
+            "mean": 0.23184243630719553,
+            "p50": 0.1452462919987738,
+            "p95": 0.6653720419853926,
+            "min": 0.053573209093883634,
+            "max": 0.697396207950078,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1530119560,
+            "resident": 582090752,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500579208,
+            "resident": 577290240,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:known-repetitive-stress": {
+          "unique_cases": 1,
+          "ids": [
+            "mtp-synthetic_long_ru"
+          ],
+          "pairs": [
+            {
+              "n": 1,
+              "baseline_seconds": 0.8073642499512061,
+              "candidate_seconds": 0.399198625003919,
+              "delta_percent": -50.555325551255834,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8100932920351624,
+              "candidate_seconds": 0.4112346660112962,
+              "delta_percent": -49.23613489278882,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            },
+            {
+              "n": 1,
+              "baseline_seconds": 0.8034303330350667,
+              "candidate_seconds": 0.39761112502310425,
+              "delta_percent": -50.510814855461774,
+              "equal_ids": [],
+              "changed_ids": [
+                "mtp-synthetic_long_ru"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 1,
+            "baseline_seconds": 0.8073642499512061,
+            "candidate_seconds": 0.8201950839720666,
+            "delta_percent": 1.5892249404944492,
+            "equal_ids": [
+              "mtp-synthetic_long_ru"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 3,
+            "sum": 2.4208878750214353,
+            "mean": 0.8069626250071451,
+            "p50": 0.8073642499512061,
+            "p95": 0.8100932920351624,
+            "min": 0.8034303330350667,
+            "max": 0.8100932920351624,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 3,
+            "sum": 1.2080444160383195,
+            "mean": 0.40268147201277316,
+            "p50": 0.399198625003919,
+            "p95": 0.4112346660112962,
+            "min": 0.39761112502310425,
+            "max": 0.4112346660112962,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 3,
+            "sum": 2.420870998990722,
+            "mean": 0.806956999663574,
+            "p50": 0.8073588329134509,
+            "p95": 0.8100876250537112,
+            "min": 0.8034245410235599,
+            "max": 0.8100876250537112,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 3,
+            "sum": 1.2080261240480468,
+            "mean": 0.4026753746826823,
+            "p50": 0.3991923329886049,
+            "p95": 0.4112284160219133,
+            "min": 0.3976053750375286,
+            "max": 0.4112284160219133,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1528382832,
+            "resident": 580370432,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1499088240,
+            "resident": 575815680,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        },
+        "cohort:fresh": {
+          "unique_cases": 8,
+          "ids": [
+            "fresh-en-ocr-boundary",
+            "fresh-en-roles",
+            "fresh-en-time-modal",
+            "fresh-en-units",
+            "fresh-ru-conditional",
+            "fresh-ru-document",
+            "fresh-ru-embedded-instruction",
+            "fresh-ru-ocr-list"
+          ],
+          "pairs": [
+            {
+              "n": 8,
+              "baseline_seconds": 3.798343583010137,
+              "candidate_seconds": 2.5877306669717655,
+              "delta_percent": -31.872127667791883,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8760100440122187,
+              "candidate_seconds": 2.557170710177161,
+              "delta_percent": -34.025694434730426,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            },
+            {
+              "n": 8,
+              "baseline_seconds": 3.8044248750666156,
+              "candidate_seconds": 2.5280000831699,
+              "delta_percent": -33.55105788162962,
+              "equal_ids": [
+                "fresh-en-roles",
+                "fresh-en-units"
+              ],
+              "changed_ids": [
+                "fresh-en-ocr-boundary",
+                "fresh-en-time-modal",
+                "fresh-ru-conditional",
+                "fresh-ru-document",
+                "fresh-ru-embedded-instruction",
+                "fresh-ru-ocr-list"
+              ]
+            }
+          ],
+          "control_drift": {
+            "n": 8,
+            "baseline_seconds": 3.798343583010137,
+            "candidate_seconds": 3.798951875185594,
+            "delta_percent": 0.016014669609609733,
+            "equal_ids": [
+              "fresh-en-ocr-boundary",
+              "fresh-en-roles",
+              "fresh-en-time-modal",
+              "fresh-en-units",
+              "fresh-ru-conditional",
+              "fresh-ru-document",
+              "fresh-ru-embedded-instruction",
+              "fresh-ru-ocr-list"
+            ],
+            "changed_ids": []
+          },
+          "paired_baseline": {
+            "n": 24,
+            "sum": 11.478778502088971,
+            "mean": 0.4782824375870405,
+            "p50": 0.39212966698687524,
+            "p95": 0.8174211250152439,
+            "min": 0.32158295798581094,
+            "max": 0.8225906670559198,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "paired_candidate": {
+            "n": 24,
+            "sum": 7.672901460318826,
+            "mean": 0.3197042275132844,
+            "p50": 0.27576541691087186,
+            "p95": 0.5482559999218211,
+            "min": 0.2194562089862302,
+            "max": 0.5519435000605881,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_baseline": {
+            "n": 24,
+            "sum": 11.478641960886307,
+            "mean": 0.4782767483702628,
+            "p50": 0.3921242080396041,
+            "p95": 0.8174155419692397,
+            "min": 0.3215774999698624,
+            "max": 0.8225852920440957,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "first_completed_batch_candidate": {
+            "n": 24,
+            "sum": 7.672763665905222,
+            "mean": 0.3196984860793843,
+            "p50": 0.2757585420040414,
+            "p95": 0.5482498329365626,
+            "min": 0.2194508749525994,
+            "max": 0.5519373340066522,
+            "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+            "p95_sample_count_at_least_100": false
+          },
+          "baseline_memory": {
+            "footprint": 1530168712,
+            "resident": 582139904,
+            "resident_process_peak": 596426752,
+            "metal_allocated": 1128022016
+          },
+          "candidate_memory": {
+            "footprint": 1500628360,
+            "resident": 577339392,
+            "resident_process_peak": 594182144,
+            "metal_allocated": 1101807616
+          },
+          "precise_scope_speed_claim_allowed": true,
+          "observed_all_three_deltas_at_most_minus_10_percent": true,
+          "semantic_quality": "NOT_ASSESSED"
+        }
+      },
+      "changed": [
+        {
+          "id": "prior-ru-airport",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "ae08752a6af493af965814aa4c6312a7773be628a787840566939d825756ba09"
+          ],
+          "candidate_output_sha256": [
+            "2b3b33b166f97d2e6d7c1177187da42e516174b297326f0674ef3944516d3f5f"
+          ]
+        },
+        {
+          "id": "prior-ru-booking",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "acd3817ffc972b0c549501a1070ac4f93e7ec4b5b067b3f57b89f596ab0afd92"
+          ],
+          "candidate_output_sha256": [
+            "fc0eb3f5d35728975163a608a87fa62b5a486a90e1ac5fe0fdeec8642b163d9b"
+          ]
+        },
+        {
+          "id": "prior-ru-negation",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77"
+          ],
+          "candidate_output_sha256": [
+            "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+          ]
+        },
+        {
+          "id": "prior-ru-bank-alone",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "b7d5707a73110765a4f7d676482da33a1c3008f763fab7857aacc78cdc809134"
+          ],
+          "candidate_output_sha256": [
+            "4723ade886b9ae1679bb51391febff58e7f0ac0941006eeb0027167a83881d49"
+          ]
+        },
+        {
+          "id": "prior-en-airport",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "4d6715f9b9e08239ddd41be0d002d267239046288719a612ae12b6c09d37986a"
+          ],
+          "candidate_output_sha256": [
+            "75c232f1cdb7e29b521e0955fb0a4ac9208488e3ee63ca907e9d7e15b63fa3bf"
+          ]
+        },
+        {
+          "id": "prior-en-booking",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+          ],
+          "candidate_output_sha256": [
+            "84f882829b67a9ee5d19a66f5e0029e46fc77f7bc3c02304fa8b14a70c86f008"
+          ]
+        },
+        {
+          "id": "prior-en-gender-context",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "e952abc69c75817395af5a9271cef2d1ee9b08a59ab21aa16d89ee4e86e2fa6a"
+          ],
+          "candidate_output_sha256": [
+            "96d9899e5efe1122a2fdb433806cbf5ad41f89c63401c5f47ba3c617af88be5d"
+          ]
+        },
+        {
+          "id": "prior-en-paragraph",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "ff5fd6f8bfc990cbf4c1a862bd55e9a928b54e5cfc1c20e82845d127376d5ba6"
+          ],
+          "candidate_output_sha256": [
+            "2586184f30d2e6df780b219b767f7d9467352e087e7d91b9f40af3de284c561c"
+          ]
+        },
+        {
+          "id": "mtp-ru02",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "f9662a59ae43ba775214f02f8838e2b34a98caee9bb091cf8997f9e92f73bdd0"
+          ],
+          "candidate_output_sha256": [
+            "20a9d35a4901c4da00f4dcec85a304eea139298a5cfc753d4499f5beab3c9e69"
+          ]
+        },
+        {
+          "id": "mtp-synthetic_long_ru",
+          "cohort": "known-repetitive-stress",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "ca54e14050a2b96150998d7b1aae5783c7d3653eb45db6a7467f018f3de325e2"
+          ],
+          "candidate_output_sha256": [
+            "bf37b78515f25c33b755a6b60c6862cac38b6daf5677210818318dd0f26c5cd4"
+          ]
+        },
+        {
+          "id": "mtp-travel_ru",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "f78237598eff98a5f011a042c011bb029f2398c8d3aedc7e922ad8bfe23e35ec"
+          ],
+          "candidate_output_sha256": [
+            "ecaa3d53f24bf56d6de3bf6a2f58d7c1df1d2807ff4eeedf25a891109e892342"
+          ]
+        },
+        {
+          "id": "technical-cooling",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "44b95166919e983f83d11ba566d1b73c613ecaf0a10021e76afb58dcb931ee65"
+          ],
+          "candidate_output_sha256": [
+            "d75eb05b6d51ba7ce9d18cc3975a6756eda49ee199b2ce68d4114c18dd47c1de"
+          ]
+        },
+        {
+          "id": "technical-software",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "90c4e45e5e3ce7eb05bf50d4a40e69b8a8e032e54f770c9e24c3fd5291d5e371"
+          ],
+          "candidate_output_sha256": [
+            "12017a60bdb58f335cf2051cb2905d3508af96d3c31379d7b4ca4d051744ff68"
+          ]
+        },
+        {
+          "id": "technical-logistics",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "ff5fb87ea6d2cad9db71a61d9a156861d5c30cf56aeda1e76eb8a5ac1d5cb7c3"
+          ],
+          "candidate_output_sha256": [
+            "702b73a485f1c7295f7a8db435797f6268ba4aab3a00b4c68706be6c1841dec2"
+          ]
+        },
+        {
+          "id": "technical-standby",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "a244bffee43221719874c5dd5bdf727b3ff59a2aafa5310e59c8b87e79ce8727"
+          ],
+          "candidate_output_sha256": [
+            "72530706d0eebd6a297034b543fcfdcce8fcfb7e236c07ee60228f60761f12a8"
+          ]
+        },
+        {
+          "id": "challenge-numbers",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "4639f199c95905372e118f1803564c9890a36663e935d61df2601aafeae3f892"
+          ],
+          "candidate_output_sha256": [
+            "f1d94761580b6e2c16d1f54204aa5160b9534a7bb52de81fa0592e0c431699e7"
+          ]
+        },
+        {
+          "id": "challenge-roles",
+          "cohort": "known",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "d9d31d0ead9cb813b05fd774bde430dfcd47b716cb56baceaaedb35e5ab0ad1d"
+          ],
+          "candidate_output_sha256": [
+            "e371cf4a0044122f4d276202008b74c9eda47d99b6a855a0b52bd93f39a5957f"
+          ]
+        },
+        {
+          "id": "fresh-ru-conditional",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "f65b75b89fd10c33a9d67ebac2573f1615b105cc5807e4b82d007a2da033c8ba"
+          ],
+          "candidate_output_sha256": [
+            "dbdd1cecff6d9438a11933c1d5d50fdeebc253dfe97d86e50b34e7de682e463c"
+          ]
+        },
+        {
+          "id": "fresh-ru-ocr-list",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "0861e35048c822c0f15ddd710402320ec68a0c908818d24d52d3bb1dcd8a5602"
+          ],
+          "candidate_output_sha256": [
+            "0bccedd361e2be4070ec3423bb4f2fb57b2f33fc1ee1d0ae1b5b1073c7d843d6"
+          ]
+        },
+        {
+          "id": "fresh-en-time-modal",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "2adfe5df73933167027f4227ee85ef477885e3aa90f74c580b7ea163f1de0269"
+          ],
+          "candidate_output_sha256": [
+            "e8a0a448f40eec49ee2afcef23f641c156d0ab97fc8f5e992b8d3a83ed9db89c"
+          ]
+        },
+        {
+          "id": "fresh-ru-embedded-instruction",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "e8e0e49accc807b97fb79333f04ec45fac289b279222013bfebc34b556730495"
+          ],
+          "candidate_output_sha256": [
+            "395bbc2f69e9771ec25b4efec5b8671103d3666ba19c940bdf0198f619ca1dfd"
+          ]
+        },
+        {
+          "id": "fresh-ru-document",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "31353260c8d0ebe6a0ce3e097df6f3fec20522370064384d80a9ce707b75cff1"
+          ],
+          "candidate_output_sha256": [
+            "d5023278d3bce727def4baf1dbb1a959ada9ec2c7d4611ed5e5cf5dd8f112889"
+          ]
+        },
+        {
+          "id": "fresh-en-ocr-boundary",
+          "cohort": "fresh",
+          "changed_pairs": [
+            1,
+            2,
+            3
+          ],
+          "baseline_output_sha256": [
+            "e28ed3a78b5936cf2e8c4b65479bfc965a3d6421d76b0d91a12ad6459634cc1c"
+          ],
+          "candidate_output_sha256": [
+            "a7374124c8b5c0e5fcb145a43e290b637deea368b3792c51de8a1afb5e3fd8a9"
+          ]
+        }
+      ],
+      "within_variant_instability": [],
+      "thermal_max": 0,
+      "precise_speed_claim_allowed": true,
+      "quality_decision": "NOT_ASSESSED; exact-output differences and timing do not determine semantic severity or adoption"
+    }
+  ],
+  "limitations": [
+    "Read-only standard-library raw/receipt recomputation, no model/runtime execution.",
+    "No semantic interpretation, blind-review disclosure, profile selection, heldout scheduling or product promotion.",
+    "Current route is a batch1 research generation adapter around the accepted production Engine; inference factor is beam only.",
+    "Full request is tokenize + prepare + complete batch; first completed batch is not first token, app/Voice/TTS latency.",
+    "Pooled latency excludes the separate final control; known/fresh/stress remain separate and exact-output subset cannot replace full ordinary.",
+    "Quantiles use nearest rank; >=100 observations only supports sample count, not quality, thermal, drift or application acceptance.",
+    "Recorded thermal sampling is 0.1s plus endpoints; memory is process footprint/RSS/Metal, overlapping and not whole-app memory.",
+    "Lifecycle includes pre-prepare cancellation and unload/reload; no active-decode cancellation, UI or OS pressure acceptance here.",
+    "Full original saved strings and token IDs remain in source JSONL; this audit reports hashes/locations without judging text."
+  ],
+  "checks_evaluated": 52566,
+  "auditor_sha256": "e2b1713c9f1c14d45c194c00d4ae1ac61fc8e8a2bb9574a3353cf4905319aec8",
+  "evidence_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-prep/bottleneck-evidence.json",
+      "bytes": 14733,
+      "sha256": "5ac5692ee3e332d276aa875b2c30e1caf752404f1749e81ff159170931273b4b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-runtime-freeze-r1/runtime-input-receipt.json",
+      "bytes": 6350480,
+      "sha256": "03621ed8e32b67be5edc578ef962d37664f06401cf2515f89c6967042e4b2b85"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/corpus.json",
+      "bytes": 24915,
+      "sha256": "28bfc79b141d02ca5e698b05794b00b92e0db6cb2b11d221e5b49513651510d3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-01-baseline.jsonl",
+      "bytes": 369973,
+      "sha256": "fa6b8b5dbe9b96a3511cb8fff092df7252edd483cead355539133f13fe0670ce"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-02-candidate.jsonl",
+      "bytes": 368703,
+      "sha256": "2aaa3be151ca33dde5749c2a7bc854033b9033c13cb574832bcdd76ca5c166fb"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-03-candidate.jsonl",
+      "bytes": 368701,
+      "sha256": "42850ed34fda44e7c40a46b5d000268bb9efbaf6fa1ade30919f82099780add1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-04-baseline.jsonl",
+      "bytes": 369993,
+      "sha256": "f1bc62c168c70bcdd82853d4241558101adedd0528085e5a65b81663939f19dd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-05-baseline.jsonl",
+      "bytes": 369992,
+      "sha256": "78b5e04696edd1906282abcdb013c70a1ed21dfd0198d76a0f7fea1af74b9ae4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-06-candidate.jsonl",
+      "bytes": 368678,
+      "sha256": "fa398406a357a787ca4e948e37b678dff13186568ad2b5d88526de07a4015326"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-07-baseline.jsonl",
+      "bytes": 369989,
+      "sha256": "de9f3331a65978a38de5308d5c129813eb075b3c9bc29490ec7d2521d7a12a23"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-cohort-review.json",
+      "bytes": 74034,
+      "sha256": "4ef4303b91c2b4f4dbaf7b71aabc7dc4ede2db8f8e24a5c11e555d290547130b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-receipts/state.json",
+      "bytes": 4723,
+      "sha256": "db4f6aebdb87be997cc91835d10e9edbfc8dff8bf1b4312cf3892daa6d6e0a99"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-schedule.json",
+      "bytes": 26573,
+      "sha256": "d928e77f48b432c887500afa2db6da9c250bcd7da619886185ddf86ea72ca628"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-summary.json",
+      "bytes": 362109,
+      "sha256": "02553cab06471eb491dbf36cb093ca1133328682dd58884488dc558d8d032e35"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-01-baseline.jsonl",
+      "bytes": 369973,
+      "sha256": "03e13b24217ba8ba1e3c6c32673f259784dd52760f192367af649c0fb324a20e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-02-candidate.jsonl",
+      "bytes": 369679,
+      "sha256": "7961d5b36dceb29a46a01c0a9a086980f7901e5ffcd02ad59d6075e9ac91b664"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-03-candidate.jsonl",
+      "bytes": 369686,
+      "sha256": "5337b5df10fea9e56dc25a16c1465aefdd133f8be4cc468337e774009efb410b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-04-baseline.jsonl",
+      "bytes": 369968,
+      "sha256": "07521dadfdd1010a5f8af2501fc11088e0093e2e27df5775fd92e2d097f65944"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-05-baseline.jsonl",
+      "bytes": 369988,
+      "sha256": "5d34850d300793219e36f6b1f8812f6df1f4b370f1b5b27ca57a7b66c1f8cac4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-06-candidate.jsonl",
+      "bytes": 369654,
+      "sha256": "eb5530627ec2bc3e8cb11d45d27971ee7257cc1547d33903712eea103486f715"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-07-baseline.jsonl",
+      "bytes": 369965,
+      "sha256": "76bdaddd1b1da371bf75f5d7c6211f23856acd283288f3d1f279e8f4082dad7c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-cohort-review.json",
+      "bytes": 35001,
+      "sha256": "00f39d882b8a6f16be16379dbf5835599295381e0fc0a99da5101faef0b1d91c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-receipts/state.json",
+      "bytes": 4720,
+      "sha256": "0114740a4fc5b9373e79995ae5aabad47164d7573772f2e5c54ac8fb4ec9ba70"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-schedule.json",
+      "bytes": 26573,
+      "sha256": "c1d5fd3a67dc4dc523930c5a7249e01b888300448a2a3fff78eb8acdfe5db97d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-summary.json",
+      "bytes": 362186,
+      "sha256": "353e21b9dd88138924b82fef7fb1e43d70b8d608aabad36f8657edf29c61756d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/predeclared-plan.json",
+      "bytes": 2987,
+      "sha256": "e82d0fa51ac965f5025d243a2948de3fedb2016a70e51ada253cae537f32328b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/runtime-check-after.json",
+      "bytes": 2537,
+      "sha256": "1988a06df71f78cc24193faeeef41219884db15994a863f0007be4ae2ebe5a49"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/runtime-check-before.json",
+      "bytes": 2538,
+      "sha256": "3c094c9b8be5a5b125aede704c3b7d9b47477e7f5598ed21f0077cdb9246aa2c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/source-pins-after.json",
+      "bytes": 1963,
+      "sha256": "251e4d8f26251a1707b42fe7dde6aceba0831f2b1939109ffe1c5a1d255bd4e3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/source-pins-before.json",
+      "bytes": 1963,
+      "sha256": "251e4d8f26251a1707b42fe7dde6aceba0831f2b1939109ffe1c5a1d255bd4e3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/state.json",
+      "bytes": 10142,
+      "sha256": "4f13207a3d30fcf1c52d35575fc7a3bee91aa21db43452fc6af3b1f1dc750dff"
+    }
+  ]
+}

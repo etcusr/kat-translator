@@ -1,0 +1,45 @@
+{
+  "origin": "Known subset fixed before inference; functionality only",
+  "cases": [
+    {
+      "id": "en-es-negation-time",
+      "source": "en",
+      "target": "es",
+      "text": "Do not cancel the reservation. The train leaves at 18:40, not at 18:14.",
+      "checks": [
+        "Preserve the prohibition on cancellation.",
+        "Preserve 18:40 as departure and reject 18:14."
+      ]
+    },
+    {
+      "id": "es-en-price",
+      "source": "es",
+      "target": "en",
+      "text": "La habitación cuesta 85 euros por noche; el desayuno no está incluido.",
+      "checks": [
+        "Preserve 85 euros per night.",
+        "Breakfast is not included."
+      ]
+    },
+    {
+      "id": "ru-de-pressure",
+      "source": "ru",
+      "target": "de",
+      "text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара.",
+      "checks": [
+        "Do not switch the pump off until the pressure falls below the threshold.",
+        "Threshold is 2.5 bar, not 25 or an upper-bound condition."
+      ]
+    },
+    {
+      "id": "de-ru-date",
+      "source": "de",
+      "target": "ru",
+      "text": "Der Zug fährt am 12. Dezember um 07:35 Uhr ab. Bitte kommen Sie zehn Minuten früher.",
+      "checks": [
+        "Departure is December 12 at 07:35.",
+        "Arrival should be ten minutes earlier."
+      ]
+    }
+  ]
+}

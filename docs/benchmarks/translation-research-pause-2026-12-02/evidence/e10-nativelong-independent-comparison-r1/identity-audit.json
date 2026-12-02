@@ -1,0 +1,23 @@
+{
+  "schema": "kat.translation.review-comparison-identity.v1",
+  "status": "PASS",
+  "review_pins": [
+    {
+      "path": "e10-nativelong-independent-quality-r1/review.json",
+      "bytes": 305344,
+      "sha256": "7d4e306a70ec5423e1253ec803f9d70002ba4f5d9e948006f690761163682103"
+    },
+    {
+      "path": "e10-nativelong-root-masked-quality-r1/review.json",
+      "bytes": 253527,
+      "sha256": "976906c5867daf2ebe7a0b69491a8ba1116a926cf1bce6d81a085434a591e9fb"
+    }
+  ],
+  "matching_source_documents": 7,
+  "matching_full_answer_pins": 14,
+  "matching_criterion_definitions": 104,
+  "same_ratings": 90,
+  "different_ratings": 14,
+  "original_reviews_modified": false,
+  "mapping_private_audit_or_metrics_read": false
+}

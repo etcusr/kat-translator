@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_REQUIRES_NARROW_INPUT_BINDING_FIX",
+  "host_id": "m1-max",
+  "scope": "Independent read-only source review. No helper mode, runtime import, model load, weight hash or inference executed.",
+  "reviewed_helper": {
+    "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+    "bytes": 31571,
+    "sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e"
+  },
+  "source_checks_sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12",
+  "production_worker_sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1",
+  "supported_source_findings": [
+    "Candidate changes only scalar num_beams; reverting that AST expression restores the exact original AST, including ready5.",
+    "Conditional beam3 is limited to EN↔RU; four other scalar routes remain beam5.",
+    "Actual direction prefixes, scalar/list tensors, counts, generation kwargs, EOS and complete token IDs are checked.",
+    "Third observed stopping-criterion call triggers cancellation; empty result, exact same-input recovery, input guard and reload are checked.",
+    "Separate pinned Python processes, before/after verification, exit receipts and raw hashes are required.",
+    "Engine.load runs only on cache misses, so the observer does not repeatedly wrap cache hits."
+  ],
+  "blocking_findings": [
+    {
+      "id": "actual_model_root_not_bound_to_verified_manifest",
+      "source_lines": [
+        143,
+        164,
+        179,
+        189,
+        228,
+        229,
+        275
+      ],
+      "reason": "Actual Engine model root comes from cfg argv, while verify_manifest independently checks declared artifact paths. No explicit relation to actual en-zle/zle-en trees is enforced. cfg/receipts are not pinned in prepared; role assignment assumes slot positions without checking actual --beam values.",
+      "minimal_resolution": "Pin cfg/receipts, validate exact slot/profile settings, bind actual model route files to verified artifact records before Engine init. Preserve original source/preparation as superseded-before-execution."
+    }
+  ],
+  "nonblocking_scope_notes": [
+    {
+      "id": "logical_unload_not_ram_release",
+      "reason": "The generate wrapper closes over an original bound model method, forming a reference cycle. models.clear and a new load prove logical cache removal/reload, not deallocation of old weights before reload. Current performance/memory claims are false; retain this limitation without adding a memory experiment."
+    },
+    {
+      "id": "source_check_not_runtime_pass",
+      "reason": "This review does not prove execution, app/Voice/wire cancellation, actual memory release or device acceptance."
+    }
+  ],
+  "coordination": {
+    "root_confirmed_binding_gap": true,
+    "r1_preparation_only_no_engine_or_inference": true,
+    "author_preparing_narrow_successor": true
+  }
+}

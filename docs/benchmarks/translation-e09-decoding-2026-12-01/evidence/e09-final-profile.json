@@ -1,0 +1,15 @@
+{
+  "frozen": true,
+  "created": "2026-12-02T00:22:38.371459-08:00",
+  "selected_beam": 3,
+  "runtime_label": "e05-current-pytorch-mps-fp16-residency2-batch1",
+  "runtime_artifact_sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1",
+  "runtime_input_receipt_sha256": "03621ed8e32b67be5edc578ef962d37664f06401cf2515f89c6967042e4b2b85",
+  "model_manifest_sha256": "34e291851d78c049c0bdff3debb1e42a0ff50b3da8fb39fae75b1b9d139f4b4c",
+  "quality_freeze_sha256": "e3563463200403d59bb7d0ee5b57fd081fc811d6d10573f0347c30f253e230f1",
+  "working_corpus_sha256": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8",
+  "decision_review": "<REPO>/.build/translation-continuation-2026-12-01/e09-working-decision.json",
+  "decision_review_sha256": "dd8c97e3db2e0c07f92f8691e8169f7276c187d6bfa1aa7196a7d4dc3d077f80",
+  "one_fixed_confirmation_only": true,
+  "heldout20_opened": false
+}

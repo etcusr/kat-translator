@@ -1,0 +1,15 @@
+Kat Index: MLX MTP2; native kernels active
+{"run": "e10-new-en-ocr-exhibit-r1", "fragments": 7, "seconds": 14.015260416897945}
+{"run": "cooling-r1", "fragments": 4, "seconds": 8.795537916943431}
+{"run": "support_dialogue-r1", "fragments": 4, "seconds": 9.81632337498013}
+{"run": "e10-new-ru-ocr-courier-r1", "fragments": 7, "seconds": 13.82017399999313}
+{"run": "e10-new-ru-commissioning-r1", "fragments": 9, "seconds": 23.744453999912366}
+{"run": "e10-new-en-archive-r1", "fragments": 9, "seconds": 34.818447791971266}
+{"run": "logistics-r1", "fragments": 4, "seconds": 9.514031082973816}
+{"run": "support_dialogue-r2", "fragments": 4, "seconds": 9.915108042070642}
+{"run": "e10-new-ru-ocr-courier-r2", "fragments": 7, "seconds": 14.332987875095569}
+{"run": "e10-new-en-archive-r2", "fragments": 9, "seconds": 34.73446520906873}
+{"run": "logistics-r2", "fragments": 4, "seconds": 9.480777041986585}
+{"run": "e10-new-ru-commissioning-r2", "fragments": 9, "seconds": 23.669235292007215}
+{"run": "cooling-r2", "fragments": 4, "seconds": 9.119622415979393}
+{"run": "e10-new-en-ocr-exhibit-r2", "fragments": 7, "seconds": 15.299528665957041}

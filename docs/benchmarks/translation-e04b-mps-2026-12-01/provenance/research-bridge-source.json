@@ -1,0 +1,9 @@
+{
+  "base_source_sha256": "eac4fd80974d89f5be9cb62ad0e83a5538f2a9da86ba1ea483bbae307925ec9e",
+  "generated": {
+    "CMakeLists.txt": "e07be9d1c9101d7306ccd229839dbb48199e0cab9a48841705e0b8563d379f90",
+    "OpusRuntime.h": "d1a63c291495539fc22d4f387b6ee72ba2baedbe5b6387428b7eae2249ebc6a3",
+    "exports.txt": "d5f49b347f494e03d1d8c5c5995e946da78962bfd9ee52a80207a3bf05061537",
+    "OpusRuntime.cpp": "384c6a9b3a5808096fdc5f408cabb4dfc64ce0539e4ab6f8d1488364409d652f"
+  }
+}

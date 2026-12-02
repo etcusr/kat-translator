@@ -1,0 +1,176 @@
+{
+  "mode": "series",
+  "cases": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "source": "en",
+      "target": "ru",
+      "glossary": [],
+      "text": "Please keep the blue folder. Do not send it with the parcel."
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "source": "en",
+      "target": "ru",
+      "glossary": [],
+      "text": "The technician checked the valve at 09:35. If the pressure falls below 2.5 bar, stop the pump and record the time. Do not restart it until the supervisor confirms that both sensors are working."
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "source": "ru",
+      "target": "en",
+      "glossary": [],
+      "text": "Не отменяйте встречу: инженер прибудет в 18:40, а не в 18:14. Если второй датчик не отвечает, сохраните журнал и проверьте кабель. Новый отчёт отправьте только после проверки."
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "source": "ru",
+      "target": "en",
+      "text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "glossary": [
+        {
+          "source": "насос",
+          "target": "pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ]
+    }
+  ],
+  "fresh_state_cases": [
+    {
+      "id": "cache-new-en-ru-other-source",
+      "source": "en",
+      "target": "ru",
+      "glossary": [],
+      "text": "The green notebook stays on the shelf. Bring only the empty box tomorrow morning."
+    },
+    {
+      "id": "cache-new-ru-en-other-source",
+      "source": "ru",
+      "target": "en",
+      "glossary": [],
+      "text": "Поставьте зелёную коробку у двери. Не переносите её на склад до прихода инженера."
+    },
+    {
+      "id": "cache-new-ru-en-changed-terms",
+      "source": "ru",
+      "target": "en",
+      "text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "glossary": [
+        {
+          "source": "насос",
+          "target": "circulation pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure reading",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache-new-ru-en-unmatched-terms",
+      "source": "ru",
+      "target": "en",
+      "text": "Зелёная коробка останется на столе до утра.",
+      "glossary": [
+        {
+          "source": "насос",
+          "target": "pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ]
+    }
+  ],
+  "profile_pins": {
+    "summary.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-prefix-profile-r2/summary.json",
+      "bytes": 9682,
+      "sha256": "29c80c31f6aa49aaf78cdb4c75faaf80e7b44d7e7427bef5c5576abe0d61798b"
+    },
+    "tokenized-inputs.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-prefix-profile-r2/tokenized-inputs.json",
+      "bytes": 10336,
+      "sha256": "2d897b2b720e14a9b80785a0e21035de43b94599b83518d60c018f1d0775668e"
+    },
+    "results.jsonl": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-prefix-profile-r2/results.jsonl",
+      "bytes": 143114,
+      "sha256": "a82cadb8f8b787c564ec080062c22d4921c61f010097c7c69a673a24478ab1a9"
+    },
+    "predeclared-plan.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-prefix-profile-r2/predeclared-plan.json",
+      "bytes": 4913,
+      "sha256": "4d64f06e1a15ad17af6513fbc0dc9b363406a632fa67e45b05f03e90d5c405eb"
+    }
+  },
+  "variants": {
+    "A": "actual accepted shipping Engine",
+    "B": "cold segmented capture",
+    "C": "actual warm full-state restore"
+  },
+  "max_entries": 4,
+  "max_array_bytes": 268435456,
+  "helper": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/mlx_prefix_cache.py",
+    "bytes": 55051,
+    "sha256": "24ba94003ea0888058ee32c69c73560d9dcfabd3d7d7312c478bcb5920d83190"
+  },
+  "profile_helper_sha256": "6050aafedc2ba557770c52e79ce44c380cb4181683b244019e75813a401c26cf",
+  "profile_gate": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "status": "defer_cache_for_this_fixture_prefix_budget_below_threshold",
+      "all_three_shares_below_threshold": true,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    }
+  ],
+  "drift_threshold": 0.05,
+  "all_serving_costs_in_latency": true,
+  "comparison_clock": "outer A/C call wall including return-frame cleanup; original inner timing also retained",
+  "functional_fingerprints_excluded_from_timed_series": true
+}

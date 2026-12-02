@@ -1,0 +1,143 @@
+{
+  "baseline": {
+    "receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/build-receipt.json",
+      "bytes": 19993,
+      "sha256": "3a1cecdd50098f7deb40ef85cb85388a8c8d10603125f82f33d64b0f8cbe411b"
+    },
+    "artifacts": {
+      "libTranslationRuntime-mtp.dylib": {
+        "sha256": "b2c591af70fa70859e9f4215b892b7f789b32c87739d0969c8c5517342f8a5bb",
+        "bytes": 15086320
+      },
+      "libTranslationRuntime-nomtp.dylib": {
+        "sha256": "9c40bafb67a14f1d9d3f0e6d8bbcf55623c0c3234ccf8f90f30c34cb141a38ae",
+        "bytes": 15083008
+      },
+      "libTranslationRuntime-mtp-trace.dylib": {
+        "sha256": "748620edfc96588aff2c90a7b9f6fad85c31b6725f20f1a5e63c496740afe038",
+        "bytes": 15103608
+      },
+      "libTranslationRuntime-nomtp-trace.dylib": {
+        "sha256": "dac0d67058ce18f14b2a0a18985d32e2b66acda2b0d9edeef40f80284c74153d",
+        "bytes": 15083784
+      }
+    },
+    "inputs": {
+      "TranslationRuntime.cpp": {
+        "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+        "bytes": 11838
+      },
+      "TranslationRuntime.h": {
+        "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+        "bytes": 1368
+      },
+      "IndexMTP.cpp": {
+        "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+        "bytes": 7100
+      },
+      "IndexMTP.h": {
+        "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+        "bytes": 673
+      },
+      "exports.txt": {
+        "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+        "bytes": 118
+      }
+    },
+    "revision": "d81235049384534c167caea52b85a694f6103d14",
+    "trace_protocol": 2,
+    "upstream_executable": null
+  },
+  "candidate": {
+    "receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/candidate-wrapper-refresh/build-receipt.json",
+      "bytes": 20256,
+      "sha256": "bdaa80b9c597f1d00454fedff4540a6feb3c35ba30a60803ff4e02f26be83408"
+    },
+    "artifacts": {
+      "libTranslationRuntime-mtp.dylib": {
+        "sha256": "e152d73961be30a826326253d5c9072a750db5b3ae9e980c3f0fba3e2ead6af8",
+        "bytes": 17241520
+      },
+      "libTranslationRuntime-nomtp.dylib": {
+        "sha256": "c586e88a19d9c29179add6d40102ad5bf2ad8a167672cf6f10207e109304f34f",
+        "bytes": 17221920
+      },
+      "libTranslationRuntime-mtp-trace.dylib": {
+        "sha256": "a7d7ef958711a2f8bd08468dadbfaa7516caa5425fbf152ec5c7a49150e2a270",
+        "bytes": 17242280
+      },
+      "libTranslationRuntime-nomtp-trace.dylib": {
+        "sha256": "1a4c5029ef7ea6dc662e08e348b0065101f2fce7443fb39cadfe06870664fbbe",
+        "bytes": 17222712
+      }
+    },
+    "inputs": {
+      "TranslationRuntime.cpp": {
+        "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+        "bytes": 11838
+      },
+      "TranslationRuntime.h": {
+        "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+        "bytes": 1368
+      },
+      "IndexMTP.cpp": {
+        "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+        "bytes": 7100
+      },
+      "IndexMTP.h": {
+        "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+        "bytes": 673
+      },
+      "exports.txt": {
+        "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+        "bytes": 118
+      }
+    },
+    "revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "trace_protocol": 2,
+    "upstream_executable": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/bin/test-llama-context",
+      "sha256": "4143d77c5cbf95d12c37585c50f3e3e44bef17ec02c6813d469f3db7311d3d0d",
+      "bytes": 17395840
+    }
+  },
+  "toolchains": {
+    "baseline": {
+      "tree": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/llama-cmake",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "architecture": "arm64",
+      "deployment": "14.0",
+      "compiler": "AppleClang 21.0.0.21000401",
+      "banner_commit": "d812350",
+      "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+      "configuration": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GGML_METAL": "ON",
+        "GGML_BLAS": "ON",
+        "GGML_OPENMP": "OFF",
+        "GGML_NATIVE": "OFF",
+        "GGML_METAL_EMBED_LIBRARY": "ON"
+      }
+    },
+    "candidate": {
+      "tree": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "architecture": "arm64",
+      "deployment": "14.0",
+      "compiler": "AppleClang 21.0.0.21000401",
+      "banner_commit": "7539b10",
+      "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+      "configuration": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GGML_METAL": "ON",
+        "GGML_BLAS": "ON",
+        "GGML_OPENMP": "OFF",
+        "GGML_NATIVE": "OFF",
+        "GGML_METAL_EMBED_LIBRARY": "ON"
+      }
+    }
+  },
+  "toolchain_matched": true
+}

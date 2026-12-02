@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "verified_unix": 1796169259.3890839,
+  "hardware": "Apple M1 Max 64 GiB",
+  "os": "macOS 27.2.1",
+  "xcode": "27.2",
+  "current_cpu_tests": [
+    {
+      "test": "test_index_runtime_profiles.py",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/validation",
+        "-p",
+        "test_index_runtime_profiles.py"
+      ],
+      "exit_code": 0,
+      "log": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.484s\n\nOK\n",
+      "log_sha256": "4b5ba18a18e827e83d22ba8bd4d00a755c78610339841f58b13c71a30d33c926"
+    },
+    {
+      "test": "test_mac_runtime_pins.py",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/validation",
+        "-p",
+        "test_mac_runtime_pins.py"
+      ],
+      "exit_code": 0,
+      "log": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+      "log_sha256": "edb4e2159c923ea45a32656078835cdf531c3d7b414c670dd786978875cb0678"
+    },
+    {
+      "test": "test_mac_app_acceptance.py",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/validation",
+        "-p",
+        "test_mac_app_acceptance.py"
+      ],
+      "exit_code": 0,
+      "log": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.024s\n\nOK\n",
+      "log_sha256": "b2300d1aafe0595c9c54a615ef485e8d42fbb732d33a076b213da446a6aafe8f"
+    },
+    {
+      "test": "test_docs_app_parity.py",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/validation",
+        "-p",
+        "test_docs_app_parity.py"
+      ],
+      "exit_code": 0,
+      "log": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.023s\n\nOK\n",
+      "log_sha256": "db1ad4e64dae7c3f378521f0f10d6a00e3be172a91f4ddecdad706c3064aa004"
+    }
+  ],
+  "current_profiles": [
+    {
+      "profile": "modern",
+      "directory": "Dependencies/build/index-mlx",
+      "inventory_sha256": "b898fbe348f151576f9f34dec594921023bc093df5ce01f1bd780fb107f9e8b0",
+      "files": 6574,
+      "status": "verified"
+    },
+    {
+      "profile": "compatible_base",
+      "directory": "Dependencies/build/index-mlx-base-0.32.2",
+      "inventory_sha256": "8301ecd4554047cdd837e7ba6706cb6b2d1a8809c38616ae79f5ad96c53d5059",
+      "files": 6587,
+      "status": "verified"
+    },
+    {
+      "profile": "macos15",
+      "directory": "Dependencies/build/index-mlx-macos15",
+      "inventory_sha256": "203847d729fc7c34e03ca0f4a932a4cda7e828100e1c9866187d54b0fc6a87a0",
+      "files": 6561,
+      "status": "verified"
+    }
+  ],
+  "protected_preexisting_changes": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": {
+      "sha256": "ea5cb2a494aacdf22d4c8461e27c95a1bdc1b3a4bd3b8fef398d2e8cb3183ed9",
+      "preserved": true
+    },
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": {
+      "sha256": "dfa96875752a149e57a2f542349273fd5ff5f454b098826d9ee7bf06fc9d1a5a",
+      "preserved": true
+    },
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": {
+      "sha256": "6e811a4b2b5cd16a0acc3170e0bb1c169b04d957a7b7df5b772134a23e149f72",
+      "preserved": true
+    },
+    "docs/licensing/2026-10-14/piper-provenance.csv": {
+      "sha256": "14a152e7e265711d181bd18d3874d54c604b25052c1abb0b2395906b214cc341",
+      "preserved": true
+    }
+  },
+  "archived_optimized_profile_test_result": {
+    "tests": 16,
+    "failed": 0,
+    "mode": "python -O",
+    "note": "Earlier recorded production-profile validation in this task; not an additional distinct test set."
+  },
+  "source_evidence": [
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/runtime-promotion/promotion-state.json",
+      "bytes": 6920,
+      "sha256": "f7bc7601c60b308746a369015aacb3559890083c5c1d7b45223ad71633f8f0b6"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/runtime-promotion/compatible-generation.json",
+      "bytes": 2703,
+      "sha256": "cc5a2a6b882730b05c9ce14604114056c05b615dba65785090e2f2baf8770d29"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/runtime-promotion/macos15-derived-pin.json",
+      "bytes": 1067643,
+      "sha256": "73ac34dae739e50f8eae0d69bdf95836b11b88754e5802422f7fff2ff6c0c606"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/native-compatible/result.json",
+      "bytes": 6688,
+      "sha256": "fd2fa8a1dbacb7d7ff26940a1ea52338baeac88e3879316e7bed8a5458edafb2"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/native-compatible/state.json",
+      "bytes": 5385,
+      "sha256": "568364f9a0169e32747983bee4a5c34b68b1e7edf48aaf6bf47dc1b70bedeaaf"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/ios-build-state.json",
+      "bytes": 739,
+      "sha256": "07aec05639c284aabb490c7eee3e5c991b032ccd4adedab321b4b0bddf46e02f"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/ios-simulator-build-state.json",
+      "bytes": 759,
+      "sha256": "7f61d05d7024c8a870d22ae7cba94ee2753987eb81a9c301749ea860a79cbedb"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/ios-simulator-arm64-build-state.json",
+      "bytes": 808,
+      "sha256": "8ce40a3cc4e93cad99fb236e5ce31923e19af477d930d9916b8bc5b2e9b72ead"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/ios-verification.json",
+      "bytes": 1223,
+      "sha256": "609ab63fb2dba73f45eb6b3f27d6fad08f4165a15971e200642fbf04a932d420"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/acceptance-result.json",
+      "bytes": 2595,
+      "sha256": "224105d1480c2279c9e6eaaa63647f6b1edaac7df870b361723d82b72a2e97a9"
+    },
+    {
+      "path": ".build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/protocol-followup.json",
+      "bytes": 961,
+      "sha256": "3f0fdeeeab0a093f6fdaabb15b78ecf9ea285036cb7371d8f707d189e5983225"
+    }
+  ],
+  "published_artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 20522,
+      "sha256": "da7351ec5880b36af4f57743f80e573a5db2d7f7c3a27b9c8cf1db6a34314a5c"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 9552,
+      "sha256": "3ae18d560f6ad4baf72b8ce2ee4f57002fbc997300df4be5513eb3a56e53fd70"
+    },
+    {
+      "path": "compatible-native.json",
+      "bytes": 7088,
+      "sha256": "c45c595570813af1a071af4003cbed05120c2ce4900b59dc9416a50a859a23b5"
+    },
+    {
+      "path": "ios-simulator-launch.png",
+      "bytes": 131551,
+      "sha256": "76f5f6dfce9614590320319df9253d1f1bc96fdfc0ec5f1a82e7460e522d30c9"
+    },
+    {
+      "path": "ios-simulator-settled.png",
+      "bytes": 193601,
+      "sha256": "cf5c2d9e342d3e686d1cf809e1c69eb09a12418c26ea5bd2a2a797e1f9f7004b"
+    },
+    {
+      "path": "ios-verification.json",
+      "bytes": 1223,
+      "sha256": "609ab63fb2dba73f45eb6b3f27d6fad08f4165a15971e200642fbf04a932d420"
+    },
+    {
+      "path": "mac-acceptance.json",
+      "bytes": 8133,
+      "sha256": "605ceb1ec5c6dfa3f68024281963bf550643bc07b60103b2eebb4c1c638184a9"
+    }
+  ],
+  "scope_limits": [
+    "Modern app acceptance uses isolated ad-hoc fixture; no installed or Store update.",
+    "Compatible native check ran on macOS27.2.1, not macOS15.",
+    "iOS arm64 Simulator build/ordinary startup only; no physical inference.",
+    "Production signing was not completed in this CLI context."
+  ]
+}

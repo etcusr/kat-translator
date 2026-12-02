@@ -1,0 +1,121 @@
+{
+  "schema": "kat-e07-review-freeze-v1",
+  "frozen_at": "2026-12-02T06:06:20.222263+00:00",
+  "host_id": "m1-max",
+  "scope": "Independent stdlib raw-evidence recomputation and non-blinded content review; no inference, builds, model loads or large input hashes",
+  "audit_result": "PASS",
+  "review_files_frozen": true,
+  "assembly_helper_may_be_excluded_from_evidence_export": true,
+  "checked_small_source_receipts": 23,
+  "source_experiment_untouched": true,
+  "files": [
+    {
+      "path": "README.final.md",
+      "bytes": 11816,
+      "sha256": "08108290074be74ab6efc89618343532126d623001dd2c6ae5bc15b845787ab1",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "README.final.ru.md",
+      "bytes": 20333,
+      "sha256": "962f20e5a144e309e496c4112f022310ec2a24f497787ea28bfdd7f82b0b40f8",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "assemble_reviews.py",
+      "bytes": 13311,
+      "sha256": "894f200a5654c6eace389dc55dbeba2386b48cd2e1de385fbc8cc30ab122725c",
+      "role": "assembly_helper_not_experiment_input"
+    },
+    {
+      "path": "audit_profiles.py",
+      "bytes": 17212,
+      "sha256": "80aacde21acbd307dcb9ee5a51b821d38775c93dbe87a9f31cc5bc24a0db4a63",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "audit_timing.py",
+      "bytes": 14352,
+      "sha256": "bb83f9e1db135fce000d3e038fb5b14cf8995ec4e7e3edcfab94cb38e58cefc0",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-baseline-mtp-trace.json",
+      "bytes": 157501,
+      "sha256": "7373dac44182ae2a59b14a233e531e1eb2bdb8c3da4de1cc4f09deb9233ef59d",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-baseline-mtp.json",
+      "bytes": 64189,
+      "sha256": "f7871365b03f73a1e060704aead0aa27b3cd89c3682c9c356ad2492edc13311c",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-baseline-nomtp-trace.json",
+      "bytes": 157515,
+      "sha256": "a34651b38a0a00b7a2b008a8901ef9287c5cdd4c5f9bf390b46dcda80baeec4d",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-baseline-nomtp.json",
+      "bytes": 64197,
+      "sha256": "cc03e2ca96b6b3958d5717aa4a51292884894cac7374c96abfcd2e7342689fdc",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-candidate-mtp-trace.json",
+      "bytes": 157517,
+      "sha256": "2866e93340ce7e874c173bc7b7981a8286fe3c1391ddfe016427289488a2d744",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-candidate-mtp.json",
+      "bytes": 64208,
+      "sha256": "549152d652b52fabd0a4b5f9b5e9fe2492408a786ca0e4068b6d5d1065a91ebf",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-candidate-nomtp-trace.json",
+      "bytes": 157561,
+      "sha256": "9722b8ab6e71663b23f5f5196ab8b78c6c35e50600de056930743693fc6d3833",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "profile-candidate-nomtp.json",
+      "bytes": 64235,
+      "sha256": "f1f791b38943fb225a0557d9f905fca8c6f1bdc58d11efa0ac22c817c5c53091",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "semantic-review.json",
+      "bytes": 19770,
+      "sha256": "ae9b35e6251a8d4ea366344e62e387f86e2ff337588000bf4688bfbc7601bf1f",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "state-trace-review.json",
+      "bytes": 12633,
+      "sha256": "0b28f3a173fc32eac2353371865ab668ed95a03ba898d323d0d2f3b8ba728cd2",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "summary-after-07-profiles.json",
+      "bytes": 75286,
+      "sha256": "78f0d4562954925edc5ba08d2659f996892d8991065efd02f8938f7343d1b455",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "summary-after-08-profiles.json",
+      "bytes": 89087,
+      "sha256": "56c2f742d117d97dbaea779302afe94bba86d6214a8f3517765e252f6ab30891",
+      "role": "frozen_review_artifact"
+    },
+    {
+      "path": "timing-independent.json",
+      "bytes": 161690,
+      "sha256": "a9489c718e0a194251125d2126d2193603b5f7a3ff18bf9109db0c246e226b1b",
+      "role": "frozen_review_artifact"
+    }
+  ]
+}

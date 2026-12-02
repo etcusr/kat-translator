@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "PACKETS_AND_DECLARED_ANALYSIS_COMPLETED",
+  "created_utc": "2026-12-02T10:31:22.209736+00:00",
+  "host_id": "m1-max",
+  "preparer_is_not_a_blinded_semantic_reviewer": true,
+  "source_freeze": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/source-manifest.json",
+    "bytes": 1429,
+    "sha256": "6cc8eada0a17104eb6125417e4ce689e87eda5d4f227eb0368a145cdd460e4bf"
+  },
+  "source_peer_review": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-source-review-r1/review.json",
+    "bytes": 3635,
+    "sha256": "b9436850ba70da60cd6cfa38a6b8286cc3718018a3a4051f872123ab04fcabeb"
+  },
+  "packet_manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blind-r1/packet-manifest.json",
+    "bytes": 1439,
+    "sha256": "e02d93441591226222791a7c6498da410e77d414536048ca5a0d68944dea7ad9"
+  },
+  "coverage": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-blind-r1/coverage.json",
+    "bytes": 953,
+    "sha256": "79d5aa22e9927d982cf028b2322cb035603d0da00f99b0274eb5b9e817e922af"
+  },
+  "measured_occurrences": 492,
+  "warm_occurrences": 32,
+  "case_counts": {
+    "known29": 29,
+    "fresh8": 8,
+    "stress1": 1,
+    "supplemental_warm": 2
+  },
+  "distinct_answers": {
+    "known29": 95,
+    "fresh8": 32,
+    "stress1": 5,
+    "supplemental_warm": 3
+  },
+  "technical_native_smoke": {
+    "checks": 55,
+    "parity_pairs": 8,
+    "two_engine_check": true,
+    "scope": "Technical only, no smoke semantic cohort"
+  },
+  "analysis_outputs_sealed_until_semantic_reviews_freeze": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-summary.json",
+      "bytes": 355232,
+      "sha256": "c2a95c90fd31c2ea935a890d06731b9b209e32b71f92f648a06fb79631dc0f23"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-summary.json",
+      "bytes": 358495,
+      "sha256": "c72cc3811ca848c829c2bbb79286c76145bd1734ef365b70996e2108f4ad0224"
+    }
+  ],
+  "no_model_runtime_build_execution": true,
+  "original_raw_not_modified": true,
+  "quality_or_speed_decision_made": false,
+  "public_disclosure": "Only packet hashes, aggregate coverage and structural/technical status; no answer-profile mapping, private key or numerical timing values."
+}

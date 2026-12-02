@@ -1,0 +1,38 @@
+{
+  "created": "2026-12-02T16:17:35.420782+00:00",
+  "status": "FINAL100_DISCLOSED_AFTER_BOTH_REVIEWS",
+  "files": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/analysis-execution-provenance.json",
+      "bytes": 736,
+      "sha256": "004e01fbc5ac91f85c34cd2927ad40babaf1097e4e4880f393f3bc24570a922f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/cohort-summary.json",
+      "bytes": 15643,
+      "sha256": "a98a8a828e9725109d9b94d716cc502978bdbbd5c8ceaaebe731955ca991ea3f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/confirmed-errors.json",
+      "bytes": 471,
+      "sha256": "f2d3edbf33e2a7bb81a4d908659ebdd8c9a17d3bcf2a021ea7976f421ff5b273"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/joined-review.json",
+      "bytes": 872825,
+      "sha256": "864c9c3b534864ad8db3b508750b51b7a30cc82753378c9daf00858ee3cc0cc5"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/metrics-from-existing-analysis.json",
+      "bytes": 31196,
+      "sha256": "2151b9ac6428f147aa3b7c61c712af803d078c233129251ccff17ac96daba291"
+    }
+  ],
+  "join_helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/resume-2026-12-02-r1/disclose_final100.py",
+    "bytes": 11109,
+    "sha256": "c49ddbabb220b22abb7dbe1c472b28837b08950d0a0c2809e65460b7ebaf58c8"
+  },
+  "new20_first_reviewed_after_final_admission": true,
+  "no_product_admission_in_this_join": true
+}

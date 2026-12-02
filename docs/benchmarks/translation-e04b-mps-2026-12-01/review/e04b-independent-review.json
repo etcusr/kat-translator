@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-01T19:07:10.786963-08:00",
+  "host_id": "m1-max",
+  "scope": "Independent model-assisted read-only verification of completed E04b evidence and decision",
+  "blinding": "Not a new blind review. The supplied decision/reviews were read; the packet declares that the first three FP16 cases had already been reviewed and unmasked. The model/run mapping was then read explicitly to verify attribution.",
+  "decision": "retain current PyTorch MPS for Big and CT2 CPU 4.6.0 for directions",
+  "publication_blockers": [],
+  "evidence_verification": {
+    "completed_series_processes": 54,
+    "measured_requests": 882,
+    "all_measured_successful_nonempty_nominal_thermal": true,
+    "raw_receipt_summary_hash_mismatches": 0,
+    "paired_order_or_delta_mismatches": 0,
+    "source_pin_occurrences_verified": 11,
+    "source_pin_mismatches": 0,
+    "weights_rehashed_by_this_review": false,
+    "known_big_ordinary_per_block": 29,
+    "stress_excluded_from_all_big_ordinary_sums": true,
+    "changed_packet_exactly_matches_raw_unique_outputs": true,
+    "known_big_changed_ordinary_cases": 8,
+    "changed_stress_cases": 1,
+    "within_variant_repeated_outputs_stable": true
+  },
+  "quality": {
+    "condition_reversal": {
+      "case": "technical-standby",
+      "source": "не отвечает на пользовательские запросы, пока основной сервер исправен",
+      "correct_relation": "does not respond while the main server is functional",
+      "candidate_relation": "does not respond ... until the main server is functional",
+      "packet_answer": "C",
+      "profile": "CT2 4.9.1 MPS float16",
+      "severity": "major",
+      "confidence": "high",
+      "reason": "The source suppresses standby responses during normal primary operation. Until instead suppresses them until the primary becomes functional, reversing the operative condition.",
+      "scope": "Known whole-input translation; shared omissions remain; this is not an application segmentation test."
+    },
+    "airport_counter_rack": {
+      "severity": "minor",
+      "confidence": "high",
+      "decision_material": false,
+      "reason": "Rack replaces airport counter; conservative minor classification is acceptable for this local terminology error."
+    },
+    "stress": {
+      "severity": "major_shared_omission",
+      "reason": "Seven/eight repetitions of a single sentence do not preserve twelve four-sentence source blocks. No complete-block score may be inferred."
+    },
+    "other_changed_outputs": "The supplied review correctly separates equivalent wording, shared gender agreement error and common technical mistranslations/omissions. No materially decision-changing disagreement found."
+  },
+  "series": {
+    "e04b-mps/e04b-big-fp16-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 210,
+      "warmup_and_conditioning_count": 224,
+      "paired_delta_percent": [
+        -68.30086241662707,
+        -68.07155498365117,
+        -68.5492553968216
+      ],
+      "drift_percent": -0.0576744884927094
+    },
+    "e04b-mps/e04b-big-int8-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 210,
+      "warmup_and_conditioning_count": 224,
+      "paired_delta_percent": [
+        21.138870380506724,
+        15.924137588748465,
+        18.332975319358845
+      ],
+      "drift_percent": 1.7166433442313167
+    },
+    "e04b-mps/e04b-big-pytorch-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 210,
+      "warmup_and_conditioning_count": 224,
+      "paired_delta_percent": [
+        44.82839711721303,
+        33.164800129736925,
+        37.041119875631566
+      ],
+      "drift_percent": 0.1976095470565209
+    },
+    "e04b-mps/e04b-big-smoke-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 2,
+      "measured": 16,
+      "warmup_and_conditioning_count": 20,
+      "paired_delta_percent": [
+        -66.4363926855411
+      ],
+      "drift_percent": null
+    },
+    "e04b-mps/e04b-direction-existing-mps-smoke-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 1,
+      "measured": 4,
+      "warmup_and_conditioning_count": 8,
+      "paired_delta_percent": [],
+      "drift_percent": null
+    },
+    "e04b-mps/e04b-directions-fp16-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 56,
+      "warmup_and_conditioning_count": 84,
+      "paired_delta_percent": [
+        -63.905424839610035,
+        -65.44260553107301,
+        -63.793665319471025
+      ],
+      "drift_percent": 0.12687760416405514
+    },
+    "e04b-mps/e04b-directions-int8-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 56,
+      "warmup_and_conditioning_count": 84,
+      "paired_delta_percent": [
+        20.557039374093478,
+        30.18965011795627,
+        29.58905357570756
+      ],
+      "drift_percent": -0.12261965777317085
+    },
+    "e04b-shipping-directions/e04b-shipping-directions-same-version-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 56,
+      "warmup_and_conditioning_count": 84,
+      "paired_delta_percent": [
+        99.43964747585603,
+        125.75589327057055,
+        114.59598638683484
+      ],
+      "drift_percent": -0.7611480552174421
+    },
+    "e04b-shipping-directions/e04b-shipping-directions-selected-cpu-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 7,
+      "measured": 56,
+      "warmup_and_conditioning_count": 84,
+      "paired_delta_percent": [
+        106.00439261037585,
+        104.5185506059203,
+        119.16103824812585
+      ],
+      "drift_percent": -0.17737576191927396
+    },
+    "e04b-shipping-directions/e04b-shipping-directions-smoke-summary.json": {
+      "status": "verified_completed_series",
+      "runs": 2,
+      "measured": 8,
+      "warmup_and_conditioning_count": 16,
+      "paired_delta_percent": [
+        109.61547701777849
+      ],
+      "drift_percent": null
+    }
+  },
+  "caveats": [
+    "Same serialized FP16 weights do not mean identical arithmetic: CPU effective float32 versus MPS effective float16; this is backend plus execution-precision comparison.",
+    "The selected PyTorch MPS route retains two directions; the tested CT2 MPS route retains one. Their request timings include preparation/loading, so this is a ready-configuration comparison, not isolated kernel speed.",
+    "New directional FP16 packages use pinned originals but shipping INT8 historical original revisions were unknown; that initial product comparison can change original weights. The later shipping series removes that artifact ambiguity.",
+    "Shipping MPS executes float16 expanded from saved int8_float16 data. It does not restore the precision of original FP16 weights.",
+    "One per-direction warmup and a full conditioning pass are retained but excluded from timing; smoke-only summaries do not establish drift-controlled effects.",
+    "All comparisons remain whole-input native/worker harness observations, separate from application sentence segmentation, Voice/TTFA, energy, full-app memory and physical-device acceptance.",
+    "No additional Big shipping-INT8-MPS series was run: its admission condition was recorded false."
+  ],
+  "evidence_sha256": {
+    "e04b-mps/e04b-big-fp16-summary.json": "40d4161e189336c5c545295d7911f9800b13bb0ecb5e04531a442c2dab7a7934",
+    "e04b-mps/e04b-big-int8-summary.json": "5f7f290e37c188a308e114691f264185e157351d29bc52e324c4344ca5fa30c3",
+    "e04b-mps/e04b-big-pytorch-summary.json": "795f0bf31bb33ee31bb21aaba6c3c379c8b572ebb43ca893d045d6d44ca33376",
+    "e04b-mps/e04b-big-smoke-summary.json": "58c4063acbf1a3a68446e78810a55231c89a3d381c7542b1f6053a902c328691",
+    "e04b-mps/e04b-direction-existing-mps-smoke-summary.json": "c6405e29154ba2a0d061f45915b4f807f86170f54b99042341d3dd0b99e28f21",
+    "e04b-mps/e04b-directions-fp16-summary.json": "714e3f3da84985daad22487c732f0dfcd6aed9de260968b9efead36917fb0bac",
+    "e04b-mps/e04b-directions-int8-summary.json": "004c24a659f13883a9a6e41b39adfc8963ce98971c7a68a965ad9f7e646b443d",
+    "e04b-mps/state.json": "b3e9b78323b38b29dde4c290101227c6eafabbd01a548d8b43fc2ef80b9c16fa",
+    "e04b-mps/predeclared-plan.json": "9a63a5e8feab26a32b91b96671297bf8b6078da9acac4fdb217f3e22c744499f",
+    "e04b-mps/runtime-pins.json": "6d69113003ca793f194fb62d6e1bf643e8e4e3ebe4bc0f0bcfeed3a0b86e464c",
+    "e04b-shipping-directions/e04b-shipping-directions-same-version-summary.json": "6ef6f7cbdd48fdaa3596aab38c2ad9e6069ca0d445e904e733c8bd9d9035d8b7",
+    "e04b-shipping-directions/e04b-shipping-directions-selected-cpu-summary.json": "1909ac65d278f5c2b7c31a8af19d316b5f78d752e9acfb3e8d7fb986c2eddead",
+    "e04b-shipping-directions/e04b-shipping-directions-smoke-summary.json": "b3003d60bcc90ca8246a735f61f0401229424b0c7ac891e4d3eee92d8bd5b410",
+    "e04b-shipping-directions/state.json": "d22522d46c464e3135d9f60004303e57449d9b6be19d3865a0a3b862ac7bcaa6",
+    "e04b-shipping-directions/predeclared-plan.json": "c2254f5c3eea69e22046a6f9b742b1555e82659ab328a7693e6104ae4328b1bb",
+    "e04b-shipping-directions/runtime-pins.json": "1575c1210adabb71578eadf84f8b31df66922634004dd4b86b0ce5e1dafcb95a",
+    "e04b-mps/big-decision.json": "3a64d369d21cdffcfb9c9307844237932cbff2f4ee67f59b5915097580714caa",
+    "e04b-mps/blind-big-all-changes.json": "ec27b5c6c74f8ef8da025ab78a8505cc61fc2dc12f6a95980fd58779efc242c9",
+    "e04b-mps/blind-big-all-mapping.json": "7ff27bef994bb84bf7cb7acf7f845b41e9e3abdc8064b5bfc17f3a44e9cee632",
+    "e04b-mps/blind-big-all-review.json": "515d91a13ad2972c78be956301d24ddc70bac9868b1d878e764336cf078bcfd4",
+    "e04b-mps/blind-fp16-changes-review.json": "5904336d57417090612e08a6d0dd91bbff6296ca0b6ec5c3d621b12e6b07e6de"
+  }
+}

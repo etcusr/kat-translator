@@ -16,6 +16,10 @@ final class TranslationProgressTests: XCTestCase {
         XCTAssertEqual(work.progress.totalCharacters, 47)
         XCTAssertEqual(work.progress.totalParts, 3)
         XCTAssertGreaterThan(work.progress.revision, before.revision)
+        let splitProgress = work.progress
+        XCTAssertEqual(work.upcoming(limit: 2).joined(), remaining)
+        XCTAssertEqual(work.upcoming(limit: 0), [])
+        XCTAssertEqual(work.progress, splitProgress, "Planning a ready batch must not claim completion")
         var tail = ""
         for _ in 0..<3 { if let part = work.current { tail += part; work.completeCurrent() } }
         XCTAssertEqual(tail, remaining)

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/validation/test_opus_gpu_worker.py"
+  ],
+  "exitCode": 0,
+  "stdout_stderr": ".............ValueError\n..\n----------------------------------------------------------------------\nRan 15 tests in 0.153s\n\nOK\n",
+  "evidence_origin": "Exact combined output returned by Commander run_command, captured after its completion; tests were not rerun for this record",
+  "worker": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9561,
+    "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+  },
+  "test_source": {
+    "path": "<REPO>/scripts/validation/test_opus_gpu_worker.py",
+    "bytes": 10303,
+    "sha256": "7368c02573ec217bf59dbb961bf23edbc4000e4acf04970cc71fa80abd69683e"
+  }
+}

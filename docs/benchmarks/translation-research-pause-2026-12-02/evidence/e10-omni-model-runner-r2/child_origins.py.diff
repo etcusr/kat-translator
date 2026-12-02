@@ -1,0 +1,33 @@
+--- r1/child_origins.py
++++ r2/child_origins.py
+@@ -10,18 +10,24 @@
+ import traceback
+ 
+ 
+-def main():
++def parse_invocation(argv):
++    # argparse.REMAINDER consumes the separator. Validate its exact position in
++    # the original wrapper argv, then pass the untouched helper tail onward.
++    if len(argv) < 4 or argv[3] != "--" or "--" in argv[4:]:
++        raise RuntimeError("Need one explicit helper argument separator after three positional arguments")
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("helper", type=pathlib.Path)
+     parser.add_argument("helper_sha256")
+     parser.add_argument("origins", type=pathlib.Path)
+-    parser.add_argument("helper_args", nargs=argparse.REMAINDER)
+-    args = parser.parse_args()
+-    if not args.helper_args or args.helper_args[0] != "--":
+-        raise RuntimeError("Need an explicit helper argument separator")
+-    helper_args = args.helper_args[1:]
++    args = parser.parse_args(argv[:3])
++    helper_args = list(argv[4:])
+     if "--execute" not in helper_args or "--ops-only" in helper_args:
+         raise RuntimeError("This child is only for an explicitly admitted model phase")
++    return args, helper_args
++
++
++def main():
++    args, helper_args = parse_invocation(sys.argv[1:])
+     if args.helper.is_symlink() or hashlib.sha256(args.helper.read_bytes()).hexdigest() != args.helper_sha256:
+         raise RuntimeError("Immutable helper pin changed")
+     if args.origins.exists() or args.origins.parent.exists():

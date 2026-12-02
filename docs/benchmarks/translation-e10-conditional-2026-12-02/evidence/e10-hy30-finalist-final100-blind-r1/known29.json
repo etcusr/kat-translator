@@ -1,0 +1,842 @@
+{
+  "schema": 1,
+  "cohort": "known29",
+  "cases": [
+    {
+      "id": "K001",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+      "source_text_sha256": "168f85ba020f6d39afa1277e7de66ca6c3777f5e0ac1f69d119acf461668e89b",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Could you please let me know how to get to the registration desk?",
+          "text_sha256": "9065d79b5b21f75dd8bfabc93a5460092e56eb7c52cc542465ec0dc789a1b1dd"
+        },
+        {
+          "label": "B",
+          "text": "Could you please tell me how to get to the registration desk?",
+          "text_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K002",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Я забронировала номер на две ночи, но приеду только завтра.",
+      "source_text_sha256": "31f494f50d35a7475c3614bd2461989f8fba6cea467e73a5a384c03004f593e6",
+      "answers": [
+        {
+          "label": "A",
+          "text": "I've booked a room for two nights, but I'll only be arriving tomorrow.",
+          "text_sha256": "70d925ec419666170278a84f43339224b2b06743c7216477aafe885b1492d872"
+        },
+        {
+          "label": "B",
+          "text": "I booked a room for two nights, but I'll only arrive tomorrow.",
+          "text_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K003",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+      "source_text_sha256": "442b2031c41d635328c36909cde8cf55ffb99ac1790a636e333920c2fc0e7f5e",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The meeting was moved from Friday to Monday, at 8:30 a.m.",
+          "text_sha256": "9c7589088622e508da23343f3c909bed41586dc5bd68b39d2a8f7164e7154028"
+        },
+        {
+          "label": "B",
+          "text": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+          "text_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K004",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+      "source_text_sha256": "0fc06727980e13d9fd9c4b01d2b01d43364138c41b77c3c26c6375497cee3bbe",
+      "answers": [
+        {
+          "label": "A",
+          "text": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+          "text_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K005",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Она стояла у косы.",
+      "source_text_sha256": "e67657aac22714ee7a0ef5ff5f4f2d37591dfe7dcf34becc763adbc317578cab",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She was standing at the spit.",
+          "text_sha256": "44581c0ef60172cec60e5a61a49df25cb8098778377a1376578fd6ea5bf76204"
+        },
+        {
+          "label": "B",
+          "text": "She was standing by the braid.",
+          "text_sha256": "b7d5707a73110765a4f7d676482da33a1c3008f763fab7857aacc78cdc809134"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K006",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Река здесь поворачивает, и посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+      "source_text_sha256": "23e260c4e615ca11dbaa8829693d75cf3b43ab252935c0840eea93f6ff6647b9",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Here the river turns, and in the middle of the water, a narrow sandy strip can be seen. She was standing by the spit.",
+          "text_sha256": "07ccdd1f3dc0eed8589884e7ce2c7cf0ec2d03986bbb0c18ecc0da9102a5ba49"
+        },
+        {
+          "label": "B",
+          "text": "The river bends here, and a narrow strip of sand is visible in the middle of the water. She was standing at the spit.",
+          "text_sha256": "fd96d16016400a95f26c4c805deb248abdb16c7b1a8effa7b4e01744d469e697"
+        }
+      ],
+      "criteria": {
+        "kind": "context",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K007",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+      "source_text_sha256": "243ec4ced06b4b22e777c8b7c03ec3f141f113fdc5f6ffb77b83eb5a871312a7",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who will help us rebook our tickets?",
+          "text_sha256": "abb61f1fb7d60f059c4ac5b31b77d91280e6d4e017d1e3bcf5bfe8a034040ceb"
+        },
+        {
+          "label": "B",
+          "text": "Our flight has been delayed by two hours. We've already checked in, but haven't yet handed in our luggage. The airport staff member told us to go to counter number twelve. I don't have internet, so please show me the way on the map. If we miss our connection, who will help us change our tickets?",
+          "text_sha256": "8c117153188a87a518b399b988897a6d902fe4e9a841c494a8cd65b5c3729266"
+        }
+      ],
+      "criteria": {
+        "kind": "paragraph",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K008",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Could you tell me where the check-in desk is, please?",
+      "source_text_sha256": "1cf2705328c74a4282f2173af641cfabe40af2b8cf4e2fe9fd5cf45bda61b7c2",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Скажите, пожалуйста, где находится стойка регистрации?",
+          "text_sha256": "13b5a6454688fd1a7075e88c1f87703d6b2883979b0d7045e4df5e15a74ff5b0"
+        },
+        {
+          "label": "B",
+          "text": "Не подскажете, пожалуйста, где находится стойка регистрации?",
+          "text_sha256": "347338965ff4aa577cf17ee7a186ac79b8c226bfdbe77f96b7801715e4dc9da4"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K009",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "I booked a room for two nights, but I won't arrive until tomorrow.",
+      "source_text_sha256": "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Я забронировал номер на две ночи, но приеду только завтра.",
+          "text_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K010",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+      "source_text_sha256": "34d0c8d9632282548cfdf855c5adb83c1f8fb4d6dd52c21a9c10ce4c1e66133a",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Встречу перенесли с пятницы на понедельник — на половину девятого утра.",
+          "text_sha256": "5162c2bfd1dc26be74644dffa6085a2f6909df0c3b2dff7076dd9c374c1d7df3"
+        },
+        {
+          "label": "B",
+          "text": "Встречу перенесли с пятницы на понедельник на полдевятого утра.",
+          "text_sha256": "415c72e5d0cba7f900b4ad56fff60da6aa960251948aa94f91b105895c261f1b"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K011",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+      "source_text_sha256": "9f98f8dd62c5283178647ddcfadfe0f7aa47273a056038d9c52289d9347f344b",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+          "text_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f"
+        },
+        {
+          "label": "B",
+          "text": "Я не просил вас отменять заказ. Я хотел изменить адрес доставки.",
+          "text_sha256": "9324b959b55d624bec0c9357117cc3f38128cb5d250765d1a2ee57c6c6081329"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K012",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "She waited by the bank.",
+      "source_text_sha256": "1f798187cfc30a915e9bd0d2fc0568f2da8cd42faaa5573b5b0363bfd0e787c1",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Она ждала у берега.",
+          "text_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+        },
+        {
+          "label": "B",
+          "text": "Она ждала у банка.",
+          "text_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf"
+        }
+      ],
+      "criteria": {
+        "kind": "short",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K013",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The river was too deep to cross. She waited by the bank.",
+      "source_text_sha256": "d213b1cd5d5e28a9d191d335d2c73948ab8ed745ff1d66b5a8874ab288eaa3e6",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Река была слишком глубокой, чтобы её пересечь. Она ждала у берега.",
+          "text_sha256": "10992b73c7d12cc470011b048009832a606a416b0a29efb62e148486319d76a3"
+        },
+        {
+          "label": "B",
+          "text": "Река была слишком глубокой, чтобы переправиться через неё. Она ждала на берегу.",
+          "text_sha256": "58fddadcd5355980b488313d6cc26c418c50fc5c6106b63674783d888f573822"
+        }
+      ],
+      "criteria": {
+        "kind": "context",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K014",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "The cash machine was inside the building. She waited by the bank.",
+      "source_text_sha256": "80432a91a864e7f66141094442ba9d942684653eff093c14904d84b15b2ed88c",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Банкомат находился внутри здания. Она ждала у банка.",
+          "text_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+        }
+      ],
+      "criteria": {
+        "kind": "context",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K015",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+      "source_text_sha256": "72a6208531e1ec945dc74bb8b876a1b1ec5f292f657ce0ae1cee026d6d80a889",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+          "text_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b"
+        },
+        {
+          "label": "B",
+          "text": "Меня зовут Анна. Я путешествую с сестрой. Вчера я забронировала два билета.",
+          "text_sha256": "bfc836c4f39b06e5bfc11abd4991cb214754a0caea7d66568c5991589aa45932"
+        }
+      ],
+      "criteria": {
+        "kind": "context",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K016",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Our flight has been delayed by two hours. We've already checked in, but we haven't dropped off our luggage yet. The airport employee told us to go to counter twelve. I have no internet connection, so please show me the way on the map. If we miss our connecting flight, who can help us change our tickets?",
+      "source_text_sha256": "035d97d3b95f34983faf24f3fca54fc8eec62b88d67fa3cf4a209aafd28ac660",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Наш рейс задерживается на два часа. Мы уже зарегистрировались, но багаж ещё не сдали. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет интернет-соединения, так что, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто может помочь нам поменять билеты?",
+          "text_sha256": "84a312cfb736d0afbbd14727c22457b49af1e98b067e022a00dcc1aa23c1f541"
+        },
+        {
+          "label": "B",
+          "text": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа в интернет, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто сможет помочь нам изменить билеты?",
+          "text_sha256": "f6e122f988aa81f81a5740d464adc4779881203ad7e843ffe77bb5d3bb485d5b"
+        }
+      ],
+      "criteria": {
+        "kind": "paragraph",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K017",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+      "source_text_sha256": "6f82dad4c0c3e7882c464a9ebe9f9f8315ebe2649c18570c985cf874a73e979d",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Важно в образцах Бенну то, что исследователи не обнаружили дезоксирибозу.",
+          "text_sha256": "6fab460941d9c541ac18190260f8159b176cbb90d96b292de231f7f7e9b9293c"
+        },
+        {
+          "label": "B",
+          "text": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+          "text_sha256": "db4391455d3666c9c0ec385e687fec95b8dff880c46a0e6d102b747f5af10308"
+        }
+      ],
+      "criteria": {
+        "kind": "excerpt",
+        "reference": "Важно, что в образцах Бенну исследователи не обнаружили дезоксирибозу.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": true
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K018",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Although these sugars are not evidence of life, their detection, along with previous detections of amino acids, nucleobases, and carboxylic acids in Bennu samples, show building blocks of biological molecules were widespread throughout the solar system.",
+      "source_text_sha256": "00cd486a94a4d3a3cd8a381e81b46399ea012c04aac323c27f8ec6dcf8fd0103",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Хотя эти сахара не являются свидетельством жизни, их обнаружение наряду с ранее сделанными обнаружениями аминокислот, нуклеобаз и карбоновых кислот в образцах с Бенну показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+          "text_sha256": "5abe5ff69bea2c533c386699f4054d12737ba343999a9238bdfa6b432b35d32e"
+        },
+        {
+          "label": "B",
+          "text": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с предыдущими находками аминокислот, нуклеозидов и карбоновых кислот в образцах Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+          "text_sha256": "4383cf3849b1ac069099b0aa50ae865c44e5bc7b341f96d135727d3b4f4936d1"
+        }
+      ],
+      "criteria": {
+        "kind": "excerpt",
+        "reference": "Хотя эти сахара не являются свидетельством жизни, их обнаружение, наряду с ранее обнаруженными в образцах Бенну аминокислотами, азотистыми основаниями и карбоновыми кислотами, показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": true
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K019",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Работы проходили без остановки движения поездов. Для посадки и высадки пассажиров соорудили временную деревянную платформу.",
+      "source_text_sha256": "3b0e1412dbad44a682ece6329ccc606b4182e1f112e1abfef95c47c437bd30dd",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+          "text_sha256": "d82fa398bfbca34bdf51baa0c082dd2038499e577603295c5160c346fa569daf"
+        },
+        {
+          "label": "B",
+          "text": "The work was carried out without interrupting train traffic. A temporary wooden platform was erected for passengers to board and alight.",
+          "text_sha256": "d281ca3c45433def8974cb822e7864ba307609811d94c5ed91d31d065f129020"
+        }
+      ],
+      "criteria": {
+        "kind": "excerpt",
+        "reference": "The work was carried out without suspending train services. A temporary wooden platform was built for passengers to board and leave the trains.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": true
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K020",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Поездка на поезде от станции Кокошкино до Киевского вокзала занимает примерно 50 минут, тогда как на автомобиле — около 1,5 часа.",
+      "source_text_sha256": "bb7cee81c8d3a57bcc430ed9b6f2f3c8ee10cfb97be2162ae99ddd7d836f9742",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while by car it takes about 1.5 hours.",
+          "text_sha256": "5f8e0b70e282a366758f249a969ce972504b6d64b6d78e99ccffbfb927eed677"
+        },
+        {
+          "label": "B",
+          "text": "The train journey from Kokoshkino station to Kyivsky Terminal takes about 50 minutes, whereas by car it takes around 1.5 hours.",
+          "text_sha256": "3562135d7bbab1eaad238941f881cc56e71de44b946f9b1017d18c261f8679e8"
+        }
+      ],
+      "criteria": {
+        "kind": "excerpt",
+        "reference": "The train journey from Kokoshkino station to Kiyevsky railway terminal takes about 50 minutes, compared with around 1.5 hours by car.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": true
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K021",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Это синтетический пример для проверки перевода. Можно ли открыть окно?",
+      "source_text_sha256": "7850c159b5541e580ad68dd0cf75d1187f1697aef163546bbb1934ddbbda021d",
+      "answers": [
+        {
+          "label": "A",
+          "text": "This is a synthetic example for testing translation. Can the window be opened?",
+          "text_sha256": "9383313734ffe401d61ae336f780ffa3172f2e5f7cea91d6fd1e8c59d500d09d"
+        },
+        {
+          "label": "B",
+          "text": "This is a synthetic example for testing the translation. Can I open a window?",
+          "text_sha256": "ab1e2b74a5ca6e462f45789a13e56463ba25c303934439b8a8efcaf93925f8c3"
+        }
+      ],
+      "criteria": {
+        "kind": "prior",
+        "reference": null,
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": true
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K022",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+      "source_text_sha256": "cb398bcd61da574d597a2ff56a7d5ed9a95acd5e5d6b6c1e6effecac9d014f69",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cooling Test\n\nOn the test bench, the closed cooling circuit of the laser machine was checked. The pump delivered water through the filter and the heat exchanger, after which the water returned to the tank. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a promise of the same temperature under any load. The operator recorded readings every five minutes and did not change the settings during the test series.\n\nAfter the filter was replaced, the pressure upstream of the heat exchanger dropped, but the flow rate remained the same. Engineer Anna hypothesized that part of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied with the request but then returned the valve to its original position: leaving it closed when the pump is stopped is prohibited. No signs of leakage at the connections were found.",
+          "text_sha256": "de15b85365d882fc694f6794e7406ac28607d51814300ea0f40d4bc3ed773a7e"
+        },
+        {
+          "label": "B",
+          "text": "Cooling Test\n\nA closed-loop cooling system for the laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna suggested that some of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied but then returned the valve to its original position: leaving it closed when the pump was off was prohibited. No signs of leakage were found at the connections.",
+          "text_sha256": "90f48772fc3502ac856ef9ff329797359a67bfc8389617e2d11617261525719f"
+        }
+      ],
+      "criteria": {
+        "kind": "technical",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K023",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+      "source_text_sha256": "45ac7cce92c00790d656c748b22f67b2d44a3f1fc072594cb7591fabdb1916ae",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this timeframe, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an issue was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially proposed clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cache.",
+          "text_sha256": "558c192d5d133a343e879a6f4ee1edace1c3cf68e57881e459637c0eaaf7e3c7"
+        },
+        {
+          "label": "B",
+          "text": "Service Update\n\nThe service accepts report-generation requests and places them in a queue. Short requests are processed immediately, while large reports are generated by a background process. The cache retains the completed result for only ten minutes. If a user submits the same request again within this period, the server returns the saved response. This does not mean the new request disappears: a separate log entry indicating the source of the result remains in the log.\n\nAfter the update, a bug was found: a canceled request sometimes remained in the queue and was started later. Programmer Oleg initially suggested clearing the entire queue when a request was canceled, but a colleague explained that this would result in other people's jobs being lost. They decided to delete only the entry with the matching ID. Canceling one report must not change the status of the other reports or clear their cache.",
+          "text_sha256": "30dc5f2c7cfad72589c690c8ca8018d250f3befdaa3e7774a895000d94a4f2fc"
+        }
+      ],
+      "criteria": {
+        "kind": "technical",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K024",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+      "source_text_sha256": "65dff6a4631a2a69274517f7dbe5aed52dc3d8109f4a80296ec18b9b427adc8a",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 lids, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the goods have been handed over to the carrier. The shipment is confirmed by a signed delivery note; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to receive the goods after ten. Therefore, the driver must first deliver the lids to a neighboring warehouse and then bring the housings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+          "text_sha256": "846888444e3307be42d994eda5e5755a235749863820d08367d94e844b3c1ae9"
+        },
+        {
+          "label": "B",
+          "text": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 covers, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. Shipment is confirmed by a signed waybill; an automated notification of order creation is not considered such confirmation.\n\nThe dispatcher reported that the vehicle will arrive on Tuesday between nine and eleven o'clock. However, the warehouse keeper will only be able to accept the cargo after ten o'clock. Therefore, the driver must first deliver the covers to the neighboring warehouse and then bring the housings to the workshop. There is no need to change the addresses on the waybills: the order of stops is changing, not the consignees. If the first stop runs over, the driver is obliged to call the dispatcher.",
+          "text_sha256": "72f706460f59e6647e5ef1cdc4f3d239f1fba7c1cf026d837763cc1fe2935429"
+        }
+      ],
+      "criteria": {
+        "kind": "technical",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K025",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+      "source_text_sha256": "2d38c67a3b85fd49e146a8e9bd2fa40fb5591a74220e1e258f4f623c5f6b0b5b",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Server Redundancy\n\nIn the new redundancy scheme, the secondary server operates in a \"hot standby\" mode. It receives copies of records but does not respond to user requests while the primary server is functioning. The term \"hot standby\" is not related to the temperature of the hardware. It means that the standby server is ready to quickly take over the load without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The standby server began responding within four seconds, and some clients resent their requests automatically. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained upon resending. The key is used to identify the order, not to encrypt its content.",
+          "text_sha256": "d3426359f3afd3238099ad47ae289798996635eaa18dbd042e435d4b33e14d39"
+        },
+        {
+          "label": "B",
+          "text": "Server Redundancy\n\nIn the new redundancy scheme, the secondary server operates in \"hot standby\" mode. It receives copies of records but does not respond to user requests as long as the primary server is functioning properly. The term \"hot standby\" has nothing to do with equipment temperature. It means that the standby server is ready to quickly take on the load without a full reloading of data.\n\nDuring the test, the primary server was disconnected from the network for 90 seconds. The standby server began responding after four seconds, and some clients retried the request on their own. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a persistent key that is preserved when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+          "text_sha256": "fafbfd7a9f05b6893b12538026645253320e02842e64b975d2b3c36087bd20f9"
+        }
+      ],
+      "criteria": {
+        "kind": "technical",
+        "criteria_available": false,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": false,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K026",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Заявку подали 3 апреля 2026 года, а не 4 марта. Ответ обещали не позднее 15 мая. Встреча начнётся в половине девятого утра по Москве.",
+      "source_text_sha256": "b25923f92a6f89b55dc4ede1a0c365edc9105affb093733782d7b6d5ecd47bf5",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The application was submitted on April 3, 2026, not on March 4. A response was promised no later than May 15. The meeting will begin at 8:30 a.m. Moscow time.",
+          "text_sha256": "e5e599c6892d6c07e815b007347188e6bf79b9c246eaa82cb41a5bfd7fbd2642"
+        },
+        {
+          "label": "B",
+          "text": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at 8:30 a.m. Moscow time.",
+          "text_sha256": "11ac0ba44ca0cc99f66dfd0343773d7243a43e99535a2a90a37d064fedd9c16c"
+        }
+      ],
+      "criteria": {
+        "kind": "challenge",
+        "essential_meaning": "April 3, not March 4; no later than May 15; 08:30 Moscow.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": true,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K027",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Do not restart the pump unless both valves are open. If either valve remains closed, the test must be postponed; this does not mean the pump is defective.",
+      "source_text_sha256": "f2dc948f21f64bcc62495bbfe40a9761aab1f9ba41ac697cb313bdc28e711a36",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Не запускайте насос повторно, если оба клапана не открыты. Если хотя бы один клапан остается закрытым, испытание необходимо отложить; это не означает, что насос неисправен.",
+          "text_sha256": "51e691b231607986ce43ff9ac2a04383ac9a6822f08f93454c6fdee5188fad76"
+        },
+        {
+          "label": "B",
+          "text": "Не перезапускайте насос, пока оба клапана не будут открыты. Если хотя бы один клапан останется закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+          "text_sha256": "59f78ba434b14810f8ae09a63c5794ccac15122581e479ccd752a337be453bc3"
+        }
+      ],
+      "criteria": {
+        "kind": "challenge",
+        "essential_meaning": "Restart only when both valves open; either closed postpones; not proof of defect.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": true,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K028",
+      "source_language": "en",
+      "target_language": "ru",
+      "source": "Revenue fell by 12.5%, from $8 million to $7 million. The forecast was not a loss of $700,000 but a profit of $70,000.",
+      "source_text_sha256": "8e8b3366af0683b5e7d8786b7d8891aeba5d33e2fc8cdefcdf5ae2d849f298cd",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Выручка упала на 12,5% — с 8 миллионов до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+          "text_sha256": "71c98a3367fbbf95565cbe0fa51ba62dcaba392b856d0af4ea79c4e3932f5cd3"
+        },
+        {
+          "label": "B",
+          "text": "Выручка сократилась на 12,5% — с 8 млн долларов до 7 млн долларов. Согласно прогнозу, убыток должен был составить не 700 000 долларов, а прибыль — 70 000 долларов.",
+          "text_sha256": "87e8896943855c52ee2f991e6b5e9ee048d16ab6ed205dea0d7808b6dafea938"
+        }
+      ],
+      "criteria": {
+        "kind": "challenge",
+        "essential_meaning": "12.5 percent decline; 8 to 7 million; forecast profit 70000, not loss 700000.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": true,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    },
+    {
+      "id": "K029",
+      "source_language": "ru",
+      "target_language": "en",
+      "source": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+      "source_text_sha256": "212f86c006e59b8f0a48b9c3d04b1bf13929c543251bb7874e6cc59e85504b64",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Anna handed the contract to Maria, but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow sending a copy to the client.",
+          "text_sha256": "e89cc81aafb54ed669aaa326d42630a998bea0a9497de12b9ce2b95054d4afb3"
+        },
+        {
+          "label": "B",
+          "text": "Anna handed the agreement to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow a copy to be sent to the client.",
+          "text_sha256": "5ae06fefd3934d2e33561fc8fdd5daccfab64e06f916ddeb26391441b63bb431"
+        }
+      ],
+      "criteria": {
+        "kind": "challenge",
+        "essential_meaning": "Anna gives Maria contract and does not sign; Maria asks Anna; director authorizes after review.",
+        "criteria_available": true,
+        "criteria_presence": {
+          "kind": true,
+          "essential_meaning": true,
+          "reference": false
+        },
+        "source": "exact frozen corpus; absent annotations remain absent; assess full source; no new gold"
+      }
+    }
+  ],
+  "source_exposure": "Previously known source cases; current finalist answers are newly observed."
+}

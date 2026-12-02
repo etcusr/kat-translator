@@ -1,0 +1,32 @@
+{
+  "schema": "kat.omni.ops-independent-source-review.v1",
+  "reviewer": "e10_e11_prepare",
+  "host_id": "m1-max",
+  "created": "2026-12-02T02:27:25.852307-08:00",
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_EXECUTION",
+  "source_pins": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+      "bytes": 19579,
+      "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "bytes": 13440,
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    }
+  ],
+  "concrete_blockers": [],
+  "reviewed": [
+    "Exact ops-only six permissions, fresh timezone admission and source/environment/scope links",
+    "Explicit standalone Python3.11 -S -B, offline allowlisted environment, fresh owned output",
+    "Fixed child deadline and only owned child process-group cleanup",
+    "Immutable helper report schema, exactly three expected primitive rows, dtype/device/finite/origin checks",
+    "Before/after source/link/site/executable-metadata checks and fail-closed exit/report logic"
+  ],
+  "boundaries": [
+    "No execution, helper import, runtime/model load or weight/package hashing in this review",
+    "No model compatibility, quality, speed or product acceptance is inferred from source review",
+    "Standalone ops child process group is separate from the E11 hosted-app requirement to retain the responsible session"
+  ]
+}

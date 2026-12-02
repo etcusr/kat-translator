@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T07:19:46.649804+00:00",
+  "host_id": "m1-max",
+  "scope": "Independent offline audit of completed E08 cache smoke; frozen review artifacts only. No models, MLX import, builds, device operations, or timing-series audit.",
+  "status": "FUNCTIONAL_SMOKE_SUPPORTED",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/audit-smoke-stdlib.py",
+      "bytes": 17624,
+      "sha256": "85baad17d40a9b8c6ecf51eb95deb60e790437ace0929cc28dce5b2f8faa7f18"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-audit-computed.json",
+      "bytes": 5024,
+      "sha256": "0dc995c35f3ea18d0c685ca2df00b3e4ded557e768ad6f604fa0f11a55130ce2"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-semantic-review.json",
+      "bytes": 11602,
+      "sha256": "6f7e9f0f1c369a492fe3b9fe03850d9f78906dcf3a49335ed897af3867138922"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-independent-audit.json",
+      "bytes": 3549,
+      "sha256": "2b367bca06f28ad2910a79e31816b2a6a309a89e247398bfb6697d5e1890d8fd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/SMOKE_AUDIT.ru.md",
+      "bytes": 7054,
+      "sha256": "2ea8704687026bbbdee4def15116f956d7c053057c474400f6111db2f62e1696"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/SMOKE_AUDIT.md",
+      "bytes": 4508,
+      "sha256": "73088354a6c0cc651288364348dc4e7d96a306753af12a15ee1d3d2047e3801e"
+    }
+  ],
+  "raw_inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/results.jsonl",
+      "bytes": 3466653,
+      "sha256": "627ee4ee575e20e91456420ad63fc1036d8f642a20a5a791cdfe9efbdf8d9855"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/summary.json",
+      "bytes": 12053,
+      "sha256": "7c6b432f43fe7b812c0fc773d283263cc3a6c0cdbe445b24a06723855857b1fb"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/tokenized-inputs.json",
+      "bytes": 18818,
+      "sha256": "f546467df2d6de528373aa84c5fe9576071cb131a17fcfef52d7c73b0e26d72b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/predeclared-plan.json",
+      "bytes": 6395,
+      "sha256": "70c4b20df46bc1da3452ed4bc30e3af38d9d11685028099d0d04dbc2618a192d"
+    }
+  ],
+  "count_interpretation": {
+    "requests": 75,
+    "complete": 67,
+    "expected_cancelled": 6,
+    "expected_limits": 2,
+    "shipping_text_only_anchors": 8,
+    "full_token_controls": 8,
+    "successful_prototype_raw_output_and_ids_comparisons_against_controls": 51,
+    "typed_fingerprint_occurrences_are_not_unique_arrays": true,
+    "stdlib_field_assertions_are_not_inference_tests": true
+  },
+  "preservation": "Frozen helper/source/raw unchanged. JSON audit and semantic findings unchanged; before-final-typography Markdown retained under revisions/before-smoke-final-typography. E09 labelled/timing outputs not accessed."
+}

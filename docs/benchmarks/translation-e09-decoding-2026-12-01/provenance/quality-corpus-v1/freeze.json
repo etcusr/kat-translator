@@ -1,0 +1,19 @@
+{
+  "created_unix": 1796175823.870081,
+  "counts": {
+    "known": 29,
+    "fresh-screen": 8,
+    "new-working": 43,
+    "heldout": 20
+  },
+  "directions": {
+    "ru": 50,
+    "en": 50
+  },
+  "files": {
+    "new-cases-source.json": "177c0bb865d936d7ca25395618b0caec499d73a688416f8463e08cbeae0379f9",
+    "heldout.json": "c1aa9c02017ec940ddc47851010681273acc1115a330ab9770e92cb0b5003902",
+    "working.json": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8",
+    "all.json": "78dce2b6376e2b35c62435c606f8e046b54bc08f281deebbc8fa953fcbc73693"
+  }
+}

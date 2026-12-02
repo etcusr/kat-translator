@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "created_unix": 1796202077.3680298,
+  "status": "NARROW_R2_SOURCE_CHECKS_PASS",
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+    "bytes": 35442,
+    "sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405"
+  },
+  "prior_helper_sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e",
+  "changed_existing_functions": [
+    "prepare",
+    "prepared",
+    "probe",
+    "verify"
+  ],
+  "added_functions": [
+    "bind_model_files",
+    "check_model_layout"
+  ],
+  "pure_binding_checks": {
+    "exact_metadata_records": 18,
+    "reject": [
+      "wrong-model-root",
+      "missing-file",
+      "duplicate-file"
+    ],
+    "no_weight_file_read": true
+  },
+  "layout_guard_before_Engine_init": true,
+  "existing_profile_transform_and_cancel_generation_functions_AST_unchanged": true,
+  "timing_sources": [
+    {
+      "path": "scalar_bench.py",
+      "sha256": "d932eae77499518da0f42ace86578980e291772f2f4b69b128d5bd2e7b99bc8c",
+      "bytes": 8688,
+      "check": "AST/compile only"
+    },
+    {
+      "path": "scalar_series.py",
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710",
+      "bytes": 7580,
+      "check": "AST/compile only"
+    }
+  ],
+  "runtime_or_model_execution": false,
+  "prepare_verify_probe_execute_invoked_by_reviewer": false,
+  "limits": "Pure path/metadata binding plus compile only; actual filesystem/model verification awaits root r2 run. R1 root prepare preserved, no model execution."
+}

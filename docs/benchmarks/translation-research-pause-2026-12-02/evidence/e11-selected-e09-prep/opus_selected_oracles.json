@@ -1,0 +1,344 @@
+{
+  "limits": [
+    "Known six routing cards and eight E05 blocks; separate from four fresh closed-audio fixtures",
+    "Do not derive batch2 or changed-shape oracles from batch8",
+    "Current M1 functional controls; not a new speed claim"
+  ],
+  "modelFiles": {
+    "en-zle/README.md": {
+      "bytes": 10310,
+      "sha256": "20a1bf8e91021f5aae1b271c633fbb70319acce47206292f0063f39db1cb67f9"
+    },
+    "en-zle/config.json": {
+      "bytes": 1076,
+      "sha256": "962d235879c9def4cfdf140be81436d4fb9da25271dd69079df2c90b459f1332"
+    },
+    "en-zle/generation_config.json": {
+      "bytes": 301,
+      "sha256": "d851d84c804c745d92dae5659bd2d8e8b976b664dd0fbc39b82ee88340147802"
+    },
+    "en-zle/model.safetensors": {
+      "bytes": 478977130,
+      "sha256": "e68caa9a233c177a3489257b69c18cece6da97767ab2581918ce3fc3c3899416"
+    },
+    "en-zle/source.spm": {
+      "bytes": 802747,
+      "sha256": "3612abfe04bf08344ba91115f0e15e228a7a15a621ea856bfd548097dbaeb43c"
+    },
+    "en-zle/special_tokens_map.json": {
+      "bytes": 65,
+      "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4"
+    },
+    "en-zle/target.spm": {
+      "bytes": 1017004,
+      "sha256": "22940e744b3a9fd166a04880938fb61f7dfa8ba4b5d2d3f6371a6c4ba8f3b019"
+    },
+    "en-zle/tokenizer_config.json": {
+      "bytes": 339,
+      "sha256": "41deeedfc0e3ce366d6bde180dee025a8ca1bcd62b1451889301e8ea4bcbb609"
+    },
+    "en-zle/vocab.json": {
+      "bytes": 2510527,
+      "sha256": "41dbdff4a0b5a6ab125715c3342c5ce6516e93ffd49608813240403f036c5efb"
+    },
+    "zle-en/README.md": {
+      "bytes": 9958,
+      "sha256": "14aba4bb0cd469abed60f0739dc848853b91851223fb63247e00b98a0dccf64d"
+    },
+    "zle-en/config.json": {
+      "bytes": 1076,
+      "sha256": "c3a0d99762cd5009ab0d9e793fab27b02a8362bb366191a58af677ea712c1263"
+    },
+    "zle-en/generation_config.json": {
+      "bytes": 301,
+      "sha256": "aeafe756fb795970bccbb7c16391b79f42a4f9c1d5f32bc6e36b45f17cfa5a35"
+    },
+    "zle-en/model.safetensors": {
+      "bytes": 477829130,
+      "sha256": "78608083ed48db06dd4b0afdb58b1ac7e2a3648b295fac58449c131c7bf0cc2c"
+    },
+    "zle-en/source.spm": {
+      "bytes": 1016851,
+      "sha256": "a982dbb9362861151e36b0db1595b324cd1ce09acf46ce1f4d6d624e11c5807f"
+    },
+    "zle-en/special_tokens_map.json": {
+      "bytes": 65,
+      "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4"
+    },
+    "zle-en/target.spm": {
+      "bytes": 802387,
+      "sha256": "e69faed7f1e60eec38c64cceba35cc4fb05ec6478082f4c8a14b141fd6596e9e"
+    },
+    "zle-en/tokenizer_config.json": {
+      "bytes": 339,
+      "sha256": "1c99d6f6250779f482836b8380d5fdcaa3ab8c7b6f332a6fcec1d8040eeb6c00"
+    },
+    "zle-en/vocab.json": {
+      "bytes": 2492486,
+      "sha256": "92148daf001ba378588442dfcdc7c4529210f2f28635ebc092faecf508190680"
+    }
+  },
+  "policy": {
+    "doSample": false,
+    "maxNewTokens": 512,
+    "readyBeam": 5,
+    "revision": "E09-scalar-RUEN3-other5-ready5",
+    "scalarOtherBeam": 5,
+    "scalarRUENBeam": 3,
+    "workerSHA256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+  },
+  "provenance": {
+    "actualBridgeOperations": {
+      "bytes": 4875,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/operations.json",
+      "sha256": "98ebf9fcdd50f3fb2ca363ec53342b5969ce8ac7c107ad4a67207d24a1c105c7"
+    },
+    "bridgeDecision": {
+      "bytes": 2367,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+      "sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+    },
+    "bridgePrepared": {
+      "bytes": 16312,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+      "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+    },
+    "readyPreview": {
+      "bytes": 3811,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/ready-oracles-e05.json",
+      "sha256": "4fe4e6c88ef2d5ea454c24db592b4a954ffdc6d42b60054b08b1f5d8c5e34252"
+    },
+    "retainedE05": {
+      "acceptance.json": {
+        "bytes": 11603,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/acceptance.json",
+        "sha256": "a5d0ccf3ee27f8929168da5c468a3c65078c7e02728a6b11fe9919e84a0dd66d"
+      },
+      "app-outputs.json": {
+        "bytes": 4332,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/app-outputs.json",
+        "sha256": "4af199ecff48aa87136c261667837cdb9bfa3e07960b25315dfc176ecd291277"
+      },
+      "state.json": {
+        "bytes": 1439,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/state.json",
+        "sha256": "d7d9d528ecb453c5b42acb04520210ce4eb453a396985ba0493464754f12251e"
+      },
+      "xcresult-summary.json": {
+        "bytes": 988,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/xcresult-summary.json",
+        "sha256": "27a7da08c927b3642a27b4e45f6cad4e0054aeaeba96d9d9f6358b30d89d884e"
+      }
+    },
+    "scalarPreview": {
+      "bytes": 5415,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/scalar-oracles-bridge-r2.json",
+      "sha256": "9120c3cc46793f3720489c447e5b5a47e0e9e9abd92ef088ba6c65b69dd1f672"
+    }
+  },
+  "ready": {
+    "corpusStatus": "known-E05-actual-batch8-beam5",
+    "documentOutput": "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.\n\nЗамените синий кабель, но сохраните красный разъем.\n\nЕсли давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.\n\nОкончательная проверка назначена на четверг, а не на вторник.\n\nПаром отправляется с пирса 6 в 21:10.\n\nБилет включает в себя велосипед, но не включает в себя автомобиль.\n\nПассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.\n\nНе отменяйте обратный рейс при изменении даты выезда.",
+    "inputs": [
+      "Machine 42 must remain switched off until the inspection is complete.",
+      "Replace the blue cable, but keep the red connector.",
+      "If the pressure exceeds 3.2 bar, close valve B before opening valve A.",
+      "The final inspection is scheduled for Thursday, not Tuesday.",
+      "The ferry departs from pier 6 at 21:10.",
+      "The ticket includes a bicycle but does not include a car.",
+      "Passengers who arrive after boarding closes must contact Lea at the desk.",
+      "Do not cancel the return journey when changing the outward date."
+    ],
+    "outputs": [
+      "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.",
+      "Замените синий кабель, но сохраните красный разъем.",
+      "Если давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.",
+      "Окончательная проверка назначена на четверг, а не на вторник.",
+      "Паром отправляется с пирса 6 в 21:10.",
+      "Билет включает в себя велосипед, но не включает в себя автомобиль.",
+      "Пассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.",
+      "Не отменяйте обратный рейс при изменении даты выезда."
+    ],
+    "source": "en",
+    "target": "ru"
+  },
+  "scalar": [
+    {
+      "beam": 3,
+      "expected": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+      "id": "bridge-en-ru",
+      "source": "en",
+      "target": "ru",
+      "text": "Leave the blue box in room 204, but do not open it.",
+      "tokenIDs": [
+        61576,
+        46623,
+        56219,
+        54070,
+        40027,
+        46608,
+        42623,
+        42989,
+        34157,
+        42275,
+        1129,
+        1725,
+        6,
+        46341,
+        45779,
+        48144,
+        41371,
+        38425,
+        29,
+        25539
+      ]
+    },
+    {
+      "beam": 5,
+      "expected": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+      "id": "bridge-en-uk",
+      "source": "en",
+      "target": "uk",
+      "text": "Leave the blue box in room 204, but do not open it.",
+      "tokenIDs": [
+        61576,
+        39291,
+        57243,
+        54754,
+        61278,
+        42623,
+        42989,
+        34157,
+        41872,
+        41124,
+        1129,
+        1725,
+        6,
+        32550,
+        45779,
+        34908,
+        32456,
+        41328,
+        29,
+        25539
+      ]
+    },
+    {
+      "beam": 5,
+      "expected": "Пакіньте сінюю скрыню ў пакоі 204, але не адкрываць яе.",
+      "id": "bridge-en-be",
+      "source": "en",
+      "target": "be",
+      "text": "Leave the blue box in room 204, but do not open it.",
+      "tokenIDs": [
+        61576,
+        48509,
+        41873,
+        60937,
+        54070,
+        41124,
+        46608,
+        54070,
+        42953,
+        46606,
+        59058,
+        48508,
+        42033,
+        41124,
+        1129,
+        1725,
+        6,
+        32550,
+        45779,
+        32377,
+        42953,
+        34159,
+        60097,
+        61394,
+        38310,
+        29,
+        25539
+      ]
+    },
+    {
+      "beam": 3,
+      "expected": "Leave the blue box in room 204, but do not open it.",
+      "id": "bridge-ru-en",
+      "source": "ru",
+      "target": "en",
+      "text": "Оставьте синюю коробку в комнате 204, но не открывайте её.",
+      "tokenIDs": [
+        61016,
+        17438,
+        28960,
+        5250,
+        5449,
+        15450,
+        25368,
+        1223,
+        7,
+        5834,
+        9970,
+        20410,
+        20988,
+        16323,
+        29,
+        25565
+      ]
+    },
+    {
+      "beam": 5,
+      "expected": "Leave the blue box in room 204, but do not open it.",
+      "id": "bridge-uk-en",
+      "source": "uk",
+      "target": "en",
+      "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+      "tokenIDs": [
+        61016,
+        17438,
+        28960,
+        5250,
+        5449,
+        15450,
+        25368,
+        1223,
+        7,
+        5834,
+        9970,
+        20410,
+        20988,
+        16323,
+        29,
+        25565
+      ]
+    },
+    {
+      "beam": 5,
+      "expected": "Leave the blue box in room 204, but don't open it.",
+      "id": "bridge-be-en",
+      "source": "be",
+      "target": "en",
+      "text": "Пакіньце сінюю скрынку ў пакоі 204, але не адкрывайце яе.",
+      "tokenIDs": [
+        61016,
+        17438,
+        28960,
+        5250,
+        5449,
+        15450,
+        25368,
+        1223,
+        7,
+        5834,
+        10058,
+        41,
+        28475,
+        20988,
+        16323,
+        29,
+        25565
+      ]
+    }
+  ],
+  "schema": "kat.e11.opus-selected-oracles.v1"
+}

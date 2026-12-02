@@ -1,0 +1,28 @@
+{
+  "created": "2026-12-02T00:27:06.678769-08:00",
+  "status": "prospective_scope_only_before_confirmation_review",
+  "generation_profile_freeze_sha256": "7052d8f3a9efe18b72cef5dcfe5c8b1e1852abaa04f8b506cd6194620d3074e8",
+  "conditional_candidate": {
+    "platform": "modern macOS PyTorch MPS OPUS Big",
+    "operation": "actual scalar Engine.run",
+    "languages": [
+      "en→ru",
+      "ru→en"
+    ],
+    "num_beams": 3,
+    "other_languages_num_beams": 5,
+    "run_batch_num_beams": 5,
+    "iOS_CT2_and_CPU_directions": "unchanged"
+  },
+  "reason": "The frozen quality corpus covers RU↔EN. Six-language routing smoke cannot establish non-inferiority for UK/BE; keep their existing beam5 if a RUEN change qualifies. Accepted E05 ready batching remains a separate fixed profile.",
+  "required_before_promotion": [
+    "Completed final100 blind semantic review, including all newly exposed20 and changed variants",
+    "Fresh actual scalar Engine.run parity/count/tensor/EOS checks against the matching research profile",
+    "Fresh actual scalar paired performance/control drift; unchanged other-language outputs",
+    "Active cancellation and next request; exact scalar wire/Swift route functional checks",
+    "Explicit per-profile output expectations, no weakening to nonempty",
+    "E11 selected-combination application and affected packaging acceptance"
+  ],
+  "actual_product_changed": false,
+  "acceptance_automatic": false
+}

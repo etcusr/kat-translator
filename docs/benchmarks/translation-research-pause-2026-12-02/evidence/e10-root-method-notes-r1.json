@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "E10 ongoing method and attempt history; not a stage decision",
+  "bn_verifier": {
+    "original": "verify_bn_e10.py",
+    "failure": "e10-hy30-bn-verification.json",
+    "reason": "Declared Finder files passed SHA/size, then false missing set due to unconditional .DS_Store exclusion.",
+    "successor": "verify_bn_e10_r2.py",
+    "successor_sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0",
+    "fresh_pass": "e10-hy30-bn-verification-r2.json",
+    "fresh_pass_sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464",
+    "independent_source_review": "e10-bn-verifier-review-r1/review.json",
+    "runtime_modified": false
+  },
+  "schedule_attempts": [
+    {
+      "log": "e10-hy30-schedule-preparation.log",
+      "status": "rejected_failed_Bn_before_schedule_creation_or_inference"
+    },
+    {
+      "log": "e10-hy30-schedule-preparation-r2.log",
+      "status": "prepared",
+      "plan": "e10-hy30-screen/predeclared-plan.json",
+      "sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40"
+    }
+  ],
+  "transport": {
+    "observation": "One read-only state query did not return promptly; functions cell g5:85 was terminated after its prior file read. The query only read JSON. The separately launched greedy benchmark was not terminated; subsequent direct read_file confirmed all seven blocks completed.",
+    "experiment_interrupted": false
+  },
+  "root_quality_review_limitations": [
+    "Root knows prior Bn outputs and defects from earlier stages.",
+    "Root saw eight native functional smoke outputs before screen masking.",
+    "Root read completion receipts including whole-process elapsed times before masked screen review; no per-case latency summary or output-to-profile mapping read at this point.",
+    "Masked root review must not be described as fully independent human or perfectly blind evaluation; a separate reviewer receives only masked packet."
+  ],
+  "nativelong_prereg_note": "Older Bn preparation/semantic prereg text required material residual errors. Versioned plan-aligned admission v2 restores agreed condition of document need and declared pair support; actual Bn quality review remains mandatory and may honestly contain zero major defects. Old immutable preparation is retained."
+}

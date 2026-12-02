@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "read-only-metadata-not-build",
+  "projects": [
+    {
+      "path": "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj",
+      "appSourceCount": 86,
+      "safeAppSettings": {
+        "Debug": {
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/ios/Info.plist",
+          "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/ios/OfflineTranslator.entitlements",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator"
+        },
+        "Release": {
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/ios/Info.plist",
+          "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/ios/OfflineTranslator.entitlements",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator"
+        }
+      }
+    },
+    {
+      "path": ".build/ios-coreml-voice-cycle-2026-10-20/source/apps/ios/OfflineTranslator.xcodeproj/project.pbxproj",
+      "appSourceCount": 83,
+      "safeAppSettings": {
+        "Debug": {
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/ios/Info.plist",
+          "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/ios/OfflineTranslator.entitlements",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator.voicelab"
+        },
+        "Release": {
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/ios/Info.plist",
+          "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/ios/OfflineTranslator.entitlements",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator.voicelab"
+        }
+      }
+    }
+  ],
+  "difference": {
+    "currentOnly": [
+      "apps/ios/Models/DownloadContinuedTask.swift",
+      "shared/apple/Audio/MicrophoneActivityView.swift",
+      "shared/apple/Models/PackageShortcut.swift",
+      "shared/apple/Settings/OCRSettingsView.swift",
+      "shared/apple/Settings/SettingsNavigation.swift"
+    ],
+    "labOnly": [
+      "<REPO>/.build/ios-coreml-voice-cycle-2026-10-20/source/apps/ios/Diagnostics/ResearchCoreML.mm",
+      "apps/ios/Diagnostics/ResearchTrace.swift"
+    ]
+  },
+  "accountTeamProfileValuesIncluded": false
+}

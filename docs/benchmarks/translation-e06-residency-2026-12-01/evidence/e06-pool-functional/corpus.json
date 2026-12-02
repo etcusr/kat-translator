@@ -1,0 +1,27 @@
+{
+  "origin": "Three new synthetic functional inputs frozen before inference; no user text",
+  "role": "Cache/cancellation/reload equality checks, not a heldout quality or performance benchmark",
+  "cases": [
+    {
+      "alias": "A",
+      "id": "e06-pool-A",
+      "source": "en",
+      "target": "es",
+      "text": "Please place the blue folder beside window seven."
+    },
+    {
+      "alias": "B",
+      "id": "e06-pool-B",
+      "source": "es",
+      "target": "en",
+      "text": "El recibo verde está debajo del cuaderno."
+    },
+    {
+      "alias": "C",
+      "id": "e06-pool-C",
+      "source": "ru",
+      "target": "de",
+      "text": "Отнесите белую коробку к двери номер шесть."
+    }
+  ]
+}

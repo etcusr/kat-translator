@@ -15,6 +15,9 @@ Living documentation exists in two languages: `NAME.md` is English and is the de
 | [README](../README.md) | Project overview, releases, quick links |
 | [CURRENT_STATE](CURRENT_STATE.md) | Current releases, verified results, limitations and experiments |
 | [Future work](BACKLOG.md) | Deferred product tasks and acceptance criteria |
+| [Translation test plan](research/TRANSLATION_TEST_PLAN.md) | Sequential model/runtime experiments, baselines, acceptance criteria and current status |
+| [Translation checkpoint](research/TRANSLATION_CHECKPOINT.md) | Current resume point, accepted baseline, evidence and remaining route through E11 |
+| [E10 outcome](benchmarks/translation-e10-conditional-2026-12-02/README.md) | Hy30 final100, NativeLong and Omni sidecar: complete decisions and limitations |
 | [ARCHITECTURE](ARCHITECTURE.md) | Code map, shared and platform layers, build commands |
 | [Publication queue](publication/OPEN_QUESTIONS.md) | What remains before App Store / Google Play publication |
 | [Project description](../PROJECT_DESCRIPTION.md) | Product description and identifiers |
@@ -44,6 +47,12 @@ Living documentation exists in two languages: `NAME.md` is English and is the de
 
 ## Dated evidence (original language)
 
+- [Hy-MT3 1.8B / Index 2B screening, 2 December](benchmarks/translation-e02-hymt3-2026-12-02/README.md) — seven M1 Max blocks, full outputs and two blind reviews; tested greedy profile not promoted, numerical speed comparison inconclusive due to control drift.
+
+- [Apple MLX integration, 2 December](benchmarks/apple-mlx-integration-2026-12-02/README.md) — modern 0.32.5, independent compatible 0.32.2, six Mac hosted checks and iOS simulator verification; no installed or Store update.
+
+- [Translation models and runtime review, 1 December](research/translation-models-2026-12-01.md) — Hy-MT3, unchanged Index checkpoints, CTranslate2 MPS, MLX updates and proposed comparisons; source research, not a new benchmark.
+- [M1 Max baseline and MLX 0.32.5, 1 December](benchmarks/translation-e00-e01-2026-12-01/README.md) — E00/E01 timings, blind quality review and native bridge evidence; historical screening; the subsequent 2 December integration is recorded separately.
 - `publication/*-2026-10-*.md` — store builds, privacy, licensing and runtime acceptance reports. Key ones: [Mac App Store builds](publication/macos-appstore-build-2026-10-14.md), [runtime acceptance 50/69](publication/runtime-acceptance-2026-10-14.md), [model download privacy](publication/model-download-privacy-2026-10-14.md), [localizations](publication/2026-10-14/LOCALIZATIONS.md).
 - `licensing/2026-10-*/` — license reviews, notices and dependency source kit.
 - `benchmarks/`, `android/benchmarks/` — measurements and device runs.

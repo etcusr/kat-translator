@@ -1,0 +1,26 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    ".build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_series.py",
+    "prepare",
+    "--prepared",
+    ".build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "--functional",
+    ".build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+    "--output",
+    ".build/translation-continuation-2026-12-01/e09-actual-scalar-r1"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T01:13:34.340806-08:00",
+  "timeout_seconds": 180.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 32341,
+  "exit_code": 0,
+  "finished": "2026-12-02T01:13:34.431535-08:00",
+  "elapsed_seconds": 0.09038287499999999
+}

@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "evidence_files": 156,
+  "full_output_fields_preserved": 1515,
+  "diagnostic_path_fields_redacted": 0,
+  "relative_links": 36,
+  "protected": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": true,
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": true,
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": true,
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": true,
+    "docs/licensing/2026-10-14/piper-provenance.csv": true
+  },
+  "docs_parity_tests": 2,
+  "hosted_test_instances": 18,
+  "hosted_failed": 0,
+  "hosted_skipped": 0,
+  "first_failed_launch_retained": true,
+  "whitespace": {
+    "code_and_report": "PASS",
+    "raw_evidence_exit": 2,
+    "raw_evidence_warning_lines": 233,
+    "reason": "Original logs are retained byte-for-byte before path redaction; whitespace warnings are confined to evidence."
+  }
+}

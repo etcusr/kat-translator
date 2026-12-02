@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "frozen": true,
+  "current_review": "source-review-final-r2.json",
+  "binding": "prep-binding.json",
+  "files": [
+    {
+      "path": "final-review-manifest-r2.json",
+      "bytes": 1009,
+      "sha256": "6e7c53cae0ab5aa9bd9e23c2042e2030f6ac62e6c4a5e0a30f65fcf120ab673a"
+    },
+    {
+      "path": "final-review-manifest.json",
+      "bytes": 635,
+      "sha256": "68c9720f8b54cd853450dbdebeace42f805a18894b436df4702c4765fbc75099"
+    },
+    {
+      "path": "packaged_runtime_probe.reviewed-final.py",
+      "bytes": 12121,
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    },
+    {
+      "path": "prep-binding.json",
+      "bytes": 911,
+      "sha256": "6e0ef88b2d641f49d139ad62dba423ca590a1d4fa172094c79f88dfdf273e71d"
+    },
+    {
+      "path": "snapshot_product_inputs.reviewed-final.py",
+      "bytes": 5771,
+      "sha256": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6"
+    },
+    {
+      "path": "source-review-final-r2.json",
+      "bytes": 5811,
+      "sha256": "4aa1e189ce25409755e1a15241614bbcf39e3b45df7da8fd88618909d4580c87"
+    },
+    {
+      "path": "source-review-final.json",
+      "bytes": 5471,
+      "sha256": "4a665e88f92d2748c02d8ccf2833d1872a096fed7b90038f754b22bca797f204"
+    }
+  ]
+}

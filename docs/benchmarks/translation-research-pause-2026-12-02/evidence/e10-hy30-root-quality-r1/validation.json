@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "all135answers_covered": true,
+  "all_source_output_quotes_exact": true,
+  "all_full_text_sha_verified": true,
+  "stress_complete_unit_counts": {
+    "A": 18,
+    "B": 11,
+    "C": 9,
+    "D": 18,
+    "E": 13
+  },
+  "private_files_read": false,
+  "scope": "Record assembly and exact quote/coverage validation, not an automated semantic score."
+}

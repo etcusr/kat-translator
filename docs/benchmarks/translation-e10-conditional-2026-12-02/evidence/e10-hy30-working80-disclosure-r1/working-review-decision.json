@@ -1,0 +1,64 @@
+{
+  "schema": "kat.hy30.working-review-decision.v1",
+  "status": "ADMIT_FINAL100",
+  "host_id": "m1-max",
+  "created": "2026-12-02T15:31:20.547011+00:00",
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+  "profile_unchanged": true,
+  "new_heldout20_not_read": true,
+  "reason": "Both full frozen reviews agree on four Bn major EN->RU defects repaired by the unchanged Hy30 native greedy profile, with0newconfirmedmajor/critical across80ordinary cases. RU->EN is0versus0; this is preservation in that direction, not a claimed improvement. Minor/uncertain tradeoffs and the separate failed stress case remain explicit. Full-request paired slowdowns12.5108/9.5827/8.7909percent with control drift-1.8311percent and RSS about19.88GB versus5.59GB establish a real resource cost, not a speed/RAM benefit. The quality signal justifies exactly the planned prospective final100 confirmation for a possible explicit Mac quality profile; it does not admit product/catalog/Auto/Voice or unrestricted long documents. No new20have been read at this admission, no sampler/seed/runtime changes or rerun for favorable drift.",
+  "quality_evidence": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-root-review-r1/review.json",
+      "bytes": 206017,
+      "sha256": "9052a735f05a679e4974b171da888d3a2339aff59246148006492d57d15fd3bd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-root-review-r1/freeze.json",
+      "bytes": 2036,
+      "sha256": "c95b4ea629e7804b0cec4ad1c7a22235590fefb2d38950a71cb672c4409c55c1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-independent-review-r1/review.json",
+      "bytes": 273767,
+      "sha256": "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-independent-review-r1/freeze.json",
+      "bytes": 4398,
+      "sha256": "437d4e938b5ad24830e5d5284e1b06b74e3e0ea213f9403133d2cc389bb77e3b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/joined-review.json",
+      "bytes": 438862,
+      "sha256": "0227f1b0a9d93d9a37200176693cd44fcf4dd3cecb95c6b5a7b39580d99ea2a7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/metrics-from-existing-analysis.json",
+      "bytes": 31174,
+      "sha256": "2eb08057a66d58b571d37d77fb321cb30368001c3fbee1943278ca6783b95d83"
+    }
+  ],
+  "plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+    "bytes": 14779,
+    "sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/receipts/state.json",
+    "bytes": 4588,
+    "sha256": "c14b43168e5856e5ca57eb4a8c780dc07a548dcf4c1498161b25f6d6e320fe1f"
+  },
+  "analysis": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+    "bytes": 552879,
+    "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258"
+  },
+  "limits": {
+    "product": false,
+    "auto": false,
+    "voice_default": false,
+    "long_document": false,
+    "only_planned_final100": true
+  }
+}

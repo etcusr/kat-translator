@@ -1,0 +1,142 @@
+{
+  "status": "completed",
+  "started": 1796187650.199939,
+  "manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/model-pins.json",
+    "bytes": 6179,
+    "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+  },
+  "catalog": {
+    "path": "<REPO>/assets/catalogs/opus-direction-packages.json",
+    "bytes": 104463,
+    "sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214"
+  },
+  "files": [
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/en-es/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/en-es/config.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/en-es/model.bin",
+      "bytes": 235883903,
+      "sha256": "9332e2dd98f10fba1c3cf762d366c76f5f514122e630b074f2e7b9b1cc2072ea",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/en-es/model.bin"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/en-es/shared_vocabulary.json",
+      "bytes": 1058959,
+      "sha256": "c7a6f1e3f43c2bff87035785f00792c3daeb079272263e4f5715b720c3269065",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/en-es/shared_vocabulary.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/en-es/source.spm",
+      "bytes": 804235,
+      "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/en-es/source.spm"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/en-es/target.spm",
+      "bytes": 824118,
+      "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/en-es/target.spm"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/cat_oci_spa-en/config.json",
+      "bytes": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/config.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/cat_oci_spa-en/model.bin",
+      "bytes": 235576963,
+      "sha256": "01db09bd751bf4f835180f8ff811997d431eedce25c8c5b7921bbc3f90b53f88",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/model.bin"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/cat_oci_spa-en/shared_vocabulary.json",
+      "bytes": 1048434,
+      "sha256": "9079b872ce91bd50f78b7eca04e6fe72ff295a7ef2c726d177b43b23aeb6d126",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/shared_vocabulary.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/cat_oci_spa-en/source.spm",
+      "bytes": 820182,
+      "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/source.spm"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/cat_oci_spa-en/target.spm",
+      "bytes": 802657,
+      "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e",
+      "mode": "fresh_APFS_clone",
+      "source": "<REPO>/model-store/research/opus-pairs/cat_oci_spa-en/target.spm"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/zle-de/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af",
+      "mode": "retained_public_copy_read_only",
+      "source": "<REPO>/model-store/research/opus-pairs/zle-de/config.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/zle-de/model.bin",
+      "bytes": 242207073,
+      "sha256": "e9468448e61f8ceb2ab819dc0c0cc2a235febc22d5fb3804e3d86c16b6873227",
+      "mode": "retained_public_copy_read_only",
+      "source": "<REPO>/model-store/research/opus-pairs/zle-de/model.bin"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/zle-de/shared_vocabulary.json",
+      "bytes": 2087259,
+      "sha256": "6af5d5d9ced5fdc4bf84b40c36f19e9e25e251155268be3641e77a14bc15c3f6",
+      "mode": "retained_public_copy_read_only",
+      "source": "<REPO>/model-store/research/opus-pairs/zle-de/shared_vocabulary.json"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/zle-de/source.spm",
+      "bytes": 1008968,
+      "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f",
+      "mode": "retained_public_copy_read_only",
+      "source": "<REPO>/model-store/research/opus-pairs/zle-de/source.spm"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/zle-de/target.spm",
+      "bytes": 823197,
+      "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda",
+      "mode": "retained_public_copy_read_only",
+      "source": "<REPO>/model-store/research/opus-pairs/zle-de/target.spm"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/receipt.json",
+      "bytes": 974,
+      "sha256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/receipt.json",
+      "bytes": 1028,
+      "sha256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/receipt.json",
+      "bytes": 1004,
+      "sha256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+    }
+  ],
+  "model_scope": "Exact public research artifacts; no user Application Support or downloads",
+  "finished": 1796187650.819678,
+  "directions_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+  "big_reused_read_only": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/public-fixtures/opus-big"
+}

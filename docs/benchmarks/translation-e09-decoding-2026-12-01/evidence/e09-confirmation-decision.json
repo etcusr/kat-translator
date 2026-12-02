@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "stage": "E09",
+  "phase": "confirmation",
+  "created": "2026-12-02T00:47:02.725784-08:00",
+  "status": "research_finalist_admitted_to_actual_scalar_bridge_only",
+  "candidate_beam": 3,
+  "review_pins": {
+    "e09-confirmation-blind-review-root/semantic-review.json": "665d51247c903a70470763829628fccd0046f032df12328437979406350d16af",
+    "e09-confirmation-blind-review-root/freeze.json": "12d53a2e1e7452bee56900cd979c2aefd5bbf48c837d54596c7191a3128b821e",
+    "e09-confirmation-blind-review-root/method-limitations.json": "f9f068ddbc8bcad66c23c8a48127c282f9182721cc824130f40998d1c70cbd45",
+    "e09-confirmation-blind-review-independent/root-independent-review.json": "466550a0ac232d043110f733af6c2e847c7fd978cfbe29ee6da9e4831e5a821d",
+    "e09-confirmation-blind-review-independent/freeze-manifest.json": "8107900a1ac35ad253d354b5d6c22d68b0bbdc6d9468bde82838abc42d31f27e",
+    "e09-blind-confirmation-r1/mapping.private-until-review.json": "c77f85aa6f29f7fb1744d7bdb480574c433de6357429f54da54c1873702b95e9",
+    "e09-review/confirmation-r1-independent.json": "720ac3da5b39bb2089e02526ea6c24b90e69170ae23c939142f6157efa75b25b",
+    "e09-review/confirmation-output-coverage-r1.json": "baab01e70a1de6b9d74ff696723608768d9e2e3b186e1020c0d65983794031d8",
+    "e09-final-profile.json": "7052d8f3a9efe18b72cef5dcfe5c8b1e1852abaa04f8b506cd6194620d3074e8",
+    "e09-possible-integration-scope.json": "1c56a7ff4cd808ac343c09e41160cd542ec4c7ad8a9c5989dab60c906b325d28"
+  },
+  "counts": {
+    "measured": 700,
+    "conditioning": 700,
+    "warmups": 14,
+    "lifecycle_api_calls": 28,
+    "total_api_calls": 1442,
+    "functional_validation_records": 21,
+    "unique_quality_cases": 100
+  },
+  "pair_deltas_percent": [
+    -10.237566948819243,
+    -7.638434458761423,
+    -11.770307160758131
+  ],
+  "control_drift_percent": -0.5158881761388567,
+  "pooled_time_delta_percent": -9.899455193528595,
+  "baseline_latency": {
+    "n": 300,
+    "sum": 92.11223980470095,
+    "mean": 0.30704079934900314,
+    "p50": 0.22322991699911654,
+    "p95": 0.8189150000689551,
+    "min": 0.0795470830053091,
+    "max": 1.1323238339973614,
+    "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+    "p95_sample_count_at_least_100": true
+  },
+  "candidate_latency": {
+    "n": 300,
+    "sum": 82.99362989747897,
+    "mean": 0.27664543299159655,
+    "p50": 0.2045221250737086,
+    "p95": 0.6411171669606119,
+    "min": 0.07473862497135997,
+    "max": 0.9663181670475751,
+    "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+    "p95_sample_count_at_least_100": true
+  },
+  "strict_all_three_deltas_at_most_minus_10_percent": false,
+  "quality_by_direction": {
+    "root": {
+      "en→ru": {
+        "unique_cases": 50,
+        "baseline": {
+          "none": 26,
+          "minor": 13,
+          "major": 11
+        },
+        "candidate": {
+          "none": 26,
+          "minor": 13,
+          "major": 11
+        }
+      },
+      "ru→en": {
+        "unique_cases": 50,
+        "baseline": {
+          "none": 30,
+          "major": 13,
+          "minor": 7
+        },
+        "candidate": {
+          "none": 31,
+          "major": 13,
+          "minor": 6
+        }
+      }
+    },
+    "independent": {
+      "en→ru": {
+        "unique_cases": 50,
+        "baseline": {
+          "none": 31,
+          "minor": 8,
+          "major": 11
+        },
+        "candidate": {
+          "none": 30,
+          "minor": 9,
+          "major": 11
+        }
+      },
+      "ru→en": {
+        "unique_cases": 50,
+        "baseline": {
+          "none": 33,
+          "major": 13,
+          "minor": 4
+        },
+        "candidate": {
+          "none": 33,
+          "major": 13,
+          "minor": 4
+        }
+      }
+    }
+  },
+  "preference_by_direction": {
+    "root": {
+      "en→ru": {
+        "tie": 47,
+        "candidate_preferred": 1,
+        "uncertain_preference": 1,
+        "baseline_preferred": 1
+      },
+      "ru→en": {
+        "tie": 48,
+        "candidate_preferred": 1,
+        "uncertain_preference": 1
+      }
+    },
+    "independent": {
+      "en→ru": {
+        "tie": 48,
+        "candidate_preferred": 1,
+        "baseline_preferred": 1
+      },
+      "ru→en": {
+        "tie": 49,
+        "baseline_preferred": 1
+      }
+    }
+  },
+  "quality_decision": {
+    "new_confirmed_asymmetric_major_or_critical": 0,
+    "major_cases_per_profile_per_reviewer": 24,
+    "critical_cases": 0,
+    "minor_tradeoffs": [
+      "Candidate донос adds negative connotation to report; baseline preferred by both reviewers.",
+      "Candidate completion-status wording is closer, but shared grammatical/backorder defects and uncertain major interpretation remain.",
+      "Candidate omits explicit separate for delivery; independent review assigns minor baseline preference, root records uncertain baseline preference.",
+      "Root prefers candidate Alex inflection and lamp-event aspect as minor improvements; independent review treats admissible name/gender/state ambiguity separately and assigns no confirmed semantic winner."
+    ],
+    "not_a_quality_improvement_claim": true,
+    "scope": "Same model/precision/runtime, changed decoder beam; complete whole-input RUEN outputs, not actual app chunk planner. Two model-assisted assessments, not independent human expertise. Prior exact assessments reused; new20 read before unmasking."
+  },
+  "admission_reason": "Fixed final100 confirms about10% pooled gain with all three paired blocks faster, stable controls and better p50/p95. The literal every-pair>=10% diagnostic is false. Both assessments retain24 shared major cases and no new confirmed major/critical; minor tradeoffs are disclosed rather than converted to quality gains. This supports a bounded actual scalar transfer gate, not product acceptance or an automatic language expansion.",
+  "next": {
+    "scope_receipt": "e09-possible-integration-scope.json",
+    "actual_scalar_functional": "required",
+    "actual_scalar_fresh_three_pairs_plus_drift": "required",
+    "actual_app_short_smoke": "required",
+    "product_change_already_made": false,
+    "other_parameter_sweep": "not_applicable; one measured dominant-stage factor was selected, no evidence justifies a combinatorial sweep"
+  }
+}

@@ -1,0 +1,35 @@
+In file included from <REPO>/.build/translation-continuation-2026-12-01/e05-native-production/production/OpusRuntime.cpp:2:
+In file included from <REPO>/Dependencies/vendor/CTranslate2/include/ctranslate2/models/model.h:6:
+<REPO>/Dependencies/vendor/CTranslate2/include/nlohmann/json.hpp:24314:35: warning: identifier '_json' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 24314 | inline nlohmann::json operator "" _json(const char* s, std::size_t n)
+       |                       ~~~~~~~~~~~~^~~~~
+       |                       operator""_json
+<REPO>/Dependencies/vendor/CTranslate2/include/nlohmann/json.hpp:24322:49: warning: identifier '_json_pointer' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 24322 | inline nlohmann::json::json_pointer operator "" _json_pointer(const char* s, std::size_t n)
+       |                                     ~~~~~~~~~~~~^~~~~~~~~~~~~
+       |                                     operator""_json_pointer
+<REPO>/Dependencies/vendor/CTranslate2/include/nlohmann/json.hpp:24386:58: warning: identifier '_json' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 24386 |     using nlohmann::literals::json_literals::operator "" _json; // NOLINT(misc-unused-using-decls,google-global-names-in-headers)
+       |                                              ~~~~~~~~~~~~^~~~~
+       |                                              operator""_json
+<REPO>/Dependencies/vendor/CTranslate2/include/nlohmann/json.hpp:24387:58: warning: identifier '_json_pointer' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 24387 |     using nlohmann::literals::json_literals::operator "" _json_pointer; //NOLINT(misc-unused-using-decls,google-global-names-in-headers)
+       |                                              ~~~~~~~~~~~~^~~~~~~~~~~~~
+       |                                              operator""_json_pointer
+In file included from <REPO>/.build/translation-continuation-2026-12-01/e05-native-production/production/OpusRuntime.cpp:2:
+In file included from <REPO>/Dependencies/vendor/CTranslate2/include/ctranslate2/models/model.h:9:
+In file included from <REPO>/Dependencies/vendor/CTranslate2/include/ctranslate2/storage_view.h:7:
+In file included from <REPO>/Dependencies/vendor/CTranslate2/include/ctranslate2/types.h:6:
+<REPO>/Dependencies/vendor/CTranslate2/include/half_float/half.hpp:445:20: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  445 |                 half operator "" _h(long double);
+      |                      ~~~~~~~~~~~~^~
+      |                      operator""_h
+<REPO>/Dependencies/vendor/CTranslate2/include/half_float/half.hpp:2264:36: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2264 |                 friend half literal::operator "" _h(long double);
+      |                                      ~~~~~~~~~~~~^~
+      |                                      operator""_h
+<REPO>/Dependencies/vendor/CTranslate2/include/half_float/half.hpp:2279:27: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2279 |                 inline half operator "" _h(long double value) { return half(detail::binary, detail::float2half<half::round_style>(value)); }
+      |                             ~~~~~~~~~~~~^~
+      |                             operator""_h
+7 warnings generated.

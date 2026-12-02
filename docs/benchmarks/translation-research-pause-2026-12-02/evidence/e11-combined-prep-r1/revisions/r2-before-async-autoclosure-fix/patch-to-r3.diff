@@ -1,0 +1,32 @@
+--- a/scripts/research/mac-index-runtime/e11_fullchain_common.swift
++++ b/scripts/research/mac-index-runtime/e11_fullchain_common.swift
+@@ -498,9 +498,11 @@
+                             row["pcmPeakAmplitude"] = player.samples.map { abs($0) }.max() ?? 0
+                         }
+                         if let diagnostics = translation.diagnostics, profile.model == .opusDirections {
+-                            let first = try XCTUnwrap(try JSONSerialization.jsonObject(with: await diagnostics()) as? [String: Any])
++                            let firstData = try await diagnostics()
++                            let first = try XCTUnwrap(try JSONSerialization.jsonObject(with: firstData) as? [String: Any])
+                             let boundary = try await memory.mark(label + "-resident-directions", workerPID: nil)
+-                            let last = try XCTUnwrap(try JSONSerialization.jsonObject(with: await diagnostics()) as? [String: Any])
++                            let lastData = try await diagnostics()
++                            let last = try XCTUnwrap(try JSONSerialization.jsonObject(with: lastData) as? [String: Any])
+                             func hasPair(_ state: [String: Any]) -> Bool {
+                                 state["configuredCapacity"] as? Int == 2 && state["effectiveCapacity"] as? Int == 2 &&
+                                 state["liveContexts"] as? Int == 2 && state["preparedContexts"] as? Int == 2 &&
+--- a/apps/macos/tests/runtime/MacMLXIntegrationTests.swift
++++ b/apps/macos/tests/runtime/MacMLXIntegrationTests.swift
+@@ -988,9 +988,11 @@
+                             row["pcmPeakAmplitude"] = player.samples.map { abs($0) }.max() ?? 0
+                         }
+                         if let diagnostics = translation.diagnostics, profile.model == .opusDirections {
+-                            let first = try XCTUnwrap(try JSONSerialization.jsonObject(with: await diagnostics()) as? [String: Any])
++                            let firstData = try await diagnostics()
++                            let first = try XCTUnwrap(try JSONSerialization.jsonObject(with: firstData) as? [String: Any])
+                             let boundary = try await memory.mark(label + "-resident-directions", workerPID: nil)
+-                            let last = try XCTUnwrap(try JSONSerialization.jsonObject(with: await diagnostics()) as? [String: Any])
++                            let lastData = try await diagnostics()
++                            let last = try XCTUnwrap(try JSONSerialization.jsonObject(with: lastData) as? [String: Any])
+                             func hasPair(_ state: [String: Any]) -> Bool {
+                                 state["configuredCapacity"] as? Int == 2 && state["effectiveCapacity"] as? Int == 2 &&
+                                 state["liveContexts"] as? Int == 2 && state["preparedContexts"] as? Int == 2 &&

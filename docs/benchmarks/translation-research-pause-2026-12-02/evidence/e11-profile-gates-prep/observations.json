@@ -1,0 +1,473 @@
+{
+  "schema": "kat.e11.profile-gates-preflight.v1",
+  "host_id": "m1-max",
+  "client_date": "2026-12-01",
+  "status": "read_only_preparation_not_build_or_runtime_pass",
+  "profiles": {
+    "direct": {
+      "project_path": "<REPO>/apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "project_sha256": "58e76f856dc23d329a7141390914dbc47bcae4f2443f653268dc1a053ef5f147",
+      "release": {
+        "name": "Release",
+        "settings": {
+          "KAT_MAC_PROFILE": "modern",
+          "LD_RUNPATH_SEARCH_PATHS": [
+            "$(inherited)",
+            "@executable_path/../Frameworks"
+          ],
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/macos/Info.plist",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/macos/KatMac.entitlements",
+          "CODE_SIGN_STYLE": "Manual",
+          "PRODUCT_NAME": "Kat translator",
+          "HEADER_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/headers",
+            "$(KAT_REPO_ROOT)/shared/native/TranslationRuntime",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos15/StandalonePython/python/include/python3.11"
+          ],
+          "ENABLE_HARDENED_RUNTIME": "NO",
+          "PRODUCT_BUNDLE_IDENTIFIER": "org.openoffline.translator.mac",
+          "LIBRARY_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos"
+          ]
+        },
+        "base_configuration": ".build/macos-signing.xcconfig",
+        "existing_signing_fields": [
+          "CODE_SIGN_ENTITLEMENTS",
+          "CODE_SIGN_IDENTITY",
+          "CODE_SIGN_STYLE"
+        ]
+      },
+      "sandbox": "NO",
+      "project_configurations": [
+        {
+          "name": "Debug",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "26.2",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        },
+        {
+          "name": "Release",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "26.2",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        }
+      ],
+      "scheme": "<REPO>/apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "build_action": "<BuildAction parallelizeBuildables=\"YES\" buildImplicitDependencies=\"YES\"><BuildActionEntries><BuildActionEntry buildForTesting=\"YES\" buildForRunning=\"YES\" buildForProfiling=\"YES\" buildForArchiving=\"YES\" buildForAnalyzing=\"YES\"><BuildableReference BuildableIdentifier=\"primary\" BlueprintIdentifier=\"0E8A3AD980EC179856012B7E\" BuildableName=\"Kat translator.app\" BlueprintName=\"KatTranslatorMac\" ReferencedContainer=\"container:KatTranslatorMac.xcodeproj\" /></BuildActionEntry></BuildActionEntries></BuildAction>",
+      "pre_post_actions": [],
+      "target_dependencies": [],
+      "identity_kind": "$(KAT_MAC_SIGNING_IDENTITY)",
+      "packages": {
+        "local": [
+          "../../shared/packages/SpeechRecognitionRuntime",
+          "../../shared/packages/OfflineCore"
+        ],
+        "remote": []
+      },
+      "compile_source_count": 90,
+      "resource_count": 149
+    },
+    "store": {
+      "project_path": "<REPO>/.build/macos-store-project/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "project_sha256": "364c8dc7d4f291275280f19ff0d5d20f5affe72c74dfcd45bbad3ae9197781ad",
+      "release": {
+        "name": "Release",
+        "settings": {
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/macos/KatMacStore.entitlements",
+          "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator",
+          "LIBRARY_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos"
+          ],
+          "CODE_SIGN_STYLE": "Automatic",
+          "KAT_MAC_PROFILE": "modern",
+          "LD_RUNPATH_SEARCH_PATHS": [
+            "$(inherited)",
+            "@executable_path/../Frameworks"
+          ],
+          "HEADER_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/headers",
+            "$(KAT_REPO_ROOT)/shared/native/TranslationRuntime",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python/include/python3.11"
+          ],
+          "PRODUCT_NAME": "Kat translator",
+          "ENABLE_HARDENED_RUNTIME": "NO",
+          "INFOPLIST_FILE": "<REPO>/.build/macos-appstore/1.1.0-79/Info.plist"
+        },
+        "base_configuration": null,
+        "existing_signing_fields": [
+          "CODE_SIGN_ENTITLEMENTS",
+          "CODE_SIGN_IDENTITY",
+          "CODE_SIGN_STYLE",
+          "DEVELOPMENT_TEAM"
+        ]
+      },
+      "sandbox": "YES",
+      "project_configurations": [
+        {
+          "name": "Debug",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "26.2",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        },
+        {
+          "name": "Release",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "26.2",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        }
+      ],
+      "scheme": "<REPO>/.build/macos-store-project/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "build_action": "<BuildAction parallelizeBuildables=\"YES\" buildImplicitDependencies=\"YES\"><BuildActionEntries><BuildActionEntry buildForTesting=\"YES\" buildForRunning=\"YES\" buildForProfiling=\"YES\" buildForArchiving=\"YES\" buildForAnalyzing=\"YES\"><BuildableReference BuildableIdentifier=\"primary\" BlueprintIdentifier=\"0E8A3AD980EC179856012B7E\" BuildableName=\"Kat translator.app\" BlueprintName=\"KatTranslatorMac\" ReferencedContainer=\"container:KatTranslatorMac.xcodeproj\" /></BuildActionEntry></BuildActionEntries></BuildAction>",
+      "pre_post_actions": [],
+      "target_dependencies": [],
+      "identity_kind": "Apple Development",
+      "packages": {
+        "local": [
+          "../../shared/packages/SpeechRecognitionRuntime",
+          "../../shared/packages/OfflineCore"
+        ],
+        "remote": []
+      },
+      "compile_source_count": 90,
+      "resource_count": 149
+    },
+    "compatible": {
+      "project_path": "<REPO>/.build/macos15-project/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "project_sha256": "f8d80f541abf5402b5888da248e5e52662a31c952fde0d7db5f9b9c4c6eb6b48",
+      "release": {
+        "name": "Release",
+        "settings": {
+          "KAT_MAC_PROFILE": "macos15",
+          "LD_RUNPATH_SEARCH_PATHS": [
+            "$(inherited)",
+            "@executable_path/../Frameworks"
+          ],
+          "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/.build/macos15-config/Info.plist",
+          "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/apps/macos/KatMac.entitlements",
+          "CODE_SIGN_STYLE": "Manual",
+          "PRODUCT_NAME": "Kat translator",
+          "HEADER_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/headers",
+            "$(KAT_REPO_ROOT)/shared/native/TranslationRuntime",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos/headers",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos15/StandalonePython/python/include/python3.11"
+          ],
+          "ENABLE_HARDENED_RUNTIME": "NO",
+          "PRODUCT_BUNDLE_IDENTIFIER": "org.openoffline.translator.mac",
+          "LIBRARY_SEARCH_PATHS": [
+            "$(inherited)",
+            "$(KAT_REPO_ROOT)/Dependencies/build/macos"
+          ]
+        },
+        "base_configuration": ".build/macos-signing.xcconfig",
+        "existing_signing_fields": [
+          "CODE_SIGN_ENTITLEMENTS",
+          "CODE_SIGN_IDENTITY",
+          "CODE_SIGN_STYLE"
+        ]
+      },
+      "sandbox": "NO",
+      "project_configurations": [
+        {
+          "name": "Debug",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "15.0",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        },
+        {
+          "name": "Release",
+          "settings": {
+            "MACOSX_DEPLOYMENT_TARGET": "15.0",
+            "KAT_REPO_ROOT": "$(PROJECT_DIR)/../..",
+            "ARCHS": "arm64",
+            "SDKROOT": "macosx"
+          }
+        }
+      ],
+      "scheme": "<REPO>/.build/macos15-project/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "build_action": "<BuildAction parallelizeBuildables=\"YES\" buildImplicitDependencies=\"YES\"><BuildActionEntries><BuildActionEntry buildForTesting=\"YES\" buildForRunning=\"YES\" buildForProfiling=\"YES\" buildForArchiving=\"YES\" buildForAnalyzing=\"YES\"><BuildableReference BuildableIdentifier=\"primary\" BlueprintIdentifier=\"0E8A3AD980EC179856012B7E\" BuildableName=\"Kat translator.app\" BlueprintName=\"KatTranslatorMac\" ReferencedContainer=\"container:KatTranslatorMac.xcodeproj\" /></BuildActionEntry></BuildActionEntries></BuildAction>",
+      "pre_post_actions": [],
+      "target_dependencies": [],
+      "identity_kind": "$(KAT_MAC_SIGNING_IDENTITY)",
+      "packages": {
+        "local": [
+          "../../shared/packages/SpeechRecognitionRuntime",
+          "../../shared/packages/OfflineCore"
+        ],
+        "remote": []
+      },
+      "compile_source_count": 90,
+      "resource_count": 149
+    }
+  },
+  "source_set_comparisons": {
+    "store": {
+      "PBXSourcesBuildPhase": {
+        "same": true,
+        "only_profile": [],
+        "only_direct": [],
+        "count": 90
+      },
+      "PBXFrameworksBuildPhase": {
+        "same": false,
+        "only_profile": [
+          "Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python/lib/libpython3.11.dylib"
+        ],
+        "only_direct": [
+          "Dependencies/build/macos15/StandalonePython/python/lib/libpython3.11.dylib"
+        ],
+        "count": 9
+      },
+      "PBXResourcesBuildPhase": {
+        "same": true,
+        "only_profile": [],
+        "only_direct": [],
+        "count": 149
+      }
+    },
+    "compatible": {
+      "PBXSourcesBuildPhase": {
+        "same": true,
+        "only_profile": [],
+        "only_direct": [],
+        "count": 90
+      },
+      "PBXFrameworksBuildPhase": {
+        "same": true,
+        "only_profile": [],
+        "only_direct": [],
+        "count": 9
+      },
+      "PBXResourcesBuildPhase": {
+        "same": true,
+        "only_profile": [],
+        "only_direct": [],
+        "count": 149
+      }
+    }
+  },
+  "runtime_metadata": {
+    "index-mlx": {
+      "manifest_path": "<REPO>/Dependencies/build/index-mlx/runtime-files.json",
+      "manifest_bytes": 1070231,
+      "manifest_sha256": "e6757e22b931444b33f5f765245ff982aa151361b3948c7e5ad43f256821f7d0",
+      "schema": null,
+      "inventory_sha256": "b898fbe348f151576f9f34dec594921023bc093df5ce01f1bd780fb107f9e8b0",
+      "file_count": 6574,
+      "mlx_metadata": {
+        "mlx-0.32.5.dist-info/METADATA": {
+          "bytes": 6225,
+          "sha256": "70794d35dc31dfd052f50c94b3f940c7bc152bab9fc193c9edd5a070aa7e9db8"
+        },
+        "mlx_metal-0.32.5.dist-info/METADATA": {
+          "bytes": 5108,
+          "sha256": "f4de898ff1b089c3eaa42ec803d45eb9d2a3a6efa9b1225947d792413c92bb75"
+        }
+      },
+      "tree_exists": true,
+      "tree_is_symlink": false
+    },
+    "index-mlx-macos15": {
+      "manifest_path": "<REPO>/Dependencies/build/index-mlx-macos15/runtime-files.json",
+      "manifest_bytes": 1068316,
+      "manifest_sha256": "563b5854b6ff429085bc01cc5f9e27d05e5dbb034930345e8b0c793b1eb7d63f",
+      "schema": null,
+      "inventory_sha256": "203847d729fc7c34e03ca0f4a932a4cda7e828100e1c9866187d54b0fc6a87a0",
+      "file_count": 6561,
+      "mlx_metadata": {
+        "mlx-0.32.2.dist-info/METADATA": {
+          "bytes": 5863,
+          "sha256": "d3454348122b9b131c3b8f97587635e0b13baa6d7805da27e1334d39214f1a41"
+        },
+        "mlx_metal-0.32.2.dist-info/METADATA": {
+          "bytes": 5108,
+          "sha256": "25e337174b2dfa59887a097701ebe1c9d57ab1c4ca993a512c554a5f399080b1"
+        }
+      },
+      "tree_exists": true,
+      "tree_is_symlink": false
+    },
+    "store_no_tls": {
+      "python_root": "<REPO>/Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python",
+      "libpython_exists": true,
+      "helper_exists": true,
+      "disabled_module_filenames": []
+    }
+  },
+  "info_plists": {
+    "apps/macos/Info.plist": {
+      "exists": true,
+      "bytes": 2166,
+      "sha256": "106921f841d1dc5efd4a9b11979af291dbb6e92b5f92955ccb3cd5b18496b4bb",
+      "metadata": {
+        "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+        "CFBundleShortVersionString": "0.7.0",
+        "CFBundleVersion": "69",
+        "LSMinimumSystemVersion": "27.0",
+        "KatBuildProfile": null,
+        "ITSAppUsesNonExemptEncryption": null
+      }
+    },
+    ".build/macos15-config/Info.plist": {
+      "exists": true,
+      "bytes": 2220,
+      "sha256": "b33d09d3c0776e3a909008c83aedf088434ac29adbfd2b739deb1944f397be21",
+      "metadata": {
+        "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+        "CFBundleShortVersionString": "0.7.0",
+        "CFBundleVersion": "69",
+        "LSMinimumSystemVersion": "15.0",
+        "KatBuildProfile": "macos15",
+        "ITSAppUsesNonExemptEncryption": null
+      }
+    },
+    ".build/macos-appstore/1.1.0-79/Info.plist": {
+      "exists": true,
+      "bytes": 2278,
+      "sha256": "0374fb0a679c6f8fb98bf38f1b8260c3f52b4df79d3352d4b3f2cd032d2ccc1e",
+      "metadata": {
+        "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+        "CFBundleShortVersionString": "1.1.0",
+        "CFBundleVersion": "79",
+        "LSMinimumSystemVersion": "27.0",
+        "KatBuildProfile": "mac-app-store",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  },
+  "store_python_provenance": {
+    "exists": true,
+    "bytes": 529,
+    "sha256": "5adce8c7124236bd86ab2e603581f31fe6e899be5454373a4e3c90bbfc449986",
+    "metadata": {
+      "pythonVersion": "3.11.17",
+      "sourceURL": "https://www.python.org/ftp/python/3.11.17/Python-3.11.17.tar.xz",
+      "sourceSHA256": "bfb74ad39efae27cda510f134ab408e00f9992c56851cfc0b1cdb5646da11599",
+      "disabledModules": [
+        "_ssl",
+        "_hashlib",
+        "_tkinter"
+      ],
+      "deploymentTarget": "15.0",
+      "configure": [
+        "--enable-shared",
+        "--without-static-libpython",
+        "--with-ensurepip=no",
+        "--disable-test-modules",
+        "--with-pkg-config=no"
+      ],
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+    }
+  },
+  "research_host_selection": {
+    "settings": {
+      "ENABLE_APP_SANDBOX": "NO",
+      "CODE_SIGN_STYLE": "Manual",
+      "CODE_SIGN_ENTITLEMENTS": "$(KAT_REPO_ROOT)/.build/acceptance-host.entitlements",
+      "PRODUCT_BUNDLE_IDENTIFIER": "app.kattranslator.mlxacceptance.e0120261202.r3",
+      "KAT_MAC_PROFILE": "modern",
+      "INFOPLIST_FILE": "$(KAT_REPO_ROOT)/apps/macos/Info.plist"
+    },
+    "local_packages": [
+      "../../shared/packages/SpeechRecognitionRuntime",
+      "../../shared/packages/OfflineCore"
+    ],
+    "remote_packages": []
+  },
+  "entitlements": {
+    "apps/macos/KatMac.entitlements": {
+      "sha256": "289696af9834a7ee41aca4c1cd3aa95fc38f9ae2e83655b1d4b86c1ccab771ee",
+      "keys": [
+        "com.apple.security.device.audio-input"
+      ],
+      "permissions": {
+        "com.apple.security.device.audio-input": true
+      }
+    },
+    "apps/macos/KatMacStore.entitlements": {
+      "sha256": "f7a73ab2b1e775bfaa035f1a1ccc57c742e6755f04dbfa5d1640302312cf4320",
+      "keys": [
+        "com.apple.security.app-sandbox",
+        "com.apple.security.device.audio-input",
+        "com.apple.security.files.user-selected.read-write",
+        "com.apple.security.network.client"
+      ],
+      "permissions": {
+        "com.apple.security.app-sandbox": true,
+        "com.apple.security.device.audio-input": true,
+        "com.apple.security.files.user-selected.read-write": true,
+        "com.apple.security.network.client": true
+      }
+    },
+    "apps/macos/KatMacHelper.entitlements": {
+      "sha256": "def90a0f9a48b78e8aaa6812ed5ad35662b83645bd249d056db00aeeb14c0f30",
+      "keys": [
+        "com.apple.security.app-sandbox",
+        "com.apple.security.inherit"
+      ],
+      "permissions": {
+        "com.apple.security.app-sandbox": true,
+        "com.apple.security.inherit": true
+      }
+    }
+  },
+  "current_shipping_source_diff_paths": [],
+  "historical_signing_receipt_scope": {
+    "path": ".build/signing-readiness-2026-12-01/current-status.json",
+    "observed": {
+      "historical_mac_1_1_0_79_export_exit": 0,
+      "native_development_sign_verify_repeat_exit": [
+        0,
+        0,
+        0
+      ],
+      "fresh_source_release_build": false,
+      "uploaded": false
+    },
+    "limits": "Saved historical export/signing readiness only, not a fresh selected-source Store build or current App Store state. Account/key/profile stores were not queried."
+  },
+  "performed": [
+    "small source/config/project parsing",
+    "source-list comparison",
+    "small existing runtime manifest metadata only",
+    "file-name presence for disabled no-TLS extensions",
+    "otool/lipo load-command metadata of three existing OpusRuntime inputs"
+  ],
+  "not_performed": [
+    "xcodebuild",
+    "project generation",
+    "archive/export/provisioning",
+    "profile or account/key queries or changes",
+    "runtime imports",
+    "large runtime/model tree hashes",
+    "model/fixture copies or inference",
+    "device scans",
+    "current App Store access",
+    "installation"
+  ]
+}

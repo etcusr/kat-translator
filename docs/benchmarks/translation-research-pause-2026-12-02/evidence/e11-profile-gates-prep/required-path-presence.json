@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "checked": "2026-12-02T00:11:02.216905-08:00",
+  "scope": "Path stat only, not a byte/integrity/runtime/signing validation",
+  "paths": {
+    "Dependencies/build/macos15/liblzma.5.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos/libTranslationRuntime.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos/libwhisper.a": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos/libonnxruntime.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/opus-gpu/OpusPython": {
+      "exists": true,
+      "is_file": false,
+      "is_directory": true,
+      "is_symlink": false
+    },
+    "Dependencies/build/mac-glossary/files.json": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/wayu/WayuPython": {
+      "exists": true,
+      "is_file": false,
+      "is_directory": true,
+      "is_symlink": false
+    },
+    "Dependencies/build/omnivoice/OmniVoiceRuntime.xcframework/macos-arm64/OmniVoiceRuntime.framework": {
+      "exists": true,
+      "is_file": false,
+      "is_directory": true,
+      "is_symlink": false
+    },
+    "Dependencies/build/speech-macos/sherpa-onnx.xcframework/macos-arm64_x86_64/libsherpa-onnx-c-api.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    ".build/wayu-env/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.1.30.0.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos15/StandalonePython/python/bin/python3.11": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos15/StandalonePython/python/lib/libpython3.11.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python/bin/python3.11": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    "Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python/lib/libpython3.11.dylib": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    },
+    ".build/macos-signing.xcconfig": {
+      "exists": true,
+      "is_file": true,
+      "is_directory": false,
+      "is_symlink": false
+    }
+  }
+}

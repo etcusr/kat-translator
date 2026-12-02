@@ -1,0 +1,191 @@
+{
+  "origin": "New synthetic directional inputs frozen before E05 inference; no private text; distinct from known E00/E04 and legacy RU-EN E05 corpora.",
+  "scope": "Eight presegmented Text/OCR document scenarios: two each EN-ES, ES-EN, RU-DE, DE-RU; 32 unique segments. Segmentation held fixed across batch sizes. Not a complete OCR pipeline test.",
+  "created": "2026-12-01T18:40:04.232396-08:00",
+  "cases": [
+    {
+      "id": "e05-en-es-archive",
+      "source": "en",
+      "target": "es",
+      "segments": [
+        {
+          "id": "e05-en-es-archive-1",
+          "text": "The archive will close on 14 March at 17:20."
+        },
+        {
+          "id": "e05-en-es-archive-2",
+          "text": "Return the numbered folders to cabinet C, but leave the unnumbered folders on the desk."
+        },
+        {
+          "id": "e05-en-es-archive-3",
+          "text": "Maya must check the index before Leo seals the boxes."
+        },
+        {
+          "id": "e05-en-es-archive-4",
+          "text": "If a page is missing, record its number; do not insert a blank replacement."
+        }
+      ]
+    },
+    {
+      "id": "e05-es-en-workshop",
+      "source": "es",
+      "target": "en",
+      "segments": [
+        {
+          "id": "e05-es-en-workshop-1",
+          "text": "El taller aceptó seis bicicletas para revisión, pero solo cuatro necesitan frenos nuevos."
+        },
+        {
+          "id": "e05-es-en-workshop-2",
+          "text": "La bicicleta verde pertenece a Sonia; la amarilla es de Tomás."
+        },
+        {
+          "id": "e05-es-en-workshop-3",
+          "text": "No cobre otra vez los 18 euros del transporte."
+        },
+        {
+          "id": "e05-es-en-workshop-4",
+          "text": "Las piezas llegarán el lunes después de las 11:35, no antes."
+        }
+      ]
+    },
+    {
+      "id": "e05-ru-de-delivery",
+      "source": "ru",
+      "target": "de",
+      "segments": [
+        {
+          "id": "e05-ru-de-delivery-1",
+          "text": "В накладной указаны семь шкафов и четырнадцать полок."
+        },
+        {
+          "id": "e05-ru-de-delivery-2",
+          "text": "Шкаф с синей меткой оставьте в комнате 308."
+        },
+        {
+          "id": "e05-ru-de-delivery-3",
+          "text": "Ирина подписывает акт только после того, как Павел проверит замки."
+        },
+        {
+          "id": "e05-ru-de-delivery-4",
+          "text": "Если повреждена упаковка, сфотографируйте её до вскрытия."
+        }
+      ]
+    },
+    {
+      "id": "e05-de-ru-museum",
+      "source": "de",
+      "target": "ru",
+      "segments": [
+        {
+          "id": "e05-de-ru-museum-1",
+          "text": "Am Mittwoch öffnet die Ausstellung erst um 10:45 Uhr."
+        },
+        {
+          "id": "e05-de-ru-museum-2",
+          "text": "Die Eintrittskarte gilt für zwei Erwachsene und ein Kind."
+        },
+        {
+          "id": "e05-de-ru-museum-3",
+          "text": "Besucher dürfen den roten Saal betreten, aber den dahinterliegenden Lagerraum nicht."
+        },
+        {
+          "id": "e05-de-ru-museum-4",
+          "text": "Geben Sie den Audioguide am Ausgang zurück; behalten Sie die Quittung."
+        }
+      ]
+    },
+    {
+      "id": "e05-en-es-library",
+      "source": "en",
+      "target": "es",
+      "segments": [
+        {
+          "id": "e05-en-es-library-1",
+          "text": "The library card expires on 30 September."
+        },
+        {
+          "id": "e05-en-es-library-2",
+          "text": "Renewal is free if the cardholder returns all borrowed books."
+        },
+        {
+          "id": "e05-en-es-library-3",
+          "text": "The three overdue magazines belong in the blue return box."
+        },
+        {
+          "id": "e05-en-es-library-4",
+          "text": "Do not remove the note attached to the damaged atlas."
+        }
+      ]
+    },
+    {
+      "id": "e05-es-en-travel",
+      "source": "es",
+      "target": "en",
+      "segments": [
+        {
+          "id": "e05-es-en-travel-1",
+          "text": "El tren de Valencia saldrá de la vía 5 a las 19:25."
+        },
+        {
+          "id": "e05-es-en-travel-2",
+          "text": "Este billete permite cambiar la hora, pero no la ciudad de destino."
+        },
+        {
+          "id": "e05-es-en-travel-3",
+          "text": "Si viaja con una bicicleta, reserve el espacio antes de subir."
+        },
+        {
+          "id": "e05-es-en-travel-4",
+          "text": "Lucía conserva los billetes originales y entrega las copias a Diego."
+        }
+      ]
+    },
+    {
+      "id": "e05-ru-de-equipment",
+      "source": "ru",
+      "target": "de",
+      "segments": [
+        {
+          "id": "e05-ru-de-equipment-1",
+          "text": "Датчик на верхней панели показывает 6,4 вольта."
+        },
+        {
+          "id": "e05-ru-de-equipment-2",
+          "text": "Нижний датчик отключён и не должен участвовать в расчёте."
+        },
+        {
+          "id": "e05-ru-de-equipment-3",
+          "text": "Сохраните старый кабель до завершения повторного измерения."
+        },
+        {
+          "id": "e05-ru-de-equipment-4",
+          "text": "Отчёт за апрель заменяет только первую версию таблицы, а не весь журнал."
+        }
+      ]
+    },
+    {
+      "id": "e05-de-ru-rental",
+      "source": "de",
+      "target": "ru",
+      "segments": [
+        {
+          "id": "e05-de-ru-rental-1",
+          "text": "Der Mietwagen muss am 22. November bis 08:10 Uhr zurückgegeben werden."
+        },
+        {
+          "id": "e05-de-ru-rental-2",
+          "text": "Die Buchung umfasst einen Kindersitz, jedoch kein Navigationsgerät."
+        },
+        {
+          "id": "e05-de-ru-rental-3",
+          "text": "Wenn das Büro geschlossen ist, werfen Sie den Schlüssel in den silbernen Briefkasten."
+        },
+        {
+          "id": "e05-de-ru-rental-4",
+          "text": "Notieren Sie den Kilometerstand, bevor Sie den Motor ausschalten."
+        }
+      ]
+    }
+  ]
+}

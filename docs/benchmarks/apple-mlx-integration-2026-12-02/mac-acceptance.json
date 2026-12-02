@@ -1,0 +1,175 @@
+{
+  "attempts": [
+    {
+      "id": "r2-startup-guard",
+      "reason": "Foundation ignored environment TMPDIR and resolved shared user temp; mandatory startup guard stopped before cleanup/inference",
+      "resolution": "Use unique disposable signing sandbox with exact container-temp guard",
+      "result": "blocked before AppModel",
+      "xcodebuild_exit_code": 65
+    },
+    {
+      "failed": 2,
+      "failed_cases": [
+        "MacRuntimeTests/MacMLXIntegrationTests/testChunksDefaultOnAndPreserveExplicitChoice",
+        "MacRuntimeTests/MacMLXIntegrationTests/testGlossaryDefaultOffAndSavedChoice"
+      ],
+      "id": "r3-initial",
+      "passed": 4,
+      "real_MLX_cases": "Both passed in this attempt",
+      "reason": "Two launch option overrides in NSArgumentDomain defeated suite-specific preference mutations",
+      "resolution": "Remove only the two forced option arguments in a copied xctestrun; preserve app binary and remaining environment",
+      "skipped": 0,
+      "total": 6,
+      "xcodebuild_exit_code": 65
+    },
+    {
+      "app_binary_and_environment_unchanged_from_r3_initial": true,
+      "failed": 0,
+      "id": "r3-no-option-overrides",
+      "passed": 6,
+      "result": "Passed",
+      "skipped": 0,
+      "total": 6
+    }
+  ],
+  "evidence_sha256": {
+    "CPU_reproducibility_test_log": "f5b11e6412f6465e73f6128a380d74bfc49895f06d868a903b9b74fd8bbd4e06",
+    "CPU_reproducibility_tests": "d8905ce6c998a5ce6b06874a80fe3157021d830fbeb1e484384b070506ac2cdd",
+    "actual_signed_entitlements": "49da580df01781202197b2a3315aa84ca823dd80f5a800c5fd2265b28acb8acf",
+    "argument_only_adjustment": "3b8b7302f4ce63a41c1c8271222ef6c62d4c1b1a3482d6f29851cec3036fbee9",
+    "catalog_seed": "b4371c1a0634ebb921d9eeae38d577d77f72f9aefc584efaf6aefaf73d32d941",
+    "failed_startup_guard_log": "a83fa19bc3272aed92733be9e69b281e36fd3ff5db93b234fb4887aa19eaae66",
+    "final_test_log": "c0f5cb4df83f2c14181dd108bfb9d4d955c1f7183748739ddee372940963ea2e",
+    "final_xcresult_summary": "fb33643f26f05966e684b77c84f4cfc9ee7ee3094cd4ded8ce4e842d5fe3b607",
+    "first_r3_log": "db66b8ece7551d3f865a02620940e28cfb4a3a0f9e8eb1058a1c5f48d6272027",
+    "fixture_followup_receipt": "3f0fdeeeab0a093f6fdaabb15b78ecf9ea285036cb7371d8f707d189e5983225",
+    "frozen_preparation_receipt": "eb119154b300ae6351a6066f894fb0f146f2bd54d083d044d45f4d6c41c91b8e",
+    "frozen_resource_receipt": "08fd687c8ea41ce8bd90298ad939f960549369e69523cf20120fb7559ad73aa9",
+    "strict_after_test_verification": "b8f6291776039bb5c10abc246ae11bfacbe6473102cdaec8f26aa102524e9a6c"
+  },
+  "final_result": {
+    "cases": [
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacIntegrationTests/testHostedTestsDisableAutomaticModelLoad",
+        "test_wall_seconds": 0.001
+      },
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacIntegrationTests/testMainTextRequestLeavesImageAndCancellationReleasesControls",
+        "test_wall_seconds": 2.083
+      },
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacMLXIntegrationTests/testChunksDefaultOnAndPreserveExplicitChoice",
+        "test_wall_seconds": 0.003
+      },
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacMLXIntegrationTests/testGlossaryDefaultOffAndSavedChoice",
+        "test_wall_seconds": 0.002
+      },
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacMLXIntegrationTests/testIsolatedAppModelTranslationLifecycle",
+        "test_wall_seconds": 10.019
+      },
+      {
+        "result": "passed",
+        "selector": "MacRuntimeTests/MacMLXIntegrationTests/testPackagedRuntimeCancellationLimitsAndRouting",
+        "test_wall_seconds": 10.611
+      }
+    ],
+    "failed": 0,
+    "passed": 6,
+    "skipped": 0,
+    "test_wall_times_are_not_performance_benchmarks": true,
+    "total": 6,
+    "xcodebuild_exit_code": 0
+  },
+  "fixture_reproducibility_followup": {
+    "CPU_tests_failed": 0,
+    "CPU_tests_passed": 4,
+    "additional_build_or_inference": false,
+    "after_sha256": "3071a1c23462d16082de805fed6c5f8ec51bf8190907c878ec91a320fe3e7b1b",
+    "before_sha256": "7de971ebd3088542986b525793eece3f06be921b0351df7ecda612b2669f84ec",
+    "changes": [
+      "Perform the same APFS catalog clone + normal ModelPackage receipt, with no verification cache",
+      "Omit the same two NSArgumentDomain option overrides removed in the successful r3 run"
+    ],
+    "file": "scripts/research/mac-index-runtime/prepare_app_acceptance.py",
+    "performed_after_frozen_app_acceptance": true,
+    "production_or_Swift_sources_changed_by_this_fixture_followup": false,
+    "scope": "Only the fixture reproducibility follow-up; not every later repository edit",
+    "tracked_CPU_tests": "scripts/validation/test_mac_app_acceptance.py",
+    "tracked_CPU_tests_result": {
+      "failed": 0,
+      "passed": 4
+    },
+    "tracked_CPU_tests_sha256": "05a92f429d1d77f8ab73b25c447e49953647cd02c1a8615694bbec65e9a8ad93"
+  },
+  "hardware_class": "Apple M1 Max",
+  "integrity": {
+    "app_binary_sha256": "a67ab451a01bc39d113090b2f97d3da7c2862db428a157a0569f3f47e5521f2e",
+    "catalog_seed": "Pinned public model clone plus ordinary ModelPackage receipt; no prebuilt verification cache; PackageStore verifies normally",
+    "model_files": 8,
+    "own_test_processes_after_completion": 0,
+    "source_files_verified_at_test_completion": 1409,
+    "source_native_model_and_packaged_freeze_after_tests": "passed"
+  },
+  "isolation": {
+    "actual_app_sandbox_entitlement": true,
+    "actual_signed_entitlement_XML_preserved": true,
+    "build_setting_ENABLE_APP_SANDBOX": "NO, retaining modern-direct Python packaging",
+    "data_and_model": "Owned fixture directories with verified APFS model clones",
+    "filesystem_write_exceptions": [
+      "<OWNED_HOST_DIRECTORY>/"
+    ],
+    "not_Store_packaging_acceptance": true,
+    "original_app_entry_and_storage_source_unchanged": true,
+    "signing": "Ad-hoc disposable test host only",
+    "source_adaptations": [
+      "apps/macos/KatMacApp.swift",
+      "scripts/generate-macos-project.py",
+      "shared/apple/Models/ModelDownloader.swift"
+    ],
+    "standard_XCTest_debugger_entitlement": true,
+    "standard_XCTest_read_only_exception": [
+      "/"
+    ],
+    "standard_test_service_lookup_count": 3,
+    "temporary_storage": "Exact unique sandbox container Data/tmp; guard before AppModel initialization"
+  },
+  "limitations": [
+    "Synthetic RU/EN scenarios; no all-language quality certification",
+    "No GUI-click or visual UI acceptance",
+    "No microphone, ASR inference or TTS synthesis acceptance",
+    "No Store runtime profile or production signing acceptance",
+    "No user-data migration or update-in-place acceptance",
+    "No comparative speed, memory or long-text completeness claim from these XCTest runs"
+  ],
+  "other_post_acceptance_change": {
+    "application_rebuild_or_inference_for_this_change": false,
+    "file": "scripts/bundle-macos-runtimes.py",
+    "scope": "Nonfunctional preparation-error hint text only; no runtime/build logic change"
+  },
+  "runtime": {
+    "mlx": "0.32.5",
+    "mlx_metal": "0.32.5",
+    "model": "Index-Translate 9B, existing pinned MLX 4-bit MTP2 package",
+    "packaging_profile": "modern direct"
+  },
+  "schema": 1,
+  "scope": "E01 macOS modern-direct runtime app acceptance in a disposable sandboxed XCTest host",
+  "status": "passed",
+  "verified_behaviors": [
+    "Production packaged C bridge and actual RoutedTranslationBackend load the frozen MLX resources",
+    "Actual AppModel text translation RU to EN and EN to RU through a real ConversationPipeline",
+    "Actual partial output, cancellation from AppModel, no late partial after drain, warm reuse",
+    "Explicit unload, reload, subsequent translation and terminal shutdown guard",
+    "Pre-cancel, cancel during generation, output-buffer rejection and native recovery",
+    "Packaged interpreter coexistence with Thai frontend tokenization",
+    "Hosted tests suppress automatic model loading; main-text cancellation releases controls",
+    "Chunk and glossary defaults and explicit saved choices"
+  ]
+}

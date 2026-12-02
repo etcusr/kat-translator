@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "architecture_feasible_implementation_review_pending",
+  "host_id": "m1-max",
+  "scope": "Read-only pinned source mapping; no MLX import, model load, inference, weights hash or runtime edits",
+  "sources": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-prep/DESIGN.md",
+      "bytes": 5987,
+      "sha256": "a8796fef20aa35d819d0c08052da0c657af8d2628fd02aac282b3125b9c67475"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/omlx/patches/mlx_lm_mtp/prompt_priming.py",
+      "bytes": 44043,
+      "sha256": "88ec5b5c9861ed49b0a42226d6ddfcc676eeecc18997b3162c79e5dddd148520"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/omlx/patches/mlx_lm_mtp/batch_generator.py",
+      "bytes": 188437,
+      "sha256": "2cd7f61f148f250135a2dfaf48326679882ac81917e935658d6bda6ff1e5f0e2"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/omlx/patches/mlx_lm_mtp/qwen35_model.py",
+      "bytes": 37735,
+      "sha256": "06049aec670d056577953a14afaa037e052169d0122059ae062f9d13228a3b65"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/mlx_lm/generate.py",
+      "bytes": 76672,
+      "sha256": "4a3bf57f5679dac73791f069268866ab5b9336e58582d436b31133984e4b6971"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/mlx_lm/models/cache.py",
+      "bytes": 58349,
+      "sha256": "c96cb169fd5e0ec4584a162dd61dc62ab08ccdca03a9850f8a491ce6809145e6"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/IndexPython/mlx_lm/models/qwen3_5.py",
+      "bytes": 20014,
+      "sha256": "10c59a71d8d739b8cdff38c7e9c7345deb9a9688e821ac37cb774d3086cac42e"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    }
+  ],
+  "boundary": {
+    "trunk_attention_offset": "C",
+    "gdn": "All Qwen ArraysCache size2 values: conv_state and SSM recurrent state; metadata interpreted under singleton-unpadded precondition",
+    "head_kv_offset": "C-1",
+    "pending_hidden": "Actual captured normed hidden of token C-1, not recomputed/raw hidden",
+    "ctx": "valid; folded=C-1; expected_offset=C; no deferred pairs; no rollback/draft stash; fresh prefill boundary, no generated tokens"
+  },
+  "required_guards": [
+    {
+      "id": "R1",
+      "rule": "Detached trunk and matching sidecar are one atomic entry; first explicit boundary-C publication only; late same-C publish cannot replace it."
+    },
+    {
+      "id": "R2",
+      "rule": "prepare_prefix_context true plus later observed state.head_history_primed; generic MTP active alone can hide a rejected seam and unprimed fallback."
+    },
+    {
+      "id": "R3",
+      "rule": "Recursive copies of every retained MLX array/list/tuple/cache attribute; materialize live clones before restore timing ends; fingerprints before/after continuation and cancel only in functional probes."
+    },
+    {
+      "id": "R4",
+      "rule": "gen.extract_cache is not itself a full detached snapshot. Stage0 returns direct references; ArraysCache.extract drops lengths/left_padding. Reject actual padding or lengths and unknown state; record singleton metadata normalization explicitly."
+    },
+    {
+      "id": "R5",
+      "rule": "Unique request ID, prepare then insert/bindUID, finally synchronize/close/release_request; verify both owned.requests and owned.uids plus host context/plan empty. New generators reuse UID0."
+    },
+    {
+      "id": "R6",
+      "rule": "Exact key binds model/runtime/worker/template/effective glossary/target/prefix token IDs and actual MTP/prefill policy; no source text or generated state beyond prefix. Clear/model reload invalidates generation."
+    },
+    {
+      "id": "R7",
+      "rule": "A cancelled/limited/error request cannot commit a pending cold entry, including final post-EOS cancellation check. Existing valid entries must remain immutable or be explicitly cleared."
+    },
+    {
+      "id": "R8",
+      "rule": "Full original prompt length N still controls1536 input and2048-N output limits; hit must not substitute uncached suffix length N-C into budgets."
+    },
+    {
+      "id": "R9",
+      "rule": "A actual Engine.run stays unwrapped; B/C scoped class patch restored even on exceptions. C timed service includes key/lookup/clone/restore/materialization/suffix/decode/output/cleanup. B cold penalty and break-even separate."
+    }
+  ],
+  "supporting_observations": {
+    "head_cache_type": "Qwen MTP make_mtp_cache returns KVCache for each head layer; upstream shallow-list clone is not generic ArraysCache clone",
+    "cleanup_hooks": "Pinned BatchGenerator remove/close call release_uids; request release remains caller responsibility",
+    "prefix_profile_warmup_storage": {
+      "trunk_bytes": 59899904,
+      "head_bytes": 1048576,
+      "pending_hidden_bytes": 8192,
+      "scope": "existing r2 boundary diagnostics, not new cache memory measurement"
+    }
+  },
+  "decision": "Continue research implementation and actual root-run functional parity/clone-speed measurement; architectural complexity is not a defer reason. No product integration or speed assertion from this source mapping."
+}

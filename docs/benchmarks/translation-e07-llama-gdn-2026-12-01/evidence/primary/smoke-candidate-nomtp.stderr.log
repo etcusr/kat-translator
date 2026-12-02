@@ -1,0 +1,3 @@
+graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
+process_ubatch: failed to compute graph, compute status: 1
+llama_decode: failed to decode, ret = 2

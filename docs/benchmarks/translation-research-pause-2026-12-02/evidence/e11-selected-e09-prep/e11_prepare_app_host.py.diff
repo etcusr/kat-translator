@@ -1,0 +1,103 @@
+--- before/e11_prepare_app_host.py
++++ e11_prepare_app_host.py
+@@ -19,7 +19,8 @@
+  "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme")
+ COMMON_TEST = "MacRuntimeTests/MacMLXIntegrationTests/testE11ClosedAudioSelectedBackendsAndCombinedMemory"
+ CANDIDATE_TEST = "MacRuntimeTests/MacMLXIntegrationTests/testE11ReadyTextOCRAndLifecycleAfterSpeech"
+-HELPER_FILES = ("e11_fullchain_common.swift", "e11_candidate_checks.swift",
++SELECTED_ORACLES_SHA = "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
++HELPER_FILES = ("opus_selected_oracles.json", "e11_fullchain_common.swift", "e11_candidate_checks.swift",
+  "e11_baseline_factory.swift", "e11_guard_support.swift", "e11_closed_audio_cases.json")
+ RUNTIME = {
+  "b0-reconstruction": dict(revision="50c22c5", version="0.32.2", count=6587,
+@@ -158,10 +159,20 @@
+     return result
+ 
+ def e05_module():
+-    path=HERE/"e05_prepare_app_host.py"
++    path=REPO/"scripts/research/mac-index-runtime/e05_prepare_app_host.py"
+     require(sha(path)=="9c328a243ca5e308d9b203cdb141f9f7cbbe85c7113041312c5566366b52c936","Frozen E05 helper changed")
+     s=importlib.util.spec_from_file_location("e11_unchanged_e05",path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
++def selected_oracles():
++    path=HERE/"opus_selected_oracles.json"
++    require(sha(path)==SELECTED_ORACLES_SHA,"Versioned selected oracle changed")
++    value=read(path)
++    require(value["schema"]=="kat.e11.opus-selected-oracles.v1" and
++            value["policy"]["workerSHA256"]=="db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8",
++            "Wrong selected oracle policy")
++    return value
+ def freeze(a):
++    require(a.variant=="selected-combination","This versioned adapter is selected-only; reuse old helpers for B0/Bn")
++    oracle=selected_oracles()
+     base,base_source,ent=base_preflight(a.base_prepared);spec,manifest=runtime_metadata(a.variant)
+     out=evidence(a.output);host=host_path(a.host_root,True)
+     revision=subprocess.run(["git","rev-parse",spec["revision"]+"^{commit}"],cwd=REPO,
+@@ -170,6 +181,8 @@
+     blobs,omitted=git_blobs(revision,names)
+     for name in CONFIGS+HOOKS:blobs[name]=(base_source/name).read_bytes()
+     originals={name:hashlib.sha256(b).hexdigest() for name,b in blobs.items()}
++    require(originals["shared/native/OpusGPU/opus_gpu.py"]==oracle["policy"]["workerSHA256"],
++            "Committed HEAD does not contain the exact admitted E09 worker; do not use a live overlay")
+     text=blobs[TEST_SOURCE].decode()
+     if "// BEGIN E11 COMMON HARNESS" in text:
+         require(a.variant=="selected-combination","Historical source unexpectedly contains E11")
+@@ -225,7 +238,7 @@
+                    prepared_layout="historical-symlink-input" if a.variant=="b0-reconstruction" else "real-apfs-clone"),
+       native=dict(root=str(native),binary=rec(native/"OpusRuntime"),
+                   sections=arm64_sections(native/"OpusRuntime")),
+-      direction_capacity=spec["capacity"],tests=[COMMON_TEST]+([CANDIDATE_TEST] if a.variant=="selected-combination" else []),
++      opus_policy=oracle["policy"],direction_capacity=spec["capacity"],tests=[COMMON_TEST]+([CANDIDATE_TEST] if a.variant=="selected-combination" else []),
+       command_environment=base["command_environment"],base_environment=base["test_environment"],
+       base_build_argv=base["build_argv"],entitlements=ent,
+       scope="fresh reconstruction of frozen configuration; common test-only adaptations; not the historical app binary",
+@@ -282,6 +295,8 @@
+         p=src/rel(name);require(p.stat().st_size==pin["bytes"] and sha(p)==pin["sha256"],"Build source changed "+name)
+ def prepare(a):
+     f=read(a.freeze);require(f["schema"]=="kat.e11.host-freeze.v1","Wrong E11 freeze")
++    require(f["variant"]=="selected-combination" and f["opus_policy"]==selected_oracles()["policy"],
++            "Only this selected revision can be prepared")
+     verify(f["base_prepared"]);base,base_source,ent=base_preflight(f["base_prepared"]["path"])
+     for row in list(f["helper_inputs"].values())+list(f["preparation_helpers"].values()):verify(row)
+     verify(f["runtime"]["manifest"]);spec,manifest=runtime_metadata(f["variant"])
+@@ -347,6 +362,8 @@
+     return [x["MacRuntimeTests"]] if "MacRuntimeTests" in x else []
+ def seal(a):
+     p=read(a.prepared);require(p["schema"]=="kat.e11.host-prepared.v1","Wrong prepared host")
++    require(p["variant"]=="selected-combination","Do not reseal historical controls with the selected adapter")
++    oracle=selected_oracles()
+     verify(p["freeze"]);f=read(p["freeze"]["path"]);verify_sources(p)
+     host=host_path(p["host_root"]);source=P(p["source_root"])
+     for name,digest in p["config_sha256"].items():require(sha(source/name)==digest,"Signing/project setting changed")
+@@ -401,6 +418,13 @@
+       files={name:sha(contents/"Resources"/name) for name in selected},model_files=p["index_model_files"])
+     resource_path=host/"resource-freeze.json";save(resource_path,resource)
+     staged=read(a.fixture_stage);require(staged["schema"]=="kat.e11.fixture-stage.v1" and staged["host_root"]==str(host),"Wrong fixture stage")
++    require(f["opus_policy"]==oracle["policy"] and
++            f["helper_inputs"]["opus_selected_oracles.json"]==rec(HERE/"opus_selected_oracles.json") and
++            p["sources"]["shared/native/OpusGPU/opus_gpu.py"]["sha256"]==oracle["policy"]["workerSHA256"],
++            "Frozen selected source/policy/oracle linkage differs")
++    big_prefix=staged["paths"]["big"]+"/"
++    actual_big={name[len(big_prefix):]:pin for name,pin in staged["files"].items() if name.startswith(big_prefix)}
++    require(actual_big==oracle["modelFiles"] and len(actual_big)==18,"Oracle and actual staged Big weights differ")
+     for name,pin in staged["files"].items():
+         q=host/rel(name);require(q.is_relative_to(host/"e11-inputs") and q.stat().st_size==pin["bytes"] and sha(q)==pin["sha256"],"Changed staged fixture")
+     for name,pin in p["index_model_files"].items():
+@@ -416,7 +440,8 @@
+             if q.is_file():resources[str(q.relative_to(contents))]=sha(q)
+     inputs=dict(schema="kat.e11.inputs.v1",variant=p["variant"],sourceRevision=p["source_revision"],mlxVersion=version,
+       directionCapacity=p["direction_capacity"],paths=staged["paths"],files=staged["files"],resources=resources,
+-      fixtures=staged["fixtures"],textSegments=staged["textSegments"],ocrText=staged["ocrText"])
++      fixtures=staged["fixtures"],textSegments=staged["textSegments"],ocrText=staged["ocrText"],
++      opusOracles=oracle) # Inline metadata only: shared audio/model file inventory remains byte-identical to B0/Bn.
+     inputs_path=host/"e11-inputs/receipt.json";save(inputs_path,inputs)
+     out=host/P(a.output_name);require(out.parent==host and out.name.startswith("e11-") and not out.exists(),"Fresh E11 launch directory required");out.mkdir()
+     original=P(a.xctestrun).resolve();require(original.is_relative_to(host/"DerivedData"),"Wrong xctestrun root")
+@@ -452,7 +477,7 @@
+     print(str(out/"launch.json"))
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest="mode",required=True)
+-    q=sub.add_parser("freeze");q.add_argument("--variant",choices=list(RUNTIME),required=True);q.add_argument("--base-prepared",type=P,default=BASE_PREP)
++    q=sub.add_parser("freeze");q.add_argument("--variant",choices=["selected-combination"],required=True);q.add_argument("--base-prepared",type=P,default=BASE_PREP)
+     q.add_argument("--host-root",type=P,required=True);q.add_argument("--output",type=P,required=True)
+     q=sub.add_parser("prepare");q.add_argument("--freeze",type=P,required=True)
+     q=sub.add_parser("seal")

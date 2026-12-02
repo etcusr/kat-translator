@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "baseline": "<REPO>/Dependencies/build/index-mlx/IndexPython",
+  "candidate": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+  "source_commit": "4d4f5a280bc1739ba2cf39c1cee44fd5cc89cb40",
+  "frozen_lock": {
+    "hardware": "Apple M3 Pro",
+    "memory_bytes": 19327352832,
+    "os": "macOS 27.0.1 26A434",
+    "omlx_version": "0.7.0",
+    "omlx_commit": "4d4f5a280bc1739ba2cf39c1cee44fd5cc89cb40",
+    "mlx_version": "0.32.2",
+    "mlx_lm_commit": "94cdcae13b266c337bcaca09b97b9c5a9c0e2cde",
+    "transformers_version": "5.17.0",
+    "model_repo": "rariruluis/Index-Translate-9B-MLX-4bit-MTP",
+    "model_revision": "60fdfb05568b8a370cf0d95b0959fd8ac9877533",
+    "model_sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05",
+    "model_bytes": 5223280226,
+    "gguf_sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+    "gguf_runtime_sha256": "ee5b69c6338a549e85d40a67279a772ced26693b153d6bbbd2dbbfb0198d9a34",
+    "gguf_runtime_llama_commit": "d81235049384534c167caea52b85a694f6103d14",
+    "native_kernels_built": [
+      "qwen35_prefill",
+      "decode_fast"
+    ],
+    "corpus_source": ".build/iphone-index-mtp/probe/cases.json",
+    "draft_depth": 2,
+    "model_package": "assets/catalogs/index-mlx-package.json",
+    "minimum_macos": "26.2",
+    "minimum_packaged_macos": "27.0",
+    "packaged_minimum_reason": "Existing bundled liblzma.5.dylib has LC_BUILD_VERSION minos27.0"
+  },
+  "runtime_change": "mlx + mlx-metal 0.32.2 to 0.32.5; unchanged platform wheel tag macosx_26_0_arm64",
+  "abi_change": "nanobind v21_system_libcpp_abi1 to nanobind_system_libcpp_abi1_a1_v22",
+  "build_change": "rebuild only pinned qwen35_prefill and decode_fast extensions against new headers and nanobind 3.1.0",
+  "wheels": [
+    {
+      "name": "mlx",
+      "version": "0.32.5",
+      "filename": "mlx-0.32.5-cp311-cp311-macosx_26_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/49/ed/6916adac21dc714e54dc4380d138e78e576353f47f3f28d90a62388a67da/mlx-0.32.5-cp311-cp311-macosx_26_0_arm64.whl",
+      "sha256": "da5d138c6f12a5573a2efb2c50acdecdf3fe4962d8a931de937df4e61b5640a2",
+      "bytes": 676122,
+      "role": "runtime"
+    },
+    {
+      "name": "mlx-metal",
+      "version": "0.32.5",
+      "filename": "mlx_metal-0.32.5-py3-none-macosx_26_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/e7/a3/d8420d6f61fb704fd14be453eb1993baa01310155783c128739db3d7acd7/mlx_metal-0.32.5-py3-none-macosx_26_0_arm64.whl",
+      "sha256": "b63657c86bcdce634536717b2415464da7b944ef09134cb96e90b3dc8ad043eb",
+      "bytes": 80318564,
+      "role": "runtime"
+    },
+    {
+      "name": "nanobind",
+      "version": "3.1.0",
+      "filename": "nanobind-3.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/36/c1/6fd56f7a02a478d54a1a3e6000eccd34b446b1c45cbf0d002fe5d2937126/nanobind-3.1.0-py3-none-any.whl",
+      "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+      "bytes": 316917,
+      "role": "build"
+    },
+    {
+      "name": "cmake",
+      "version": "3.31.6",
+      "filename": "cmake-3.31.6-py3-none-macosx_10_10_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/7f/09/516b0d709672bc430eb13278f0316acd34869269447744f5d136daeef689/cmake-3.31.6-py3-none-macosx_10_10_universal2.whl",
+      "sha256": "da9d4fd9abd571fd016ddb27da0428b10277010b23bb21e3678f8b9e96e1686e",
+      "bytes": 47224338,
+      "role": "build"
+    }
+  ],
+  "python": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "model_loaded": false,
+  "inference_performed": false,
+  "shader_compilation": "Reuse byte-identical frozen metallibs; Metal Toolchain absent",
+  "build_only_patch": "build-only.patch",
+  "compatibility_patch": "compatibility.patch",
+  "compatibility_change": "Rename the unchanged Device command-buffer default getter for MLX 0.32.5; raised caps are gated off on M1",
+  "helper_sha256": "4e1bda1b18eaf42c2537e1dc764db606345f20111be8790e924a240b9a39b8d1",
+  "build_toolchain": {
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "sdk": "27.2",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "os": "27.2.1"
+  }
+}

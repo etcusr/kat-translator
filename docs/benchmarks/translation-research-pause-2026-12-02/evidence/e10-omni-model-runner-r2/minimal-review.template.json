@@ -1,0 +1,55 @@
+{
+  "schema": "kat.omni.minimal-review.v1",
+  "host_id": "m1-max",
+  "decision": "NOT_ADMITTED_TEMPLATE",
+  "minimal_run_sha256": "REPLACE_WITH_EXACT_COMPLETED_RECEIPT_SHA256",
+  "minimal_report_sha256": "REPLACE_WITH_EXACT_COMPLETED_RECEIPT_SHA256",
+  "reviewed_tuples": [
+    [
+      "omni-fresh-en-01",
+      "en_asr",
+      0
+    ],
+    [
+      "omni-fresh-en-01",
+      "en_to_zh",
+      0
+    ],
+    [
+      "omni-fresh-zh-01",
+      "zh_asr",
+      0
+    ],
+    [
+      "omni-fresh-zh-01",
+      "zh_to_en",
+      0
+    ],
+    [
+      "omni-fresh-en-01",
+      "en_asr",
+      1
+    ],
+    [
+      "omni-fresh-en-01",
+      "en_to_zh",
+      1
+    ],
+    [
+      "omni-fresh-zh-01",
+      "zh_asr",
+      1
+    ],
+    [
+      "omni-fresh-zh-01",
+      "zh_to_en",
+      1
+    ]
+  ],
+  "asr_and_translation_read": false,
+  "language_numbers_negation_omission_reviewed": false,
+  "unresolved_gross_quality_failures": null,
+  "reason": "TEMPLATE ONLY: root reads all eight complete ASR and translation outputs and repeats; fill evidence/findings before any decision.",
+  "findings": [],
+  "automatic_quality_acceptance": false
+}

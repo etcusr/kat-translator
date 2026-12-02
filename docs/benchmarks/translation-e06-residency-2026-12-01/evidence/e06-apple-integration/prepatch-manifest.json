@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "head": "68d1444b1bdad82b268d79bc53d5637223d59910",
+  "files": [
+    {
+      "path": "shared/apple/Translation/OpusTranslationBackend.swift",
+      "sha256": "d7efda0c0e12887ddf494096c848f4419f7aa93d5d5d219af3101af70e87b657",
+      "bytes": 13376
+    },
+    {
+      "path": "shared/apple/Translation/RoutedTranslationBackend.swift",
+      "sha256": "32e46c4c5a8543d3b4f561aead0edbf7f7aab769061d367b05f75befe42f6d01",
+      "bytes": 5425
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusRoutingTests.swift",
+      "sha256": "b8eafeaff79048f9596df303bda198d77f384c70d74d9b6e173e6390afad303e",
+      "bytes": 2743
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "sha256": "84ca8100e0704a56a9f125a89a745a2c55b4ac49daf9e6c9bd9a7b1fa956230c",
+      "bytes": 12797
+    }
+  ]
+}

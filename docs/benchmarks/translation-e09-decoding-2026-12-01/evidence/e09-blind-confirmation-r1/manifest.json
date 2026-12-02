@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "scope": "All paired measured outputs, complete source texts, both sides blinded independently by case. No profile labels, timings, file paths or output counts exposed to reviewers.",
+  "phase_state_sha256": "de347ac0c21e17c7066e0e932f5a11177f2d8cccc550aebcf6596d905db5fef0",
+  "corpus_sha256": "71d52632105e4ec1df8d0ae85ab9f2775d9a8c0812c1308db1d47ab2c4f62a80",
+  "packets": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-confirmation-r1/bundle-1.json",
+      "sha256": "e2fc1c7f2f7e9bc88c80888f8e544e0b5edc5e35c517192b3aaad5d26537347e",
+      "cases": 100
+    }
+  ]
+}

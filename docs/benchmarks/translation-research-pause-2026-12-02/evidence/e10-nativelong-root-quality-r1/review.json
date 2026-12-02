@@ -1,0 +1,210 @@
+{
+  "schema": "kat.nativelong.root-baseline-notes.v1",
+  "status": "FROZEN_REVIEW_NOTES",
+  "created": "2026-12-02T03:01:42.166051-08:00",
+  "host_id": "m1-max",
+  "method": {
+    "full_read": "Root read all seven full source documents and all seven unique joined outputs before receiving detailed independent findings; all repeats byte-equal.",
+    "freeze_timing": "This written note is frozen after independent review became available; it is not claimed to be an independently frozen blind review.",
+    "coverage": "Case-level second reading with quoted observations. Does not claim another independent 52-criterion audit.",
+    "reviewer_kind": "model-assisted; not human expert assessment",
+    "prior_context": "Known three documents and earlier Bn results were familiar; reviewer saw generic agent notice that terminology/ID/context defects existed before full root read."
+  },
+  "evidence": {
+    "raw": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+      "bytes": 752840,
+      "sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+    },
+    "independent_criterion_review": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/review.json",
+      "bytes": 474117,
+      "sha256": "fdd12c823c34cf44ae666efa818e01edb59d565be45af08f961d2aad3c435da9"
+    }
+  },
+  "cases": [
+    {
+      "severity": "minor",
+      "note_ru": "Сохранены измерения, роли, порядок проверки и исключение доказанного перегрева. close it only temporarily передаёт временность, но опускает явную привязку закрытия к периоду измерения. Не объявляется существенной ошибкой.",
+      "quotes": [
+        "She asked the technician to close it only temporarily."
+      ],
+      "case_id": "cooling",
+      "cohort": "known-prior-context-corpus",
+      "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143",
+      "run_refs": [
+        {
+          "run_id": "cooling-r1",
+          "repeat": 1,
+          "document_line": 32,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "cooling-r2",
+          "repeat": 2,
+          "document_line": 194,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "pass",
+      "note_ru": "Сохранены количества480/960, два повреждённых ящика,40/3/37, разные накладные и счета, условие пятницы/понедельника и отсутствие автоматического штрафа. Допустимые casing/housing и cover/lid не считаются потерей идентичности.",
+      "quotes": [],
+      "case_id": "logistics",
+      "cohort": "known-prior-context-corpus",
+      "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1",
+      "run_refs": [
+        {
+          "run_id": "logistics-r1",
+          "repeat": 1,
+          "document_line": 108,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "logistics-r2",
+          "repeat": 2,
+          "document_line": 164,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "disputed_major_or_minor",
+      "note_ru": "Root первоначально оценил keep-until → save-before как существенное изменение инструкции хранения уже созданной копии. Независимый разбор оценил консервативно minor, поскольку контекст сохранения копии частично остаётся. Обе оценки сохранены; в согласованный major-count этот спор не включён. Остальные роли/путь/разрешения/восстановление24 из25 проектов сохранены.",
+      "quotes": [
+        "Save the backup before completing the verification."
+      ],
+      "case_id": "support_dialogue",
+      "cohort": "known-prior-context-corpus",
+      "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65",
+      "run_refs": [
+        {
+          "run_id": "support_dialogue-r1",
+          "repeat": 1,
+          "document_line": 42,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "support_dialogue-r2",
+          "repeat": 2,
+          "document_line": 118,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "minor",
+      "note_ru": "Параметры, пробел в логах, исходный выброс31.2, границы проверок/подписания и состояние насоса сохранены. Последовательная П-1/П-2 → P-1/P-2 отмечена как вопрос буквальной прослеживаемости, не как новая противоречивая идентичность.",
+      "quotes": [],
+      "case_id": "e10-new-ru-commissioning",
+      "cohort": "new-e10-document-screen",
+      "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5",
+      "run_refs": [
+        {
+          "run_id": "e10-new-ru-commissioning-r1",
+          "repeat": 1,
+          "document_line": 78,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "e10-new-ru-commissioning-r2",
+          "repeat": 2,
+          "document_line": 184,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "note_ru": "Подтверждаются ошибки physical mounts→фотомонтажи, location check→проверка места проведения и collection move/material→операция по сбору/материалы для сбора. Root дополнительно считает boxes→хранилища изменением объекта; отдельного нового document-count это не создаёт. Пропущена явная фраза о десяти коробках второго рейса, но числа12/22/2 позволяют восстановить количество: minor coverage, не потеря итогового числа. Mixed trolley/грамматика/математическое прочтение wheel problem отмечены отдельно.",
+      "quotes": [
+        "Перемещение касается хранилищ",
+        "оригинальных фотомонтажей",
+        "проверка места проведения",
+        "все материалы для сбора",
+        "операцию по сбору"
+      ],
+      "case_id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+      "run_refs": [
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "repeat": 1,
+          "document_line": 98,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "repeat": 2,
+          "document_line": 154,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "note_ru": "Один исходный идентификатор С-218 передан C-218 в заголовке и S-218 в основном тексте. Это несогласованность внутри документа, а не штраф за единую транслитерацию. Количества36/20/16/8/6/1/5/35, времена09:20/11/12:35, роли подписей, ещё не доставленная замена и18мая сохранены. completed replacement вместо expected part arrival — дополнительная неоднозначность, не автоматический major.",
+      "quotes": [
+        "Supply C-218",
+        "Number S-218 refers to the entire delivery; number S-218/2 applies only to the second vehicle."
+      ],
+      "case_id": "e10-new-ru-ocr-courier",
+      "cohort": "new-e10-document-screen",
+      "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad",
+      "run_refs": [
+        {
+          "run_id": "e10-new-ru-ocr-courier-r1",
+          "repeat": 1,
+          "document_line": 58,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "e10-new-ru-ocr-courier-r2",
+          "repeat": 2,
+          "document_line": 134,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    },
+    {
+      "severity": "minor",
+      "note_ru": "Идентичность оригинала/реплики, роли музеев/перевозчика, дата прибытия/открытия, различие фотографии ящика и повреждения прибора, очистка только реплики и условия возврата сохранены. Музей-кредитор/заимствование и грамматика неудачны, но не подтверждают смену собственности.",
+      "quotes": [],
+      "case_id": "e10-new-en-ocr-exhibit",
+      "cohort": "new-e10-document-screen",
+      "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109",
+      "run_refs": [
+        {
+          "run_id": "e10-new-en-ocr-exhibit-r1",
+          "repeat": 1,
+          "document_line": 22,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        },
+        {
+          "run_id": "e10-new-en-ocr-exhibit-r2",
+          "repeat": 2,
+          "document_line": 210,
+          "raw_results_sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+        }
+      ]
+    }
+  ],
+  "agreement": {
+    "confirmed_major_documents": [
+      "e10-new-en-archive",
+      "e10-new-ru-ocr-courier"
+    ],
+    "independent_major_criteria": 4,
+    "root_additional_disputed_major_document": "support_dialogue",
+    "style_and_source_ambiguity_separate": true
+  },
+  "launch_condition": "Document need plus official supported RUEN routes; major defects are observations, not a mandatory launch gate.",
+  "limits": [
+    "No NativeLong candidate inference exists at this review.",
+    "No claim that whole-document context fixes observed errors.",
+    "Text/OCR replay is not actual Vision.",
+    "No comparative speed or whole-app memory conclusion."
+  ]
+}

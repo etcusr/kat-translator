@@ -1,0 +1,12 @@
+{
+  "schema": "kat.omni.sidecar-freeze.v1",
+  "created_utc": "2026-12-02T15:22:08.810448+00:00",
+  "source_manifest_sha256": "f1ceaffffa26d95935968080dff853231b299ba52bf5b02fb9256010f1777a6b",
+  "source_manifest_bytes": 2804,
+  "independent_review_required": true,
+  "new_inference_calls": 0,
+  "historical_outer_status_preserved": "fail",
+  "candidate_validation_sha256": "a93db42ea839413bd9cf132d1923e72cd75f5aff27c1db27a7a2c8ed5ce1eb01",
+  "tests_result_sha256": "726480b04c2ad3de64ac83c9bfae0764fa069dbc270cf87425e1e28a547f84d3",
+  "files_frozen": 16
+}

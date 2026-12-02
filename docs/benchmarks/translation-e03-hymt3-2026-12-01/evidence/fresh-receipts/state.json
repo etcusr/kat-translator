@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "253867f73ba312fe3709f4f9a4727529d85b2b4c3b540628f14c9517835269c8",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796175438.617961,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e03-fresh-bn",
+      "variant": "index9b-mlx0325-mtp2",
+      "started": 1796175438.618144,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-fresh-bn.jsonl",
+      "pid": 85450,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "df97f0e4fb36dd884a947c2c73b24542b272ae7d40935718f9cd096c9a33a19d",
+      "finished": 1796175455.618336,
+      "elapsed_seconds": 17.000191926956177
+    },
+    {
+      "id": "e03-fresh-hy",
+      "variant": "hy7b-q4km-nativegreedy",
+      "started": 1796175455.6188931,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-fresh-hy.jsonl",
+      "pid": 85472,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "2cc9392a431412edcfde12b58dc3d1a54ac7f938a43928b8a9dac00929d19cae",
+      "finished": 1796175482.3945222,
+      "elapsed_seconds": 26.7756290435791
+    }
+  ],
+  "finished": 1796175482.395007
+}

@@ -11,6 +11,12 @@
 - Do not use reset/clean or rewrite history to save space without a separate instruction. Ignored weights and builds are not protected by Git; they need a separate backup.
 - Push/publication happens only on a corresponding instruction; a local commit is not an external backup.
 
+## Local build retention
+
+Keep up to three latest completed releases separately for iOS, Mac App Store, direct macOS and compatible macOS 15–26. If fewer than three remain, do not rebuild historical versions merely to fill the quota. Check this limit when preparing the next release; this is a maintenance rule, not automatic deletion during a build.
+
+Before deletion, verify build numbers, absence of tracked files and incoming links into the target directories. Preserve current submitted packages, sources, models, dependencies, signing assets, reports and user data. Move old build logs outside release directories. Verify retained package checksums and record the result in a dated report. Do not remove unknown environments or SDKs based only on size.
+
 ## Public history
 
 Work from the root of the current project: `main` → `origin/main` of the `etcusr/kat-translator` repository. The public history was restarted on 14.10.2026 with the `Initial source import` commit; earlier commits were not pushed to the new repository. The code is published under GPL-3.0-or-later. Do not add local backup archives of the old history to Git, do not merge old branches and do not run `push --mirror`. Save new changes as separate short commits. Publishing the sources does not grant permission for every later push.

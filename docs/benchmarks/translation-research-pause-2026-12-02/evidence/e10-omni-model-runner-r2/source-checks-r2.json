@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "NARROW_SOURCE_AND_PURE_ARGV_CHECKS_PASSED_RUNTIME_PENDING",
+  "exact_runner_delta": "SELF path and CHILD_SHA only",
+  "unchanged_child_suffix_from": "helper SHA check through actual execution/origins/finally",
+  "argv_tests": {
+    "path": "argv-tests-result.json",
+    "sha256": "fd64d4a3ca46033daaaf040081c9c88838c1ab242a1bc137db3ed87334955ddc",
+    "passed": 9
+  },
+  "parent_run_sha256": "e7d9e794430bf89a3bf6b73921aeac2926b27f36b7e902d59c86118a7bff9a17",
+  "profile_environment_model_fixture_smoke_unchanged": true,
+  "old_frozen_sources_unchanged": true,
+  "child_main_or_ml_helper_executed": false
+}

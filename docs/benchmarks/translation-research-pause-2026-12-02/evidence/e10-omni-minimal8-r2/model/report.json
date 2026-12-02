@@ -1,0 +1,626 @@
+{
+  "schema": "kat.omni.compatibility.v1",
+  "host_id": "m1-max",
+  "mode": "audio-only",
+  "environment_sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+  "admission_sha256": "e7f8b90c532cba32e5733ef7c53535d17732076a81a43b40d6f1ae0c411a9ba6",
+  "versions": {
+    "transformers": "5.6.0",
+    "safetensors": "0.7.0",
+    "accelerate": "1.16.0",
+    "librosa": "0.11.0",
+    "pillow": "13.0.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0",
+    "scikit-learn": "1.7.2",
+    "soundfile": "0.13.1",
+    "soxr": "0.5.0.post1",
+    "decorator": "5.2.1",
+    "audioread": "3.0.1",
+    "pooch": "1.8.2",
+    "lazy-loader": "0.4",
+    "msgpack": "1.1.1",
+    "cffi": "1.17.1",
+    "pycparser": "2.23",
+    "threadpoolctl": "3.6.0",
+    "platformdirs": "4.4.0",
+    "setuptools": "80.9.0",
+    "cloudpickle": "3.1.2",
+    "torch": "2.14.1",
+    "filelock": "4.0.12",
+    "typing-extensions": "4.16.0",
+    "sympy": "1.14.0",
+    "networkx": "3.6.1",
+    "jinja2": "3.1.6",
+    "fsspec": "2026.9.0",
+    "packaging": "26.3",
+    "pyyaml": "6.0.3",
+    "regex": "2026.9.29",
+    "tokenizers": "0.22.2",
+    "tqdm": "4.70.1",
+    "joblib": "1.6.0",
+    "requests": "2.34.2",
+    "certifi": "2026.7.22",
+    "charset-normalizer": "3.5.2",
+    "idna": "3.20",
+    "urllib3": "2.8.0",
+    "mpmath": "1.3.0",
+    "markupsafe": "3.0.4",
+    "huggingface-hub": "1.33.0",
+    "hf-xet": "1.7.0",
+    "httpx": "0.28.1",
+    "httpcore": "1.0.9",
+    "h11": "0.16.0",
+    "anyio": "4.15.1",
+    "typer": "0.27.3",
+    "click": "8.5.0",
+    "rich": "15.0.0",
+    "pygments": "2.21.0",
+    "markdown-it-py": "4.2.0",
+    "mdurl": "0.1.2",
+    "shellingham": "1.5.4",
+    "annotated-doc": "0.0.5",
+    "psutil": "7.2.2"
+  },
+  "status": "pass",
+  "publisher_environment": false,
+  "live_microphone": false,
+  "speaker_playback": false,
+  "autocast": "none",
+  "mps_fallback": "disabled",
+  "cases": [
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "en",
+      "task": "en_asr",
+      "repeat": 0,
+      "prompt": "Transcribe the following audio in English: <audio>",
+      "wav_sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585",
+      "text": "the train leaves at nine please wait at the north entrance.",
+      "seconds": 15.342352374922484,
+      "audio_encoding": {
+        "seconds": 12.098164208000526,
+        "segments": [
+          {
+            "shape": [
+              45,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 3.20003845798783,
+        "token_ids": [
+          1719,
+          5257,
+          10583,
+          506,
+          11292,
+          4338,
+          3655,
+          506,
+          279,
+          9897,
+          19204,
+          13,
+          248046
+        ],
+        "output_tokens": 13,
+        "stop": "eos",
+        "input_embedding_tokens": 68,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7103004672,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "en",
+      "task": "en_to_zh",
+      "repeat": 0,
+      "prompt": "请将这段英语音频翻译成中文：<audio>",
+      "wav_sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585",
+      "text": "the train leaves at nine please wait at the north entrance.",
+      "seconds": 0.9435730000259355,
+      "audio_encoding": {
+        "seconds": 0.09717987501062453,
+        "segments": [
+          {
+            "shape": [
+              45,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.8429305419558659,
+        "token_ids": [
+          1719,
+          5257,
+          10583,
+          506,
+          11292,
+          4338,
+          3655,
+          506,
+          279,
+          9897,
+          19204,
+          13,
+          248046
+        ],
+        "output_tokens": 13,
+        "stop": "eos",
+        "input_embedding_tokens": 66,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7103119360,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "zh",
+      "task": "zh_asr",
+      "repeat": 0,
+      "prompt": "请将这段音频转写为中文：<audio>",
+      "wav_sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d",
+      "text": "火车九点出发，请在北门等我。",
+      "seconds": 0.7208142089657485,
+      "audio_encoding": {
+        "seconds": 0.06938895804341882,
+        "segments": [
+          {
+            "shape": [
+              43,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.6480915420688689,
+        "token_ids": [
+          101973,
+          96838,
+          95952,
+          100706,
+          3709,
+          110865,
+          136142,
+          116759,
+          1710,
+          248046
+        ],
+        "output_tokens": 10,
+        "stop": "eos",
+        "input_embedding_tokens": 65,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "zh",
+      "task": "zh_to_en",
+      "repeat": 0,
+      "prompt": "Translate the following Chinese audio into English: <audio>",
+      "wav_sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d",
+      "text": "火车九点出发，请在北门等我。",
+      "seconds": 0.6789540420286357,
+      "audio_encoding": {
+        "seconds": 0.06988199998158962,
+        "segments": [
+          {
+            "shape": [
+              43,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.6058502090163529,
+        "token_ids": [
+          101973,
+          96838,
+          95952,
+          100706,
+          3709,
+          110865,
+          136142,
+          116759,
+          1710,
+          248046
+        ],
+        "output_tokens": 10,
+        "stop": "eos",
+        "input_embedding_tokens": 66,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "en",
+      "task": "en_asr",
+      "repeat": 1,
+      "prompt": "Transcribe the following audio in English: <audio>",
+      "wav_sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585",
+      "text": "the train leaves at nine please wait at the north entrance.",
+      "seconds": 0.8082641250221059,
+      "audio_encoding": {
+        "seconds": 0.06972604198381305,
+        "segments": [
+          {
+            "shape": [
+              45,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.7354219589615241,
+        "token_ids": [
+          1719,
+          5257,
+          10583,
+          506,
+          11292,
+          4338,
+          3655,
+          506,
+          279,
+          9897,
+          19204,
+          13,
+          248046
+        ],
+        "output_tokens": 13,
+        "stop": "eos",
+        "input_embedding_tokens": 68,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-en-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "en",
+      "task": "en_to_zh",
+      "repeat": 1,
+      "prompt": "请将这段英语音频翻译成中文：<audio>",
+      "wav_sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585",
+      "text": "the train leaves at nine please wait at the north entrance.",
+      "seconds": 0.8124632500112057,
+      "audio_encoding": {
+        "seconds": 0.069251042092219,
+        "segments": [
+          {
+            "shape": [
+              45,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.739892499987036,
+        "token_ids": [
+          1719,
+          5257,
+          10583,
+          506,
+          11292,
+          4338,
+          3655,
+          506,
+          279,
+          9897,
+          19204,
+          13,
+          248046
+        ],
+        "output_tokens": 13,
+        "stop": "eos",
+        "input_embedding_tokens": 66,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "zh",
+      "task": "zh_asr",
+      "repeat": 1,
+      "prompt": "请将这段音频转写为中文：<audio>",
+      "wav_sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d",
+      "text": "火车九点出发，请在北门等我。",
+      "seconds": 0.6772089580772445,
+      "audio_encoding": {
+        "seconds": 0.06972874992061406,
+        "segments": [
+          {
+            "shape": [
+              43,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.6042823329335079,
+        "token_ids": [
+          101973,
+          96838,
+          95952,
+          100706,
+          3709,
+          110865,
+          136142,
+          116759,
+          1710,
+          248046
+        ],
+        "output_tokens": 10,
+        "stop": "eos",
+        "input_embedding_tokens": 65,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    },
+    {
+      "fixture_id": "omni-fresh-zh-01",
+      "fixture_origin": "synthetic-local-system-voice",
+      "source": "zh",
+      "task": "zh_to_en",
+      "repeat": 1,
+      "prompt": "Translate the following Chinese audio into English: <audio>",
+      "wav_sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d",
+      "text": "火车九点出发，请在北门等我。",
+      "seconds": 0.6790881250053644,
+      "audio_encoding": {
+        "seconds": 0.06970520794857293,
+        "segments": [
+          {
+            "shape": [
+              43,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "device": "mps:0"
+          }
+        ]
+      },
+      "generation": {
+        "seconds": 0.606089667067863,
+        "token_ids": [
+          101973,
+          96838,
+          95952,
+          100706,
+          3709,
+          110865,
+          136142,
+          116759,
+          1710,
+          248046
+        ],
+        "output_tokens": 10,
+        "stop": "eos",
+        "input_embedding_tokens": 66,
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "temperature": null,
+        "eos_token_id": [
+          248044,
+          248046
+        ]
+      },
+      "mps_allocated_bytes_after": 6114868736,
+      "mps_driver_bytes_after": 7111622656,
+      "process_maxrss_bytes": 3405250560,
+      "functional_flags": {
+        "empty": false,
+        "generation_limit": false
+      }
+    }
+  ],
+  "torch_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+  "transformers_file": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+  "mps_built": true,
+  "mps_available": true,
+  "model_revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+  "model_input_manifest_sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+  "load_and_verify_seconds": 16.012310749967583,
+  "actual": {
+    "language_dtype": "torch.bfloat16",
+    "language_device": "mps:0",
+    "language_attention": "sdpa",
+    "audio_dtype": "torch.bfloat16",
+    "audio_device": "mps:0",
+    "audio_attention": "sdpa"
+  },
+  "generation_config": {
+    "max_length": null,
+    "max_new_tokens": null,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": null,
+    "num_beams": null,
+    "use_cache": null,
+    "cache_implementation": null,
+    "cache_config": null,
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": null,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": 248044,
+    "bos_token_id": null,
+    "eos_token_id": [
+      248044,
+      248046
+    ],
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": null,
+    "transformers_version": "5.6.0"
+  },
+  "meaning": "Native unchanged audio code in a Mac portability environment; functional screen, not app/streaming/live-mic acceptance",
+  "quality_review": "pending human semantic review; ASR CER/translation adequacy must not be inferred from mere completion"
+}

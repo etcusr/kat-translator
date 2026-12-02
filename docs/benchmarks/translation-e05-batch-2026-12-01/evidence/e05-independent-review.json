@@ -1,0 +1,1271 @@
+{
+  "status": "passed_independent_raw_review",
+  "generated": 1796183901.184989,
+  "scope": "Independent raw-output/receipt/math review; no inference/build/model-file hashing/frozen-input mutation.",
+  "review_authorship": "Independent means a separate recalculation from retained raw records and receipts. The review author also prepared part of the harness. This is not an independent blinded quality review or an independent human panel; the earlier masked comparison and this later raw-data audit are distinct activities.",
+  "big_confirmation": {
+    "summary": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-summary.json",
+      "sha256": "4f2176ccae2bb5737bd4c74e1d3deafe190b2b1cc3b6de7881936c4002134d85",
+      "bytes": 447772
+    },
+    "receipts": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-receipts/state.json",
+      "sha256": "051593b788945c892a3b8a0c98ce7ce35ac010a1a6eb180bde9bfcc856540100",
+      "bytes": 4666
+    },
+    "source_jsonl": [
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-01-baseline.jsonl",
+        "sha256": "f5d91a333cf3a61c89c0d741cb7ce23e2cb5db8b16108a7cb40bc3fee2930dca",
+        "bytes": 346966
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-02-candidate.jsonl",
+        "sha256": "23cfed37e06819d5bb3577a213f93977f2d04f38dc40da504ac28fe755240f50",
+        "bytes": 331274
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-03-candidate.jsonl",
+        "sha256": "ee766f376296ed8358dcdd1bc3ed90d6b73f0dd6623b61b5b3473a43f4bbaa1f",
+        "bytes": 331290
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-04-baseline.jsonl",
+        "sha256": "0a3348cf0f96ddd1dd8ce3193eb54578eddee433ccaa8ec54a01c47a266ccc45",
+        "bytes": 347003
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-05-baseline.jsonl",
+        "sha256": "ff285c01b7014e44fb80c6f615bbac6bdca550d069d61d25976ff160467f204e",
+        "bytes": 346982
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-06-candidate.jsonl",
+        "sha256": "796a228c8eb6f1fe15934977fb2698198ee772486cc0f2a8ed9f4309038a266b",
+        "bytes": 331274
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-07-baseline.jsonl",
+        "sha256": "6210bbfdbba389c4e2b2193d8f41763cf738e1466bfa1916c1bd0fe2a1911225",
+        "bytes": 347007
+      }
+    ],
+    "jsonl_receipt_hashes_match": true,
+    "frozen_inputs_exact_in_every_measured_record": true,
+    "ordered_complete_segment_outputs": true,
+    "all_measured_codes_zero": true,
+    "all_process_exit_codes_zero": true,
+    "counts": {
+      "process_blocks": 7,
+      "measured": 252,
+      "warmup_conditioning": 182,
+      "functional_checks": 21,
+      "functional_passed": 21,
+      "skipped": 0
+    },
+    "max_thermal_measured": 0,
+    "max_thermal_warmup": 0,
+    "pairs": [
+      {
+        "baseline": "e05-production-batch1-vs8-01-baseline",
+        "candidate": "e05-production-batch1-vs8-02-candidate",
+        "requests": 36,
+        "baseline_sum_seconds": 27.63660887698643,
+        "candidate_sum_seconds": 10.791705915005878,
+        "delta_percent": -60.951410634202844,
+        "first_complete_batch_delta_percent": 114.81410070096044
+      },
+      {
+        "baseline": "e05-production-batch1-vs8-04-baseline",
+        "candidate": "e05-production-batch1-vs8-03-candidate",
+        "requests": 36,
+        "baseline_sum_seconds": 27.679162085871212,
+        "candidate_sum_seconds": 10.76786196581088,
+        "delta_percent": -61.097586941378836,
+        "first_complete_batch_delta_percent": 115.7951695860596
+      },
+      {
+        "baseline": "e05-production-batch1-vs8-05-baseline",
+        "candidate": "e05-production-batch1-vs8-06-candidate",
+        "requests": 36,
+        "baseline_sum_seconds": 27.683501501800492,
+        "candidate_sum_seconds": 10.786374876042828,
+        "delta_percent": -61.0368114909839,
+        "first_complete_batch_delta_percent": 118.41417026781973
+      }
+    ],
+    "drift_percent": 0.1019318276642256,
+    "exact_speed_claim_permitted": true,
+    "pooled_paired": {
+      "baseline": {
+        "request_seconds": {
+          "n": 108,
+          "sum": 82.99927246465813,
+          "mean": 0.7685117820801679,
+          "p50": 0.6054587080143392,
+          "p95": 1.220838874927722,
+          "min": 0.4945823330199346,
+          "max": 1.3708236670354381
+        },
+        "first_completed_batch_seconds": {
+          "n": 108,
+          "sum": 14.95173579454422,
+          "mean": 0.13844199809763166,
+          "p50": 0.13395379204303026,
+          "p95": 0.16662712499964982,
+          "min": 0.10787879198323935,
+          "max": 0.18385054194368422
+        },
+        "sampled_peak_mib": {
+          "footprint": 1430.2357025146484,
+          "resident": 558.03125,
+          "metal_allocated": 1043.765625
+        },
+        "per_process_peak_footprint_mib": [
+          1425.720100402832,
+          1427.0481796264648,
+          1430.2357025146484
+        ]
+      },
+      "candidate": {
+        "request_seconds": {
+          "n": 108,
+          "sum": 32.345942756859586,
+          "mean": 0.2994994699709221,
+          "p50": 0.28600170800928026,
+          "p95": 0.38570066599640995,
+          "min": 0.24119970900937915,
+          "max": 0.3911254160339013
+        },
+        "first_completed_batch_seconds": {
+          "n": 108,
+          "sum": 32.34517454938032,
+          "mean": 0.2994923569387066,
+          "p50": 0.2859948331024498,
+          "p95": 0.38569316593930125,
+          "min": 0.2411937500583008,
+          "max": 0.3911182079464197
+        },
+        "sampled_peak_mib": {
+          "footprint": 1585.0169525146484,
+          "resident": 559.109375,
+          "metal_allocated": 1201.921875
+        },
+        "per_process_peak_footprint_mib": [
+          1585.0169525146484,
+          1580.704475402832,
+          1545.3450546264648
+        ]
+      }
+    },
+    "changed_unique_segments": [],
+    "all_paired_segment_outputs_byte_equal": true,
+    "drift_outputs_byte_equal": true,
+    "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+    "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+    "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+    "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+  },
+  "native_confirmation": {
+    "summary": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-summary.json",
+      "sha256": "a1858660a05246fdcf0093ad3d64e9f6057e071efb407c09c45c16f7423fb1ed",
+      "bytes": 622660
+    },
+    "receipts": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-receipts/state.json",
+      "sha256": "b4a197aa119f423a9877eb2d95ec00fa9dc72b43e38db7a605c217cd06b017fb",
+      "bytes": 4859
+    },
+    "source_jsonl": [
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-01-baseline.jsonl",
+        "sha256": "cb2e297919ecd86ed45ac3ea9664c3ff191d6d373313447c33e9aad758191a5c",
+        "bytes": 351932
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-02-candidate.jsonl",
+        "sha256": "4c45039e6daa34fc7d67ee033c6915c27f36a5bde7b3d83a137939327c9540fe",
+        "bytes": 341007
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-03-candidate.jsonl",
+        "sha256": "10e81c31d2433abfd315edb10876ab15cd2cd18271466273261b92781f50d05f",
+        "bytes": 341009
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-04-baseline.jsonl",
+        "sha256": "9f1fb74057dc751407eb00c2d4162f9ade7abe61148961e6cbb9bf9eb2f17bc4",
+        "bytes": 351968
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-05-baseline.jsonl",
+        "sha256": "da36965b859b2cf8fd2d3f2f63895ffb20081fe1e5df9defbdfafde5a7e2e555",
+        "bytes": 351973
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-06-candidate.jsonl",
+        "sha256": "5e57e0a124dcdae18f6906a668d672488c626230017f88064c30d3526874fd91",
+        "bytes": 341003
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-07-baseline.jsonl",
+        "sha256": "615e802b47aa10072555c02310ee406eb270fb9a3786b39984dcac3b6691e587",
+        "bytes": 351947
+      }
+    ],
+    "jsonl_receipt_hashes_match": true,
+    "frozen_inputs_exact_in_every_measured_record": true,
+    "ordered_complete_segment_outputs": true,
+    "all_measured_codes_zero": true,
+    "all_process_exit_codes_zero": true,
+    "counts": {
+      "process_blocks": 7,
+      "measured": 280,
+      "warmup_conditioning": 140,
+      "functional_checks": 21,
+      "functional_passed": 21,
+      "skipped": 0
+    },
+    "max_thermal_measured": 0,
+    "max_thermal_warmup": 0,
+    "pairs": [
+      {
+        "baseline": "e05-native-production-batch1-vs2-01-baseline",
+        "candidate": "e05-native-production-batch1-vs2-02-candidate",
+        "requests": 40,
+        "baseline_sum_seconds": 25.044264375930652,
+        "candidate_sum_seconds": 18.348827793844976,
+        "delta_percent": -26.734411047507045,
+        "first_complete_batch_delta_percent": 40.25628713048492
+      },
+      {
+        "baseline": "e05-native-production-batch1-vs2-04-baseline",
+        "candidate": "e05-native-production-batch1-vs2-03-candidate",
+        "requests": 40,
+        "baseline_sum_seconds": 26.55435774847865,
+        "candidate_sum_seconds": 18.330863083829172,
+        "delta_percent": -30.96853157791255,
+        "first_complete_batch_delta_percent": 33.83017222757068
+      },
+      {
+        "baseline": "e05-native-production-batch1-vs2-05-baseline",
+        "candidate": "e05-native-production-batch1-vs2-06-candidate",
+        "requests": 40,
+        "baseline_sum_seconds": 24.856758502544835,
+        "candidate_sum_seconds": 18.518596001667902,
+        "delta_percent": -25.498749164047407,
+        "first_complete_batch_delta_percent": 41.90494071015185
+      }
+    ],
+    "drift_percent": 4.3082137996257375,
+    "exact_speed_claim_permitted": true,
+    "pooled_paired": {
+      "baseline": {
+        "request_seconds": {
+          "n": 120,
+          "sum": 76.45538062695414,
+          "mean": 0.6371281718912845,
+          "p50": 0.6288667500484735,
+          "p95": 0.7470226669684052,
+          "min": 0.5101457089185715,
+          "max": 0.8005409999750555
+        },
+        "first_completed_batch_seconds": {
+          "n": 120,
+          "sum": 22.292149002547376,
+          "mean": 0.18576790835456147,
+          "p50": 0.19300341699272394,
+          "p95": 0.21284470800310373,
+          "min": 0.11550370894838125,
+          "max": 0.30398783402051777
+        },
+        "sampled_peak_mib": {
+          "footprint": 558.1728820800781,
+          "resident": 572.859375,
+          "metal_allocated": 0.0625
+        },
+        "per_process_peak_footprint_mib": [
+          558.1728820800781,
+          526.3759841918945,
+          554.3760070800781
+        ]
+      },
+      "candidate": {
+        "request_seconds": {
+          "n": 120,
+          "sum": 55.19828687934205,
+          "mean": 0.4599857239945171,
+          "p50": 0.44702008296735585,
+          "p95": 0.5718740839511156,
+          "min": 0.3598003749502823,
+          "max": 0.6859540829900652
+        },
+        "first_completed_batch_seconds": {
+          "n": 120,
+          "sum": 30.8951813345775,
+          "mean": 0.2574598444548125,
+          "p50": 0.2531518340110779,
+          "p95": 0.3403526669135317,
+          "min": 0.17268524994142354,
+          "max": 0.45521129202097654
+        },
+        "sampled_peak_mib": {
+          "footprint": 574.1104049682617,
+          "resident": 588.8125,
+          "metal_allocated": 0.0625
+        },
+        "per_process_peak_footprint_mib": [
+          572.2979049682617,
+          574.1104049682617,
+          573.9385299682617
+        ]
+      }
+    },
+    "changed_unique_segments": [
+      {
+        "document": "e05-ru-de-equipment",
+        "segment": "e05-ru-de-equipment-1",
+        "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+        "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+      }
+    ],
+    "all_paired_segment_outputs_byte_equal": false,
+    "drift_outputs_byte_equal": true,
+    "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+    "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+    "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+    "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+  },
+  "discovery": {
+    "big": [
+      {
+        "summary": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-summary.json",
+          "sha256": "6f65ab4d9d8892fbbe2db452bec0cf027f1e22a0fde343823a8541b3b1c34dd8",
+          "bytes": 194064
+        },
+        "receipts": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-receipts/state.json",
+          "sha256": "d71fc12efe0cdff77c074400af63f5fe00b4916dc6102e1b132c1810a3e248e1",
+          "bytes": 4596
+        },
+        "source_jsonl": [
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-01-baseline.jsonl",
+            "sha256": "426bdc611380502a6abbf0cc59ffcb9360a1d4eb79db9e9f5e7e1adf0f52c763",
+            "bytes": 118516
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-02-candidate.jsonl",
+            "sha256": "e7f501dc13e1b432474fb34e64fa0e4640a391a3b5e74e224b3bda6f4f9ca556",
+            "bytes": 116401
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-03-candidate.jsonl",
+            "sha256": "35e7966fea101e02800e814f84de84eef295af494f6630cfa958770190367696",
+            "bytes": 116390
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-04-baseline.jsonl",
+            "sha256": "1c134fe932b6225cebf4b07fa26f2c417911beb33387464fd62f70ef0d0d46b4",
+            "bytes": 118509
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-05-baseline.jsonl",
+            "sha256": "c72fd8332087f4c03068b3e932364f3f9ca7dcbe6642c494e2c3689f5e79106d",
+            "bytes": 118515
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-06-candidate.jsonl",
+            "sha256": "e0bd04596a28b38049f2805108669bf3c0447bb8d8c91b37d24ae5d5987b2504",
+            "bytes": 116400
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-07-baseline.jsonl",
+            "sha256": "94e51324192b5e3a33f0106cac2e723d899709821d5dc7c6173d61f09010a75f",
+            "bytes": 118490
+          }
+        ],
+        "jsonl_receipt_hashes_match": true,
+        "frozen_inputs_exact_in_every_measured_record": true,
+        "ordered_complete_segment_outputs": true,
+        "all_measured_codes_zero": true,
+        "all_process_exit_codes_zero": true,
+        "counts": {
+          "process_blocks": 7,
+          "measured": 56,
+          "warmup_conditioning": 70,
+          "functional_checks": 21,
+          "functional_passed": 21,
+          "skipped": 0
+        },
+        "max_thermal_measured": 0,
+        "max_thermal_warmup": 0,
+        "pairs": [
+          {
+            "baseline": "e05-batch1-vs2-01-baseline",
+            "candidate": "e05-batch1-vs2-02-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.910855624009855,
+            "candidate_sum_seconds": 3.3999488330446184,
+            "delta_percent": -30.766670956038777,
+            "first_complete_batch_delta_percent": 44.45111180196688
+          },
+          {
+            "baseline": "e05-batch1-vs2-04-baseline",
+            "candidate": "e05-batch1-vs2-03-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.632328542182222,
+            "candidate_sum_seconds": 3.3324643750675023,
+            "delta_percent": -28.060707596149314,
+            "first_complete_batch_delta_percent": 46.64808591621497
+          },
+          {
+            "baseline": "e05-batch1-vs2-05-baseline",
+            "candidate": "e05-batch1-vs2-06-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.609392415848561,
+            "candidate_sum_seconds": 3.291814497904852,
+            "delta_percent": -28.58463326779156,
+            "first_complete_batch_delta_percent": 45.15017048933847
+          }
+        ],
+        "drift_percent": -6.608437652565902,
+        "exact_speed_claim_permitted": false,
+        "pooled_paired": {
+          "baseline": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 14.152576582040638,
+              "mean": 0.5896906909183599,
+              "p50": 0.5707169589586556,
+              "p95": 0.7013646250125021,
+              "min": 0.5004806669894606,
+              "max": 0.7068835420068353
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 3.311822584597394,
+              "mean": 0.13799260769155808,
+              "p50": 0.1337410839041695,
+              "p95": 0.16976741701364517,
+              "min": 0.10806124994996935,
+              "max": 0.17660833394620568
+            },
+            "sampled_peak_mib": {
+              "footprint": 1424.1731796264648,
+              "resident": 551.96875,
+              "metal_allocated": 1043.765625
+            },
+            "per_process_peak_footprint_mib": [
+              1423.8762588500977,
+              1421.3763275146484,
+              1424.1731796264648
+            ]
+          },
+          "candidate": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 10.024227706016973,
+              "mean": 0.4176761544173739,
+              "p50": 0.40035941696260124,
+              "p95": 0.4840762499952689,
+              "min": 0.3790119159966707,
+              "max": 0.5124087920412421
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 4.815393038908951,
+              "mean": 0.2006413766212063,
+              "p50": 0.19537083304021508,
+              "p95": 0.2525160419754684,
+              "min": 0.14911216590553522,
+              "max": 0.256493708002381
+            },
+            "sampled_peak_mib": {
+              "footprint": 1454.8606796264648,
+              "resident": 555.015625,
+              "metal_allocated": 1071.84375
+            },
+            "per_process_peak_footprint_mib": [
+              1454.282600402832,
+              1454.8606796264648,
+              1453.8138275146484
+            ]
+          }
+        },
+        "changed_unique_segments": [],
+        "all_paired_segment_outputs_byte_equal": true,
+        "drift_outputs_byte_equal": true,
+        "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+        "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+        "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+        "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+      },
+      {
+        "summary": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-summary.json",
+          "sha256": "d23fe844e7e23bff39c83d8d0978ccd9967c9a1a92716f7f7fff99f1d47fd06d",
+          "bytes": 194011
+        },
+        "receipts": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-receipts/state.json",
+          "sha256": "e287eb1053741e7b3b8624d79dbf89b7d7285d715dd58f97939b6175a562b619",
+          "bytes": 4596
+        },
+        "source_jsonl": [
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-01-baseline.jsonl",
+            "sha256": "a719a7c9f119ac6f599d6f3eafe097d5ea90f2e130718f0b15c1191f05291dc5",
+            "bytes": 118501
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-02-candidate.jsonl",
+            "sha256": "987a7449b9a50a7198649a9a17cc4d0bbd193669f1587b58482449d088ae87a4",
+            "bytes": 115311
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-03-candidate.jsonl",
+            "sha256": "104cab6235e04697126d8d580c5898d7aaabb328d62d402a8bbf3b442f67edd6",
+            "bytes": 115325
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-04-baseline.jsonl",
+            "sha256": "cdac0ea431218649eb3ed55daab49747cef05ec7b3233547b4d07fddec8c084d",
+            "bytes": 118503
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-05-baseline.jsonl",
+            "sha256": "d563dba7cb25e2b557f30fc9f06725b585b7b50639ff319b4bc675cdbd731c32",
+            "bytes": 118514
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-06-candidate.jsonl",
+            "sha256": "cbfc5ee445329c79507f8a8656bcf5a56a48dd0192988f134330795949d8e8ad",
+            "bytes": 115330
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-07-baseline.jsonl",
+            "sha256": "a1f0a02b1b917c709e49915c99a2b4381869272cbccb5c861b6f7e702bfcfcd7",
+            "bytes": 118501
+          }
+        ],
+        "jsonl_receipt_hashes_match": true,
+        "frozen_inputs_exact_in_every_measured_record": true,
+        "ordered_complete_segment_outputs": true,
+        "all_measured_codes_zero": true,
+        "all_process_exit_codes_zero": true,
+        "counts": {
+          "process_blocks": 7,
+          "measured": 56,
+          "warmup_conditioning": 70,
+          "functional_checks": 21,
+          "functional_passed": 21,
+          "skipped": 0
+        },
+        "max_thermal_measured": 0,
+        "max_thermal_warmup": 0,
+        "pairs": [
+          {
+            "baseline": "e05-batch1-vs4-01-baseline",
+            "candidate": "e05-batch1-vs4-02-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.567091753007844,
+            "candidate_sum_seconds": 2.2233100852463394,
+            "delta_percent": -51.31890915521704,
+            "first_complete_batch_delta_percent": 107.68598076120162
+          },
+          {
+            "baseline": "e05-batch1-vs4-04-baseline",
+            "candidate": "e05-batch1-vs4-03-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.602885833126493,
+            "candidate_sum_seconds": 2.166031417902559,
+            "delta_percent": -52.94188262689779,
+            "first_complete_batch_delta_percent": 99.77872099701604
+          },
+          {
+            "baseline": "e05-batch1-vs4-05-baseline",
+            "candidate": "e05-batch1-vs4-06-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 4.5597889591008425,
+            "candidate_sum_seconds": 2.2929853330133483,
+            "delta_percent": -49.71290659325802,
+            "first_complete_batch_delta_percent": 113.17580407542872
+          }
+        ],
+        "drift_percent": 0.07076433750772271,
+        "exact_speed_claim_permitted": true,
+        "pooled_paired": {
+          "baseline": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 13.72976654523518,
+              "mean": 0.5720736060514658,
+              "p50": 0.5648591249482706,
+              "p95": 0.6531546670012176,
+              "min": 0.4958339169388637,
+              "max": 0.6535677500069141
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 3.2302805439103395,
+              "mean": 0.1345950226629308,
+              "p50": 0.12811354105360806,
+              "p95": 0.1669499590061605,
+              "min": 0.10946737497579306,
+              "max": 0.1689914589514956
+            },
+            "sampled_peak_mib": {
+              "footprint": 1424.9856796264648,
+              "resident": 552.78125,
+              "metal_allocated": 1043.765625
+            },
+            "per_process_peak_footprint_mib": [
+              1420.2513275146484,
+              1424.9856796264648,
+              1419.6575317382812
+            ]
+          },
+          "candidate": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 6.682326836162247,
+              "mean": 0.27843028484009363,
+              "p50": 0.2788918340811506,
+              "p95": 0.3122615000465885,
+              "min": 0.24240608396939933,
+              "max": 0.403123915893957
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 6.68215904396493,
+              "mean": 0.2784232934985387,
+              "p50": 0.27888483402784914,
+              "p95": 0.3122549999970943,
+              "min": 0.24239970894996077,
+              "max": 0.4031152909155935
+            },
+            "sampled_peak_mib": {
+              "footprint": 1481.438850402832,
+              "resident": 555.46875,
+              "metal_allocated": 1097.84375
+            },
+            "per_process_peak_footprint_mib": [
+              1478.0482025146484,
+              1479.4544525146484,
+              1481.438850402832
+            ]
+          }
+        },
+        "changed_unique_segments": [],
+        "all_paired_segment_outputs_byte_equal": true,
+        "drift_outputs_byte_equal": true,
+        "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+        "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+        "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+        "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+      },
+      {
+        "summary": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-summary.json",
+          "sha256": "7c5b61c095ba179a8717560d44d5472319401ce2e975efce04e5e94a5159857c",
+          "bytes": 179202
+        },
+        "receipts": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-receipts/state.json",
+          "sha256": "b7515cca91ec0ffe45eb9252c8d6fc23ce865e80b6ecdbfc37268011920c17af",
+          "bytes": 4598
+        },
+        "source_jsonl": [
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-01-baseline.jsonl",
+            "sha256": "6eec8c10a59c68c61fe45cd78aabc7d0b4e65aea43a89ba2f6cb8284f9b21551",
+            "bytes": 96319
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-02-candidate.jsonl",
+            "sha256": "f8f5a6d21369589dbe6a7f063d1a7cf4a1e7d7ad2180fef3d016c325d2da2144",
+            "bytes": 95805
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-03-candidate.jsonl",
+            "sha256": "24af826a4773d8772d4c74f0eebb293cc4d9dec66a0448e3570327c3c5d464dc",
+            "bytes": 95802
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-04-baseline.jsonl",
+            "sha256": "d0beee2880497cdc38e0b1bba02122de4cca6600896f9a508de781e30b35694d",
+            "bytes": 96330
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-05-baseline.jsonl",
+            "sha256": "eee954d629b694ab106eeb7c9a3b777fdc3234744784c8b8b8001388e08d03d9",
+            "bytes": 96307
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-06-candidate.jsonl",
+            "sha256": "6e138fa2b5e5543f1a725a412fc4cfd543a8323ff197cbe1faba386f782d0d54",
+            "bytes": 95792
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-07-baseline.jsonl",
+            "sha256": "507bfb5ba09030777da01d93c83b04f1c3e715c0110a1e9785b419b7cde5dd68",
+            "bytes": 96323
+          }
+        ],
+        "jsonl_receipt_hashes_match": true,
+        "frozen_inputs_exact_in_every_measured_record": true,
+        "ordered_complete_segment_outputs": true,
+        "all_measured_codes_zero": true,
+        "all_process_exit_codes_zero": true,
+        "counts": {
+          "process_blocks": 7,
+          "measured": 28,
+          "warmup_conditioning": 42,
+          "functional_checks": 21,
+          "functional_passed": 21,
+          "skipped": 0
+        },
+        "max_thermal_measured": 0,
+        "max_thermal_warmup": 0,
+        "pairs": [
+          {
+            "baseline": "e05-batch4-vs8-01-baseline",
+            "candidate": "e05-batch4-vs8-02-candidate",
+            "requests": 4,
+            "baseline_sum_seconds": 2.2563192489324138,
+            "candidate_sum_seconds": 1.3881660839542747,
+            "delta_percent": -38.47652167967406,
+            "first_complete_batch_delta_percent": 20.82170912122232
+          },
+          {
+            "baseline": "e05-batch4-vs8-04-baseline",
+            "candidate": "e05-batch4-vs8-03-candidate",
+            "requests": 4,
+            "baseline_sum_seconds": 2.1694858748232946,
+            "candidate_sum_seconds": 1.4308603329118341,
+            "delta_percent": -34.0461097480813,
+            "first_complete_batch_delta_percent": 28.276148239408606
+          },
+          {
+            "baseline": "e05-batch4-vs8-05-baseline",
+            "candidate": "e05-batch4-vs8-06-candidate",
+            "requests": 4,
+            "baseline_sum_seconds": 2.2437070411397144,
+            "candidate_sum_seconds": 1.394564500078559,
+            "delta_percent": -37.84551750703713,
+            "first_complete_batch_delta_percent": 20.352650141795124
+          }
+        ],
+        "drift_percent": -3.0845645539555155,
+        "exact_speed_claim_permitted": true,
+        "pooled_paired": {
+          "baseline": {
+            "request_seconds": {
+              "n": 12,
+              "sum": 6.669512164895423,
+              "mean": 0.5557926804079519,
+              "p50": 0.5187506249640137,
+              "p95": 0.6405111249769107,
+              "min": 0.4972108749207109,
+              "max": 0.6405111249769107
+            },
+            "first_completed_batch_seconds": {
+              "n": 12,
+              "sum": 3.423049498931505,
+              "mean": 0.28525412491095875,
+              "p50": 0.2745936249848455,
+              "p95": 0.32522266695741564,
+              "min": 0.25316962494980544,
+              "max": 0.32522266695741564
+            },
+            "sampled_peak_mib": {
+              "footprint": 1489.923225402832,
+              "resident": 564.109375,
+              "metal_allocated": 1097.84375
+            },
+            "per_process_peak_footprint_mib": [
+              1478.5325317382812,
+              1489.923225402832,
+              1478.720100402832
+            ]
+          },
+          "candidate": {
+            "request_seconds": {
+              "n": 12,
+              "sum": 4.213590916944668,
+              "mean": 0.35113257641205564,
+              "p50": 0.3393535000504926,
+              "p95": 0.39321391691919416,
+              "min": 0.31650141708087176,
+              "max": 0.39321391691919416
+            },
+            "first_completed_batch_seconds": {
+              "n": 12,
+              "sum": 4.213500834186561,
+              "mean": 0.3511250695155468,
+              "p50": 0.33934529207181185,
+              "p95": 0.39320570800919086,
+              "min": 0.3164936670800671,
+              "max": 0.39320570800919086
+            },
+            "sampled_peak_mib": {
+              "footprint": 1562.6419296264648,
+              "resident": 554.75,
+              "metal_allocated": 1179.84375
+            },
+            "per_process_peak_footprint_mib": [
+              1562.6419296264648,
+              1560.938850402832,
+              1557.923225402832
+            ]
+          }
+        },
+        "changed_unique_segments": [],
+        "all_paired_segment_outputs_byte_equal": true,
+        "drift_outputs_byte_equal": true,
+        "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+        "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+        "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+        "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+      }
+    ],
+    "directions": [
+      {
+        "summary": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-summary.json",
+          "sha256": "33e4335278d37a399cfcd2c8a0ba13023200bae75944d0739fcefbcb7d2e4c07",
+          "bytes": 194596
+        },
+        "receipts": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts/state.json",
+          "sha256": "83a1ea2892b8d4370adcd4c4b7992a284371c7ea6b6125d45d3cc4228d9d9a7a",
+          "bytes": 4550
+        },
+        "source_jsonl": [
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-01-baseline.jsonl",
+            "sha256": "4da7b79169950d9fb5d460d73fe2b653e47a6d25f9a4be65df6f11ad55adfa97",
+            "bytes": 103405
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-02-candidate.jsonl",
+            "sha256": "135f8bf3c82b7679683cce10691ac6cdc61c15127410a85eab3cfa50916f32cd",
+            "bytes": 100846
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-03-candidate.jsonl",
+            "sha256": "71f2abffcb3fe18daffb7d04264e8acb9fdc5b1d8bd8305de3d051b65a54cf14",
+            "bytes": 100831
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-04-baseline.jsonl",
+            "sha256": "fbfd47709a9ca28c792b08500ec92ba51f46b3de4f5444d2ac6f4c1eb0bca8b6",
+            "bytes": 103409
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-05-baseline.jsonl",
+            "sha256": "b15b5632ec36382835d476d3792ccff40ea498ed43672082ede2b2cec3fbcf53",
+            "bytes": 103412
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-06-candidate.jsonl",
+            "sha256": "969da60eaad4c9e7f3b116692cedb49a5b2b550651a90be993d8b5fc467fa5d5",
+            "bytes": 100825
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-07-baseline.jsonl",
+            "sha256": "6917e895b9571f18ff5fca92658c2fa55dabf0d792624dbf5aad42c209ee0d99",
+            "bytes": 103410
+          }
+        ],
+        "jsonl_receipt_hashes_match": true,
+        "frozen_inputs_exact_in_every_measured_record": true,
+        "ordered_complete_segment_outputs": true,
+        "all_measured_codes_zero": true,
+        "all_process_exit_codes_zero": true,
+        "counts": {
+          "process_blocks": 7,
+          "measured": 56,
+          "warmup_conditioning": 84,
+          "functional_checks": 21,
+          "functional_passed": 21,
+          "skipped": 0
+        },
+        "max_thermal_measured": 0,
+        "max_thermal_warmup": 0,
+        "pairs": [
+          {
+            "baseline": "e05-batch1-vs2-01-baseline",
+            "candidate": "e05-batch1-vs2-02-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.348203624715097,
+            "candidate_sum_seconds": 3.7692391680320725,
+            "delta_percent": -29.523267389938567,
+            "first_complete_batch_delta_percent": 38.778164060283046
+          },
+          {
+            "baseline": "e05-batch1-vs2-04-baseline",
+            "candidate": "e05-batch1-vs2-03-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.031256500980817,
+            "candidate_sum_seconds": 3.697422916884534,
+            "delta_percent": -26.510943813662823,
+            "first_complete_batch_delta_percent": 42.35635265760291
+          },
+          {
+            "baseline": "e05-batch1-vs2-05-baseline",
+            "candidate": "e05-batch1-vs2-06-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.392556751728989,
+            "candidate_sum_seconds": 3.8578477080445737,
+            "delta_percent": -28.459766198887927,
+            "first_complete_batch_delta_percent": 37.812513527629086
+          }
+        ],
+        "drift_percent": -1.4547135327385052,
+        "exact_speed_claim_permitted": true,
+        "pooled_paired": {
+          "baseline": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 15.772016877424903,
+              "mean": 0.6571673698927043,
+              "p50": 0.6557485000230372,
+              "p95": 0.7950035840040073,
+              "min": 0.5398380419937894,
+              "max": 0.7967175419908017
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 4.547600290970877,
+              "mean": 0.18948334545711987,
+              "p50": 0.19631266698706895,
+              "p95": 0.22284954192582518,
+              "min": 0.12105874996632338,
+              "max": 0.2232554170768708
+            },
+            "sampled_peak_mib": {
+              "footprint": 524.2509613037109,
+              "resident": 539.078125,
+              "metal_allocated": 0.0625
+            },
+            "per_process_peak_footprint_mib": [
+              524.2509613037109,
+              518.5165863037109,
+              519.7040863037109
+            ]
+          },
+          "candidate": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 11.32450979296118,
+              "mean": 0.4718545747067158,
+              "p50": 0.4526344999903813,
+              "p95": 0.5909080830169842,
+              "min": 0.37813454191200435,
+              "max": 0.6844256250187755
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 6.346695833723061,
+              "mean": 0.26444565973846085,
+              "p50": 0.2570070830406621,
+              "p95": 0.3532376659568399,
+              "min": 0.17891037510707974,
+              "max": 0.4495389580260962
+            },
+            "sampled_peak_mib": {
+              "footprint": 547.7978591918945,
+              "resident": 562.609375,
+              "metal_allocated": 0.0625
+            },
+            "per_process_peak_footprint_mib": [
+              540.2665863037109,
+              534.0947341918945,
+              547.7978591918945
+            ]
+          }
+        },
+        "changed_unique_segments": [
+          {
+            "document": "e05-ru-de-equipment",
+            "segment": "e05-ru-de-equipment-1",
+            "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+            "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+          }
+        ],
+        "all_paired_segment_outputs_byte_equal": false,
+        "drift_outputs_byte_equal": true,
+        "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+        "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+        "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+        "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+      },
+      {
+        "summary": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-summary.json",
+          "sha256": "0e0c86e213248936bb9e8b96870e24b7082e2bd61d657b5c5248c571acaa3343",
+          "bytes": 194634
+        },
+        "receipts": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-receipts/state.json",
+          "sha256": "7b49e557f0de5c02239375bb60ae7485d91d78b06724b64a193610a03306e629",
+          "bytes": 4551
+        },
+        "source_jsonl": [
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-01-baseline.jsonl",
+            "sha256": "ea2b95ee9d78087cdce365852c69152260634fccb49be5ec680c7ff37db42efc",
+            "bytes": 103429
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-02-candidate.jsonl",
+            "sha256": "be9a989c7ffcc78775c1a0199e40498eda225da194dd34e638e6675bafd5c998",
+            "bytes": 99476
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-03-candidate.jsonl",
+            "sha256": "6ea1dabbf04ee7b0f34dab784eaa6d2e68f4527e3711df69d551dd9c50e9da10",
+            "bytes": 99479
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-04-baseline.jsonl",
+            "sha256": "87c2d2301b59b6b2a9ed2faae1bda40c2f501c780abd9a21f239add283448f23",
+            "bytes": 103432
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-05-baseline.jsonl",
+            "sha256": "a12fcbd7096e74b466d1f8969f06da3439039de6770ac65215a2784c12c5de77",
+            "bytes": 103400
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-06-candidate.jsonl",
+            "sha256": "75d062848b6d87e1c297036d473cba7a1333c64586542b30e89873ef4a5627a9",
+            "bytes": 99465
+          },
+          {
+            "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs4-07-baseline.jsonl",
+            "sha256": "b7aaa3a6b49be2fff4ba9dd70774d19f6b421043e456cc14ac7fcb3eaf40e500",
+            "bytes": 103416
+          }
+        ],
+        "jsonl_receipt_hashes_match": true,
+        "frozen_inputs_exact_in_every_measured_record": true,
+        "ordered_complete_segment_outputs": true,
+        "all_measured_codes_zero": true,
+        "all_process_exit_codes_zero": true,
+        "counts": {
+          "process_blocks": 7,
+          "measured": 56,
+          "warmup_conditioning": 84,
+          "functional_checks": 21,
+          "functional_passed": 21,
+          "skipped": 0
+        },
+        "max_thermal_measured": 0,
+        "max_thermal_warmup": 0,
+        "pairs": [
+          {
+            "baseline": "e05-batch1-vs4-01-baseline",
+            "candidate": "e05-batch1-vs4-02-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.264984289882705,
+            "candidate_sum_seconds": 2.5845764161786065,
+            "delta_percent": -50.910083033957406,
+            "first_complete_batch_delta_percent": 73.31526679586828
+          },
+          {
+            "baseline": "e05-batch1-vs4-04-baseline",
+            "candidate": "e05-batch1-vs4-03-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.150220541050658,
+            "candidate_sum_seconds": 2.439040207886137,
+            "delta_percent": -52.64202399789725,
+            "first_complete_batch_delta_percent": 78.31090509181462
+          },
+          {
+            "baseline": "e05-batch1-vs4-05-baseline",
+            "candidate": "e05-batch1-vs4-06-candidate",
+            "requests": 8,
+            "baseline_sum_seconds": 5.142363709164783,
+            "candidate_sum_seconds": 2.4468674157978967,
+            "delta_percent": -52.417457142577064,
+            "first_complete_batch_delta_percent": 78.50436957367286
+          }
+        ],
+        "drift_percent": -0.0024287558946567422,
+        "exact_speed_claim_permitted": true,
+        "pooled_paired": {
+          "baseline": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 15.557568540098146,
+              "mean": 0.6482320225040894,
+              "p50": 0.6425611249869689,
+              "p95": 0.7996493329992518,
+              "min": 0.5455190830398351,
+              "max": 0.80992300005164
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 4.22944825142622,
+              "mean": 0.1762270104760925,
+              "p50": 0.1959212910151109,
+              "p95": 0.22559179202653468,
+              "min": 0.12472712504677474,
+              "max": 0.22870345797855407
+            },
+            "sampled_peak_mib": {
+              "footprint": 533.0478363037109,
+              "resident": 547.875,
+              "metal_allocated": 0.0625
+            },
+            "per_process_peak_footprint_mib": [
+              532.0322113037109,
+              533.0478363037109,
+              517.2509613037109
+            ]
+          },
+          "candidate": {
+            "request_seconds": {
+              "n": 24,
+              "sum": 7.47048403986264,
+              "mean": 0.31127016832761,
+              "p50": 0.31293862499296665,
+              "p95": 0.4179337499663234,
+              "min": 0.2371843330329284,
+              "max": 0.42482125002425164
+            },
+            "first_completed_batch_seconds": {
+              "n": 24,
+              "sum": 7.469728377414867,
+              "mean": 0.31123868239228614,
+              "p50": 0.31290374998934567,
+              "p95": 0.4179024170152843,
+              "min": 0.2371502500027418,
+              "max": 0.4247940410859883
+            },
+            "sampled_peak_mib": {
+              "footprint": 594.9541549682617,
+              "resident": 609.734375,
+              "metal_allocated": 0.0625
+            },
+            "per_process_peak_footprint_mib": [
+              594.9541549682617,
+              565.3134841918945,
+              594.3760070800781
+            ]
+          }
+        },
+        "changed_unique_segments": [
+          {
+            "document": "e05-de-ru-rental",
+            "segment": "e05-de-ru-rental-1",
+            "baseline": "Арендованный автомобиль должен быть возвращен 22 ноября до 08:10.",
+            "candidate": "Аренда автомобиля должна быть возвращена 22 ноября до 08:10."
+          },
+          {
+            "document": "e05-ru-de-equipment",
+            "segment": "e05-ru-de-equipment-1",
+            "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+            "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+          }
+        ],
+        "all_paired_segment_outputs_byte_equal": false,
+        "drift_outputs_byte_equal": true,
+        "memory_scope": "Sampled process memory, not whole-app; footprint/RSS/Metal are separate and non-additive.",
+        "first_response_scope": "First completed batch only; first_token_seconds=None throughout; no TTS/Voice latency.",
+        "distribution_scope": "Pooled three paired process blocks, final drift block excluded; repeats not independent quality cases.",
+        "quantile_method": "Nearest rank sorted[ceil(p*n)-1]; descriptive, no CI."
+      }
+    ]
+  },
+  "totals": {
+    "process_blocks": 49,
+    "measured": 784,
+    "warmup_conditioning": 672,
+    "functional_checks": 147,
+    "functional_passed": 147,
+    "skipped": 0
+  },
+  "quality_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/blind-changes-review.json",
+    "sha256": "4e6669a9857df398ab409f8401d4107550f031c6f204f73b44c225e6729bd816",
+    "bytes": 1860
+  },
+  "quality_answer_bank": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/blind-changes.json",
+    "sha256": "6202fe4eeafbd04eda79454037d0785ca8473a911b2098e2741c4cae3787fbb5",
+    "bytes": 3565
+  },
+  "quality_mapping": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/blind-mapping.json",
+    "sha256": "992bc25a0108aef2e765b8c9fa87131d9395130ddda4ac8a757dc1a13663f23b",
+    "bytes": 1118
+  },
+  "reviewed_full_output_occurrences": 98,
+  "review_answer_serialization": "Raw newline join or the bank literal backslash-n segment join, with each complete segment unchanged",
+  "quality_limits": "Big32 unique segments/8 source docs (12 shapes), directions32/8; reused known inputs, no independent human panel/new holdout.",
+  "probes": {
+    "big_direct": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-probes/direct-observed-decode.json",
+      "sha256": "c58ac5f030292d4eb9f8e1559840d65adf1a2854097b7d839b1c004e3458b1e3",
+      "bytes": 3890
+    },
+    "big_wire": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-probes/worker-wire.json",
+      "sha256": "04a44074a9d2031d7c86056a21adff1b7ca7a1d60ccf5eb05f69473be295ef78",
+      "bytes": 17308
+    },
+    "native": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-probes/result.json",
+      "sha256": "8a7ddceff5ed4dd1dfd7a7680fea29e441d3d30bb21bbae4e8f86a85bcbbd69d",
+      "bytes": 26706
+    },
+    "big_direct_requests": 3,
+    "big_wire_run_batch_requests": 6,
+    "native_checks": 16,
+    "limits": "Functional requests/checks are separate from timed-series counts; no UI/TTS/physical-device proof."
+  },
+  "e06_source_review": {
+    "sources": [
+      {
+        "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e06.py",
+        "sha256": "4ba14f94907d744b4194c940159a47263ebf0f6abc93d7dfe33d01ef6efa388b",
+        "bytes": 7606
+      },
+      {
+        "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+        "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f",
+        "bytes": 19314
+      },
+      {
+        "path": "<REPO>/scripts/research/mac-index-runtime/ct2_prepare_native.py",
+        "sha256": "cb4a5b766de5b42d1fd62b4e59678ced0c3c2d5bfeddbaa88b07056e9f02c9df",
+        "bytes": 7135
+      },
+      {
+        "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001",
+        "bytes": 7215
+      }
+    ],
+    "blocker_found": false,
+    "findings": [
+      "Pilot uses native load_count deltas around prepare; gate is loaded-request prepare time / all request time >=10%, with actual loads>0.",
+      "Native load_count increments after successful creation in prepare; unload clears model/replica/loaded pointer and preserves monotonic counter.",
+      "One bidirectional pair alternates across repetitions; full10x4 requests/block supplies120 paired requests per variant.",
+      "Residency2 candidate requires zero measured actual loads, cache_hit on every measured request and max2 live contexts.",
+      "OrderedDict moves hits to MRU and evicts LRU before replacement creation; live contexts are bounded at2.",
+      "Two-direction corpus never exercises third-route eviction. Separate A,B,A,C,B functional probe should verify B then A eviction and exact reuse/recovery.",
+      "Explicit unload/reload is covered; OS memory pressure, app dispatch and device acceptance remain separate.",
+      "Research cache has one fixed package root; app cache identity and actual whole-app RAM require integration acceptance."
+    ],
+    "next_action": "Prepare ct2_e06_pool_probe.py without execution; root runs only after positive E06."
+  },
+  "decision": "Direct E05 evidence supports candidate batch8 Big and reviewed batch2 directions for ready Text/OCR segments, subject to app acceptance. Scalar Voice preserved. No final E11 acceptance."
+}

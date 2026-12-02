@@ -1,0 +1,56 @@
+{
+  "schema": "kat.e09.decision.v1",
+  "created": "2026-12-02T01:44:08.731600-08:00",
+  "status": "accepted_narrow_mac_scalar_profile_pending_E11_combination_and_shipping_profile_gates",
+  "condition_met": true,
+  "condition": "E05 stable warm request profiling places >99.8% in run; controlled beam5 versus3/1 is applicable. No unsupported combinatorial tuning.",
+  "accepted_change": "Mac PyTorch MPS OPUS Big scalar EN<->RU beam3. All other scalar routes remainbeam5; readyText/OCR beam5 and batch8 stay unchanged. Native CPU/ios/Index unchanged.",
+  "worker": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9561,
+    "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+  },
+  "research_confirmation": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-decision.json",
+    "bytes": 6248,
+    "sha256": "245efb5a7672146d8f5342a4258624b06ed2eb3bbecf39657b4aa60999e0ab9f"
+  },
+  "actual_scalar_audit": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-independent-review/audit-r1.json",
+    "bytes": 65181,
+    "sha256": "3356d6c16b45bf4c678b28e892a2e1391216db1a38b555bd0cc94b00624922d7"
+  },
+  "actual_app_acceptance": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/acceptance.json",
+    "bytes": 5271,
+    "sha256": "694765a997ee94fd0ced0e7da3045e25fc465509e783f60f2540fe84142cda86"
+  },
+  "criteria": {
+    "approximate_10_percent": true,
+    "all_three_pairs_at_least10_percent": false,
+    "pooled_delta_percent": -10.3476102826488,
+    "pair_delta_percent": [
+      -9.507736197389994,
+      -8.942957632530701,
+      -12.517257201932653
+    ],
+    "drift_percent": -0.3952362854151792,
+    "p50_ms": [
+      222.33970800880343,
+      203.92404100857675
+    ],
+    "p95_ms": [
+      817.947292001918,
+      646.188999991864
+    ],
+    "observations_per_variant": 300,
+    "unique_quality_cases": 100
+  },
+  "quality": "Two model-assisted reviews:24sharedmajor perprofile,11ENRU/13RUEN;0newconfirmedmajor/critical. Minor connotation/omission/tradeoffs retained; no quality-gain claim. Previously heldout20 were fixed before selection; actualtransfer reuses reviewed100.",
+  "rejected_beam1": "New substantial while/until condition error despite a fixed negative-cache error; not advanced.",
+  "other_parameter_conditions": "Further batch/budget/context/threads/offload sweeps are not launched: no separate measured bottleneck requiring them, acceptedE05profiles unchanged.",
+  "platform_scope": "Shared worker source ships in Direct/Store/Compatible Mac packaging; only this modern research app is executed here. E11 must verify affected packaging and supportedOS scope; currenthost is notmacOS15.",
+  "rollback": "Restore previous worker aa7b10c4... or revert this stage runtime/config commit; preserve all models/settings/history.",
+  "release_publication": false,
+  "iOS_changed": false
+}

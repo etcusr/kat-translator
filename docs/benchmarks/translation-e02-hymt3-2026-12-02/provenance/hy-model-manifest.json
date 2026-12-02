@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "preverified_research_gguf",
+  "repository": "tencent/Hy-MT3-1.8B-GGUF",
+  "revision": "02969629feae5b30a9c084179517a5de188f8862",
+  "filename": "Hy-MT3-1.8B-Q4_K_M.gguf",
+  "bytes": 1348432160,
+  "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+  "url": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf",
+  "source_catalog": {
+    "path": "docs/research/translation-models-2026-12-01.sources.json",
+    "sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943"
+  },
+  "gguf": {
+    "version": 3,
+    "tensor_count": 354,
+    "metadata_entries": 42,
+    "metadata_end": 5069689,
+    "metadata": {
+      "general.architecture": "hunyuan-dense",
+      "general.name": "Hy MT3 1.8B 1118",
+      "hunyuan-dense.context_length": 262144,
+      "tokenizer.ggml.model": "gpt2",
+      "tokenizer.ggml.pre": "hunyuan-dense",
+      "tokenizer.ggml.tokens": {
+        "count": 120818,
+        "selected": {
+          "120000": "<｜hy_begin▁of▁sentence｜>",
+          "120001": "<｜hy_end▁of▁sentence｜>",
+          "120006": "<｜hy_User｜>",
+          "120007": "<｜hy_Assistant｜>",
+          "120020": "<｜hy_place▁holder▁no▁2｜>"
+        }
+      },
+      "tokenizer.ggml.token_type": {
+        "count": 120818,
+        "selected": {
+          "120000": 3,
+          "120001": 3,
+          "120006": 3,
+          "120007": 3,
+          "120020": 3
+        }
+      },
+      "tokenizer.ggml.bos_token_id": 120000,
+      "tokenizer.ggml.eos_token_id": 120020,
+      "tokenizer.ggml.add_bos_token": false,
+      "tokenizer.ggml.add_eos_token": false,
+      "tokenizer.chat_template": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% set system_message = messages[0]['content'] %}<｜hy_begin▁of▁sentence｜>{{ system_message }}<｜hy_place▁holder▁no▁3｜>{% else %}{% set loop_messages = messages %}<｜hy_begin▁of▁sentence｜>{% endif %}{% for message in loop_messages %}{% if message['role'] == 'user' %}<｜hy_User｜>{{ message['content'] }}{% elif message['role'] == 'assistant' %}<｜hy_Assistant｜>{{ message['content'] }}<｜hy_place▁holder▁no▁2｜>{% endif %}{% endfor %}{% if add_generation_prompt %}<｜hy_Assistant｜>{% else %}<｜hy_place▁holder▁no▁8｜>{% endif %}",
+      "general.quantization_version": 2,
+      "general.file_type": 15,
+      "chat_template_sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee"
+    }
+  },
+  "official_hf_metadata": [
+    {
+      "filename": "chat_template.jinja",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 654,
+      "sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee"
+    },
+    {
+      "filename": "config.json",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 1348,
+      "sha256": "478ada4b2ad7673c55fb76c1fa2501a2751bf55d545c32807275e3198428f0f6"
+    },
+    {
+      "filename": "generation_config.json",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 221,
+      "sha256": "726f6353ca88628275c13ecab6e7f337c8573a9aa70776eae0bbd3eed6888035"
+    },
+    {
+      "filename": "special_tokens_map.json",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 488,
+      "sha256": "bb9f59990034dae326581b9c62471523975417869f78a244b7ae2ce8cbb085eb"
+    },
+    {
+      "filename": "tokenizer_config.json",
+      "revision": "3e6f986e50bc409f31168973183bf653b236174d",
+      "bytes": 165815,
+      "sha256": "53bd8581b601a8ee9caefeb988207de50b3fc0b733295bdf5ad68dec4cc0b07c"
+    }
+  ],
+  "profile": "hymt3",
+  "sampler": "native greedy",
+  "load_or_inference_performed": false,
+  "download": {
+    "attempts": 2,
+    "retry_automatically": 0,
+    "resume_from_bytes": 1033548605,
+    "resume_exit_code": 0
+  },
+  "verification": {
+    "required": [
+      "exact_bytes",
+      "full_file_sha256",
+      "GGUF_BOS_EOS_and_template"
+    ],
+    "hardware": "Apple M1 Max",
+    "completed_utc": "2026-12-01T23:05:22.085395+00:00",
+    "status": "PASS"
+  }
+}

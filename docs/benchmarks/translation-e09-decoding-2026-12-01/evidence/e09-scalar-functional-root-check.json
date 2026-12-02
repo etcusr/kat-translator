@@ -1,0 +1,272 @@
+{
+  "created": "2026-12-02T01:15:26.294151-08:00",
+  "status": "ROOT_RAW_FUNCTIONAL_CHECK_SUPPORTED",
+  "scope": "Read-only recomputation of completed functional records; no new model calls, no speed or memory claim.",
+  "roles": {
+    "baseline": {
+      "requests": 110,
+      "counts": {
+        "0": 108,
+        "2": 1,
+        "1": 1
+      },
+      "exact_confirmation_matches": 100,
+      "cancellation_trace": [
+        {
+          "step": 1,
+          "decoder_length": 2,
+          "sequence_count": 10,
+          "cancelled": false,
+          "all_stopped": false
+        },
+        {
+          "step": 2,
+          "decoder_length": 3,
+          "sequence_count": 10,
+          "cancelled": false,
+          "all_stopped": false
+        },
+        {
+          "step": 3,
+          "decoder_length": 4,
+          "sequence_count": 10,
+          "cancelled": true,
+          "all_stopped": true
+        }
+      ],
+      "routes": [
+        {
+          "id": "bridge-en-ru",
+          "input": {
+            "id": "bridge-en-ru",
+            "source": "en",
+            "target": "ru",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-en-uk",
+          "input": {
+            "id": "bridge-en-uk",
+            "source": "en",
+            "target": "uk",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-en-be",
+          "input": {
+            "id": "bridge-en-be",
+            "source": "en",
+            "target": "be",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Пакіньте сінюю скрыню ў пакоі 204, але не адкрываць яе.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-ru-en",
+          "input": {
+            "id": "bridge-ru-en",
+            "source": "ru",
+            "target": "en",
+            "text": "Оставьте синюю коробку в комнате 204, но не открывайте её."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but do not open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-uk-en",
+          "input": {
+            "id": "bridge-uk-en",
+            "source": "uk",
+            "target": "en",
+            "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but do not open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-be-en",
+          "input": {
+            "id": "bridge-be-en",
+            "source": "be",
+            "target": "en",
+            "text": "Пакіньце сінюю скрынку ў пакоі 204, але не адкрывайце яе."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but don't open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "requests": 110,
+      "counts": {
+        "0": 108,
+        "2": 1,
+        "1": 1
+      },
+      "exact_confirmation_matches": 100,
+      "cancellation_trace": [
+        {
+          "step": 1,
+          "decoder_length": 2,
+          "sequence_count": 6,
+          "cancelled": false,
+          "all_stopped": false
+        },
+        {
+          "step": 2,
+          "decoder_length": 3,
+          "sequence_count": 6,
+          "cancelled": false,
+          "all_stopped": false
+        },
+        {
+          "step": 3,
+          "decoder_length": 4,
+          "sequence_count": 6,
+          "cancelled": true,
+          "all_stopped": true
+        }
+      ],
+      "routes": [
+        {
+          "id": "bridge-en-ru",
+          "input": {
+            "id": "bridge-en-ru",
+            "source": "en",
+            "target": "ru",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 3,
+          "response": {
+            "code": 0,
+            "text": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-en-uk",
+          "input": {
+            "id": "bridge-en-uk",
+            "source": "en",
+            "target": "uk",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-en-be",
+          "input": {
+            "id": "bridge-en-be",
+            "source": "en",
+            "target": "be",
+            "text": "Leave the blue box in room 204, but do not open it."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Пакіньте сінюю скрыню ў пакоі 204, але не адкрываць яе.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-ru-en",
+          "input": {
+            "id": "bridge-ru-en",
+            "source": "ru",
+            "target": "en",
+            "text": "Оставьте синюю коробку в комнате 204, но не открывайте её."
+          },
+          "expected_beam": 3,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but do not open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-uk-en",
+          "input": {
+            "id": "bridge-uk-en",
+            "source": "uk",
+            "target": "en",
+            "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but do not open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        },
+        {
+          "id": "bridge-be-en",
+          "input": {
+            "id": "bridge-be-en",
+            "source": "be",
+            "target": "en",
+            "text": "Пакіньце сінюю скрынку ў пакоі 204, але не адкрывайце яе."
+          },
+          "expected_beam": 5,
+          "response": {
+            "code": 0,
+            "text": "Leave the blue box in room 204, but don't open it.",
+            "device": "mps:0",
+            "precision": "float16"
+          }
+        }
+      ]
+    }
+  },
+  "inputs": {
+    ".build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/baseline/requests.jsonl": "33e150817fd084bb4fd859cdcc83ae035ccfb12baef329138b634b7e2381ca86",
+    ".build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate/requests.jsonl": "c38c077de46fa7a78038d4acca83f1ae68f86944994da7a375700e4d45b5a07c"
+  },
+  "comparison_receipt_sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+}

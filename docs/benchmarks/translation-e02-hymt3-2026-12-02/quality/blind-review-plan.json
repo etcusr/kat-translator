@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "prepared_before_full_series",
+  "reviewers": [
+    "root",
+    "independent"
+  ],
+  "primary": "29 ordinary cases from first preregistered pair, per-case A/B permutation fixed seed hidden in private mapping",
+  "stress": "One separate source/full-output review; enumerate source units and assess every omission/repetition",
+  "repeats": "All unique changed outputs across three pairs and Index drift appear in separate blinded supplement",
+  "criteria": [
+    "meaning",
+    "accuracy",
+    "numbers and units",
+    "negation and conditions",
+    "terminology",
+    "completeness",
+    "target language",
+    "source echo",
+    "style separately"
+  ],
+  "record": [
+    "case_id",
+    "label",
+    "acceptable",
+    "severity: none/minor/major/critical",
+    "issues with exact source/output quotes",
+    "preference or tie with reason",
+    "confidence"
+  ],
+  "blinding": "No model names, prompts, runtime, timings or mapping before both reviews are recorded; no automatic evaluator",
+  "limits": "Screening of 29 repeated sources and one synthetic stress case, not general language coverage or release acceptance",
+  "historical_reference": "E01 MLX excluded from primary blinded two-way packet; may be considered separately with historical label"
+}

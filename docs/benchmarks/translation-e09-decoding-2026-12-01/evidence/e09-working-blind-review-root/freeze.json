@@ -1,0 +1,20 @@
+{
+  "path": ".build/translation-continuation-2026-12-01/e09-working-blind-review-root/semantic-review.json",
+  "sha256": "d8f3013990e782859dda87de1f407af082cc7f4f09427417197ff8d70c470565",
+  "counts_by_blind_side": {
+    "fresh-screen": {
+      "A": 3,
+      "B": 3
+    },
+    "known": {
+      "A": 8,
+      "B": 8
+    },
+    "new-working": {
+      "A": 9,
+      "B": 9
+    }
+  },
+  "mapping_opened": false,
+  "timings_opened": false
+}

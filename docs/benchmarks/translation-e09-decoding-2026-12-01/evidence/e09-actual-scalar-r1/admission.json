@@ -1,0 +1,56 @@
+{
+  "schema": "kat.e09.actual-scalar-series.v1",
+  "profile_frozen": true,
+  "functional_bridge": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+    "bytes": 2367,
+    "sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+  },
+  "prepared": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "bytes": 16312,
+    "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+  },
+  "schedule": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-schedule.json",
+    "bytes": 37639,
+    "sha256": "37d15fafe5347420cf191a0560fccd085dffce7687d0164745e7aa0cff37032b"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/cases.json",
+    "bytes": 47635,
+    "sha256": "d8b502a3bbaf32de0d3d4bc756fdbdac9156a9b2297c39468310049c72348473"
+  },
+  "per_variant_paired_requests": 300,
+  "total_measured": 700,
+  "warmups": 14,
+  "conditioning": 700,
+  "lifecycle_requests": 28,
+  "total_harness_requests": 1442,
+  "phase_order": "two route warmups; one fixed conditioning pass; one fixed measured pass; lifecycle checks",
+  "pairs": [
+    [
+      "e09-actual-scalar5-vs-ruen3-01-baseline",
+      "e09-actual-scalar5-vs-ruen3-02-candidate"
+    ],
+    [
+      "e09-actual-scalar5-vs-ruen3-04-baseline",
+      "e09-actual-scalar5-vs-ruen3-03-candidate"
+    ],
+    [
+      "e09-actual-scalar5-vs-ruen3-05-baseline",
+      "e09-actual-scalar5-vs-ruen3-06-candidate"
+    ]
+  ],
+  "drift": [
+    "e09-actual-scalar5-vs-ruen3-01-baseline",
+    "e09-actual-scalar5-vs-ruen3-07-baseline"
+  ],
+  "seed_base": 6900,
+  "source_api": "Actual Engine.run in both variants, no generate instrumentation",
+  "candidate_scope": "scalar EN/RU only beam3; all other supported scalar routes and ready remain5",
+  "comparison": "Direct fresh scalar5 versus scalarRUEN3; no multiplication with research or batch8 gains",
+  "evidence_scope": "100 previously frozen confirmation inputs; no new quality corpus",
+  "limits": "Full harness request, not Swift segmentation/queue/wire/Voice/TTS. Process memory not whole-app.",
+  "adoption": false
+}

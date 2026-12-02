@@ -1,0 +1,129 @@
+from pathlib import Path
+import json,hashlib,collections
+from datetime import datetime,timezone
+ROOT=Path('<REPO>');W=ROOT/'.build/translation-continuation-2026-12-01'
+OUT=W/'e10-hy30-final100-disclosure-r1'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def pin(p):p=Path(p);return {'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p)}
+def read(p):return json.loads(Path(p).read_text())
+def save(p,v):
+ with Path(p).open('x') as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+expected={'e10-hy30-final100-root-review-r1':'6d870cbc41cf12059d8d68935608ed409cc52b2aa61ea1b4746d0b97d3b3b3bf','e10-hy30-final100-independent-review-r1':'584ce0b5d837c02636c2b92b77195ca4614d0acc9844c4c658e42acf59f776a1'}
+for n,h in expected.items():
+ f=W/n/'freeze.json';assert sha(f)==h
+ d=read(f)
+ files=d.get('files') or [dict(v,path=k) for k,v in d['artifacts'].items()]
+ files += [dict(v,path=k) for k,v in d.get('current_read_annotation_fragments',{}).items()]
+ for v in files:
+  p=W/n/v['path'];assert sha(p)==v['sha256'] and p.stat().st_size==v['bytes']
+root=read(W/'e10-hy30-final100-root-review-r1/review.json')
+peer=read(W/'e10-hy30-final100-independent-review-r1/review.json')
+rmap={c['id']:c for c in root['cases']};pmap={c['id']:c for c in peer['cases']}
+packet=W/'e10-hy30-finalist-final100-blind-r1';pm=read(packet/'packet-manifest.json')
+for v in pm['public_files']+pm['private_files']:
+ assert sha(packet/v['path'])==v['sha256']
+mapping=read(packet/'mapping.private-until-review.json');assert len(mapping['cases'])==102
+plan=read(W/'e10-hy30-finalist-final100-r1/plan.json')
+assert plan['profile_fingerprint_sha256']=='27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a'
+corpus=read(plan['corpus']['path']);corpusmap={c['id']:c for c in corpus['cases']}
+raw={};occ_counter=collections.Counter();records=[];disagreements=[]
+stats={name:{direction:{'cases':0,'variants':{},'candidate_wins':0,'ties':0,'candidate_losses':0,'uncertain':0} for direction in ['ru->en','en->ru']} for name in ['root','independent']}
+rank={'pass':0,'none':0,'minor':1,'major':2,'critical':3}
+variants=['accepted-bn-index9b-mlx-mtp2','hy30-finalist-native-control']
+for c in mapping['cases']:
+ rc=rmap[c['id']];pc=pmap[c['id']]
+ assert c['source']==rc['source']==pc['source'] and c['source_text_sha256']==rc['source_text_sha256']==pc['source_text_sha256']
+ assert hashlib.sha256(c['source'].encode()).hexdigest()==c['source_text_sha256']
+ if not c['id'].startswith('W'):
+  orig=corpusmap[c['original_id']];assert orig['text']==c['source'] and orig['target']==c['target']
+ else:
+  assert c['source'] in ['Спасибо за помощь. До встречи завтра.','Thank you for your help. See you tomorrow.']
+ ra={a['label']:a for a in rc['assessments']};pa={a['label']:a for a in pc['answers']}
+ assert set(ra)==set(pa)=={a['label'] for a in c['answers']}
+ byvar={};joined_answers=[]
+ for answer in c['answers']:
+  label=answer['label'];assert ra[label]['text']==pa[label]['text']
+  full=ra[label]['text'];h=hashlib.sha256(full.encode()).hexdigest();assert h==answer['text_sha256']==ra[label]['text_sha256']==pa[label]['text_sha256']
+  answer_vars=set()
+  for o in answer['occurrences']:
+   p=ROOT/o['result_path'];key=str(p)
+   if key not in raw:
+    b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==o['result_sha256'];raw[key]=(b.splitlines(),o['result_sha256'])
+   lines,rh=raw[key];assert rh==o['result_sha256'];line=lines[o['line']-1];assert hashlib.sha256(line).hexdigest()==o['line_sha256_without_newline']
+   row=json.loads(line);assert row['id']==c['original_id']==o['case_id'] and row['target']==c['target']==o['target']
+   assert row[o['full_text_field']]==full and o['full_text_sha256']==h and len(full.encode())==o['full_text_bytes']==answer['bytes']
+   assert row['code']==0 and row['thermal_valid'] is True
+   assert bool(row['warmup'])==c['id'].startswith('W')
+   occ_counter['warm' if row['warmup'] else 'measured']+=1
+   answer_vars.add(o['variant'])
+   if o['variant'] in byvar: assert byvar[o['variant']]==label
+   byvar[o['variant']]=label
+  rg=ra[label]['semantic_severity'];pg=pa[label]['severity']
+  if rank[rg]!=rank[pg]:
+   disagreements.append({'case':c['id'],'label':label,'variants':sorted(answer_vars),'root':rg,'root_uncertain':ra[label]['uncertain'],'peer':pg,'root_reason':ra[label]['rationale_ru'],'peer_reason':pa[label]['rationale'],'peer_defects':pa[label].get('defects',[]),'text_sha256':h})
+  joined_answers.append({'label':label,'text_sha256':h,'variants':sorted(answer_vars),'occurrences':len(answer['occurrences']),'root':ra[label],'independent':pa[label]})
+ assert set(byvar)==set(variants)
+ if not c['id'].startswith('W'):
+  direction=('en->ru' if c['target']=='ru' else 'ru->en')
+  for who,amap in [('root',ra),('independent',pa)]:
+   st=stats[who][direction];st['cases']+=1
+   for v,l in byvar.items():
+    aa=amap[l];sev=aa.get('semantic_severity',aa.get('severity'));sev='pass' if sev=='none' else sev
+    vv=st['variants'].setdefault(v,{'critical':[],'major':[],'minor':[],'pass':[]});vv[sev].append(c['id'])
+   # Respect each frozen reviewer comparison; no new subjective rating.
+   comp=rc if who=='root' else pc['comparison']
+   outcome=rc['outcome'] if who=='root' else comp['result']
+   preferred=comp.get('preferred_labels',[])
+   if outcome in ('semantic_preference','winner'):
+    if byvar[variants[1]] in preferred and byvar[variants[0]] not in preferred:st['candidate_wins']+=1
+    elif byvar[variants[0]] in preferred and byvar[variants[1]] not in preferred:st['candidate_losses']+=1
+    else:st['ties']+=1
+   elif outcome in ('uncertain_minor_tradeoff','uncertain'):st['uncertain']+=1
+   else:st['ties']+=1
+ records.append({'id':c['id'],'original_id':c['original_id'],'source':c['source'],'source_text_sha256':c['source_text_sha256'],'target':c['target'],'counted_in_measured_quality':not c['id'].startswith('W'),'variant_labels':byvar,'answers':joined_answers,'root_comparison':{k:rc[k] for k in ['outcome','preferred_labels']},'independent_comparison':pc['comparison']})
+assert dict(occ_counter)=={'measured':700,'warm':14} and len(raw)==7
+analysis_path=W/'e10-hy30-finalist-final100-r1/analysis.json';assert sha(analysis_path)=='1ac451b03c1de85d35d08c0ddb7dbec47d6f83d4ae70e000fc7c876dc5db2fe4'
+a=read(analysis_path)
+metrics={'source_analysis':pin(analysis_path),'analyzer_reexecuted':False,'pairs':[p['ordinary_full'] for p in a['pairs']],'drift':a['drift']['ordinary_full'],'quantile_method':a['quantile_method'],'per_run':[{'id':r['id'],'variant':r['variant'],'latency':r['scopes']['ordinary']['latency'],'memory':r['scopes']['ordinary']['memory'],'load_records':r['load_records']} for r in a['runs']]}
+OUT.mkdir(exist_ok=False)
+joined={'schema':'kat.hy30.final100.disclosed-reviews.v1','created':datetime.now(timezone.utc).isoformat(),'status':'DISCLOSED_AFTER_BOTH_FROZEN_REVIEWS','reviews':{n:pin(W/n/'freeze.json') for n in expected},'mapping':pin(packet/'mapping.private-until-review.json'),'coverage':{'cases':102,'ordinary':100,'warm':2,'unique_answers':195,'verified_occurrences':dict(occ_counter),'raw_files':7,'all_public_and_occurrence_hashes_exact':True},'summary':stats,'semantic_grade_disagreements':disagreements,'source_exposure':'All80working sources and complete identical answers previously read; exact provenance retained. New20 sources/39answers fully read by both reviewers after prospective final100 admission. Main prior working disclosure exposure explicit; independent no model-label exposure before freeze.','cases':records}
+save(OUT/'joined-review.json',joined);save(OUT/'metrics-from-existing-analysis.json',metrics)
+
+# Cohort summaries preserve the frozen comparisons and do not count repetitions as quality samples.
+def subset_summary(selected):
+ result={who:{direction:{'cases':0,'variants':{},'candidate_wins':0,'ties':0,'candidate_losses':0,'uncertain':0} for direction in ['ru->en','en->ru']} for who in ['root','independent']}
+ for c in selected:
+  direction='en->ru' if c['target']=='ru' else 'ru->en'
+  lookup={a['label']:a for a in c['answers']};byvar=c['variant_labels']
+  for who in ['root','independent']:
+   s=result[who][direction];s['cases']+=1
+   for v,l in byvar.items():
+    aa=lookup[l][who];sev=aa.get('semantic_severity',aa.get('severity'));sev='pass' if sev=='none' else sev
+    s['variants'].setdefault(v,{'critical':[],'major':[],'minor':[],'pass':[]})[sev].append(c['id'])
+   comp=c['root_comparison'] if who=='root' else c['independent_comparison']
+   outcome=comp.get('outcome',comp.get('result'));pref=comp.get('preferred_labels',[])
+   if outcome in ('semantic_preference','winner'):
+    if byvar[variants[1]] in pref and byvar[variants[0]] not in pref:s['candidate_wins']+=1
+    elif byvar[variants[0]] in pref and byvar[variants[1]] not in pref:s['candidate_losses']+=1
+    else:s['ties']+=1
+   elif outcome in ('uncertain_minor_tradeoff','uncertain'):s['uncertain']+=1
+   else:s['ties']+=1
+ return result
+cohorts={name:subset_summary([c for c in records if predicate(c)]) for name,predicate in [
+ ('working80',lambda c:c['counted_in_measured_quality'] and not c['id'].startswith('H')),
+ ('new20',lambda c:c['id'].startswith('H')),
+ ('warm2',lambda c:c['id'].startswith('W'))]}
+save(OUT/'cohort-summary.json',cohorts)
+confirmed={}
+for direction in ['ru->en','en->ru']:
+ r=stats['root'][direction]['variants'];p=stats['independent'][direction]['variants']
+ confirmed[direction]={v:{sev:sorted(set(r[v][sev])&set(p[v][sev])) for sev in ['critical','major']} for v in variants}
+save(OUT/'confirmed-errors.json',confirmed)
+metrics['analyzer_successful_execution_count']=1
+metrics['failed_outer_launch_before_analyzer']=pin(W/'e10-hy30-final100-analysis-launch-failure-r1/receipt.json')
+# The main metrics file already stores the numerical results; this sidecar records the launch history separately.
+save(OUT/'analysis-execution-provenance.json',{'analyzer_successful_execution_count':1,'first_outer_launch_failed_before_analyzer':metrics['failed_outer_launch_before_analyzer'],'successful_operation':pin(W/'e10-hy30-final100-analysis-operation-r1/receipt.json'),'model_inference_repeated':False,'analyzer_source_or_inputs_changed':False})
+save(OUT/'freeze.json',{'created':datetime.now(timezone.utc).isoformat(),'status':'FINAL100_DISCLOSED_AFTER_BOTH_REVIEWS','files':[pin(p) for p in sorted(OUT.iterdir()) if p.is_file()],'join_helper':pin(__file__),'new20_first_reviewed_after_final_admission':True,'no_product_admission_in_this_join':True})
+def compact(ss):
+ return {who:{d:{'cases':s['cases'],'major':{v:len(c['major']) for v,c in s['variants'].items()},'minor':{v:len(c['minor']) for v,c in s['variants'].items()},'wins_ties_losses_uncertain':[s['candidate_wins'],s['ties'],s['candidate_losses'],s['uncertain']]} for d,s in ds.items()} for who,ds in ss.items()}
+print(json.dumps({'coverage':joined['coverage'],'disagreements':len(disagreements),'all100':compact(stats),'new20':compact(cohorts['new20']),'confirmed_major_critical':confirmed,'freeze':pin(OUT/'freeze.json')},ensure_ascii=False,indent=2))

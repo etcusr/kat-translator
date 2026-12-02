@@ -4,13 +4,13 @@
 
 Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
 
-Development source also enables native iPad layouts and iPhone Duo checks; the current Store submission predates this work. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). iOS 1.2.0 (75) is uploaded to App Store Connect and processing; it is not submitted for review or installed. iPad screenshots and Duo previews are prepared locally. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
+iOS 1.2.0 enables native iPad layouts and adaptive iPhone Duo layouts. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). iOS 1.2.0 (75) is resubmitted to App Review with iPad and Duo screenshots in four languages and is Waiting for Review. Duo also includes three Russian unfolded views. This candidate is not installed on the test phone. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
 
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.
 
-**Next release:** iOS 1.2.0 (75) is uploaded and processing; review submission remains pending. [Release package](docs/publication/ios-1.2.0-2026-10-25/README.md). The experimental phrase-by-phrase voice mode is optional and may miss or change words.
+**Next release:** iOS 1.2.0 (75) is Waiting for Review; release after approval remains manual. [Release package](docs/publication/ios-1.2.0-2026-10-25/README.md). The experimental phrase-by-phrase voice mode is optional and may miss or change words.
 
 **Privacy:** processing and history stay on your device; model downloads require an internet connection. Recognition, translation and speech availability depend on the language, model and hardware. Check important numbers, names and conditions against the original.
 
@@ -50,7 +50,7 @@ The experimental Apple phrase-preview path uses speech pauses, timestamped sente
 |---|---|---|---|
 | Index-Translate 9B | llama.cpp / Metal, Q4_K_M, MTP2 | MLX 4bit + MTP2 | llama.cpp / Vulkan, Q4_K_M, MTP; Mali-G715 profile |
 | Index-Translate 2B | llama.cpp / Metal, Q4_K_M | separate llama.cpp / Metal, Q4_K_M | llama.cpp / Vulkan, Q4_K_M, no MTP |
-| OPUS Big, EN↔RU/UK/BE | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker, beam5 | CTranslate2 CPU INT8 |
+| OPUS Big, EN↔RU/UK/BE | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker; scalar RU↔EN beam3, other scalar/ready beam5 | CTranslate2 CPU INT8 |
 | OPUS directions from the catalog | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 |
 | Auto ASR | Whisper Q8 / Metal; Meta for additional languages | Whisper F16 / Metal; Meta for additional languages | RU → GigaAM v3; EN → Parakeet TDT v2; other supported languages → Whisper Q8 |
 | OCR | Apple Vision + local OCR routing | Apple Vision + local OCR routing | bundled ML Kit for supported scripts; PP-OCR for Russian |
@@ -63,6 +63,10 @@ Updates preserve the saved model selection. Auto chooses an installed model for 
 Mac `macos15-26` is a separate retained release with Index MLX+MTP2 and the earlier CPU OPUS implementation. It has not received GPU OPUS, Index 2B, the new directions, Auto translation or later interface changes from the modern release. [Versions, operating systems and verification limits](docs/CURRENT_STATE.md).
 
 Index uses a fixed 2048-token context window with up to 1536 input tokens; the response uses the remaining space. Budget estimation and splitting guard against overflow. Experimental context memory and window selection have been removed. OPUS has separate limits and splitting. [Preflight](docs/benchmarks/translation-preflight/README.md) · [OPUS](docs/IMPLEMENTATION-opus-big.md).
+
+**E06 native directions on Mac:** the prepared CT2 cache now retains up to two catalog directions. In a separate hosted application comparison, full request time fell by 52.1–53.4% on the fixed alternating EN↔ES turns, with −1.79% control drift and byte-identical answers. The second direction increased sampled app footprint by about265 MiB. Explicit unload, bounded eviction and cancellation/recovery passed; injected pressure tests do not establish OS event delivery. iOS retains capacity one. Full Voice, device and update acceptance remains E11. [Evidence](docs/benchmarks/translation-e06-residency-2026-12-01/README.md).
+
+**E05 OPUS batching, modern Mac:** Text and image OCR translate segments that are already ready, in groups of up to eight for PyTorch Big and two for native CPU catalog directions. Each group has a 960-token input budget, with at most 480 input tokens and 512 output tokens per segment; EOS and individual retry remain required. There is no queue waiting for more requests. Voice, Quick and audio import keep scalar translation, and iOS uses the serial fallback. Seven hosted Mac tests passed with installed test weights; they establish functional integration, not error-free translation quality or physical-iPhone acceptance. This research did not install a production app or publish a release. [E05 results and limits](docs/benchmarks/translation-e05-batch-2026-12-01/README.md).
 
 ## Repository layout
 

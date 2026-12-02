@@ -1,0 +1,46 @@
+{
+  "schema": "kat.hy30.working80-failed-extraction-freeze.v1",
+  "status": "ANALYZER_PASS_MASKER_SCHEMA_FAILURE_PRESERVED",
+  "files": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/run_data_operations.py",
+      "bytes": 5312,
+      "sha256": "43c397b18a3e71ecc26fa2cce5fbde83cfb50bfc458198c147f2dece21e5fbc0"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/receipt.json",
+      "bytes": 6827,
+      "sha256": "3c0be6d261b277afa231a4a4034bb5298054dc6210bd18beade13e9d3849dcb1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/analysis.stdout.private.log",
+      "bytes": 254,
+      "sha256": "4650aad235c8a012ae454c6a0a34246e451a8b9e53300ea7dd8cb4571fd2d15b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/analysis.stderr.private.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/blinding.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/blinding.stderr.private.log",
+      "bytes": 980,
+      "sha256": "5028417d49304e4ec34e0f47c9f824b7fb71c4af7499aaea286f5dad6eddeed1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+      "bytes": 552879,
+      "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258"
+    }
+  ],
+  "failure": "Frozen meaning criteria missing, adapter line123 before phase raw output processing/public creation",
+  "analyzer_rerun": false,
+  "analysis_values_or_private_answers_read": false,
+  "successor_directory": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-schema-r2",
+  "source_changes_in_old_attempt": false
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Independent read-only source review; no native execution or performance validation by reviewer",
+  "time": 1796175277.9375758,
+  "status": "no_blocking_source_findings",
+  "reviewer": "llama_prepare",
+  "artifacts": [
+    {
+      "path": "shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39"
+    },
+    {
+      "path": "shared/native/TranslationRuntime/TranslationRuntime.h",
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3"
+    },
+    {
+      "path": "shared/native/TranslationRuntime/exports.txt",
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e03-sampler/TranslationRuntime.cpp",
+      "sha256": "a3b7c55a2b6bcf8fa6c898f61e0961cca90c235c24ab946e1b64df0fc7368ffe"
+    },
+    {
+      "path": "Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "sha256": "b40cfaa2337575f9c68c6a291435b20f2d07bc4705484867946680b50db05660"
+    }
+  ],
+  "findings": [
+    "mode0 directly uses original greedy sampler",
+    "stop_profile0 uses original GGUF vocabulary EOG",
+    "Mode and EOG profile are independent; stop-only control is possible",
+    "Context, input, output, tokenization, callback cleanup, and batch budgets unchanged",
+    "Production source/header/exports hashes match preparation manifest",
+    "New research lock and diagnostics add overhead and a busy-code3 concurrency contract; serial greedy semantics preserved",
+    "llama_sampler_sample already accepts output token; no duplicate accept",
+    "Full prompt accepted into repetition history; generated history bounded by unchanged context2048",
+    "HF RNG/numerical/top-k/top-p byte equivalence is not claimed"
+  ],
+  "runtime_validation": "Root owns separate functional/performance results; reviewer did not execute GPU/native requests"
+}

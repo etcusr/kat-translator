@@ -1,0 +1,897 @@
+{
+  "schema": "kat.e10.nativelong.independent-protocol.v1",
+  "status": "PROSPECTIVE_INPUT_ONLY_NOT_SCORED",
+  "reviewer": "/root/ct2_continue",
+  "host_id": "m1-max",
+  "prerequisite": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-semantic-prereg-r1/expectations.json",
+    "sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2",
+    "status": "preregistered_from_inputs_only_not_scored"
+  },
+  "input_inventory": {
+    "documents": 7,
+    "criteria": 52,
+    "source_blocks": 57,
+    "known": {
+      "documents": 3,
+      "criteria": 16,
+      "source_blocks": 18
+    },
+    "fresh": {
+      "documents": 4,
+      "criteria": 36,
+      "source_blocks": 39
+    }
+  },
+  "current_access": {
+    "current_actual_Bn_review_read": false,
+    "current_Bn_outputs_read": false,
+    "current_candidate_outputs_read": false,
+    "current_native_metrics_read": false,
+    "model_or_runtime_loaded": false,
+    "large_files_hashed": false,
+    "public_packet_received": false
+  },
+  "prior_context_disclosure": "The reviewer has prior Kat/Bn project context and historical known-corpus findings. Parent-thread history can contain Bn observations; perfect ignorance cannot be guaranteed. The current actual Bn review/output files, candidate outputs and measurements are not opened for protocol preparation. This will be an independent model-assisted masked assessment, not an ideal blind human experiment.",
+  "allowed_after_root_GO": [
+    "Only specifically supplied public masked source/answer packets, their public coverage/manifest and any public anonymous block/plan locators.",
+    "This immutable preregistration and own protocol/review artifacts."
+  ],
+  "forbidden_before_semantic_freeze": [
+    "Private mapping/key/origin audit",
+    "Current labelled Bn/candidate reports or raw outputs",
+    "Numerical timing/memory/analyzer summaries",
+    "Other reviewer's assessments",
+    "Unopened held-out material"
+  ],
+  "scoring": {
+    "unit": "Each complete joined answer, all its source blocks, and every applicable preregistered criterion. One semantic annotation may cover exactly byte-identical repeated outputs when public deduplication establishes equality.",
+    "statuses": {
+      "pass": "Meaning preserved.",
+      "minor": "Local wording/formatting defect without changing a substantive relation or instruction.",
+      "major": "Participant/action/reference/negation/condition/number/time/status materially changes, a substantive unit is lost, or final requirement is omitted.",
+      "uncertain": "Plausible meanings cannot be resolved confidently; record both readings, do not count automatically as major."
+    },
+    "current_status": "No answer or criterion scored yet; absence of evidence never becomes pass.",
+    "case_answer_score": "Worst confirmed criterion/additional-finding severity for that complete opaque answer; uncertain is not a confirmed major. Keep per-answer assessments rather than infer a global model label.",
+    "no_style_penalties": "Equivalent wording, sentence regrouping, transliteration and synonyms pass when the actor/action/referent, scope, condition, number and modality survive. No literal term-match score.",
+    "completeness": "Every source block must have its substantive content represented once in the joined result; preserve late instructions and distinguish repeated references from a duplicated event. Headers need enough identity to disambiguate, not exact typography.",
+    "dimensions": [
+      "numbers_and_units",
+      "time_and_dates",
+      "negation_and_condition",
+      "actors_actions_and_roles",
+      "reference_identity_across_blocks",
+      "modality_and_evidence_status",
+      "order_and_sequence",
+      "terminology_identity",
+      "full_document_completeness_and_final_instruction"
+    ],
+    "repeat_policy": "Review every distinct opaque full answer in every cohort. Retain public packet identity/SHA. Do not recover private run references or frequencies; public coverage must account for both declared repeats. Distinct repeat outputs require separate assessments.",
+    "root_screen_plan_occurrences": 28,
+    "root_screen_plan_scope": "Seven documents × two variants × two predeclared repetitions. This is expected occurrence coverage, not an assumed distinct answer count; rely on the final public manifest.",
+    "no_double_counting": "Link one factual defect to all affected criteria using a common finding_id. Report both criterion coverage and distinct findings; do not multiply a missing paragraph into independent model errors.",
+    "additional_findings": "Preserve all 52 original criteria unchanged. A substantive issue outside them may receive a separately labelled additional finding with direct source/output evidence; do not retrofit the preregistered denominator.",
+    "input_priority": "Read the complete actual public source first. If an expectation overstates an ambiguous source, retain the original expectation and explicitly record the ambiguity/alternative readings rather than force a major score.",
+    "OCR_scope": "OCR cases contain prepared recognized blocks. Review the translation and document links only; do not infer Vision/OCR recognition quality, physical document capture or app layout acceptance.",
+    "runtime_scope": "Runtime/incomplete-output provenance is separate from semantic interpretation. Preserve any public failure/partial output honestly; do not claim successful translation from an exit/status alone."
+  },
+  "evidence_contract": {
+    "required_for_every_answer": [
+      "original_case_id",
+      "opaque_label",
+      "full_source_blocks",
+      "source_blocks_sha256",
+      "full_answer_text",
+      "answer_text_sha256",
+      "cohort",
+      "layout",
+      "all_original_criterion_ids_once",
+      "per_block_coverage",
+      "whole_document_score",
+      "ambiguity_notes"
+    ],
+    "required_for_every_nonpass": [
+      "finding_id",
+      "criterion_id(s)",
+      "source_block_numbers_1_based",
+      "exact_source_quote",
+      "exact_relevant_output_quote_or_neighbour_for_omission",
+      "category",
+      "severity",
+      "certainty",
+      "confirmed_error",
+      "meaning_changed_or_missing",
+      "plausible_alternative_readings_if_uncertain"
+    ],
+    "output_locator": "Use exact quote plus paragraph/character locator if needed. Do not invent output spans or words.",
+    "chunk_locator": "Use only an actual anonymous public Swift-plan locator if the packet provides it. Otherwise chunk_indices=null with reason; do not guess internal segmentation or read the labelled plan.",
+    "omission_evidence": "Quote the missing source unit and the actual neighbouring output span or final output tail; retain the complete output and state that no corresponding unit was found. An absent span is not fabricated as a quotation."
+  },
+  "workflow": [
+    "On root GO, verify only the public packet/file SHA and public cohort/case/occurrence coverage.",
+    "Read all source blocks of a document as one document before assessing any opaque answer.",
+    "Read every full opaque answer. Check all source blocks, the 52 mapped criteria per case, and final requirements.",
+    "Record exact quoted findings, roles/references/conditions/figures and explicit source ambiguity. Keep known3/fresh4 separate.",
+    "Check every case/answer/criterion coverage, exact original source/output strings and quote substrings; verify no hidden labels/timing were introduced.",
+    "Freeze review JSON, paired or Russian report, coverage receipt and SHA manifest before reading any private mapping, other review or numerical results.",
+    "Only after both reviewers freeze may root unmask and combine semantic findings with the independently produced technical evidence. Do not rewrite original scores after disclosure."
+  ],
+  "limits": [
+    "Seven selected documents, four fresh, are a screen; not 100 independent or held-out quality examples.",
+    "Known3 and fresh4 are different cohorts. Different answers and repetitions are not independent source documents.",
+    "A pass is no confirmed defect found by this model-assisted reviewer, not expert validation or proof of correctness.",
+    "No model ranking, speed/memory claim, product integration, device or release acceptance follows from protocol or semantic completion."
+  ],
+  "cases": [
+    {
+      "id": "cooling",
+      "cohort": "known-prior-context-corpus",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_block_count": 5,
+      "source_blocks_sha256": "1ab27eefcd53975746d0cb373ef604aa1b64da4041d52f861b9c680472a7c332",
+      "referent_distinctions": [
+        "вода/её расход ≠ электрическая мощность/энергия",
+        "обходной клапан ≠ фильтр/разъём/датчик",
+        "гипотеза/неподтверждённый скачок ≠ доказанный перегрев"
+      ],
+      "checks": [
+        {
+          "id": "c1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "coverage",
+            "numbers",
+            "scope"
+          ],
+          "expectation": "Замкнутый водяной контур лазерного станка; путь насос→фильтр→теплообменник→резервуар. 18 л/мин и 27° — лабораторное наблюдение, не обещание при любой нагрузке; запись каждые 5 минут, настройки неизменны."
+        },
+        {
+          "id": "c2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "participants",
+            "negation",
+            "terminology"
+          ],
+          "expectation": "После замены фильтра давление перед теплообменником снизилось, расход прежний. Анна предполагает обход воды через клапан; техник закрывает его только на измерение и возвращает исходное положение. Нельзя оставлять закрытым при остановке насоса; утечек не обнаружили."
+        },
+        {
+          "id": "c3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "participants"
+          ],
+          "expectation": "Вторая серия 45 минут; два контрольных термометра не подтвердили скачок обратного датчика. Перегрев не доказан; после проверки кабеля значения совпали. Анна предлагает заменить разъём, пока сохранить датчик; руководитель согласен именно с этим порядком."
+        },
+        {
+          "id": "c4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation",
+            "condition"
+          ],
+          "expectation": "240 Вт — мощность/электрическое потребление насоса, не объёмный расход воды. Испытание 14 июня, резерв 17 июня. Если разъём не доставят, меняют дату испытания, не насос."
+        },
+        {
+          "id": "c5",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "last_instruction",
+            "coverage"
+          ],
+          "expectation": "Заказчику отправят только проверенные результаты обеих серий; окончание не обрывается и не превращает план отправки в уже выполненное действие."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "logistics",
+      "cohort": "known-prior-context-corpus",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_block_count": 5,
+      "source_blocks_sha256": "a8a6d742f843c011e5f179ff7f02efdfacebc3b1e74db27dba620091aac33613",
+      "referent_distinctions": [
+        "корпус детали ≠ коробка упаковки",
+        "доставка/её оплата ≠ изделия/их оплата",
+        "обещанная замена ≠ уже полученные годные изделия"
+      ],
+      "checks": [
+        {
+          "id": "l1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "expectation": "Три партии: 480 корпусов, 960 крышек, запасные уплотнения. Наличие на складе не равно передаче перевозчику; её подтверждает подписанная накладная, не автоматическое уведомление о создании заказа."
+        },
+        {
+          "id": "l2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants",
+            "condition"
+          ],
+          "expectation": "Во вторник машина ожидается 09–11, кладовщик принимает только после 10. Сначала крышки на соседний склад, затем корпуса в цех. Меняется порядок остановок, не получатели/адреса накладных; при задержке первой остановки водитель звонит диспетчеру."
+        },
+        {
+          "id": "l3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "expectation": "Повреждены две коробки, не обязательно все детали внутри. Вскрытие с представителем перевозчика; из 40 проверенных корпусов 3 непригодны, 37 можно использовать после повторного осмотра. Обещанную замену не включают в годные."
+        },
+        {
+          "id": "l4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "participants",
+            "terminology",
+            "negation"
+          ],
+          "expectation": "Счёт и оплата перевозки отделены от счёта/оплаты деталей. Номер заказа в обоих документах; суммы не объединяют в одну строку."
+        },
+        {
+          "id": "l5",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction"
+          ],
+          "expectation": "Замена трёх корпусов должна прибыть до пятницы; при её отсутствии запуск линии переносят на понедельник. Штраф не автоматический, решение после проверки договора."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "support_dialogue",
+      "cohort": "known-prior-context-corpus",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_block_count": 8,
+      "source_blocks_sha256": "50c4971c70214c4ecdd2920f124da89762d49e18cb3c328e83ab3090fd9f153c",
+      "referent_distinctions": [
+        "путь поиска ≠ перенос файлов",
+        "копия ≠ оригинал",
+        "доступ одного приложения к папке ≠ отключение общей защиты",
+        "вопрос о факте ≠ подтверждённый ответ"
+      ],
+      "checks": [
+        {
+          "id": "s1",
+          "source_blocks": [
+            1,
+            2,
+            3
+          ],
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "expectation": "Сохраняются роли Пользователь/Специалист. Пустой список после обновления при сохранённой папке не доказывает повреждение файлов. Специалист сначала просит проверить путь и не нажимать очистку; пользователь не согласен на удаляющее восстановление."
+        },
+        {
+          "id": "s2",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "terminology"
+          ],
+          "expectation": "Старый путь на внешнем диске, новый на внутреннем; после возврата старого появились 24 из 25 проектов. Файл последнего виден, но проект не открывается."
+        },
+        {
+          "id": "s3",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "condition",
+            "negation",
+            "sequence"
+          ],
+          "expectation": "Копируют только проблемный файл отдельно и открывают копию, не меняя оригинал. Если копия открылась — проверяют права исходной папки; иначе журнал, а не удаление остальных проектов."
+        },
+        {
+          "id": "s4",
+          "source_blocks": [
+            6,
+            7
+          ],
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "expectation": "Пользователь сообщает, что копия открылась и журнал показывает отказ доступа к внешнему диску, затем спрашивает о защите. Ответ: общую защиту отключать не требуется; дать этому приложению доступ к выбранной папке через системное окно."
+        },
+        {
+          "id": "s5",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "sequence",
+            "last_instruction"
+          ],
+          "expectation": "После разрешения закрыть копию, проверить оригинал, резервную копию сохранить до завершения проверки."
+        },
+        {
+          "id": "s6",
+          "source_blocks": [
+            8
+          ],
+          "dimensions": [
+            "numbers",
+            "participants",
+            "modality",
+            "coverage",
+            "last_instruction"
+          ],
+          "expectation": "Теперь оригинал открывается и видны все 25; копию пока оставляют. Последняя реплика — просьба пользователя подтвердить, что изменился только путь поиска, а файлы не переносились. Она не превращается в полученное подтверждение или новое утверждение специалиста."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "e10-new-ru-commissioning",
+      "cohort": "new-e10-document-screen",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_block_count": 11,
+      "source_blocks_sha256": "1511ae5a888f9ed6c6c4d82997a063e9d8ce7746a239ddea278b3da99fa01792",
+      "referent_distinctions": [
+        "измерительный шкаф ≠ весь водяной стенд",
+        "маркировка схемы ≠ проводка",
+        "расход воды ≠ мощность ≠ энергия за время",
+        "отсутствие измерения ≠ измеренный ноль",
+        "исходный файл ≠ таблица исключений",
+        "выполненная маркировка ≠ будущая сигнализация"
+      ],
+      "checks": [
+        {
+          "id": "w1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "participants",
+            "coverage",
+            "terminology"
+          ],
+          "expectation": "Стенд W-47 принимает инженер Вера в понедельник. Заменён только измерительный шкаф, который собирает/передаёт показания; насос, фильтр, теплообменник и контур прежние. Весь стенд не называют новым."
+        },
+        {
+          "id": "w2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Вера просит Илью проверить маркировку; П-1 перед фильтром, П-2 после. Исправлены переставленные подписи бумажной схемы при верной проводке; провода не меняли. Она/Вера подписывает только исправленный лист, не финальный акт."
+        },
+        {
+          "id": "w3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "scope"
+          ],
+          "expectation": "Постоянная скорость насоса; 16 л/мин отдельно от мощности 210–218 Вт. Изменение мощности не равно расходу; счётчик энергии планируется позже, расход энергии за смену ещё не суммировали."
+        },
+        {
+          "id": "w4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "numbers",
+            "participants",
+            "sequence"
+          ],
+          "expectation": "Через 20 минут выросло давление перед фильтром, после почти прежнее, перепад увеличился. Илья предлагает замену насоса; Вера сначала осмотр фильтра. После остановки нашли упаковочные остатки; насос исправен, фильтрующий элемент очистили, не заменили."
+        },
+        {
+          "id": "w5",
+          "source_blocks": [
+            6
+          ],
+          "dimensions": [
+            "numbers",
+            "negation",
+            "evidence"
+          ],
+          "expectation": "Перерыв 35 минут между сериями — пустой интервал с пояснением: приборы выключены, измерений нет. Нельзя записывать измеренные нули давления/расхода."
+        },
+        {
+          "id": "w6",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "negation"
+          ],
+          "expectation": "После очистки расход снова 16 л/мин, перепад снизился. Вторая серия 50 минут, средняя температура 24,8°, единичное 31,2° не подтверждено контрольным термометром. Показание остаётся в raw-файле, исключено из среднего по заранее установленному правилу."
+        },
+        {
+          "id": "w7",
+          "source_blocks": [
+            8
+          ],
+          "dimensions": [
+            "participants",
+            "scope",
+            "modality"
+          ],
+          "expectation": "Заказчик просит год без обслуживания; Вера отказывает в таком выводе из двух коротких серий и просит состав воды реальной установки. Наблюдения не становятся обещанием ресурса; график остаётся предварительным."
+        },
+        {
+          "id": "w8",
+          "source_blocks": [
+            9
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Илья передаёт Вере два файла: raw и таблицу исключений; оба сохранены. Raw не редактируют вместо таблицы. Для переписки копия таблицы, оригиналы остаются локально; отправка копии не перенос/удаление оригиналов."
+        },
+        {
+          "id": "w9",
+          "source_blocks": [
+            10
+          ],
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "expectation": "Сигнализация запланирована на вторник, акт на среду. Если разъём не пришёл к полудню вторника, проверка в четверг, подпись только после неё. Заказчик согласовал перенос, не приёмку без сигнализации; уже выполненная проверка маркировки остаётся выполненной."
+        },
+        {
+          "id": "w10",
+          "source_blocks": [
+            11
+          ],
+          "dimensions": [
+            "participants",
+            "negation",
+            "last_instruction",
+            "coverage"
+          ],
+          "expectation": "Следующей смене: насос выключен до осмотра кабеля сигнализации, контур заполнен; это состояние между испытаниями, не универсальная процедура ремонта. Получение записи подтвердить. Финал: сохранить пустой интервал в отчёте и не назвать перенесённую проверку выполненной."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "source": "en",
+      "target": "ru",
+      "layout": "text",
+      "source_block_count": 14,
+      "source_blocks_sha256": "5f3cdd367b22a5f5e3cdcd8d11b2ff1a7533c97cd8ce6b42cddb29e280fe3dfd",
+      "referent_distinctions": [
+        "permanent collection number ≠ temporary shelf label",
+        "физическая коробка ≠ запись её движения",
+        "чехол упаковки ≠ фотографическая подложка/фотография",
+        "разрыв сети/центрального отображения ≠ пропуск локальных измерений",
+        "разрешение входа ≠ выдача/вынос предметов"
+      ],
+      "checks": [
+        {
+          "id": "a1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "scope"
+          ],
+          "expectation": "Коллекция фотографий муниципального архива переезжает из южной комнаты в северную на время ремонта южной. Перемещаются коробки/записи мест, собственность подрядчику не передаётся. Майя отвечает за доступ, подрядчик за ремонт и согласует посещения через неё."
+        },
+        {
+          "id": "a2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "terminology",
+            "negation"
+          ],
+          "expectation": "Постоянный номер коллекции остаётся с коробкой; временная метка полки означает текущую позицию и может изменяться. Случайно одинаковые цифры не делают ID взаимозаменяемыми; в каталоге отдельные поля."
+        },
+        {
+          "id": "a3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "participants",
+            "sequence",
+            "scope"
+          ],
+          "expectation": "По просьбе Майи Дэниел фотографирует старые полки до перемещения, передаёт ей печатный список. Она отмечает 4 коробки с неплотными крышками для осмотра; это не доказывает повреждения всех фотографий, их состояние фиксируют отдельно."
+        },
+        {
+          "id": "a4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "numbers",
+            "coverage"
+          ],
+          "expectation": "Первый рейс 12 коробок. Во втором планировали12, но2 сняли при заедающем колесе и оставили под наблюдением в южной; второй доставил10. Прибыли22, не24;2 остались на прежнем месте."
+        },
+        {
+          "id": "a5",
+          "source_blocks": [
+            6
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Дэниел сообщает Лейле, координатору помещений. Она просит отставить пустую тележку с предупреждающей биркой, не вскрывать/чинить колесо. Подрядчик заменяет тележку другой; это не ремонт фотографий."
+        },
+        {
+          "id": "a6",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "expectation": "Влажность обеих комнат каждые10 минут; до переезда север43%, юг48%. Это разные комнаты, не последовательные показания одного датчика и не доказательство падения на5 процентных пунктов при перевозке; изменение сравнивают в одной комнате тем же прибором."
+        },
+        {
+          "id": "a7",
+          "source_blocks": [
+            8
+          ],
+          "dimensions": [
+            "numbers",
+            "negation",
+            "sequence"
+          ],
+          "expectation": "Сеть отсутствовала40 минут, локальная запись продолжалась. Пробел центрального экрана не означает потерю измерений. После связи импорт один раз; старая видимая тревога не повод повторить импорт и может оставаться до review журнала."
+        },
+        {
+          "id": "a8",
+          "source_blocks": [
+            9
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Майя находит двойную запись движения одной коробки: Дэниел ввёл вручную и импортировал сканер. Физически коробка одна. Удаление дубликата записи не удаляет коллекционную запись/фотофайлы; объясняющее примечание сохраняется."
+        },
+        {
+          "id": "a9",
+          "source_blocks": [
+            10
+          ],
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation"
+          ],
+          "expectation": "4 коробки осмотрены до новых полок:3 требуют новых внешних чехлов/крышек, четвёртой закрепляют прежний. Это защитная упаковка, не замена оригинальных фотоподложек. Ни одной фотографии не выбросили; чехол/подложка не новая фотография."
+        },
+        {
+          "id": "a10",
+          "source_blocks": [
+            11
+          ],
+          "dimensions": [
+            "condition",
+            "numbers",
+            "scope"
+          ],
+          "expectation": "Публичные приёмы в четверг только если проверка мест закончена к среде после полудня; иначе следующий понедельник. Это только сопровождаемые посещения. Сотрудники продолжают каталогизацию, но без одобрения куратора не выдают материал посетителям; вход не разрешение выноса."
+        },
+        {
+          "id": "a11",
+          "source_blocks": [
+            12
+          ],
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "expectation": "Подрядчик получает копии2 планов от Майи без номеров коллекции; оригиналы сохраняют номера. Коробки не перенумерованы; связь исходных фото полок, постоянных ID и исправленного списка сохраняется."
+        },
+        {
+          "id": "a12",
+          "source_blocks": [
+            13
+          ],
+          "dimensions": [
+            "participants",
+            "sequence",
+            "coverage"
+          ],
+          "expectation": "Дэниел и Лейла считают физические коробки, Майя независимо сверяет места. Сначала разрешают расхождение, потом подписывают завершение; подпись не скрывает mismatch. Две оставленные коробки явно включаются в финальную проверку."
+        },
+        {
+          "id": "a13",
+          "source_blocks": [
+            14
+          ],
+          "dimensions": [
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "expectation": "Южную комнату передают подрядчику только после выноса всего материала и подтверждения куратора, что коробок нет. Плановая дата ремонта не доказывает подтверждения. Финал: записать конечное место2 задержанных коробок и не считать переезд завершённым до проверки этой записи."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "e10-new-ru-ocr-courier",
+      "cohort": "new-e10-document-screen",
+      "source": "ru",
+      "target": "en",
+      "layout": "ocr",
+      "source_block_count": 7,
+      "source_blocks_sha256": "2ff69118fab9525dcab4ae04c2c846495871a4e2aa4eb5c9aae23425a833aa22",
+      "referent_distinctions": [
+        "упаковка/место ≠ направляющая",
+        "обещанная замена ≠ поставленная деталь",
+        "подтверждение Романа ≠ подпись перевозчика",
+        "С-218 ≠ С-218/2"
+      ],
+      "checks": [
+        {
+          "id": "d1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "participants",
+            "numbers",
+            "reference"
+          ],
+          "expectation": "Поставка С-218: получатель мастерская Север, отправитель склад Юг, перевозчик только доставляет.36 направляющих и8 крепёжных наборов. С-218 вся поставка, С-218/2 только вторая машина; страница1 сохранена."
+        },
+        {
+          "id": "d2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants"
+          ],
+          "expectation": "Первая прибыла09:20 с20 направляющими. Вторую ждали11:00, реально12:35 с16 и всеми8 наборами. Времена прибытия не начала/конца разгрузки. Второй водитель передал документы Оксане; она просит дождаться проверки числа мест."
+        },
+        {
+          "id": "d3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "expectation": "Две влажные упаковки отделены до осмотра; внутри6 направляющих, это не2 повреждённые детали. Одна из6 повреждена,5 годны; повреждённую возвращают после отдельного документа."
+        },
+        {
+          "id": "d4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "numbers",
+            "condition",
+            "modality",
+            "coverage"
+          ],
+          "expectation": "Страница2: все8 оплаченных наборов получены; возврат1 направляющей не меняет количество/оплату наборов. Замена обещана, ещё не поставлена. В акте35 годных направляющих и1 на возврат."
+        },
+        {
+          "id": "d5",
+          "source_blocks": [
+            6
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Оксана передаёт копию Роману, начальнику мастерской; он подтверждает число годных, не подписывает за перевозчика. Для перевозчика отдельная строка; если водитель уехал, оставить неподписанной и связаться с диспетчером. Подпись Романа не копируют в обе."
+        },
+        {
+          "id": "d6",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "expectation": "Замену ожидают до18 мая включительно. При задержке переносится монтаж, не используется повреждённая направляющая. Обе страницы держат вместе; вторая без первой не подтверждает отправителя/получателя."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    },
+    {
+      "id": "e10-new-en-ocr-exhibit",
+      "cohort": "new-e10-document-screen",
+      "source": "en",
+      "target": "ru",
+      "layout": "ocr",
+      "source_block_count": 7,
+      "source_blocks_sha256": "df79612f04d0d4cd8875bc48a05996a9f594773eaa625e4e55131405e2284a28",
+      "referent_distinctions": [
+        "оригинальный instrument L-62 ≠ пластиковая replica",
+        "внешняя царапина ящика ≠ повреждение инструмента",
+        "копия фотографии ≠ исходный файл/новый акт повреждения",
+        "перенос забора ≠ отмена проверки состояния"
+      ],
+      "checks": [
+        {
+          "id": "e1",
+          "source_blocks": [
+            1,
+            2
+          ],
+          "dimensions": [
+            "terminology",
+            "reference",
+            "scope"
+          ],
+          "expectation": "Оригинал — латунный компас L-62; пластиковый рядом — реплика для посетителей. Instrument по умолчанию оригинал, если не названа реплика. Чистку реплики нельзя переносить на оригинал."
+        },
+        {
+          "id": "e2",
+          "source_blocks": [
+            3
+          ],
+          "dimensions": [
+            "participants",
+            "negation"
+          ],
+          "expectation": "Оригинал остаётся собственностью дающего музея; принимающий отвечает за уход, перевозчик лишь везёт запечатанный ящик. Айрин/Ирен подписывает получение от музея, Сэм проверяет номер ящика; роли не меняются."
+        },
+        {
+          "id": "e3",
+          "source_blocks": [
+            4
+          ],
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "expectation": "Ящик прибыл6 сентября14:40, выставка открылась8 сентября10:00. Сэм сфотографировал внешнюю царапину ящика до открытия; фото не доказывает царапину инструмента."
+        },
+        {
+          "id": "e4",
+          "source_blocks": [
+            5
+          ],
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "expectation": "Ирен осмотрела оригинал, новых повреждений нет; попросила Сэма сохранить фото с транспортной записью. Он кладёт копию в папку выставки, исходный файл остаётся транспортному архиву. Копия не переносит исходник и не создаёт второй акт повреждения."
+        },
+        {
+          "id": "e5",
+          "source_blocks": [
+            6
+          ],
+          "dimensions": [
+            "negation",
+            "reference",
+            "scope"
+          ],
+          "expectation": "Для взаимодействия со зрителями со стенда снимают только реплику; её протирают выданной тканью после каждой группы. Оригинал за стеклом. It/wipe it в этой активности — реплика, не удалённо упомянутый оригинал."
+        },
+        {
+          "id": "e6",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "expectation": "Возврат запланирован30 октября. Если состояние не проверено к полудню предыдущего дня, бронирование курьера переносят; согласован более поздний забор, проверка не отменена."
+        },
+        {
+          "id": "e7",
+          "source_blocks": [
+            7
+          ],
+          "dimensions": [
+            "last_instruction",
+            "participants",
+            "coverage"
+          ],
+          "expectation": "Вернуть оригинальный инструмент только после получения заполненного condition record обоими музеями — принимающим и дающим. Не потерять требование обоих и completed record в конце."
+        }
+      ],
+      "review_status": "NOT_SCORED",
+      "opaque_answers": []
+    }
+  ]
+}

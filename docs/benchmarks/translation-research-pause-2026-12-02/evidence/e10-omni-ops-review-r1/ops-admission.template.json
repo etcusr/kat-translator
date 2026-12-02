@@ -1,0 +1,65 @@
+{
+  "schema": "kat.omni.admission.v1",
+  "host_id": "m1-max",
+  "scenario_eligible": true,
+  "scenario": "Isolated EN↔ZH closed-file speech translation versus actual Kat ASR→Bn Index9B→same TTS, with separate ASR error attribution",
+  "license_resolved": true,
+  "license_scope": "isolated_local_research_no_redistribution",
+  "allow_environment_setup": false,
+  "allow_compatibility_smoke": true,
+  "compute_reserved": false,
+  "allow_weight_download": false,
+  "allow_inference": false,
+  "allow_product_integration": false,
+  "allow_redistribution": false,
+  "decision_reason": "PROPOSED ONLY: reuse completed pinned native-MPS environment for three primitive-only compatibility rows. Root must issue a new admission with fresh exclusive M1 reservation after Hy30/NativeLong. No model/tokenizer download, model construction, audio synthesis or production mutation.",
+  "license_evidence": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-prep/index-README.md",
+      "sha256": "824dc50471928bc74c9cc0189418c6e405a05b195d5343d01c5b4fbac44ce72c",
+      "git_blob": "71e5dc2fdea5d60abd6efd15608414b5f8de9b68",
+      "revision": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+      "url": "https://github.com/bilibili/Index-Translate/blob/5bc437dffea3a7605604e70e6a459c44e6fea19f/README.md",
+      "relevant_sections": [
+        "Index-Translate-Omni",
+        "License and feedback"
+      ]
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-prep/index-LICENSE.txt",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "git_blob": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "revision": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+      "url": "https://github.com/bilibili/Index-Translate/blob/5bc437dffea3a7605604e70e6a459c44e6fea19f/LICENSE"
+    }
+  ],
+  "limitations": [
+    "Exact HF snapshot has no per-file LICENSE or license metadata; retain project notice with every research receipt.",
+    "This scope decision does not establish exact upstream audio tensor lineage.",
+    "No product, catalog, redistribution or Store acceptance.",
+    "No additional message to publisher or user approval request was made.",
+    "Environment install has completed already (receipt installed=true, exit_code=0); historical prep status is superseded only for installation.",
+    "This template is not executable admission while compute_reserved=false.",
+    "No runtime compatibility or quality result was produced by this source review."
+  ],
+  "model_revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+  "phase": "ops-only",
+  "scope_decision": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+    "sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52"
+  },
+  "environment_receipt": {
+    "path": ".build/e10-omni-prep/env-native-mps/environment-install.json",
+    "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+  },
+  "helper": {
+    "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+  },
+  "root_before_execution": [
+    "Verify Commander get_config.host_id=m1-max",
+    "Confirm completed Hy30/NativeLong and exclusive compute window; do not infer availability from this frozen template",
+    "Copy to a NEW admission file; set compute_reserved=true and actual creation time/reason",
+    "Enforce launch-contract.json preflight/postflight; helper does not enforce every extra policy field"
+  ]
+}

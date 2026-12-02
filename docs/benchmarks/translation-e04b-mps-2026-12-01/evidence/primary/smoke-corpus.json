@@ -1,0 +1,69 @@
+{
+  "origin": "Known corpus subset, smoke only",
+  "cases": [
+    {
+      "id": "prior-ru-airport",
+      "source": "ru",
+      "target": "en",
+      "text": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-ru-booking",
+      "source": "ru",
+      "target": "en",
+      "text": "Я забронировала номер на две ночи, но приеду только завтра.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-ru-time",
+      "source": "ru",
+      "target": "en",
+      "text": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-ru-negation",
+      "source": "ru",
+      "target": "en",
+      "text": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-en-airport",
+      "source": "en",
+      "target": "ru",
+      "text": "Could you tell me where the check-in desk is, please?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-en-booking",
+      "source": "en",
+      "target": "ru",
+      "text": "I booked a room for two nights, but I won't arrive until tomorrow.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-en-time",
+      "source": "en",
+      "target": "ru",
+      "text": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    },
+    {
+      "id": "prior-en-negation",
+      "source": "en",
+      "target": "ru",
+      "text": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short"
+    }
+  ]
+}

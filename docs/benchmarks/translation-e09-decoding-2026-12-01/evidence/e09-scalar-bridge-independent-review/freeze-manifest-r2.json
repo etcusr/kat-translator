@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_REVIEW_ONLY",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-independent-review/review-source-7724897f.json",
+      "bytes": 2936,
+      "sha256": "47620aaf904ee5b0146d00719d99169f69878b426a6cee6543886fcf59015486"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-scalar-bridge-independent-review/review-final-r2.json",
+      "bytes": 5665,
+      "sha256": "f74df36de45a3d06a6e476381f907c5e587d4420548025329128fea44d430793"
+    }
+  ],
+  "created_utc": "2026-12-02T09:06:50.150572+00:00"
+}

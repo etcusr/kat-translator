@@ -1,0 +1,33 @@
+{
+  "created": "2026-12-02T01:19:55.962123-08:00",
+  "status": "prospective_applicability_clarified_before_product_edit",
+  "supersedes_scope_wording_only": "The earlier scope receipt describes the modern research environment; it must not be read as a packaging guard limiting a shared worker edit to that profile.",
+  "earlier_scope_receipt_sha256": "1c56a7ff4cd808ac343c09e41160cd542ec4c7ad8a9c5989dab60c906b325d28",
+  "actual_packager": {
+    "path": "<REPO>/scripts/bundle-macos-runtimes.py",
+    "sha256": "ee5d5e26e005748d71b8b316a5f5066e1497d9f12238a6391cde4c9da5217658",
+    "worker_copy": "shutil.copy2(root/'shared/native/OpusGPU/opus_gpu.py',res/'OpusPython/opus_gpu.py')"
+  },
+  "affected_mac_profiles": [
+    "Direct modern",
+    "Store modern with no-TLS CPython",
+    "Compatible with separate Index0.32.2 runtime"
+  ],
+  "opus_runtime_root": "Dependencies/build/opus-gpu/OpusPython",
+  "policy_scope_unchanged": {
+    "scalar_en_ru_and_ru_en": 3,
+    "other_supported_scalar": 5,
+    "ready_batch": 5
+  },
+  "required_e11": [
+    "Actual build/signature/resource/runtime gates for all three affected profiles",
+    "Store no-TLS and inherited sandbox component checks",
+    "Compatible actual runtime and whole-bundle Mach-O minimum/dependency checks on current OS; older OS execution separately identified"
+  ],
+  "excluded_claims": [
+    "No acceptance of macOS15 runtime execution from current27.2.1 smoke",
+    "No iOS/Python or CPU-direction beam change",
+    "No general quality improvement or UK/BE beam3 qualification"
+  ],
+  "production_worker_changed": false
+}

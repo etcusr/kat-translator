@@ -1,4 +1,6 @@
 import XCTest
+import Combine
+import CryptoKit
 import OfflineCore
 @testable import Kat_translator
 
@@ -36,7 +38,9 @@ final class MacMLXIntegrationTests: XCTestCase {
         guard ProcessInfo.processInfo.environment["KAT_MLX_INTEGRATION"] == "1" else {
             throw XCTSkip("Explicit local-model test only")
         }
-        let model = URL(fileURLWithPath: ProcessInfo.processInfo.environment["KAT_MLX_MODEL_PATH"]!)
+        let model: URL
+        if ProcessInfo.processInfo.environment["KAT_APP_ACCEPTANCE"] == "1" { model = try mlxAcceptanceModel() }
+        else { model = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["KAT_MLX_MODEL_PATH"])) }
         let resources = Bundle.main.resourceURL!
         let engine = try XCTUnwrap(kat_mlx_load(resources.path, model.path))
         let request = TranslationModel.index9B.request(text: "В этом синтетическом тесте библиотека откроется 18 октября. Можно ли вернуть книгу?", source: .russian, target: .english)
@@ -228,5 +232,256 @@ extension MacMLXIntegrationTests {
         let output = URL(fileURLWithPath: try XCTUnwrap(env["KAT_GLOSSARY_OUTPUT"]))
         try JSONSerialization.data(withJSONObject: measurements, options: [.prettyPrinted, .sortedKeys]).write(to: output)
         print("MAC_GLOSSARY_OK off=true on=true unsupportedPairUnchanged=true cancellation=true recovery=true document=true")
+    }
+}
+
+
+private enum MLXAcceptanceFailure: Error {
+    case invalid(String)
+}
+
+private func mlxAcceptanceRequire(_ condition: @autoclosure () -> Bool, _ message: String) throws {
+    guard condition() else { throw MLXAcceptanceFailure.invalid(message) }
+}
+
+private struct MLXAcceptanceReceipt: Decodable {
+    struct ModelFile: Decodable { let bytes: Int64; let sha256: String }
+    let schema: Int
+    let expected_mlx_version: String
+    let files: [String: String]
+    let model_files: [String: ModelFile]
+}
+
+private func mlxAcceptanceSHA(_ url: URL) throws -> String {
+    let file = try FileHandle(forReadingFrom: url)
+    defer { try? file.close() }
+    var digest = SHA256()
+    while let data = try file.read(upToCount: 1024 * 1024), !data.isEmpty { digest.update(data: data) }
+    return digest.finalize().map { String(format: "%02x", $0) }.joined()
+}
+
+/// The host starts AppModel before XCTest. Its data root and actual temporary directory
+/// must therefore be isolated by prepare_app_acceptance.py and the disposable
+/// signing sandbox, not changed in setUp() or inferred from TMPDIR alone.
+private func mlxAcceptanceModel() throws -> URL {
+    let env = ProcessInfo.processInfo.environment
+    let root = URL(fileURLWithPath: try XCTUnwrap(env["KAT_ACCEPTANCE_HOST_ROOT"])).resolvingSymlinksInPath()
+    let data = URL(fileURLWithPath: try XCTUnwrap(env["KAT_ACCEPTANCE_DATA_ROOT"])).resolvingSymlinksInPath()
+    let model = URL(fileURLWithPath: try XCTUnwrap(env["KAT_MLX_MODEL_PATH"])).resolvingSymlinksInPath()
+    let identifier = try XCTUnwrap(env["KAT_ACCEPTANCE_BUNDLE_ID"])
+    try mlxAcceptanceRequire(identifier.hasPrefix("app.kattranslator.mlxacceptance."), "Disposable bundle ID required")
+    try mlxAcceptanceRequire(Bundle.main.bundleIdentifier == identifier, "Wrong test host bundle")
+    try mlxAcceptanceRequire(root.lastPathComponent.hasPrefix("KatMLXAcceptance-") &&
+                             !root.pathComponents.contains("Downloads"), "Owned host outside Downloads required")
+    try mlxAcceptanceRequire(data.path == root.appendingPathComponent("test-data").path, "Wrong fixture data root")
+    try mlxAcceptanceRequire(ModelDownloader.root.resolvingSymlinksInPath().path == data.path, "Production data root must never be used")
+    let temporary = URL(fileURLWithPath: try XCTUnwrap(env["KAT_ACCEPTANCE_TEMP_ROOT"])).resolvingSymlinksInPath()
+    let containerData = URL(fileURLWithPath: NSHomeDirectory()).resolvingSymlinksInPath()
+    try mlxAcceptanceRequire(Array(containerData.pathComponents.suffix(3)) == ["Containers", identifier, "Data"],
+                             "A unique disposable sandbox container is required")
+    try mlxAcceptanceRequire(temporary.path == containerData.appendingPathComponent("tmp").path &&
+                             FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path == temporary.path,
+                             "Temporary exports must stay in the exact private container")
+    try mlxAcceptanceRequire(model.path == root.appendingPathComponent("model").path, "Use only cloned research weights")
+    let receiptURL = URL(fileURLWithPath: try XCTUnwrap(env["KAT_ACCEPTANCE_RESOURCE_RECEIPT"])).resolvingSymlinksInPath()
+    try mlxAcceptanceRequire(receiptURL.path == root.appendingPathComponent("resource-freeze.json").path, "Wrong resource receipt")
+    let frozenReceipt = try mlxAcceptanceSHA(receiptURL)
+    try mlxAcceptanceRequire(frozenReceipt == env["KAT_ACCEPTANCE_RESOURCE_SHA256"], "Resource receipt changed after preparation")
+    let receipt = try JSONDecoder().decode(MLXAcceptanceReceipt.self, from: Data(contentsOf: receiptURL))
+    let version = try XCTUnwrap(env["KAT_EXPECTED_MLX_VERSION"])
+    try mlxAcceptanceRequire(receipt.schema == 1 && receipt.expected_mlx_version == version, "Unexpected resource version")
+    let resources = try XCTUnwrap(Bundle.main.resourceURL)
+    for package in ["mlx", "mlx_metal"] {
+        let relative = "IndexPython/\(package)-\(version).dist-info/METADATA"
+        try mlxAcceptanceRequire(receipt.files[relative] != nil, "Missing distribution in resource receipt")
+        let metadata = try String(contentsOf: resources.appendingPathComponent(relative), encoding: .utf8)
+        try mlxAcceptanceRequire(("\n" + metadata).contains("\nVersion: \(version)\n"), "Packaged MLX version differs")
+    }
+    try mlxAcceptanceRequire(receipt.files.count >= 8 && receipt.model_files.count == 8, "Incomplete frozen resources/model")
+    for (relative, expected) in receipt.files {
+        try mlxAcceptanceRequire(!relative.hasPrefix("/") && !relative.split(separator: "/").contains(".."), "Invalid resource path")
+        let digest = try mlxAcceptanceSHA(resources.appendingPathComponent(relative))
+        try mlxAcceptanceRequire(digest == expected, "Packaged resource differs: " + relative)
+    }
+    for (relative, item) in receipt.model_files {
+        try mlxAcceptanceRequire(!relative.contains("/") && relative != "..", "Invalid model path")
+        let url = model.appendingPathComponent(relative)
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+        try mlxAcceptanceRequire((attributes[.size] as? NSNumber)?.int64Value == item.bytes, "Model size differs")
+        let digest = try mlxAcceptanceSHA(url)
+        try mlxAcceptanceRequire(digest == item.sha256, "Model hash differs: " + relative)
+    }
+    return model
+}
+
+private final class AcceptanceRoutedMLX: TranslationBackend, @unchecked Sendable {
+    private let real = RoutedTranslationBackend()
+    private let lock = NSLock()
+    private var loaded = 0
+    private var requestPairs: [String] = []
+    private var callbacks = 0
+    private func didLoad() { lock.lock(); defer { lock.unlock() }; loaded += 1 }
+    private func recordRequest(_ source: SpeechLanguage, _ target: SpeechLanguage) {
+        lock.lock(); defer { lock.unlock() }; requestPairs.append(source.rawValue + "->" + target.rawValue)
+    }
+    private func didReceivePartial() { lock.lock(); defer { lock.unlock() }; callbacks += 1 }
+    var counts: (loads: Int, pairs: [String], partials: Int) {
+        lock.lock(); defer { lock.unlock() }; return (loaded, requestPairs, callbacks)
+    }
+    func load(modelURL: URL) async throws { try await load(modelURL: modelURL, model: .index9B) }
+    func load(modelURL: URL, model: TranslationModel) async throws {
+        try await real.load(modelURL: modelURL, model: model); didLoad()
+    }
+    func translate(text: String, source: SpeechLanguage, target: SpeechLanguage) async throws -> TranslationResult {
+        try await translate(text: text, source: source, target: target, progress: { _ in }, partial: { _ in })
+    }
+    func translate(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                   progress: @escaping @Sendable (TranslationProgress) -> Void,
+                   partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
+        recordRequest(source, target)
+        return try await real.translate(text: text, source: source, target: target, progress: progress, partial: { [self] text in
+            didReceivePartial(); partial(text)
+        })
+    }
+    func cancel() { real.cancel() }
+    func unload() async { await real.unload() }
+}
+
+private actor AcceptanceNoASR: ASRBackend {
+    func load(modelURL: URL) async throws { XCTFail("Text acceptance must not load ASR"); throw MLXAcceptanceFailure.invalid("ASR load") }
+    func transcribe(_ audio: CapturedAudio, language: SpeechLanguage?) async throws -> ASRResult {
+        XCTFail("Text acceptance must not recognize audio"); throw MLXAcceptanceFailure.invalid("ASR inference")
+    }
+    nonisolated func cancel() {}
+    func unload() async {}
+}
+private actor AcceptanceNoSpeech: SpeechSynthesisBackend {
+    func load(directory: URL, language: SpeechLanguage) async throws { XCTFail("Text acceptance must not load TTS"); throw MLXAcceptanceFailure.invalid("TTS load") }
+    func synthesize(text: String) async throws -> SpeechPCM {
+        XCTFail("Text acceptance must not synthesize speech"); throw MLXAcceptanceFailure.invalid("TTS inference")
+    }
+    nonisolated func cancel() {}
+    func unload() async {}
+}
+@MainActor private final class AcceptanceNoPlayer: SpeechPlayback {
+    func play(_ pcm: SpeechPCM) async throws { XCTFail("Text acceptance must not play audio"); throw MLXAcceptanceFailure.invalid("Audio playback") }
+    func play(file: URL) async throws { XCTFail("Text acceptance must not play files"); throw MLXAcceptanceFailure.invalid("File playback") }
+    func stop() {}
+    func pause() {}
+    func resume() {}
+    func setRate(_ rate: Float) {}
+}
+
+extension MacMLXIntegrationTests {
+    /// Hosted app-level acceptance of real Swift routing/native MLX. This does not
+    /// claim GUI clicking, model installation, microphone or speech acceptance.
+    @MainActor func testIsolatedAppModelTranslationLifecycle() async throws {
+        guard ProcessInfo.processInfo.environment["KAT_APP_ACCEPTANCE"] == "1" else {
+            throw XCTSkip("Requires a disposable host prepared by prepare_app_acceptance.py")
+        }
+        let modelURL = try mlxAcceptanceModel() // Fail before any inference on a wrong/stale host.
+        let defaults = UserDefaults.standard
+        let keys = ["automaticSpeechText", "historyRecordText", "historyRecordAudio", "automaticLanguage"]
+        let saved = keys.map { ($0, defaults.object(forKey: $0)) }
+        for key in keys { defaults.set(false, forKey: key) }
+        let translator = AcceptanceRoutedMLX()
+        let pipeline = ConversationPipeline(asr: AcceptanceNoASR(), translator: translator,
+                                            speech: AcceptanceNoSpeech(), player: AcceptanceNoPlayer())
+        let app = AppModel(session: pipeline)
+        let oldLanguages = app.languages
+        let oldAuto = app.packages.autoTranslation
+        let oldSelected = app.packages.selectedTranslation
+        defer {
+            app.languages = oldLanguages
+            app.packages.selectTranslation(oldSelected); app.packages.setAutoTranslation(oldAuto)
+            for (key, value) in saved {
+                if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+            }
+        }
+        app.packages.setAutoTranslation(false)
+        app.packages.selectTranslation(.index9B)
+        app.selectInputMode(.text)
+        let files = PipelineFiles(asr: nil, translation: modelURL, voices: [:], translationModel: .index9B)
+        do {
+            await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+            try mlxAcceptanceRequire(pipeline.isReady && !pipeline.isBusy, "Actual MLX preparation failed")
+            XCTAssertEqual(translator.counts.loads, 1)
+            let russian = "Библиотека откроется 18 октября. Можно ли вернуть книгу?"
+            app.languages = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
+            await app.synchronizeRecognition()
+            await app.translateText(russian)
+            let first = pipeline.textFields.translatedText
+            XCTAssertFalse(first.isEmpty); XCTAssertNotEqual(first, russian)
+            XCTAssertTrue(first.contains("18"))
+            XCTAssertEqual(pipeline.textFields.resolvedSource, .russian)
+            XCTAssertEqual(pipeline.textFields.resolvedTarget, .english)
+            XCTAssertNil(pipeline.textFields.error)
+            XCTAssertNotNil(pipeline.textFields.timing)
+            XCTAssertFalse(pipeline.isBusy)
+            app.languages = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: false)
+            await app.synchronizeRecognition()
+            await app.translateText("The library opens at 10:00 on Monday.")
+            XCTAssertFalse(pipeline.textFields.translatedText.isEmpty)
+            XCTAssertTrue(pipeline.textFields.translatedText.contains("10"))
+            XCTAssertEqual(pipeline.textFields.resolvedSource, .english)
+            XCTAssertEqual(pipeline.textFields.resolvedTarget, .russian)
+            XCTAssertNil(pipeline.textFields.error)
+            XCTAssertEqual(translator.counts.loads, 1, "Direction changes must reuse the prepared model")
+
+            let partialArrived = expectation(description: "Real MLX partial reached AppModel text fields")
+            var cancellationRequested = false
+            let observation = pipeline.$textFields.sink { fields in
+                guard !cancellationRequested, let text = fields.partialTranslation, !text.isEmpty else { return }
+                cancellationRequested = true
+                Task { @MainActor in
+                    XCTAssertTrue(pipeline.isBusy, "Cancellation must happen during generation")
+                    app.cancel()
+                    partialArrived.fulfill()
+                }
+            }
+            let cancellation = Task {
+                await app.translateText(String(repeating:
+                    "The library remains open during maintenance. The engineers inspect the cooling system, measure the water temperature and record every result before starting the next test. ", count: 8))
+            }
+            await fulfillment(of: [partialArrived], timeout: 30)
+            if !cancellationRequested { app.cancel() }
+            await cancellation.value
+            observation.cancel()
+            XCTAssertTrue(cancellationRequested)
+            XCTAssertFalse(pipeline.isBusy)
+            XCTAssertTrue(pipeline.isReady)
+            XCTAssertNil(pipeline.textFields.partialTranslation)
+            XCTAssertNil(pipeline.textFields.error)
+            let partialCount = translator.counts.partials
+            try await Task.sleep(for: .milliseconds(150))
+            XCTAssertEqual(translator.counts.partials, partialCount, "No callbacks after cancellation drains")
+            XCTAssertNil(pipeline.textFields.partialTranslation)
+
+            app.languages = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
+            await app.synchronizeRecognition()
+            await app.translateText(russian)
+            XCTAssertEqual(pipeline.textFields.translatedText, first, "Cancelled work must not contaminate reuse")
+            XCTAssertEqual(translator.counts.loads, 1)
+            await app.unload()
+            XCTAssertFalse(pipeline.isReady); XCTAssertFalse(pipeline.isBusy)
+            await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+            try mlxAcceptanceRequire(pipeline.isReady, "Reload after explicit unload failed")
+            await app.translateText(russian)
+            XCTAssertEqual(pipeline.textFields.translatedText, first)
+            XCTAssertEqual(translator.counts.loads, 2)
+            XCTAssertTrue(translator.counts.pairs.contains("ru->en"))
+            XCTAssertTrue(translator.counts.pairs.contains("en->ru"))
+            await app.shutdown()
+            XCTAssertTrue(app.isShuttingDown)
+            XCTAssertFalse(pipeline.isReady); XCTAssertFalse(pipeline.isBusy)
+            let requests = translator.counts.pairs.count
+            await app.load(resultMode: .text)
+            await app.translateText(russian)
+            XCTAssertEqual(translator.counts.pairs.count, requests, "Shutdown must prevent new work")
+            print("MAC_MLX_APP_ACCEPTANCE_OK realRouting=true directions=2 partialCancel=true reuse=true reload=true shutdown=true guiClicks=false")
+        } catch {
+            await app.shutdown()
+            throw error
+        }
     }
 }

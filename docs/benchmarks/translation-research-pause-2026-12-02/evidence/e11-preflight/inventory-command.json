@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "xcrun",
+    "devicectl",
+    "list",
+    "devices",
+    "--json-output",
+    ".build/translation-continuation-2026-12-01/e11-preflight/physical-devices-private.json",
+    "--timeout",
+    "20"
+  ],
+  "time": 1796177287.734754,
+  "exit_code": 0,
+  "scope": "Read-only inventory; no pairing, device operation, install or signing"
+}

@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-02T01:55:24.980749+00:00",
+  "status": "partial preparation; paused for additional E03 seed review",
+  "files": [
+    {
+      "file": "<REPO>/scripts/research/mac-index-runtime/prepare_hy30_sampler.py",
+      "sha256": "73df7d4e8fa05b01e82417f59b621c95fbf90d2a1d39bc797ce9440b94989cf5",
+      "bytes": 24877,
+      "ast_parse": true
+    },
+    {
+      "file": "<REPO>/scripts/research/mac-index-runtime/hy30_profile.py",
+      "sha256": "feb07dfc4d77e72b02ea9e64ebe91c60cbd67a33360da7246fffc0bedda40bbb",
+      "bytes": 3802,
+      "ast_parse": true
+    }
+  ],
+  "remaining": [
+    "wrapper",
+    "root launcher and schedules",
+    "native functional checks recipe",
+    "CPU template/mock verification",
+    "E11 device/scheme preflight"
+  ],
+  "compiled": false,
+  "model_downloaded": false,
+  "inference_run": false
+}

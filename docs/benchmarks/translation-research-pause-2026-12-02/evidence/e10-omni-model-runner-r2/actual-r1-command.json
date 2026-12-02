@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source_run": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/run.json",
+    "bytes": 7420,
+    "sha256": "e7d9e794430bf89a3bf6b73921aeac2926b27f36b7e902d59c86118a7bff9a17"
+  },
+  "argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py",
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model/import-origins.json",
+    "--",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model",
+    "--model",
+    "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "--fixtures",
+    "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+    "--repeats",
+    "2",
+    "--execute"
+  ],
+  "helper_argv": [
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model",
+    "--model",
+    "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "--fixtures",
+    "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+    "--repeats",
+    "2",
+    "--execute"
+  ],
+  "child_pid": 44547,
+  "child_exit": 1,
+  "child_elapsed_seconds": 0.046461292000000015,
+  "failure": "Need an explicit helper argument separator",
+  "ml_imports_reached": false
+}

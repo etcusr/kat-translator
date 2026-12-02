@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "file": "nativelong-README.md",
+      "key": "e10_nativelong-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Nailong-9B/b1eb976718173316d254756d73d5eb1a7d87ab61/README.md?%2FIndexTeam%2FIndex-Nailong-9B%2Fresolve%2Fb1eb976718173316d254756d73d5eb1a7d87ab61%2FREADME.md=&etag=%2241991cf842776ade5b9d199f5de1ec1d8bced82a%22",
+      "status": 200,
+      "http_reported_bytes": 8000,
+      "truncated": false,
+      "bytes": 8000,
+      "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-README.md"
+    },
+    {
+      "file": "nativelong-gguf-README.md",
+      "key": "e10_nativelong-gguf-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Nailong-9B-GGUF/6a495efa273b70f41ac94ce649b1bdb2465dc520/README.md?%2FIndexTeam%2FIndex-Nailong-9B-GGUF%2Fresolve%2F6a495efa273b70f41ac94ce649b1bdb2465dc520%2FREADME.md=&etag=%22881d875e493ddfb9440fc25f1f96acf3d9c79d16%22",
+      "status": 200,
+      "http_reported_bytes": 5455,
+      "truncated": false,
+      "bytes": 5455,
+      "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-gguf-README.md"
+    },
+    {
+      "file": "index-doc-translate.py.txt",
+      "key": "e10_index-doc-client",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/doc_translate.py",
+      "status": 200,
+      "http_reported_bytes": 5334,
+      "truncated": false,
+      "bytes": 5334,
+      "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/index-doc-translate.py.txt"
+    },
+    {
+      "file": "index-LICENSE.txt",
+      "key": "e10_index-root-license",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/LICENSE",
+      "status": 200,
+      "http_reported_bytes": 11358,
+      "truncated": false,
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/index-LICENSE.txt"
+    },
+    {
+      "file": "nailong_ru-en.txt",
+      "key": "e10_nativelong-ru-en-template",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/prompts/nailong_ru-en.txt",
+      "status": 200,
+      "http_reported_bytes": 534,
+      "truncated": false,
+      "bytes": 534,
+      "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_ru-en.txt"
+    },
+    {
+      "file": "nailong_en-ru.txt",
+      "key": "e10_nativelong-en-ru-template",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/prompts/nailong_en-ru.txt",
+      "status": 200,
+      "http_reported_bytes": 534,
+      "truncated": false,
+      "bytes": 534,
+      "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_en-ru.txt"
+    },
+    {
+      "file": "nativelong-base-api.json",
+      "key": "e10api_IndexTeam/Index-Nailong-9B",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Nailong-9B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 11392,
+      "truncated": false,
+      "bytes": 11392,
+      "sha256": "8ffe110dd35ef21dec4631376e648e88806d59327dcb2cd1b1961bf3cdd48d27",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-base-api.json"
+    },
+    {
+      "file": "nativelong-gguf-api.json",
+      "key": "e10api_IndexTeam/Index-Nailong-9B-GGUF",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Nailong-9B-GGUF?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 12216,
+      "truncated": false,
+      "bytes": 12216,
+      "sha256": "2330e2ea3c75c1bd29ea81252b9f8c47984ecc7c6589a1163d2ae9951c321158",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nativelong-gguf-api.json"
+    }
+  ],
+  "small_base_metadata_receipt": "metadata/fetch-receipt.json",
+  "weights_downloaded": false,
+  "native_actual_probe": "pending explicit admission"
+}

@@ -1,0 +1,8 @@
+usage: hy30_schedule.py [-h] --output-root OUTPUT_ROOT --admission-json
+                        ADMISSION_JSON --model MODEL --model-manifest
+                        MODEL_MANIFEST --prepared-root PREPARED_ROOT
+                        --native-smoke NATIVE_SMOKE --bn-manifest BN_MANIFEST
+                        [--bn-runtime BN_RUNTIME] [--bn-model BN_MODEL]
+                        [--metrics METRICS] [--known-corpus KNOWN_CORPUS]
+                        [--fresh-corpus FRESH_CORPUS]
+hy30_schedule.py: error: Bn verification is not PASS

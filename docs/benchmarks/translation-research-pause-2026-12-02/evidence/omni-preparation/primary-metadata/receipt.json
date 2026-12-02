@@ -1,0 +1,68 @@
+{
+  "when": "2026-12-02T03:14:56.613487+00:00",
+  "files": [
+    {
+      "file": "transformers-5.6.0-pypi.json",
+      "url": "https://pypi.org/pypi/transformers/5.6.0/json",
+      "bytes": 37105,
+      "sha256": "68f9b7ce79f646ea6f8d88b2829c5d6c3cb72e31c3d4aad2fd1878c561ed0cc9",
+      "ok": true
+    },
+    {
+      "file": "transformers-v5.6.0-ref.json",
+      "url": "https://api.github.com/repos/huggingface/transformers/git/ref/tags/v5.6.0",
+      "bytes": 351,
+      "sha256": "34d394fa6b9988b80592112e855a1ce96734746804986da691f76cca481c76dd",
+      "ok": true
+    },
+    {
+      "file": "index2-api.json",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-2B?blobs=true",
+      "bytes": 10365,
+      "sha256": "223632654e50d71ebe188a4276f9ed20256ee65e99bd402401d0bcfd693e41b3",
+      "ok": true
+    },
+    {
+      "file": "qwen35-2-api.json",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3.5-2B?blobs=true",
+      "bytes": 21742,
+      "sha256": "71e031b6814bb98811859d40685caa4acc24972cf9ed17ca51a9725b87eda4e5",
+      "ok": true
+    },
+    {
+      "file": "qwenomni30-api.json",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-Omni-30B-A3B-Instruct?blobs=true",
+      "bytes": 13643,
+      "sha256": "399df4710477a34ed3771b774f8a20ad6eb6b52e0b5e39d69a8aa65da176cb53",
+      "ok": true
+    },
+    {
+      "file": "librosa-pypi.json",
+      "url": "https://pypi.org/pypi/librosa/json",
+      "bytes": 63023,
+      "sha256": "d5fbf46d142150d65fab5d5e4532b7ebdadc4d3d61c0e4458b471ca0378b306c",
+      "ok": true
+    },
+    {
+      "file": "accelerate-pypi.json",
+      "url": "https://pypi.org/pypi/accelerate/json",
+      "bytes": 150134,
+      "sha256": "fb6812dcb1870363b29b071747124ac6bd321fac337427d96d662c5c0062fc99",
+      "ok": true
+    },
+    {
+      "file": "safetensors-0.7.0-pypi.json",
+      "url": "https://pypi.org/pypi/safetensors/0.7.0/json",
+      "bytes": 24318,
+      "sha256": "cb0a55ffb97d7590e21a5caabe6d2faa4fff4876ebe7defb31561ab318a3f9b9",
+      "ok": true
+    },
+    {
+      "file": "pillow-pypi.json",
+      "url": "https://pypi.org/pypi/Pillow/json",
+      "bytes": 3328306,
+      "sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842",
+      "ok": true
+    }
+  ]
+}

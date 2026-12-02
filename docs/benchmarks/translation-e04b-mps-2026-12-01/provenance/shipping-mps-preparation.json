@@ -1,0 +1,98 @@
+{
+  "status": "prepared_static_checks_pass_not_built_not_run",
+  "host_id": "m1-max",
+  "builds": false,
+  "inference": false,
+  "downloads": false,
+  "production_changes": false,
+  "running_E04b_inputs_changed": false,
+  "checks": [
+    {
+      "name": "ct2_e04b_shipping.py AST",
+      "passed": true
+    },
+    {
+      "name": "ct2_e04b_shipping.py CLI help",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "ct2_mps_trace_build.py AST",
+      "passed": true
+    },
+    {
+      "name": "ct2_mps_trace_build.py CLI help",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "ct2_mps_decode_probe.py AST",
+      "passed": true
+    },
+    {
+      "name": "ct2_mps_decode_probe.py CLI help",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "Pinned source revisions and allowed cancellation patches",
+      "passed": true,
+      "revisions": {
+        "candidate": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+        "baseline": "617405f4b050e994e829d527da6caa0e0030afe7"
+      }
+    },
+    {
+      "name": "Selected CPU4.6 matches completed E04a artifact; no native load",
+      "passed": true
+    },
+    {
+      "name": "Both exact translate calls scoped; original flag throw retained",
+      "passed": true
+    },
+    {
+      "name": "Trace generator rejects changed decode anchor",
+      "passed": true
+    },
+    {
+      "name": "Directional smoke covers all four routes",
+      "passed": true
+    },
+    {
+      "name": "Empty shipping admission reason fails before Stage/model access",
+      "passed": true,
+      "exit_code": 2
+    },
+    {
+      "name": "Missing shipping admission evidence fails before Stage/model access",
+      "passed": true,
+      "exit_code": 2
+    },
+    {
+      "name": "Trace builder rejects nonisolated output before commands",
+      "passed": true,
+      "exit_code": 2
+    },
+    {
+      "name": "Invalid cancel step rejected before native access",
+      "passed": true,
+      "exit_code": 2
+    },
+    {
+      "name": "Duplicate probe IDs rejected before native access",
+      "passed": true,
+      "exit_code": 2
+    }
+  ],
+  "files": {
+    "scripts/research/mac-index-runtime/ct2_e04b_shipping.py": "c3c03b164f03fda4fbd90ed75e5fc9b2da3d1480a20f069a42486da335298b93",
+    "scripts/research/mac-index-runtime/ct2_mps_trace_build.py": "9c2cb6b88a1cc687fcc7b29a4eb0717f335e2846bbeea1c38e068acd089262a3",
+    "scripts/research/mac-index-runtime/ct2_mps_decode_probe.py": "94a5a9cd9f55f9b8764309107f36a1f0805f7d5510d6e510dc65fbd50fc22b4c"
+  },
+  "unbuilt_trace_cpp_sha256": "1389dd5668aa11dadec633c29aad86991cfd6bf780badb67f011d2e82662124d",
+  "source_revisions": {
+    "candidate": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+    "baseline": "617405f4b050e994e829d527da6caa0e0030afe7"
+  },
+  "finished_unix": 1796180132.105406
+}

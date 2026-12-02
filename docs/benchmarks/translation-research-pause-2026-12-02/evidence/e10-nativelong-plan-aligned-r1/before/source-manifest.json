@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "original_helpers": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_document.py",
+      "bytes": 19491,
+      "sha256": "ff6c5abbde5d70a4d42883b15fd7192069a5b09c0ce033ed485cd37d813c28c3"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_download.py",
+      "bytes": 3798,
+      "sha256": "ccdf11591b53142f88dae8108aa3b54d11631ad7e31416ef7e5b5c3cef42fa95"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    }
+  ],
+  "previous_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r3/plan.json",
+    "bytes": 9689,
+    "sha256": "41ca7a78f104745384702e8958c1611b246206b743a877adbe108176b6cc2b26"
+  },
+  "source_mutations": "none"
+}

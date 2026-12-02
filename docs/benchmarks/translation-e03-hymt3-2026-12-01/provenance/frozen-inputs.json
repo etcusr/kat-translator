@@ -1,0 +1,30 @@
+{
+  "created_unix": 1796177796.697666,
+  "purpose": "Retain exact E03 inputs before later runtime integration; original artifacts remain untouched",
+  "files": [
+    {
+      "original": "Dependencies/build/macos/libTranslationRuntime.dylib",
+      "frozen": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "bytes": 10310152
+    },
+    {
+      "original": ".build/mac-index-runtime/libmetrics.dylib",
+      "frozen": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/libmetrics.dylib",
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4",
+      "bytes": 50864
+    },
+    {
+      "original": ".build/translation-continuation-2026-12-01/e03-sampler/libTranslationRuntime-hy-sampler.dylib",
+      "frozen": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime-hy-sampler.dylib",
+      "sha256": "1bc96b228117d1d5bf3a2d40479657aa161bc3e5a01efdd788dcd01b23cd2f6a",
+      "bytes": 10347176
+    },
+    {
+      "original": "shared/native/IndexMLX/index_mlx.py",
+      "frozen": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/index_mlx.py",
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+      "bytes": 6497
+    }
+  ]
+}

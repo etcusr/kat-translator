@@ -1,0 +1,29 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/finalist_schedule.py",
+    "prepare",
+    "--phase",
+    "working80",
+    "--decision",
+    ".build/translation-continuation-2026-12-01/e10-hy30-screen-decision-r1.json",
+    "--bn-verification",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-bn-r1.json",
+    "--output",
+    ".build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1",
+    "--verify-large-inputs"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T03:29:09.780825-08:00",
+  "timeout_seconds": 300.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 43027,
+  "exit_code": 0,
+  "finished": "2026-12-02T03:29:19.876437-08:00",
+  "elapsed_seconds": 10.095258709
+}

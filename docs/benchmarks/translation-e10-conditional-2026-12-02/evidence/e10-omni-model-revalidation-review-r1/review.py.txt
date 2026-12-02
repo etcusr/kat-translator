@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Independent pure source/JSON review of fixed Omni r3, no ML modules."""
+import ast,copy,datetime,hashlib,io,json,pathlib,sys,unittest
+HERE=pathlib.Path(__file__).parent;WORK=HERE.parent;R3=WORK/"e10-omni-model-revalidation-r3"
+def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+def need(v,m):
+ if not v:raise RuntimeError(m)
+def pin(p):return {"path":str(p),"bytes":p.stat().st_size,"sha256":sha(p)}
+def main():
+ need(sys.platform=="darwin","M1 only")
+ manifest=R3/"source-manifest.json";freeze=R3/"freeze.json"
+ need(sha(manifest)=="f1ceaffffa26d95935968080dff853231b299ba52bf5b02fb9256010f1777a6b","R3 manifest changed")
+ need(sha(freeze)=="af26cee812c80ed20238164f5190175bcfe934958ff9bdf663c3776df7b2e5cf","R3 freeze changed")
+ d=json.loads(manifest.read_text());before={};checked=[]
+ for row in d["files"]:
+  p=R3/row["path"];need(p.stat().st_size<8*1024*1024,"Unexpected large review input")
+  need(p.stat().st_size==row["bytes"] and sha(p)==row["sha256"],"R3 file changed: "+row["path"])
+  before[str(p)]=sha(p);checked.append(row["path"])
+ old_runner=WORK/"e10-omni-model-runner-r2/run_model.py";original=R3/"checks-original.py";patched=R3/"checks_guard_only.py"
+ need(sha(old_runner)=="57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e","Runner changed")
+ names=["need","finite_number","contract","verify_report","verify_origins"]
+ def funcs(p):return {n.name:n for n in ast.parse(p.read_text()).body if isinstance(n,ast.FunctionDef)}
+ live,old,new=funcs(old_runner),funcs(original),funcs(patched)
+ original_matches=[];retained=[]
+ for n in names:
+  need(ast.dump(live[n])==ast.dump(old[n]),"Extracted original differs from actual r2: "+n);original_matches.append(n)
+  left,right=copy.deepcopy(old[n]),copy.deepcopy(new[n])
+  if n=="verify_report":
+   a=[i for i,x in enumerate(left.body) if isinstance(x,ast.Expr) and isinstance(x.value,ast.Call) and any(isinstance(v,ast.Constant) and v.value=="Unexpected generation configuration" for v in x.value.args)]
+   b=[i for i,x in enumerate(right.body) if isinstance(x,ast.Expr) and isinstance(x.value,ast.Call) and isinstance(x.value.func,ast.Name) and x.value.func.id=="validate_report_generation"]
+   need(a==b and len(a)==1,"Guard replacement not exactly one same-location statement")
+   left.body.pop(a[0]);right.body.pop(b[0])
+  need(ast.dump(left)==ast.dump(right),"Other checks changed: "+n);retained.append(n)
+ sys.path.insert(0,str(R3))
+ import test_validation as T
+ import validate_saved as V
+ raw_before={str(p):sha(p) for p in V.PINS}
+ stream=io.StringIO();tests=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(T))
+ need(tests.wasSuccessful() and tests.testsRun==18 and not tests.skipped,"Independent stdlib tests failed")
+ result,binding=V.validate()
+ need(result["status"]=="technical_pass_pending_independent_review" and result["new_inference_calls"]==0 and result["historical_outer_status_preserved"]=="fail","Sidecar scope/status changed")
+ need(result["unchanged_original_report_checks"]["generate_calls"]==8 and result["unchanged_original_report_checks"]["unique_audio_inputs"]==2,"Saved coverage changed")
+ need(binding["historical_per_file_sha_capture"]["transformers.generation.utils"]["captured"] is False and binding["historical_per_file_sha_capture"]["transformers.generation.configuration_utils"]["captured"] is False,"Retroactive capture claimed")
+ need(raw_before=={str(p):sha(p) for p in V.PINS},"Original pinned raw/source changed")
+ need(before=={p:sha(p) for p in before},"Frozen R3 changed")
+ forbidden=[n for n in sys.modules if n.split(".")[0] in ("torch","transformers","index_omni","numpy")]
+ need(not forbidden,"ML module imported")
+ report={"schema":"kat.omni.saved-r2-independent-review.v1","created_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"PASS_scoped_technical_sidecar","r3_manifest":pin(manifest),"r3_freeze":pin(freeze),"r3_files_verified":checked,"original_runner":pin(old_runner),"actual_r2_function_equivalence":original_matches,"non_guard_AST_equivalence":retained,"changed_guard_statements":1,"tests":{"run":tests.testsRun,"failures":len(tests.failures),"errors":len(tests.errors),"skipped":len(tests.skipped),"negative_report_mutations":23,"details":stream.getvalue()},"actual_saved_validation":{"calls":8,"unique_audio_inputs":2,"all_other_report_origin_checks_pass":True,"static_outer_remains":"fail","ml_imports":forbidden,"new_inference_calls":0,"original_small_input_pins_unchanged":len(raw_before),"r3_unchanged":True},"findings":[],"reasoning":["Pinned GenerationConfig constructor initializes the three fields as None. Its update(defaults_only=True) fills only None; _prepare_generation_config merges model config, then global defaults1/1/False, then explicit kwargs.","Pinned official 2B audio path calls generate_one with256tokens and temperature0; generate_one has no beam/return/generation_config kwargs. Actual eight captured do_sample values are False. No beam override or new sampling assumption is introduced.","Actual source extraction matches r2 exactly for all five functions. Only the invalid static-null guard is replaced; dtype/device/tokens/EOS/nonempty/provenance/timing/memory/origin checks retain literal source logic.","Effective greedy is source-derived inference, not runtime GenerationConfig capture. Historical generation/utils and configuration file hashes were not separately captured; present file/RECORD checks are explicitly newer evidence.","Independent tests include absent/null/default/nondefault/kwargs priority/strict types and rejection of23 concrete report mutations; historical static guard still rejects exact r2."],"limits":["No inference or runtime benchmark was repeated; no full weight rehash or new ML imports.","Semantic gate remains negative,4wrong-target translations on2unique synthetic audio; no functional32/app-baseline/integration/redistribution admission.","This technical sidecar does not rewrite the historical outer failure or prove all Omni/CUDA profiles."],"helper":pin(pathlib.Path(__file__))}
+ with (HERE/"review.json").open("x") as f:json.dump(report,f,ensure_ascii=False,indent=2);f.write("\n")
+ print(json.dumps({"status":report["status"],"tests":tests.testsRun,"functions_matched":len(original_matches),"original_inputs_unchanged":len(raw_before),"r3_files_unchanged":len(before),"review_sha256":sha(HERE/"review.json")}))
+if __name__=="__main__":main()

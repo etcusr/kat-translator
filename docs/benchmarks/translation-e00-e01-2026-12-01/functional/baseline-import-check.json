@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "out": "{\"mlx\": \"0.32.2\", \"mlx_metal\": \"0.32.2\", \"mlx_lm\": \"0.31.4.dev132+g94cdcae13\", \"mlx_file\": \"<REPO>/Dependencies/build/index-mlx/IndexPython/mlx/core.cpython-311-darwin.so\", \"device\": \"Device(gpu, 0)\", \"prefill_ext\": true, \"decode_ext\": true, \"metrics_code\": 0, \"metrics\": [73466576.0, 94142464.0, 94289920.0, 0.0, 1441792.0]}\n",
+  "err": ""
+}

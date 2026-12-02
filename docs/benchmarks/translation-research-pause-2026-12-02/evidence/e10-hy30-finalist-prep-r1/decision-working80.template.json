@@ -1,0 +1,18 @@
+{
+  "schema": "kat.hy30.finalist-root-decision.v1",
+  "host_id": "m1-max",
+  "eligible": false,
+  "created": null,
+  "profile": "native-control",
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+  "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+  "corpus_manifest_sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f",
+  "builder_sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253",
+  "no_best_seed_selection": true,
+  "reason": "",
+  "screen_evidence": [],
+  "phase": "working80",
+  "status": "PENDING",
+  "new_heldout20_not_read": false,
+  "working_review": null
+}

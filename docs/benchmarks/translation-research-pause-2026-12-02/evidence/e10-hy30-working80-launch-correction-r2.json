@@ -1,0 +1,10 @@
+{
+  "created": "2026-12-02T03:31:33.282940-08:00",
+  "failed_launch_log": ".build/translation-continuation-2026-12-01/e10-hy30-working80-series-launch-r1.log",
+  "sha256": "07e15616dbc5426a793d7f3a98d500231d0d203ebc77c6039d177ace39894877",
+  "reason": "Outer guard rejected7200s above its existing3600s ceiling before creating an operation or launching the series. Use supported3600s, leave helper and scientific plan unchanged.",
+  "prior_inference_launched": false,
+  "old_log_preserved": true,
+  "new_operation": "e10-hy30-working80-series-operation-r2",
+  "timeout_seconds": 3600
+}

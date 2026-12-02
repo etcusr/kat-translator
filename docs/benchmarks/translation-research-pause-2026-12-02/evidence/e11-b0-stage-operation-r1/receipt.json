@@ -1,0 +1,24 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+    "stage",
+    "--prepared",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/preparation.json",
+    "--audio-manifest",
+    ".build/translation-continuation-2026-12-01/e11-shared-audio-r1/audio-manifest.json"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T00:40:31.263405-08:00",
+  "timeout_seconds": 600.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 30110,
+  "exit_code": 0,
+  "finished": "2026-12-02T00:41:35.241423-08:00",
+  "elapsed_seconds": 63.97769987499999
+}

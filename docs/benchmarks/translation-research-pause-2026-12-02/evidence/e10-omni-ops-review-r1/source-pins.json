@@ -1,0 +1,67 @@
+{
+  "schema": "kat.omni.review-source-pins.v1",
+  "host_id": "m1-max",
+  "method": "Read-only SHA256 of listed small source/metadata files; no runtime/weights tree hashing",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_environment.py",
+      "sha256": "fc550f5aebee5e8a4cc7e73dfe41cd25c884613169b057d90e0fc0435fa4ed63",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_download.py",
+      "sha256": "9f9770bd8558f8216aec78610a2fd42e4bd7524939c9afd8a1f8c183a144acfb",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_fixtures.py",
+      "sha256": "90120084b9d21db6a84001a9aa0748bfcef08ce2e37f7fa4f74e1c5e21be6aa4",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/helper-manifest.json",
+      "sha256": "c3de521d880d92f420547252e6a186e62c495e3eb37a78c0790b47f705aa4d18",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/environment-plan.json",
+      "sha256": "443852a14385f31d5be3eee38bd09cda4ae2a25b3cbe29e979358b4ac0a162ab",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/env-native-mps/environment-install.json",
+      "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/audio-profile.json",
+      "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/audio-download-manifest.json",
+      "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+      "sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-environment-admission.json",
+      "sha256": "8222602fde441d4cdfa1ea93bc076f9cb2c9b08f60172ff5880372d7bb57e4fd",
+      "review_check": "small source/metadata SHA read; no package import"
+    },
+    {
+      "path": ".build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "sha256": "3e2b6239e4b2c3e512d4f9836a1dba12e975ae652407e84f2d3c2beebf0c9528",
+      "review_check": "small source/metadata SHA read; no package import"
+    }
+  ]
+}

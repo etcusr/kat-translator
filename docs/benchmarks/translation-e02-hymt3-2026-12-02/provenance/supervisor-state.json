@@ -1,0 +1,242 @@
+{
+  "status": "completed",
+  "phase": "complete",
+  "started": 1796168626.6519868,
+  "supervisor_pid": 62985,
+  "supervisor_sha256": "a59f92b18cbdf35b71f5e93b0f3fe46cf2b83a500a32bb7144ee48533e0f8ef2",
+  "pins_sha256": "29902b13484e039979d92758fec16caa8741bce2679e5753f33b26eab2da780a",
+  "wall_seconds": 2700,
+  "authorization": "Root released GPU slot after Mac acceptance r3",
+  "hardware": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736,
+    "process_guard": "Known heavy process names; exclusive GPU slot confirmed separately by root"
+  },
+  "initial_metrics": {
+    "footprint": 11370904,
+    "resident": 16138240,
+    "resident_process_peak": 16351232,
+    "thermal": 0,
+    "metal_allocated": 65536
+  },
+  "verified_inputs": [
+    {
+      "path": ".build/mac-index-runtime/libmetrics.dylib",
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-plan.json",
+      "sha256": "ea89da046b8a262b4b714853835bf4ffb6d696b53c6d95bdcbfc7aec0c83b428",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-schedule.json",
+      "sha256": "e0778e3585eafb714c2b7ad86206ac37985fed5bae8acbd19cbe2a7c1d27bd0f",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/local-existing-model-manifest.json",
+      "sha256": "fc80308e196bb84809e2f02fc4e5d2f401e6eee6674b05e44e17ba6fd828a284",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "Dependencies/build/macos/libTranslationRuntime.dylib",
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "docs/research/translation-models-2026-12-01.sources.json",
+      "sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "model-store/research/hy-mt3-1.8b/manifest.json",
+      "sha256": "23ae910cb38027cb5e2261aed8e6e1e0b89c9e5c3c4a71d2432693162dd6b63c",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/index-quantization/corpus.json",
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/analyze_series.py",
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "sha256": "bf48f3bebf528cd37582b957b33b7bc69028bc9977ba07bde4c34d116bf1d4c4",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/validation/test_hy_translation_profile.py",
+      "sha256": "1f9623537b988a051775a5c145960bb7731c2aabec8e9a157f318b02232d2424",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "model-store/research/hy-mt3-1.8b/Hy-MT3-1.8B-Q4_K_M.gguf",
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "model-store/research/index-2b/Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "verification": "full_sha256"
+    }
+  ],
+  "after_hash_metrics": {
+    "footprint": 23429672,
+    "resident": 33538048,
+    "resident_process_peak": 34193408,
+    "thermal": 0,
+    "metal_allocated": 65536
+  },
+  "updated": 1796168774.8403041,
+  "child_pid": null,
+  "last_child_exit_code": 0,
+  "post_input_check": [
+    {
+      "path": ".build/mac-index-runtime/libmetrics.dylib",
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-plan.json",
+      "sha256": "ea89da046b8a262b4b714853835bf4ffb6d696b53c6d95bdcbfc7aec0c83b428",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-schedule.json",
+      "sha256": "e0778e3585eafb714c2b7ad86206ac37985fed5bae8acbd19cbe2a7c1d27bd0f",
+      "verification": "full_sha256"
+    },
+    {
+      "path": ".build/translation-experiments-2026-12-01/local-existing-model-manifest.json",
+      "sha256": "fc80308e196bb84809e2f02fc4e5d2f401e6eee6674b05e44e17ba6fd828a284",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "Dependencies/build/macos/libTranslationRuntime.dylib",
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "docs/research/translation-models-2026-12-01.sources.json",
+      "sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "model-store/research/hy-mt3-1.8b/manifest.json",
+      "sha256": "23ae910cb38027cb5e2261aed8e6e1e0b89c9e5c3c4a71d2432693162dd6b63c",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/index-quantization/corpus.json",
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/analyze_series.py",
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "sha256": "bf48f3bebf528cd37582b957b33b7bc69028bc9977ba07bde4c34d116bf1d4c4",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "scripts/validation/test_hy_translation_profile.py",
+      "sha256": "1f9623537b988a051775a5c145960bb7731c2aabec8e9a157f318b02232d2424",
+      "verification": "full_sha256"
+    },
+    {
+      "path": "model-store/research/hy-mt3-1.8b/Hy-MT3-1.8B-Q4_K_M.gguf",
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+      "verification": "stat_only"
+    },
+    {
+      "path": "model-store/research/index-2b/Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "verification": "stat_only"
+    }
+  ],
+  "blind_export": {
+    "ordinary_cases": 29,
+    "stress_cases": 1,
+    "changed_case_variant_records": 0,
+    "raw_artifacts": [
+      {
+        "run_id": "e02-01-pair1-index2b",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-01-pair1-index2b.jsonl",
+        "bytes": 51139,
+        "sha256": "c1d1aed28a8e973c9f9e66515415efd3166a3fc4ca6825d66176e39e0a300b70"
+      },
+      {
+        "run_id": "e02-02-pair1-hy",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-02-pair1-hy.jsonl",
+        "bytes": 63031,
+        "sha256": "065f26f78ac7e6c2ac06fafd3bd20c47fcaaf71e0d6969a60a26fb827284bb86"
+      },
+      {
+        "run_id": "e02-03-pair2-hy",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-03-pair2-hy.jsonl",
+        "bytes": 63013,
+        "sha256": "a8e79951b78f5e4e676c093970506e6acf3765c9bce06df8c65c95d8630838c8"
+      },
+      {
+        "run_id": "e02-04-pair2-index2b",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-04-pair2-index2b.jsonl",
+        "bytes": 51112,
+        "sha256": "a59a58c2838ff3d12846ba7942cac5a47bed87fc5add313b65c33b84cb0e775b"
+      },
+      {
+        "run_id": "e02-05-pair3-index2b",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-05-pair3-index2b.jsonl",
+        "bytes": 51130,
+        "sha256": "0ebdd444dbb7daf3b1ea12aed492132f60fbc7e61eafaadd6436f7a75dceea00"
+      },
+      {
+        "run_id": "e02-06-pair3-hy",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-06-pair3-hy.jsonl",
+        "bytes": 63021,
+        "sha256": "8cd00943f40b86a24912a4c57d34c18518fcf1bf46f34892594cda57f9723dc4"
+      },
+      {
+        "run_id": "e02-07-drift-index2b",
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-07-drift-index2b.jsonl",
+        "bytes": 51109,
+        "sha256": "62a87d9d132f6c551a1c04c4a2d191c1cc7bff9966489dffd18a4c2a66dba7b9"
+      }
+    ]
+  },
+  "finished": 1796168775.004292,
+  "measured_requests": 210,
+  "warmups": 14,
+  "gpu_child_reaped": true,
+  "quality_reviews": "pending"
+}

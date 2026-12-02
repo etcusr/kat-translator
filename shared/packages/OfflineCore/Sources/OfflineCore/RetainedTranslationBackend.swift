@@ -27,6 +27,11 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
         try await state.translate(text, source, target, progress, partial, document: document)
     }
+    public func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                               progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                               completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        try await state.translateReady(texts, source, target, progress, completed)
+    }
     public func cancel() { base.cancel() }
     public func unload() async { base.cancel(); await state.unload() }
 
@@ -100,6 +105,21 @@ public final class RetainedTranslationBackend: TranslationBackend, @unchecked Se
                 }
                 if let partial { return try await base.translate(text: text, source: source, target: target, progress: progress, partial: partial) }
                 return try await base.translate(text: text, source: source, target: target, progress: progress)
+            } onCancel: { base.cancel() }
+        }
+        func translateReady(_ texts: [String], _ source: SpeechLanguage, _ target: SpeechLanguage,
+                            _ progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                            _ completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+            await acquire(); defer { release() }
+            try Task.checkCancellation()
+            guard let selected else { throw PipelineError.modelLoad }
+            return try await withTaskCancellationHandler {
+                if !loaded {
+                    do { try await base.load(modelURL: selected.0, model: selected.1); loaded = true }
+                    catch { await base.unload(); throw error }
+                }
+                try Task.checkCancellation()
+                return try await base.translateReady(texts: texts, source: source, target: target, progress: progress, completed: completed)
             } onCancel: { base.cancel() }
         }
         func unload() async {

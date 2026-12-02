@@ -1,0 +1,6 @@
+{"event": "start", "name": "e05-native-production-batch1-vs2-series"}
+{"event": "completed", "name": "e05-native-production-batch1-vs2-series"}
+{"event": "start", "name": "e05-native-production-batch1-vs2-analysis"}
+{"event": "completed", "name": "e05-native-production-batch1-vs2-analysis"}
+{"event": "start", "name": "e05-native-production-batch1-vs2-nested-audit"}
+{"event": "completed", "name": "e05-native-production-batch1-vs2-nested-audit"}

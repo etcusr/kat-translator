@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "CPU-only fake native/library fixtures; no real model load, inference, GPU, network or benchmark timing",
+  "bench_sha256": "bf48f3bebf528cd37582b957b33b7bc69028bc9977ba07bde4c34d116bf1d4c4",
+  "all_passed": true,
+  "results": [
+    {
+      "test": "scripts/validation/test_hy_translation_profile.py",
+      "source_sha256": "1f9623537b988a051775a5c145960bb7731c2aabec8e9a157f318b02232d2424",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "<REPO>/scripts/validation/test_hy_translation_profile.py"
+      ],
+      "exit_code": 0,
+      "log": "test_hy_translation_profile.py.log",
+      "log_sha256": "b16c2d37f8720077a281358023a1ae49c385415ecb8a4149a4a55f0a91241625",
+      "started_unix": 1796169232.959452,
+      "finished_unix": 1796169233.0756302
+    },
+    {
+      "test": "scripts/validation/test_translation_bench_harness.py",
+      "source_sha256": "fad0abcdc6f94073cc8d594e87887e342cd9b1ca2a11f5d36d7963eb900ff22a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "<REPO>/scripts/validation/test_translation_bench_harness.py"
+      ],
+      "exit_code": 0,
+      "log": "test_translation_bench_harness.py.log",
+      "log_sha256": "9f30d3bed811c30a10ea3a5db73550630e798dbb7f8254acd83cb0281d6e2cf1",
+      "started_unix": 1796169233.075644,
+      "finished_unix": 1796169233.340781
+    }
+  ]
+}

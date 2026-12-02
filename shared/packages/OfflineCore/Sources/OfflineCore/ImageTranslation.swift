@@ -28,6 +28,7 @@ public struct TranslatedImageBlock: Sendable {
     private var displayPartials = false
     private var model: TranslationModel = .index9B
     private var partialRequest: UUID?
+    private var readyProgress: [String: TranslationProgress] = [:]
     public var displayedBlocks: [TranslatedImageBlock] {
         blocks.compactMap { block in
             if let finished = translated.first(where: { $0.original == block.text && $0.box == block.box }) { return finished }
@@ -67,7 +68,7 @@ public struct TranslatedImageBlock: Sendable {
     }
     public func submit(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage? = nil, recognitionSeconds: Double? = nil) {
         guard ready, closing == nil else { return }
-        scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
+        scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll()
         displayPartials = showsTranslationPartials && model == .index9B
         timing = nil; self.recognitionSeconds = recognitionSeconds; translationSeconds = 0
         self.blocks = blocks.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.box.width > 0 && $0.box.height > 0 }
@@ -93,7 +94,7 @@ public struct TranslatedImageBlock: Sendable {
         for block in blocks {
             if cache[key(block.text, source, target)] != nil {
                 completed += block.text.count; finished += 1
-            } else if block.text == activeText, let local {
+            } else if let local = (block.text == activeText ? local : nil) ?? readyProgress[key(block.text, source, target)] {
                 completed += Int(Double(block.text.count) * min(1, max(0, local.fraction)))
             }
         }
@@ -106,10 +107,14 @@ public struct TranslatedImageBlock: Sendable {
         guard job == nil, ready, !complete, !blocks.isEmpty else { return }
         let id = generation; working = true
         job = Task {
-            defer { partialRequest = nil; partialTranslation = nil; progress = nil; working = false; job = nil }
+            defer { partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll(); working = false; job = nil }
             do {
                 while id == generation, !Task.isCancelled,
                       let block = blocks.first(where: { cache[key($0.text, source, target)] == nil }) {
+                    if [.opusBig, .opusDirections].contains(model) {
+                        try await translateReadyBlocks(generation: id)
+                        continue
+                    }
                     let language = source, destination = target, cacheKey = key(block.text, source, target), requestScene = scene
                     let request = UUID(), display = displayPartials
                     partialRequest = request
@@ -137,21 +142,76 @@ public struct TranslatedImageBlock: Sendable {
                     guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
                     if requestScene == scene { translationSeconds += max(0, result.processingSeconds) }
                     cache[cacheKey] = result.text; order.append(cacheKey)
-                    // Keep current scene entries while evicting old scenes.
-                    if order.count > 256, let victim = order.first(where: { candidate in !blocks.contains { key($0.text, source, target) == candidate } }) {
-                        cache[victim] = nil; order.removeAll { $0 == victim }
-                    }
+                    evictOldCacheEntry()
                     publish()
                     updateProgress()
                 }
             } catch is CancellationError {} catch { if id == generation { self.error = error.localizedDescription } }
         }
     }
-    public func clearScene() { scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil; blocks = []; recognitionSeconds = nil; translationSeconds = 0; publish() }
+
+    /// OCR has already produced these blocks. Never wait for another frame to fill a batch.
+    private func translateReadyBlocks(generation id: Int) async throws {
+        let language = source, destination = target, requestScene = scene
+        var selection: [ImageTextBlock] = [], selectedKeys: [String] = [], seen: Set<String> = []
+        for block in blocks {
+            let cacheKey = key(block.text, language, destination)
+            guard cache[cacheKey] == nil, seen.insert(cacheKey).inserted else { continue }
+            selection.append(block); selectedKeys.append(cacheKey)
+            if selection.count == 8 { break }
+        }
+        let selected = selection, keys = selectedKeys
+        guard !selected.isEmpty else { return }
+        let request = UUID()
+        partialRequest = request; readyProgress.removeAll()
+        let result = try await backend.translateReady(texts: selected.map(\.text), source: language, target: destination,
+            progress: { [weak self] index, value in
+                Task { @MainActor [weak self] in
+                    guard let self, self.generation == id, self.scene == requestScene, self.partialRequest == request,
+                          selected.indices.contains(index), value.totalCharacters == selected[index].text.count else { return }
+                    let cacheKey = keys[index]
+                    if let previous = self.readyProgress[cacheKey],
+                       value.revision < previous.revision || value.completedCharacters < previous.completedCharacters { return }
+                    self.readyProgress[cacheKey] = value
+                    self.updateProgress()
+                }
+            }, completed: { [weak self] index, item in
+                Task { @MainActor [weak self] in
+                    guard let self, self.generation == id, self.scene == requestScene, self.partialRequest == request,
+                          selected.indices.contains(index), !item.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+                    let cacheKey = keys[index]
+                    if self.cache[cacheKey] == nil { self.order.append(cacheKey) }
+                    self.cache[cacheKey] = item.text; self.readyProgress[cacheKey] = nil
+                    self.evictOldCacheEntry(); self.publish(); self.updateProgress()
+                }
+            })
+        try Task.checkCancellation()
+        guard id == self.generation else { throw CancellationError() }
+        guard result.items.count == selected.count,
+              result.items.allSatisfy({ !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { throw PipelineError.inference }
+        // The returned result is authoritative even if a callback task has not reached MainActor yet.
+        if requestScene == scene { translationSeconds += max(0, result.processingSeconds) }
+        for (index, item) in result.items.enumerated() {
+            if cache[keys[index]] == nil { order.append(keys[index]) }
+            cache[keys[index]] = item.text
+            evictOldCacheEntry()
+        }
+        if partialRequest == request { partialRequest = nil }
+        readyProgress.removeAll(); publish(); updateProgress()
+    }
+
+    private func evictOldCacheEntry() {
+        // Keep the current scene, including identical text at different boxes.
+        if order.count > 256, let victim = order.first(where: { candidate in !blocks.contains { key($0.text, source, target) == candidate } }) {
+            cache[victim] = nil; order.removeAll { $0 == victim }
+        }
+    }
+
+    public func clearScene() { scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll(); blocks = []; recognitionSeconds = nil; translationSeconds = 0; publish() }
     public func waitForIdle() async { await job?.value }
     public func close(preservingResult: Bool = false) async {
         if let closing { await closing.value; return }
-        generation += 1; partialRequest = nil; partialTranslation = nil; progress = nil; ready = false; job?.cancel(); backend.cancel(); if !preservingResult { clearScene() }
+        generation += 1; partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll(); ready = false; job?.cancel(); backend.cancel(); if !preservingResult { clearScene() }
         let previous = job
         let task = Task { await previous?.value; await backend.unload(); cache = [:]; order = []; closing = nil }
         closing = task; await task.value

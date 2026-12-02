@@ -1,0 +1,13 @@
+{
+  "operation": "isolated environment plan",
+  "out": "<REPO>/.build/e10-omni-prep/env-native-mps",
+  "torch": "existing 2.14.1 read-only",
+  "new_wheels": 22,
+  "new_wheel_bytes": 84669370,
+  "executing": true
+}
+{
+  "installed": true,
+  "receipt": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+  "next": "Run omni_audio_smoke.py --ops-only in the separately reserved compute window"
+}

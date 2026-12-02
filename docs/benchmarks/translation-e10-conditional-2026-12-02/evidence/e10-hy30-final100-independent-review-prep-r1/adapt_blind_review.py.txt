@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""Prepare a blind semantic-review draft; never infer or disclose model identity.
+
+Only explicitly allowlisted public packet files are read. The prior review is
+pinned to its immutable freeze. A new draft is never a completed/frozen review.
+"""
+import argparse
+import copy
+import datetime
+import hashlib
+import json
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+PRIOR_DIR = BASE / "e10-hy30-working80-independent-review-r1"
+PRIOR_FREEZE_SHA = "437d4e938b5ad24830e5d5284e1b06b74e3e0ea213f9403133d2cc389bb77e3b"
+PRIOR_REVIEW_SHA = "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32"
+OLD_PUBLIC_DIR = BASE / "e10-hy30-finalist-working80-blind-r2"
+OLD_MANIFEST_SHA = "b4e8ccfc46732bb7dbe3961ae682d01ef1642a1201104c556f8f45a53a42142a"
+OLD_PUBLIC_FILES = (
+    "known29.json", "fresh_screen8.json", "new_working43.json",
+    "supplemental_warm.json", "coverage.json",
+)
+ASSESSMENT_FIELDS = (
+    "severity", "rationale", "defects", "uncertain", "uncertainties", "style_notes",
+)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_regular(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Only regular, explicitly selected files may be read: " + str(path))
+    return path.read_bytes()
+
+
+def checked_json(path, expected_sha):
+    data = read_regular(path)
+    if sha(data) != expected_sha:
+        raise ValueError("SHA mismatch: " + str(path))
+    return json.loads(data)
+
+
+def direction(case):
+    return case["source_language"], case["target_language"]
+
+
+def source_key(case):
+    return case["source_text_sha256"], direction(case)
+
+
+def pair_key(case, answer):
+    # The semantic identity is source SHA + full-answer SHA.
+    # Languages are an additional necessary guard, not a model signal.
+    return case["source_text_sha256"], answer["text_sha256"], direction(case)
+
+
+def validate_case(case):
+    if sha(case["source"].encode("utf-8")) != case["source_text_sha256"]:
+        raise ValueError("Source text/hash mismatch: " + case["id"])
+    if not all(isinstance(x, str) and x for x in direction(case)):
+        raise ValueError("Missing language direction: " + case["id"])
+    labels, hashes = set(), set()
+    for answer in case["answers"]:
+        if sha(answer["text"].encode("utf-8")) != answer["text_sha256"]:
+            raise ValueError("Answer text/hash mismatch: " + case["id"])
+        if answer["label"] in labels or answer["text_sha256"] in hashes:
+            raise ValueError("Duplicate label or non-deduplicated answer: " + case["id"])
+        labels.add(answer["label"])
+        hashes.add(answer["text_sha256"])
+    if not labels:
+        raise ValueError("Case has no answers: " + case["id"])
+
+
+def load_prior():
+    freeze = checked_json(PRIOR_DIR / "freeze.json", PRIOR_FREEZE_SHA)
+    if freeze["artifacts"]["review.json"]["sha256"] != PRIOR_REVIEW_SHA:
+        raise ValueError("Prior freeze does not bind the expected review")
+    prior = checked_json(PRIOR_DIR / "review.json", PRIOR_REVIEW_SHA)
+    if prior["prior_context"] != "fresh independent; no other review or mapping/timings read":
+        raise ValueError("Unexpected prior-context declaration")
+    for case in prior["cases"]:
+        validate_case(case)
+        if not case["full_source_read"]:
+            raise ValueError("Prior source not fully read")
+        for answer in case["answers"]:
+            if not answer["full_answer_read"] or not answer["rationale"]:
+                raise ValueError("Prior answer lacks complete-read evidence/rationale")
+    return prior
+
+
+def load_public_packet(packet_dir, manifest_sha, filenames):
+    packet_dir = packet_dir.resolve()
+    names = list(filenames)
+    if len(set(names)) != len(names):
+        raise ValueError("Duplicate public filename")
+    for name in names:
+        if Path(name).name != name or name in (".", "..", "packet-manifest.json"):
+            raise ValueError("Public filenames must be explicit, simple basenames")
+    manifest = checked_json(packet_dir / "packet-manifest.json", manifest_sha)
+    # No private_files entry is inspected or followed.
+    public = manifest["public_files"]
+    if len({item["path"] for item in public}) != len(public):
+        raise ValueError("Duplicate manifest public path")
+    declared = {item["path"]: item for item in public}
+    if set(names) != set(declared):
+        raise ValueError("Explicit allowlist must exactly match all public manifest entries")
+
+    cases, packet_files, ids = [], {}, set()
+    public_coverage = None
+    for name in names:
+        metadata = declared[name]
+        data = read_regular(packet_dir / name)
+        if len(data) != metadata["bytes"] or sha(data) != metadata["sha256"]:
+            raise ValueError("Public file integrity mismatch: " + name)
+        packet_files[name] = {"sha256": sha(data), "bytes": len(data)}
+        body = json.loads(data)
+        if "cases" not in body:
+            if name != "coverage.json":
+                raise ValueError("Unexpected non-case public file: " + name)
+            public_coverage = body
+            continue
+        for source_case in body["cases"]:
+            validate_case(source_case)
+            if source_case["id"] in ids:
+                raise ValueError("Duplicate target case id")
+            ids.add(source_case["id"])
+            case = copy.deepcopy(source_case)
+            case["cohort"] = body["cohort"]
+            case["packet_file"] = name
+            cases.append(case)
+    if not cases:
+        raise ValueError("No cases in the allowlisted public packet")
+    return cases, {
+        "manifest_sha256": manifest_sha,
+        "public_files": packet_files,
+        "public_coverage": public_coverage,
+        "private_files_read": False,
+    }
+
+
+def is_warm(case):
+    criteria = case.get("criteria", {})
+    return (
+        criteria.get("counted_in_ordinary_quality") is False
+        or criteria.get("kind") == "supplemental_warm"
+        or case.get("cohort") == "supplemental_warm"
+    )
+
+
+def criteria_same(left, right):
+    # Conservative guard: a changed supplied reference/glossary must not silently
+    # inherit an old judgment, even when the actual strings are byte-identical.
+    return left.get("criteria") == right.get("criteria")
+
+
+def adapt(cases, prior, packet_metadata):
+    by_source, by_pair = {}, {}
+    for case in prior["cases"]:
+        skey = source_key(case)
+        if skey in by_source:
+            raise ValueError("Ambiguous duplicate source in prior review")
+        by_source[skey] = case
+        for answer in case["answers"]:
+            key = pair_key(case, answer)
+            if key in by_pair:
+                raise ValueError("Ambiguous duplicate source/answer pair")
+            by_pair[key] = (case, answer)
+
+    result, carried, pending = [], [], []
+    for case in cases:
+        validate_case(case)
+        previous_case = by_source.get(source_key(case))
+        prior_source_read = bool(
+            previous_case and previous_case["source"] == case["source"]
+        )
+        out = {key: copy.deepcopy(case[key]) for key in (
+            "id", "source_language", "target_language", "source",
+            "source_text_sha256", "criteria", "cohort", "packet_file",
+        ) if key in case}
+        out["counted_in_measured_quality"] = not is_warm(case)
+        out["source_full_read"] = {
+            "prior_frozen_exact_text": prior_source_read,
+            "current_pass": False,
+            "current_pass_evidence": None,
+        }
+        out["answers"] = []
+        for answer in case["answers"]:
+            candidate = by_pair.get(pair_key(case, answer))
+            allowed = bool(
+                candidate
+                and candidate[0]["source"] == case["source"]
+                and candidate[1]["text"] == answer["text"]
+                and criteria_same(candidate[0], case)
+            )
+            item = {key: answer[key] for key in ("label", "text", "text_sha256")}
+            item["source_text_sha256"] = case["source_text_sha256"]
+            item["answer_full_read"] = {
+                "prior_frozen_exact_text": allowed,
+                "current_pass": False,
+                "current_pass_evidence": None,
+            }
+            identity = {
+                "case_id": case["id"], "label": answer["label"],
+                "source_text_sha256": case["source_text_sha256"],
+                "answer_text_sha256": answer["text_sha256"],
+                "warm": is_warm(case),
+            }
+            if allowed:
+                old_case, old_answer = candidate
+                for field in ASSESSMENT_FIELDS:
+                    if field in old_answer:
+                        item[field] = copy.deepcopy(old_answer[field])
+                item["assessment_status"] = "carried_exact_frozen_pair"
+                item["assessment_origin"] = {
+                    "review_sha256": PRIOR_REVIEW_SHA,
+                    "freeze_sha256": PRIOR_FREEZE_SHA,
+                    "previous_case_id": old_case["id"],
+                    "previous_label": old_answer["label"],
+                    "match": "exact source SHA + full-answer SHA + full strings + languages + criteria",
+                    "rationale_label_namespace": "previous_case_id/previous_label; original text retained verbatim",
+                }
+                carried.append(identity)
+            else:
+                item.update({
+                    "severity": None, "rationale": None, "defects": None,
+                    "assessment_status": "pending_full_manual_review",
+                    "assessment_origin": None,
+                    "pending_reason": (
+                        "criteria_changed" if candidate
+                        else "new_or_changed_full_answer" if prior_source_read
+                        else "new_source_or_language_direction"
+                    ),
+                })
+                pending.append(identity)
+            out["answers"].append(item)
+
+        exact_set = bool(
+            previous_case and prior_source_read and criteria_same(previous_case, case)
+            and {a["text_sha256"] for a in previous_case["answers"]}
+                == {a["text_sha256"] for a in case["answers"]}
+            and all(a["assessment_status"] == "carried_exact_frozen_pair"
+                    for a in out["answers"])
+        )
+        if exact_set:
+            old_comparison = previous_case["comparison"]
+            old_labels = {a["label"]: a["text_sha256"] for a in previous_case["answers"]}
+            new_labels = {a["text_sha256"]: a["label"] for a in case["answers"]}
+            out["comparison"] = {
+                "status": "carried_exact_full_answer_set",
+                "result": old_comparison["result"],
+                "preferred_labels": [
+                    new_labels[old_labels[label]]
+                    for label in old_comparison["preferred_labels"]
+                ],
+                "previous_comparison_verbatim": old_comparison["comparison"],
+                "previous_case_id": previous_case["id"],
+                "label_namespace_warning": (
+                    "The verbatim explanation uses prior labels. Use the explicit correspondence; "
+                    "do not replace A/B text automatically because source valve/port names may use A/B."
+                ),
+                "label_correspondence": [
+                    {"previous_label": label, "current_label": new_labels[answer_sha],
+                     "answer_text_sha256": answer_sha}
+                    for label, answer_sha in old_labels.items()
+                ],
+            }
+        else:
+            out["comparison"] = {
+                "status": "pending_full_set_comparison",
+                "result": None, "preferred_labels": [], "rationale": None,
+            }
+        result.append(out)
+
+    return {
+        "schema": "kat.masked-semantic-independent-draft.v2",
+        "status": "DRAFT_NOT_A_COMPLETED_OR_FROZEN_REVIEW",
+        "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "prior_context": "fresh independent; no other review or mapping/timings read",
+        "prior_review_sha256": PRIOR_REVIEW_SHA,
+        "prior_freeze_sha256": PRIOR_FREEZE_SHA,
+        "packet": packet_metadata,
+        "provenance_rules": {
+            "previous_full_read_is_not_new_current_pass_read": True,
+            "new_or_changed_answers_require_full_manual_read_and_rationale": True,
+            "case_comparison_requires_complete_identical_answer_set_or_new_review": True,
+            "no_model_label_inference_or_occurrence_weighting": True,
+            "warm_separate": True,
+            "no_automatic_semantic_grade_for_pending_answers": True,
+        },
+        "coverage": {
+            "cases": len(result),
+            "measured_cases": sum(c["counted_in_measured_quality"] for c in result),
+            "warm_cases": sum(not c["counted_in_measured_quality"] for c in result),
+            "unique_case_answers": sum(len(c["answers"]) for c in result),
+            "carried_exact_frozen_pairs": len(carried),
+            "pending_full_manual_answers": len(pending),
+            "current_pass_manual_read_answers": 0,
+            "carried_full_set_comparisons": sum(
+                c["comparison"]["status"] == "carried_exact_full_answer_set" for c in result),
+            "pending_full_set_comparisons": sum(
+                c["comparison"]["status"] == "pending_full_set_comparison" for c in result),
+            "carried_pairs": carried,
+            "pending_pairs": pending,
+        },
+        "cases": result,
+    }
+
+
+def inside(path, parent):
+    try:
+        path.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def write_new(path, data, protected):
+    path = path.resolve()
+    if any(inside(path, parent.resolve()) for parent in protected):
+        raise ValueError("Output must be outside frozen input/packet directories")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as handle:
+        json.dump(data, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    return {"path": str(path), "sha256": sha(path.read_bytes())}
+
+
+def selfcheck():
+    prior = load_prior()
+    cases, meta = load_public_packet(OLD_PUBLIC_DIR, OLD_MANIFEST_SHA, OLD_PUBLIC_FILES)
+    original = adapt(cases, prior, meta)
+    assert original["coverage"]["carried_exact_frozen_pairs"] == 156
+    assert original["coverage"]["pending_full_manual_answers"] == 0
+    assert original["coverage"]["carried_full_set_comparisons"] == 82
+    assert original["coverage"]["measured_cases"] == 80
+    assert original["coverage"]["warm_cases"] == 2
+
+    shuffled = copy.deepcopy(cases)
+    for case in shuffled:
+        case["id"] = "TEST-" + case["id"]
+        case["answers"].reverse()
+        for index, answer in enumerate(case["answers"]):
+            answer["label"] = "blind_" + str(index + 11)
+    shuffled.reverse()
+    remapped = adapt(shuffled, prior, meta)
+    assert remapped["coverage"]["carried_exact_frozen_pairs"] == 156
+    assert remapped["coverage"]["carried_full_set_comparisons"] == 82
+    prior_by_source = {source_key(c): c for c in prior["cases"]}
+    for case in remapped["cases"]:
+        old = prior_by_source[source_key(case)]
+        expected = {
+            a["text_sha256"] for a in old["answers"]
+            if a["label"] in old["comparison"]["preferred_labels"]
+        }
+        actual = {
+            a["text_sha256"] for a in case["answers"]
+            if a["label"] in case["comparison"]["preferred_labels"]
+        }
+        assert actual == expected
+        assert not any(a["answer_full_read"]["current_pass"] for a in case["answers"])
+
+    target = next(copy.deepcopy(c) for c in cases if len(c["answers"]) == 2)
+    changed_answer = copy.deepcopy(target)
+    changed_answer["answers"][0]["text"] += "\u200b"
+    changed_answer["answers"][0]["text_sha256"] = sha(
+        changed_answer["answers"][0]["text"].encode("utf-8"))
+    changed = adapt([changed_answer], prior, meta)
+    assert changed["coverage"]["pending_full_manual_answers"] == 1
+    assert changed["coverage"]["carried_exact_frozen_pairs"] == 1
+    assert changed["coverage"]["pending_full_set_comparisons"] == 1
+
+    changed_source = copy.deepcopy(target)
+    changed_source["source"] += "\u200b"
+    changed_source["source_text_sha256"] = sha(changed_source["source"].encode("utf-8"))
+    assert adapt([changed_source], prior, meta)["coverage"]["carried_exact_frozen_pairs"] == 0
+
+    changed_direction = copy.deepcopy(target)
+    changed_direction["source_language"], changed_direction["target_language"] = (
+        changed_direction["target_language"], changed_direction["source_language"])
+    assert adapt([changed_direction], prior, meta)["coverage"]["carried_exact_frozen_pairs"] == 0
+
+    subset = copy.deepcopy(target)
+    subset["answers"] = subset["answers"][:1]
+    sub = adapt([subset], prior, meta)
+    assert sub["coverage"]["carried_exact_frozen_pairs"] == 1
+    assert sub["coverage"]["pending_full_set_comparisons"] == 1
+
+    changed_criteria = copy.deepcopy(target)
+    changed_criteria["criteria"]["reference"] = "synthetic selfcheck criterion"
+    assert adapt([changed_criteria], prior, meta)["coverage"]["carried_exact_frozen_pairs"] == 0
+
+    invalid = copy.deepcopy(target)
+    invalid["answers"][0]["text"] += " "
+    try:
+        adapt([invalid], prior, meta)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Mismatching text/SHA was accepted")
+
+    # Revalidate pinned immutable inputs after the complete selfcheck.
+    load_prior()
+    return {
+        "status": "PASS",
+        "scope": "Adapter-only selfcheck using old allowlisted public82 and own frozen review",
+        "baseline_cases": 82,
+        "baseline_unique_answers": 156,
+        "verified_invariants": [
+            "156 exact pairs and 82 exact fullsets transfer",
+            "case order, case ids, answer order and anonymized labels do not affect transfer",
+            "preferred labels remap through full-answer hashes",
+            "any changed full answer stays pending and invalidates fullset comparison",
+            "any changed source or language blocks transfer",
+            "a subset of old answers cannot inherit the prior comparison",
+            "changed supplied criteria block silent transfer",
+            "incorrect source/answer SHA is rejected",
+            "warm cases remain separate",
+            "inherited reading is never claimed as current-pass reading",
+            "old immutable freeze/review remain byte-identical",
+        ],
+        "new_or_future_packet_read": False,
+        "model_inference_performed": False,
+        "private_mapping_or_other_review_read": False,
+        "prior_review_sha256": PRIOR_REVIEW_SHA,
+        "prior_freeze_sha256": PRIOR_FREEZE_SHA,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("selfcheck")
+    check.add_argument("--output", type=Path, required=True)
+    run = commands.add_parser("adapt")
+    run.add_argument("--packet-dir", type=Path, required=True)
+    run.add_argument("--manifest-sha256", required=True)
+    run.add_argument("--public-files", nargs="+", required=True)
+    run.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.command == "selfcheck":
+        report = selfcheck()
+        result = write_new(args.output, report, [PRIOR_DIR, OLD_PUBLIC_DIR])
+        print(json.dumps({**result, "status": report["status"]}, ensure_ascii=False))
+    else:
+        prior = load_prior()
+        cases, metadata = load_public_packet(
+            args.packet_dir, args.manifest_sha256, args.public_files)
+        draft = adapt(cases, prior, metadata)
+        result = write_new(args.output, draft, [PRIOR_DIR, args.packet_dir])
+        print(json.dumps({
+            **result,
+            "status": draft["status"],
+            "carried": draft["coverage"]["carried_exact_frozen_pairs"],
+            "pending": draft["coverage"]["pending_full_manual_answers"],
+        }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

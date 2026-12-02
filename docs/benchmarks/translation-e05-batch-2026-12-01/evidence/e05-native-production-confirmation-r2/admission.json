@@ -1,0 +1,47 @@
+{
+  "selected_maximum_batch_size": 2,
+  "fixed_ct2_version": "4.6.0",
+  "direct_comparison": "frozen production scalar vs actual production ot_opus_run_batch_direction",
+  "minimum_completed_requests_per_paired_variant": 120,
+  "measured_per_block": 40,
+  "paired_blocks_per_variant": 3,
+  "baseline_drift_block_requests": 40,
+  "total_expected_measured_requests": 280,
+  "expected_warmup_and_conditioning_requests": 140,
+  "source_documents": 8,
+  "unique_segments": 32,
+  "new_independent_quality_cases": 0,
+  "plan": "5 passes x 8 frozen document shapes in each of 7 process blocks",
+  "conditioning_passes": 2,
+  "seed_base": 5200,
+  "exact_speed_gate_abs_control_drift_percent": 5,
+  "maximum_input_per_item": 480,
+  "maximum_output_per_item": 512,
+  "token_budget": 960,
+  "beam": 5,
+  "trace_used_for_timings": false,
+  "quality_gate": {
+    "exact_outputs": false,
+    "review": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/blind-changes-review.json",
+      "bytes": 1860,
+      "sha256": "4e6669a9857df398ab409f8401d4107550f031c6f204f73b44c225e6729bd816"
+    },
+    "reviewed_whitelist": [
+      {
+        "pass_number": 1,
+        "document": "e05-ru-de-equipment",
+        "segment": "e05-ru-de-equipment-1",
+        "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+        "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+      }
+    ],
+    "decision": "Equivalent zeigt/zeigt an formulation only; no blanket nonexact admission"
+  },
+  "acceptance_limits": "Fresh execution reuses known E05 inputs; no UI/TTS/Voice/device/OS pressure acceptance.",
+  "schedule": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+    "bytes": 21390,
+    "sha256": "a6b0a44f700b47de38aa64547fc4ce09eb3c3e3533b044c947843f44aa3ba20e"
+  }
+}

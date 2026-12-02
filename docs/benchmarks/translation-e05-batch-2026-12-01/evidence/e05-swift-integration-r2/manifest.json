@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "created": "2026-12-01T19:57:31.981099-08:00",
+  "host_id": "m1-max",
+  "baseline_commit": "f1dbf2f25ad7940b175cf4cb06237cf4946a88c0",
+  "scope": "E05 Swift/Core source candidate; no builds/inference/tests performed",
+  "files": [
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift",
+      "sha256": "e75df08451ebfd26464b092bc61488eb7ac9e008cb0776b2e2254e05591ac062",
+      "size": 8810
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "sha256": "7a47b13f18fcc90075ec8133efb497b3bfb3a283105bdf33a3ec48b882572a66",
+      "size": 1587
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/OpusTextSegments.swift",
+      "sha256": "cdc4460697c8407ed908cd1a88479df63d178f7fb67e9e07bd2f0ec362a44661",
+      "size": 7109
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift",
+      "sha256": "cf227fd1de57708cb4e5c7222a8ffca5d77bbca9fb525ca5a462faf3911ca5ee",
+      "size": 65932
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift",
+      "sha256": "28757c3ad24951c93857db64d944a003cc38c4b9f2fcd1d26fd8a8ec81c8a9c5",
+      "size": 13737
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/RetainedTranslationBackend.swift",
+      "sha256": "f98278545e8be6fa33ed858ce9dcf677865d8fdd686f56eb2e1c0ea212144cc0",
+      "size": 7495
+    },
+    {
+      "path": "shared/apple/Translation/RoutedTranslationBackend.swift",
+      "sha256": "32e46c4c5a8543d3b4f561aead0edbf7f7aab769061d367b05f75befe42f6d01",
+      "size": 5425
+    },
+    {
+      "path": "shared/apple/Translation/OpusTranslationBackend.swift",
+      "sha256": "d7efda0c0e12887ddf494096c848f4419f7aa93d5d5d219af3101af70e87b657",
+      "size": 13376
+    },
+    {
+      "path": "apps/macos/OpusGPUTranslationBackend.swift",
+      "sha256": "710bac30c3b3bd6a67cc51498b4dc1cbf7f763635b2b519e1fb1a61b623568cc",
+      "size": 16171
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/OpusModelTests.swift",
+      "sha256": "cc298a3ff53fe1bc1e208713bd37e4334ec4d197a80a5557575adf1e401361e8",
+      "size": 5054
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/TranslationProgressTests.swift",
+      "sha256": "4e8898e64d134a41d9e068d7539d1113bcc4d1b7015c90b545955d87e3fb6a87",
+      "size": 2362
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/RetainedTranslationTests.swift",
+      "sha256": "0a2efb1f562a7aa5ff47b5696ea1d9b2b2c65e26550b3f800f463a3d8af78689",
+      "size": 6134
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/ImageTranslationTests.swift",
+      "sha256": "ff55a0b4515041443991575e3fa26f4390322bf20a5c4616e3c04eb7fc907b7f",
+      "size": 19556
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift",
+      "sha256": "e86ff5242e53698b712aaa37860ac75249a295f0b98e0fd0710748b199e70526",
+      "size": 141295
+    },
+    {
+      "path": "apps/macos/tests/runtime/MacIntegrationTests.swift",
+      "sha256": "ac39259c1c95a69efc120e8fadbf6c426a748190b619b46812ec7decc09c7de4",
+      "size": 50545
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusRoutingTests.swift",
+      "sha256": "b8eafeaff79048f9596df303bda198d77f384c70d74d9b6e173e6390afad303e",
+      "size": 2743
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "sha256": "84ca8100e0704a56a9f125a89a745a2c55b4ac49daf9e6c9bd9a7b1fa956230c",
+      "size": 12797
+    }
+  ],
+  "parent_source_manifest_sha256": "d0e4fead55453ba12de4803674046bc988b4661d26d1f06f1cb1d70b42ec48ea",
+  "changed_from_r1": [
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "kat.e11.execution-source-checks.v1",
+  "created": "2026-12-02T02:38:30.276148-08:00",
+  "host_id": "m1-max",
+  "status": "SOURCE_ONLY_CHECKS_COMPLETE_PENDING_INDEPENDENT_REVIEW_AND_EXECUTION",
+  "supervisor": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/supervise_proposal.py",
+    "bytes": 13428,
+    "sha256": "fd899163eaf2ae72a257f1050d09422196e44791a7865a4f908afd6a2910ca24"
+  },
+  "checks": {
+    "python_ast_parsed": true,
+    "exact_compare_source_pin": true,
+    "one_same_session_popen_no_setsid_or_group_override": true,
+    "no_killpg_one_recorded_pid_kill_site": true,
+    "no_unguarded_module_top_level_call": true,
+    "live_original_31137_bytes_preserved": true,
+    "live_source_still_unchanged": true,
+    "existing_control_stage_metadata_and_shared_audio_pin_equal": true,
+    "existing_build_receipts_exit_zero": true
+  },
+  "not_performed": [
+    "Helper imports or execution",
+    "Swift frontend/typecheck/build",
+    "Seal or codesign",
+    "Model/runtime inventory read or hash",
+    "Any inference/test/benchmark/device scan"
+  ],
+  "limitations": [
+    "AST and static checks do not prove process cleanup or runtime behavior",
+    "Initial draft source-preparation failures were a separator-newline assumption and malformed in-memory patch string; neither wrote live source or executed helpers",
+    "Independent source review may follow this freeze; keep its receipt separate rather than rewriting this manifest"
+  ]
+}

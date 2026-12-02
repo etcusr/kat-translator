@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "notes": "Three passes per label, unique complete outputs with occurrence count. Label mapping and latency withheld. Additional control drift excluded. Repeated stress separate from ordinary quality.",
+  "cases": [
+    {
+      "id": "prior-ru-airport",
+      "source": "ru",
+      "target": "en",
+      "text": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Could you please tell me how to get to the registration desk?",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Could you please tell me how to get to the registration desk?",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-booking",
+      "source": "ru",
+      "target": "en",
+      "text": "Я забронировала номер на две ночи, но приеду только завтра.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "I booked a room for two nights, but I'll only arrive tomorrow.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "I booked a room for two nights, but I'll only arrive tomorrow.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-time",
+      "source": "ru",
+      "target": "en",
+      "text": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-negation",
+      "source": "ru",
+      "target": "en",
+      "text": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-bank-alone",
+      "source": "ru",
+      "target": "en",
+      "text": "Она стояла у косы.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "She was standing at the spit.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "She was standing at the spit.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-bank-context",
+      "source": "ru",
+      "target": "en",
+      "text": "Река здесь поворачивает, и посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "context",
+      "X": [
+        {
+          "output": "The river bends here, and a narrow strip of sand is visible in the middle of the water. She was standing at the spit.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "The river bends here, and a narrow strip of sand is visible in the middle of the water. She was standing at the spit.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "source": "ru",
+      "target": "en",
+      "text": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "paragraph",
+      "X": [
+        {
+          "output": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who will help us rebook our tickets?",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who will help us rebook our tickets?",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-airport",
+      "source": "en",
+      "target": "ru",
+      "text": "Could you tell me where the check-in desk is, please?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Скажите, пожалуйста, где находится стойка регистрации?",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Скажите, пожалуйста, где находится стойка регистрации?",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-booking",
+      "source": "en",
+      "target": "ru",
+      "text": "I booked a room for two nights, but I won't arrive until tomorrow.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Я забронировал номер на две ночи, но приеду только завтра.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Я забронировал номер на две ночи, но приеду только завтра.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-time",
+      "source": "en",
+      "target": "ru",
+      "text": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Встречу перенесли с пятницы на понедельник на полдевятого утра.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Встречу перенесли с пятницы на понедельник на полдевятого утра.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-negation",
+      "source": "en",
+      "target": "ru",
+      "text": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-bank-alone",
+      "source": "en",
+      "target": "ru",
+      "text": "She waited by the bank.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "short",
+      "X": [
+        {
+          "output": "Она ждала у берега.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Она ждала у берега.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-bank-river",
+      "source": "en",
+      "target": "ru",
+      "text": "The river was too deep to cross. She waited by the bank.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "context",
+      "X": [
+        {
+          "output": "Река была слишком глубокой, чтобы её пересечь. Она ждала у берега.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Река была слишком глубокой, чтобы её пересечь. Она ждала у берега.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-bank-money",
+      "source": "en",
+      "target": "ru",
+      "text": "The cash machine was inside the building. She waited by the bank.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "context",
+      "X": [
+        {
+          "output": "Банкомат находился внутри здания. Она ждала у банка.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Банкомат находился внутри здания. Она ждала у банка.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-gender-context",
+      "source": "en",
+      "target": "ru",
+      "text": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "context",
+      "X": [
+        {
+          "output": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "prior-en-paragraph",
+      "source": "en",
+      "target": "ru",
+      "text": "Our flight has been delayed by two hours. We've already checked in, but we haven't dropped off our luggage yet. The airport employee told us to go to counter twelve. I have no internet connection, so please show me the way on the map. If we miss our connecting flight, who can help us change our tickets?",
+      "origin": "tests/fixtures/mac-system-translation.json",
+      "kind": "paragraph",
+      "X": [
+        {
+          "output": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа в интернет, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто сможет помочь нам изменить билеты?",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа в интернет, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто сможет помочь нам изменить билеты?",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-en01",
+      "source": "en",
+      "target": "ru",
+      "text": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "excerpt",
+      "X": [
+        {
+          "output": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-en02",
+      "source": "en",
+      "target": "ru",
+      "text": "Although these sugars are not evidence of life, their detection, along with previous detections of amino acids, nucleobases, and carboxylic acids in Bennu samples, show building blocks of biological molecules were widespread throughout the solar system.",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "excerpt",
+      "X": [
+        {
+          "output": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с предыдущими находками аминокислот, нуклеозидов и карбоновых кислот в образцах Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с предыдущими находками аминокислот, нуклеозидов и карбоновых кислот в образцах Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-ru01",
+      "source": "ru",
+      "target": "en",
+      "text": "Работы проходили без остановки движения поездов. Для посадки и высадки пассажиров соорудили временную деревянную платформу.",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "excerpt",
+      "X": [
+        {
+          "output": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-ru02",
+      "source": "ru",
+      "target": "en",
+      "text": "Поездка на поезде от станции Кокошкино до Киевского вокзала занимает примерно 50 минут, тогда как на автомобиле — около 1,5 часа.",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "excerpt",
+      "X": [
+        {
+          "output": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while by car it takes about 1.5 hours.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while by car it takes about 1.5 hours.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "source": "ru",
+      "target": "en",
+      "text": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. ",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "prior",
+      "X": [
+        {
+          "output": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until the evening today.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "mtp-travel_ru",
+      "source": "ru",
+      "target": "en",
+      "text": "Это синтетический пример для проверки перевода. Можно ли открыть окно?",
+      "origin": "tests/fixtures/index-mtp-cases.json",
+      "kind": "prior",
+      "X": [
+        {
+          "output": "This is a synthetic example for testing the translation. Can I open a window?",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "This is a synthetic example for testing the translation. Can I open a window?",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-cooling",
+      "source": "ru",
+      "target": "en",
+      "text": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+      "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+      "kind": "technical",
+      "X": [
+        {
+          "output": "Cooling Test\n\nA closed-loop cooling system for the laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna suggested that some of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied but then returned the valve to its original position: leaving it closed when the pump was off was prohibited. No signs of leakage were found at the connections.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on a test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna suggested that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied but then returned the valve to its original position: leaving it closed when the pump was off was prohibited. No signs of leakage were found at the connections.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-software",
+      "source": "ru",
+      "target": "en",
+      "text": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+      "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+      "kind": "technical",
+      "X": [
+        {
+          "output": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this timeframe, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an issue was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially proposed clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cache.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this timeframe, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an issue was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially proposed clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cache.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-logistics",
+      "source": "ru",
+      "target": "en",
+      "text": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+      "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+      "kind": "technical",
+      "X": [
+        {
+          "output": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 lids, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the goods have been handed over to the carrier. The shipment is confirmed by a signed delivery note; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to receive the goods after ten. Therefore, the driver must first deliver the lids to a neighboring warehouse and then bring the housings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 casings, the second of 960 lids, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the goods have been handed over to the carrier. The shipment is confirmed by a signed delivery note; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to receive the goods after ten. Therefore, the driver must first deliver the lids to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-standby",
+      "source": "ru",
+      "target": "en",
+      "text": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+      "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+      "kind": "technical",
+      "X": [
+        {
+          "output": "Server Redundancy\n\nIn the new redundancy scheme, the secondary server operates in a \"hot standby\" mode. It receives copies of records but does not respond to user requests while the primary server is functioning. The term \"hot standby\" is not related to the temperature of the hardware. It means that the standby server is ready to quickly take over the load without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The standby server began responding within four seconds, and some clients resent their requests automatically. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained upon resending. The key is used to identify the order, not to encrypt its content.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Server Redundancy\n\nIn the new redundancy scheme, the secondary server operates in a \"hot standby\" mode. It receives copies of records but does not respond to user requests while the primary server is functioning. The term \"hot standby\" is not related to the temperature of the hardware. It means that the standby server is ready to quickly take over the load without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The standby server began responding within four seconds, and some clients resent their requests automatically. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained upon resending. The key is used to identify the order, not to encrypt its content.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "challenge-dates",
+      "source": "ru",
+      "target": "en",
+      "text": "Заявку подали 3 апреля 2026 года, а не 4 марта. Ответ обещали не позднее 15 мая. Встреча начнётся в половине девятого утра по Москве.",
+      "origin": "synthetic, frozen before outputs",
+      "kind": "challenge",
+      "X": [
+        {
+          "output": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at 8:30 a.m. Moscow time.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at 8:30 a.m. Moscow time.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "challenge-condition",
+      "source": "en",
+      "target": "ru",
+      "text": "Do not restart the pump unless both valves are open. If either valve remains closed, the test must be postponed; this does not mean the pump is defective.",
+      "origin": "synthetic, frozen before outputs",
+      "kind": "challenge",
+      "X": [
+        {
+          "output": "Не перезапускайте насос, пока оба клапана не будут открыты. Если хотя бы один клапан останется закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Не перезапускайте насос, пока оба клапана не будут открыты. Если хотя бы один клапан останется закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "challenge-numbers",
+      "source": "en",
+      "target": "ru",
+      "text": "Revenue fell by 12.5%, from $8 million to $7 million. The forecast was not a loss of $700,000 but a profit of $70,000.",
+      "origin": "synthetic, frozen before outputs",
+      "kind": "challenge",
+      "X": [
+        {
+          "output": "Выручка упала на 12,5% — с 8 миллионов до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Выручка упала на 12,5% — с 8 миллионов до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+          "observations": 3
+        }
+      ]
+    },
+    {
+      "id": "challenge-roles",
+      "source": "ru",
+      "target": "en",
+      "text": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+      "origin": "synthetic, frozen before outputs",
+      "kind": "challenge",
+      "X": [
+        {
+          "output": "Anna handed the contract to Maria, but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow sending a copy to the client.",
+          "observations": 3
+        }
+      ],
+      "Y": [
+        {
+          "output": "Anna handed the contract to Maria, but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow sending a copy to the client.",
+          "observations": 3
+        }
+      ]
+    }
+  ]
+}

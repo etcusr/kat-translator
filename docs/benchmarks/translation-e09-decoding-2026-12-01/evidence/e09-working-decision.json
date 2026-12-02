@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "stage": "E09",
+  "phase": "working",
+  "created": "2026-12-02T00:22:38.371067-08:00",
+  "status": "beam3_frozen_for_one_confirmation100_only",
+  "selected_beam": 3,
+  "review_pins": {
+    "e09-working-blind-review-root/semantic-review.json": "d8f3013990e782859dda87de1f407af082cc7f4f09427417197ff8d70c470565",
+    "e09-working-blind-review-root/freeze.json": "d5c4cf7386ce229ebc79b708abd8c15856bbc561e332927f036d3f2e5424ac22",
+    "e09-working-blind-review-independent/root-independent-review.json": "9b28ebd7457a83fbe4a4dcfcc85b519a87edc429ea4233fd2c488f49add96fe2",
+    "e09-working-blind-review-independent/freeze-manifest.json": "cd4878ab4ec664a342b759cf3f654f0d4bd18bb2e97a11972e841d38279ba5c1",
+    "e09-blind-working-r1/bundle-1.json": "bb25651c341bfc544aab45b2e5035370b828fc7980aec537dcce7b56efd7a359",
+    "e09-blind-working-r1/mapping.private-until-review.json": "65effc8dc039ae363eb20763a9ead0658dbc2f2021470190f65e390053c8104e",
+    "e09-review/working-r1-independent.json": "452be03fb773d84442057039a2e4a6c6a82b04793e4853ffac03112406addc6c",
+    "e09-review/screen-working-output-coverage-r1.json": "9ecb1e12c001c83806253f76bb5bebbc40c5e33d140137f33e9817548d65b969",
+    "e09-screen-decision.json": "c27618b800cd13cdb6fa32c4fc4c8410e964d26f0a78f59c6bd61972ceecc3cb"
+  },
+  "counts": {
+    "measured": 560,
+    "conditioning": 560,
+    "warmups": 14,
+    "lifecycle_api_calls": 28,
+    "total_api_calls": 1162,
+    "functional_validation_records": 21,
+    "unique_quality_cases": 80
+  },
+  "pair_deltas_percent": [
+    -8.960053115936894,
+    -9.71291358318741,
+    -8.981565770935907
+  ],
+  "control_drift_percent": 0.4754095495523858,
+  "baseline_latency": {
+    "n": 240,
+    "sum": 76.44860105309635,
+    "mean": 0.3185358377212348,
+    "p50": 0.2366446249652654,
+    "p95": 0.8193850420648232,
+    "min": 0.07948662503622472,
+    "max": 1.116947166970931,
+    "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+    "p95_sample_count_at_least_100": true
+  },
+  "candidate_latency": {
+    "n": 240,
+    "sum": 69.40089255361818,
+    "mean": 0.28917038564007574,
+    "p50": 0.21282845898531377,
+    "p95": 0.7403130829334259,
+    "min": 0.07447195902932435,
+    "max": 0.9642150830477476,
+    "quantiles": "nearest rank; p50 not averaged; p95 descriptive",
+    "p95_sample_count_at_least_100": true
+  },
+  "strict_all_three_deltas_at_most_minus_10_percent": false,
+  "quality": {
+    "new_confirmed_asymmetric_major_or_critical": 0,
+    "minor_regression": {
+      "id": "q100-new-working-en-06",
+      "candidate": "донос",
+      "baseline": "донесение",
+      "meaning": "Generic report gains an adverse denunciation connotation; both blinded reviews prefer baseline."
+    },
+    "minor_uncertain_improvement": {
+      "id": "q100-new-working-en-09",
+      "candidate": "Не маркируйте заказ законченный",
+      "baseline": "Не отметьте полный заказ",
+      "meaning": "Candidate is closer to complete-status instruction; both remain ungrammatical and share backorder/document-label defects. A major baseline-only error is not proven."
+    },
+    "shared_major_counts_root": {
+      "known": 8,
+      "fresh-screen": 3,
+      "new-working": 9
+    },
+    "shared_major_counts_independent": {
+      "known": 9,
+      "fresh-screen": 3,
+      "new-working": 8
+    },
+    "severity_disagreements": [
+      "Airport counter→счетчик minor/major",
+      "Backorder→обратный заказ minor/major"
+    ],
+    "assessment_scope": "80 whole-input RU/EN cases; no app chunk planner, UK/BE, active cancellation or Voice-chain acceptance."
+  },
+  "admission_reason": "Three stable improvements of 8.96–9.71% are near the plan guidance of about10%+, with improved p95 and control drift0.475%. The strict all-three<=−10% diagnostic is false. Screen was about10.1%. No new confirmed asymmetric major/critical occurs in80 cases; the minor tradeoffs remain explicit. This is a borderline finalist warranting one unchanged confirmation, not acceptance.",
+  "confirmation_policy": {
+    "unique_cases": 100,
+    "known": 29,
+    "fresh_screen": 8,
+    "new_working": 43,
+    "previously_heldout": 20,
+    "paired_process_order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2",
+      "A3",
+      "B3",
+      "A_end"
+    ],
+    "candidate_beam": 3,
+    "retuning_after_heldout": false,
+    "repeat_to_select_favorable_drift": false,
+    "product_promotion_automatic": false,
+    "required_review": "Both complete blind reviews frozen before mapping/timing disclosure; newly exposed and changed outputs fully assessed; all corpus output variants covered."
+  },
+  "followup": {
+    "heldout20_content_opened_before_this_decision": false,
+    "runtime_or_product_changed": false,
+    "production_beam": 5,
+    "conditional_transfer": "Only if final quality/performance decision supports it; actual scalar and supported-language/application gates remain separate."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "kat.omni.admission.v1",
+  "host_id": "m1-max",
+  "scenario_eligible": true,
+  "allow_environment_setup": false,
+  "allow_compatibility_smoke": false,
+  "compute_reserved": false,
+  "license_resolved": false,
+  "allow_weight_download": false,
+  "allow_inference": false,
+  "decision_reason": "Prepared only; root evaluates E10 conditions after E09",
+  "license_evidence": [],
+  "limitations": [
+    "Official HF card has no license field or LICENSE; official ModelScope License/LicenseLink/LicenseName empty.",
+    "Root Index README explicitly lists Omni then links Apache-2.0 for the project; assess scope for exact language/audio/connector package.",
+    "Original Index2 card Apache-2.0; its model file has different SHA/size, so exact file identity is not established.",
+    "Qwen3.5/Qwen3-Omni licensing describes those upstream artifacts; frontend architecture alone does not establish exact Omni audio weight lineage."
+  ]
+}

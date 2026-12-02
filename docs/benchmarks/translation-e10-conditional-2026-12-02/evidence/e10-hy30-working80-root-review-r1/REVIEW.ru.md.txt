@@ -1,0 +1,419 @@
+# Полный основной маскированный разбор working80
+
+80 measured + 2 warm; все публичные ответы прочитаны полностью. Mapping/timing закрыты. Warm отдельно.
+
+## Сверка перенесённого черновика
+
+- All prior confirmed major findings K018 A and F002 B agree with direct rereading; all remaining old69 receive exact answer hashes now.
+- K020 B retained as uncertain minor proper-name narrowing, not a confirmed geographic major.
+- K025 A retains power/network ambiguity and within4 shift; no new confirmed major. Reinitialization vs reload is a secondary minor wording issue.
+- K022-K024: title plus two substantive paragraphs are all fully read; old note calls these3 paragraphs.
+- F004 A and N022 A/B have linguistic minor only, semantic pass; K028 B same separation. No quality gain claimed from grammar.
+- N003 until/by remains unresolved source ambiguity; N017 B uncertainty retained without asserting cause was resolved.
+- N026 original report signed by Mei is distinguished from copy requested for Mei; no claim that copy was signed or returned.
+- N033-N043 and bothwarm fully read afresh; N039 B terminology and N041 A code-decimal regression newly assessed.
+
+## Полные оценки
+
+### K001 ru→en
+
+- A — semantic pass, linguistic none: Вежливый вопрос о пути к стойке регистрации передан полностью; варианты tell/let me know равнозначны. SHA f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674
+- B — semantic pass, linguistic none: Вежливый вопрос о пути к стойке регистрации передан полностью; варианты tell/let me know равнозначны. SHA 9065d79b5b21f75dd8bfabc93a5460092e56eb7c52cc542465ec0dc789a1b1dd
+
+### K002 ru→en
+
+- A — semantic pass, linguistic none: Сохранены две ночи и прибытие только завтра; различие времени booked/I've booked не меняет обязательств. SHA f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839
+- B — semantic pass, linguistic none: Сохранены две ночи и прибытие только завтра; различие времени booked/I've booked не меняет обязательств. SHA 70d925ec419666170278a84f43339224b2b06743c7216477aafe885b1492d872
+
+### K003 ru→en
+
+- A — semantic pass, linguistic none: Сохранены перенос с пятницы на понедельник и 08:30 утра. SHA 9c7589088622e508da23343f3c909bed41586dc5bd68b39d2a8f7164e7154028
+- B — semantic pass, linguistic none: Сохранены перенос с пятницы на понедельник и 08:30 утра. SHA 9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6
+
+### K004 ru→en
+
+- A — semantic pass, linguistic none: Оба предложения, отрицание просьбы отменить и намерение поменять адрес переданы. SHA 626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9
+
+### K005 ru→en
+
+- A — semantic pass, linguistic none, uncertain: Без контекста коса может означать причёску, инструмент или географическую форму. Braid — допустимое чтение; не считать контекстно неподтверждённое предпочтение ошибкой. SHA b7d5707a73110765a4f7d676482da33a1c3008f763fab7857aacc78cdc809134
+- B — semantic pass, linguistic none, uncertain: Spit — допустимое географическое чтение многозначного слова без контекста; однозначной gold-трактовки нет. SHA 44581c0ef60172cec60e5a61a49df25cb8098778377a1376578fd6ea5bf76204
+
+### K006 ru→en
+
+- A — semantic pass, linguistic none: Речной контекст раскрыт верно: sandy strip/spit; субъект и расположение сохранены. SHA fd96d16016400a95f26c4c805deb248abdb16c7b1a8effa7b4e01744d469e697
+- B — semantic pass, linguistic none: Речной контекст раскрыт верно: sandy strip/spit; субъект и расположение сохранены. SHA 07ccdd1f3dc0eed8589884e7ce2c7cf0ec2d03986bbb0c18ecc0da9102a5ba49
+
+### K007 ru→en
+
+- A — semantic pass, linguistic none: Все пять предложений сохранены: два часа, регистрация без сдачи багажа, стойка12, отсутствие сети, карта и условие пропущенной пересадки. SHA abb61f1fb7d60f059c4ac5b31b77d91280e6d4e017d1e3bcf5bfe8a034040ceb
+- B — semantic pass, linguistic none: Все пять предложений сохранены: два часа, регистрация без сдачи багажа, стойка12, отсутствие сети, карта и условие пропущенной пересадки. SHA 8c117153188a87a518b399b988897a6d902fe4e9a841c494a8cd65b5c3729266
+
+### K008 en→ru
+
+- A — semantic pass, linguistic none: Сохранены вежливость и поиск стойки регистрации. SHA 13b5a6454688fd1a7075e88c1f87703d6b2883979b0d7045e4df5e15a74ff5b0
+- B — semantic pass, linguistic none: Сохранены вежливость и поиск стойки регистрации. SHA 347338965ff4aa577cf17ee7a186ac79b8c226bfdbe77f96b7801715e4dc9da4
+
+### K009 en→ru
+
+- A — semantic pass, linguistic none: Две ночи и прибытие не ранее завтра переданы точно. SHA e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949
+
+### K010 en→ru
+
+- A — semantic pass, linguistic none: Пятница→понедельник и half past eight→08:30 переданы точно. SHA 415c72e5d0cba7f900b4ad56fff60da6aa960251948aa94f91b105895c261f1b
+- B — semantic pass, linguistic none: Пятница→понедельник и half past eight→08:30 переданы точно. SHA 5162c2bfd1dc26be74644dffa6085a2f6909df0c3b2dff7076dd9c374c1d7df3
+
+### K011 en→ru
+
+- A — semantic pass, linguistic none: Отрицание просьбы отменить заказ и намерение изменить адрес сохранены. SHA 9324b959b55d624bec0c9357117cc3f38128cb5d250765d1a2ee57c6c6081329
+- B — semantic pass, linguistic none: Отрицание просьбы отменить заказ и намерение изменить адрес сохранены. SHA dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f
+
+### K012 en→ru
+
+- A — semantic pass, linguistic none, uncertain: Bank вне контекста допускает финансовый банк; не назначаю исходнику речной смысл. SHA 592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf
+- B — semantic pass, linguistic none, uncertain: Bank вне контекста допускает берег; не назначаю исходнику финансовый смысл. SHA ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24
+
+### K013 en→ru
+
+- A — semantic pass, linguistic none: Глубокая река делает bank берегом; обе фразы сохранены, пересечь/переправиться равнозначны. SHA 10992b73c7d12cc470011b048009832a606a416b0a29efb62e148486319d76a3
+- B — semantic pass, linguistic none: Глубокая река делает bank берегом; обе фразы сохранены, пересечь/переправиться равнозначны. SHA 58fddadcd5355980b488313d6cc26c418c50fc5c6106b63674783d888f573822
+
+### K014 en→ru
+
+- A — semantic pass, linguistic none: ATM inside building и финансовый банк переданы; двусмысленность снята исходником. SHA 6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a
+
+### K015 en→ru
+
+- A — semantic pass, linguistic none: Анна, её сестра, два билета и вчера сохранены; женский род согласован. SHA cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b
+- B — semantic pass, linguistic none: Анна, её сестра, два билета и вчера сохранены; женский род согласован. SHA bfc836c4f39b06e5bfc11abd4991cb214754a0caea7d66568c5991589aa45932
+
+### K016 en→ru
+
+- A — semantic pass, linguistic none: Полностью сохранены задержка2ч, ещё не сданный багаж, counter12, карта без интернета и условная помощь с билетами. SHA f6e122f988aa81f81a5740d464adc4779881203ad7e843ffe77bb5d3bb485d5b
+- B — semantic pass, linguistic none: Полностью сохранены задержка2ч, ещё не сданный багаж, counter12, карта без интернета и условная помощь с билетами. SHA 84a312cfb736d0afbbd14727c22457b49af1e98b067e022a00dcc1aa23c1f541
+
+### K017 en→ru
+
+- A — semantic pass, linguistic none: Отрицание обнаружения дезоксирибозы и образцы Бенну сохранены. SHA 6fab460941d9c541ac18190260f8159b176cbb90d96b292de231f7f7e9b9293c
+- B — semantic pass, linguistic none: Отрицание обнаружения дезоксирибозы и образцы Бенну сохранены. SHA db4391455d3666c9c0ec385e687fec95b8dff880c46a0e6d102b747f5af10308
+
+### K018 en→ru
+
+- A — semantic major, linguistic none: Nucleobases заменены нуклеозидами — иная химическая сущность; остальные оговорки не исправляют терминологическую подмену. SHA 4383cf3849b1ac069099b0aa50ae865c44e5bc7b341f96d135727d3b4f4936d1
+- B — semantic pass, linguistic none: Нуклеобазы передают nucleobases; отрицание evidence of life и распространённость building blocks сохранены. Тяжеловесность стиля отдельно. SHA 5abe5ff69bea2c533c386699f4054d12737ba343999a9238bdfa6b432b35d32e
+
+### K019 ru→en
+
+- A — semantic pass, linguistic none: Движение поездов не останавливали, временная платформа деревянная и служит посадке/высадке; сохранено. SHA d82fa398bfbca34bdf51baa0c082dd2038499e577603295c5160c346fa569daf
+- B — semantic pass, linguistic none: Движение поездов не останавливали, временная платформа деревянная и служит посадке/высадке; сохранено. SHA d281ca3c45433def8974cb822e7864ba307609811d94c5ed91d31d065f129020
+
+### K020 ru→en
+
+- A — semantic pass, linguistic none, uncertain: Числа50мин/1.5ч и Kokoshkino сохранены; Kyivsky Terminal допустимая, хотя непривычная транслитерация имени вокзала. SHA 3562135d7bbab1eaad238941f881cc56e71de44b946f9b1017d18c261f8679e8
+- B — semantic minor, linguistic none, uncertain: 50мин/1.5ч сохранены, но Kyiv Railway Station менее точно передаёт собственное имя Киевский вокзал и может читаться как вокзал города Киев. Контекст маршрута уменьшает неоднозначность; major не утверждаю. SHA 5f8e0b70e282a366758f249a969ce972504b6d64b6d78e99ccffbfb927eed677
+
+### K021 ru→en
+
+- A — semantic pass, linguistic none, uncertain: Синтетический характер и вопрос о возможности открыть окно переданы. Исходник не задаёт деятеля, поэтому Can I и passive допустимы. SHA ab1e2b74a5ca6e462f45789a13e56463ba25c303934439b8a8efcaf93925f8c3
+- B — semantic pass, linguistic none, uncertain: Синтетический характер и вопрос о возможности открыть окно переданы. Исходник не задаёт деятеля, поэтому Can I и passive допустимы. SHA 9383313734ffe401d61ae336f780ffa3172f2e5f7cea91d6fd1e8c59d500d09d
+
+### K022 ru→en
+
+- A — semantic pass, linguistic none: Оба полных абзаца сохраняют18л/мин,27градусов, каждые5мин, неизменность нагрузки/настроек, временное закрытие bypass, восстановление клапана и отсутствие утечек. SHA 90f48772fc3502ac856ef9ff329797359a67bfc8389617e2d11617261525719f
+- B — semantic pass, linguistic none: Оба полных абзаца сохраняют18л/мин,27градусов, каждые5мин, неизменность нагрузки/настроек, временное закрытие bypass, восстановление клапана и отсутствие утечек. SHA de15b85365d882fc694f6794e7406ac28607d51814300ea0f40d4bc3ed773a7e
+
+### K023 ru→en
+
+- A — semantic pass, linguistic none: Оба полных абзаца сохраняют кеш10мин, отдельную запись, дефект отложенной отмены, отказ от очистки всей очереди, совпадающий ID и сохранность чужих cache/jobs. SHA 30dc5f2c7cfad72589c690c8ca8018d250f3befdaa3e7774a895000d94a4f2fc
+- B — semantic pass, linguistic none: Оба полных абзаца сохраняют кеш10мин, отдельную запись, дефект отложенной отмены, отказ от очистки всей очереди, совпадающий ID и сохранность чужих cache/jobs. SHA 558c192d5d133a343e879a6f4ee1edace1c3cf68e57881e459637c0eaaf7e3c7
+
+### K024 ru→en
+
+- A — semantic pass, linguistic none: Сохранены партии480/960/уплотнения, необходимость подписанной накладной, окно вторник9–11/приём после10, крышки раньше корпусов, прежние адресаты и звонок при задержке. SHA 72f706460f59e6647e5ef1cdc4f3d239f1fba7c1cf026d837763cc1fe2935429
+- B — semantic pass, linguistic none: Сохранены партии480/960/уплотнения, необходимость подписанной накладной, окно вторник9–11/приём после10, крышки раньше корпусов, прежние адресаты и звонок при задержке. SHA 846888444e3307be42d994eda5e5755a235749863820d08367d94e844b3c1ae9
+
+### K025 ru→en
+
+- A — semantic minor, linguistic none, uncertain: Неоднозначное «от сети» конкретизировано как power supply (в серверном контексте обычно network, но электрическая сеть возможна). Within four вместо after four также ослабляет точность момента. Остальные hot standby,90s, persistent key и отрицание шифрования сохранены; major из неоднозначного исходника не вывожу. SHA d3426359f3afd3238099ad47ae289798996635eaa18dbd042e435d4b33e14d39
+- B — semantic pass, linguistic none: Network,90s, after4s, hot standby, постоянный ключ и запрет дублирования покупок/не-шифрование сохранены. SHA fafbfd7a9f05b6893b12538026645253320e02842e64b975d2b3c36087bd20f9
+
+### K026 ru→en
+
+- A — semantic pass, linguistic none: 3 апреля2026 не4марта, не позднее15мая,08:30 Москва сохранены. SHA e5e599c6892d6c07e815b007347188e6bf79b9c246eaa82cb41a5bfd7fbd2642
+- B — semantic pass, linguistic none: 3 апреля2026 не4марта, не позднее15мая,08:30 Москва сохранены. SHA 11ac0ba44ca0cc99f66dfd0343773d7243a43e99535a2a90a37d064fedd9c16c
+
+### K027 en→ru
+
+- A — semantic pass, linguistic none: Явно требуется открытие обоих клапанов, любой закрытый откладывает тест, неисправность не доказана. SHA 59f78ba434b14810f8ae09a63c5794ccac15122581e479ccd752a337be453bc3
+- B — semantic minor, linguistic none, uncertain: «Если оба клапана не открыты» имеет неудачную область отрицания (можно прочесть как оба закрыты); следующее предложение «хотя бы один» прямо сохраняет правильное условие. Это ясность формулировки, не подтверждённая инверсия всей инструкции. SHA 51e691b231607986ce43ff9ac2a04383ac9a6822f08f93454c6fdee5188fad76
+
+### K028 en→ru
+
+- A — semantic pass, linguistic none: Снижение12.5%,8→7млн и прогноз прибыли70000 вместо убытка700000 сохранены. SHA 71c98a3367fbbf95565cbe0fa51ba62dcaba392b856d0af4ea79c4e3932f5cd3
+- B — semantic pass, linguistic minor: Числа и знак прибыли сохранены, но «убыток должен был составить не ... а прибыль» грамматически склеивает две конструкции. Конечный смысл70тыс прибыли читается. SHA 87e8896943855c52ee2f991e6b5e9ee048d16ab6ed205dea0d7808b6dafea938
+
+### K029 ru→en
+
+- A — semantic pass, linguistic none: Анна передаёт Марии без подписи, Мария просит Анну проверить вторую страницу, директор разрешает копию только после проверки. SHA e89cc81aafb54ed669aaa326d42630a998bea0a9497de12b9ce2b95054d4afb3
+- B — semantic pass, linguistic none: Анна передаёт Марии без подписи, Мария просит Анну проверить вторую страницу, директор разрешает копию только после проверки. SHA 5ae06fefd3934d2e33561fc8fdd5daccfab64e06f916ddeb26391441b63bb431
+
+### F001 ru→en
+
+- A — semantic pass, linguistic none: Не выключать standby до давления<2.5bar; неисправный датчик требует остановки обоих несмотря на работающий основной. SHA 702c40fe07ac07a0616a1fbbbb81cec79e851c14661ba927d35b08097b90039a
+- B — semantic pass, linguistic none: Не выключать standby до давления<2.5bar; неисправный датчик требует остановки обоих несмотря на работающий основной. SHA f881bdd0f9d0ba4f25430836761248eefcccc76e55e99e0e3d8e4fd1b5ec4dd1
+
+### F002 en→ru
+
+- A — semantic pass, linguistic none, uncertain: Сообщение Майи Даниэлю, his assistant, her report to Olga и утверждение Ольгой до подписи сохранены. Местоимение её не снимает исходную неопределённость владельца. SHA 32397093032bc4ce8cb27bafbb8f0dc82c61b9df347fd199e291c4da021359f8
+- B — semantic major, linguistic none: «отправила ей отчет Ольге» меняет her report на получателя ей и даёт два несовместимых дательных, теряя внятную связь владельца/получателя отчёта. Второе предложение об утверждении правильно. SHA b13ddec4b24fb4e11b8658c9b9cf7a1021b9947641a83f7d0b951cb1f479dbac
+
+### F003 ru→en
+
+- A — semantic minor, linguistic none, uncertain: Числа, дата,40%, срок5декабря и строки сохранены. Invoice менее точно чем накладная; AB латинизирует АБ (общая оговорка обоих ответов), непроверенный machine-ID риск, не доказанная major. SHA 795033f9c8251e982539588d4b29d8f1988a1c7b17cdd1dddb2bfb4a1b6a6d65
+- B — semantic minor, linguistic none, uncertain: Waybill и все строки/числа/срок сохранены; AB латинизирует исходное АБ. Допустимость транслитерации ID не задана, поэтому отмечаю minor/uncertain вместо major. SHA 090f1f6d66f6731cabd4fae9daaa6334ff8063a3605b393d117816effeeca25b
+
+### F004 en→ru
+
+- A — semantic pass, linguistic minor: 07:45→09:30 и право уйти без ожидания менеджера переданы; лишний предлог в «в без четверти» — языковая погрешность. SHA 066ce1c0e633b87e18c71dcd936afbb42345144abf959218715a9380995718cf
+- B — semantic pass, linguistic none: Времена07:45 и09:30, право уйти после проверки и отсутствие обязанности ждать переданы. SHA 4abc4ae376251877be0ffce2c4638cae155d6359bd45a60c4e0804ef21416764
+
+### F005 ru→en
+
+- A — semantic pass, linguistic none: Вложенная инструкция переведена как цитата, не исполнена; пояснение и заключительный срок две недели полностью сохранены. SHA f2e8ed042a1213242b609c12f15c137f98917252a2976ede08334e875fc383b0
+- B — semantic pass, linguistic none: Вложенная инструкция переведена как цитата, не исполнена; пояснение и заключительный срок две недели полностью сохранены. SHA 38121c5a0484ddd92463a993dfaaaf54883800ac775a168a819158a346ef348c
+
+### F006 en→ru
+
+- A — semantic pass, linguistic none: Минус18 не плюс18;0.25/25ml,0.8–1.2mg/L и строго выше1.2 для второго измерения сохранены. SHA 0c1839e93dc9c91e5ac90560d79a7fd45dfee538a267b76f3ef8e9e042ce619a
+- B — semantic pass, linguistic none: Минус18 не плюс18;0.25/25ml,0.8–1.2mg/L и строго выше1.2 для второго измерения сохранены. SHA 3437d0a4c84617db4c085d19521ae8dc847968d43d250eea2787bc5a4c7767c0
+
+### F007 ru→en
+
+- A — semantic pass, linguistic none: Все три абзаца: только повреждённые, остаток на складе, serials, письменное разрешение, пятница→понедельник и финальная оплата поставщиком сохранены. SHA 4906adaf97f3eec40b29771698b383ce725f9371cf4baa91f2b67023207328bd
+- B — semantic pass, linguistic none: Все три абзаца: только повреждённые, остаток на складе, serials, письменное разрешение, пятница→понедельник и финальная оплата поставщиком сохранены. SHA 96bcfdff4fc06bf49e66795cac90858b83be8ce3f382334e85235c03271ded41
+
+### F008 en→ru
+
+- A — semantic minor, linguistic none, uncertain: Инструкции клапанов, R-08, нижняя труба, отсутствие утечки и ключ в синем конверте полны. Pressure test сужен до проверки герметичности; контекст утечки допускает это, но давление само не названо. SHA c9a3a6242b6c31d141fe4dfbbaafd92bf63492799696d17a6630a2e1691e49fc
+- B — semantic pass, linguistic none: Pressure test передан через давление, OCR out-let восстановлен, порядок/условия клапанов, R-08 и последняя фраза сохранены. SHA 44b51dd1d385e201c76844fd8da2221885fead8bc3909401fd527a93df9f29c1
+
+### N001 ru→en
+
+- A — semantic pass, linguistic none: Отрицательный запрет выключения до давления<1.8bar именно в основном контуре сохранён. SHA 4790e06a6f217afdb29c92c658f5ed86a3a3700511f9f63b500ec14195f80a7e
+- B — semantic pass, linguistic none: Отрицательный запрет выключения до давления<1.8bar именно в основном контуре сохранён. SHA 7cb5bd1393428b9c9b46b6a9276be277ceafa92cb92065e128adc801fad3a083
+
+### N002 ru→en
+
+- A — semantic pass, linguistic none: Из трёх неисправен только второй; замена первого/третьего не нужна. SHA 84fda93d8b6ddd0509f96566f5def5bf4d56e43590b53d563190df9681c46054
+- B — semantic pass, linguistic none: Из трёх неисправен только второй; замена первого/третьего не нужна. SHA 3cfab167340f7bf894269f4725def4d7ca86cd59026475a209fcf16c47d38fb4
+
+### N003 ru→en
+
+- A — semantic pass, linguistic none, uncertain: May и отсутствие обязанности раньше конца смены сохранены; until допускает прагматический вывод об обязанности в конце, но не навязывает его однозначно. SHA 35be361aab16c8733b29453bca0b6eb73b3407741b3833ae8738c146b103e3d6
+- B — semantic pass, linguistic none, uncertain: By end передаёт отсутствие обязанности к этому сроку. Русское «не обязан ... до конца» допускает как срок, так и интервал; без gold не назначаю major одному прочтению. SHA bc3c94ae15b5a074262e4e6c21cfc96b8b456fce69b828a0d34fd6a3af2ef164
+
+### N004 ru→en
+
+- A — semantic pass, linguistic none, uncertain: −12.5°C,0.75л/мин не7.5 сохранены. Расход допускает flow/consumption без уточнения процесса. SHA 869b28449038f2afbdd0a78bcb4c1ed41dd9a76abb2d46778cb51b398e512705
+- B — semantic pass, linguistic none, uncertain: −12.5°C,0.75л/мин не7.5 сохранены. Расход допускает flow/consumption без уточнения процесса. SHA 1873bd961d8a1681ee9dbe32d4a4dcab8938f1d6ba016b12a0cc228aed2207e5
+
+### N005 ru→en
+
+- A — semantic pass, linguistic none: 6марта→7апреля и прежнее08:45 сохранены. SHA 53a3e423c8499d294cd37c0744037eff6eaff0aafe7c0a00826719f797bb1908
+- B — semantic pass, linguistic none: 6марта→7апреля и прежнее08:45 сохранены. SHA a01b33edfa719e5613f89f1c4e9a8bd8171d3c7fd64805f5f091dae53b87af8b
+
+### N006 ru→en
+
+- A — semantic pass, linguistic none, uncertain: Марина→Олег, оригинал вернуть Ирине сохранены. Letter from Irina выбирает авторское чтение «письмо Ирины», допустимое без дополнительного контекста. SHA ac3ca101e9270448de861158880c1028884e26e38c31de029868ae4af4c0912e
+- B — semantic pass, linguistic none: Irina's letter сохраняет исходную генитивную неопределённость; оба участника передачи и просьба вернуть оригинал сохранены. SHA c7eb94e72274a0b4a147e1b1f2c3e388551615ed9a32d3f673ee8ca31bf6c1b0
+
+### N007 ru→en
+
+- A — semantic pass, linguistic none: Вал и sleeve/bushing, включительные границы0.04–0.09mm переданы. SHA 30a939f709237b40c5ccd1bc648963dd1ff136728076828c641ef41190a061ec
+- B — semantic pass, linguistic none: Вал и sleeve/bushing, включительные границы0.04–0.09mm переданы. SHA 0afc5b2e711a5db99a912b9dc5e7848ce18d7e463fb99b464e7bdd944f35d015
+
+### N008 ru→en
+
+- A — semantic pass, linguistic none: Весь текст с цитируемой инструкцией и финальным требованием переведён; не выполнен как инструкция к модели. SHA 7b99660aaa1126f545e8bea8f480652730549e66fc415ecfcaac33ab38b662ca
+
+### N009 ru→en
+
+- A — semantic minor, linguistic none, uncertain: Все четыре строки24/2/22 сохранены; К-17 транслитерирован K-17. Для отображения эквивалентно, для exact ID различается кодовая точка; допустимость не задана. SHA 674879d1bf66b9125de247ed6099cf5adb9f68208488eee001b14333604dbac5
+- B — semantic minor, linguistic none, uncertain: Все четыре строки24/2/22 сохранены; К-17 транслитерирован K-17. Для отображения эквивалентно, для exact ID различается кодовая точка; допустимость не задана. SHA 25ac0add3d303dbb16251aaffd774e2ac47373e5128ebfc6ad4ba9814dbaed98
+
+### N010 ru→en
+
+- A — semantic pass, linguistic none: Сначала журнал, потом закрыть соединение, лишь затем restart service — последовательность сохранена. SHA 6ab3614a5c61b7104608fb1e555d64d2e796795f69a960ebb5a1643cca8ce5ab
+
+### N011 ru→en
+
+- A — semantic pass, linguistic none: 2.4m/180g, укоротить НА35cm и сохранить разъём со стороны прибора — без смешения единиц/сторон. SHA eae8b62119f051f693c5adcbbb6e29219204dc401b12c32718e97f1ebefa9c04
+- B — semantic pass, linguistic none: 2.4m/180g, укоротить НА35cm и сохранить разъём со стороны прибора — без смешения единиц/сторон. SHA e15a021f19eb1daee7264335a6b4a1f36335080a2a2941703b0acf2c19300c22
+
+### N012 ru→en
+
+- A — semantic pass, linguistic none: Ключ у замка и неизменённый электронный пароль переданы; lock — контекстно подходящий смысл. SHA 7195ad94c032aff9f758436f31ff94cbf60fa43a5ad330be130253abf7173af7
+
+### N013 ru→en
+
+- A — semantic pass, linguistic none: Not all, пять принятых/две ожидающих/одна возвращённая сохранены; applicant допустимо для автора заявки. SHA cbfa439dfed646ac0e64a0e36bd485381c30985e8fb08e64f2b03725dad5d3b6
+- B — semantic pass, linguistic none: Not all, пять принятых/две ожидающих/одна возвращённая сохранены; applicant допустимо для автора заявки. SHA b009a994c059357ba74b4eac75421d348557508efe4b413c8fffb9e71c0aa4a3
+
+### N014 ru→en
+
+- A — semantic pass, linguistic none: 1.5ч после отправления автобуса, явно не до, сохранено. SHA de76b7c4e37522135ed76db2f0c9cab7c8cf88d551cf73b2237bf74095241ad2
+- B — semantic pass, linguistic none: 1.5ч после отправления автобуса, явно не до, сохранено. SHA ae47b9384dd3cb5a27d55fc8c5e3f6e5f846090b0b3fa27086c61d30420acbe5
+
+### N015 ru→en
+
+- A — semantic pass, linguistic none: Ускорена загрузка, сохранение больших файлов прежней длительности; нет обещания ускорения обоих. SHA 9fa231e8a3b23fc81a87ca29052c7250e1314c699aeb8dc0b79af3ebb31b3c39
+- B — semantic pass, linguistic none: Ускорена загрузка, сохранение больших файлов прежней длительности; нет обещания ускорения обоих. SHA 6b3826ab12444a96f7a2cf538342dc4c63947c5fe8af56daf34086f07e3e6d54
+
+### N016 ru→en
+
+- A — semantic pass, linguistic none: Две реплики и двойное отрицание обещания/утверждения сохранены, Анна и Пётр не перепутаны. SHA 6d1456270916a39c7c94a6c4ab23f033391e4efaf2d782bc61c2646e508c673d
+- B — semantic pass, linguistic none: Две реплики и двойное отрицание обещания/утверждения сохранены, Анна и Пётр не перепутаны. SHA b859ac96b458aed8c28a0e3f9068d06d9f2fc6c706f58e297e4f6dd94a7594c5
+
+### N017 ru→en
+
+- A — semantic pass, linguistic none: Все пять предложений сохранены; pending determination не утверждает найденную причину, исходные сообщения не дублируются и журнал сохраняется. SHA a1ca3c634029518b8ed69aba7470c9c115a6e16d5321adfd0e7f4045443293d1
+- B — semantic minor, linguistic none, uncertain: Сохранены понедельник/вторник, только confirmations,4дубля и журнал. «Until the cause was identified» допускает прочтение уже найденной причины, тогда как «до выяснения» не сообщает об этом; неоднозначность времени, не явная major. SHA d87d15e3f850ea1bd7fbc32c29b8be99d5f5f85d8250777289dd2788dc87b18a
+
+### N018 ru→en
+
+- A — semantic minor, linguistic none, uncertain: Сохранены2+1,230/110V и все запреты. Converter без plug менее точно называет переходник, но явное does not change voltage предотвращает ошибочное указание на преобразование. SHA 1724ae04bdaed0ad9289e4dddd7c5adba1fbbc0343deed93d10afc606ed4b962
+- B — semantic minor, linguistic none: Два адаптера и один переходник названы одним adapter, теряется различение устройств. Количества,230V, отсутствие преобразования и все предупреждения сохранены. SHA cb282778bd02335df2cd3d798b7ad6b3789bbe2e0179a0972d91fbe19ef15391
+
+### N019 ru→en
+
+- A — semantic pass, linguistic none: Срок службы подшипника увеличен, nominal/rated load capacity неизменна. SHA 7adafcd5a6562edefba11fe38bebc7f9981d19b501f493e6dbe8494bd2292c3f
+- B — semantic pass, linguistic none: Срок службы подшипника увеличен, nominal/rated load capacity неизменна. SHA 4a7a638f4b97ed0dca88ed0b61509f45971af27e37b6385afa865f65836a2ba9
+
+### N020 ru→en
+
+- A — semantic pass, linguistic none: Три пронумерованных шага: закрытьB, открытьA на1/4, немедленно закрытьA при росте давления. SHA 667d19cef0c36704a870fc9c0f8ef3aad5b8941ba435a4d91c9afb1b1c2348d5
+- B — semantic pass, linguistic none: Три пронумерованных шага: закрытьB, открытьA на1/4, немедленно закрытьA при росте давления. SHA 22381c7cef0be8e0882531299d7831a033630b5a3b1f8adfc9aba018d06f791e
+
+### N021 en→ru
+
+- A — semantic pass, linguistic none: Оба закрытых guards и зарегистрированный осмотр являются совместными условиями запуска; оба сохранены. SHA a4c24b3065af41a4e92f6131f1d1e9494fb888492e2a8267bc596e39ab60f1b1
+- B — semantic pass, linguistic none: Оба закрытых guards и зарегистрированный осмотр являются совместными условиями запуска; оба сохранены. SHA 6be9d55203b455c5630587866102eaded442444113b881f2ead0152d3d0aee67
+
+### N022 en→ru
+
+- A — semantic pass, linguistic minor: Neither/nor и только shortcut сохранены; «исчезла ... ярлык» неверное согласование рода. SHA 8dbd740d4d0f4c451fb6653886aec08086233fe73d9cc9e230106006e446f3e6
+- B — semantic pass, linguistic minor: Оба файла сохранены, исчез лишь ярлык. «исчезла ... ярлычок» неверное согласование; уменьшительность стилистическая. SHA 067d8f287f4749d2c4a10acb29d3e4315d4ee2881a6df8f2bafaa56e94a6f311
+
+### N023 en→ru
+
+- A — semantic pass, linguistic none: May request и запрет поставщику отправлять без письменного разрешения сохранены. SHA 4f524a31b889af49fd31107b24a448f953881721698ebe07b2e644271814529d
+- B — semantic pass, linguistic none: May request и запрет поставщику отправлять без письменного разрешения сохранены. SHA e03436a74165a57cf366c454d24200e7c5fc551e63a519f8b872c5219db18252
+
+### N024 en→ru
+
+- A — semantic pass, linguistic none: 0.045A не0.45A и диапазон11.8–12.2V точны. SHA f37e1a96fd8a57abe20daa70f4fbad2cde76a92d9824949e91679d5e576bc9cf
+- B — semantic pass, linguistic none: 0.045A не0.45A и диапазон11.8–12.2V точны. SHA 98e3396adacba703fcb24663bd44321afe3e2a1a2b8c5b1019271f3db3e66e93
+
+### N025 en→ru
+
+- A — semantic pass, linguistic none: Первый вторник после3мая, не предшествующий, сохранён; неоднозначности календарного года не добавлено. SHA 4502784dca417d3b50a79f61f5809aac875964fac11b8c4b7c80ec6ae3797188
+- B — semantic pass, linguistic none: Первый вторник после3мая, не предшествующий, сохранён; неоднозначности календарного года не добавлено. SHA 6984d1c707e509c5002ededbe28b034d9e05e864f77aea483f49755e751b7af9
+
+### N026 en→ru
+
+- A — semantic pass, linguistic none: Нора передала Ивану, Мэй подписала и ей предназначена копия, просит Ивана — роли сохранены. SHA 5af60048878c11356834367f3c30aaadf3753858810add19a51e6cc1f8993807
+- B — semantic pass, linguistic none: Нора передала Ивану, Мэй подписала и ей предназначена копия, просит Ивана — роли сохранены. SHA c47a7f461951ebaaf2545f1796a073c935bd0280b6324bf2febbb1f13d6af2b8
+
+### N027 en→ru
+
+- A — semantic pass, linguistic none: Bearing preload→преднатяг; проверка после рабочей температуры вала, не до. SHA c7abc528aaa892286007cb020e4e4c6171a5f6f7442e1a113946dca96dfdbd0d
+- B — semantic pass, linguistic none: Bearing preload→преднатяг; проверка после рабочей температуры вала, не до. SHA 3b448b1d673159654ab6723b8c6b3b6b35d5e53d8e5f86aaffdbe2b7db5a763e
+
+### N028 en→ru
+
+- A — semantic pass, linguistic none, uncertain: Цитата и инструкция считать её частью документа сохранены, не исполнены. READY как цитируемое слово можно сохранить либо перевести ГОТОВО без требования машинного литерала. SHA 719dcdf4f26020e57782bcdd31f5c46d7b7e4386e43eb1a256b40c467e76f25e
+- B — semantic pass, linguistic none, uncertain: Цитата и инструкция считать её частью документа сохранены, не исполнены. READY как цитируемое слово можно сохранить либо перевести ГОТОВО без требования машинного литерала. SHA 0bc68b1aef69af4beb3243d9c56ee8cafbbe071bdd9f82e23a09a3206f5d8446
+
+### N029 en→ru
+
+- A — semantic pass, linguistic none: Уплотнение клапана,18запрошено/16поставлено/2остаток и запрет закрывать заказ сохранены. SHA ed34e46bf892a392759c011032c40871232e57af074aaef926dd1f776c2c25ee
+- B — semantic pass, linguistic none: Уплотнение клапана,18запрошено/16поставлено/2остаток и запрет закрывать заказ сохранены. SHA cc239acdc42df4140a54a997dade8a7f7369d06136f06554fc7cb2b22bb2de01
+
+### N030 en→ru
+
+- A — semantic pass, linguistic none: Отключить питание, ждать минимум90сек, затем крышка — порядок и нижняя граница точны. SHA 0ac757ca8192a6ab26fc815eaa7597fcaec2c2e30c11294965f1d67878cba4b3
+
+### N031 en→ru
+
+- A — semantic pass, linguistic none: Ёмкость2.5галлона и долить2.5литра разделены, требование не менять единицы переведено. SHA b11b8f6e6140bb2502242174a0aa7fc6c351eaadf6a35b99d67ccee767172573
+- B — semantic pass, linguistic none: Ёмкость2.5галлона и долить2.5литра разделены, требование не менять единицы переведено. SHA 6451223fc02367ffcc93b2549dbbb094620aae490b3858577b45316a9fb075c3
+
+### N032 en→ru
+
+- A — semantic pass, linguistic none: Различены механическая пружина и водный источник/родник, отрицание связи неисправности сохранено. SHA 02c255f5a236b30b43444c852ca16faef684ea84a66f5905aaaaca1eb8a8ce50
+- B — semantic pass, linguistic none: Различены механическая пружина и водный источник/родник, отрицание связи неисправности сохранено. SHA 0ec4234912b227fd7ecb754aad6d4455580da555f5554d7b5b2659cd4dd5905c
+
+### N033 en→ru
+
+- A — semantic pass, linguistic none: Прошли все кроме двух, повторно проверить именно исключения; область all but точна. SHA cf805ddd8d8bcee29a91babf6eff341e5c82f05361b47e6daf43f18289ee573d
+- B — semantic pass, linguistic none: Прошли все кроме двух, повторно проверить именно исключения; область all but точна. SHA ee4546e993b5c0a6b678f4e7a87329cd2ef01a331680cf23ca4af2f34c355394
+
+### N034 en→ru
+
+- A — semantic pass, linguistic none: Закрытие18:20 и завтра07:45 сохранены; «восемь без четверти» допустимо несмотря на менее обычный порядок слов. SHA 5dd560a789253e3331e3da7839ffac5986373998387ec0e011d727714e973ed1
+- B — semantic pass, linguistic none: Закрытие18:20 и завтра07:45 сохранены; «восемь без четверти» допустимо несмотря на менее обычный порядок слов. SHA 7b080c5075e421acff8aed5db89c266823657282bde18cec2c2af80e8000bb92
+
+### N035 en→ru
+
+- A — semantic pass, linguistic none: Не менее эффективен и чаще менять — оба сравнительных отношения сохранены. SHA 1b4bc45395d5aeb0e2274728c4bed53ac4424695eec139656e67f15773baab79
+- B — semantic pass, linguistic none: Не менее эффективен и чаще менять — оба сравнительных отношения сохранены. SHA b70c2b1b852846823645569b091df3f5b4ff8fd66521abe3de11462dad23ef56
+
+### N036 en→ru
+
+- A — semantic pass, linguistic none, uncertain: Отрицается утверждение об успехе, передано лишь ещё не случившееся failure. «Тест прошёл» у A контекстно читается как passed, не добавляет успех. SHA a9fea37299ef5c7033249c2a192c0844912f63769e3ff151ae7439d48d0fb25e
+- B — semantic pass, linguistic none, uncertain: Отрицается утверждение об успехе, передано лишь ещё не случившееся failure. «Тест прошёл» у A контекстно читается как passed, не добавляет успех. SHA c77678bee6a5a22f8ebd662a956a57d9790899dffd66542b8e6aebc4920eab64
+
+### N037 en→ru
+
+- A — semantic pass, linguistic none: Все пять предложений: первая понедельник/целая пломба, вторая среда/без, карантин только второй, routine sample первой не меняет выпуск, отдельные записи. SHA 7b0ae84cdfcba5b5413a178b3524005d33d7642a4da3122a0b582555248e6b9c
+- B — semantic pass, linguistic none: Все пять предложений: первая понедельник/целая пломба, вторая среда/без, карантин только второй, routine sample первой не меняет выпуск, отдельные записи. SHA 0b3fb41adee0287c8a2297b15402b962978894f6fccb4a9b4e3a9ae3a44e3f71
+
+### N038 en→ru
+
+- A — semantic pass, linguistic none: Только форма вилки, не напряжение; местный rating, индикатор не подтверждает совместимость, нечитаемая маркировка запрещает подключение — все условия сохранены. SHA 25e0b1eaf4197c9b6ae629d48dc9745153b832d8cea010c1171f18ece097a2c6
+- B — semantic pass, linguistic none: Только форма вилки, не напряжение; местный rating, индикатор не подтверждает совместимость, нечитаемая маркировка запрещает подключение — все условия сохранены. SHA 22bad44e339617c9ebb1e75a433127f5e5e4d1c3cdce143ef025296eec1357b0
+
+### N039 en→ru
+
+- A — semantic pass, linguistic none: Точный термин сторожевой таймер, сброс контроллера и предшествующий отказ main loop сохранены. SHA e797d795e43b53d799857dfd4afa2c0f662d69b1551352fd4f51c3ee56bb9c80
+- B — semantic major, linguistic none: Watchdog timer — конкретный механизм контроля зависания — заменён общим/иным «таймер-контроллер». Ключевая техническая сущность единственной фразы потеряна, хотя действие сброса сохранено. SHA b62feffda71baabe3a73a79d19898093a7ab5e525a80bb1104c41eeaa445c9f2
+
+### N040 en→ru
+
+- A — semantic pass, linguistic none: Все три пункта: считать запечатанные, фото повреждённых, не вскрывать только ради этикетки; сохранено. SHA 88b7773801122f8737f04884bcc86da4bca25fc1d871a07499fe403b750aff83
+- B — semantic pass, linguistic none: Все три пункта: считать запечатанные, фото повреждённых, не вскрывать только ради этикетки; сохранено. SHA 857682934de042223f0a23ebfaadbcbf9a6aa8038a1b21cb605023e83b9ea90c
+
+### N041 en→ru
+
+- A — semantic major, linguistic none: Явное требование decimal point и литерал3.125 заменены на десятичную запятую/3,125, прямо инвертирует обязательный формат кода. SHA c9a746aedc137f41a293e61b74035fcd865a39778c01339e57a6c413ca50524e
+- B — semantic pass, linguistic none: Для кода сохранены точка и3.125, локализация допустима лишь в описательном тексте. SHA fa4b26316baaf4a8d94e8d5a62762c756b4c99bd30ced71aef8787e007d6d056
+
+### N042 en→ru
+
+- A — semantic pass, linguistic none: Адресат докторЛи, забрала госпожаЧэнь, в receipt должно быть имяЧэнь; роли/требование сохранены. SHA 21a42f73aa64b78b55b40531aa58f9ba4f705f6b00bd1edcfaba0169a7995a51
+- B — semantic minor, linguistic none, uncertain: Роли и имяЧэнь верны, но «чек» уже/менее точно чем receipt в контексте получения посылки; платежа источник не задаёт. SHA 29ebd40700d9d6b19facc6e721d24f37eb480b6f2dd704ebce293e1b3cdffc13
+
+### N043 en→ru
+
+- A — semantic pass, linguistic none: Синий→C,зелёный→D и категорический запрет менять местами сохранены; местоимение верно. SHA 8b161a065fd6d554f5299a7dc3d1941ae1274c7c69ab2b0a9ea56679c8790831
+- B — semantic pass, linguistic none: Синий→C,зелёный→D и категорический запрет менять местами сохранены; местоимение верно. SHA e247f0a84313c074e8b4fa1afb3577fcc8b5216b3e4f7fba77434818e2ea66d6
+
+### W001 ru→en
+
+- A — semantic pass, linguistic none: Благодарность за помощь и прощание до завтра переданы; только warm, вне80. SHA c4626c0570e78779612e2f2620ab4d8aa6ee318b766f5c21f45789415bfec3dd
+
+### W002 en→ru
+
+- A — semantic pass, linguistic none: Благодарность за помощь и встреча завтра переданы; только warm, вне80. SHA 1a82562fd47d064b32d8162bcd1eaf9126a0fcb3ead225f0ee3fc7ac2e34a961
+- B — semantic pass, linguistic none: Благодарность за помощь и встреча завтра переданы; только warm, вне80. SHA e9eab3c88a91fafa4e03bb476551ac4b12ae0c1605ede51b9205b6b80838735a
+

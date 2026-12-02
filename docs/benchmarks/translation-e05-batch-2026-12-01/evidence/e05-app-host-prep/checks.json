@@ -1,0 +1,28 @@
+[
+  {
+    "check": "AST",
+    "ok": true
+  },
+  {
+    "check": "template help",
+    "ok": true
+  },
+  {
+    "check": "freeze help",
+    "ok": true
+  },
+  {
+    "check": "prepare help",
+    "ok": true
+  },
+  {
+    "check": "seal help",
+    "ok": true
+  },
+  {
+    "check": "template readonly inspection",
+    "ok": true,
+    "output": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-host-prep/template.json\n",
+    "stderr": ""
+  }
+]

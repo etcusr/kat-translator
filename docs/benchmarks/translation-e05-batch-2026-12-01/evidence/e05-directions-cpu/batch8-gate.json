@@ -1,0 +1,10 @@
+{
+  "eligible": false,
+  "requested": true,
+  "reason": "batch4 did not satisfy every predeclared throughput/drift/output criterion",
+  "derived_corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/batch8-derived-corpus.json",
+    "bytes": 6054,
+    "sha256": "10787b0698bdabf48d9391c99c3e596f3c50a10bfda0b7a83ae81099bf861b1b"
+  }
+}

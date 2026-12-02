@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "measured_rows": 28,
+  "control_drift": 0.02442771418410583,
+  "control_begin_sum_seconds": 3.9548232910456136,
+  "control_end_sum_seconds": 4.051430584047921,
+  "drift_threshold": 0.05,
+  "gate_share": 0.1,
+  "thermal_valid": true,
+  "all_measured_runs_observed_mtp": true,
+  "all_measured_prefix_boundaries_primed": true,
+  "invalid_priming_boundaries": [],
+  "full_input_ids_match_frozen_specs": true,
+  "paired_raw_and_output_token_checks": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "pair": 1,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-en-ru-short",
+      "pair": 2,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-en-ru-short",
+      "pair": 3,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "pair": 1,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "pair": 2,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "pair": 3,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "pair": 1,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "pair": 2,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "pair": 3,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "pair": 1,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "pair": 2,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "pair": 3,
+      "equal": true,
+      "full_input_ids_equal": true,
+      "raw_bytes_equal": true,
+      "output_token_ids_equal": true,
+      "emitted_token_ids_equal": true,
+      "reference": "paired instrumented full control; unmodified worker anchor exposes final stripped text only",
+      "difference": null
+    }
+  ],
+  "control_output_changes": [],
+  "stable_control": true,
+  "per_case": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "prefix_tokens": 21,
+      "glossary": false,
+      "full_total_median_seconds": 0.6252474579960108,
+      "prefix_step_median_seconds": 0.12141366605646908,
+      "prefix_prompt_counter_median_seconds": 0.12120504199992865,
+      "prefix_component_share_estimate": 0.19418498148815141,
+      "paired_component_shares": [
+        0.20487555316823577,
+        0.19282197421909333,
+        0.19215745141687068
+      ],
+      "prompt_counter_share_estimate": 0.1938513151071491,
+      "segmented_total_median_seconds": 0.6427870839834213,
+      "shipping_anchor_total_seconds": 0.6805716670351103,
+      "begin_end_drift": -0.005351846911716862
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "prefix_tokens": 21,
+      "glossary": false,
+      "full_total_median_seconds": 1.2815038750413805,
+      "prefix_step_median_seconds": 0.12547845800872892,
+      "prefix_prompt_counter_median_seconds": 0.1250816669780761,
+      "prefix_component_share_estimate": 0.09791500474758778,
+      "paired_component_shares": [
+        0.09988999905191352,
+        0.09782422632541929,
+        0.09812752121089627
+      ],
+      "prompt_counter_share_estimate": 0.09760537553898316,
+      "segmented_total_median_seconds": 1.3171228329883888,
+      "shipping_anchor_total_seconds": 1.2171817499911413,
+      "begin_end_drift": 0.04289512758771208
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "prefix_tokens": 21,
+      "glossary": false,
+      "full_total_median_seconds": 1.2030799579806626,
+      "prefix_step_median_seconds": 0.1257239580154419,
+      "prefix_prompt_counter_median_seconds": 0.12531345803290606,
+      "prefix_component_share_estimate": 0.10450174752014503,
+      "paired_component_shares": [
+        0.1044783479805386,
+        0.11477074844896577,
+        0.10450174752014503
+      ],
+      "prompt_counter_share_estimate": 0.1041605399555,
+      "segmented_total_median_seconds": 1.23479854199104,
+      "shipping_anchor_total_seconds": 1.172898666933179,
+      "begin_end_drift": 0.017645056986165475
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "prefix_tokens": 48,
+      "glossary": true,
+      "full_total_median_seconds": 0.8890580420847982,
+      "prefix_step_median_seconds": 0.21511441702023149,
+      "prefix_prompt_counter_median_seconds": 0.21482808305881917,
+      "prefix_component_share_estimate": 0.24195767524446274,
+      "paired_component_shares": [
+        0.23845678017767222,
+        0.24195767524446274,
+        0.28854522165861246
+      ],
+      "prompt_counter_share_estimate": 0.24163561082587778,
+      "segmented_total_median_seconds": 1.0146844169357792,
+      "shipping_anchor_total_seconds": 0.8448280839947984,
+      "begin_end_drift": 0.028335162429049987
+    }
+  ],
+  "conditional_gate_by_case": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "status": "defer_cache_for_this_fixture_prefix_budget_below_threshold",
+      "all_three_shares_below_threshold": true,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "status": "prefix_profile_justifies_further_investigation_not_cache_acceptance",
+      "all_three_shares_below_threshold": false,
+      "semantics_review_required": false
+    }
+  ],
+  "changed_outputs_requiring_independent_semantic_review": [],
+  "exact_speedup_claim_permitted": false,
+  "interpretation": [
+    "Prefix-only prefill counter and fenced first-step wall are distinct from first-token latency.",
+    "The fenced wall includes admission/cache bookkeeping and synchronization: a conservative component-budget estimate.",
+    "Segmentation can alter kernels and numerical output. The estimate is not a formal upper bound.",
+    "No reusable cache was implemented, restored or tested; cloning and complete recurrent/MTP state costs are unmeasured.",
+    "Fixture decisions do not generalize to arbitrarily longer or more frequently reused glossaries.",
+    "Any changed output requires independent semantic review; a byte difference is neither automatic acceptance nor rejection.",
+    "This gate is not app/device acceptance, p95 characterization or a cache speedup measurement."
+  ]
+}

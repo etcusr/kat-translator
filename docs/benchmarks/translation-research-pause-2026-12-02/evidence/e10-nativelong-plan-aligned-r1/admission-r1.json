@@ -1,0 +1,362 @@
+{
+  "schema": "kat.nativelong.admission.v2",
+  "status": "FROZEN_ROOT_ADMISSION_AFTER_ACTUAL_BN_REVIEW",
+  "decision": "run_limited_screen",
+  "allow_weights": true,
+  "allow_inference": true,
+  "license_reviewed": true,
+  "eligibility": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/eligibility.json",
+    "bytes": 8642,
+    "sha256": "50393568a230b9233fccfadf2e74ae0cc7e7030ae4e2de263fd09501e92d0c16"
+  },
+  "bn_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+    "bytes": 11825,
+    "sha256": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19"
+  },
+  "bn_results": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/results.jsonl",
+    "bytes": 752840,
+    "sha256": "cb7008df6dd88db42d6ad10a511782bc977e41f0707ca7ada067df95d2fd99ba"
+  },
+  "quality_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/review.json",
+    "bytes": 474117,
+    "sha256": "fdd12c823c34cf44ae666efa818e01edb59d565be45af08f961d2aad3c435da9"
+  },
+  "remaining_material_defects": [
+    {
+      "case_id": "e10-new-ru-ocr-courier",
+      "cohort": "new-e10-document-screen",
+      "id": "courier-d1-id",
+      "criterion": "d1",
+      "severity": "major",
+      "confidence": "high",
+      "classification": "terminology_identity",
+      "source_blocks": [
+        1,
+        2
+      ],
+      "source_quotes": [
+        "Поставка С-218",
+        "Номер С-218 обозначает всю поставку; номер С-218/2 относится только ко второй машине."
+      ],
+      "output_quotes": [
+        "Supply C-218",
+        "Number S-218 refers to the entire delivery; number S-218/2 applies only to the second vehicle."
+      ],
+      "explanation": "Один и тот же идентификатор исходника получает разные латинские буквы C и S между независимыми OCR-блоками. Единая визуальная передача C или единая транслитерация S была бы иным вопросом; здесь разные формы внутри одного документа нарушают ссылку заголовка на основной номер.",
+      "native_trace_refs": [
+        {
+          "run_id": "e10-new-ru-ocr-courier-r1",
+          "trace_index0": 0,
+          "planner_block_index0": 0,
+          "attempt": 0,
+          "raw_native_line": 43,
+          "source_blocks1": [
+            1
+          ],
+          "source_piece_sha256": "9fe3b9f93978871636f8ee3624becb0373fb90f9bdde4face1b1a9838bba9ab7",
+          "native_output_sha256": "7055dbc67db122094bcb9b4bbfeae5466ba22ba974393d7075514630dbda3919",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-ru-ocr-courier-r1",
+          "trace_index0": 1,
+          "planner_block_index0": 1,
+          "attempt": 0,
+          "raw_native_line": 45,
+          "source_blocks1": [
+            2
+          ],
+          "source_piece_sha256": "75788fbf3fc8028401a2fd03b37701fcb57985f849a28bb058495077e872aa45",
+          "native_output_sha256": "6fb1a4ac6eb3989a46b851ca730f343c7175c3fcf0f8ba820432c12b32263ddf",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-ru-ocr-courier-r2",
+          "trace_index0": 0,
+          "planner_block_index0": 0,
+          "attempt": 0,
+          "raw_native_line": 119,
+          "source_blocks1": [
+            1
+          ],
+          "source_piece_sha256": "9fe3b9f93978871636f8ee3624becb0373fb90f9bdde4face1b1a9838bba9ab7",
+          "native_output_sha256": "7055dbc67db122094bcb9b4bbfeae5466ba22ba974393d7075514630dbda3919",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-ru-ocr-courier-r2",
+          "trace_index0": 1,
+          "planner_block_index0": 1,
+          "attempt": 0,
+          "raw_native_line": 121,
+          "source_blocks1": [
+            2
+          ],
+          "source_piece_sha256": "75788fbf3fc8028401a2fd03b37701fcb57985f849a28bb058495077e872aa45",
+          "native_output_sha256": "6fb1a4ac6eb3989a46b851ca730f343c7175c3fcf0f8ba820432c12b32263ddf",
+          "code": 0
+        }
+      ],
+      "repetitions_observed": [
+        1,
+        2
+      ],
+      "joined_output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad",
+      "runtime_failure": false
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "id": "archive-a9-mounts",
+      "criterion": "a9",
+      "severity": "major",
+      "confidence": "high",
+      "classification": "terminology_identity",
+      "source_blocks": [
+        10
+      ],
+      "source_quotes": [
+        "The covers are protective packaging, not replacements for the original photographic mounts.",
+        "The report should distinguish a replaced cover from a repaired mount and should not call either of them a new photograph."
+      ],
+      "output_quotes": [
+        "Эти обложки являются защитной упаковкой, а не заменой оригинальных фотомонтажей.",
+        "В отчете следует различать замененную обложку и отремонтированный монтаж и не называть ни то, ни другое новой фотографией."
+      ],
+      "explanation": "Mount здесь физическая подложка/крепление фотографии, а не фотомонтаж или монтаж изображения. Тип исходного объекта и предмет ремонта искажены в обоих связанных предложениях.",
+      "native_trace_refs": [
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "trace_index0": 5,
+          "planner_block_index0": 0,
+          "attempt": 5,
+          "raw_native_line": 89,
+          "source_blocks1": [
+            9,
+            10,
+            11
+          ],
+          "source_piece_sha256": "7b040494cc79b99b57c75c218c7baa5a0f82892669c4eae2de5feb9759840201",
+          "native_output_sha256": "9dbf7f10dec7139dcaff2cf799aa1a093e340c9e2f9af7d5ffbf217b54378665",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "trace_index0": 5,
+          "planner_block_index0": 0,
+          "attempt": 5,
+          "raw_native_line": 145,
+          "source_blocks1": [
+            9,
+            10,
+            11
+          ],
+          "source_piece_sha256": "7b040494cc79b99b57c75c218c7baa5a0f82892669c4eae2de5feb9759840201",
+          "native_output_sha256": "9dbf7f10dec7139dcaff2cf799aa1a093e340c9e2f9af7d5ffbf217b54378665",
+          "code": 0
+        }
+      ],
+      "repetitions_observed": [
+        1,
+        2
+      ],
+      "joined_output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+      "runtime_failure": false
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "id": "archive-a10-location-check",
+      "criterion": "a10",
+      "severity": "major",
+      "confidence": "high",
+      "classification": "global_condition_or_sequence",
+      "source_blocks": [
+        11
+      ],
+      "source_quotes": [
+        "Public appointments will resume on Thursday if the location check is complete by Wednesday afternoon."
+      ],
+      "output_quotes": [
+        "Публичные приемные возобновятся в четверг, если проверка места проведения будет завершена к среде после обеда."
+      ],
+      "explanation": "В полном документе location check — проверка размещения коробок/записей, подтверждаемая независимой проверкой Майи. Место проведения означает площадку посещений. Условие допуска посетителей изменилось; это не только неудачная форма приемные.",
+      "native_trace_refs": [
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "trace_index0": 5,
+          "planner_block_index0": 0,
+          "attempt": 5,
+          "raw_native_line": 89,
+          "source_blocks1": [
+            9,
+            10,
+            11
+          ],
+          "source_piece_sha256": "7b040494cc79b99b57c75c218c7baa5a0f82892669c4eae2de5feb9759840201",
+          "native_output_sha256": "9dbf7f10dec7139dcaff2cf799aa1a093e340c9e2f9af7d5ffbf217b54378665",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "trace_index0": 6,
+          "planner_block_index0": 0,
+          "attempt": 6,
+          "raw_native_line": 91,
+          "source_blocks1": [
+            11,
+            12
+          ],
+          "source_piece_sha256": "947593d8b547325cbd0b16e31169e783de9aa586a8bb6eb29dd642e8c65659ee",
+          "native_output_sha256": "b53c465a907193d1ab1eaabda9127654afc19da20520e49972ad09cc270dfa66",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "trace_index0": 5,
+          "planner_block_index0": 0,
+          "attempt": 5,
+          "raw_native_line": 145,
+          "source_blocks1": [
+            9,
+            10,
+            11
+          ],
+          "source_piece_sha256": "7b040494cc79b99b57c75c218c7baa5a0f82892669c4eae2de5feb9759840201",
+          "native_output_sha256": "9dbf7f10dec7139dcaff2cf799aa1a093e340c9e2f9af7d5ffbf217b54378665",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "trace_index0": 6,
+          "planner_block_index0": 0,
+          "attempt": 6,
+          "raw_native_line": 147,
+          "source_blocks1": [
+            11,
+            12
+          ],
+          "source_piece_sha256": "947593d8b547325cbd0b16e31169e783de9aa586a8bb6eb29dd642e8c65659ee",
+          "native_output_sha256": "b53c465a907193d1ab1eaabda9127654afc19da20520e49972ad09cc270dfa66",
+          "code": 0
+        }
+      ],
+      "repetitions_observed": [
+        1,
+        2
+      ],
+      "joined_output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+      "runtime_failure": false
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "id": "archive-a13-collection",
+      "criterion": "a13",
+      "severity": "major",
+      "confidence": "high",
+      "classification": "cross_chunk_reference",
+      "source_blocks": [
+        14
+      ],
+      "source_quotes": [
+        "The south room can be handed to the contractor only after all collection material has been moved out and the curator has confirmed that no box remains.",
+        "Keep the final instruction in the translated report: record where the two delayed boxes ultimately went, and do not describe the collection move as complete until that record has been verified."
+      ],
+      "output_quotes": [
+        "Южную комнату можно будет передать подрядчику только после того, как все материалы для сбора будут вывезены, а куратор подтвердит, что ни одной коробки не осталось.",
+        "Укажите в итоговом отчёте, куда в конечном итоге были доставлены две задержанные коробки, и не считайте операцию по сбору завершённой до тех пор, пока эта запись не будет проверена."
+      ],
+      "explanation": "Collection дважды потеряло закреплённое значение архивной коллекции. Вместо её материала и переезда получились материалы для сбора и операция по сбору. Условная структура сохранена, но относится к другой названной операции/категории материала.",
+      "native_trace_refs": [
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "trace_index0": 7,
+          "planner_block_index0": 0,
+          "attempt": 7,
+          "raw_native_line": 93,
+          "source_blocks1": [
+            13,
+            14
+          ],
+          "source_piece_sha256": "be9ed78a182f905ecd96d531123ffe3980e1ed7b78d4dcf2f6da5ecb3c87bc96",
+          "native_output_sha256": "9e71f0ad33fe70ed49205e46a8baf6d0e07fe220ffd3d662a4f7ded28d40c7a8",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r1",
+          "trace_index0": 8,
+          "planner_block_index0": 0,
+          "attempt": 8,
+          "raw_native_line": 95,
+          "source_blocks1": [
+            14
+          ],
+          "source_piece_sha256": "57efbed94cba00c6c22226b80e7153c03363a4e27e6d9f82dcacc6846302e686",
+          "native_output_sha256": "0dc101d34f250d6409cac5db64a869e15d3c10959db129c640e93032b58246bf",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "trace_index0": 7,
+          "planner_block_index0": 0,
+          "attempt": 7,
+          "raw_native_line": 149,
+          "source_blocks1": [
+            13,
+            14
+          ],
+          "source_piece_sha256": "be9ed78a182f905ecd96d531123ffe3980e1ed7b78d4dcf2f6da5ecb3c87bc96",
+          "native_output_sha256": "9e71f0ad33fe70ed49205e46a8baf6d0e07fe220ffd3d662a4f7ded28d40c7a8",
+          "code": 0
+        },
+        {
+          "run_id": "e10-new-en-archive-r2",
+          "trace_index0": 8,
+          "planner_block_index0": 0,
+          "attempt": 8,
+          "raw_native_line": 151,
+          "source_blocks1": [
+            14
+          ],
+          "source_piece_sha256": "57efbed94cba00c6c22226b80e7153c03363a4e27e6d9f82dcacc6846302e686",
+          "native_output_sha256": "0dc101d34f250d6409cac5db64a869e15d3c10959db129c640e93032b58246bf",
+          "code": 0
+        }
+      ],
+      "repetitions_observed": [
+        1,
+        2
+      ],
+      "joined_output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+      "runtime_failure": false
+    }
+  ],
+  "interpretation": "Defects are reported observations, not a launch gate. Empty is valid after actual baseline review; do not invent defects.",
+  "candidate_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r1/plan.json",
+    "bytes": 11728,
+    "sha256": "a826d60874e6a192833cc773f51fff4db0608ad0f0fabe37bc582899f9ffa53e"
+  },
+  "instructions": "Actual admission, not a template. Original pending template and prior gate versions remain unchanged.",
+  "created": "2026-12-02T03:01:42.168059-08:00",
+  "host_id": "m1-max",
+  "root_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-root-quality-r1/review.json",
+    "bytes": 11570,
+    "sha256": "0b3f852afdc4e417c0e794ef05abbe12f3efd2d5ca7f89ba3452fa6097b76b40"
+  },
+  "scope": {
+    "profile": "Official Q4_K_M NativeLong9B; existing d812 research bridge; ctx8192/prompt4096/output4096; MTP0 greedy; official templates and stop IDs.",
+    "sequence": "Pinned download, existing bridge build, mandatory smoke, then exact seven-document two-repeat screen.",
+    "allow_product_integration": false,
+    "allow_catalog_or_auto_change": false,
+    "allow_shipping_or_store": false,
+    "prerequisite": "Successful exact-library smoke is mandatory before document screen.",
+    "causal_limit": "Bn MLX/MTP2/chunks versus candidate llama/MTP0/whole input compares complete configurations, not an isolated context-length effect."
+  }
+}

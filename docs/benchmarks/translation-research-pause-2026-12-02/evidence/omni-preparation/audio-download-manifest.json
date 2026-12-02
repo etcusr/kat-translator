@@ -1,0 +1,268 @@
+{
+  "schema": "kat.omni.audio-download.v1",
+  "host_id": "m1-max",
+  "repo_id": "IndexTeam/Index-Translate-omni-2B",
+  "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+  "scope": "exact official audio-only package; original metadata retained; visual weights omitted",
+  "files": [
+    {
+      "path": "NATIVE_INFERENCE.md",
+      "bytes": 2845,
+      "sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748",
+      "git_blob": "481bc2cdd920e975b521131d617fcf5a64fcbb69",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/NATIVE_INFERENCE.md"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3498,
+      "sha256": "2ad00ffc4cc222bed0c6355e92e39138e7b667a2bc6ee4c471243f3af9be27a3",
+      "git_blob": "562aa978bb70bf9e41eaa08b12f690a6ba308376",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/README.md"
+    },
+    {
+      "path": "assets/2B/image_processor/config.json",
+      "bytes": 2910,
+      "sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71",
+      "git_blob": "8ece75b2c50d0e81000a250c973e421297864115",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/image_processor/config.json"
+    },
+    {
+      "path": "assets/2B/image_processor/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f",
+      "git_blob": "cb2c8db5920c1c44e9854f3927eeb37d61a8ee63",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/image_processor/generation_config.json"
+    },
+    {
+      "path": "assets/2B/image_processor/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "git_blob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/image_processor/preprocessor_config.json"
+    },
+    {
+      "path": "assets/2B/image_processor/tokenizer_config.json",
+      "bytes": 16712,
+      "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+      "git_blob": "34e1f7a59c40a7a4197ce3dbb242b94dc5bef1dd",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/image_processor/tokenizer_config.json"
+    },
+    {
+      "path": "assets/2B/native-omni-config.json",
+      "bytes": 13671,
+      "sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d",
+      "git_blob": "18c714a7fa2d8881e8e1441ec3759b6338c9c5ea",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/native-omni-config.json"
+    },
+    {
+      "path": "assets/2B/runtime-config.json",
+      "bytes": 338,
+      "sha256": "a2c5ebc22bc333e89292b546a7d9c5f59f20544d71e4adc3ee8337e898f7215f",
+      "git_blob": "e81b45b66f6ced2be271ee5951395888147669e8",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/assets/2B/runtime-config.json"
+    },
+    {
+      "path": "config.json",
+      "bytes": 13671,
+      "sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d",
+      "git_blob": "18c714a7fa2d8881e8e1441ec3759b6338c9c5ea",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/config.json"
+    },
+    {
+      "path": "index_omni/__init__.py",
+      "bytes": 73,
+      "sha256": "62a29fc4cd34e25e447eb1e5b83a51e7cae8f4be9bb40ce6643283d47e885f11",
+      "git_blob": "74b93d75b8acd207f2ec564d0bed793fed754a8e",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/__init__.py"
+    },
+    {
+      "path": "index_omni/audio_encoding_2b35b.py",
+      "bytes": 2232,
+      "sha256": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e",
+      "git_blob": "eec4aad7550b37c9004886a112e713d59ca0866e",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/audio_encoding_2b35b.py"
+    },
+    {
+      "path": "index_omni/audio_encoding_9b.py",
+      "bytes": 1775,
+      "sha256": "8e780b01edf7fa2c2a57540d585630a63ca2470351b829a487782251287cbcac",
+      "git_blob": "2baa971c1cd303877fee51f2862b6ccc365c979b",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/audio_encoding_9b.py"
+    },
+    {
+      "path": "index_omni/audio_frontends.py",
+      "bytes": 2062,
+      "sha256": "697e8609167f2c6abb82ed7a7cba24903a43576d44c604b495d9bdc7f44f8e73",
+      "git_blob": "609f7db2ff0bef39d00f99ddbf4908ddf219201f",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/audio_frontends.py"
+    },
+    {
+      "path": "index_omni/audio_generation.py",
+      "bytes": 1743,
+      "sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2",
+      "git_blob": "0ce9ea9262fb78681e892130144c04c9a8f8e3de",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/audio_generation.py"
+    },
+    {
+      "path": "index_omni/audio_input_rows.py",
+      "bytes": 2701,
+      "sha256": "e4eabf2049a22c1f1357a04b8aa8a8417e251295a99f99e2a9efa984016a699b",
+      "git_blob": "01404f2042f96ff2407d2378c765ff853007458d",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/audio_input_rows.py"
+    },
+    {
+      "path": "index_omni/image_view_2b.py",
+      "bytes": 1097,
+      "sha256": "e98b90937bc2029b8eb4e9d877c86c7ba8a6ae650103171e20a65521855bc624",
+      "git_blob": "a68e3577b8517ca3be3795850f2af33aa5283d56",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/image_view_2b.py"
+    },
+    {
+      "path": "index_omni/image_view_large.py",
+      "bytes": 1160,
+      "sha256": "af926466024d8c61d5516831bacb5000ad33a0ebf5e19df28918b659be662c0c",
+      "git_blob": "50e6adfc388892902f306947299b30cf021d4c38",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/image_view_large.py"
+    },
+    {
+      "path": "index_omni/independent3_inference.py",
+      "bytes": 5570,
+      "sha256": "7faeb277b68150ca64f35408414a82eb5e4f7b11f03471867da7e16b8ee9e1e9",
+      "git_blob": "5ad7e953ee6d4597b1d0fc6b388b74a60ad410ba",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/independent3_inference.py"
+    },
+    {
+      "path": "index_omni/language_serialization.py",
+      "bytes": 1133,
+      "sha256": "adbad2bbcae59859b33ca4d52b648b31f161045cc7d8e3d4933aa35361bb9811",
+      "git_blob": "d09eda7460bb1c1cd447705ba8128dba7cb1836c",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/language_serialization.py"
+    },
+    {
+      "path": "index_omni/loader.py",
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb",
+      "git_blob": "f08c1bb39c2e00c49588c01600e50da724b7f67e",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/loader.py"
+    },
+    {
+      "path": "index_omni/processor_prompt_adapter.py",
+      "bytes": 2479,
+      "sha256": "cdf3ae84ad6df41b6a7af5199346be44b07c7ad01611489850588a5c1a4b14bc",
+      "git_blob": "be47b186f11f01a2719e866e81778edad5c7b7d1",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/processor_prompt_adapter.py"
+    },
+    {
+      "path": "index_omni/zh_conditional_guard.py",
+      "bytes": 2745,
+      "sha256": "28afcb571664959631d52c61d48f7066e98c8d20544bd3d44df51265197270eb",
+      "git_blob": "8ddcd383de8a30b36005e6945c7e493f73450a7f",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni/zh_conditional_guard.py"
+    },
+    {
+      "path": "inference.py",
+      "bytes": 1843,
+      "sha256": "4144e5497207601fc515f5b5f05bb8a88bcf252e184ea723f08fd1f39bbe8808",
+      "git_blob": "b6a6c28d1708f2c83fe8c2afdcf03d81e66ddfb6",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/inference.py"
+    },
+    {
+      "path": "language/config.json",
+      "bytes": 2910,
+      "sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71",
+      "git_blob": "8ece75b2c50d0e81000a250c973e421297864115",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/config.json"
+    },
+    {
+      "path": "language/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f",
+      "git_blob": "cb2c8db5920c1c44e9854f3927eeb37d61a8ee63",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/generation_config.json"
+    },
+    {
+      "path": "language/merges.txt",
+      "bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "git_blob": "a494e019ca1502219fd0128658b979e5f05ae8e8",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/merges.txt"
+    },
+    {
+      "path": "language/model.safetensors",
+      "bytes": 4780810864,
+      "sha256": "be79b148b97c00990a973eaa536671c002958e642070e4abb3f137e75666c474",
+      "git_blob": "90fb00de0793219b67276ac75f7ed0043351bac9",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/model.safetensors"
+    },
+    {
+      "path": "language/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "git_blob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/preprocessor_config.json"
+    },
+    {
+      "path": "language/tokenizer.json",
+      "bytes": 12807196,
+      "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+      "git_blob": "468a6a46bcda7cfedbbda773b0176b8284724e6f",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/tokenizer.json"
+    },
+    {
+      "path": "language/tokenizer_config.json",
+      "bytes": 16712,
+      "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+      "git_blob": "34e1f7a59c40a7a4197ce3dbb242b94dc5bef1dd",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/tokenizer_config.json"
+    },
+    {
+      "path": "language/video_preprocessor_config.json",
+      "bytes": 386,
+      "sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085",
+      "git_blob": "37900b3ff9295e1aa7e211378466356b52e64e55",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/video_preprocessor_config.json"
+    },
+    {
+      "path": "language/vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "git_blob": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/language/vocab.json"
+    },
+    {
+      "path": "modules/audio529.safetensors",
+      "bytes": 1312692284,
+      "sha256": "1241e5e8710579ad79a3a4cef3a627fe4993ed5f4fffe01a99f9fbe0be6e9d05",
+      "git_blob": "410cf490e6177bdf30f75c9baf98304d9d2dcc65",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/modules/audio529.safetensors"
+    },
+    {
+      "path": "raw-weights-manifest.original.json",
+      "bytes": 2264,
+      "sha256": "f2839464b528d7385b1b3fa002ae8e15c130096f8b52dc7482f7570b5ff9a512",
+      "git_blob": "98dd4f19d189aae5571085c9851b6c7ab05c635d",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/raw-weights-manifest.original.json"
+    },
+    {
+      "path": "release.json",
+      "bytes": 452,
+      "sha256": "874d61cc156798d51ae4c2a906c51d3910cc178e353850c701b8e647bd02ce39",
+      "git_blob": "23dbd61117b91b85918cf84b9f39c70a76062b6e",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/release.json"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 79,
+      "sha256": "6c2f43f6ea171931e999c9e2dfa6c75c807745192d7f86c312df5bf9e6181990",
+      "git_blob": "ae43f6e19507ef9413f9b8e90d8e37e0c919d30e",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/requirements.txt"
+    },
+    {
+      "path": "weights-manifest.json",
+      "bytes": 6370,
+      "sha256": "b701a22b1879933a876cca4500217ca76ae547a3df62bcaa6bb4b7206471d141",
+      "git_blob": "8276d20adfb08f37721bfe49f97240a36d7b5154",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-2B/resolve/00303f1ec75bc736f81e3be0561e151ff0c4ec72/weights-manifest.json"
+    }
+  ]
+}

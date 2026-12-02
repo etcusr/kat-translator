@@ -1,0 +1,40 @@
+{
+  "scope": "Non-blinded semantic review of four new synthetic profile inputs; author also repaired the helper. No general quality claim.",
+  "status": "NO_MATERIAL_ERROR_OBSERVED_IN_THESE_FOUR",
+  "sources": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e08-review/profile-independent.json",
+      "sha256": "028d79f92e5c9abc75f0d3857d70d5116477712ad35552f48e8f3d7d168f6fc1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "source": "Please keep the blue folder. Do not send it with the parcel.",
+      "full_output": "Пожалуйста, оставьте синюю папку. Не отправляйте её вместе с посылкой.",
+      "assessment_ru": "Сохранены просьба оставить синюю папку и запрет отправлять её вместе с посылкой. Существенной ошибки не обнаружено.",
+      "all_nine_instrumented_signatures_equal": true
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "source": "The technician checked the valve at 09:35. If the pressure falls below 2.5 bar, stop the pump and record the time. Do not restart it until the supervisor confirms that both sensors are working.",
+      "full_output": "Техник проверил клапан в 09:35. Если давление упадёт ниже 2,5 бар, остановите насос и зафиксируйте время. Не запускайте его снова, пока руководитель не подтвердит, что оба датчика работают.",
+      "assessment_ru": "Сохранены 09:35, условие падения давления ниже 2,5 bar, остановка насоса, запись времени и запрет перезапуска до подтверждения работы обоих датчиков. «2,5 бар» — грамматическая шероховатость без изменения смысла.",
+      "all_nine_instrumented_signatures_equal": true
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "source": "Не отменяйте встречу: инженер прибудет в 18:40, а не в 18:14. Если второй датчик не отвечает, сохраните журнал и проверьте кабель. Новый отчёт отправьте только после проверки.",
+      "full_output": "Do not cancel the meeting: the engineer will arrive at 18:40, not 18:14. If the second sensor does not respond, save the log and check the cable. Send the new report only after the check is complete.",
+      "assessment_ru": "Сохранены противопоставление 18:40/18:14, условие отсутствия ответа второго датчика, журнал/кабель и отправка нового отчёта только после проверки. Существенной ошибки не обнаружено.",
+      "all_nine_instrumented_signatures_equal": true
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "source": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "full_output": "Do not turn off the pump until the pressure drops below 2.5 bar. After inspecting the pump, record the pressure and the inspection time in the logbook.",
+      "assessment_ru": "Сохранён запрет выключать насос до падения давления ниже 2,5 bar; после проверки записываются давление и время проверки. Закреплённые pump/pressure употреблены правильно.",
+      "all_nine_instrumented_signatures_equal": true
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+# E11: последовательное исполнение B0 / Bn / selected
+
+Статус этой подготовки: **source/metadata only; фактическая E11-приёмка не запускалась**. `observations.json` закрепляет малые прочитанные receipts, исходные xctestrun и равенства метаданных. `supervise_proposal.py` — новый ограниченный по времени launcher; существующие builders, compare helper, hosts и прошлые freezes не менялись. До использования launcher нужен узкий независимый source review либо явный просмотр root; Python AST не заменяет выполнение.
+
+## 1. Фактическая исходная точка
+
+| Вариант | Существующий host под принятым parent | Состояние | Закреплённая конфигурация |
+|---|---|---|---|
+| B0 | `KatMLXAcceptance-E11-B0-20261201-r2` | build PASS, stage готов; seal/functional ещё нет | source `50c22c5`, MLX/metal 0.32.2, 6587-file immutable inventory, retained pre-E05 native, scalar beam5, direction capacity1 |
+| Bn | `KatMLXAcceptance-E11-Bn-20261201-r3` | build PASS, stage готов; seal/functional ещё нет | source `7539b10`, MLX/metal 0.32.5, 6574-file accepted inventory, retained pre-E05 native, scalar beam5, direction capacity1 |
+| Selected | `KatMLXAcceptance-E11-Selected-E09-20261201-r1` | host ещё не создан | будущий committed HEAD после E09/E10; reviewed selected adapter r2, MLX0.32.5, E05 native/ready, E06 capacity2, scalar RU↔EN3 / прочие5, ready5 |
+
+Parent: `<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3`. Bundle/settings/entitlements принадлежат прежнему research host. Это свежие реконструкции замороженной конфигурации одним toolchain, а не оригинальные исторические app binaries и не установленное production-приложение.
+
+У B0/Bn совпали small-metadata `files`, `fixtures`, `paths`, `textSegments`, `ocrText`, `index_model_files`, `config_sha256`, `command_environment`. Существующий общий audio manifest: `.build/translation-continuation-2026-12-01/e11-shared-audio-r1/audio-manifest.json`, SHA `035a6e41f18a68cde39c55433f6f2867102e9e99b7d4376fb940fcdaf4ad20d9`. Это четыре собственных синтетических closed-audio файла (2 RU и 2 ES), не микрофон. Selected stage использует ровно этот manifest. При подготовке ниже модели и аудио заново не создавались и их большие bytes не читались.
+
+**Различие compatible:** compatible0.32.2 использует отдельный inventory **6561**, immutable B0 содержит **6587**. Историческая фраза около строки27 `TRANSLATION_TEST_PLAN.ru.md` о том, что compatible «остаётся на B0», требует парной RU/EN коррекции root при closure. В profile gates остаётся точный отдельный compatible manifest. Документация проекта здесь не редактировалась.
+
+## 2. Предварительные условия перед первым seal
+
+Root подтверждает свободное последовательное M1 окно после E10 и актуальный selected commit. B0/Bn не пересобираются. Selected готовится/versioned builder-ом из `e11-selected-e09-prep/COMMANDS.ru.md` и того же shared audio manifest. Если принятое сочетание отличается от закреплённого selected policy, нужна новая версия подготовки.
+
+До вызова seal проверить все дешёвые условия:
+
+- Используются фактические successful build receipts и нужные host roots; source/settings receipts совпадают. Selected source overlays и packed worker должны соответствовать reviewed r2, worker SHA `db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8`.
+- В host ещё нет `resource-freeze.json`, `e11-inputs/receipt.json`, выбранного `e11-functional-*` и его app-output. Исходный xctestrun и новая выгрузка signed entitlements существуют и относятся к этому app.
+- Signed-entitlements выгружаются чтением, без codesign/signing изменений. App/parent identity остаются прежними.
+- Raw built xctestrun **содержит также MacUITests и не имеет OnlyTestIdentifiers**. Он служит входом seal; выполнение использует только результирующий exact runtime test. Это проверяет и supervisor.
+
+**Seal одноразовый:** helper пишет `resource-freeze.json` до части поздних fixture/xctestrun/output guards, затем пишет input receipt. Ошибка может оставить частичные свидетельства. Новый `--output-name` сам по себе не разрешает повторный seal на том же host. Сохранить ошибку и receipts; root разбирает конкретный шаг до продолжения, не удаляет их ради повторения. После успешного seal все следующие fresh launches используют неизменяемые receipts, без нового seal/build/model-copy.
+
+### Совместимость B0 с текущим original helper r4
+
+Точный исторический preparation helper B0 был `c561cbcc…`, его копия сохранена в `e11-combined-prep-r1/revisions/r3-before-runtime-clone-fix/e11_prepare_app_host.py`. Текущий original helper — `227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658`.
+
+Source diff `seal()` добавляет ветку только при `owned_runtime != None`: она проверяет новый APFS-clone/lock/validator receipt у Bn. У B0 этого поля нет; прежние inputs/schema остаются применимы. Общая runtime verification теперь также требует настоящий directory и regular entries. У фактического B0 runtime root directory, не symlink; полная будущая проверка остаётся обязательной. B0 r2 freeze/receipt не меняются. В новом execution receipt нужно указать actual operation helper r4, сохранив старый preparation-helper pin как исторический факт. Не запускать архивную копию напрямую из её вложенного каталога: относительный `REPO=parents[3]` оттуда другой.
+
+## 3. Точные команды для будущего root-исполнения
+
+Команды ниже подготовлены, **не исполнены**. У каждого шага отдельный stdout/stderr/exit receipt; переход после успешной проверки. Все пути outputs fresh. В shell для редиректов включить noclobber (`set -C`), чтобы старое evidence не перезаписывалось.
+
+~~~sh
+cd <REPO>
+KAT_E11_BASE=<REPO>/.build/translation-continuation-2026-12-01
+KAT_E11_PARENT=<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3
+KAT_E11_B0="$KAT_E11_PARENT/KatMLXAcceptance-E11-B0-20261201-r2"
+KAT_E11_BN="$KAT_E11_PARENT/KatMLXAcceptance-E11-Bn-20261201-r3"
+KAT_E11_SELECTED="$KAT_E11_PARENT/KatMLXAcceptance-E11-Selected-E09-20261201-r1"
+KAT_E11_NEW="$KAT_E11_BASE/e11-selected-e09-prep"
+KAT_E11_EXEC="$KAT_E11_BASE/e11-execution-review-r1"
+KAT_E11_COMPARE=<REPO>/scripts/research/mac-index-runtime/e11_compare_app.py
+~~~
+
+### Однократный seal B0, затем Bn
+
+Для B0 установить `KAT_E11_ARM="$KAT_E11_B0"`; после проверки его seal повторить ровно команды с `KAT_E11_ARM="$KAT_E11_BN"`. Оба actual built xctestrun имеют указанное имя. Нужны уже существующие stage, не повторный stage.
+
+~~~sh
+set -C
+KAT_E11_ARM="$KAT_E11_B0"
+codesign -d --entitlements :- \
+  "$KAT_E11_ARM/DerivedData/Build/Products/Release/Kat translator.app" \
+  > "$KAT_E11_ARM/e11-signed-entitlements-r1.plist" \
+  2> "$KAT_E11_ARM/e11-signed-entitlements-r1.log"
+python3 -B scripts/research/mac-index-runtime/e11_prepare_app_host.py seal \
+  --prepared "$KAT_E11_ARM/preparation.json" \
+  --app "$KAT_E11_ARM/DerivedData/Build/Products/Release/Kat translator.app" \
+  --xctestrun "$KAT_E11_ARM/DerivedData/Build/Products/KatTranslatorMac_macosx27.2-arm64.xctestrun" \
+  --signed-entitlements "$KAT_E11_ARM/e11-signed-entitlements-r1.plist" \
+  --fixture-stage "$KAT_E11_ARM/e11-inputs/stage.json" \
+  --output-name e11-functional-r1
+~~~
+
+Для selected использовать **versioned** `$KAT_E11_NEW/e11_prepare_app_host.py seal` с его фактическими new build/xctestrun/entitlement/stage и `--output-name e11-functional-selected-e09-r1`, как в reviewed selected recipe. `freeze/prepare` selected выполняются после selected commit; common/candidate overlays берутся из versioned prep, а не из ещё старого dirty live test.
+
+### Functional: четыре отдельных процесса, по одному точному тесту
+
+~~~sh
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --launch "$KAT_E11_B0/e11-functional-r1/launch.json" --method fullchain \
+  --output "$KAT_E11_BASE/e11-functional-b0-supervised-r1" --deadline-seconds 1800 --execute
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --launch "$KAT_E11_BN/e11-functional-r1/launch.json" --method fullchain \
+  --output "$KAT_E11_BASE/e11-functional-bn-supervised-r1" --deadline-seconds 1800 --execute
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --launch "$KAT_E11_SELECTED/e11-functional-selected-e09-r1/launch.json" --method fullchain \
+  --output "$KAT_E11_BASE/e11-functional-selected-supervised-r1" --deadline-seconds 1800 --execute
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --launch "$KAT_E11_SELECTED/e11-functional-selected-e09-r1/launch.json" --method interactions \
+  --output "$KAT_E11_BASE/e11-functional-selected-interactions-supervised-r1" --deadline-seconds 1800 --execute
+~~~
+
+Каждый actual xcresult: `[total, passed, failed, skipped] == [1,1,0,0]`. Fullchain report имеет 18 строк, из них 6 warm при `warmPasses=1`; подтверждаются ASR→scalar MT→captured PCM, memory records и embedded Opus path для реального AppPID. Interactions — exact ready Text/OCR, lifecycle/cancel/reuse/owned-sentinel проверки. Новая Big OCR проверка должна реально распознать восемь известных E05 inputs и сохранить порядок boxes; расхождение сохраняется как FAIL, без подстановки готовых inputs. Big scalar3 и ready5 имеют отдельные закреплённые oracles. Unchanged CPU direction ready2 имеет собственный gate. One PASS не заменяет семантический просмотр ASR/MT/coverage.
+
+### Серия B0 → selected, затем отдельно Bn → selected
+
+~~~sh
+python3 -B "$KAT_E11_COMPARE" schedule \
+  --control-launch "$KAT_E11_B0/e11-functional-r1/launch.json" \
+  --candidate-launch "$KAT_E11_SELECTED/e11-functional-selected-e09-r1/launch.json" \
+  --warm-passes 6 --output "$KAT_E11_BASE/e11-paired-b0-selected-r1"
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --schedule "$KAT_E11_BASE/e11-paired-b0-selected-r1/schedule.json" \
+  --output "$KAT_E11_BASE/e11-paired-b0-supervised-r1" --deadline-seconds 7200 --execute
+python3 -B "$KAT_E11_COMPARE" audit \
+  --schedule "$KAT_E11_BASE/e11-paired-b0-selected-r1/schedule.json" \
+  --output "$KAT_E11_BASE/e11-paired-b0-selected-r1/audit.json"
+
+python3 -B "$KAT_E11_COMPARE" schedule \
+  --control-launch "$KAT_E11_BN/e11-functional-r1/launch.json" \
+  --candidate-launch "$KAT_E11_SELECTED/e11-functional-selected-e09-r1/launch.json" \
+  --warm-passes 6 --output "$KAT_E11_BASE/e11-paired-bn-selected-r1"
+python3 -B "$KAT_E11_EXEC/supervise_proposal.py" \
+  --schedule "$KAT_E11_BASE/e11-paired-bn-selected-r1/schedule.json" \
+  --output "$KAT_E11_BASE/e11-paired-bn-supervised-r1" --deadline-seconds 7200 --execute
+python3 -B "$KAT_E11_COMPARE" audit \
+  --schedule "$KAT_E11_BASE/e11-paired-bn-selected-r1/schedule.json" \
+  --output "$KAT_E11_BASE/e11-paired-bn-selected-r1/audit.json"
+~~~
+
+Порядок каждой серии: `A B B A A B A`, пары `[1,2], [4,3], [5,6]`, drift `[1,7]`; семь разных AppPID. В каждом блоке 48 сохранённых строк (36 warm + 6 conditioning + 6 explicit-unload/reload). Три пары дают **108 warm mixture на вариант, по36 каждого из трёх профилей**. Последний A — дополнительный drift-control. Это 14 timed app processes для двух серий; baseline-only повторы E01 не нужны. 1800/7200 seconds — явные пределы ожидания, не прогноз длительности или обещание результата.
+
+## 4. Supervisor: сохранение сессии, отказ и ресурсные границы
+
+Existing compare source pinned `42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0`, 16603B. `run` остаётся исходным. Новый wrapper использует его stdlib guards, запускает exact functional argv либо `compare run` через `Popen` **без setsid/start_new_session**, сохраняет stdout, PID, timestamps и actual exit. Во время обычной timed серии wrapper не сканирует процессы и не выбирает профили.
+
+Deadline ограничивает дочернюю команду. При timeout/interrupt сохраняется FAIL и записанное descendant-tree; сигналы возможны только для этих PID с повторной сверкой lstart/executable. Исходный ownership snapshot ограничен10s, дальнейшая cleanup-попытка20s. launchd/testmanagerd GUI вне этой ancestry не затрагиваются. После любой ошибки требуется подтверждение idle root; автоматического перехода к следующей серии нет. Если дерево не устанавливается/cleanup не закончился, это фиксируется, а не расширяет scope убийства. Postflight source/receipt verification и чтение xcresult (60s) выполняются отдельно от command deadline; это не абсолютный deadline всех filesystem операций.
+
+На успешном функциональном запуске wrapper повторно проверяет source receipts, input/launch pins, native pin, actual report и DYLD. Existing compare аналогично проверяет source before/after, каждый native/input/xctestrun pin, zero-skip summaries, row coverage, fresh PIDs и embedded path. Большие packaged/model hashes проверяет app guard до inference каждого запуска; seal фиксирует полный нужный package inventory. Ни wrapper, ни исходный compare не заявляют полный повторный обход всех model bytes после последнего запроса. Для closure root сохраняет проверку неизменности самих input/resource receipts после серий; если обнаружится конкретное изменение файлов, требуется отдельная фактическая повторная проверка их bytes и новая оценка приёмки.
+
+## 5. Интерпретация результатов
+
+- Metrics относятся к warm `pipeline.run`: ASR→MT→captured PCM scheduling. Подготовка/conditioning/unload строки сохранены отдельно. Не складывать проценты E01/E05/E06/E09 и не выдавать эту метрику за audible latency, live mic или endpointing.
+- p95 здесь линейно интерполируется по позиции `(N−1)×0.95`; старые nearest-rank p95 нельзя напрямую смешивать. Mixture N108 достаточен только для заявленного mixture-показателя; **per-profile N36 не удовлетворяет порогу100**. Четыре unique audio cases остаются четырьмя, сколько бы раз их ни повторили.
+- Точный speed-вывод допустим при общем drift≤5% и per-profile drift≤5% для соответствующего профиля, с учётом разброса трёх пар. `audit` сохраняет сырой вывод и не принимает product автоматически. Все изменившиеся ASR/MT ответы оцениваются по смыслу/полноте.
+- Memory: sampled app footprint, app RSS, child RSS показываются отдельно; их сумма не называется unique RAM. Early worker startup до получения worker PID не покрыт. Selected combined direction interval требует двух подготовленных contexts, baseline capacity1 остаётся частью сравнения. Stage boundaries/periodic samples подтверждают наблюдавшиеся интервалы, а не непрерывный peak каждого компонента.
+- Lifecycle/pressure в selected interactions вызываются явно; OS pressure delivery/реальный background и physical iPhone этим не доказаны. Direct/Store/Compatible, older OS, installed-app/update preservation и target iPhone остаются отдельными E11 gates.
+
+## 6. Предложение будущей live-test интеграции
+
+`macmlx-adoption/proposal.json` и diff не применены. Live before `a0d2d894…` → proposed `510b193cae75fd942988e09b5ed06eb6f756e788e00bb68d034cb545afefb914` (96121B). Первые31137B сохранены byte-identical, SHA `187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791`. Common `39ac89bb…`, candidate `f426687e…` совпадают с reviewed selected r2.
+
+Builder формирует из committed HEAD новый isolated test source; live dirty test при этом сам не обновляется. Прежний live suffix назывался `CANDIDATE CHECKS` и имел два separator newlines; builder использует `VARIANT SUPPORT` и один separator. Proposal следует ровно builder assembly, не меняет исходный prefix. Перед будущим применением root должен:
+
+1. Получить actual selected build/functional/common/interactions PASS с0skip; сохранить provenance именно selected source.
+2. Сравнить **целые bytes** proposed file с `selected/source/apps/macos/tests/runtime/MacMLXIntegrationTests.swift` и его pinned source record. Расхождение требует рассмотрения, не автоматической копии.
+3. Проверить, что live SHA всё ещё `a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe`; при чужой/новой правке остановить применение и сохранить её.
+4. Применить только этот рассмотренный diff, затем вместе с отдельно готовым guarded old-OpusGPU-test patch закрыть live harness. B0/Bn и их evidence остаются прежними.
+
+Никакой записи в production/test source, builder, signing/profile/project, runtime или модели эта подготовка не выполняла.

@@ -1,0 +1,88 @@
+{
+  "schema": "kat.omni.ops-launch-contract.v1",
+  "status": "SOURCE_REVIEW_ONLY_FUTURE_ROOT_LAUNCH",
+  "host_id": "m1-max",
+  "cwd": "<REPO>",
+  "admission_template": "ops-admission.template.json",
+  "argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-r1",
+    "--ops-only",
+    "--execute"
+  ],
+  "environment": {
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "0"
+  },
+  "environment_policy": "Do not mutate global environment. Record any inherited nondefault PYTORCH_MPS_* settings and DYLD_* overrides; do not silently treat an altered configuration as the frozen profile.",
+  "fresh_output": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-r1",
+  "expected_ops": [
+    {
+      "operation": "conv1d+audio_conv2d+sdpa",
+      "dtype": "torch.float32",
+      "device_one_of": [
+        "mps",
+        "mps:0"
+      ],
+      "finite": true
+    },
+    {
+      "operation": "conv1d+audio_conv2d+sdpa",
+      "dtype": "torch.bfloat16",
+      "device_one_of": [
+        "mps",
+        "mps:0"
+      ],
+      "finite": true
+    },
+    {
+      "operation": "native-torch-GDN-prefill-and-recurrent",
+      "dtype": "torch.bfloat16",
+      "state_dtype": "torch.float32",
+      "device_one_of": [
+        "mps",
+        "mps:0"
+      ],
+      "finite": true
+    }
+  ],
+  "expected_origins": {
+    "torch": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+    "transformers": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+    "gdn": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py"
+  },
+  "preflight": [
+    "Exact helper, scope, environment receipt and plan hashes match source-pins.json; no reinstall",
+    "Environment receipt schema/host installed=true and exit_code=0; explicit standalone executable path matches receipt",
+    "All receipt.links destinations retain the exact resolved target; site/torch and its dist-info resolve to declared OpusPython",
+    "Installed GDN source matches reviewed 3e2b6239...; output directory absent and inside project .build",
+    "New admission schema/host/phase and flags exactly as template, except fresh compute_reserved=true/time/reason",
+    "Record actual child argv, allowlisted env, start/finish and exit; preserve all stdout/stderr and failure output"
+  ],
+  "postflight": [
+    "Actual child exit_code=0 AND report status=pass, mode=ops-only, host_id=m1-max",
+    "Report environment/admission hashes match actual launch inputs",
+    "Exactly three cases in declared order; required dtype/state_dtype/device/finite fields match expected_ops",
+    "mps_built=true and mps_available=true; mps_fallback=disabled, autocast=none, publisher_environment=false",
+    "Report torch_file and transformers_file resolve to exact expected origins, not only same version",
+    "Exact planned 58 distribution versions, no forbidden package; unchanged helper/plan/receipt/GDN source and link targets",
+    "Primitive-only status cannot automatically authorize downloading weights, audio/model loading, product integration or redistribution"
+  ],
+  "limits": [
+    "Existing helper records only SDPA device for each grouped primitive row and GDN prefill device/state dtype; it does not record every intermediate shape/device.",
+    "GDN state is computed in float32; inputs/output are bfloat16. Finite final activations are tested, but no CPU numeric-reference parity or final-state finiteness assertion is performed.",
+    "No speed/memory/quality claim; no model inputs or generation; no allocation peak sampling.",
+    "Future phase transition must use a separate admission bound to actual successful ops receipt, not this source-only review."
+  ]
+}

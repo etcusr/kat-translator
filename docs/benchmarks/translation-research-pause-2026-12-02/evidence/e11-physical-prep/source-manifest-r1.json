@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "source-only-preparation-freeze",
+  "acceptance": "not-run",
+  "files": {
+    "README.ru.md": {
+      "bytes": 31474,
+      "sha256": "55853c1ea97fbd0e4966ceceedf5ad889c01e12794e36fc19eca4dd7fbe8547a"
+    },
+    "fixtures.json": {
+      "bytes": 6277,
+      "sha256": "4bc884cd793ed00f1a8a1e49e0120454d0053d290763ee4f75d154dec894cfb4"
+    },
+    "ios-effective-catalog.json": {
+      "bytes": 1961,
+      "sha256": "37d9f8fb3b786893c26fafaa544ee77c68164655608ebffcfb3f79207c4f20c8"
+    },
+    "observed-inputs.json": {
+      "bytes": 8940,
+      "sha256": "485b8b359797bf7f676f3084bfd1af6dd73c795d1763bd043f67b5bf5ac35ff3"
+    },
+    "project-graph-observations.json": {
+      "bytes": 2443,
+      "sha256": "afe5dd3a5b54530cab742e2cbc1cfd2ec64d2f4eddafd0f71531f7484db6213c"
+    },
+    "recipe.json": {
+      "bytes": 9473,
+      "sha256": "55c8b92750ecbd163bdb001ac485dca189e471d70ec90a1e57963a2792216cc7"
+    },
+    "source-checks-r1.json": {
+      "bytes": 936,
+      "sha256": "677b73718dcd57aebe52703bac4ba4092277da00b40074a6ceca66e8bdaf70a6"
+    }
+  }
+}

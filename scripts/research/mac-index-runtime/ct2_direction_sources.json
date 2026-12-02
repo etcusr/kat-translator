@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "source": "Official Hugging Face model metadata retrieved 2026-12-01; historical source revision not stored by the original INT8 catalog",
+  "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214",
+  "models": [
+    {
+      "direction": "en-es",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-en-es",
+      "revision": "8f4d4924189681076e9c642b2fd85278d793fd4d",
+      "last_modified": "2023-10-10T10:27:47.000Z",
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "ea0f72d2d8eb74e18aa695386412ef611ab85619",
+          "size": 8077
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "589b3d44c9a12d04b7190b2dc4307945cf1cace1",
+          "size": 1076
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "783c6ecf6fc57d69ad99f62f31a72fecf3bbbaab",
+          "size": 301
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "085006ee73aefe00ff7e4164b6b9072cf12cca70",
+          "size": 465549630,
+          "lfs": {
+            "sha256": "1cc0d454aed713ccd07b4cb7801f08f72c1f885c79c6fd76d2b0d99ea0d3cd2b",
+            "size": 465549630,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "source.spm",
+          "blobId": "98173c4832854329a404d66168796057568d74ab",
+          "size": 804235,
+          "lfs": {
+            "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009",
+            "size": 804235,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+          "size": 65
+        },
+        {
+          "rfilename": "target.spm",
+          "blobId": "bfe4461327c6de785450f55b4cbc3c97c0e66f44",
+          "size": 824118,
+          "lfs": {
+            "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da",
+            "size": 824118,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "66f14ad806e4cd8d1cd7ab7b857e4da0a2d370da",
+          "size": 337
+        },
+        {
+          "rfilename": "vocab.json",
+          "blobId": "59b14ac02a15b1d4c77796b85aad974e3bd1762f",
+          "size": 1378022
+        }
+      ],
+      "catalog_package_id": "opus-tc-big-en-es-int8",
+      "shipping_artifacts": [
+        {
+          "path": "en-es/config.json",
+          "bytes": 233,
+          "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+        },
+        {
+          "path": "en-es/model.bin",
+          "bytes": 235883903,
+          "sha256": "9332e2dd98f10fba1c3cf762d366c76f5f514122e630b074f2e7b9b1cc2072ea"
+        },
+        {
+          "path": "en-es/shared_vocabulary.json",
+          "bytes": 1058959,
+          "sha256": "c7a6f1e3f43c2bff87035785f00792c3daeb079272263e4f5715b720c3269065"
+        },
+        {
+          "path": "en-es/source.spm",
+          "bytes": 804235,
+          "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009"
+        },
+        {
+          "path": "en-es/target.spm",
+          "bytes": 824118,
+          "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da"
+        }
+      ],
+      "tokenizer_matches_shipping": true
+    },
+    {
+      "direction": "cat_oci_spa-en",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-cat_oci_spa-en",
+      "revision": "bf61da0ad53492bb780ec0b2c52981b9c95332e9",
+      "last_modified": "2023-08-16T12:10:52.000Z",
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "f88fd45efe1374c263dee45eb9d771469e55a7ec",
+          "size": 9040
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "c7f3ba9c68eaf2e29dfe60ee7a52fe7e9dc8a1e2",
+          "size": 1146
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "359472d52b206553a5f32e83fe5ddf4c6ae3a80b",
+          "size": 301
+        },
+        {
+          "rfilename": "pytorch_model.bin",
+          "blobId": "974cf67be2dbcd12e25bba737e5d4fc1ca20c6f3",
+          "size": 577085891,
+          "lfs": {
+            "sha256": "cbd1e70a9eb5ec95aaf1407319e91acfbe0e1b0d5f7855b3e4f3cfd2422ba7e3",
+            "size": 577085891,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "source.spm",
+          "blobId": "2aacbbb292f13db37670b21b1485e649bd24dce2",
+          "size": 820182,
+          "lfs": {
+            "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134",
+            "size": 820182,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+          "size": 65
+        },
+        {
+          "rfilename": "target.spm",
+          "blobId": "95a16e94187c61fa23a8ce91652dbebd3c741fe2",
+          "size": 802657,
+          "lfs": {
+            "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e",
+            "size": 802657,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "aff9de41df219e5ccf07aef268de6a17b3bab254",
+          "size": 355
+        },
+        {
+          "rfilename": "vocab.json",
+          "blobId": "19a799c5b7fd6cbab098fc32af3c3270be12b179",
+          "size": 1365709
+        }
+      ],
+      "catalog_package_id": "opus-tc-big-cat-oci-spa-en-int8",
+      "shipping_artifacts": [
+        {
+          "path": "cat_oci_spa-en/config.json",
+          "bytes": 233,
+          "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+        },
+        {
+          "path": "cat_oci_spa-en/model.bin",
+          "bytes": 235576963,
+          "sha256": "01db09bd751bf4f835180f8ff811997d431eedce25c8c5b7921bbc3f90b53f88"
+        },
+        {
+          "path": "cat_oci_spa-en/shared_vocabulary.json",
+          "bytes": 1048434,
+          "sha256": "9079b872ce91bd50f78b7eca04e6fe72ff295a7ef2c726d177b43b23aeb6d126"
+        },
+        {
+          "path": "cat_oci_spa-en/source.spm",
+          "bytes": 820182,
+          "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134"
+        },
+        {
+          "path": "cat_oci_spa-en/target.spm",
+          "bytes": 802657,
+          "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e"
+        }
+      ],
+      "tokenizer_matches_shipping": true
+    },
+    {
+      "direction": "zle-de",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-zle-de",
+      "revision": "b2e247f0c413ca6aa51a32f2f2be8666cf72405e",
+      "last_modified": "2023-10-10T10:41:28.000Z",
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "4ac57f490c0b264f2158b72640fc33326e94bedf",
+          "size": 7350
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "1b58f73b7fad0b3376651cc7fde7573c47f3da2e",
+          "size": 1076
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "7d172911fc077cd026e9dc5719c37469518e8afe",
+          "size": 301
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "a0e7306f6f2ef3ac9daa2b482bebe72332ef9a4b",
+          "size": 478134580,
+          "lfs": {
+            "sha256": "cab19ba28674308c4e51bc05ebf19dd8f2b9cacbc339a350ec389c47cf591a96",
+            "size": 478134580,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "source.spm",
+          "blobId": "a81a2675e04d0685a7aa8a59efe3621bbe0f8627",
+          "size": 1008968,
+          "lfs": {
+            "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f",
+            "size": 1008968,
+            "pointerSize": 132
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+          "size": 65
+        },
+        {
+          "rfilename": "target.spm",
+          "blobId": "fcf925b385cc7fcb76b2d9d6b1983d585d4933f2",
+          "size": 823197,
+          "lfs": {
+            "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda",
+            "size": 823197,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "12005058475beaedd22dd4dd5414e9b50a82b3b7",
+          "size": 336
+        },
+        {
+          "rfilename": "vocab.json",
+          "blobId": "ed01acea7c47a58d92c464972630676a091f47b0",
+          "size": 2504322
+        }
+      ],
+      "catalog_package_id": "opus-tc-big-zle-de-int8",
+      "shipping_artifacts": [
+        {
+          "path": "zle-de/config.json",
+          "bytes": 223,
+          "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+        },
+        {
+          "path": "zle-de/model.bin",
+          "bytes": 242207073,
+          "sha256": "e9468448e61f8ceb2ab819dc0c0cc2a235febc22d5fb3804e3d86c16b6873227"
+        },
+        {
+          "path": "zle-de/shared_vocabulary.json",
+          "bytes": 2087259,
+          "sha256": "6af5d5d9ced5fdc4bf84b40c36f19e9e25e251155268be3641e77a14bc15c3f6"
+        },
+        {
+          "path": "zle-de/source.spm",
+          "bytes": 1008968,
+          "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f"
+        },
+        {
+          "path": "zle-de/target.spm",
+          "bytes": 823197,
+          "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda"
+        }
+      ],
+      "tokenizer_matches_shipping": true
+    },
+    {
+      "direction": "de-zle",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-de-zle",
+      "revision": "d4db2a2cbaa6c2f1ea57d0ed40924d35767b05f9",
+      "last_modified": "2023-10-10T11:06:58.000Z",
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "4912a2d9dfff0ad843a130d57291e4ef7ed7cf6b",
+          "size": 7847
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "618684d31af6ee90d0e41a2b510e6aa6f3e63a76",
+          "size": 1076
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "a8b421570fe4d115d6386015363beca3d6fb85f9",
+          "size": 301
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "07949cded439977532e445845dc763e5cb443f7f",
+          "size": 478062830,
+          "lfs": {
+            "sha256": "2af78d2ff8d53c73e88dd032506c0dff28d17fb6a828f8b572afe128dbe1647e",
+            "size": 478062830,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "source.spm",
+          "blobId": "4ee27a1eaa6a53135fa98782e26b06de3d27b5eb",
+          "size": 822915,
+          "lfs": {
+            "sha256": "dde526685600b958138d2b3863bf9b8be10774bf8a99573aede7db619c9b5eb0",
+            "size": 822915,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+          "size": 65
+        },
+        {
+          "rfilename": "target.spm",
+          "blobId": "b1f51e1ba05dc2eb2789b8cc5c90eea2785a499d",
+          "size": 1009491,
+          "lfs": {
+            "sha256": "3341e4c42304e509ef8068c1b0726be116a8ad90b513c62638db210bf47b4fb6",
+            "size": 1009491,
+            "pointerSize": 132
+          }
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "e046adc9d40348770be1a39312f63fd6793ca138",
+          "size": 336
+        },
+        {
+          "rfilename": "vocab.json",
+          "blobId": "6e31a5ff0a7c06690d60161ae3b613f955096a4b",
+          "size": 2504592
+        }
+      ],
+      "catalog_package_id": "opus-tc-big-de-zle-int8",
+      "shipping_artifacts": [
+        {
+          "path": "de-zle/config.json",
+          "bytes": 233,
+          "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+        },
+        {
+          "path": "de-zle/model.bin",
+          "bytes": 242171023,
+          "sha256": "2534ced3ddba7feeb35745f4039a4133ac660ffcfd615e45a442471097803cf0"
+        },
+        {
+          "path": "de-zle/shared_vocabulary.json",
+          "bytes": 2148905,
+          "sha256": "5b8652a61db35b73b254f0390930e7174ed1bfa047acc5b2df082ff97c03c911"
+        },
+        {
+          "path": "de-zle/source.spm",
+          "bytes": 822915,
+          "sha256": "dde526685600b958138d2b3863bf9b8be10774bf8a99573aede7db619c9b5eb0"
+        },
+        {
+          "path": "de-zle/target.spm",
+          "bytes": 1009491,
+          "sha256": "3341e4c42304e509ef8068c1b0726be116a8ad90b513c62638db210bf47b4fb6"
+        }
+      ],
+      "tokenizer_matches_shipping": true
+    }
+  ]
+}

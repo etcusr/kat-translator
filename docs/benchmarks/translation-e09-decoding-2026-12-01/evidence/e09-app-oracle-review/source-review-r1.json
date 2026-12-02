@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "NARROW_PROVENANCE_GAP_REPORTED_TO_AUTHOR",
+  "review_scope": "stage_oracles.py only; source plus small existing receipt schema/pin inspection",
+  "source": {
+    "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/stage_oracles.py",
+    "sha256": "abe9e380a9b37f1c7b0018eb25230c5f3aa2ed99f89e72d37f439567d78e85e9",
+    "bytes": 12041
+  },
+  "findings": [
+    {
+      "id": "E09_ORACLE_HELPER_BINDING",
+      "severity": "blocking source provenance gap",
+      "issue": "Successful220 completion and PID/exit checks are present, but accepted reviewed bridge helper pin and process argv/environment are not checked against prepared metadata. Both frozen worker input pins should be checked; old live production source is intentionally outside this recheck because integration may change it.",
+      "requested_fix": "Bind prepared.helper to reviewed32c307... SHA and current file pin; require exact operation executable/-S/-B/helper/probe/prepared/variant/environment; check both isolated baseline/candidate worker source pins.",
+      "author_acknowledged": true
+    }
+  ],
+  "supported": [
+    "Completed, comparison, operations, summaries, before/after verification fields match actual scalar bridge v2 schemas.",
+    "Two distinct actual PIDs, zero exits and no timeouts are required; postflight must follow both summaries.",
+    "Six routing rows are selected; confirmation100 outputs are not used as app fixtures.",
+    "E05 fixed acceptance/state/xcresult/output hashes match retained small evidence;7passed0failed0skipped and actual process exit0.",
+    "Ready oracle is copied from actual E05 app ready/OCR outputs with exact document joining, not generated from a general scalar==batch assumption.",
+    "Exact18 source model hashes are compared against old E05 accepted clone destinations; future staging checks actual inventory, no aliases, sizes and hashes.",
+    "Fresh direct e05-e09 child-host/input paths and candidate source overlay hashes are required."
+  ],
+  "limitations": [
+    "No stage/helper execution, runtime imports, inference, build, Swift frontend, model file reads or large hashes.",
+    "This review is not an app acceptance or a linguistic quality review.",
+    "Old E05 group names include scalar-and-ocr, but the code emits the completed OCR results and separately the actual ready document. New observation shim must prove effective batch/profile in the new app.",
+    "Prepared app source is not equivalent to a built app; actual bundled resource and app execution gates remain separate.",
+    "Reviewer authored the scalar bridge; review is a separate source/provenance check, not independent authorship of that bridge."
+  ],
+  "next": "Author preservesr1 and supplies narrowr2 patch; reviewer rereads only corrected binding."
+}

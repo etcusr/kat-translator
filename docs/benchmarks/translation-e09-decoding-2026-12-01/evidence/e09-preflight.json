@@ -1,0 +1,13 @@
+{
+  "host_id": "m1-max",
+  "time": "2026-12-01T23:25-08:00",
+  "head": "8e6b22b2f7ef7a12529e0162b501929206d38e8a",
+  "no_competing_heavy_processes": true,
+  "protected": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": true,
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": true,
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": true,
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": true,
+    "docs/licensing/2026-10-14/piper-provenance.csv": true
+  }
+}

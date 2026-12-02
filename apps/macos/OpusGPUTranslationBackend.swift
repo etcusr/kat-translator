@@ -133,15 +133,21 @@ final class OpusGPUTranslationBackend: TranslationBackend, @unchecked Sendable {
         try? stdin.fileHandleForReading.close(); try? stdout.fileHandleForWriting.close()
         let ready = try response(job, id: nil)
         guard ready["ready"] as? Bool == true, ready["device"] as? String == "mps:0" else { closeWorker(); throw PipelineError.modelLoad }
-        NSLog("OPUS GPU worker ready: Metal FP16 beam5")
+        NSLog("OPUS GPU worker ready: Metal FP16")
     }
     private func request(_ command: String, text: String, source: SpeechLanguage, target: SpeechLanguage, job: OpusGPUJob) throws -> [String: Any] {
+        try request(command, fields: ["text": text], source: source, target: target, job: job)
+    }
+    private func request(_ command: String, fields: [String: Any], source: SpeechLanguage, target: SpeechLanguage, job: OpusGPUJob) throws -> [String: Any] {
         try ensureWorker(job)
         guard let input else { throw PipelineError.inference }
         requestID += 1; let id = requestID
         try job.bind { [weak self] in try? self?.send(["command": "cancel", "id": id], to: input) }
         synced = false
-        try send(["command": command, "id": id, "text": text, "source": source.rawValue, "target": target.rawValue], to: input)
+        var request = fields
+        request["command"] = command; request["id"] = id
+        request["source"] = source.rawValue; request["target"] = target.rawValue
+        try send(request, to: input)
         let result = try response(job, id: id); try job.bind(nil); try job.check()
         // A failure inside the worker (e.g. Metal) may leave it unusable: start a fresh one next time.
         if result["code"] as? Int == -1 { closeWorker(); throw PipelineError.inference }
@@ -202,6 +208,48 @@ final class OpusGPUTranslationBackend: TranslationBackend, @unchecked Sendable {
             } }
         } onCancel: { job.cancel() }
     }
+
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        try Task.checkCancellation()
+        if texts.isEmpty { return TranslationReadyResult(items: [], processingSeconds: 0) }
+        guard TranslationModel.opusBig.supports(source: source, target: target) else { throw PipelineError.modelLanguageUnavailable }
+        for text in texts { try TranslationPrompt.validate(text) }
+        if source == target {
+            return try await translateReadySequentially(texts: texts, source: source, target: target, progress: progress, completed: completed)
+        }
+        let job = OpusGPUJob(); setJob(job); defer { setJob(nil) }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { c in queue.async {
+                do {
+                    let started = ProcessInfo.processInfo.systemUptime
+                    let items = try OpusTextSegments.translateReady(texts: texts, batchLimit: 8, count: { text in
+                        let answer = try self.request("count", text: text, source: source, target: target, job: job)
+                        guard answer["code"] as? Int == 0, let count = answer["count"] as? Int else { throw PipelineError.inference }
+                        return count
+                    }, run: { inputs in
+                        let answer = try self.request("run_batch", fields: ["texts": inputs], source: source, target: target, job: job)
+                        if answer["code"] as? Int == 2 { throw CancellationError() }
+                        guard answer["code"] as? Int == 0, let rows = answer["items"] as? [[String: Any]],
+                              rows.count == inputs.count else { throw PipelineError.inference }
+                        return try rows.map { row in
+                            if row["code"] as? Int == 1 { return OpusBatchResult.limit }
+                            guard row["code"] as? Int == 0, let text = row["text"] as? String,
+                                  !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
+                            return OpusBatchResult.translated(text)
+                        }
+                    }, checkCancellation: { try job.check() }, progress: progress, completed: completed)
+                    try job.bind(nil); try job.check()
+                    c.resume(returning: TranslationReadyResult(items: items, processingSeconds: ProcessInfo.processInfo.systemUptime - started))
+                } catch {
+                    if !self.synced { self.closeWorker() }
+                    c.resume(throwing: error)
+                }
+            } }
+        } onCancel: { job.cancel() }
+    }
+
     func unload() async {
         cancel()
         await withCheckedContinuation { c in queue.async { self.closeWorker(); self.directory = nil; c.resume() } }

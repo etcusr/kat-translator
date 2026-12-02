@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-02T02:39:03.135018-08:00",
+  "host_id": "m1-max",
+  "cpu": "Apple M1 Max",
+  "completed_prior_experiments": [
+    "Hy30 greedy/fresh/profiles16",
+    "NativeLong Bn14docs"
+  ],
+  "processes": [
+    "39670 74955   6.3 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "74768 73316   0.0 /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python"
+  ],
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+  "scope": "Exclusive primitive-only MPS window; source-analysis agents permitted; no weights/model inference."
+}

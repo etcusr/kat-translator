@@ -1,0 +1,50 @@
+{
+  "schema": "kat.translation.semantic-review-freeze.v1",
+  "status": "FROZEN_BEFORE_DISCLOSURE",
+  "frozen_utc": "2026-12-02T12:06:33.957740+00:00",
+  "host_id": "m1-max",
+  "files": [
+    {
+      "path": "review.json",
+      "bytes": 305344,
+      "sha256": "7d4e306a70ec5423e1253ec803f9d70002ba4f5d9e948006f690761163682103"
+    },
+    {
+      "path": "coverage-audit.json",
+      "bytes": 13217,
+      "sha256": "8ec3eecc33f08c26cbdf78cf707339e68aed0b8553c9f89904c855adf6c03ec6"
+    },
+    {
+      "path": "audit_coverage.py",
+      "bytes": 10052,
+      "sha256": "608ca317f6cf095c42e405c9aed6ce04a6b4b0a0227b56f12e6bf6ef6cfcb7ae"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5567,
+      "sha256": "ece052d4f125cae3c87a094fd32dbcda39a06d2896891b7aad9efddfe9fb1e74"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 8995,
+      "sha256": "96d9e854a6705c02ae5b5dcbd477a8fa1576f3c09638bb08035d2c57c389bbf2"
+    }
+  ],
+  "excluded_working_trace": {
+    "path": "review-progress.json",
+    "bytes": 297419,
+    "sha256": "e968c992d14650e8cf93eb1fa4e27c1c6de28548466e71629d7e54e9606a9678",
+    "reason": "Preserved intermediate trace; review.json is final authority."
+  },
+  "coverage": {
+    "source_documents": 7,
+    "source_blocks": 57,
+    "unique_full_answers": 14,
+    "criteria": 52,
+    "criterion_assessments": 104,
+    "block_presence_assessments": 114,
+    "public_occurrences": 28
+  },
+  "private_mapping_key_metrics_current_Bn_and_root_reviews_read": false,
+  "new_model_or_build_calls": 0
+}

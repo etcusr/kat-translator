@@ -1,0 +1,177 @@
+[
+  {
+    "id": "K001",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Оба передают вежливую просьбу указать путь к стойке регистрации.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "Сохранены просьба подсказать маршрут и стойка регистрации; регистрационный контекст не уточнён исходником, поэтому registration desk допустимо.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Could you please let me know сохраняет вежливость; how to get to и registration desk точно передают направление и объект.",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K002",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Оба сохраняют две ночи и прибытие только завтра; различие времени booked/I've booked допустимо.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "Сохранены уже сделанная бронь на две ночи, противопоставление but и ограничение only arrive tomorrow.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Present perfect естественен для действующей брони; two nights и only be arriving tomorrow сохраняют длительность и время прибытия.",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K003",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Оба правильно разрешают половину девятого как 08:30 и направление переноса пятница → понедельник.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "From Friday to Monday сохраняет исходный и новый день, 8:30 a.m. точно передаёт половину девятого утра.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Rescheduled from Friday to Monday и half past eight in the morning сохраняют перенос и 08:30.",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K004",
+    "result": "single_unique",
+    "preferred_labels": [
+      "A"
+    ],
+    "comparison": "В открытом пакете один уникальный ответ; сравнивать идентичные вхождения по смыслу нельзя.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "Явное didn't ask сохраняет отрицание отмены; второе полное предложение передаёт намерение поменять адрес доставки.",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K005",
+    "result": "uncertain",
+    "preferred_labels": [],
+    "comparison": "Изолированное слово «коса» неоднозначно; без контекста нет основания объявить braid или spit однозначной ошибкой либо победителем.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "uncertain": true,
+        "rationale": "Braid — одно из значений «коса»; пространственная ситуация необычна, но источник не исключает её. Женский участник и прошедшее длительное положение сохранены.",
+        "defects": [],
+        "uncertainties": [
+          {
+            "source_quote": "Она стояла у косы.",
+            "answer_quote": "by the braid",
+            "reason": "У слова «коса» возможны значения причёски, песчаной косы и орудия; контекст отсутствует."
+          }
+        ]
+      },
+      "B": {
+        "severity": "none",
+        "uncertain": true,
+        "rationale": "Spit допустимо для географической косы; at немного шире русского «у», но не доказывает изменения ситуации. Выбор значения нельзя проверить однозначно.",
+        "defects": [],
+        "uncertainties": [
+          {
+            "source_quote": "у косы",
+            "answer_quote": "at the spit",
+            "reason": "Географическое значение правдоподобно, но не установлено источником."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "K006",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Контекст реки и песчаной полосы снимает лексическую неоднозначность; оба выбирают географическую косу.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "Сохранены поворот реки, узкая песчаная полоса посреди воды и женщина у косы; spit соответствует явному контексту.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Оба полных предложения передают реку, местоположение песчаной полосы и положение женщины; by the spit точно сохраняет «у косы».",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K007",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Все пять предложений и ключевые детали сохранены у обоих; ungendered staff member — обычная английская формулировка без смены участника.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "Сохранены задержка на два часа, уже пройденная регистрация и ещё не сданный багаж, стойка 12, отсутствие интернета, просьба показать маршрут и условный вопрос о пересадке и билетах.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Сохранены two hours, already/yet, counter twelve, просьба о карте и полное заключительное условие If we miss our connection; change our tickets допустимо.",
+        "defects": []
+      }
+    }
+  },
+  {
+    "id": "K008",
+    "result": "tie",
+    "preferred_labels": [
+      "A",
+      "B"
+    ],
+    "comparison": "Обе вежливые русские формулировки точно спрашивают местоположение стойки регистрации.",
+    "answers": {
+      "A": {
+        "severity": "none",
+        "rationale": "«Скажите, пожалуйста» передаёт просьбу; check-in desk и where is сохранены как стойка регистрации и её местоположение.",
+        "defects": []
+      },
+      "B": {
+        "severity": "none",
+        "rationale": "Русское вежливое «Не подскажете» функционально соответствует Could you tell me; отрицательная форма не меняет вопрос на отрицание факта.",
+        "defects": []
+      }
+    }
+  }
+]

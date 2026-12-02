@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e06.py",
+      "sha256": "4ba14f94907d744b4194c940159a47263ebf0f6abc93d7dfe33d01ef6efa388b",
+      "bytes": 7606
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f",
+      "bytes": 19314
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_prepare_native.py",
+      "sha256": "cb4a5b766de5b42d1fd62b4e59678ced0c3c2d5bfeddbaa88b07056e9f02c9df",
+      "bytes": 7135
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+      "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001",
+      "bytes": 7215
+    }
+  ],
+  "blocker_found": false,
+  "findings": [
+    "Pilot uses native load_count deltas around prepare; gate is loaded-request prepare time / all request time >=10%, with actual loads>0.",
+    "Native load_count increments after successful creation in prepare; unload clears model/replica/loaded pointer and preserves monotonic counter.",
+    "One bidirectional pair alternates across repetitions; full10x4 requests/block supplies120 paired requests per variant.",
+    "Residency2 candidate requires zero measured actual loads, cache_hit on every measured request and max2 live contexts.",
+    "OrderedDict moves hits to MRU and evicts LRU before replacement creation; live contexts are bounded at2.",
+    "Two-direction corpus never exercises third-route eviction. Separate A,B,A,C,B functional probe should verify B then A eviction and exact reuse/recovery.",
+    "Explicit unload/reload is covered; OS memory pressure, app dispatch and device acceptance remain separate.",
+    "Research cache has one fixed package root; app cache identity and actual whole-app RAM require integration acceptance."
+  ],
+  "next_action": "Prepare ct2_e06_pool_probe.py without execution; root runs only after positive E06."
+}

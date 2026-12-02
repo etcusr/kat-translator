@@ -1,0 +1,42 @@
+{
+  "python": "3.11.17 (main, Oct  9 2026, 15:10:32) [Clang 22.1.3 ]",
+  "sys_path": [
+    "",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python311.zip",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11/lib-dynload"
+  ],
+  "runtime": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+  "kernels": {
+    "qwen35_prefill": {
+      "module": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+      "native": true,
+      "error": "None",
+      "extension": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+      "abi_probe": "passed"
+    },
+    "decode_fast": {
+      "module": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+      "native": true,
+      "error": "None",
+      "extension": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+      "abi_probe": "passed"
+    }
+  },
+  "mlx_version": "0.32.5",
+  "core_file": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/core.cpython-311-darwin.so",
+  "mlx_distribution": "0.32.5",
+  "metal_distribution": "0.32.5",
+  "loaded_images": [
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/core.cpython-311-darwin.so",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libmlx.dylib",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libjaccl.dylib",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/libomlx_qwen35_prefill_kernel_ops.dylib",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/libomlx_decode_fast_kernel_ops.dylib"
+  ],
+  "status": "passed"
+}

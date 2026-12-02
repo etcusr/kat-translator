@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "stage": "E09",
+  "phase": "screen",
+  "created": "2026-12-01T23:50:24.504500-08:00",
+  "status": "beam3_admitted_to_working80_only",
+  "selected_beam": 3,
+  "other_beam": 1,
+  "review_pins": {
+    "e09-blind-review-root/semantic-review.json": "76d0b5a73321280ca8858ef54ca560f1bd9d9fa1e026897a9e168d2ca28e7221",
+    "e09-blind-review-independent/root-independent-review.json": "27123047bc9c787946f258500e3984260147cbc8306dfb67ac24a9388ef1bc36",
+    "e09-blind-screen-r1/mapping.private-until-review.json": "b96e12933885fc49cebf7fa248510c38ba32e6cc3a62c255e06ea3c5a872b64b",
+    "e09-review/screen-r1-independent.json": "34203494e62df436dca8f4547c6149dc94aa25b3991dad09c1c5b0ffd4f85d0e"
+  },
+  "comparisons": [
+    {
+      "beam": 1,
+      "bundle": "bundle-1",
+      "pair_deltas_percent": [
+        -34.73798340312195,
+        -35.519812047442315,
+        -35.44431248679582
+      ],
+      "control_drift_percent": 0.23406457925372326,
+      "paired_ordinary_per_variant": 111,
+      "baseline_p50": 0.3149420419940725,
+      "candidate_p50": 0.22007441602181643,
+      "baseline_p95": 1.079159167013131,
+      "candidate_p95": 0.6650317499879748,
+      "root_semantic_preferences": [
+        {
+          "id": "technical-software",
+          "preferred": "candidate",
+          "blind_preference": "B"
+        },
+        {
+          "id": "prior-ru-booking",
+          "preferred": "candidate",
+          "blind_preference": "A"
+        },
+        {
+          "id": "technical-standby",
+          "preferred": "baseline",
+          "blind_preference": "B"
+        }
+      ],
+      "stress_side_mapping": {
+        "A": "baseline",
+        "B": "candidate"
+      }
+    },
+    {
+      "beam": 3,
+      "bundle": "bundle-2",
+      "pair_deltas_percent": [
+        -10.11072382693181,
+        -10.056929816179306,
+        -10.105835011597753
+      ],
+      "control_drift_percent": -0.030219566819100763,
+      "paired_ordinary_per_variant": 111,
+      "baseline_p50": 0.31687520898412913,
+      "candidate_p50": 0.2928327909903601,
+      "baseline_p95": 1.078454083064571,
+      "candidate_p95": 0.9400163749232888,
+      "root_semantic_preferences": [],
+      "stress_side_mapping": {
+        "A": "candidate",
+        "B": "baseline"
+      }
+    }
+  ],
+  "quality_decision": {
+    "beam3": "Both blinded reviews find no confirmed asymmetric substantive issue in37ordinary cases;8changed outputs are semantically equivalent, including shared failures. No general quality acceptance yet.",
+    "beam1": "One new major standby condition reversal and one fixed major cache-return polarity defect, both inside already-major long outputs; minor arrival/return improvement and malformed title retained. Mixed substantive tradeoff does not establish quality non-inferiority for a speed substitution. Defer without working/heldout expansion."
+  },
+  "shared_errors": {
+    "known_ordinary_major_range_per_profile": [
+      8,
+      9
+    ],
+    "fresh_ordinary_major_per_profile": 3,
+    "range_reason": "Reviewers differ only on airport counter→счетчик severity; preserve both frozen views. Human Она→It is uncertain, not a confirmed major. No acceptance result depends on these shared classifications.",
+    "examples": [
+      "Three known time-of-day errors",
+      "Omitted riverbank sentence",
+      "Long technical input omissions and incorrect actions",
+      "Fresh09:30→08:30",
+      "Lost minus sign−18°C",
+      "Invoice document type lost"
+    ],
+    "scope": "Whole-input OPUS harness; not proof of actual application chunk planner behavior."
+  },
+  "followup": {
+    "phase": "working",
+    "unique_cases": 80,
+    "beam": 3,
+    "heldout20_opened": false,
+    "profile_finalized": false,
+    "runtime_or_product_changed": false,
+    "confirmation100": "Only after working quality review and explicit final-profile freeze."
+  }
+}

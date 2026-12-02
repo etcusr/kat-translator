@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "FROZEN_EXECUTION_RECEIPTS",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/analysis_argv.receipt.json",
+      "bytes": 1672,
+      "sha256": "d518c0bcba36b02cc6fa85ee1af7c8d67eac19bf98df0e8333dc2f8c16a5e6d9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/analysis_argv.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/analysis_argv.stdout.log",
+      "bytes": 245,
+      "sha256": "000123e72fd9408625356e827a15865a750d63f501fbdb4a847c7289fb0dd204"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/completion.json",
+      "bytes": 2327,
+      "sha256": "33d841556295051aac5d09530efbccf3d16e017887d3a0936b5024965b242b24"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/profile_drift_argv.receipt.json",
+      "bytes": 1540,
+      "sha256": "f2bf323c6c8ff24c95eec22959b4c6190af6049ed0a31f2c56c0f135a13172fd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/profile_drift_argv.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/profile_drift_argv.stdout.log",
+      "bytes": 247,
+      "sha256": "be070497d0dc14b8171e418093b4af4e85165626acfe864db8898ed44f0a0901"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/receipt.json",
+      "bytes": 706,
+      "sha256": "d8143958daa71441e764bd1c90d960ac487fc95127379ff3d900e7e0841c1400"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/stdout.log",
+      "bytes": 908,
+      "sha256": "8419dbde4d3536f6568fc5a1a75b597f553996ca4389286f05be7b44822f618d"
+    }
+  ]
+}

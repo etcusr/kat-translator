@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "stage": "E04b",
+  "status": "completed_and_reviewed",
+  "date": "2026-12-01",
+  "host": {
+    "host_id": "m1-max",
+    "cpu": "Apple M1 Max",
+    "memory_gib": 64
+  },
+  "decision": {
+    "big": "retain_current_PyTorch_MPS_float16_residency2",
+    "directions": "retain_selected_CT2_4.6.0_CPU_INT8_FLOAT32",
+    "production_changes": false,
+    "accepted_MPS_candidate": false
+  },
+  "comparisons": {
+    "big_fp16": {
+      "evidence": "evidence/primary/e04b-big-fp16-summary.json",
+      "ordinary_cases": 29,
+      "pairs": [
+        {
+          "delta_percent": -68.30086241662707,
+          "baseline_seconds": 44.442521247896366,
+          "candidate_seconds": 14.087895955890417,
+          "changed": 3,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 2.381787499994971,
+            "candidate_sum_seconds": 1.1251139590749517,
+            "delta_seconds": -1.2566735409200191,
+            "delta_percent": -52.76178252353212,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": -68.07155498365117,
+          "baseline_seconds": 44.72416091593914,
+          "candidate_seconds": 14.279729127069004,
+          "changed": 3,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 2.305098209064454,
+            "candidate_sum_seconds": 1.144741875003092,
+            "delta_seconds": -1.1603563340613618,
+            "delta_percent": -50.3386940087166,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": -68.5492553968216,
+          "baseline_seconds": 44.31727308407426,
+          "candidate_seconds": 13.938112372765318,
+          "changed": 3,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 2.692807749961503,
+            "candidate_sum_seconds": 1.3086014169966802,
+            "delta_seconds": -1.3842063329648226,
+            "delta_percent": -51.403830555100406,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        }
+      ],
+      "drift_percent": -0.0576744884927094,
+      "changed_unique": [
+        "prior-ru-paragraph",
+        "technical-cooling",
+        "technical-standby"
+      ],
+      "measured_requests": 210,
+      "warmup_and_conditioning_requests": 224,
+      "functional_checks": 21,
+      "ordinary_component_totals_by_variant": {
+        "ct2-4.9.1-cpu-float32-from-fp16": {
+          "request_seconds": 177.90084449900314,
+          "prepare_seconds": 12.030614666757174,
+          "run_seconds": 165.85884642065503,
+          "ordinary_requests": 116
+        },
+        "ct2-4.9.1-mps-float16": {
+          "request_seconds": 42.30573745572474,
+          "prepare_seconds": 6.327593420865014,
+          "run_seconds": 35.96974708198104,
+          "ordinary_requests": 87
+        }
+      }
+    },
+    "big_pytorch": {
+      "evidence": "evidence/primary/e04b-big-pytorch-summary.json",
+      "ordinary_cases": 29,
+      "pairs": [
+        {
+          "delta_percent": 44.82839711721303,
+          "baseline_seconds": 10.174127911450341,
+          "candidate_seconds": 14.735026374808513,
+          "changed": 4,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.7896107078995556,
+            "candidate_sum_seconds": 1.3254414160037413,
+            "delta_seconds": 0.5358307081041858,
+            "delta_percent": 67.86011166560162,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": 33.164800129736925,
+          "baseline_seconds": 10.579977834946476,
+          "candidate_seconds": 14.088806337676942,
+          "changed": 4,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.8029330840799958,
+            "candidate_sum_seconds": 1.139972124947235,
+            "delta_seconds": 0.33703904086723924,
+            "delta_percent": 41.9759812554517,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": 37.041119875631566,
+          "baseline_seconds": 10.306866419268772,
+          "candidate_seconds": 14.124645165051334,
+          "changed": 4,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.7929100419860333,
+            "candidate_sum_seconds": 1.3260508340317756,
+            "delta_seconds": 0.5331407920457423,
+            "delta_percent": 67.2384966534619,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        }
+      ],
+      "drift_percent": 0.1976095470565209,
+      "changed_unique": [
+        "mtp-synthetic_long_ru",
+        "prior-ru-paragraph",
+        "technical-cooling",
+        "technical-standby"
+      ],
+      "measured_requests": 210,
+      "warmup_and_conditioning_requests": 224,
+      "functional_checks": 17,
+      "ordinary_component_totals_by_variant": {
+        "existing-pytorch-mps-float16-residency2": {
+          "request_seconds": 41.2552051251987,
+          "prepare_seconds": 0.00031187175773084164,
+          "run_seconds": 41.23047779861372,
+          "ordinary_requests": 116
+        },
+        "ct2-4.9.1-mps-float16": {
+          "request_seconds": 42.94847787753679,
+          "prepare_seconds": 6.878808083361946,
+          "run_seconds": 36.061141002574004,
+          "ordinary_requests": 87
+        }
+      }
+    },
+    "big_int8": {
+      "evidence": "evidence/primary/e04b-big-int8-summary.json",
+      "ordinary_cases": 29,
+      "pairs": [
+        {
+          "delta_percent": 21.138870380506724,
+          "baseline_seconds": 12.146890790900216,
+          "candidate_seconds": 14.71460629045032,
+          "changed": 8,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.794040041975677,
+            "candidate_sum_seconds": 1.126490292022936,
+            "delta_seconds": 0.33245025004725903,
+            "delta_percent": 41.86819712770136,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": 15.924137588748465,
+          "baseline_seconds": 12.54572104185354,
+          "candidate_seconds": 14.543518922058865,
+          "changed": 8,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.7488240000093356,
+            "candidate_sum_seconds": 1.2753852090099826,
+            "delta_seconds": 0.5265612090006471,
+            "delta_percent": 70.31842048252759,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        },
+        {
+          "delta_percent": 18.332975319358845,
+          "baseline_seconds": 12.633822167059407,
+          "candidate_seconds": 14.949977666838095,
+          "changed": 8,
+          "stress": {
+            "available": true,
+            "requests": 1,
+            "baseline_sum_seconds": 0.6945790000027046,
+            "candidate_sum_seconds": 1.1461738330544904,
+            "delta_seconds": 0.4515948330517858,
+            "delta_percent": 65.01705825399667,
+            "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+          }
+        }
+      ],
+      "drift_percent": 1.7166433442313167,
+      "changed_unique": [
+        "mtp-en01",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-gender-context",
+        "prior-ru-paragraph",
+        "technical-cooling",
+        "technical-software",
+        "technical-standby"
+      ],
+      "measured_requests": 210,
+      "warmup_and_conditioning_requests": 224,
+      "functional_checks": 17,
+      "ordinary_component_totals_by_variant": {
+        "selected-product-int8-cpu": {
+          "request_seconds": 49.68184358300641,
+          "prepare_seconds": 4.3409372919704765,
+          "run_seconds": 45.3331655053189,
+          "ordinary_requests": 116
+        },
+        "ct2-4.9.1-mps-float16": {
+          "request_seconds": 44.20810287934728,
+          "prepare_seconds": 8.344841670012102,
+          "run_seconds": 35.85471949947532,
+          "ordinary_requests": 87
+        }
+      }
+    },
+    "directions_fp16": {
+      "evidence": "evidence/primary/e04b-directions-fp16-summary.json",
+      "ordinary_cases": 8,
+      "pairs": [
+        {
+          "delta_percent": -63.905424839610035,
+          "baseline_seconds": 6.905177666805685,
+          "candidate_seconds": 2.4923945429036394,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": -65.44260553107301,
+          "baseline_seconds": 6.670831460040063,
+          "candidate_seconds": 2.305265542003326,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": -63.793665319471025,
+          "baseline_seconds": 6.898182375822216,
+          "candidate_seconds": 2.4975789978634566,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        }
+      ],
+      "drift_percent": 0.12687760416405514,
+      "changed_unique": [],
+      "measured_requests": 56,
+      "warmup_and_conditioning_requests": 84,
+      "functional_checks": 21,
+      "ordinary_component_totals_by_variant": {
+        "ct2-4.9.1-cpu-float32-from-fp16": {
+          "request_seconds": 27.388130293460563,
+          "prepare_seconds": 6.587158623849973,
+          "run_seconds": 20.798411171883345,
+          "ordinary_requests": 32
+        },
+        "ct2-4.9.1-mps-float16": {
+          "request_seconds": 7.295239082770422,
+          "prepare_seconds": 3.396300164749846,
+          "run_seconds": 3.8971087887184694,
+          "ordinary_requests": 24
+        }
+      }
+    },
+    "directions_int8": {
+      "evidence": "evidence/primary/e04b-directions-int8-summary.json",
+      "ordinary_cases": 8,
+      "pairs": [
+        {
+          "delta_percent": 20.557039374093478,
+          "baseline_seconds": 1.6602834587683901,
+          "candidate_seconds": 2.001588583108969,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 30.18965011795627,
+          "baseline_seconds": 1.7843056250130758,
+          "candidate_seconds": 2.322981250239536,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 29.58905357570756,
+          "baseline_seconds": 1.7986778339836746,
+          "candidate_seconds": 2.3308895819354802,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        }
+      ],
+      "drift_percent": -0.12261965777317085,
+      "changed_unique": [],
+      "measured_requests": 56,
+      "warmup_and_conditioning_requests": 84,
+      "functional_checks": 17,
+      "ordinary_component_totals_by_variant": {
+        "selected-product-directional-int8-cpu": {
+          "request_seconds": 6.901514542638324,
+          "prepare_seconds": 1.3061225870624185,
+          "run_seconds": 5.593934377655387,
+          "ordinary_requests": 32
+        },
+        "ct2-4.9.1-mps-float16": {
+          "request_seconds": 6.655459415283985,
+          "prepare_seconds": 2.778401831863448,
+          "run_seconds": 3.875135251204483,
+          "ordinary_requests": 24
+        }
+      }
+    },
+    "shipping_same_version": {
+      "evidence": "evidence/shipping/e04b-shipping-directions-same-version-summary.json",
+      "ordinary_cases": 8,
+      "pairs": [
+        {
+          "delta_percent": 99.43964747585603,
+          "baseline_seconds": 1.7321316262241453,
+          "candidate_seconds": 3.4545572091592476,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 125.75589327057055,
+          "baseline_seconds": 1.8511912089306861,
+          "candidate_seconds": 4.179173249867745,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 114.59598638683484,
+          "baseline_seconds": 1.7918110832106322,
+          "candidate_seconds": 3.8451546682044864,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        }
+      ],
+      "drift_percent": -0.7611480552174421,
+      "changed_unique": [],
+      "measured_requests": 56,
+      "warmup_and_conditioning_requests": 84,
+      "functional_checks": 21,
+      "ordinary_component_totals_by_variant": {
+        "ct2-4.9.1-cpu-int8-same-shipping": {
+          "request_seconds": 7.094081458402798,
+          "prepare_seconds": 1.7960190825397149,
+          "run_seconds": 5.295354958972894,
+          "ordinary_requests": 32
+        },
+        "ct2-4.9.1-mps-float16-from-shipping-int8": {
+          "request_seconds": 11.478885127231479,
+          "prepare_seconds": 7.571833837078884,
+          "run_seconds": 3.9051782944006845,
+          "ordinary_requests": 24
+        }
+      }
+    },
+    "shipping_selected_cpu": {
+      "evidence": "evidence/shipping/e04b-shipping-directions-selected-cpu-summary.json",
+      "ordinary_cases": 8,
+      "pairs": [
+        {
+          "delta_percent": 106.00439261037585,
+          "baseline_seconds": 1.8495091660879552,
+          "candidate_seconds": 3.8100701238727197,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 104.5185506059203,
+          "baseline_seconds": 1.8558402920607477,
+          "candidate_seconds": 3.7955376668833196,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        },
+        {
+          "delta_percent": 119.16103824812585,
+          "baseline_seconds": 1.9140018341131508,
+          "candidate_seconds": 4.194746291730553,
+          "changed": 0,
+          "stress": {
+            "available": false,
+            "reason": "empty subset",
+            "requests": 0
+          }
+        }
+      ],
+      "drift_percent": -0.17737576191927396,
+      "changed_unique": [],
+      "measured_requests": 56,
+      "warmup_and_conditioning_requests": 84,
+      "functional_checks": 17,
+      "ordinary_component_totals_by_variant": {
+        "selected-product-ct2-4.6.0-int8": {
+          "request_seconds": 7.465579877374694,
+          "prepare_seconds": 1.8738952542189509,
+          "run_seconds": 5.590172331547365,
+          "ordinary_requests": 32
+        },
+        "ct2-4.9.1-mps-float16-from-shipping-int8": {
+          "request_seconds": 11.800354082486592,
+          "prepare_seconds": 7.875759332906455,
+          "run_seconds": 3.922730540856719,
+          "ordinary_requests": 24
+        }
+      }
+    }
+  },
+  "counts": {
+    "primary": {
+      "process_blocks": 38,
+      "measured_requests": 762,
+      "warmup_and_conditioning_requests": 868,
+      "functional_checks": 102,
+      "skipped": 0
+    },
+    "shipping": {
+      "process_blocks": 16,
+      "measured_requests": 120,
+      "warmup_and_conditioning_requests": 184,
+      "functional_checks": 44,
+      "skipped": 0
+    },
+    "total": {
+      "process_blocks": 54,
+      "measured_requests": 882,
+      "warmup_and_conditioning_requests": 1052,
+      "functional_checks": 146,
+      "skipped": 0
+    }
+  },
+  "thermal": {
+    "all_measured_and_warmup_nominal": true,
+    "maximum": 0
+  },
+  "results": {
+    "all_measured_and_warmup_code_zero": true,
+    "all_functional_checks_passed": true,
+    "unique_known_inputs": 38,
+    "quality_repetitions_are_not_independent": true
+  },
+  "actual_native_profiles": [
+    {
+      "device": "cpu",
+      "saved_compute_type": "float16",
+      "effective_compute_type": "float32"
+    },
+    {
+      "device": "cpu",
+      "saved_compute_type": "int8_float16",
+      "effective_compute_type": "int8_float32"
+    },
+    {
+      "device": "mps",
+      "saved_compute_type": "float16",
+      "effective_compute_type": "float16"
+    },
+    {
+      "device": "mps",
+      "saved_compute_type": "int8_float16",
+      "effective_compute_type": "float16"
+    }
+  ],
+  "product_compute_evidence": "Selected CPU4.6/PyTorch metadata records fixed CPU/int8_float32 and MPS/float16. CPU4.6 production bridge has no research-info ABI; new native profiles assert actual telemetry after each successful prepare.",
+  "converter_versions": {
+    "ctranslate2": "4.8.2",
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.2"
+  },
+  "source_models": [
+    {
+      "route": "en-zle",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-en-zle",
+      "revision": "708be1d372fe4c358a352f404e6dc9ca0126ba48",
+      "original_weights_sha256": "e68caa9a233c177a3489257b69c18cece6da97767ab2581918ce3fc3c3899416",
+      "scope": "Big; existing pinned PyTorch originals"
+    },
+    {
+      "route": "zle-en",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-zle-en",
+      "revision": "09a40f722d6d8b76aaad6fe51a06c914622a13d1",
+      "original_weights_sha256": "78608083ed48db06dd4b0afdb58b1ac7e2a3648b295fac58449c131c7bf0cc2c",
+      "scope": "Big; existing pinned PyTorch originals"
+    },
+    {
+      "route": "en-es",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-en-es",
+      "revision": "8f4d4924189681076e9c642b2fd85278d793fd4d",
+      "license": "cc-by-4.0",
+      "scope": "Directions; freshly retrieved official source checkpoint"
+    },
+    {
+      "route": "cat_oci_spa-en",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-cat_oci_spa-en",
+      "revision": "bf61da0ad53492bb780ec0b2c52981b9c95332e9",
+      "license": "cc-by-4.0",
+      "scope": "Directions; freshly retrieved official source checkpoint"
+    },
+    {
+      "route": "zle-de",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-zle-de",
+      "revision": "b2e247f0c413ca6aa51a32f2f2be8666cf72405e",
+      "license": "cc-by-4.0",
+      "scope": "Directions; freshly retrieved official source checkpoint"
+    },
+    {
+      "route": "de-zle",
+      "repo": "Helsinki-NLP/opus-mt-tc-big-de-zle",
+      "revision": "d4db2a2cbaa6c2f1ea57d0ed40924d35767b05f9",
+      "license": "cc-by-4.0",
+      "scope": "Directions; freshly retrieved official source checkpoint"
+    }
+  ],
+  "quality": {
+    "reviewed_unique_changed_big_inputs": 9,
+    "ordinary_changed_big_inputs": 8,
+    "stress_changed_big_inputs": 1,
+    "review_type": "Model-assisted; first three FP16 cases masked before unmasking; later all-change packet declares prior exposure, not a fully independent human-panel review.",
+    "additional_major_candidate_regression": "technical-standby condition reversal: until versus while",
+    "additional_minor_candidate_regression": "prior-ru-paragraph: airport rack versus counter",
+    "shared_errors_retained": true,
+    "directional_changed_outputs": 0,
+    "boundary": "Whole-input harness differs from application sentence planner; code0/EOS is not semantic completeness."
+  },
+  "shipping_gate": {
+    "directions": "admitted once and completed; same saved artifacts eliminate source/serialized-precision change, no benefit assumed",
+    "big": "not_admitted; candidate slower than actual PyTorch route and adds a major condition regression"
+  },
+  "active_mps_decode_probe": {
+    "gate_met": false,
+    "status": "prepared_not_built_not_run",
+    "reason": "MPS backend rejected before adoption; targeted cancellation probe is unnecessary for accepting a rejected route"
+  },
+  "limits": [
+    "No app sentence-planner/Voice/OCR throughput acceptance.",
+    "No energy, first-audible-phrase, whole-app RAM, OS memory-pressure or physical-device claim.",
+    "No production packaging, signing, installation, Store or push.",
+    "FP16 directional originals have frozen revisions; historical original revisions of shipping INT8 were not recorded. Tokenizer match is not proof of identical original weights."
+  ],
+  "evidence_sha256": {
+    "evidence/primary/state.json": "b3e9b78323b38b29dde4c290101227c6eafabbd01a548d8b43fc2ef80b9c16fa",
+    "evidence/primary/runtime-pins.json": "6d69113003ca793f194fb62d6e1bf643e8e4e3ebe4bc0f0bcfeed3a0b86e464c",
+    "evidence/primary/predeclared-plan.json": "9a63a5e8feab26a32b91b96671297bf8b6078da9acac4fdb217f3e22c744499f",
+    "evidence/primary/e04b-big-int8-summary.json": "5f7f290e37c188a308e114691f264185e157351d29bc52e324c4344ca5fa30c3",
+    "evidence/primary/e04b-directions-int8-summary.json": "004c24a659f13883a9a6e41b39adfc8963ce98971c7a68a965ad9f7e646b443d",
+    "evidence/primary/e04b-big-fp16-summary.json": "40d4161e189336c5c545295d7911f9800b13bb0ecb5e04531a442c2dab7a7934",
+    "evidence/primary/e04b-directions-fp16-summary.json": "714e3f3da84985daad22487c732f0dfcd6aed9de260968b9efead36917fb0bac",
+    "evidence/primary/e04b-big-smoke-summary.json": "58c4063acbf1a3a68446e78810a55231c89a3d381c7542b1f6053a902c328691",
+    "evidence/primary/e04b-big-pytorch-summary.json": "795f0bf31bb33ee31bb21aaba6c3c379c8b572ebb43ca893d045d6d44ca33376",
+    "evidence/primary/e04b-direction-existing-mps-smoke-summary.json": "c6405e29154ba2a0d061f45915b4f807f86170f54b99042341d3dd0b99e28f21",
+    "evidence/shipping/state.json": "d22522d46c464e3135d9f60004303e57449d9b6be19d3865a0a3b862ac7bcaa6",
+    "evidence/shipping/runtime-pins.json": "1575c1210adabb71578eadf84f8b31df66922634004dd4b86b0ce5e1dafcb95a",
+    "evidence/shipping/predeclared-plan.json": "c2254f5c3eea69e22046a6f9b742b1555e82659ab328a7693e6104ae4328b1bb",
+    "evidence/shipping/e04b-shipping-directions-selected-cpu-summary.json": "1909ac65d278f5c2b7c31a8af19d316b5f78d752e9acfb3e8d7fb986c2eddead",
+    "evidence/shipping/e04b-shipping-directions-same-version-summary.json": "6ef6f7cbdd48fdaa3596aab38c2ad9e6069ca0d445e904e733c8bd9d9035d8b7",
+    "evidence/shipping/e04b-shipping-directions-smoke-summary.json": "b3003d60bcc90ca8246a735f61f0401229424b0c7ac891e4d3eee92d8bd5b410",
+    "evidence/primary/big-decision.json": "3a64d369d21cdffcfb9c9307844237932cbff2f4ee67f59b5915097580714caa",
+    "evidence/primary/blind-fp16-changes-review.json": "5904336d57417090612e08a6d0dd91bbff6296ca0b6ec5c3d621b12e6b07e6de",
+    "evidence/primary/blind-big-all-review.json": "515d91a13ad2972c78be956301d24ddc70bac9868b1d878e764336cf078bcfd4",
+    "evidence/primary/fp16-big/conversion-state.json": "bf01a1a2da5e3b085d300c5667b0bf25c744b68b5cbd06beaef93caf4f6c9412",
+    "evidence/primary/fp16-big/model-manifest.json": "5cea4c0d990c58802d89041771b757f95a8d0ee3c55a7706fedfce5d43ee45f1",
+    "evidence/primary/direction-originals/state.json": "66f011137b35d1e6be6a15d51715538a0f4a72502fe522b83b3717c985622bda",
+    "evidence/primary/direction-originals/ct2-fp16/model-manifest.json": "c62106df10f61e24326e506313630491e84d87c3312638fdfc7109a32f4eb2bd",
+    "provenance/shipping-admission.json": "e528dbdad17f72133674ce70c6fee1e02fa792ac9957edd75b783f16c0c30a3d"
+  }
+}

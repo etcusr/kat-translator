@@ -1,0 +1,41 @@
+{
+  "original_snapshot_sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943",
+  "checked": [
+    {
+      "source": "index2-gguf-api.json",
+      "repository": "IndexTeam/Index-Translate-2B-GGUF",
+      "revision": "3a0eca6ce931d88d00614d427ab3ed8ff0743902",
+      "file": "Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "bytes": 1312164352,
+      "revision_same_as_expected": true,
+      "artifact_same_as_expected": true,
+      "expected_revision_in_original_snapshot": true,
+      "expected_sha_in_original_snapshot": true
+    },
+    {
+      "source": "index9-gguf-api.json",
+      "repository": "IndexTeam/Index-Translate-9B-GGUF",
+      "revision": "645939fbab839a656f1bc39975a872bc8ad749f8",
+      "file": "Index-Translate-9B.Q4_K_M.gguf",
+      "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "bytes": 5780090304,
+      "revision_same_as_expected": true,
+      "artifact_same_as_expected": true,
+      "expected_revision_in_original_snapshot": true,
+      "expected_sha_in_original_snapshot": true
+    },
+    {
+      "source": "index9-mlx-api.json",
+      "repository": "rariruluis/Index-Translate-9B-MLX-4bit-MTP",
+      "revision": "60fdfb05568b8a370cf0d95b0959fd8ac9877533",
+      "file": "model.safetensors",
+      "sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05",
+      "bytes": 5223280226,
+      "revision_same_as_expected": true,
+      "artifact_same_as_expected": true,
+      "expected_revision_in_original_snapshot": true,
+      "expected_sha_in_original_snapshot": true
+    }
+  ]
+}

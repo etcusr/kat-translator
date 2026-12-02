@@ -1,0 +1,163 @@
+{
+  "schema": "kat.e11.profile-source-pins.v1",
+  "created": "2026-12-02T00:21:56.693752-08:00",
+  "observed_head": "8e6b22b2f7ef7a12529e0162b501929206d38e8a",
+  "scope": "Small source/project/config/manifest file pins only; no runtime-tree/model/native-binary hashes. Signing config/certificate-bearing receipt contents are not serialized.",
+  "files": [
+    {
+      "path": "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "bytes": 115878,
+      "sha256": "58e76f856dc23d329a7141390914dbc47bcae4f2443f653268dc1a053ef5f147"
+    },
+    {
+      "path": "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "bytes": 1975,
+      "sha256": "15cfffe818bcd87d8ad349393e8d24d39e528626100bd68ca22b17268b2da9ab"
+    },
+    {
+      "path": ".build/macos-store-project/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "bytes": 115771,
+      "sha256": "364c8dc7d4f291275280f19ff0d5d20f5affe72c74dfcd45bbad3ae9197781ad"
+    },
+    {
+      "path": ".build/macos-store-project/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "bytes": 1975,
+      "sha256": "15cfffe818bcd87d8ad349393e8d24d39e528626100bd68ca22b17268b2da9ab"
+    },
+    {
+      "path": ".build/macos15-project/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "bytes": 115902,
+      "sha256": "f8d80f541abf5402b5888da248e5e52662a31c952fde0d7db5f9b9c4c6eb6b48"
+    },
+    {
+      "path": ".build/macos15-project/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "bytes": 1975,
+      "sha256": "15cfffe818bcd87d8ad349393e8d24d39e528626100bd68ca22b17268b2da9ab"
+    },
+    {
+      "path": ".build/macos-signing.xcconfig",
+      "bytes": 138,
+      "sha256": "dafe89e9bfad711d841cd6f9fea66d8f2a6a630a3e02fc6bbeaf2c8974984852"
+    },
+    {
+      "path": "apps/macos/KatMac.entitlements",
+      "bytes": 247,
+      "sha256": "289696af9834a7ee41aca4c1cd3aa95fc38f9ae2e83655b1d4b86c1ccab771ee"
+    },
+    {
+      "path": "apps/macos/KatMacStore.entitlements",
+      "bytes": 425,
+      "sha256": "f7a73ab2b1e775bfaa035f1a1ccc57c742e6755f04dbfa5d1640302312cf4320"
+    },
+    {
+      "path": "apps/macos/KatMacHelper.entitlements",
+      "bytes": 288,
+      "sha256": "def90a0f9a48b78e8aaa6812ed5ad35662b83645bd249d056db00aeeb14c0f30"
+    },
+    {
+      "path": "apps/macos/Info.plist",
+      "bytes": 2166,
+      "sha256": "106921f841d1dc5efd4a9b11979af291dbb6e92b5f92955ccb3cd5b18496b4bb"
+    },
+    {
+      "path": ".build/macos15-config/Info.plist",
+      "bytes": 2220,
+      "sha256": "b33d09d3c0776e3a909008c83aedf088434ac29adbfd2b739deb1944f397be21"
+    },
+    {
+      "path": ".build/macos-appstore/1.1.0-79/Info.plist",
+      "bytes": 2278,
+      "sha256": "0374fb0a679c6f8fb98bf38f1b8260c3f52b4df79d3352d4b3f2cd032d2ccc1e"
+    },
+    {
+      "path": "scripts/mac-build-profile.py",
+      "bytes": 868,
+      "sha256": "894c9d478ef8ad6050104ba0646af22c63de02264c3831ef1b105cc42daacbb6"
+    },
+    {
+      "path": "scripts/bundle-macos-runtimes.py",
+      "bytes": 12200,
+      "sha256": "ee5d5e26e005748d71b8b316a5f5066e1497d9f12238a6391cde4c9da5217658"
+    },
+    {
+      "path": "scripts/build-identity.py",
+      "bytes": 4381,
+      "sha256": "e63996cf56945dbb3ddb1c5cdb1de4038c81eae02d233907a9787a5a4b167d63"
+    },
+    {
+      "path": "scripts/prepare-index-mlx.py",
+      "bytes": 15105,
+      "sha256": "e7feabf2f35ab347415e4da0bdf466e46b2a1170e40bebb2f2100a0ba552af9f"
+    },
+    {
+      "path": "scripts/prepare-macos-store-python.py",
+      "bytes": 3627,
+      "sha256": "90161ce6693f84b2ef0046876eac652cd696d80747f431e4a0f8625158eaafe0"
+    },
+    {
+      "path": "scripts/archive-macos-appstore.sh",
+      "bytes": 6068,
+      "sha256": "ffe2b152e15a431f4ac28b99238f983d0d0922a3d609d1f12631f61e863cdb7a"
+    },
+    {
+      "path": "scripts/build-macos15-26.sh",
+      "bytes": 806,
+      "sha256": "4ca9f08b21c1a385f4b9d8108a45666e5ede87e73a1fe19cbdddea1f62469ed7"
+    },
+    {
+      "path": "Dependencies/index-mlx.lock.json",
+      "bytes": 6741,
+      "sha256": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674"
+    },
+    {
+      "path": "Dependencies/build/index-mlx/runtime-files.json",
+      "bytes": 1070231,
+      "sha256": "e6757e22b931444b33f5f765245ff982aa151361b3948c7e5ad43f256821f7d0"
+    },
+    {
+      "path": "Dependencies/build/index-mlx-macos15/runtime-files.json",
+      "bytes": 1068316,
+      "sha256": "563b5854b6ff429085bc01cc5f9e27d05e5dbb034930345e8b0c793b1eb7d63f"
+    },
+    {
+      "path": "Dependencies/build/macos-store-python/3.11.17-no-tls-v1/provenance.json",
+      "bytes": 529,
+      "sha256": "5adce8c7124236bd86ab2e603581f31fe6e899be5454373a4e3c90bbfc449986"
+    },
+    {
+      "path": ".build/signing-readiness-2026-12-01/current-status.json",
+      "bytes": 4402,
+      "sha256": "8a174186c9336b3c0d7f404a2e3e083ce5a9e5a603bb6d8b6d668fec5c6f2b48"
+    },
+    {
+      "path": ".build/signing-readiness-2026-12-01/publication-continuation.json",
+      "bytes": 3055,
+      "sha256": "690129d7d256956cdcbc64277546136874ee21e16999a5fb7f71b3633c8fbb55"
+    },
+    {
+      "path": "shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    {
+      "path": "shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "bytes": 5958,
+      "sha256": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "bytes": 34315,
+      "sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    }
+  ]
+}

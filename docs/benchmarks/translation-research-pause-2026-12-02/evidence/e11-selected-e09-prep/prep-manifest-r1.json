@@ -1,0 +1,81 @@
+{
+  "admission": "Root selects committed HEAD after E09 app and E10 decisions; all executions separately reserved",
+  "audio_corpus_and_shared_file_inventory_unchanged": true,
+  "concise_commands": {
+    "bytes": 6126,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/COMMANDS.ru.md",
+    "sha256": "df1308cff2b54d486c62324e4d044d9b8e6ab1aef13e3aec39935478f3edb230"
+  },
+  "existing_control_hosts_not_touched": true,
+  "independent_review": {
+    "agent": "/root/e03_seed_review",
+    "scope": "source only; no runtime or typecheck PASS",
+    "state": "four diffs and live patch reviewed without preliminary concrete blockers; final exact pin receipt pending"
+  },
+  "kind": "E11 selected E09 source preparation",
+  "live_contract_patch": {
+    "bytes": 1516,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/live-contract-patch-r1.json",
+    "sha256": "deb961c203eed515fed0bdc0ddd5473d46046e35508f233c724275794a8feb8d"
+  },
+  "measured_fullchain_suffix_byte_identical": true,
+  "oracles": {
+    "bytes": 12157,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/opus_selected_oracles.json",
+    "sha256": "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
+  },
+  "readme": {
+    "bytes": 21232,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/README.ru.md",
+    "sha256": "b15295723b6554ce4ab0ccd6149de11e88271afb9cca6a39f6d61c4fab55c694"
+  },
+  "registered_Opus_source_unchanged": {
+    "bytes": 52132,
+    "path": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+    "sha256": "fd2a18ba22464e7a67059ae0527879ddd034031d5260ad98f174f14e97772009"
+  },
+  "schema": 1,
+  "source_manifest": {
+    "bytes": 7725,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/source-manifest-r2.json",
+    "sha256": "ed12518b8aa820b962f8c378f64f443e4318c50ddf0e5a050c60b176a5dcd07c"
+  },
+  "status": "source_only_not_applied_not_typechecked_not_prepared_not_run",
+  "unchanged_original_pins": {
+    "e11_candidate_checks.swift": {
+      "bytes": 22699,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "sha256": "25e26e0b6ea65892b284d73ac8ce8ba6bd4c4b27a51dc8e033afad6c12b50be1"
+    },
+    "e11_closed_audio_cases.json": {
+      "bytes": 2606,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    "e11_fullchain_common.swift": {
+      "bytes": 35476,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "sha256": "5000caef652ee829f420d70ace5a4e72c9d5d05c84e4bfa24fec4c7bd34fc49c"
+    },
+    "e11_guard_support.swift": {
+      "bytes": 5435,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb"
+    },
+    "e11_prepare_app_host.py": {
+      "bytes": 34315,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658"
+    },
+    "e11_prepare_fixtures.py": {
+      "bytes": 11646,
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    "packaged_runtime_probe.py": {
+      "bytes": 12121,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-prep/packaged_runtime_probe.py",
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    }
+  }
+}

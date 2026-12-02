@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "JSON/source-path/metadata consistency only",
+  "checks": [
+    {
+      "check": "37-small-input-pins-stable",
+      "status": "passed",
+      "no_runtime_or_weight_tree_hashed": true
+    },
+    {
+      "check": "five-exact-existing-test-selectors-source-only",
+      "status": "passed",
+      "typecheck_or_runtime": false
+    },
+    {
+      "check": "ios-turbo-override-is-Q8-not-Mac-F16",
+      "status": "passed",
+      "id": "whisper-large-v3-turbo-q8_0"
+    },
+    {
+      "check": "retained-lab-current-source-graph-mismatch",
+      "status": "confirmed",
+      "currentOnly": 5,
+      "labOnly": 2,
+      "actualBuild": false
+    },
+    {
+      "check": "recipe-no-execution-and-explicit-claim-boundaries",
+      "status": "passed"
+    }
+  ],
+  "build": false,
+  "importsOfProductionRuntime": false,
+  "deviceDiscovery": false,
+  "modelsReadOrHashed": false,
+  "signatureOrSettingsMutation": false
+}

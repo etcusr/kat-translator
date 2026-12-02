@@ -1,0 +1,1691 @@
+{
+  "schema": 1,
+  "status": "RAW_INTEGRITY_SUPPORTED",
+  "created_unix": 1796204069.587696,
+  "stage": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1",
+  "independence": "Separate stdlib recomputation of raw; reviewer also authored the adapter. Not independent authorship or a new linguistic quality review.",
+  "counts": {
+    "processes": 7,
+    "measured": 700,
+    "paired_per_variant": 300,
+    "conditioning": 700,
+    "warmups": 14,
+    "lifecycle_requests": 28,
+    "validation_rows": 21,
+    "total_harness_requests": 1442,
+    "code0": 1435,
+    "expected_empty_cancellations": 7,
+    "skipped": 0,
+    "unique_corpus_inputs": 100,
+    "unique_warmup_inputs": 2
+  },
+  "actual_pids": [
+    32368,
+    32442,
+    32513,
+    32589,
+    32661,
+    32743,
+    32815
+  ],
+  "runs": [
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-01-baseline",
+      "role": "baseline",
+      "pid": 32368,
+      "seed": 6901,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-01-baseline.jsonl",
+        "bytes": 729832,
+        "sha256": "e9fb21b1f9d7f39f627b1f2fdbdbdf2f08e6f869cc7920fefa6fff97864f0bec"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 30.46107162674889,
+        "mean": 0.3046107162674889,
+        "p50": 0.21288045903202146,
+        "p95": 0.7038047079695389,
+        "min": 0.07955862500239164,
+        "max": 1.1476934580132365,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1479640480,
+        "resident": 587792384,
+        "resident_process_peak": 613892096,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-01-baseline.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-02-candidate",
+      "role": "candidate",
+      "pid": 32442,
+      "seed": 6901,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-02-candidate.jsonl",
+        "bytes": 729544,
+        "sha256": "09d4d1a317775bfe5e8f539f08ea9edc5e2beac82b6ce53b6eda86e697c4141b"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 27.564913293579593,
+        "mean": 0.27564913293579596,
+        "p50": 0.19551870902068913,
+        "p95": 0.6341065410524607,
+        "min": 0.0746681250166148,
+        "max": 0.9696736671030521,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1499530632,
+        "resident": 585154560,
+        "resident_process_peak": 611221504,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-02-candidate.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-03-candidate",
+      "role": "candidate",
+      "pid": 32513,
+      "seed": 6902,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-03-candidate.jsonl",
+        "bytes": 729555,
+        "sha256": "60be4da54959ab10c6318715c90da6dca4aea1204d915e682993131b71cb340f"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 27.619397619739175,
+        "mean": 0.2761939761973917,
+        "p50": 0.20392404100857675,
+        "p95": 0.646188999991864,
+        "min": 0.07786462502554059,
+        "max": 0.9624178340891376,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1500693896,
+        "resident": 586317824,
+        "resident_process_peak": 611303424,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-03-candidate.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-04-baseline",
+      "role": "baseline",
+      "pid": 32589,
+      "seed": 6902,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-04-baseline.jsonl",
+        "bytes": 729893,
+        "sha256": "6aa0b2c944f108ae9028ae4f41ba98446cdc09d159e45ba8e5f8f6220c80b9c7"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 30.331973125459626,
+        "mean": 0.30331973125459627,
+        "p50": 0.21769570792093873,
+        "p95": 0.7305942500242963,
+        "min": 0.07894408307038248,
+        "max": 1.1143313329666853,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1492993392,
+        "resident": 587005952,
+        "resident_process_peak": 612024320,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-04-baseline.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-05-baseline",
+      "role": "baseline",
+      "pid": 32661,
+      "seed": 6903,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-05-baseline.jsonl",
+        "bytes": 729842,
+        "sha256": "45938fe1f603ac42223d1803ea4c86ee8b6c387fc921c0c468bc77da15b73f35"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 31.428777879220434,
+        "mean": 0.3142877787922043,
+        "p50": 0.22791749995667487,
+        "p95": 0.8199931249255314,
+        "min": 0.079584666993469,
+        "max": 1.115890333079733,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1494156680,
+        "resident": 588152832,
+        "resident_process_peak": 614252544,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-05-baseline.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-06-candidate",
+      "role": "candidate",
+      "pid": 32743,
+      "seed": 6903,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-06-candidate.jsonl",
+        "bytes": 729560,
+        "sha256": "d1a1e8aef54f2f76578c8f9bd704fcd26996bb52e8ac939ac8bd99364a8dcc9b"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 27.494756916654296,
+        "mean": 0.27494756916654295,
+        "p50": 0.19546804204583168,
+        "p95": 0.6340676669497043,
+        "min": 0.07454475003760308,
+        "max": 0.9645706249866635,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1502135688,
+        "resident": 587759616,
+        "resident_process_peak": 611762176,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-06-candidate.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    },
+    {
+      "id": "e09-actual-scalar5-vs-ruen3-07-baseline",
+      "role": "baseline",
+      "pid": 32815,
+      "seed": 6901,
+      "raw": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-07-baseline.jsonl",
+        "bytes": 729884,
+        "sha256": "8a0e530ca8127c59898f511a5210ce70a871ae6b8d54ceb92e3d5d1aac723c32"
+      },
+      "counts": {
+        "measured": 100,
+        "conditioning": 100,
+        "warmup": 2,
+        "lifecycle_requests": 4,
+        "validation_rows": 3,
+        "completed_requests": 206
+      },
+      "request": {
+        "n": 100,
+        "sum": 30.34067841875367,
+        "mean": 0.3034067841875367,
+        "p50": 0.2182837090222165,
+        "p95": 0.7035673329373822,
+        "min": 0.07917887496296316,
+        "max": 1.1134270000038669,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "after_close_process_memory": {
+        "footprint": 1491764544,
+        "resident": 585809920,
+        "resident_process_peak": 611876864,
+        "thermal": 0,
+        "metal_allocated": 3801088
+      },
+      "loaded_before_close": {
+        "created_contexts": 1,
+        "evicted_contexts": 0,
+        "live_contexts": 1,
+        "runtimes": {
+          "pytorch": {
+            "device": "mps",
+            "effective_compute_type": "float16",
+            "load_count": 3,
+            "loaded": true,
+            "loaded_directions": [
+              "en-zle"
+            ],
+            "implementation": "production Engine.run"
+          }
+        },
+        "total_actual_loads": 3
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-07-baseline.stderr.log",
+        "bytes": 50,
+        "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "baseline_run": "e09-actual-scalar5-vs-ruen3-01-baseline",
+      "candidate_run": "e09-actual-scalar5-vs-ruen3-02-candidate",
+      "baseline": {
+        "n": 100,
+        "sum": 30.46107162674889,
+        "mean": 0.3046107162674889,
+        "p50": 0.21288045903202146,
+        "p95": 0.7038047079695389,
+        "min": 0.07955862500239164,
+        "max": 1.1476934580132365,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 100,
+        "sum": 27.564913293579593,
+        "mean": 0.27564913293579596,
+        "p50": 0.19551870902068913,
+        "p95": 0.6341065410524607,
+        "min": 0.0746681250166148,
+        "max": 0.9696736671030521,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -9.507736197389994,
+      "p50_delta_percent": -8.155633490399783,
+      "p95_delta_percent": -9.903054942351252
+    },
+    {
+      "baseline_run": "e09-actual-scalar5-vs-ruen3-04-baseline",
+      "candidate_run": "e09-actual-scalar5-vs-ruen3-03-candidate",
+      "baseline": {
+        "n": 100,
+        "sum": 30.331973125459626,
+        "mean": 0.30331973125459627,
+        "p50": 0.21769570792093873,
+        "p95": 0.7305942500242963,
+        "min": 0.07894408307038248,
+        "max": 1.1143313329666853,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 100,
+        "sum": 27.619397619739175,
+        "mean": 0.2761939761973917,
+        "p50": 0.20392404100857675,
+        "p95": 0.646188999991864,
+        "min": 0.07786462502554059,
+        "max": 0.9624178340891376,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -8.942957632530701,
+      "p50_delta_percent": -6.326108605394953,
+      "p95_delta_percent": -11.552958434811856
+    },
+    {
+      "baseline_run": "e09-actual-scalar5-vs-ruen3-05-baseline",
+      "candidate_run": "e09-actual-scalar5-vs-ruen3-06-candidate",
+      "baseline": {
+        "n": 100,
+        "sum": 31.428777879220434,
+        "mean": 0.3142877787922043,
+        "p50": 0.22791749995667487,
+        "p95": 0.8199931249255314,
+        "min": 0.079584666993469,
+        "max": 1.115890333079733,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 100,
+        "sum": 27.494756916654296,
+        "mean": 0.27494756916654295,
+        "p50": 0.19546804204583168,
+        "p95": 0.6340676669497043,
+        "min": 0.07454475003760308,
+        "max": 0.9645706249866635,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -12.517257201932653,
+      "p50_delta_percent": -14.237370064611776,
+      "p95_delta_percent": -22.674026442930504
+    }
+  ],
+  "drift": {
+    "baseline": {
+      "n": 100,
+      "sum": 30.46107162674889,
+      "mean": 0.3046107162674889,
+      "p50": 0.21288045903202146,
+      "p95": 0.7038047079695389,
+      "min": 0.07955862500239164,
+      "max": 1.1476934580132365,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "candidate": {
+      "n": 100,
+      "sum": 30.34067841875367,
+      "mean": 0.3034067841875367,
+      "p50": 0.2182837090222165,
+      "p95": 0.7035673329373822,
+      "min": 0.07917887496296316,
+      "max": 1.1134270000038669,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "delta_percent": -0.3952362854151792,
+    "p50_delta_percent": 2.538161564834973,
+    "p95_delta_percent": -0.03372740043776634
+  },
+  "pooled": {
+    "baseline": {
+      "n": 300,
+      "sum": 92.22182263142895,
+      "mean": 0.3074060754380965,
+      "p50": 0.22233970800880343,
+      "p95": 0.817947292001918,
+      "min": 0.07894408307038248,
+      "max": 1.1476934580132365,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "candidate": {
+      "n": 300,
+      "sum": 82.67906782997306,
+      "mean": 0.2755968927665769,
+      "p50": 0.20392404100857675,
+      "p95": 0.646188999991864,
+      "min": 0.07454475003760308,
+      "max": 0.9696736671030521,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "delta_percent": -10.3476102826488,
+    "p50_delta_percent": -8.282671217458615,
+    "p95_delta_percent": -20.99869926700011
+  },
+  "first_completed_scalar": {
+    "baseline": {
+      "n": 300,
+      "sum": 92.22003095969558,
+      "mean": 0.30740010319898525,
+      "p50": 0.2223334169248119,
+      "p95": 0.8179416670463979,
+      "min": 0.07893904205411673,
+      "max": 1.147686833050102,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "candidate": {
+      "n": 300,
+      "sum": 82.67730817606207,
+      "mean": 0.27559102725354023,
+      "p50": 0.20391833304893225,
+      "p95": 0.6461826249724254,
+      "min": 0.07453945896122605,
+      "max": 0.9696662500500679,
+      "p95_n_at_least_100": true,
+      "quantile_method": "nearest rank; even-n p50 not averaged"
+    },
+    "delta_percent": -10.347776599428949,
+    "p50_delta_percent": -8.2826433068796,
+    "p95_delta_percent": -20.99893537569708
+  },
+  "components": {
+    "count_seconds": {
+      "baseline": {
+        "n": 300,
+        "sum": 0.053339798003435135,
+        "mean": 0.00017779932667811712,
+        "p50": 0.0001486249966546893,
+        "p95": 0.00031100003980100155,
+        "min": 9.179196786135435e-05,
+        "max": 0.0008998330449685454,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 300,
+        "sum": 0.05159874737728387,
+        "mean": 0.00017199582459094623,
+        "p50": 0.00014370796270668507,
+        "p95": 0.00030070904176682234,
+        "min": 9.458395652472973e-05,
+        "max": 0.000567625043913722,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -3.2640742772200526,
+      "p50_delta_percent": -3.3083492404903714,
+      "p95_delta_percent": -3.309002159859553
+    },
+    "prepare_seconds": {
+      "baseline": {
+        "n": 300,
+        "sum": 0.0013296720571815968,
+        "mean": 4.432240190605323e-06,
+        "p50": 4.249974153935909e-06,
+        "p95": 5.416921339929104e-06,
+        "min": 3.2499665394425392e-06,
+        "max": 1.466704998165369e-05,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 300,
+        "sum": 0.0012617029715329409,
+        "mean": 4.205676571776469e-06,
+        "p50": 4.124944098293781e-06,
+        "p95": 5.124951712787151e-06,
+        "min": 2.9170187190175056e-06,
+        "max": 7.792026735842228e-06,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -5.111717982005636,
+      "p50_delta_percent": -2.9419015531268022,
+      "p95_delta_percent": -5.3899550837076315
+    },
+    "run_seconds": {
+      "baseline": {
+        "n": 300,
+        "sum": 92.16405776003376,
+        "mean": 0.3072135258667792,
+        "p50": 0.22217533399816602,
+        "p95": 0.817683708970435,
+        "min": 0.07883783406578004,
+        "max": 1.1471315419767052,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "candidate": {
+        "n": 300,
+        "sum": 82.62320766586345,
+        "mean": 0.27541069221954484,
+        "p50": 0.20377229200676084,
+        "p95": 0.6458631659625098,
+        "min": 0.07443674991372973,
+        "max": 0.9690875830128789,
+        "p95_n_at_least_100": true,
+        "quantile_method": "nearest rank; even-n p50 not averaged"
+      },
+      "delta_percent": -10.352029116395556,
+      "p50_delta_percent": -8.283116608955831,
+      "p95_delta_percent": -21.01308135688168
+    }
+  },
+  "cohorts": {
+    "known": {
+      "unique_inputs": 29,
+      "pooled": {
+        "baseline": {
+          "n": 87,
+          "sum": 31.56481712521054,
+          "mean": 0.36281398994494873,
+          "p50": 0.21769570792093873,
+          "p95": 1.101526957936585,
+          "min": 0.07894408307038248,
+          "max": 1.1476934580132365,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 87,
+          "sum": 28.16300037642941,
+          "mean": 0.3237126480049357,
+          "p50": 0.1895220000296831,
+          "p95": 0.9448763330001384,
+          "min": 0.07454475003760308,
+          "max": 0.9696736671030521,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -10.777242064438031,
+        "p50_delta_percent": -12.941783813894736,
+        "p95_delta_percent": -14.221224801423782
+      },
+      "pairs": [
+        {
+          "baseline": {
+            "n": 29,
+            "sum": 10.52489566616714,
+            "mean": 0.36292743676438416,
+            "p50": 0.21155962499324232,
+            "p95": 1.0795070419553667,
+            "min": 0.07955862500239164,
+            "max": 1.1476934580132365,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 29,
+            "sum": 9.406990043004043,
+            "mean": 0.3243789670001394,
+            "p50": 0.1895220000296831,
+            "p95": 0.9639305410673842,
+            "min": 0.0746681250166148,
+            "max": 0.9696736671030521,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -10.621536389730357,
+          "p50_delta_percent": -10.416744198834316,
+          "p95_delta_percent": -10.706414724134905
+        },
+        {
+          "baseline": {
+            "n": 29,
+            "sum": 10.43670908396598,
+            "mean": 0.3598865201367579,
+            "p50": 0.21769570792093873,
+            "p95": 1.0804978749947622,
+            "min": 0.07894408307038248,
+            "max": 1.1143313329666853,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 29,
+            "sum": 9.400281333480962,
+            "mean": 0.32414763218899867,
+            "p50": 0.20690729201305658,
+            "p95": 0.9413603330031037,
+            "min": 0.07786462502554059,
+            "max": 0.9624178340891376,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -9.93059921615802,
+          "p50_delta_percent": -4.955732021965364,
+          "p95_delta_percent": -12.877169424542645
+        },
+        {
+          "baseline": {
+            "n": 29,
+            "sum": 10.603212375077419,
+            "mean": 0.3656280129337041,
+            "p50": 0.2181837089592591,
+            "p95": 1.1095993750495836,
+            "min": 0.079584666993469,
+            "max": 1.115890333079733,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 29,
+            "sum": 9.355728999944404,
+            "mean": 0.3226113448256691,
+            "p50": 0.18940674990881234,
+            "p95": 0.9448763330001384,
+            "min": 0.07454475003760308,
+            "max": 0.9645706249866635,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -11.765145608751482,
+          "p50_delta_percent": -13.189325265260843,
+          "p95_delta_percent": -14.845271703770058
+        }
+      ],
+      "drift": {
+        "baseline": {
+          "n": 29,
+          "sum": 10.52489566616714,
+          "mean": 0.36292743676438416,
+          "p50": 0.21155962499324232,
+          "p95": 1.0795070419553667,
+          "min": 0.07955862500239164,
+          "max": 1.1476934580132365,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 29,
+          "sum": 10.462758537149057,
+          "mean": 0.36078477714307094,
+          "p50": 0.21060220792423934,
+          "p95": 1.0790670410497114,
+          "min": 0.07917887496296316,
+          "max": 1.1134270000038669,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -0.5903823751700066,
+        "p50_delta_percent": -0.45255188414782266,
+        "p95_delta_percent": -0.04075942893881912
+      }
+    },
+    "fresh-screen": {
+      "unique_inputs": 8,
+      "pooled": {
+        "baseline": {
+          "n": 24,
+          "sum": 11.889241585042328,
+          "mean": 0.4953850660434303,
+          "p50": 0.4203241670038551,
+          "p95": 0.8199931249255314,
+          "min": 0.3211054999846965,
+          "max": 0.8874356669839472,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 24,
+          "sum": 10.420669459970668,
+          "mean": 0.43419456083211116,
+          "p50": 0.36032004200387746,
+          "p95": 0.7418973749736324,
+          "min": 0.29785274993628263,
+          "max": 0.7441801249515265,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -12.352109380292585,
+        "p50_delta_percent": -14.275678086201339,
+        "p95_delta_percent": -9.523951796424068
+      },
+      "pairs": [
+        {
+          "baseline": {
+            "n": 8,
+            "sum": 3.825626082951203,
+            "mean": 0.4782032603689004,
+            "p50": 0.39011104207020253,
+            "p95": 0.817947292001918,
+            "min": 0.3237918330123648,
+            "max": 0.817947292001918,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 8,
+            "sum": 3.480200042249635,
+            "mean": 0.43502500528120436,
+            "p50": 0.3568654590053484,
+            "p95": 0.7441801249515265,
+            "min": 0.298140584025532,
+            "max": 0.7441801249515265,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -9.029268235098819,
+          "p50_delta_percent": -8.522082043212563,
+          "p95_delta_percent": -9.01857219550749
+        },
+        {
+          "baseline": {
+            "n": 8,
+            "sum": 3.792893750942312,
+            "mean": 0.474111718867789,
+            "p50": 0.39139016694389284,
+            "p95": 0.8193699590628967,
+            "min": 0.3211054999846965,
+            "max": 0.8193699590628967,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 8,
+            "sum": 3.469477998907678,
+            "mean": 0.43368474986345973,
+            "p50": 0.35573574993759394,
+            "p95": 0.7392209171084687,
+            "min": 0.30079337500501424,
+            "max": 0.7392209171084687,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -8.526886679973156,
+          "p50_delta_percent": -9.109686450403364,
+          "p95_delta_percent": -9.781789174464418
+        },
+        {
+          "baseline": {
+            "n": 8,
+            "sum": 4.2707217511488125,
+            "mean": 0.5338402188936016,
+            "p50": 0.4212895829696208,
+            "p95": 0.8874356669839472,
+            "min": 0.3294926250819117,
+            "max": 0.8874356669839472,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 8,
+            "sum": 3.4709914188133553,
+            "mean": 0.4338739273516694,
+            "p50": 0.36032004200387746,
+            "p95": 0.7418973749736324,
+            "min": 0.29785274993628263,
+            "max": 0.7418973749736324,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -18.725882390261827,
+          "p50_delta_percent": -14.472121654652891,
+          "p95_delta_percent": -16.399869582089654
+        }
+      ],
+      "drift": {
+        "baseline": {
+          "n": 8,
+          "sum": 3.825626082951203,
+          "mean": 0.4782032603689004,
+          "p50": 0.39011104207020253,
+          "p95": 0.817947292001918,
+          "min": 0.3237918330123648,
+          "max": 0.817947292001918,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 8,
+          "sum": 3.819381708977744,
+          "mean": 0.477422713622218,
+          "p50": 0.38851041707675904,
+          "p95": 0.8185046659782529,
+          "min": 0.32335083396174014,
+          "max": 0.8185046659782529,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -0.16322489020259567,
+        "p50_delta_percent": -0.41029984307786593,
+        "p95_delta_percent": 0.06814301872322126
+      }
+    },
+    "new-working": {
+      "unique_inputs": 43,
+      "pooled": {
+        "baseline": {
+          "n": 129,
+          "sum": 34.00208004727028,
+          "mean": 0.26358201587031227,
+          "p50": 0.22454004106111825,
+          "p95": 0.6762036249274388,
+          "min": 0.13600304198917001,
+          "max": 0.7305942500242963,
+          "p95_n_at_least_100": true,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 129,
+          "sum": 30.84715799766127,
+          "mean": 0.2391252557958238,
+          "p50": 0.2047238330123946,
+          "p95": 0.6120941250119358,
+          "min": 0.11759562499355525,
+          "max": 0.646188999991864,
+          "p95_n_at_least_100": true,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -9.2786148530413,
+        "p50_delta_percent": -8.825244689133104,
+        "p95_delta_percent": -9.48079802476397
+      },
+      "pairs": [
+        {
+          "baseline": {
+            "n": 43,
+            "sum": 11.213238129857928,
+            "mean": 0.2607729797641378,
+            "p50": 0.22141454205848277,
+            "p95": 0.6649140419904143,
+            "min": 0.13600304198917001,
+            "max": 0.7038047079695389,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 43,
+            "sum": 10.264961418462917,
+            "mean": 0.2387200329875097,
+            "p50": 0.2047238330123946,
+            "p95": 0.6044065000023693,
+            "min": 0.12004437495488673,
+            "max": 0.6329129160149023,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -8.456760664611206,
+          "p50_delta_percent": -7.538217178923867,
+          "p95_delta_percent": -9.100054769021904
+        },
+        {
+          "baseline": {
+            "n": 43,
+            "sum": 11.24074987322092,
+            "mean": 0.26141278774932375,
+            "p50": 0.22233970800880343,
+            "p95": 0.6663982910104096,
+            "min": 0.13769574998877943,
+            "max": 0.7305942500242963,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 43,
+            "sum": 10.320752037223428,
+            "mean": 0.24001748923775415,
+            "p50": 0.20392404100857675,
+            "p95": 0.613311875029467,
+            "min": 0.11759562499355525,
+            "max": 0.646188999991864,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -8.184488102428311,
+          "p50_delta_percent": -8.282671217458615,
+          "p95_delta_percent": -7.966169286006364
+        },
+        {
+          "baseline": {
+            "n": 43,
+            "sum": 11.548092044191435,
+            "mean": 0.26856028009747523,
+            "p50": 0.22791749995667487,
+            "p95": 0.6781974590849131,
+            "min": 0.13921029190532863,
+            "max": 0.7021283330395818,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 43,
+            "sum": 10.261444541974925,
+            "mean": 0.23863824516220755,
+            "p50": 0.20504983293358237,
+            "p95": 0.6026384579017758,
+            "min": 0.12037712498567998,
+            "max": 0.6270431670127437,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -11.141645713359893,
+          "p50_delta_percent": -10.033308994456092,
+          "p95_delta_percent": -11.141150732868931
+        }
+      ],
+      "drift": {
+        "baseline": {
+          "n": 43,
+          "sum": 11.213238129857928,
+          "mean": 0.2607729797641378,
+          "p50": 0.22141454205848277,
+          "p95": 0.6649140419904143,
+          "min": 0.13600304198917001,
+          "max": 0.7038047079695389,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 43,
+          "sum": 11.219142549554817,
+          "mean": 0.26091029185011205,
+          "p50": 0.22444633301347494,
+          "p95": 0.6663242090726271,
+          "min": 0.13861916703172028,
+          "max": 0.7035673329373822,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": 0.05265579512814256,
+        "p50_delta_percent": 1.3692826707793149,
+        "p95_delta_percent": 0.21208261416640894
+      }
+    },
+    "heldout": {
+      "unique_inputs": 20,
+      "pooled": {
+        "baseline": {
+          "n": 60,
+          "sum": 14.7656838739058,
+          "mean": 0.24609473123176334,
+          "p50": 0.2015755830798298,
+          "p95": 0.5318972920067608,
+          "min": 0.15191058302298188,
+          "max": 0.6995514589361846,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 60,
+          "sum": 13.248239995911717,
+          "mean": 0.22080399993186195,
+          "p50": 0.17921229207422584,
+          "p95": 0.46898062503896654,
+          "min": 0.13410108303651214,
+          "max": 0.6198970410041511,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -10.276827615656458,
+        "p50_delta_percent": -11.094245971620209,
+        "p95_delta_percent": -11.828724814600966
+      },
+      "pairs": [
+        {
+          "baseline": {
+            "n": 20,
+            "sum": 4.897311747772619,
+            "mean": 0.24486558738863096,
+            "p50": 0.1995813751127571,
+            "p95": 0.5145582079421729,
+            "min": 0.15191058302298188,
+            "max": 0.6995514589361846,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 20,
+            "sum": 4.412761789862998,
+            "mean": 0.2206380894931499,
+            "p50": 0.17566800001077354,
+            "p95": 0.46898062503896654,
+            "min": 0.13515149999875575,
+            "max": 0.6053376250201836,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -9.89420283750576,
+          "p50_delta_percent": -11.981766880037403,
+          "p95_delta_percent": -8.857614590481555
+        },
+        {
+          "baseline": {
+            "n": 20,
+            "sum": 4.861620417330414,
+            "mean": 0.2430810208665207,
+            "p50": 0.2015755830798298,
+            "p95": 0.5115892080357298,
+            "min": 0.15418375004082918,
+            "max": 0.6652885420480743,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 20,
+            "sum": 4.428886250127107,
+            "mean": 0.22144431250635535,
+            "p50": 0.17921229207422584,
+            "p95": 0.4681038330309093,
+            "min": 0.13410108303651214,
+            "max": 0.6198970410041511,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -8.901027436463826,
+          "p50_delta_percent": -11.094245971620209,
+          "p95_delta_percent": -8.500057139943317
+        },
+        {
+          "baseline": {
+            "n": 20,
+            "sum": 5.006751708802767,
+            "mean": 0.25033758544013834,
+            "p50": 0.2012026250595227,
+            "p95": 0.5318972920067608,
+            "min": 0.15329037501942366,
+            "max": 0.6598757080500945,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "candidate": {
+            "n": 20,
+            "sum": 4.406591955921613,
+            "mean": 0.22032959779608063,
+            "p50": 0.17370420799124986,
+            "p95": 0.46679662505630404,
+            "min": 0.13796062499750406,
+            "max": 0.6027933339355513,
+            "p95_n_at_least_100": false,
+            "quantile_method": "nearest rank; even-n p50 not averaged"
+          },
+          "delta_percent": -11.98700849946216,
+          "p50_delta_percent": -13.667026988409248,
+          "p95_delta_percent": -12.239330398702108
+        }
+      ],
+      "drift": {
+        "baseline": {
+          "n": 20,
+          "sum": 4.897311747772619,
+          "mean": 0.24486558738863096,
+          "p50": 0.1995813751127571,
+          "p95": 0.5145582079421729,
+          "min": 0.15191058302298188,
+          "max": 0.6995514589361846,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "candidate": {
+          "n": 20,
+          "sum": 4.8393956230720505,
+          "mean": 0.24196978115360251,
+          "p50": 0.19478354207240045,
+          "p95": 0.5120427910005674,
+          "min": 0.1515576660167426,
+          "max": 0.6626883329590783,
+          "p95_n_at_least_100": false,
+          "quantile_method": "nearest rank; even-n p50 not averaged"
+        },
+        "delta_percent": -1.182610535808959,
+        "p50_delta_percent": -2.4039482830730097,
+        "p95_delta_percent": -0.4888498332705993
+      }
+    }
+  },
+  "gates": {
+    "thermal_nominal": true,
+    "absolute_drift_at_most5percent": true,
+    "precise_observed_speed_claim_allowed": true,
+    "all_three_pair_deltas_at_most_minus10percent": false,
+    "pooled_delta_at_most_minus10percent": true,
+    "product_adoption": false
+  },
+  "thermal": {
+    "max_observed": 0,
+    "invalid_rows": 0,
+    "wait_seconds_all_result_rows": 0.5637640630593523,
+    "wait_scope": "before requests, excluded from request latency"
+  },
+  "output_parity": {
+    "corpus_responses_compared_with_exact_functional_profile": 1400,
+    "corpus_mismatches": 0,
+    "new_unique_variant_outputs_outside_paired_blocks": 0,
+    "within_variant_instability": [],
+    "baseline_candidate_changed_unique_inputs": [
+      "challenge-roles",
+      "fresh-ru-document",
+      "fresh-ru-ocr-list",
+      "prior-ru-negation",
+      "q100-heldout-en-03",
+      "q100-heldout-en-05",
+      "q100-heldout-en-09",
+      "q100-heldout-en-10",
+      "q100-heldout-ru-01",
+      "q100-heldout-ru-02",
+      "q100-heldout-ru-04",
+      "q100-new-working-en-06",
+      "q100-new-working-en-09",
+      "q100-new-working-en-12",
+      "q100-new-working-en-14",
+      "q100-new-working-ru-02",
+      "q100-new-working-ru-16",
+      "q100-new-working-ru-17",
+      "q100-new-working-ru-18",
+      "technical-cooling",
+      "technical-logistics",
+      "technical-software",
+      "technical-standby"
+    ],
+    "semantic_review": "Already reviewed100; no new semantic scoring. Timing has no raw generated IDs; separate pinned functional bridge provides IDs/kwargs proof."
+  },
+  "process_memory": {
+    "footprint": {
+      "baseline_bytes": 1536558472,
+      "candidate_bytes": 1543357856,
+      "delta_bytes": 6799384,
+      "delta_percent": 0.442507338568765,
+      "baseline_mib": 1465.376350402832,
+      "candidate_mib": 1471.8607482910156,
+      "scope": "maximum of sampled per-request peak over three paired measured blocks; resident_process_peak is lifetime high-water"
+    },
+    "resident": {
+      "baseline_bytes": 588595200,
+      "candidate_bytes": 587005952,
+      "delta_bytes": -1589248,
+      "delta_percent": -0.27000695894223714,
+      "baseline_mib": 561.328125,
+      "candidate_mib": 559.8125,
+      "scope": "maximum of sampled per-request peak over three paired measured blocks; resident_process_peak is lifetime high-water"
+    },
+    "resident_process_peak": {
+      "baseline_bytes": 598573056,
+      "candidate_bytes": 594870272,
+      "delta_bytes": -3702784,
+      "delta_percent": -0.6186018503312019,
+      "baseline_mib": 570.84375,
+      "candidate_mib": 567.3125,
+      "scope": "maximum of sampled per-request peak over three paired measured blocks; resident_process_peak is lifetime high-water"
+    },
+    "metal_allocated": {
+      "baseline_bytes": 1128022016,
+      "candidate_bytes": 1136410624,
+      "delta_bytes": 8388608,
+      "delta_percent": 0.7436564075004704,
+      "baseline_mib": 1075.765625,
+      "candidate_mib": 1083.765625,
+      "scope": "maximum of sampled per-request peak over three paired measured blocks; resident_process_peak is lifetime high-water"
+    }
+  },
+  "full_responses": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-independent-review/full-responses.jsonl",
+    "bytes": 1115337,
+    "sha256": "f11b8444450840fe023338d818e8720678321bd01ca8eac150ef86621ccaa0b7"
+  },
+  "raw_sources": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-01-baseline.jsonl",
+      "bytes": 729832,
+      "sha256": "e9fb21b1f9d7f39f627b1f2fdbdbdf2f08e6f869cc7920fefa6fff97864f0bec"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-02-candidate.jsonl",
+      "bytes": 729544,
+      "sha256": "09d4d1a317775bfe5e8f539f08ea9edc5e2beac82b6ce53b6eda86e697c4141b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-03-candidate.jsonl",
+      "bytes": 729555,
+      "sha256": "60be4da54959ab10c6318715c90da6dca4aea1204d915e682993131b71cb340f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-04-baseline.jsonl",
+      "bytes": 729893,
+      "sha256": "6aa0b2c944f108ae9028ae4f41ba98446cdc09d159e45ba8e5f8f6220c80b9c7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-05-baseline.jsonl",
+      "bytes": 729842,
+      "sha256": "45938fe1f603ac42223d1803ea4c86ee8b6c387fc921c0c468bc77da15b73f35"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-06-candidate.jsonl",
+      "bytes": 729560,
+      "sha256": "d1a1e8aef54f2f76578c8f9bd704fcd26996bb52e8ac939ac8bd99364a8dcc9b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-07-baseline.jsonl",
+      "bytes": 729884,
+      "sha256": "8a0e530ca8127c59898f511a5210ce70a871ae6b8d54ceb92e3d5d1aac723c32"
+    }
+  ],
+  "prepost_verification": {
+    "before": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-before/verified.json",
+      "bytes": 8043,
+      "sha256": "26c3bad39369ff9c491817712e4f828fb3c8cc7d2c5a203aeca35e4d46055349"
+    },
+    "after": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-after/verified.json",
+      "bytes": 8041,
+      "sha256": "c8672e035512fbde23546895514b03f0cddfc65db034846fba73936d8cf11dc5"
+    },
+    "same_model_records": 18,
+    "runtime_files": 23303,
+    "runtime_bytes": 818822520,
+    "recorded_runtime_versions": {
+      "executable": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "machine": "arm64",
+      "macos": "27.2.1",
+      "mps_available": true,
+      "mps_built": true,
+      "packages": {
+        "numpy": {
+          "metadata_version": "2.4.6",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/numpy/__init__.py",
+          "reported_version": "2.4.6"
+        },
+        "safetensors": {
+          "metadata_version": "0.8.0",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/safetensors/__init__.py",
+          "reported_version": "0.8.0"
+        },
+        "sentencepiece": {
+          "metadata_version": "0.2.2",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sentencepiece/__init__.py",
+          "reported_version": "0.2.2"
+        },
+        "tokenizers": {
+          "metadata_version": "0.22.2",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers/__init__.py",
+          "reported_version": "0.22.2"
+        },
+        "torch": {
+          "metadata_version": "2.14.1",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+          "reported_version": "2.14.1"
+        },
+        "transformers": {
+          "metadata_version": "4.57.6",
+          "module_file": "<REPO>/Dependencies/build/opus-gpu/OpusPython/transformers/__init__.py",
+          "reported_version": "4.57.6"
+        }
+      },
+      "prefix": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+      "python_full": "3.11.17 (main, Oct  9 2026, 15:10:32) [Clang 22.1.3 ]",
+      "python_version": "3.11.17",
+      "torch_extension": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/_C.cpython-311-darwin.so"
+    },
+    "live_model_or_runtime_rehash_by_auditor": false
+  },
+  "field_assertions": 26597,
+  "evidence_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/state.json",
+      "bytes": 4066,
+      "sha256": "810b84d5243088bb0c610d8a4668dccffbdb1f0a84dc1276e7f3b74a53188d15"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/pins.json",
+      "bytes": 2978,
+      "sha256": "e1e1f10a01332965937fee64afc37ef45cdb7b09224c7a8c04e700cd4b51fcfd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/admission.json",
+      "bytes": 2456,
+      "sha256": "9276b0e3916ff00735ee50cd51722446434d1e45b1ef53e41bee401e0619002a"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+      "bytes": 16312,
+      "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+      "bytes": 2367,
+      "sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+    },
+    {
+      "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+      "bytes": 50864,
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bench.py",
+      "bytes": 8688,
+      "sha256": "d932eae77499518da0f42ace86578980e291772f2f4b69b128d5bd2e7b99bc8c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+      "bytes": 35442,
+      "sha256": "32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_bench.py",
+      "bytes": 12659,
+      "sha256": "61782a6c9f1e8ac59d81efd212d9ffe09ba15a3286fa196fdfec9b666783b978"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-schedule.json",
+      "bytes": 37639,
+      "sha256": "37d15fafe5347420cf191a0560fccd085dffce7687d0164745e7aa0cff37032b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/cases.json",
+      "bytes": 47635,
+      "sha256": "d8b502a3bbaf32de0d3d4bc756fdbdac9156a9b2297c39468310049c72348473"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/baseline_opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/candidate_scalar_ruen_opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/references.json",
+      "bytes": 160085,
+      "sha256": "6b1b65cb126a0eddd9492780336fe04f7aa116860121572f733bc8cfb5f9b412"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/baseline/summary.json",
+      "bytes": 1282,
+      "sha256": "ef430866d4c03e66d18e62aac5a2b86266a2623898456308c868843e33bf3403"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/baseline/requests.jsonl",
+      "bytes": 265601,
+      "sha256": "33e150817fd084bb4fd859cdcc83ae035ccfb12baef329138b634b7e2381ca86"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate/summary.json",
+      "bytes": 1283,
+      "sha256": "c927df527a86092c094c70675dd98bf8cacf214755bf1149ae108b102d517032"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate/requests.jsonl",
+      "bytes": 265411,
+      "sha256": "c38c077de46fa7a78038d4acca83f1ae68f86944994da7a375700e4d45b5a07c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/state.json",
+      "bytes": 4662,
+      "sha256": "f297147e36f718d6de909ff658ca463dfe271f7dcce1c12eb6756cb428c911c7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/schedule.json",
+      "bytes": 37639,
+      "sha256": "37d15fafe5347420cf191a0560fccd085dffce7687d0164745e7aa0cff37032b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-before/verified.json",
+      "bytes": 8043,
+      "sha256": "26c3bad39369ff9c491817712e4f828fb3c8cc7d2c5a203aeca35e4d46055349"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-after/verified.json",
+      "bytes": 8041,
+      "sha256": "c8672e035512fbde23546895514b03f0cddfc65db034846fba73936d8cf11dc5"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-01-baseline.jsonl",
+      "bytes": 729832,
+      "sha256": "e9fb21b1f9d7f39f627b1f2fdbdbdf2f08e6f869cc7920fefa6fff97864f0bec"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/pytorch-model-pins.json",
+      "bytes": 3531,
+      "sha256": "34e291851d78c049c0bdff3debb1e42a0ff50b3da8fb39fae75b1b9d139f4b4c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-01-baseline.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-02-candidate.jsonl",
+      "bytes": 729544,
+      "sha256": "09d4d1a317775bfe5e8f539f08ea9edc5e2beac82b6ce53b6eda86e697c4141b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-02-candidate.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-03-candidate.jsonl",
+      "bytes": 729555,
+      "sha256": "60be4da54959ab10c6318715c90da6dca4aea1204d915e682993131b71cb340f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-03-candidate.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-04-baseline.jsonl",
+      "bytes": 729893,
+      "sha256": "6aa0b2c944f108ae9028ae4f41ba98446cdc09d159e45ba8e5f8f6220c80b9c7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-04-baseline.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-05-baseline.jsonl",
+      "bytes": 729842,
+      "sha256": "45938fe1f603ac42223d1803ea4c86ee8b6c387fc921c0c468bc77da15b73f35"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-05-baseline.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-06-candidate.jsonl",
+      "bytes": 729560,
+      "sha256": "d1a1e8aef54f2f76578c8f9bd704fcd26996bb52e8ac939ac8bd99364a8dcc9b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-06-candidate.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-07-baseline.jsonl",
+      "bytes": 729884,
+      "sha256": "8a0e530ca8127c59898f511a5210ce70a871ae6b8d54ceb92e3d5d1aac723c32"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/e09-actual-scalar5-vs-ruen3-07-baseline.stderr.log",
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-summary.json",
+      "bytes": 617238,
+      "sha256": "72378c1c9e0b45d4d0955084d084c5cb32c60823df55551076baac04cfa4b93b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-independent-review/full-responses.jsonl",
+      "bytes": 1115337,
+      "sha256": "f11b8444450840fe023338d818e8720678321bd01ca8eac150ef86621ccaa0b7"
+    }
+  ],
+  "limits": [
+    "Full request includes count/prepare/actual Engine.run, not Swift segmentation/queue/wire, Voice ASR/TTS or audible latency.",
+    "First completed scalar is not first token; no streaming timing was measured.",
+    "Memory columns are non-additive separate Python process samples (100ms) and lifetime peak; no whole-app/Voice/device memory acceptance.",
+    "Logical unload/reload does not establish all process RAM returned; after-close values retained per block.",
+    "Original100 cases are reused; heldout20 are no longer prospective here. Subset p95 is preliminary when n<100.",
+    "Same texts do not imply corrected known translation errors; this audit adds no semantic quality decision.",
+    "All three pair<=-10 threshold reported literally; root must decide any about10-percent admission and actual-app gates.",
+    "No model/runtime imports, inference, builds, downloads, devices or completed-series edits by this audit."
+  ]
+}

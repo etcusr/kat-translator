@@ -1,0 +1,82 @@
+{
+  "schema": "kat.hy30.finalist-mask-inputs.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:18:10.394128-08:00",
+  "pins": {
+    "base_masker": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/blind_screen.py",
+      "bytes": 36332,
+      "sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be"
+    },
+    "base_source_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/source-manifest.json",
+      "bytes": 1429,
+      "sha256": "6cc8eada0a17104eb6125417e4ce689e87eda5d4f227eb0368a145cdd460e4bf"
+    },
+    "builder": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/finalist_schedule.py",
+      "bytes": 20178,
+      "sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253"
+    },
+    "builder_source_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/manifest.json",
+      "bytes": 2998,
+      "sha256": "efa5ff90169a9cd62a0ea3565535bf0b84be264be45d7cbff173576a081cec85"
+    },
+    "parent_inputs": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs.json",
+      "bytes": 7216,
+      "sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783"
+    },
+    "profile_descriptions": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/profile-descriptions.json",
+      "bytes": 13518,
+      "sha256": "5002359763f7cbd8428defb9a568b0d02e20280acfaa6b28d81ef6b700939c46"
+    },
+    "corpus_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/manifest.json",
+      "bytes": 4239,
+      "sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f"
+    },
+    "bench_source": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    }
+  },
+  "keys": {
+    "working80": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/working80-label-key.private-until-review.hex",
+      "bytes": 65,
+      "sha256": "c16398fd7880cb1059b6594b25ec47e9a3726a44513148f2c61a8364a78cf45c"
+    },
+    "final100": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/final100-label-key.private-until-review.hex",
+      "bytes": 65,
+      "sha256": "0870b257c8cb31947f1ea7a4b4e0a2dc63cad0ae3ca6aa08170211068715bbcb"
+    }
+  },
+  "warm_cases": [
+    {
+      "id": "warm-ru-en",
+      "text": "Спасибо за помощь. До встречи завтра.",
+      "target": "en"
+    },
+    {
+      "id": "warm-en-ru",
+      "text": "Thank you for your help. See you tomorrow.",
+      "target": "ru"
+    }
+  ],
+  "expected_cohorts": {
+    "known29": 29,
+    "fresh_screen8": 8,
+    "new_working43": 43,
+    "new_heldout20": 20,
+    "supplemental_warm": 2
+  },
+  "source_schema_observation": "Only working80 keys/types/cohort counts inspected; no text/answer values printed; heldout20/all100 unopened",
+  "outputs_read_in_preparation": false,
+  "models_or_runtime_read": false,
+  "key_policy": "Independent per-phase random keys frozen before reading any finalist output; no key bytes printed"
+}

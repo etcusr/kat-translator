@@ -1,0 +1,10 @@
+{
+  "schema": "kat.research.freeze.v1",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-minimal8-quality-r1/review.json",
+      "bytes": 11246,
+      "sha256": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5"
+    }
+  ]
+}

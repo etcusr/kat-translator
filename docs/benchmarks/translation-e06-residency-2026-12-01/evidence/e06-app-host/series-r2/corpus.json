@@ -1,0 +1,31 @@
+{
+  "origin": "Four new synthetic short EN-ES turns frozen before E06 inference; repeats are latency observations, not additional quality cases.",
+  "scope": "One bidirectional pair in strict alternating corpus order, including repetition boundary. Prepared transcript turns only; no microphone, ASR or TTS.",
+  "created": "2026-12-01T18:40:04.232396-08:00",
+  "cases": [
+    {
+      "id": "e06-en-es-one",
+      "source": "en",
+      "target": "es",
+      "text": "Please leave the small suitcase beside door four."
+    },
+    {
+      "id": "e06-es-en-one",
+      "source": "es",
+      "target": "en",
+      "text": "La maleta grande está en la oficina de Elena."
+    },
+    {
+      "id": "e06-en-es-two",
+      "source": "en",
+      "target": "es",
+      "text": "Our appointment starts at ten past nine."
+    },
+    {
+      "id": "e06-es-en-two",
+      "source": "es",
+      "target": "en",
+      "text": "No cambie la reserva del jueves."
+    }
+  ]
+}

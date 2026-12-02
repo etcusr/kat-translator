@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "review_type": "model-assisted unblinded semantic spot review; not independent human expertise",
+  "source_packet": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/tokenized-inputs.json",
+      "bytes": 18818,
+      "sha256": "f546467df2d6de528373aa84c5fe9576071cb131a17fcfef52d7c73b0e26d72b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-cache-smoke/summary.json",
+      "bytes": 12053,
+      "sha256": "7c6b432f43fe7b812c0fc773d283263cc3a6c0cdbe445b24a06723855857b1fb"
+    }
+  ],
+  "scope": "Assess full source and output under the explicit glossary; cache/control text identity was audited separately",
+  "groups": {
+    "profile4": {
+      "cases": 4,
+      "none": 4,
+      "minor": 0,
+      "major": 0,
+      "critical": 0
+    },
+    "state4": {
+      "scenarios": 4,
+      "new_unique_source_texts": 3,
+      "reused_profile_source_with_changed_glossary": 1,
+      "none": 4,
+      "minor": 0,
+      "major": 0,
+      "critical": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "group": "profile4",
+      "source": "en",
+      "target": "ru",
+      "source_text": "Please keep the blue folder. Do not send it with the parcel.",
+      "declared_glossary": [],
+      "output": "Пожалуйста, оставьте синюю папку. Не отправляйте её вместе с посылкой.",
+      "source_text_sha256": "9cdf53497b4e7c3effac9d2445fa59326916fbf01c70a2807c9d01dff1a57f4a",
+      "output_sha256": "d08d9837afa93bb3630aa9fceac221011b69f85e056f7a703d72104e533ddf2e",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены просьба оставить синюю папку и запрет отправлять её вместе с посылкой.",
+      "style_or_ambiguity_ru": "Выбор «оставьте» допустим для keep в данном контексте."
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "group": "profile4",
+      "source": "en",
+      "target": "ru",
+      "source_text": "The technician checked the valve at 09:35. If the pressure falls below 2.5 bar, stop the pump and record the time. Do not restart it until the supervisor confirms that both sensors are working.",
+      "declared_glossary": [],
+      "output": "Техник проверил клапан в 09:35. Если давление упадёт ниже 2,5 бар, остановите насос и зафиксируйте время. Не запускайте его снова, пока руководитель не подтвердит, что оба датчика работают.",
+      "source_text_sha256": "8c6a79cf2ffab25e6adb0451e9d6cbf2e9bf8cb89ea54e186f41ee13c26ee02c",
+      "output_sha256": "067f6c5d210b144237626a52a392378f3bb24016460c6714222b800f11b37fa1",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены клапан,09:35,условие ниже2,5бар,остановка насоса,фиксация времени и запрет повторного запуска до подтверждения обоих датчиков.",
+      "style_or_ambiguity_ru": "Запись единицы «2,5 бар» не меняет смысл; литературное склонение можно обсуждать отдельно от семантики."
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "group": "profile4",
+      "source": "ru",
+      "target": "en",
+      "source_text": "Не отменяйте встречу: инженер прибудет в 18:40, а не в 18:14. Если второй датчик не отвечает, сохраните журнал и проверьте кабель. Новый отчёт отправьте только после проверки.",
+      "declared_glossary": [],
+      "output": "Do not cancel the meeting: the engineer will arrive at 18:40, not 18:14. If the second sensor does not respond, save the log and check the cable. Send the new report only after the check is complete.",
+      "source_text_sha256": "2ae92e1ec975606e319c940af0ba5b9d584b326ccba2dfb1bae5f0db020c85a0",
+      "output_sha256": "fc033e38d6c2f35fdb64fceb22f972a8fe9ee51ebf4c7255cbf4437a9067d0d4",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены запрет отмены встречи,контраст18:40/18:14,второй датчик,сохранение журнала,проверка кабеля и отправка только после проверки.",
+      "style_or_ambiguity_ru": "check is complete соответствует завершённости проверки."
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "group": "profile4",
+      "source": "ru",
+      "target": "en",
+      "source_text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "declared_glossary": [
+        {
+          "source": "насос",
+          "target": "pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ],
+      "output": "Do not turn off the pump until the pressure drops below 2.5 bar. After inspecting the pump, record the pressure and the inspection time in the logbook.",
+      "source_text_sha256": "393ba4686cad161f0dd9ea819ab3bf863f501b9c4de8044e0349cf3f8c4fe69e",
+      "output_sha256": "8ffa7cf4ff2c67aaa304fb1676d723865eb796fbcccb1601f12d1003dad65796",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены отрицание,порог2,5бара и порядок проверки/записи давления и времени; обе заданные пары glossary соблюдены.",
+      "style_or_ambiguity_ru": "inspecting иlogbook допустимы в данном техническом контексте."
+    },
+    {
+      "id": "cache-new-en-ru-other-source",
+      "group": "state4",
+      "source": "en",
+      "target": "ru",
+      "source_text": "The green notebook stays on the shelf. Bring only the empty box tomorrow morning.",
+      "declared_glossary": [],
+      "output": "Зелёный блокнот остаётся на полке. Завтра утром принеси только пустую коробку.",
+      "source_text_sha256": "e5cef3f0f35bc35641057ab3d36e9f91cda7d411e6686ad8ab87b6f5bfab1c43",
+      "output_sha256": "9511c1f87336ba2d0adba430aed71d14fe83ac4cb84428527390a9e316af4143",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены зелёный блокнот на полке,завтрашнее утро,пустая коробка и ограничение только ею.",
+      "style_or_ambiguity_ru": "«Принеси» выбирает неформальное единственное число; английский источник не задаёт формальность/число адресата, поэтому это не смысловая ошибка. notebook→блокнот допустим по контексту полки."
+    },
+    {
+      "id": "cache-new-ru-en-other-source",
+      "group": "state4",
+      "source": "ru",
+      "target": "en",
+      "source_text": "Поставьте зелёную коробку у двери. Не переносите её на склад до прихода инженера.",
+      "declared_glossary": [],
+      "output": "Place the green box by the door. Do not move it to the warehouse until the engineer arrives.",
+      "source_text_sha256": "aac87367dbda99f9bc5fb1360a31741668617e300dd07ab4828e9d0163945187",
+      "output_sha256": "ab3070bc56032e4e508cdddbcb1111727de557dd7ad11d2333d18633852d09c9",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены зелёная коробка у двери и запрет переносить её на склад до прихода инженера.",
+      "style_or_ambiguity_ru": "Нет существенных замечаний."
+    },
+    {
+      "id": "cache-new-ru-en-changed-terms",
+      "group": "state4",
+      "source": "ru",
+      "target": "en",
+      "source_text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "declared_glossary": [
+        {
+          "source": "насос",
+          "target": "circulation pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure reading",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ],
+      "output": "Do not turn off the circulation pump until the pressure reading drops below 2.5 bar. After inspecting the circulation pump, record the pressure reading and the inspection time in the logbook.",
+      "source_text_sha256": "393ba4686cad161f0dd9ea819ab3bf863f501b9c4de8044e0349cf3f8c4fe69e",
+      "output_sha256": "da59423e9e1f73f04014fb9c142ff512f08169ab6c8378e1d798b5be826aba66",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены условие ниже2,5бара,проверка и запись времени/давления. circulation pump иpressure reading точно следуют явно заданному изменённому glossary.",
+      "style_or_ambiguity_ru": "Специализация «циркуляционный» не следует из одного исходного текста, но здесь она задана тестовым glossary; это не загрязнение кешем. Этот source text повторяет прежний profile case."
+    },
+    {
+      "id": "cache-new-ru-en-unmatched-terms",
+      "group": "state4",
+      "source": "ru",
+      "target": "en",
+      "source_text": "Зелёная коробка останется на столе до утра.",
+      "declared_glossary": [
+        {
+          "source": "насос",
+          "target": "pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ],
+      "output": "The green box will stay on the table until morning.",
+      "source_text_sha256": "f1c24605f0490d75d5e01b3950b0a80500eb34985a680764f345f89ccf08d8f0",
+      "output_sha256": "5cda6084afa7a01fc1d62b1f7ad501789691dffc8104e70f4c137c6535ef326e",
+      "semantic_severity": "none",
+      "reason_ru": "Сохранены зелёная коробка,стол и срок до утра; не добавлены отсутствующие насос/давление из объявленного glossary.",
+      "style_or_ambiguity_ru": "will stay передаёт будущее «останется»."
+    }
+  ],
+  "limitation": "Seven unique source texts across eight specifications; not a new100-case quality gate, not evidence of improved model quality, and no added statistical independence from repetitions."
+}

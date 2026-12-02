@@ -1,0 +1,26 @@
+{
+  "status": "compiled",
+  "binary": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/DocumentGatePlanner",
+  "sha256": "d8cef1dc173856263030507551bf20e3bae04b8974b6ca9587e36de3b002aeaf",
+  "source_sha256": {
+    "scripts/research/mac-context-terms/DocumentGatePlanner.swift": "c1bf366a04b7333fd1de2eaf41d4455eba953dab58eb3f6d01ac9824290f6e01",
+    "shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift": "5250faafa7975d836b501536085adfcb72a2a6ae690f2b9ef9fd6bfa99b455c0",
+    "shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift": "191ab4983d301fc06594af315cf87d9c80113077590e81bbff49fd77e459ef6a",
+    "shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786",
+    "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift": "7a47b13f18fcc90075ec8133efb497b3bfb3a283105bdf33a3ec48b882572a66"
+  },
+  "argv": [
+    "xcrun",
+    "swiftc",
+    "-O",
+    "-target",
+    "arm64-apple-macos15.0",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/sources/scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/sources/shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+    "-o",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/DocumentGatePlanner"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "kat.hy30.finalist-source-checks.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:10:20.842956-08:00",
+  "status": "SOURCE_METADATA_PREPARATION_ONLY",
+  "builder_sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253",
+  "checks": {
+    "AST_parsed": true,
+    "stdlib_only_imports": true,
+    "no_model_load_build_download_or_series_spawn": true,
+    "final_working_gate_precedes_corpus_open": true,
+    "whole_parent_metadata_copies_match": true,
+    "current_small_source_pins_match": true,
+    "native_control_fingerprint_confirmed_by_root": true
+  },
+  "not_performed": [
+    "Helper invocation/import",
+    "Native/runtime/model hashing",
+    "Model load/inference/build/download",
+    "Read working80/all100/heldout20 texts or candidate outputs"
+  ],
+  "future_input_hashing": "Explicit --verify-large-inputs only in root serial window; fresh accepted Bn audit is a separate prior command",
+  "source_check_correction": "Initial generic attribute-name check matched platform.system; qualified forbidden calls now distinguish the harmless platform predicate. Helper source was unchanged and never executed."
+}

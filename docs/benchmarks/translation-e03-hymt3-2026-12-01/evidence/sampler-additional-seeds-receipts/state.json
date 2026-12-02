@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "ba69ed121a1041bc4cfc799c440dc5e87a1cf5d95466a0452bb251e7204331bb",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796176143.65727,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e03-readme-seed2302-hf",
+      "variant": "hy7b-readme-seed2302-hf7b",
+      "started": 1796176143.657453,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-readme-seed2302-hf.jsonl",
+      "pid": 86276,
+      "exit_code": 0,
+      "measured_results": 38,
+      "skipped_results": 0,
+      "jsonl_sha256": "34cd9d617edadf54de99806b2ab8d87ed80899b01edaa9efde56bb00fc355fbc",
+      "finished": 1796176244.516644,
+      "elapsed_seconds": 100.85919094085693
+    },
+    {
+      "id": "e03-readme-seed2303-hf",
+      "variant": "hy7b-readme-seed2303-hf7b",
+      "started": 1796176244.517146,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-readme-seed2303-hf.jsonl",
+      "pid": 86397,
+      "exit_code": 0,
+      "measured_results": 38,
+      "skipped_results": 0,
+      "jsonl_sha256": "0a35a22b2738497e2e798a9640d5191637c358cb1dc5fa300d1202d386556dd1",
+      "finished": 1796176349.701646,
+      "elapsed_seconds": 105.18449997901917
+    }
+  ],
+  "finished": 1796176349.7020879
+}

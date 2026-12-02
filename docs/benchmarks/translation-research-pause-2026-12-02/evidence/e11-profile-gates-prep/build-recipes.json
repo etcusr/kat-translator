@@ -1,0 +1,125 @@
+{
+  "schema": "kat.e11.product-profile-build-recipes.v1",
+  "status": "prepared_not_executed",
+  "root": "<REPO>",
+  "selected_commit": null,
+  "root_must_bind_selected_commit_before_execution": true,
+  "host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1",
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "profiles": {
+    "direct": {
+      "project": "<REPO>/apps/macos/KatTranslatorMac.xcodeproj",
+      "expected_project_sha256": "58e76f856dc23d329a7141390914dbc47bcae4f2443f653268dc1a053ef5f147",
+      "output": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/direct",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "<REPO>/apps/macos/KatTranslatorMac.xcodeproj",
+        "-scheme",
+        "KatTranslatorMac",
+        "-configuration",
+        "Release",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/direct/DerivedData",
+        "-jobs",
+        "4",
+        "build"
+      ],
+      "expected_app": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/direct/DerivedData/Build/Products/Release/Kat translator.app",
+      "log": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/direct/build.log",
+      "receipt": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/direct/operation.json",
+      "expected_native_architecture": "arm64",
+      "research_version_scope": "Existing Info.plist version/build retained; not a new release identity"
+    },
+    "store": {
+      "project": "<REPO>/.build/macos-store-project/KatTranslatorMac.xcodeproj",
+      "expected_project_sha256": "364c8dc7d4f291275280f19ff0d5d20f5affe72c74dfcd45bbad3ae9197781ad",
+      "output": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/store",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "<REPO>/.build/macos-store-project/KatTranslatorMac.xcodeproj",
+        "-scheme",
+        "KatTranslatorMac",
+        "-configuration",
+        "Release",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/store/DerivedData",
+        "-jobs",
+        "4",
+        "build"
+      ],
+      "expected_app": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/store/DerivedData/Build/Products/Release/Kat translator.app",
+      "log": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/store/build.log",
+      "receipt": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/store/operation.json",
+      "expected_native_architecture": "arm64",
+      "research_version_scope": "Existing Info.plist version/build retained; not a new release identity"
+    },
+    "compatible": {
+      "project": "<REPO>/.build/macos15-project/KatTranslatorMac.xcodeproj",
+      "expected_project_sha256": "f8d80f541abf5402b5888da248e5e52662a31c952fde0d7db5f9b9c4c6eb6b48",
+      "output": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/compatible",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "<REPO>/.build/macos15-project/KatTranslatorMac.xcodeproj",
+        "-scheme",
+        "KatTranslatorMac",
+        "-configuration",
+        "Release",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/compatible/DerivedData",
+        "-jobs",
+        "4",
+        "build"
+      ],
+      "expected_app": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/compatible/DerivedData/Build/Products/Release/Kat translator.app",
+      "log": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/compatible/build.log",
+      "receipt": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Profiles-20261201-r1/compatible/operation.json",
+      "expected_native_architecture": "arm64",
+      "research_version_scope": "Existing Info.plist version/build retained; not a new release identity"
+    }
+  },
+  "required_before": [
+    "host_id=m1-max",
+    "no competing build/Simulator/GPU/download measurement",
+    "selected production source committed",
+    "fresh output directories",
+    "snapshot_product_inputs.py with exact selected commit",
+    "preserve owner project/config/entitlement bytes"
+  ],
+  "required_after": [
+    "actual build exit status and full log",
+    "input snapshot --compare before",
+    "source/build identity and actual product profile/metadata",
+    "strict read-only signature/entitlement inspection",
+    "actual app dependency closure/minimum OS and complete resource inventory",
+    "separate model-free and functional component gates if admitted",
+    "actual OpusRuntime arm64 loadable sections equal pinned retained E05 r2 (minimum OS alone is insufficient)"
+  ],
+  "forbidden": [
+    "generate-macos-project.py",
+    "archive-macos-appstore.sh",
+    "build-macos15-26.sh",
+    "archive",
+    "-exportArchive",
+    "-allowProvisioningUpdates",
+    "-allowProvisioningDeviceRegistration",
+    "signing/bundle/entitlement overrides",
+    "install/upload/publish"
+  ],
+  "limitations": [
+    "Ordinary product build does sign its new nested/output binaries using existing settings; no key/profile/account mutation is requested.",
+    "Do not launch a normal product app for the isolated fixture: it uses the real product data root.",
+    "Root must reserve an execution window; no command here has run."
+  ]
+}

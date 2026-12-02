@@ -1,0 +1,59 @@
+{
+  "schema": "kat.e10.final-packaging-preflight.v2",
+  "status": "passed_dry_run_final_decision_pending",
+  "script_sha256": "08486f6b8c5b8b3a384aa5fbfe60fe4bde869dbe8026c093fdacd13d5ba7fec9",
+  "input_manifest_sha256": "b39b1dc404a86c775f1ed90a4ce706f70ba32aeb61985acbd1f9dd68f73c4914",
+  "python_ast": "pass",
+  "tests": [
+    {
+      "name": "synthetic text preserved",
+      "passed": true,
+      "protected_fields": 2
+    },
+    {
+      "name": "classified diagnostic path-only redaction",
+      "passed": true,
+      "protected_fields": 1
+    },
+    {
+      "name": "classified reference path only",
+      "passed": true,
+      "protected_fields": 2
+    },
+    {
+      "name": "unclassified output redaction forbidden",
+      "passed": true,
+      "expected_rejection": "Synthetic text/output changed by path redaction"
+    },
+    {
+      "name": "unknown pointer forbidden",
+      "passed": true,
+      "expected_rejection": "Unknown metadata pointer"
+    },
+    {
+      "name": "unknown classification forbidden",
+      "passed": true,
+      "expected_rejection": "Unknown metadata classification"
+    },
+    {
+      "name": "nonpath artifact forbidden",
+      "passed": true,
+      "expected_rejection": "Artifact reference must be a local path"
+    },
+    {
+      "name": "unused exception forbidden",
+      "passed": true,
+      "expected_rejection": "Metadata exception must contain only an actual known-path redaction"
+    }
+  ],
+  "dry_run": {
+    "new_files": 137,
+    "new_bytes": 7279728,
+    "preserved_text_fields": 3572,
+    "working80_disclosure_authorized": true,
+    "scientific_rerun": false,
+    "execute": false
+  },
+  "execute": false,
+  "original_pack_script_unchanged": true
+}

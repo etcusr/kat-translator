@@ -1,0 +1,38 @@
+{
+  "created": "2026-12-02T04:06:19.561715-08:00",
+  "head": "7885015544a640d638a643b8637d782829d7771b",
+  "host_id": "m1-max",
+  "protected": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": {
+      "sha256": "ea5cb2a494aacdf22d4c8461e27c95a1bdc1b3a4bd3b8fef398d2e8cb3183ed9",
+      "bytes": 4039,
+      "unchanged": true
+    },
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": {
+      "sha256": "dfa96875752a149e57a2f542349273fd5ff5f454b098826d9ee7bf06fc9d1a5a",
+      "bytes": 5295,
+      "unchanged": true
+    },
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": {
+      "sha256": "34321a1092be473752e7a713ce8274ce30eac301614858d9172774f1af7d3d88",
+      "bytes": 182685,
+      "unchanged": true
+    },
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": {
+      "sha256": "6e811a4b2b5cd16a0acc3170e0bb1c169b04d957a7b7df5b772134a23e149f72",
+      "bytes": 8844,
+      "unchanged": true
+    },
+    "docs/licensing/2026-10-14/piper-provenance.csv": {
+      "sha256": "14a152e7e265711d181bd18d3874d54c604b25052c1abb0b2395906b214cc341",
+      "bytes": 6254,
+      "unchanged": true
+    }
+  },
+  "hy30_working80": "actual seven runs completed exit0,560 measured/14warm,0skips; analysis completed; blinded extraction r1 blocked on incorrect mandatory optional corpus fields, source-only correction pending; new20closed",
+  "nativelong": "actual r2smoke14checks+screen14documents completed; masked root104criteria frozen SHA976906c5867daf2ebe7a0b69491a8ba1116a926cf1bce6d81a085434a591e9fb; independentreview pending; no private/timing disclosure yet",
+  "omni": "r1pre-import argparsefailure retained; correctedr2 child8calls exit0; outerstaticconfig assertionfailed; technicalrevalidation pending. Root fullsemanticread4ASRpass/4translationofftarget, unique2audio; qualitye0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5. No32/appbaseline/product admission.",
+  "e11": "prepared source/hosts/stages only; no actual E11execution; freshavailabilityauditdelegated",
+  "active_heavy_process": null,
+  "next": "Finish Hyworking80maskedreviews and applicablefinalistdecision; discloseNativeLong onlyafterbothfreezes; closeOmnitechnicalanalysis; finishE10localcommit thenE11."
+}

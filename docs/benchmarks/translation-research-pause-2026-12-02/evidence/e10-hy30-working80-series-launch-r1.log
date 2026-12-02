@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<REPO>/.build/translation-continuation-2026-12-01/functional_outer_guard.py", line 10, in <module>
+    assert cmd and 0<a.timeout_seconds<=3600
+AssertionError

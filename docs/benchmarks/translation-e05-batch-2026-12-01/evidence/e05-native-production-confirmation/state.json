@@ -1,0 +1,14 @@
+{
+  "stage": "E05 actual native production batch2 confirmation",
+  "status": "failed",
+  "started": 1796183139.266072,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [],
+  "scenarios": {},
+  "finished": 1796183268.842057,
+  "error_type": "RuntimeError",
+  "error": "Initial prepare rejected nonidentical discovery output before explicit reviewed whitelist was supplied; no inference ran."
+}

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Package an explicit disclosed E10 file allowlist; never infer or rerun research.
+
+Run only after root provides exact source pins and confirms working80 disclosure.
+Existing pause evidence is referenced and hashed, not recopied.
+"""
+import argparse
+import collections
+import hashlib
+import json
+import pathlib
+import platform
+import re
+import sys
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+WORK = HERE.parent
+ROOT = HERE.parents[2]
+REPORT = ROOT / "docs/benchmarks/translation-e10-conditional-2026-12-02"
+PRIOR = ROOT / "docs/benchmarks/translation-research-pause-2026-12-02"
+MAX_FILE = 8 * 1024 * 1024
+MAX_TOTAL = 32 * 1024 * 1024
+SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".py", ".swift", ".diff", ".log", ".csv", ".sha256"}
+TEXT_KEYS = {"text", "output", "translation", "answer", "transcript", "source_text", "input_text",
+             "output_text", "full_text", "prompt", "reference", "expected_text", "actual_text",
+             "translated_text", "full_output", "original_text", "completion"}
+DEVICE_KEYS = {"udid", "deviceidentifier", "device_id", "serialnumber", "serial_number"}
+SECRET = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|"
+                    r"\b(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}|\bBearer\s+[A-Za-z0-9._~+/-]{20,}")
+SHA = re.compile(r"(?<![A-Fa-f0-9])[a-f0-9]{64}(?![A-Fa-f0-9])")
+
+
+def need(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def exact_file(rel, expected, base):
+    rel = pathlib.PurePosixPath(rel)
+    need(not rel.is_absolute() and ".." not in rel.parts and str(rel) not in ("", "."),
+         "Unsafe relative source path")
+    path = base.joinpath(*rel.parts)
+    need(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path.absolute()
+         and path.is_relative_to(base), "Source must be exact regular file")
+    before = path.stat()
+    need(before.st_size <= MAX_FILE, "Unexpected large evidence file")
+    data = path.read_bytes()
+    after = path.stat()
+    need((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==
+         (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), "Source changed while read")
+    need(isinstance(expected, str) and sha(data) == expected, "Source pin differs: " + str(rel))
+    return path, data
+
+
+def parsed_strings(obj, protected=False, pointer=""):
+    """Identify actual text values without treating path-valued source metadata as answers."""
+    result = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            local = protected or key in TEXT_KEYS or key.endswith("_text")
+            if key in ("source", "input") and any(k in obj for k in ("answers", "translation", "target", "output", "label")):
+                local = True
+            if key.lower() in DEVICE_KEYS and value not in (None, "", [], {}):
+                raise RuntimeError("Device identifier field forbidden: " + pointer + "/" + key)
+            result += parsed_strings(value, local, pointer + "/" + key.replace("~", "~0").replace("/", "~1"))
+    elif isinstance(obj, list):
+        for i, value in enumerate(obj):
+            result += parsed_strings(value, protected, pointer + "/" + str(i))
+    elif isinstance(obj, str) and protected:
+        result.append((pointer, obj))
+    return result
+
+
+def semantic_strings(text, suffix):
+    if suffix == ".json":
+        return parsed_strings(json.loads(text))
+    if suffix == ".jsonl":
+        result = []
+        for i, line in enumerate(text.splitlines()):
+            if line.strip():
+                result += parsed_strings(json.loads(line), pointer="/" + str(i))
+        return result
+    return []
+
+
+def sanitize(data, suffix):
+    text = data.decode("utf-8", errors="strict")
+    protected_before = semantic_strings(text, suffix)
+    published = text.replace(str(ROOT), "<REPO>").replace(str(pathlib.Path.home()), "<HOME>")
+    need(protected_before == semantic_strings(published, suffix), "Synthetic text/output changed by path redaction")
+    need(collections.Counter(SHA.findall(text)) == collections.Counter(SHA.findall(published)),
+         "A recorded SHA changed")
+    need(re.search(r"/" + r"Users/[^/\s\\\"<>]+", published) is None, "Unredacted absolute home path")
+    need(SECRET.search(published) is None, "Potential secret in evidence")
+    payload = published.encode("utf-8")
+    fields = [{"pointer": p, "sha256": sha(v.encode("utf-8")), "utf8_bytes": len(v.encode("utf-8"))}
+              for p, v in protected_before]
+    return payload, fields, {
+        "repository_path_replacements": text.count(str(ROOT)),
+        "remaining_home_path_replacements": text.replace(str(ROOT), "<REPO>").count(str(pathlib.Path.home())),
+        "recorded_sha_occurrences": len(SHA.findall(text)),
+    }
+
+
+def main():
+    need(platform.system() == "Darwin" and platform.machine() == "arm64"
+         and platform.node().split(".")[0] == "<HOSTNAME>", "M1 Max host only")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=pathlib.Path, required=True,
+                        help="Root-issued explicit allowlist JSON under this preparation directory")
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
+    input_path = args.inputs.absolute()
+    need(input_path.parent == HERE and not input_path.is_symlink(), "Input manifest must be direct preparation child")
+    specification = json.loads(input_path.read_text())
+    need(specification.get("schema") == "kat.e10.closure-inputs.v1", "Wrong input manifest")
+    need(specification.get("working80_disclosure_authorized_after_both_freezes") is True,
+         "Root must confirm both Hy freezes and authorize disclosure before packaging")
+    need(specification.get("host_id") == "m1-max", "Wrong host")
+    need(specification.get("scientific_rerun") is False, "Packaging never reruns scientific tools")
+    rows = specification.get("files")
+    need(isinstance(rows, list) and rows, "Need explicit pinned source files")
+    prepared, destinations, total = [], set(), 0
+    for row in rows:
+        path, data = exact_file(row["source"], row["sha256"], WORK)
+        need(path.suffix in SUFFIXES and "label-key" not in path.name, "Non-text/unnecessary key file forbidden")
+        public_rel = pathlib.PurePosixPath(row["published"])
+        need(not public_rel.is_absolute() and ".." not in public_rel.parts and len(public_rel.parts) >= 2,
+             "Unsafe publication path")
+        need(public_rel.parts[0] == "evidence", "Publication must stay inside evidence")
+        need(str(public_rel) not in destinations, "Duplicate publication path")
+        destinations.add(str(public_rel))
+        payload, fields, redactions = sanitize(data, path.suffix)
+        total += len(payload)
+        need(total <= MAX_TOTAL, "Evidence exceeds agreed small-output scope")
+        prepared.append((public_rel, payload, {
+            "source": str(path.relative_to(ROOT)), "published": str(public_rel),
+            "source_bytes": len(data), "published_bytes": len(payload),
+            "source_sha256": sha(data), "published_sha256": sha(payload),
+            "protected_string_fields": fields, "redactions": redactions,
+        }))
+    inherited = []
+    for row in specification.get("prior_references", []):
+        path, data = exact_file(row["path"], row["sha256"], PRIOR)
+        inherited.append({"path": "../" + PRIOR.name + "/" + str(path.relative_to(PRIOR)),
+                          "bytes": len(data), "sha256": sha(data)})
+    index = {
+        "schema": "kat.e10.evidence-index.v1", "created_unix": time.time(),
+        "root_input_manifest_sha256": sha(input_path.read_bytes()),
+        "policy": "Exact pinned new text evidence only. Repository/home path redactions are recorded separately. "
+                  "Synthetic source/output/transcript/prompt fields and all recorded SHA values are preserved. "
+                  "Inherited pause evidence is referenced without duplication.",
+        "files": [v[2] for v in prepared], "prior_references": inherited,
+        "new_files": len(prepared), "new_bytes": total,
+        "preserved_text_fields": sum(len(v[2]["protected_string_fields"]) for v in prepared),
+        "working80_disclosure_authorized": True, "scientific_rerun": False,
+    }
+    if args.execute:
+        need(not (REPORT / "evidence").exists() and not (REPORT / "evidence-index.json").exists(),
+             "Use a fresh evidence publication; preserve existing artifacts")
+        (REPORT / "evidence").mkdir(parents=True, exist_ok=False)
+        for rel, payload, entry in prepared:
+            destination = REPORT.joinpath(*rel.parts)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open("xb") as f:
+                f.write(payload)
+            need(sha(destination.read_bytes()) == entry["published_sha256"], "Published bytes differ")
+        with (REPORT / "evidence-index.json").open("x", encoding="utf-8") as f:
+            json.dump(index, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        # No source mutation and no writes to inherited evidence.
+        for row in rows:
+            exact_file(row["source"], row["sha256"], WORK)
+    print(json.dumps({k: index[k] for k in ("new_files", "new_bytes", "preserved_text_fields",
+                                           "working80_disclosure_authorized", "scientific_rerun")} |
+                     {"execute": args.execute}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

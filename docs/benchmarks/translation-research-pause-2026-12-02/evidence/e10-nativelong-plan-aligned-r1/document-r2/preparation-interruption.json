@@ -1,0 +1,16 @@
+{
+  "status": "RESUMED_OWN_SOURCE_PREPARATION_BEFORE_BUILD_OR_INFERENCE",
+  "failed_script": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/prepare_nativelong_export_successor_r2.py",
+    "bytes": 5262,
+    "sha256": "fe2dd183231e6291c19679133fbd9498a0334d92d775cbd8a6adb7c4c71e064c"
+  },
+  "observed_exception": "FileNotFoundError: document-r1/corpus.json does not exist. Source corpus is referenced by plan, not located beside it.",
+  "partial_artifact_preserved": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/corpus.preparation-failed.empty",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "resolution": "Read the original exact corpus path from the frozen plan and retain its original pin. Do not copy or replace it.",
+  "no_build_or_model_or_admission_started": true
+}

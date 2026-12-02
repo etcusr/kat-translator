@@ -1,0 +1,20 @@
+{
+  "schema": "kat.omni.independent-review.freeze.v1",
+  "created_utc": "2026-12-02T15:45:12.281347+00:00",
+  "host": "m1-max",
+  "scope": "independent source/stdlib/saved-data review only",
+  "files": {
+    "review.py": {
+      "bytes": 6479,
+      "sha256": "3ab6b67b57d37d8dd3a5f0c7b679c1e3befd290f24a7477a7028354f939d679e"
+    },
+    "review.json": {
+      "bytes": 6505,
+      "sha256": "4a75f1d80e954e60b543c89fc46ac2a192308d5f760739f5961f42de7e8bc5f6"
+    }
+  },
+  "original_inputs_modified": false,
+  "r3_files_modified": false,
+  "ml_imports": false,
+  "inference_calls": 0
+}

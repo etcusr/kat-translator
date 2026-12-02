@@ -1,0 +1,122 @@
+from pathlib import Path
+import argparse,copy,hashlib,json
+from datetime import datetime,timezone
+W=Path(__file__).resolve().parent.parent
+OUT=Path(__file__).resolve().parent
+OLD=W/'e10-hy30-working80-root-review-r1'
+PACKET=W/'e10-hy30-finalist-final100-blind-r1'
+OLD_REVIEW_SHA='9052a735f05a679e4974b171da888d3a2339aff59246148006492d57d15fd3bd'
+OLD_FREEZE_SHA='c95b4ea629e7804b0cec4ad1c7a22235590fefb2d38950a71cb672c4409c55c1'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def textsha(s):return hashlib.sha256(s.encode()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def save(p,v):
+ with Path(p).open('x') as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+def pin(p):p=Path(p);return {'path':p.name,'sha256':sha(p),'bytes':p.stat().st_size}
+def inputs(expected):
+ assert sha(OLD/'review.json')==OLD_REVIEW_SHA and sha(OLD/'freeze.json')==OLD_FREEZE_SHA
+ old=read(OLD/'review.json');fr=read(OLD/'freeze.json')
+ for f in fr['files']:assert sha(OLD/f['path'])==f['sha256']
+ manifest=PACKET/'packet-manifest.json';assert sha(manifest)==expected
+ m=read(manifest);assert m['phase']=='final100'
+ cases=[]
+ for p in m['public_files']:
+  f=PACKET/p['path'];assert sha(f)==p['sha256'] and f.stat().st_size==p['bytes']
+  if p['path']=='coverage.json':continue
+  packet=read(f)
+  for c in packet['cases']:
+   assert textsha(c['source'])==c['source_text_sha256']
+   assert len(set(a['label'] for a in c['answers']))==len(c['answers'])
+   for a in c['answers']:assert textsha(a['text'])==a['text_sha256']
+   cases.append(dict(c,cohort=p['path'][:-5]))
+ assert len(cases)==102 and len(set(c['id'] for c in cases))==102
+ assert sum(not c['id'].startswith('W') for c in cases)==100
+ return old,m,cases
+def prepare(expected):
+ old,m,cases=inputs(expected);oldmap={c['id']:c for c in old['cases']}
+ records=[];pending=[];transferred=0;new=0
+ for c in cases:
+  previous=oldmap.get(c['id']);same=bool(previous and
+   previous['source']==c['source'] and previous['source_text_sha256']==c['source_text_sha256'] and
+   previous['source_language']==c['source_language'] and previous['target_language']==c['target_language'] and
+   previous['frozen_criteria']==c['criteria'])
+  known={a['text_sha256']:a for a in previous['assessments']} if same else {}
+  assessments=[]
+  for a in c['answers']:
+   prior=known.get(a['text_sha256'])
+   if prior and prior['text']==a['text']:
+    v=copy.deepcopy(prior);v['label']=a['label']
+    v['read_provenance']={'kind':'prior_frozen_exact_text','review_sha256':OLD_REVIEW_SHA,
+       'case':previous['id'],'prior_label':prior['label'],
+       'rationale_labels_refer_to':'prior working80 public packet; no textual label substitution',
+       'same_complete_source_answer_languages_criteria':True}
+    transferred+=1
+   else:
+    v=dict(label=a['label'],text=a['text'],text_sha256=a['text_sha256'],
+       overall_severity=None,semantic_severity=None,linguistic_severity=None,uncertain=None,
+       rationale_ru=None,evidence_quote=None,read_provenance={'kind':'pending_full_manual_review'})
+    new+=1
+   assessments.append(v)
+  v={'id':c['id'],'cohort':c['cohort'],'source_language':c['source_language'],'target_language':c['target_language'],
+    'source':c['source'],'source_text_sha256':c['source_text_sha256'],'frozen_criteria':c['criteria'],
+    'counted_in_ordinary':not c['id'].startswith('W'),'assessments':assessments}
+  full_same=same and {a['text_sha256'] for a in c['answers']}==set(known)
+  if full_same:
+   pref={a['text_sha256'] for a in previous['assessments'] if a['label'] in previous['preferred_labels']}
+   v.update(outcome=previous['outcome'],preferred_labels=[a['label'] for a in assessments if a['text_sha256'] in pref],
+      comparison_provenance='prior frozen exact complete answer set; current labels mapped by SHA')
+  else:
+   v.update(outcome=None,preferred_labels=None,comparison_provenance='pending current complete-case comparison')
+   pending.append(c)
+  records.append(v)
+ draft={'schema':'kat.final100.primary-draft.v1','packet_manifest_sha256':expected,
+  'old_review_sha256':OLD_REVIEW_SHA,'transferred_complete_answers':transferred,'new_or_changed_answers':new,'cases':records}
+ save(OUT/'draft.json',draft);save(OUT/'pending-public-cases.json',{'cases':pending})
+ print(json.dumps({'pending_cases':len(pending),'pending_ids':[c['id'] for c in pending],
+   'prior_fully_read_exact_answers':transferred,'new_or_changed_answers':new}))
+def freeze(expected):
+ old,m,cases=inputs(expected);draft=read(OUT/'draft.json');manual=read(OUT/'manual-annotations.json')
+ assert draft['packet_manifest_sha256']==expected and draft['old_review_sha256']==OLD_REVIEW_SHA
+ byid={c['id']:c for c in cases};records=[];manual_keys=set();ranks={'pass':0,'minor':1,'major':2,'critical':3}
+ for c in draft['cases']:
+  p=byid[c['id']]
+  assert c['source']==p['source'] and c['source_text_sha256']==p['source_text_sha256'] and c['frozen_criteria']==p['criteria']
+  public={a['label']:a for a in p['answers']}
+  for a in c['assessments']:
+   pa=public[a['label']];assert a['text']==pa['text'] and a['text_sha256']==pa['text_sha256']
+   if a['read_provenance']['kind']=='pending_full_manual_review':
+    key=c['id']+'/'+a['label'];v=manual[key];manual_keys.add(key)
+    assert v['text_sha256']==a['text_sha256']
+    for k in ['overall_severity','semantic_severity','linguistic_severity','uncertain','rationale_ru','evidence_quote']:a[k]=v[k]
+    a['read_provenance']={'kind':'current_pass','full_source_and_answer_read':True}
+   assert a['overall_severity'] in ranks and a['semantic_severity'] in ranks
+   assert a['linguistic_severity'] in ('none','minor','major') and type(a['uncertain']) is bool
+   assert isinstance(a['rationale_ru'],str) and len(a['rationale_ru'])>30
+   assert a['evidence_quote'] is None or a['evidence_quote'] in a['text']
+  if c['outcome'] is None:
+   a=c['assessments'];rs={ranks[x['semantic_severity']] for x in a}
+   c['outcome']='tie_same_complete_answer' if len(a)==1 else 'tie_no_confirmed_substantive_difference'
+   c['preferred_labels']=[]
+   if len(rs)>1 and not any(x['uncertain'] for x in a):
+    best=min(rs);c['preferred_labels']=[x['label'] for x in a if ranks[x['semantic_severity']]==best];c['outcome']='semantic_preference'
+   elif len(rs)>1:c['outcome']='uncertain_minor_tradeoff'
+   c['comparison_provenance']='current complete-case assessment; unchanged primary comparison policy'
+  records.append(c)
+ assert set(manual)==manual_keys and len(records)==102
+ review={'schema':'kat.blind-semantic-review.v1','status':'FROZEN','reviewer':'primary_resume_final100','phase':'final100',
+  'created_utc':datetime.now(timezone.utc).isoformat(),'packet_manifest_sha256':expected,
+  'prior_exposure':'All80 working sources, full working answers and subsequent working disclosure known; primary cannot be absolutely model blind on repeated answers. New20 and any changed answers read only from final public packet. No final mapping/audit/key/raw/numerical analysis read before both freezes.',
+  'method':'Every complete source and answer was fully read: exact unchanged source/answer/languages/criteria reuse is explicitly linked to prior complete frozen reading; all new/changed answers read in current pass. Labels remapped only by exact hashes. Warm2 separate; repeated100 do not add100 independent quality inputs.',
+  'coverage':{'measured_cases':100,'warm_cases':2,'new_heldout_cases':20,'unique_public_answers':sum(len(c['assessments']) for c in records),
+   'prior_fully_read_exact_answers':draft['transferred_complete_answers'],'current_full_read_answers':draft['new_or_changed_answers'],
+   'complete_sources_and_answers_read':True},'cases':records}
+ save(OUT/'review.json',review)
+ freeze={'schema':'kat.review-freeze.v1','status':'FROZEN_BEFORE_FINAL_PRIVATE_DISCLOSURE','created_utc':datetime.now(timezone.utc).isoformat(),
+ 'packet_manifest_sha256':expected,'public_input_files':m['public_files'],'coverage':review['coverage'],
+ 'prior_review_sha256':OLD_REVIEW_SHA,'prior_freeze_sha256':OLD_FREEZE_SHA,
+ 'no_final_private_mapping_raw_timings_read':True,'other_final_reviewer_results_read':False,'inference_performed':False,
+ 'files':[pin(OUT/n) for n in ['review.json','draft.json','pending-public-cases.json','manual-annotations.json','manual-notes-draft.json','adapt_final_review.py']]}
+ save(OUT/'freeze.json',freeze)
+ print(json.dumps({'review_sha256':sha(OUT/'review.json'),'freeze_sha256':sha(OUT/'freeze.json'),'coverage':review['coverage']}))
+ap=argparse.ArgumentParser();ap.add_argument('action',choices=['prepare','freeze']);ap.add_argument('--packet-manifest-sha256',required=True)
+a=ap.parse_args();globals()[a.action](a.packet_manifest_sha256)

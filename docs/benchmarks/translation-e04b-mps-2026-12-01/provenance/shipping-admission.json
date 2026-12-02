@@ -1,0 +1,18 @@
+{
+  "stage": "E04b",
+  "route": "directions",
+  "eligible": true,
+  "scope": "bounded comparison using unchanged installed INT8 artifacts",
+  "reason": "The MPS backend is operational on installed directional INT8 packages. The completed new-FP16 route is 20.6–30.2% slower than shipping CPU INT8 and is not accepted. That comparison also changes saved precision and directional source weights. One bounded same-shipping-artifact comparison will determine the ready configuration, including its distinct loading/dequantization cost; no performance benefit is assumed.",
+  "controls": [
+    "CT2 4.9.1 CPU int8_float32 versus CT2 4.9.1 MPS float16 on exactly the same saved INT8",
+    "Selected production CT2 4.6.0 CPU int8_float32 versus that candidate"
+  ],
+  "evidence": [
+    "e04b-mps/e04b-direction-existing-mps-smoke-summary.json",
+    "e04b-mps/e04b-directions-fp16-summary.json",
+    "e04b-mps/e04b-directions-int8-summary.json"
+  ],
+  "big_eligible": false,
+  "big_reason": "CT2 MPS is slower than the actual current PyTorch MPS route and has additional semantic regressions in the known screen."
+}

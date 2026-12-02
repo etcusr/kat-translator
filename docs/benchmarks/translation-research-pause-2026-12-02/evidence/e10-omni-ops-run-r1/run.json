@@ -1,0 +1,96 @@
+{
+  "schema": "kat.omni.ops-run.v1",
+  "host_id": "m1-max",
+  "status": "pass",
+  "started": "2026-12-02T10:39:17.046310+00:00",
+  "pid": 39695,
+  "argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops",
+    "--ops-only",
+    "--execute"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HOME": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/cache/hf",
+    "NUMBA_CACHE_DIR": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/cache/numba",
+    "TORCH_HOME": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/cache/torch",
+    "TMPDIR": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/tmp"
+  },
+  "environment_inheritance": "none; exact allowlisted child environment",
+  "timeout_seconds": 180,
+  "deadline_scope": "child process; TERM/KILL grace up to 10 seconds",
+  "errors": [],
+  "child_pid": 39697,
+  "child_exit": 0,
+  "child_started": true,
+  "cleanup_events": [],
+  "product_integration": false,
+  "redistribution": false,
+  "admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-admission-r1.json",
+    "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-admission-r1.json",
+    "bytes": 3218,
+    "sha256": "389aca1189eee05ceefd8365439210d21f31a24e8fb92059e8ed97f2b0282225"
+  },
+  "cpu_brand": "Apple M1 Max",
+  "child_started_at": "2026-12-02T10:39:17.075523+00:00",
+  "child_finished_at": "2026-12-02T10:39:40.023168+00:00",
+  "child_elapsed_seconds": 22.948798959,
+  "acceptance": {
+    "report": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+      "bytes": 2839,
+      "sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326"
+    },
+    "case_count": 3,
+    "expected_origins": true,
+    "exact_dtypes_devices_finite": true,
+    "compatibility_only": true,
+    "allow_weight_download": false,
+    "allow_model_inference": false
+  },
+  "postflight_unchanged": true,
+  "output_pins": {
+    "stdout.log": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/stdout.log",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/stdout.log",
+      "bytes": 211,
+      "sha256": "9de0a3882aac73c975e3b4729324ab07d75482ce95c2fd96990912a7592d8eb0"
+    },
+    "stderr.log": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/stderr.log",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ops/report.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+      "bytes": 2839,
+      "sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326"
+    }
+  },
+  "finished": "2026-12-02T10:39:40.042108+00:00",
+  "scope": "Three primitive compatibility rows only; no model, quality, speed or product acceptance"
+}

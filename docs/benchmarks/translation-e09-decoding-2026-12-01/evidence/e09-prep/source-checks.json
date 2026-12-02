@@ -1,0 +1,48 @@
+{
+  "scope": "Static source-only; no helper/generator execution, runtime import, model read, large runtime hash, build or inference",
+  "ast_parse": [
+    "scripts/research/mac-index-runtime/ct2_e09.py",
+    ".build/translation-continuation-2026-12-01/e09-prep/freeze_runtime_inputs.py"
+  ],
+  "git_diff_check_exit": 0,
+  "shared_inputs_unchanged": [
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_series.py",
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81",
+      "matches_e05": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_bench.py",
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f",
+      "matches_e05": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_torch_batch.py",
+      "sha256": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5",
+      "matches_e05": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/opus_bench.py",
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005",
+      "matches_e05": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+      "matches_e05": true
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/analyze_series.py",
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+      "matches_e05": true
+    },
+    {
+      "path": "shared/native/OpusGPU/opus_gpu.py",
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1",
+      "matches_e05": true
+    }
+  ],
+  "heldout_or_all_content_read": false,
+  "runtime_inventory_verified_now": false,
+  "actual_probe_run_now": false
+}

@@ -1,0 +1,240 @@
+{
+  "status": "completed",
+  "started": 1796178289.936634,
+  "main_library_before": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "sha256": "1372b5d660b9daa34b63c34be22599d3247388c53109338926bd9b0004b9b50f"
+  },
+  "source_sha256": "ff7c96b063e3b54e617a5df8208513b613511224473a8ce88dd70fbcfafac8a2",
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++",
+        "-DOpusRuntime_EXPORTS",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1/include",
+        "-I<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1/third_party",
+        "-I<REPO>/Dependencies/vendor/sentencepiece/src",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++17",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-mmacosx-version-min=15.0",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-c",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/OpusTrace.cpp",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/OpusTrace.o"
+      ],
+      "started": 1796178289.9499981,
+      "exit_code": 0,
+      "finished": 1796178290.946031
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-mmacosx-version-min=15.0",
+        "-dynamiclib",
+        "-Wl,-headerpad_max_install_names",
+        "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/exports.txt",
+        "-o",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/libOpusTrace.dylib",
+        "-install_name",
+        "@rpath/libOpusTrace.dylib",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/OpusTrace.o",
+        "ct2/libctranslate2.a",
+        "sentencepiece/src/libsentencepiece.a",
+        "-framework",
+        "Accelerate",
+        "-framework",
+        "Accelerate",
+        "ct2/third_party/ruy/ruy/libruy_context_get_ctx.a",
+        "ct2/third_party/ruy/ruy/libruy_context.a",
+        "ct2/third_party/ruy/ruy/libruy_frontend.a",
+        "ct2/third_party/ruy/ruy/libruy_kernel_arm.a",
+        "ct2/third_party/ruy/ruy/libruy_kernel_avx.a",
+        "ct2/third_party/ruy/ruy/libruy_kernel_avx2_fma.a",
+        "ct2/third_party/ruy/ruy/libruy_kernel_avx512.a",
+        "ct2/third_party/ruy/ruy/libruy_apply_multiplier.a",
+        "ct2/third_party/ruy/ruy/libruy_pack_arm.a",
+        "ct2/third_party/ruy/ruy/libruy_pack_avx.a",
+        "ct2/third_party/ruy/ruy/libruy_pack_avx2_fma.a",
+        "ct2/third_party/ruy/ruy/libruy_pack_avx512.a",
+        "ct2/third_party/ruy/ruy/libruy_prepare_packed_matrices.a",
+        "ct2/third_party/ruy/ruy/libruy_trmul.a",
+        "ct2/third_party/ruy/ruy/libruy_ctx.a",
+        "ct2/third_party/ruy/ruy/libruy_allocator.a",
+        "ct2/third_party/ruy/ruy/libruy_prepacked_cache.a",
+        "ct2/third_party/ruy/ruy/libruy_system_aligned_alloc.a",
+        "ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx.a",
+        "ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx2_fma.a",
+        "ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx512.a",
+        "ct2/third_party/ruy/ruy/libruy_thread_pool.a",
+        "ct2/third_party/ruy/ruy/libruy_blocking_counter.a",
+        "ct2/third_party/ruy/ruy/libruy_wait.a",
+        "ct2/third_party/ruy/ruy/libruy_denormal.a",
+        "ct2/third_party/ruy/ruy/libruy_block_map.a",
+        "ct2/third_party/ruy/ruy/libruy_tune.a",
+        "ct2/third_party/ruy/ruy/libruy_cpuinfo.a",
+        "ct2/third_party/ruy/third_party/cpuinfo/libcpuinfo.a",
+        "ct2/third_party/ruy/third_party/cpuinfo/deps/clog/libclog.a",
+        "ct2/third_party/ruy/ruy/profiler/libruy_profiler_instrumentation.a",
+        "-pthread"
+      ],
+      "started": 1796178290.946496,
+      "exit_code": 0,
+      "finished": 1796178291.0341928
+    }
+  ],
+  "archives": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/libctranslate2.a",
+      "sha256": "fdc66f6e60736faab7689688417ab201589a019389c5fb23e99337a5dee581c0"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/sentencepiece/src/libsentencepiece.a",
+      "sha256": "bec09c7ea404e17506dea2d0d71fd5e8d3950ee35004deadde5e3c5db1a42634"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_context_get_ctx.a",
+      "sha256": "015b5a76cf0876dffc1dc41a8e591a3881b8af991457397a8efe74e3614f28c8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_context.a",
+      "sha256": "f19c7b1f24eafaef0f67c4d374cd1bf3d3c4a7e31afe7b5f182bc377fc36ed77"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_frontend.a",
+      "sha256": "51737088d9ccb5fc6756fb4b391ab8b9e1c9fbe7b63d98c98d0e82404d87499f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_kernel_arm.a",
+      "sha256": "54fb5302d3ac1c77f0d8023c7f175c2aaaf78d38e93c7c46d509ab65e99d55da"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_kernel_avx.a",
+      "sha256": "8f5528f99045e48b8645dfd03fa1503015d49eb595afa665949c6d081bc50423"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_kernel_avx2_fma.a",
+      "sha256": "b16b1a53a48dc5670b1562a6c3a1b25098ca85e788f0a589049ebab5a1deb342"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_kernel_avx512.a",
+      "sha256": "8c60e3719d3614af96f244ef6ed710656849a40dc8e0be6bec805a6862fd70ed"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_apply_multiplier.a",
+      "sha256": "b330f1f1c21029883b070d8245927d9f75e72e6811dc58e47a83f32e8933299d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_pack_arm.a",
+      "sha256": "a87f2fde28df88d78a31cba2d54faeed9cf067f3d368c6d257a6d580a6c18e5e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_pack_avx.a",
+      "sha256": "a10d02e1d0a168e1ff46910bb39c4a03a5572c0b62dc6f0fbefe2aebbd6e9fb1"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_pack_avx2_fma.a",
+      "sha256": "6752a69cd7705d44d82618f4b8d8ce55e254864dc4b06fd2c73f371ee65ddb98"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_pack_avx512.a",
+      "sha256": "785fb89b66f67b74c2bdc2daecaece72e170698556b71f867cba98f9d4f04d46"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_prepare_packed_matrices.a",
+      "sha256": "474ad9e5c8ab8589cedbcabe93cb5660af6ed667b945e23c73b4384d62b7c930"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_trmul.a",
+      "sha256": "77e9fb280932cae668451f719afbd4bfb679a2d845f520dfd42a09459b93eabc"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_ctx.a",
+      "sha256": "b9ae8255fd02609bd9e7be2a1ec46ed673e1dadd33451e0217b532217b63182a"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_allocator.a",
+      "sha256": "2c06ac19fc0002bcb8b27ce8f85b1dc0b6a81fe4d625ff2f480dbc86258a60cd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_prepacked_cache.a",
+      "sha256": "e426b34c559455e50f468e3589424791da6308c4f26c0e0e23985abf2f6549a4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_system_aligned_alloc.a",
+      "sha256": "4365f797078de104132a4be01ee98658493be7fd2eb7705863fe81bfc44597da"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx.a",
+      "sha256": "7368467fb880c592f6026979274df819cc0f3f6215e89a9fe266cf066e0cf355"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx2_fma.a",
+      "sha256": "88cd03982e278b8da8937a89e233115c3c17d3120ef2623fa7800c1f3fdc1e4b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_have_built_path_for_avx512.a",
+      "sha256": "e2e87c285f93f576183394d011968f5e2b7f8ec155c5ad86cdfe81ed39d45203"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_thread_pool.a",
+      "sha256": "dcf50926c0c88380dfe55b03ad62a396be67df81d8ac6c0f053723318e4eaf7d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_blocking_counter.a",
+      "sha256": "14298166535957e7621e61378725d92f0a35801592bbaeff53d02c57dc507826"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_wait.a",
+      "sha256": "1f3b67b93941fc27f93426855b35ed773410774db46668141cc948284b9adf82"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_denormal.a",
+      "sha256": "a1f48e69963acfbdef9a37b5cc1ad9201fb982d5804cc467c82d3c633b3b7f2b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_block_map.a",
+      "sha256": "e717b26f2fb3805e44c2acce0361fb0fc9231d156922b14389049cdf7b0f41c6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_tune.a",
+      "sha256": "2748a3c47fc56e0976e43f37eb76bf3eb99560a1647b030146d98518be522b50"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/libruy_cpuinfo.a",
+      "sha256": "4668b3d38fc9833df8a800e04489fc9b9b4ad459381fbc28080f39fc545f5f46"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/third_party/cpuinfo/libcpuinfo.a",
+      "sha256": "e95704ac4c1c838a753d54f7731da4f1a18a627c36516607d29673af6e873ec8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/third_party/cpuinfo/deps/clog/libclog.a",
+      "sha256": "9fd68d45de3cb3ffc25c92280f719fd2a5725c0b50fe7f25e23e1f3a56107eb3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/ct2/third_party/ruy/ruy/profiler/libruy_profiler_instrumentation.a",
+      "sha256": "553abd01c97f9baf25cdc5208010ccc86540c9dabe748117c6f2ccea658f2d5f"
+    }
+  ],
+  "artifact": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/trace-candidate/libOpusTrace.dylib",
+    "bytes": 3988176,
+    "sha256": "9589597f016fdfa9156e0873485a2cc66c0622f632a2c4bf3fe47de36c292360"
+  },
+  "main_library_preserved": true,
+  "finished": 1796178291.03889
+}

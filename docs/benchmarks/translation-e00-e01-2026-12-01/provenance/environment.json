@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "hardware": "Apple M1 Max",
+  "memory_bytes": 68719476736,
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131",
+  "source_baseline": "50c22c5ecee3fc88261e7e2997483edc66926404",
+  "time_zone_for_report_date": "America/Los_Angeles",
+  "measured_runs": 24,
+  "measured_requests": 654,
+  "production_pins_changed": false,
+  "installed_apps_changed": false,
+  "full_app_ui_tested": false,
+  "source_sha256": {
+    "scripts/research/mac-index-runtime/bench.py": "d017a27022bc0b80547c4dc91e382141473b482ef74b8e691bc9448d07661a35",
+    "scripts/research/mac-index-runtime/opus_bench.py": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005",
+    "scripts/research/mac-index-runtime/run_series.py": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+    "scripts/research/mac-index-runtime/analyze_series.py": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+    "scripts/research/mac-index-runtime/prepare_mlx_candidate.py": "4e1bda1b18eaf42c2537e1dc764db606345f20111be8790e924a240b9a39b8d1",
+    "scripts/research/mac-index-runtime/native_mlx_smoke.c": "0346bb7e8a3eb4bc02c5372c78e069a0dbc11331fc2b45720e90e0d15c59438f",
+    "scripts/validation/test_translation_bench_harness.py": "fad0abcdc6f94073cc8d594e87887e342cd9b1ca2a11f5d36d7963eb900ff22a"
+  },
+  "native_scope": "unchanged production C bridge and embedded Python; not Swift routing or UI",
+  "notes": [
+    "All compilation and measured inference in this report ran on M1 Max.",
+    "Candidate frozen_lock.hardware describes its historical package origin, not this test machine.",
+    "First nonempty partial can be part of a word; not first complete phrase/TTS.",
+    "Footprint, RSS and Metal are separate accounting metrics and must not be added."
+  ]
+}

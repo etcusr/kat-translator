@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "artifacts": [
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-summary.json",
+      "bytes": 321088,
+      "sha256": "6be4cbe6a86bf17861dfa195b24340f6878b5a3e81d128e3e4ecd06a969f2566"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/state.json",
+      "bytes": 4163,
+      "sha256": "08db98a8365b289c27da358dc39568261eda8ee642b8a04219e1c8c84923f4ae"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-blind-mapping.json",
+      "bytes": 60999,
+      "sha256": "c9244ac21e832288fbca2d96cbdde4c9f6fdb5c4bb4406e2f331e702ca6b7daa"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-blind-ordinary.json",
+      "bytes": 31341,
+      "sha256": "98e3843d3db1e316f6832f74db2527a448a1f9faade59672a337346e35b85e2d"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-blind-repeat-changes.json",
+      "bytes": 413,
+      "sha256": "14c5e89934dedbaca17950c8085bd05c879d6553a23a99f9d3676b8255ec613d"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-blind-review-plan.json",
+      "bytes": 1299,
+      "sha256": "f587aae88920f05069140b6a3e3ef46495905afc7264729bcae09d75b5c40bb0"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-blind-stress.json",
+      "bytes": 7166,
+      "sha256": "9b72731781e246e23540f01e0fe93026e045614e18ca73238dda844743ba35be"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-01-pair1-index2b.jsonl",
+      "bytes": 51139,
+      "sha256": "c1d1aed28a8e973c9f9e66515415efd3166a3fc4ca6825d66176e39e0a300b70"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-02-pair1-hy.jsonl",
+      "bytes": 63031,
+      "sha256": "065f26f78ac7e6c2ac06fafd3bd20c47fcaaf71e0d6969a60a26fb827284bb86"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-03-pair2-hy.jsonl",
+      "bytes": 63013,
+      "sha256": "a8e79951b78f5e4e676c093970506e6acf3765c9bce06df8c65c95d8630838c8"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-04-pair2-index2b.jsonl",
+      "bytes": 51112,
+      "sha256": "a59a58c2838ff3d12846ba7942cac5a47bed87fc5add313b65c33b84cb0e775b"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-05-pair3-index2b.jsonl",
+      "bytes": 51130,
+      "sha256": "0ebdd444dbb7daf3b1ea12aed492132f60fbc7e61eafaadd6436f7a75dceea00"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-06-pair3-hy.jsonl",
+      "bytes": 63021,
+      "sha256": "8cd00943f40b86a24912a4c57d34c18518fcf1bf46f34892594cda57f9723dc4"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-07-drift-index2b.jsonl",
+      "bytes": 51109,
+      "sha256": "62a87d9d132f6c551a1c04c4a2d191c1cc7bff9966489dffd18a4c2a66dba7b9"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-01-pair1-index2b.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-01-pair1-index2b.stdout.log",
+      "bytes": 1523,
+      "sha256": "5ee9f6fbdb7e44ed0f319212c003314d995634ed2240a83bb793b7267a75cc96"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-02-pair1-hy.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-02-pair1-hy.stdout.log",
+      "bytes": 1364,
+      "sha256": "3af4a78092ef55e03d8b5f75d23c88f79c9bb4998b9697812f2fb5d977323d5b"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-03-pair2-hy.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-03-pair2-hy.stdout.log",
+      "bytes": 1362,
+      "sha256": "6a0e58496f4ceb47824e60cfa35a0594dece5a7b0d2ddf9fe0d7ab877d9935f7"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-04-pair2-index2b.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-04-pair2-index2b.stdout.log",
+      "bytes": 1523,
+      "sha256": "e6500da7a179023a437e4625e2633f95a05479e1ab3534f7634e3eee65d508c3"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-05-pair3-index2b.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-05-pair3-index2b.stdout.log",
+      "bytes": 1524,
+      "sha256": "a210c5fed99ca41f5aebddcbd9fea321f89dc93d1b131135adc5fe4b4c17e59b"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-06-pair3-hy.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-06-pair3-hy.stdout.log",
+      "bytes": 1362,
+      "sha256": "25f20f2d87bd9428dad8ec9ac6113c297953f918df83fb8c7e66bffb5f4eef72"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-07-drift-index2b.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-greedy-receipts/e02-07-drift-index2b.stdout.log",
+      "bytes": 1523,
+      "sha256": "edc509a576191676c53297b818163ebb20bd8c8719ca3978f207cc13b8db0c0b"
+    }
+  ]
+}

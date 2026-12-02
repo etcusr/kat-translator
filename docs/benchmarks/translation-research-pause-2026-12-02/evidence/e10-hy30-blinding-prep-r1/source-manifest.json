@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "SOURCE_FROZEN_BEFORE_ACTUAL_OUTPUT_READ",
+  "created_utc": "2026-12-02T10:26:07.509946+00:00",
+  "host_id": "m1-max",
+  "helper_sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be",
+  "inputs_sha256": "e9586a1ccc54dce05611811eba66d3a479bf0a81942fef42139f86fd5299f3e0",
+  "label_key_sha256": "f39899c59c2aaa73bdc8b4bc5e8a0901c6a8cc09f1b0fbc434eeb30042536832",
+  "canonical_plan_sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40",
+  "source_checks": {
+    "synthetic_passed": 13,
+    "actual_outputs_read": 0,
+    "build_runtime_model_executed": false
+  },
+  "files": [
+    {
+      "path": "blind_screen.py",
+      "bytes": 36332,
+      "sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be"
+    },
+    {
+      "path": "input-pins.private.json",
+      "bytes": 7585,
+      "sha256": "e9586a1ccc54dce05611811eba66d3a479bf0a81942fef42139f86fd5299f3e0"
+    },
+    {
+      "path": "label-key.private-until-review.hex",
+      "bytes": 65,
+      "sha256": "f39899c59c2aaa73bdc8b4bc5e8a0901c6a8cc09f1b0fbc434eeb30042536832"
+    },
+    {
+      "path": "source-checks-r1.json",
+      "bytes": 825,
+      "sha256": "ff9a19c93bb0ce37b462fbd8e6746374df5596a786ab4b6426152381018e18f2"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 4166,
+      "sha256": "c91b927f003a0b46adef833f81a6817cad0b6732c2c89d5e7708031e8bf0206b"
+    }
+  ]
+}

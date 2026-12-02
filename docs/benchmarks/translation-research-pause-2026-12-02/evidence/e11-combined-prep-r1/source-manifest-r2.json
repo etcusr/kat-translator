@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "source_frozen_pending_root_build",
+  "created": "2026-12-01T22:28:43.413230-08:00",
+  "files": [
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "bytes": 89315,
+      "sha256": "336cdfc91373b21bc73ecc79dd1f1266642ef4365f135c1062348f0839cc182e"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_baseline_factory.swift",
+      "bytes": 644,
+      "sha256": "3d9ce3b8e48aba66dd23cf164172299f20ebf862f1734ad1b15b3c3a494b6cf3"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "bytes": 22699,
+      "sha256": "25e26e0b6ea65892b284d73ac8ce8ba6bd4c4b27a51dc8e033afad6c12b50be1"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+      "bytes": 2606,
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_compare_app.py",
+      "bytes": 16603,
+      "sha256": "42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "bytes": 35362,
+      "sha256": "a25cdc221d8758f558683f366ea0450d0a5228752806b5e6a8099faf584d29d7"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "bytes": 5435,
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "bytes": 28965,
+      "sha256": "c561cbccd548cc0fe9499b0f68aa260f7717e14c1b2ffd1b50daf07fe14c2855"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    }
+  ],
+  "checks": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-checks-r1.json",
+  "supersedes": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r1.json",
+  "correction": "The package explicitly overlays index_mlx.py from selected source; verify that exact source SHA separately from immutable runtime inventory. B0/Bn remain pinned to their historical source."
+}

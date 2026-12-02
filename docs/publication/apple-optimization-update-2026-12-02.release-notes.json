@@ -1,0 +1,25 @@
+{
+  "schema": "kat.apple-release-notes.v1",
+  "date": "2026-12-02",
+  "status": "saved_in_prepare_for_submission_drafts",
+  "ios": {
+    "version": "1.2.1",
+    "planned_build": 76,
+    "localizations": {
+      "en-US": "Improved cancellation of OPUS translations, including requests waiting to start.",
+      "ru": "Улучшена отмена переводов OPUS, в том числе запросов, ожидающих запуска.",
+      "es-ES": "Mejorada la cancelación de traducciones con OPUS, incluidas las solicitudes pendientes de inicio.",
+      "tr": "OPUS çevirilerinin iptali, başlamayı bekleyen istekler dahil olmak üzere iyileştirildi."
+    }
+  },
+  "macos": {
+    "version": "1.2.0",
+    "planned_build": 80,
+    "localizations": {
+      "en-US": "Improved offline translation performance on Mac, including OPUS text and image translation. Reduced repeated model loading when switching between OPUS language directions. Optimized OPUS translation between English and Russian and improved cancellation of queued translation requests.",
+      "ru": "Улучшена производительность офлайн-перевода на Mac, включая перевод текста и изображений с OPUS. Сокращены повторные загрузки моделей при переключении направлений OPUS. Оптимизирован перевод OPUS между русским и английским, улучшена отмена ожидающих запросов перевода.",
+      "es-ES": "Mejorado el rendimiento de la traducción sin conexión en Mac, incluida la traducción de texto e imágenes con OPUS. Se reducen las cargas repetidas de modelos al cambiar entre direcciones de traducción de OPUS. Se optimiza la traducción entre inglés y ruso con OPUS y se mejora la cancelación de solicitudes de traducción en espera.",
+      "tr": "Mac’te çevrimdışı çeviri performansı, OPUS ile metin ve görüntü çevirisi dahil olmak üzere iyileştirildi. OPUS çeviri yönleri arasında geçiş yaparken modellerin tekrar yüklenmesi azaltıldı. OPUS ile İngilizce ve Rusça arasındaki çeviri optimize edildi ve bekleyen çeviri isteklerinin iptali iyileştirildi."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "failed_before_any_python_statement",
+  "error": "SyntaxError: Non-UTF-8 code starting with 0xd1 in stdin, no encoding declared",
+  "impact": "No Python statements executed; retried text via UTF-8 write_file then ASCII-only metadata command",
+  "inference": false
+}

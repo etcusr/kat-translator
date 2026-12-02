@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FINAL_REVIEW",
+  "stage": "E08",
+  "scope": "Author raw arithmetic audit, narrow saved-data drift diagnosis, source-repair receipts and final paired report; no model/runtime execution in this finalization",
+  "created_utc": "2026-12-02T07:22:32.086337+00:00",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/README.final.md",
+      "bytes": 15256,
+      "sha256": "bd4e2f04c006ccb3df116689c6c23541e986596325ee44c401a1194286832710"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/README.final.ru.md",
+      "bytes": 25082,
+      "sha256": "27c11edf38c3b74354ab512f3ee73780383bec152c643e695dc84f48c7ac16ed"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/SOURCE_REVIEW.r2.md",
+      "bytes": 6931,
+      "sha256": "a7be5aee0546fbb639445aa63355e0c8d219e7edbb5998e762d86cb8edb3a0c9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/audit_cache_screen.py",
+      "bytes": 11631,
+      "sha256": "55f09047541e858719943356925e6d2586deba6b6825988d6486663ccb75c7ad"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/audit_profile.py",
+      "bytes": 14343,
+      "sha256": "08cf24b8af27177163ccf87522f156cb7b1bda0bb27d4ee7ffb0d2067c808217"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/cache-screen-independent.json",
+      "bytes": 102787,
+      "sha256": "7f8e7070f51f226a06c571d12758a5cfda297100dc84b9e7b26149e677f2e4f6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/mlx_prefix_profile.r1.py",
+      "bytes": 35380,
+      "sha256": "b794a11d62e9cb1124b26756e9ef69dc807e5898b2e39802e42df3ad17980617"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/profile-independent.json",
+      "bytes": 64124,
+      "sha256": "028d79f92e5c9abc75f0d3857d70d5116477712ad35552f48e8f3d7d168f6fc1"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/profile-semantic-review.json",
+      "bytes": 4007,
+      "sha256": "eaf4e91f1a1f94edcfd162e4c74922c1df4f6579a0c30d0c2deb9435bcb10676"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/screen-drift-diagnosis.json",
+      "bytes": 4777,
+      "sha256": "a3e4bea468908ad66d5910d0df6278efae0eb3ddf26753ec1a749674521f0098"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/screen-drift-diagnosis.md",
+      "bytes": 2386,
+      "sha256": "b2d83e894b792500f6aedcd24e7dbf4c93166f70ff36e87ebdcc700f854d02c2"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/source-repair-r2.json",
+      "bytes": 13736,
+      "sha256": "9dafe61341e401721eeda53c2c45a5954740aca786f8f55f796d68274fd9591f"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/source-review-r2.json",
+      "bytes": 2112,
+      "sha256": "7069100b420b325a329f3de1a81deddb39f149bf25c0fb1123bdf7cab8e9f9cd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-review/validate_r2.py",
+      "bytes": 4798,
+      "sha256": "fa1d88a917f000c04bf1dc98cfda652849b43e4ca1c8765fcee938169b5ff41a"
+    }
+  ],
+  "external_frozen_dependencies": [
+    {
+      "path": "scripts/research/mac-index-runtime/mlx_prefix_cache.py",
+      "bytes": 55051,
+      "sha256": "24ba94003ea0888058ee32c69c73560d9dcfabd3d7d7312c478bcb5920d83190"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/mlx_prefix_profile.py",
+      "bytes": 38630,
+      "sha256": "6050aafedc2ba557770c52e79ce44c380cb4181683b244019e75813a401c26cf"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-final-manifest.json",
+      "bytes": 3168,
+      "sha256": "af6f126f1840ac27e8896d9044cc5a2345e33795c0a42fb530a29652c18ab51c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-independent-audit.json",
+      "bytes": 3549,
+      "sha256": "2b367bca06f28ad2910a79e31816b2a6a309a89e247398bfb6697d5e1890d8fd"
+    }
+  ],
+  "validation": {
+    "bounded_json_and_python_syntax": "PASS",
+    "final_report_evidence_links": 38,
+    "language_switch_destinations": "publication root README.md / README.ru.md",
+    "reported_numeric_invariants": "PASS",
+    "independent_functional_receipt": "FUNCTIONAL_SMOKE_SUPPORTED",
+    "timing_decision": "INCONCLUSIVE_CONTROL_DRIFT",
+    "root_decision": "DEFER_PRODUCT_NO_EXPANSION_CAUSE_NOT_ISOLATED"
+  },
+  "excluded": [
+    "This manifest itself; no mutable assembly helper is an experiment or review input."
+  ],
+  "independence": "Author also repaired profile helper and wrote cache prototype. Raw arithmetic audit is separate recomputation, not external blinded quality evaluation. Different-agent functional review is separately pinned."
+}

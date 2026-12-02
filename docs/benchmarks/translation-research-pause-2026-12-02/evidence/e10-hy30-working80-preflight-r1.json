@@ -1,0 +1,7 @@
+{
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:30:49.146611-08:00",
+  "heavy_processes": [],
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+  "plan_sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+}

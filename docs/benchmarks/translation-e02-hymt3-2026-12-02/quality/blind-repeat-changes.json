@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "ready_for_blind_review",
+  "output_policy": "Full production-style trimmed text; raw bytes remain in original JSONL",
+  "instructions": "Assess source faithfulness, meaning, numbers, terms, completeness, direction and echo; do not infer model identity. Record exact supporting quotes and distinguish semantic errors from style.",
+  "scope": "repeat-changes",
+  "cases": []
+}

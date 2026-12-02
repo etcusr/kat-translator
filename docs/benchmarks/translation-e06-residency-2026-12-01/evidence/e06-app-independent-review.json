@@ -1,0 +1,4834 @@
+{
+  "schema": "kat.e06.app-independent-raw-audit.v1",
+  "status": "PASS",
+  "generated_unix": 1796188811.604639,
+  "authorship": "Separate stdlib recomputation of completed raw evidence; the reviewer also authored parts of the harness. This is not a blinded independent quality review.",
+  "scope": "Hosted Mac app process with this XCTest MT fixture, actual Swift capacity1/2, existing E05 CPU4.6 native framework and weights; no ASR/TTS or worker.",
+  "series": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2",
+  "audit_source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/audit_app.py",
+    "sha256": "37d634370e16fe26f5aa90b01d1f3eb559050765a866724f7d6557dd2091a093"
+  },
+  "integrity": {
+    "checks": 29801,
+    "small_evidence_files": 44,
+    "source_files": 1413,
+    "source_settings_before_after_equal": true,
+    "fixtures_before_after_equal": true,
+    "model_file_hashes_recomputed_by_this_auditor": false,
+    "fixture_files": 15,
+    "fresh_clones": 10,
+    "retained_read_only_files": 5,
+    "fixture_receipts": 3,
+    "retained_rows_equal_original_logs": true
+  },
+  "inputs": [
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/state.json",
+      "bytes": 396251,
+      "sha256": "5549ef8be4cf78f2e9afae36c1eab50896c530c2a96ed4fa151817b7cfca426a"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/schedule.json",
+      "bytes": 14977,
+      "sha256": "b9fd68b44f08fc54cace42a02d578559f01423d6ebc1af13bd896bc9e7f4cace"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py",
+      "bytes": 21826,
+      "sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/preparation.json",
+      "bytes": 190649,
+      "sha256": "b8ba68407ce290b9b881b8d39d719b230c4644077b3c47f1d9b7edd4ecaf6fea"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/launch.json",
+      "bytes": 2921,
+      "sha256": "13e00eb875ec4f16557e9772cdec78b6c3f3e00014f96fa73275b0d5c3568a56"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/e05-resources.json",
+      "bytes": 1865,
+      "sha256": "b33e38bfdb611c9e7c56f5ecb50b8201d36eb259c0eba04de56eaf6e5073affb"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/manifest.json",
+      "bytes": 9031,
+      "sha256": "0721adaf21e2c5a253fa65e3c9e2f2f204632384da5ab8a65f2ddafa40acc3b5"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-en-es-int8/receipt.json",
+      "bytes": 974,
+      "sha256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-cat-oci-spa-en-int8/receipt.json",
+      "bytes": 1028,
+      "sha256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/public-fixtures/TranslationPackages/opus-tc-big-zle-de-int8/receipt.json",
+      "bytes": 1004,
+      "sha256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/corpus.json",
+      "bytes": 956,
+      "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional.xctestrun",
+      "bytes": 13442,
+      "sha256": "40acdd9a7a13406965e84b69f5644a84ffbafda8a6b765fcba269a9424fc0b01"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional.log",
+      "bytes": 543528,
+      "sha256": "9b9e4c602fd97578f42cd9e9ebf9ecef274754e50bfa7886f837ecf426b5583d"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-rows.json",
+      "bytes": 171502,
+      "sha256": "fadb4329ce6ec33a97eb6fc003395fe3481c662dcfe7c7b74571132a2f6626ae"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-xcresult-summary.json",
+      "bytes": 1182,
+      "sha256": "dfbe44c8a28fb5fdbb3995a94885c61ed0244bb90634717b0638fcabd58a4704"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01.xctestrun",
+      "bytes": 12550,
+      "sha256": "4a8ec166c04e7d78ea42afeb32fbbdf23b844982ccf732f8567037046d7a35fd"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01.log",
+      "bytes": 550420,
+      "sha256": "514c68ccd103b85e364b2d5c519aa7dcac0734f1439ba6e4d6530832d9516d30"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-rows.json",
+      "bytes": 185844,
+      "sha256": "8697e1a73a33751aac296385d1617fa41cb75b05356124666939cf3cbcf2afe0"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "21628ec374ced71b6f812b49574342aabaa110a96e9b42f4658520fdf5ae0c0c"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02.xctestrun",
+      "bytes": 12550,
+      "sha256": "d59d83765bbf6d2858e74038f268d738d7b15ddf45eb6714f71dd337e6a95497"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02.log",
+      "bytes": 531579,
+      "sha256": "79669b846a99bb88debc05fe5e4144266c403bfdd647ab986af9d9e40e010014"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-rows.json",
+      "bytes": 159834,
+      "sha256": "08f20f54c97861ea30ca4fff89b6cc470dc3f120c2d71cc24db9d5b853d8bdb8"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "dd8975162b7edaebdb9f4e9d69ceaed657f948c8bc999b7e0b096040369fabdf"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03.xctestrun",
+      "bytes": 12550,
+      "sha256": "3f456993f8e54e7ddd9ef075c4476a3fcb75b1115f40be242fe69f4201e3c5fd"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03.log",
+      "bytes": 531937,
+      "sha256": "936898e718fc44f9e9127ed837859c38b0b3ac5bd3f86c1f99163ce54c186071"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-rows.json",
+      "bytes": 160395,
+      "sha256": "c47ccafafdd82f45ea47c2a85266ba3604456e6d2bf439a16342accefc27a73a"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "9eaf370d082f22ea39b72874b3052a24306448c2b59dd849eaec722791d6fbf7"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04.xctestrun",
+      "bytes": 12550,
+      "sha256": "67c865f1055bc4134d79d79121c7ed6d32ba73872b55689ada8c39f0d5ae1255"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04.log",
+      "bytes": 551498,
+      "sha256": "ad7bf67926781198f77b2f999a7eeda25c67d8ed14d6dfc117b5c850b9312fe7"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-rows.json",
+      "bytes": 187287,
+      "sha256": "93538b621cca42466efc271d4b0dc971d1eba2015f2732fa127a9de568c6b6f7"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "7c90273ff720a5dc690aad358f559201102ffa32c13366e86df897ac0644dc73"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05.xctestrun",
+      "bytes": 12550,
+      "sha256": "f8f1dede6a69d44f12f05f0bc9332393fbfb890f87b7d7ad12a25cf3ce79aeb3"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05.log",
+      "bytes": 550667,
+      "sha256": "febb74f5c648bed1219092695f3c0241e85a54e1e417019a5ad3bf4d6a08aa59"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-rows.json",
+      "bytes": 186082,
+      "sha256": "ae65951c43876b84cbceaa692dbabea616345834e2eb631fa6014d5300da10fa"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-xcresult-summary.json",
+      "bytes": 988,
+      "sha256": "58be9d1c1123345f4eb5c8f1666c9ad79bd94029695821b288d84f2e7e5541b0"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06.xctestrun",
+      "bytes": 12550,
+      "sha256": "9297702309ff88ba3235141977ec43a014b1a835e423bd3f5c815a74b79dae97"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06.log",
+      "bytes": 530842,
+      "sha256": "80a9e16c701619a6b60f529f3693c1e09b13643ada69191a964a8d5c52754974"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-rows.json",
+      "bytes": 158760,
+      "sha256": "7f71b38514b3d75762a02f22c591dd958be8f7b7e548cd9557ea8a4ea16433bf"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "0201389e4e4ca7ae32d3ea8f2fc2dea577be60170380a7770f3c94171e78aafa"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07.xctestrun",
+      "bytes": 12550,
+      "sha256": "373c9b9460bbcee1c72cbb6af240a951442829a8569da91f36a177c0cb5cc44d"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07.log",
+      "bytes": 550071,
+      "sha256": "0f6dab2b48fa1693f3794947630f1a456133ec38e30141358731941b76091cd7"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-rows.json",
+      "bytes": 185362,
+      "sha256": "1743c9d4fe3fe0bc837556aff1630e27f9eb2e5fbd0a410a05307ff0807a98d8"
+    },
+    {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-xcresult-summary.json",
+      "bytes": 989,
+      "sha256": "362cadc507a74031fb1413005d2f69d779efed799fd840c1b715fc6dcce0cbb9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-independent-review.json",
+      "bytes": 22668,
+      "sha256": "c32dfaaf9723f9f38c8d88116229a937b69098afa63b9f7a17eb40b9440c61df"
+    }
+  ],
+  "xcresult": [
+    {
+      "id": "functional",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8715,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-xcresult-summary.json",
+        "bytes": 1182,
+        "sha256": "dfbe44c8a28fb5fdbb3995a94885c61ed0244bb90634717b0638fcabd58a4704"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-functional.xcresult"
+    },
+    {
+      "id": "block-01",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8731,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "21628ec374ced71b6f812b49574342aabaa110a96e9b42f4658520fdf5ae0c0c"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-01.xcresult"
+    },
+    {
+      "id": "block-02",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8752,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "dd8975162b7edaebdb9f4e9d69ceaed657f948c8bc999b7e0b096040369fabdf"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-02.xcresult"
+    },
+    {
+      "id": "block-03",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8766,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "9eaf370d082f22ea39b72874b3052a24306448c2b59dd849eaec722791d6fbf7"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-03.xcresult"
+    },
+    {
+      "id": "block-04",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8781,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "7c90273ff720a5dc690aad358f559201102ffa32c13366e86df897ac0644dc73"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-04.xcresult"
+    },
+    {
+      "id": "block-05",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8802,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-xcresult-summary.json",
+        "bytes": 988,
+        "sha256": "58be9d1c1123345f4eb5c8f1666c9ad79bd94029695821b288d84f2e7e5541b0"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-05.xcresult"
+    },
+    {
+      "id": "block-06",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8822,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "0201389e4e4ca7ae32d3ea8f2fc2dea577be60170380a7770f3c94171e78aafa"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-06.xcresult"
+    },
+    {
+      "id": "block-07",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "xcodebuild_pid": 8839,
+      "result": "Passed",
+      "runtime_warnings": [],
+      "summary_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-xcresult-summary.json",
+        "bytes": 989,
+        "sha256": "362cadc507a74031fb1413005d2f69d779efed799fd840c1b715fc6dcce0cbb9"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-r2-block-07.xcresult"
+    }
+  ],
+  "fresh_app_pids": [
+    8719,
+    8735,
+    8756,
+    8770,
+    8786,
+    8806,
+    8826,
+    8843
+  ],
+  "counts": {
+    "actual_test_instances": 18,
+    "unique_test_methods": 12,
+    "functional_tests": 11,
+    "measured_test_instances": 7,
+    "failures": 0,
+    "skipped": 0,
+    "measured_requests": 280,
+    "warmup_requests": 14,
+    "conditioning_requests": 28,
+    "total_timed_block_completed_requests": 322,
+    "paired_requests_per_variant": 120,
+    "drift_control_requests": 40,
+    "unique_measured_inputs": 4,
+    "functional_request_count_not_inferred": true
+  },
+  "blocks": [
+    {
+      "id": "block-01",
+      "capacity": 1,
+      "app_pid": 8735,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.42888033343479,
+        "full_wall_mean_ms": 210.72200833586976,
+        "full_wall_p50_ms": 202.29516667313874,
+        "full_wall_p95_ms": 245.893458253704,
+        "full_wall_min_ms": 188.74170840717852,
+        "full_wall_max_ms": 246.64737505372614,
+        "backend_p50_ms": 202.1912083728239,
+        "backend_p95_ms": 245.7687082933262,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 163,
+        "sampled_footprint_peak_bytes": 1010878312,
+        "sampled_resident_peak_bytes": 1090174976,
+        "reported_lifetime_footprint_peak_bytes": 1010894696,
+        "reported_lifetime_resident_peak_bytes": 1090191360,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 189,
+        "sampled_footprint_peak_bytes": 1010878312,
+        "sampled_resident_peak_bytes": 1090174976,
+        "reported_lifetime_footprint_peak_bytes": 1010894696,
+        "reported_lifetime_resident_peak_bytes": 1090191360,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 1010501480,
+        "lifetimeFootprintPeakBytes": 1010894696,
+        "lifetimeResidentPeakBytes": 1090191360,
+        "pid": 8735,
+        "residentBytes": 1089683456,
+        "thermalState": 0,
+        "uptime": 545639.724265375
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8735,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8735,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8735]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8735]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 45,
+        "injectedPressureEvents": 0,
+        "liveContexts": 1,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 1,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 46,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 0,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 40,
+        "prepareCalls": 40,
+        "prepareSuccesses": 40,
+        "cacheHits": 0
+      },
+      "pressure": {
+        "listener_registered": false,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-02",
+      "capacity": 2,
+      "app_pid": 8756,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.041109916754067,
+        "full_wall_mean_ms": 101.02774791885167,
+        "full_wall_p50_ms": 90.1187916751951,
+        "full_wall_p95_ms": 134.96895832940936,
+        "full_wall_min_ms": 84.93479166645557,
+        "full_wall_max_ms": 136.75537495873868,
+        "backend_p50_ms": 89.99279176350683,
+        "backend_p95_ms": 134.83250001445413,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 119,
+        "sampled_footprint_peak_bytes": 1220315152,
+        "sampled_resident_peak_bytes": 1299595264,
+        "reported_lifetime_footprint_peak_bytes": 1220315152,
+        "reported_lifetime_resident_peak_bytes": 1299595264,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 142,
+        "sampled_footprint_peak_bytes": 1220315152,
+        "sampled_resident_peak_bytes": 1299595264,
+        "reported_lifetime_footprint_peak_bytes": 1220315152,
+        "reported_lifetime_resident_peak_bytes": 1299628032,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 407602736,
+        "lifetimeFootprintPeakBytes": 1220315152,
+        "lifetimeResidentPeakBytes": 1299628032,
+        "pid": 8756,
+        "residentBytes": 606322688,
+        "thermalState": 0,
+        "uptime": 545647.4483342917
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8756,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8756,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8756]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8756]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 2,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 2,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 2,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 0,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 0,
+        "prepareCalls": 0,
+        "prepareSuccesses": 0,
+        "cacheHits": 40
+      },
+      "pressure": {
+        "listener_registered": true,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-03",
+      "capacity": 2,
+      "app_pid": 8770,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.104698958341032,
+        "full_wall_mean_ms": 102.6174739585258,
+        "full_wall_p50_ms": 93.3067916193977,
+        "full_wall_p95_ms": 144.61225003469735,
+        "full_wall_min_ms": 82.30470842681825,
+        "full_wall_max_ms": 172.80299996491522,
+        "backend_p50_ms": 93.17945828661323,
+        "backend_p95_ms": 144.52083338983357,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 119,
+        "sampled_footprint_peak_bytes": 1222658064,
+        "sampled_resident_peak_bytes": 1301692416,
+        "reported_lifetime_footprint_peak_bytes": 1222658064,
+        "reported_lifetime_resident_peak_bytes": 1301692416,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 143,
+        "sampled_footprint_peak_bytes": 1222658064,
+        "sampled_resident_peak_bytes": 1301692416,
+        "reported_lifetime_footprint_peak_bytes": 1222658064,
+        "reported_lifetime_resident_peak_bytes": 1301725184,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 424724064,
+        "lifetimeFootprintPeakBytes": 1222658064,
+        "lifetimeResidentPeakBytes": 1301725184,
+        "pid": 8770,
+        "residentBytes": 619266048,
+        "thermalState": 0,
+        "uptime": 545655.2888194583
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8770,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8770,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8770]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8770]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 2,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 2,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 2,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 0,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 0,
+        "prepareCalls": 0,
+        "prepareSuccesses": 0,
+        "cacheHits": 40
+      },
+      "pressure": {
+        "listener_registered": true,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-04",
+      "capacity": 1,
+      "app_pid": 8786,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.808324333047494,
+        "full_wall_mean_ms": 220.20810832618736,
+        "full_wall_p50_ms": 201.95587491616607,
+        "full_wall_p95_ms": 314.3473332747817,
+        "full_wall_min_ms": 189.75887505803257,
+        "full_wall_max_ms": 349.7747916262597,
+        "backend_p50_ms": 201.8336666515097,
+        "backend_p95_ms": 314.1674166545272,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 164,
+        "sampled_footprint_peak_bytes": 1013057384,
+        "sampled_resident_peak_bytes": 1096892416,
+        "reported_lifetime_footprint_peak_bytes": 1013122920,
+        "reported_lifetime_resident_peak_bytes": 1096957952,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 192,
+        "sampled_footprint_peak_bytes": 1013057384,
+        "sampled_resident_peak_bytes": 1096892416,
+        "reported_lifetime_footprint_peak_bytes": 1013122920,
+        "reported_lifetime_resident_peak_bytes": 1096957952,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 1012549480,
+        "lifetimeFootprintPeakBytes": 1013122920,
+        "lifetimeResidentPeakBytes": 1096957952,
+        "pid": 8786,
+        "residentBytes": 1096318976,
+        "thermalState": 0,
+        "uptime": 545668.2176029166
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8786,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8786,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8786]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8786]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 45,
+        "injectedPressureEvents": 0,
+        "liveContexts": 1,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 1,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 46,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 0,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 40,
+        "prepareCalls": 40,
+        "prepareSuccesses": 40,
+        "cacheHits": 0
+      },
+      "pressure": {
+        "listener_registered": false,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-05",
+      "capacity": 1,
+      "app_pid": 8806,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.399419833207503,
+        "full_wall_mean_ms": 209.98549583018757,
+        "full_wall_p50_ms": 200.2405000384897,
+        "full_wall_p95_ms": 246.64533336181194,
+        "full_wall_min_ms": 188.19683336187154,
+        "full_wall_max_ms": 251.03916670195758,
+        "backend_p50_ms": 200.09345840662718,
+        "backend_p95_ms": 246.4907083194703,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 163,
+        "sampled_footprint_peak_bytes": 1056769944,
+        "sampled_resident_peak_bytes": 1140637696,
+        "reported_lifetime_footprint_peak_bytes": 1056835480,
+        "reported_lifetime_resident_peak_bytes": 1140670464,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 189,
+        "sampled_footprint_peak_bytes": 1056769944,
+        "sampled_resident_peak_bytes": 1140637696,
+        "reported_lifetime_footprint_peak_bytes": 1056835480,
+        "reported_lifetime_resident_peak_bytes": 1140670464,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 1056458648,
+        "lifetimeFootprintPeakBytes": 1056835480,
+        "lifetimeResidentPeakBytes": 1140670464,
+        "pid": 8806,
+        "residentBytes": 1140211712,
+        "thermalState": 0,
+        "uptime": 545680.5815794168
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8806,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8806,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8806]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8806]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 45,
+        "injectedPressureEvents": 0,
+        "liveContexts": 1,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 1,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 46,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 0,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 40,
+        "prepareCalls": 40,
+        "prepareSuccesses": 40,
+        "cacheHits": 0
+      },
+      "pressure": {
+        "listener_registered": false,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-06",
+      "capacity": 2,
+      "app_pid": 8826,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.016070166719146,
+        "full_wall_mean_ms": 100.40175416797865,
+        "full_wall_p50_ms": 92.0760832959786,
+        "full_wall_p95_ms": 132.2849999414757,
+        "full_wall_min_ms": 83.79520825110376,
+        "full_wall_max_ms": 133.12254170887172,
+        "backend_p50_ms": 91.92999999504536,
+        "backend_p95_ms": 132.21500010695308,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 116,
+        "sampled_footprint_peak_bytes": 1334380656,
+        "sampled_resident_peak_bytes": 1413300224,
+        "reported_lifetime_footprint_peak_bytes": 1334380656,
+        "reported_lifetime_resident_peak_bytes": 1413300224,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 141,
+        "sampled_footprint_peak_bytes": 1334380656,
+        "sampled_resident_peak_bytes": 1413300224,
+        "reported_lifetime_footprint_peak_bytes": 1334380656,
+        "reported_lifetime_resident_peak_bytes": 1413332992,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 481773224,
+        "lifetimeFootprintPeakBytes": 1334380656,
+        "lifetimeResidentPeakBytes": 1413332992,
+        "pid": 8826,
+        "residentBytes": 674824192,
+        "thermalState": 0,
+        "uptime": 545688.3171390834
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8826,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8826,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8826]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8826]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 2,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 2,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 44,
+        "configuredCapacity": 2,
+        "creates": 2,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 2,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 2,
+        "prepareCalls": 2,
+        "preparedContexts": 0,
+        "prepareSuccesses": 2,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 0,
+        "prepareCalls": 0,
+        "prepareSuccesses": 0,
+        "cacheHits": 40
+      },
+      "pressure": {
+        "listener_registered": true,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    },
+    {
+      "id": "block-07",
+      "capacity": 1,
+      "app_pid": 8843,
+      "worker_pid": null,
+      "measured": 40,
+      "warmup": 2,
+      "conditioning": 4,
+      "stats": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.278409582795575,
+        "full_wall_mean_ms": 206.96023956988938,
+        "full_wall_p50_ms": 199.8764165909961,
+        "full_wall_p95_ms": 239.04220829717815,
+        "full_wall_min_ms": 189.56662493292242,
+        "full_wall_max_ms": 248.72791673988104,
+        "backend_p50_ms": 199.7475833632052,
+        "backend_p95_ms": 238.88037505093962,
+        "first_token_seconds": null
+      },
+      "measured_memory": {
+        "sample_count": 162,
+        "sampled_footprint_peak_bytes": 1007961960,
+        "sampled_resident_peak_bytes": 1091895296,
+        "reported_lifetime_footprint_peak_bytes": 1008011112,
+        "reported_lifetime_resident_peak_bytes": 1091895296,
+        "thermal_states": [
+          0
+        ]
+      },
+      "whole_block_memory": {
+        "sample_count": 188,
+        "sampled_footprint_peak_bytes": 1007961960,
+        "sampled_resident_peak_bytes": 1091895296,
+        "reported_lifetime_footprint_peak_bytes": 1008011112,
+        "reported_lifetime_resident_peak_bytes": 1091895296,
+        "thermal_states": [
+          0
+        ]
+      },
+      "after_unload_memory": {
+        "footprintBytes": 1007585128,
+        "lifetimeFootprintPeakBytes": 1008011112,
+        "lifetimeResidentPeakBytes": 1091895296,
+        "pid": 8843,
+        "residentBytes": 1091420160,
+        "thermalState": 0,
+        "uptime": 545700.635244
+      },
+      "runtime_loading": {
+        "status": "verified_embedded_native",
+        "app_pid": 8843,
+        "expected_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+        "loaded": [
+          {
+            "pid": 8843,
+            "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+            "line": "dyld[8843]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+          }
+        ],
+        "all_opus_lines": [
+          "dyld[8843]: <2555E806-6583-3A21-A699-F9E80733ED7B> <HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime"
+        ],
+        "unparsed": [],
+        "scope": "Actual DYLD_PRINT_LIBRARIES output for this app PID; no inferred path PASS"
+      },
+      "initial_cache": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "before_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 45,
+        "injectedPressureEvents": 0,
+        "liveContexts": 1,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 1,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "after_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 1,
+        "creates": 46,
+        "droppedEvents": 0,
+        "effectiveCapacity": 1,
+        "events": [],
+        "evictions": 45,
+        "frees": 46,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": false,
+        "peakLiveContexts": 1,
+        "prepareCalls": 46,
+        "preparedContexts": 0,
+        "prepareSuccesses": 46,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "measured_counter_deltas": {
+        "creates": 40,
+        "prepareCalls": 40,
+        "prepareSuccesses": 40,
+        "cacheHits": 0
+      },
+      "pressure": {
+        "listener_registered": false,
+        "system_event_count_start": 0,
+        "system_event_count_end": 0,
+        "injected_event_count": 0,
+        "sampled_states": [
+          "normal"
+        ],
+        "normal_event_alone_is_not_failure": true
+      }
+    }
+  ],
+  "functional": {
+    "app_pid": 8719,
+    "worker_pid": null,
+    "lru_inputs": [
+      {
+        "id": "e06-en-es-one",
+        "source": "en",
+        "target": "es",
+        "text": "Please leave the small suitcase beside door four."
+      },
+      {
+        "id": "e06-es-en-one",
+        "source": "es",
+        "target": "en",
+        "text": "La maleta grande está en la oficina de Elena."
+      },
+      {
+        "id": "e06-en-es-one",
+        "source": "en",
+        "target": "es",
+        "text": "Please leave the small suitcase beside door four."
+      },
+      {
+        "id": "e06-pool-C",
+        "source": "ru",
+        "target": "de",
+        "text": "Отнесите белую коробку к двери номер шесть."
+      },
+      {
+        "id": "e06-es-en-one",
+        "source": "es",
+        "target": "en",
+        "text": "La maleta grande está en la oficina de Elena."
+      }
+    ],
+    "lru_full_outputs": [
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "The big suitcase is in Elena's office.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Bringen Sie die weiße Schachtel zur Tür Nummer sechs.",
+      "The big suitcase is in Elena's office."
+    ],
+    "lru": {
+      "cacheHits": 1,
+      "configuredCapacity": 2,
+      "creates": 4,
+      "droppedEvents": 0,
+      "effectiveCapacity": 2,
+      "events": [
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 1,
+          "uptime": 545623.5349393333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 2,
+          "uptime": 545623.534953375
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 3,
+          "uptime": 545623.6155868333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 4,
+          "uptime": 545623.6156690001
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 5,
+          "uptime": 545623.7641430834
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 6,
+          "uptime": 545623.8098855417
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 7,
+          "uptime": 545623.8098859583
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 8,
+          "uptime": 545623.88609
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 9,
+          "uptime": 545623.8860955001
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 10,
+          "uptime": 545624.0053495
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 11,
+          "uptime": 545624.0070252083
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 12,
+          "uptime": 545624.0070254584
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 13,
+          "uptime": 545624.1884019166
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 14,
+          "uptime": 545624.1896334167
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 15,
+          "uptime": 545624.1916457084
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 16,
+          "uptime": 545624.24819225
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 17,
+          "uptime": 545624.248192625
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 18,
+          "uptime": 545624.3244688751
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 19,
+          "uptime": 545624.3244714583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 20,
+          "uptime": 545624.4273835417
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 21,
+          "uptime": 545624.4289132084
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 22,
+          "uptime": 545624.4309600834
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 23,
+          "uptime": 545624.476492875
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 24,
+          "uptime": 545624.4764931251
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 25,
+          "uptime": 545624.54171675
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 26,
+          "uptime": 545624.5417181667
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 27,
+          "uptime": 545624.6425544583
+        }
+      ],
+      "evictions": 2,
+      "frees": 2,
+      "injectedPressureEvents": 0,
+      "liveContexts": 2,
+      "memoryPressureSourceRegistered": true,
+      "peakLiveContexts": 2,
+      "prepareCalls": 4,
+      "preparedContexts": 2,
+      "prepareSuccesses": 4,
+      "pressureState": "normal",
+      "systemPressureEvents": 0
+    },
+    "after_cancel": {
+      "cacheHits": 3,
+      "configuredCapacity": 2,
+      "creates": 6,
+      "droppedEvents": 0,
+      "effectiveCapacity": 2,
+      "events": [
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 1,
+          "uptime": 545623.5349393333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 2,
+          "uptime": 545623.534953375
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 3,
+          "uptime": 545623.6155868333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 4,
+          "uptime": 545623.6156690001
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 5,
+          "uptime": 545623.7641430834
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 6,
+          "uptime": 545623.8098855417
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 7,
+          "uptime": 545623.8098859583
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 8,
+          "uptime": 545623.88609
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 9,
+          "uptime": 545623.8860955001
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 10,
+          "uptime": 545624.0053495
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 11,
+          "uptime": 545624.0070252083
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 12,
+          "uptime": 545624.0070254584
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 13,
+          "uptime": 545624.1884019166
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 14,
+          "uptime": 545624.1896334167
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 15,
+          "uptime": 545624.1916457084
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 16,
+          "uptime": 545624.24819225
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 17,
+          "uptime": 545624.248192625
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 18,
+          "uptime": 545624.3244688751
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 19,
+          "uptime": 545624.3244714583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 20,
+          "uptime": 545624.4273835417
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 21,
+          "uptime": 545624.4289132084
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 22,
+          "uptime": 545624.4309600834
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 23,
+          "uptime": 545624.476492875
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 24,
+          "uptime": 545624.4764931251
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 25,
+          "uptime": 545624.54171675
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 26,
+          "uptime": 545624.5417181667
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 27,
+          "uptime": 545624.6425544583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "unload",
+          "sequence": 28,
+          "uptime": 545624.6474632501
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "unload",
+          "sequence": 29,
+          "uptime": 545624.6549262083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 30,
+          "uptime": 545624.7010699167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 31,
+          "uptime": 545624.7010702083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 32,
+          "uptime": 545624.7691717917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 33,
+          "uptime": 545624.7691734167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 34,
+          "uptime": 545624.905020375
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 35,
+          "uptime": 545624.9501542917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 36,
+          "uptime": 545624.9501545416
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 37,
+          "uptime": 545625.0255211667
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 38,
+          "uptime": 545625.0255240834
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 39,
+          "uptime": 545625.1296620833
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 40,
+          "uptime": 545625.1300892917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 41,
+          "uptime": 545625.1300894168
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 42,
+          "uptime": 545625.13840225
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 43,
+          "uptime": 545625.1387666668
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 44,
+          "uptime": 545625.1387667083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 45,
+          "uptime": 545625.854831125
+        }
+      ],
+      "evictions": 2,
+      "frees": 4,
+      "injectedPressureEvents": 0,
+      "liveContexts": 2,
+      "memoryPressureSourceRegistered": true,
+      "peakLiveContexts": 2,
+      "prepareCalls": 6,
+      "preparedContexts": 2,
+      "prepareSuccesses": 6,
+      "pressureState": "normal",
+      "systemPressureEvents": 0
+    },
+    "pressure": {
+      "cacheHits": 5,
+      "configuredCapacity": 2,
+      "creates": 6,
+      "droppedEvents": 0,
+      "effectiveCapacity": 2,
+      "events": [
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 1,
+          "uptime": 545623.5349393333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 2,
+          "uptime": 545623.534953375
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 3,
+          "uptime": 545623.6155868333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 4,
+          "uptime": 545623.6156690001
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 5,
+          "uptime": 545623.7641430834
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 6,
+          "uptime": 545623.8098855417
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 7,
+          "uptime": 545623.8098859583
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 8,
+          "uptime": 545623.88609
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 9,
+          "uptime": 545623.8860955001
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 10,
+          "uptime": 545624.0053495
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 11,
+          "uptime": 545624.0070252083
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 12,
+          "uptime": 545624.0070254584
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 13,
+          "uptime": 545624.1884019166
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 14,
+          "uptime": 545624.1896334167
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 15,
+          "uptime": 545624.1916457084
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 16,
+          "uptime": 545624.24819225
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 17,
+          "uptime": 545624.248192625
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 18,
+          "uptime": 545624.3244688751
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 19,
+          "uptime": 545624.3244714583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 20,
+          "uptime": 545624.4273835417
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 21,
+          "uptime": 545624.4289132084
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 22,
+          "uptime": 545624.4309600834
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 23,
+          "uptime": 545624.476492875
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 24,
+          "uptime": 545624.4764931251
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 25,
+          "uptime": 545624.54171675
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 26,
+          "uptime": 545624.5417181667
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 27,
+          "uptime": 545624.6425544583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "unload",
+          "sequence": 28,
+          "uptime": 545624.6474632501
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "unload",
+          "sequence": 29,
+          "uptime": 545624.6549262083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 30,
+          "uptime": 545624.7010699167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 31,
+          "uptime": 545624.7010702083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 32,
+          "uptime": 545624.7691717917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 33,
+          "uptime": 545624.7691734167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 34,
+          "uptime": 545624.905020375
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 35,
+          "uptime": 545624.9501542917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 36,
+          "uptime": 545624.9501545416
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 37,
+          "uptime": 545625.0255211667
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 38,
+          "uptime": 545625.0255240834
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 39,
+          "uptime": 545625.1296620833
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 40,
+          "uptime": 545625.1300892917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 41,
+          "uptime": 545625.1300894168
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 42,
+          "uptime": 545625.13840225
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 43,
+          "uptime": 545625.1387666668
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 44,
+          "uptime": 545625.1387667083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 45,
+          "uptime": 545625.854831125
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 46,
+          "uptime": 545625.8553297917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 47,
+          "uptime": 545625.8553397917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 48,
+          "uptime": 545625.9571859584
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 49,
+          "uptime": 545625.95763425
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 50,
+          "uptime": 545625.9576343751
+        },
+        {
+          "kind": "pressure",
+          "liveContexts": 2,
+          "reason": "normal:injected:epoch1",
+          "sequence": 51,
+          "uptime": 545625.9576968334
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "memory_pressure_spare",
+          "sequence": 52,
+          "uptime": 545625.9596231667
+        },
+        {
+          "kind": "pressure",
+          "liveContexts": 1,
+          "reason": "normal:injected:epoch2",
+          "sequence": 53,
+          "uptime": 545626.1281185417
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 54,
+          "uptime": 545626.2946970834
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "memory_pressure_idle",
+          "sequence": 55,
+          "uptime": 545626.2974954584
+        }
+      ],
+      "evictions": 2,
+      "frees": 6,
+      "injectedPressureEvents": 4,
+      "liveContexts": 0,
+      "memoryPressureSourceRegistered": true,
+      "peakLiveContexts": 2,
+      "prepareCalls": 6,
+      "preparedContexts": 0,
+      "prepareSuccesses": 6,
+      "pressureState": "normal",
+      "systemPressureEvents": 0
+    },
+    "final": {
+      "cacheHits": 5,
+      "configuredCapacity": 2,
+      "creates": 8,
+      "droppedEvents": 0,
+      "effectiveCapacity": 2,
+      "events": [
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 1,
+          "uptime": 545623.5349393333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 2,
+          "uptime": 545623.534953375
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 3,
+          "uptime": 545623.6155868333
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 4,
+          "uptime": 545623.6156690001
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 5,
+          "uptime": 545623.7641430834
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 6,
+          "uptime": 545623.8098855417
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 7,
+          "uptime": 545623.8098859583
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 8,
+          "uptime": 545623.88609
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 9,
+          "uptime": 545623.8860955001
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 10,
+          "uptime": 545624.0053495
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 11,
+          "uptime": 545624.0070252083
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 12,
+          "uptime": 545624.0070254584
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 13,
+          "uptime": 545624.1884019166
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 14,
+          "uptime": 545624.1896334167
+        },
+        {
+          "contextID": 2,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 15,
+          "uptime": 545624.1916457084
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 16,
+          "uptime": 545624.24819225
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 17,
+          "uptime": 545624.248192625
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 18,
+          "uptime": 545624.3244688751
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 19,
+          "uptime": 545624.3244714583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 20,
+          "uptime": 545624.4273835417
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "evict",
+          "liveContexts": 2,
+          "reason": "capacity",
+          "sequence": 21,
+          "uptime": 545624.4289132084
+        },
+        {
+          "contextID": 1,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 2,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "capacity",
+          "sequence": 22,
+          "uptime": 545624.4309600834
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 23,
+          "uptime": 545624.476492875
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 24,
+          "uptime": 545624.4764931251
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 25,
+          "uptime": 545624.54171675
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 26,
+          "uptime": 545624.5417181667
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 27,
+          "uptime": 545624.6425544583
+        },
+        {
+          "contextID": 3,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "zle-de",
+            "generation": 2,
+            "packageID": "opus-tc-big-zle-de-int8",
+            "receiptSHA256": "a6e3291528c8f725fc69ef7126d8ab8a40f309965ea67039846e845f7a488ad0"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "unload",
+          "sequence": 28,
+          "uptime": 545624.6474632501
+        },
+        {
+          "contextID": 4,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 2,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "unload",
+          "sequence": 29,
+          "uptime": 545624.6549262083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 30,
+          "uptime": 545624.7010699167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 31,
+          "uptime": 545624.7010702083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 32,
+          "uptime": 545624.7691717917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 33,
+          "uptime": 545624.7691734167
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 34,
+          "uptime": 545624.905020375
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 35,
+          "uptime": 545624.9501542917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 36,
+          "uptime": 545624.9501545416
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 37,
+          "uptime": 545625.0255211667
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 38,
+          "uptime": 545625.0255240834
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 39,
+          "uptime": 545625.1296620833
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 40,
+          "uptime": 545625.1300892917
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 41,
+          "uptime": 545625.1300894168
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 42,
+          "uptime": 545625.13840225
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 43,
+          "uptime": 545625.1387666668
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 44,
+          "uptime": 545625.1387667083
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 45,
+          "uptime": 545625.854831125
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 46,
+          "uptime": 545625.8553297917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 47,
+          "uptime": 545625.8553397917
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 48,
+          "uptime": 545625.9571859584
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "cache_hit",
+          "liveContexts": 2,
+          "sequence": 49,
+          "uptime": 545625.95763425
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 50,
+          "uptime": 545625.9576343751
+        },
+        {
+          "kind": "pressure",
+          "liveContexts": 2,
+          "reason": "normal:injected:epoch1",
+          "sequence": 51,
+          "uptime": 545625.9576968334
+        },
+        {
+          "contextID": 6,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "memory_pressure_spare",
+          "sequence": 52,
+          "uptime": 545625.9596231667
+        },
+        {
+          "kind": "pressure",
+          "liveContexts": 1,
+          "reason": "normal:injected:epoch2",
+          "sequence": 53,
+          "uptime": 545626.1281185417
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 54,
+          "uptime": 545626.2946970834
+        },
+        {
+          "contextID": 5,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "memory_pressure_idle",
+          "sequence": 55,
+          "uptime": 545626.2974954584
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "create",
+          "liveContexts": 1,
+          "sequence": 56,
+          "uptime": 545626.340969875
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 1,
+          "sequence": 57,
+          "uptime": 545626.3409840417
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 1,
+          "sequence": 58,
+          "uptime": 545626.4024105417
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "pin",
+          "liveContexts": 1,
+          "sequence": 59,
+          "uptime": 545626.4024143334
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "release",
+          "liveContexts": 1,
+          "sequence": 60,
+          "uptime": 545626.53652075
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "create",
+          "liveContexts": 2,
+          "sequence": 61,
+          "uptime": 545626.5797410416
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_begin",
+          "liveContexts": 2,
+          "sequence": 62,
+          "uptime": 545626.5797410416
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "prepare_success",
+          "liveContexts": 2,
+          "sequence": 63,
+          "uptime": 545626.643097875
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "pin",
+          "liveContexts": 2,
+          "sequence": 64,
+          "uptime": 545626.64310175
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "release",
+          "liveContexts": 2,
+          "sequence": 65,
+          "uptime": 545626.7377339584
+        },
+        {
+          "contextID": 8,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "cat_oci_spa-en",
+            "generation": 5,
+            "packageID": "opus-tc-big-cat-oci-spa-en-int8",
+            "receiptSHA256": "5daef56912e2de57e3ff1ac29da4b954e4af525057a25d81024910bc0e3d02cc"
+          },
+          "kind": "free",
+          "liveContexts": 1,
+          "reason": "unload",
+          "sequence": 66,
+          "uptime": 545626.7398722083
+        },
+        {
+          "contextID": 7,
+          "key": {
+            "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+            "direction": "en-es",
+            "generation": 5,
+            "packageID": "opus-tc-big-en-es-int8",
+            "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+          },
+          "kind": "free",
+          "liveContexts": 0,
+          "reason": "unload",
+          "sequence": 67,
+          "uptime": 545626.7426495417
+        }
+      ],
+      "evictions": 2,
+      "frees": 8,
+      "injectedPressureEvents": 4,
+      "liveContexts": 0,
+      "memoryPressureSourceRegistered": true,
+      "peakLiveContexts": 2,
+      "prepareCalls": 8,
+      "preparedContexts": 0,
+      "prepareSuccesses": 8,
+      "pressureState": "normal",
+      "systemPressureEvents": 0
+    },
+    "queued_cancel": {
+      "after_unload": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 1,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "create",
+            "liveContexts": 1,
+            "sequence": 1,
+            "uptime": 545626.9316093334
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "prepare_begin",
+            "liveContexts": 1,
+            "sequence": 2,
+            "uptime": 545626.9316103751
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "prepare_success",
+            "liveContexts": 1,
+            "sequence": 3,
+            "uptime": 545626.9921355834
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "pin",
+            "liveContexts": 1,
+            "sequence": 4,
+            "uptime": 545626.9921416667
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "release",
+            "liveContexts": 1,
+            "sequence": 5,
+            "uptime": 545627.118623
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "free",
+            "liveContexts": 0,
+            "reason": "unload",
+            "sequence": 6,
+            "uptime": 545627.1208054584
+          }
+        ],
+        "evictions": 0,
+        "frees": 1,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 1,
+        "prepareCalls": 1,
+        "preparedContexts": 0,
+        "prepareSuccesses": 1,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "cancelled": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 0,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 0,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 0,
+        "prepareCalls": 0,
+        "preparedContexts": 0,
+        "prepareSuccesses": 0,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "input": {
+        "id": "e06-en-es-one",
+        "source": "en",
+        "target": "es",
+        "text": "Please leave the small suitcase beside door four."
+      },
+      "pid": 8719,
+      "recovery": {
+        "cacheHits": 0,
+        "configuredCapacity": 2,
+        "creates": 1,
+        "droppedEvents": 0,
+        "effectiveCapacity": 2,
+        "events": [
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "create",
+            "liveContexts": 1,
+            "sequence": 1,
+            "uptime": 545626.9316093334
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "prepare_begin",
+            "liveContexts": 1,
+            "sequence": 2,
+            "uptime": 545626.9316103751
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "prepare_success",
+            "liveContexts": 1,
+            "sequence": 3,
+            "uptime": 545626.9921355834
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "pin",
+            "liveContexts": 1,
+            "sequence": 4,
+            "uptime": 545626.9921416667
+          },
+          {
+            "contextID": 1,
+            "key": {
+              "canonicalRoot": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/TranslationPackages",
+              "direction": "en-es",
+              "generation": 2,
+              "packageID": "opus-tc-big-en-es-int8",
+              "receiptSHA256": "3a6c3a77d3f4301a5b510acb092d637444d4fd785d255c54f68778915d4d1f74"
+            },
+            "kind": "release",
+            "liveContexts": 1,
+            "sequence": 5,
+            "uptime": 545627.118623
+          }
+        ],
+        "evictions": 0,
+        "frees": 0,
+        "injectedPressureEvents": 0,
+        "liveContexts": 1,
+        "memoryPressureSourceRegistered": true,
+        "peakLiveContexts": 1,
+        "prepareCalls": 1,
+        "preparedContexts": 1,
+        "prepareSuccesses": 1,
+        "pressureState": "normal",
+        "systemPressureEvents": 0
+      },
+      "recovery_output": "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "scope": "Observed request queued before activation; no native load or decode was allowed",
+      "type": "queued_cancel_completed"
+    },
+    "cancel_recovery_outputs": [
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro."
+    ],
+    "pressure_outputs": [
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro.",
+      "Por favor, deje la pequeña maleta al lado de la puerta cuatro."
+    ],
+    "cancellation_scope": "Observed request progress; no active-decode or cancellation-latency claim",
+    "pressure_scope": "Injected pressure latch with real native handles; system delivery is a separate gate",
+    "functional_request_count_not_inferred": true
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "baseline_block": "block-01",
+      "candidate_block": "block-02",
+      "baseline_requests": 40,
+      "candidate_requests": 40,
+      "delta_percent": -52.05638522682283,
+      "baseline": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.42888033343479,
+        "full_wall_mean_ms": 210.72200833586976,
+        "full_wall_p50_ms": 202.29516667313874,
+        "full_wall_p95_ms": 245.893458253704,
+        "full_wall_min_ms": 188.74170840717852,
+        "full_wall_max_ms": 246.64737505372614,
+        "backend_p50_ms": 202.1912083728239,
+        "backend_p95_ms": 245.7687082933262,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.041109916754067,
+        "full_wall_mean_ms": 101.02774791885167,
+        "full_wall_p50_ms": 90.1187916751951,
+        "full_wall_p95_ms": 134.96895832940936,
+        "full_wall_min_ms": 84.93479166645557,
+        "full_wall_max_ms": 136.75537495873868,
+        "backend_p50_ms": 89.99279176350683,
+        "backend_p95_ms": 134.83250001445413,
+        "first_token_seconds": null
+      },
+      "per_case_delta_percent": {
+        "e06-en-es-one": -44.817957581016266,
+        "e06-es-en-one": -52.987013347833,
+        "e06-en-es-two": -55.39435685910769,
+        "e06-es-en-two": -56.558244047409765
+      }
+    },
+    {
+      "pair": 2,
+      "baseline_block": "block-04",
+      "candidate_block": "block-03",
+      "baseline_requests": 40,
+      "candidate_requests": 40,
+      "delta_percent": -53.39977499533225,
+      "baseline": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.808324333047494,
+        "full_wall_mean_ms": 220.20810832618736,
+        "full_wall_p50_ms": 201.95587491616607,
+        "full_wall_p95_ms": 314.3473332747817,
+        "full_wall_min_ms": 189.75887505803257,
+        "full_wall_max_ms": 349.7747916262597,
+        "backend_p50_ms": 201.8336666515097,
+        "backend_p95_ms": 314.1674166545272,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.104698958341032,
+        "full_wall_mean_ms": 102.6174739585258,
+        "full_wall_p50_ms": 93.3067916193977,
+        "full_wall_p95_ms": 144.61225003469735,
+        "full_wall_min_ms": 82.30470842681825,
+        "full_wall_max_ms": 172.80299996491522,
+        "backend_p50_ms": 93.17945828661323,
+        "backend_p95_ms": 144.52083338983357,
+        "first_token_seconds": null
+      },
+      "per_case_delta_percent": {
+        "e06-en-es-one": -43.59426664445854,
+        "e06-es-en-one": -57.923295037563946,
+        "e06-en-es-two": -57.52774078006012,
+        "e06-es-en-two": -55.84569584366581
+      }
+    },
+    {
+      "pair": 3,
+      "baseline_block": "block-05",
+      "candidate_block": "block-06",
+      "baseline_requests": 40,
+      "candidate_requests": 40,
+      "delta_percent": -52.18633850350683,
+      "baseline": {
+        "requests": 40,
+        "full_wall_sum_seconds": 8.399419833207503,
+        "full_wall_mean_ms": 209.98549583018757,
+        "full_wall_p50_ms": 200.2405000384897,
+        "full_wall_p95_ms": 246.64533336181194,
+        "full_wall_min_ms": 188.19683336187154,
+        "full_wall_max_ms": 251.03916670195758,
+        "backend_p50_ms": 200.09345840662718,
+        "backend_p95_ms": 246.4907083194703,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 40,
+        "full_wall_sum_seconds": 4.016070166719146,
+        "full_wall_mean_ms": 100.40175416797865,
+        "full_wall_p50_ms": 92.0760832959786,
+        "full_wall_p95_ms": 132.2849999414757,
+        "full_wall_min_ms": 83.79520825110376,
+        "full_wall_max_ms": 133.12254170887172,
+        "backend_p50_ms": 91.92999999504536,
+        "backend_p95_ms": 132.21500010695308,
+        "first_token_seconds": null
+      },
+      "per_case_delta_percent": {
+        "e06-en-es-one": -46.076991552701294,
+        "e06-es-en-one": -53.756957501311774,
+        "e06-en-es-two": -55.3145016692478,
+        "e06-es-en-two": -54.890406539896375
+      }
+    }
+  ],
+  "pair_deltas_percent": [
+    -52.05638522682283,
+    -53.39977499533225,
+    -52.18633850350683
+  ],
+  "drift_percent": -1.785180767632255,
+  "drift_within_5_percent": true,
+  "percentiles": {
+    "method": "nearest rank ceil(p*n), pooled three paired blocks per variant; final drift control excluded",
+    "baseline": {
+      "requests": 120,
+      "full_wall_sum_seconds": 25.636624499689788,
+      "full_wall_mean_ms": 213.6385374974149,
+      "full_wall_p50_ms": 201.95587491616607,
+      "full_wall_p95_ms": 249.89495833870023,
+      "full_wall_min_ms": 188.19683336187154,
+      "full_wall_max_ms": 349.7747916262597,
+      "backend_p50_ms": 201.8336666515097,
+      "backend_p95_ms": 249.75508323404938,
+      "first_token_seconds": null
+    },
+    "candidate": {
+      "requests": 120,
+      "full_wall_sum_seconds": 12.161879041814245,
+      "full_wall_mean_ms": 101.34899201511871,
+      "full_wall_p50_ms": 92.71404170431197,
+      "full_wall_p95_ms": 134.96895832940936,
+      "full_wall_min_ms": 82.30470842681825,
+      "full_wall_max_ms": 172.80299996491522,
+      "backend_p50_ms": 92.56991662550718,
+      "backend_p95_ms": 134.83250001445413,
+      "first_token_seconds": null
+    }
+  },
+  "per_case": {
+    "e06-en-es-one": {
+      "baseline": {
+        "requests": 30,
+        "full_wall_sum_seconds": 7.250923791551031,
+        "full_wall_mean_ms": 241.6974597183677,
+        "full_wall_p50_ms": 240.85091659799218,
+        "full_wall_p95_ms": 251.56520830933005,
+        "full_wall_min_ms": 231.97604157030582,
+        "full_wall_max_ms": 255.386708304286,
+        "backend_p50_ms": 240.69525010418147,
+        "backend_p95_ms": 251.43458333332092,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 30,
+        "full_wall_sum_seconds": 4.000802999944426,
+        "full_wall_mean_ms": 133.36009999814755,
+        "full_wall_p50_ms": 131.02845835965127,
+        "full_wall_p95_ms": 145.4544166335836,
+        "full_wall_min_ms": 123.28058341518044,
+        "full_wall_max_ms": 172.80299996491522,
+        "backend_p50_ms": 130.9052916476503,
+        "backend_p95_ms": 145.36249998491257,
+        "first_token_seconds": null
+      },
+      "control_drift_percent": -1.2322588343100294,
+      "drift_within_5_percent": true,
+      "precise_case_speed_claim_allowed": true
+    },
+    "e06-es-en-one": {
+      "baseline": {
+        "requests": 30,
+        "full_wall_sum_seconds": 6.46327983320225,
+        "full_wall_mean_ms": 215.44266110674167,
+        "full_wall_p50_ms": 207.8790416708216,
+        "full_wall_p95_ms": 314.3473332747817,
+        "full_wall_min_ms": 196.70308334752917,
+        "full_wall_max_ms": 349.7747916262597,
+        "backend_p50_ms": 207.7608749968931,
+        "backend_p95_ms": 314.1674166545272,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 30,
+        "full_wall_sum_seconds": 2.908534625195898,
+        "full_wall_mean_ms": 96.9511541731966,
+        "full_wall_p50_ms": 96.51687496807426,
+        "full_wall_p95_ms": 101.99008334893733,
+        "full_wall_min_ms": 92.1270833350718,
+        "full_wall_max_ms": 104.23895833082497,
+        "backend_p50_ms": 96.39116667676717,
+        "backend_p95_ms": 101.90250002779067,
+        "first_token_seconds": null
+      },
+      "control_drift_percent": -1.9278868344099531,
+      "drift_within_5_percent": true,
+      "precise_case_speed_claim_allowed": true
+    },
+    "e06-en-es-two": {
+      "baseline": {
+        "requests": 30,
+        "full_wall_sum_seconds": 6.051343374769203,
+        "full_wall_mean_ms": 201.7114458256401,
+        "full_wall_p50_ms": 196.0013749776408,
+        "full_wall_p95_ms": 207.42737501859665,
+        "full_wall_min_ms": 191.64454168640077,
+        "full_wall_max_ms": 330.10462496895343,
+        "backend_p50_ms": 195.87991666048765,
+        "backend_p95_ms": 207.30687491595745,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 30,
+        "full_wall_sum_seconds": 2.6558823749655858,
+        "full_wall_mean_ms": 88.52941249885286,
+        "full_wall_p50_ms": 87.86670840345323,
+        "full_wall_p95_ms": 95.59516666922718,
+        "full_wall_min_ms": 83.79520825110376,
+        "full_wall_max_ms": 102.46387496590614,
+        "backend_p50_ms": 87.71462505683303,
+        "backend_p95_ms": 95.50529171247035,
+        "first_token_seconds": null
+      },
+      "control_drift_percent": -1.5329819604491424,
+      "drift_within_5_percent": true,
+      "precise_case_speed_claim_allowed": true
+    },
+    "e06-es-en-two": {
+      "baseline": {
+        "requests": 30,
+        "full_wall_sum_seconds": 5.871077500167303,
+        "full_wall_mean_ms": 195.7025833389101,
+        "full_wall_p50_ms": 193.03754169959575,
+        "full_wall_p95_ms": 204.33462504297495,
+        "full_wall_min_ms": 188.19683336187154,
+        "full_wall_max_ms": 235.33525003585964,
+        "backend_p50_ms": 192.87754164543003,
+        "backend_p95_ms": 204.17687494773418,
+        "first_token_seconds": null
+      },
+      "candidate": {
+        "requests": 30,
+        "full_wall_sum_seconds": 2.5966590417083353,
+        "full_wall_mean_ms": 86.55530139027785,
+        "full_wall_p50_ms": 85.92541667167097,
+        "full_wall_p95_ms": 92.17591665219516,
+        "full_wall_min_ms": 82.30470842681825,
+        "full_wall_max_ms": 93.3067916193977,
+        "backend_p50_ms": 85.76750010251999,
+        "backend_p95_ms": 92.10458339657634,
+        "first_token_seconds": null
+      },
+      "control_drift_percent": -2.559225356910544,
+      "drift_within_5_percent": true,
+      "precise_case_speed_claim_allowed": true
+    }
+  },
+  "pooled_measured_memory": {
+    "1": {
+      "sample_count": 490,
+      "sampled_footprint_peak_bytes": 1056769944,
+      "sampled_resident_peak_bytes": 1140637696,
+      "reported_lifetime_footprint_peak_bytes": 1056835480,
+      "reported_lifetime_resident_peak_bytes": 1140670464,
+      "thermal_states": [
+        0
+      ]
+    },
+    "2": {
+      "sample_count": 354,
+      "sampled_footprint_peak_bytes": 1334380656,
+      "sampled_resident_peak_bytes": 1413300224,
+      "reported_lifetime_footprint_peak_bytes": 1334380656,
+      "reported_lifetime_resident_peak_bytes": 1413300224,
+      "thermal_states": [
+        0
+      ]
+    }
+  },
+  "quality": {
+    "all_322_outputs_stable_across_phases_and_capacities": true,
+    "screening_exact": {
+      "e06-en-es-one": true,
+      "e06-es-en-one": true,
+      "e06-en-es-two": true,
+      "e06-es-en-two": true
+    },
+    "answers": [
+      {
+        "input": {
+          "id": "e06-en-es-one",
+          "source": "en",
+          "target": "es",
+          "text": "Please leave the small suitcase beside door four."
+        },
+        "output": "Por favor, deje la pequeña maleta al lado de la puerta cuatro."
+      },
+      {
+        "input": {
+          "id": "e06-es-en-one",
+          "source": "es",
+          "target": "en",
+          "text": "La maleta grande está en la oficina de Elena."
+        },
+        "output": "The big suitcase is in Elena's office."
+      },
+      {
+        "input": {
+          "id": "e06-en-es-two",
+          "source": "en",
+          "target": "es",
+          "text": "Our appointment starts at ten past nine."
+        },
+        "output": "Nuestra cita comienza a las diez y nueve."
+      },
+      {
+        "input": {
+          "id": "e06-es-en-two",
+          "source": "es",
+          "target": "en",
+          "text": "No cambie la reserva del jueves."
+        },
+        "output": "Don't change Thursday's reservation."
+      }
+    ],
+    "shared_major_time_error": "e06-en-es-two: 'at ten past nine' is rendered 'a las diez y nueve' instead of 'a las nueve y diez'; both capacities share the error.",
+    "scope": "Four fixed turns; repetitions are not new independent quality examples."
+  },
+  "decision": {
+    "fresh_app_performance_supported": true,
+    "overall_precise_speed_claim_allowed": true,
+    "product_acceptance_owner": "Root reviews this evidence with all E06 gates; no automatic adoption by this auditor"
+  },
+  "limits": [
+    "Full request wall time includes actual router queue/package/create/prepare. No first-token timing was measured.",
+    "Swift create/prepare counters count API work, not hidden native model loading; actual native loads were measured in the separate research stage.",
+    "Pressure listeners are absent by design for capacity1 and present for capacity2. Zero events without a listener does not prove absence of OS pressure.",
+    "System normal notifications alone are allowed. Non-normal state, trim, load or hit-proof changes invalidate measured candidate data.",
+    "Functional pressure is injected with real handles; it does not demonstrate delivery of an actual OS warning/critical event.",
+    "Functional cancellation observes queue entry/request progress, not an active native decode step or cancellation latency.",
+    "Sampled hosted-app footprint/RSS and reported process-lifetime peaks are separate, non-additive metrics. A 100 ms sampler can miss transient peaks.",
+    "Hosted XCTest MT fixture memory does not establish combined Voice ASR+MT+TTS memory. Worker PID is absent.",
+    "After-unload sampled bytes are reported as observed; allocator/OS retention is not a native-handle leak.",
+    "No new model/runtime inference, build, model-file hash or xcresulttool run was performed by this auditor.",
+    "All failed or superseded attempts remain separate evidence; this auditor never selects or reruns blocks."
+  ]
+}

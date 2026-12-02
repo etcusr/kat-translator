@@ -1,0 +1,1 @@
+Original generic validator stopped on diagnostic field output in e10-hy30-blinding-execution-r1/analysis_argv.receipt.json after local path redaction. No model output changed. The checkpoint validator binds eight explicit diagnostic fields to exact source SHA and checks every other text/output field unchanged. Original generic validator was not modified.

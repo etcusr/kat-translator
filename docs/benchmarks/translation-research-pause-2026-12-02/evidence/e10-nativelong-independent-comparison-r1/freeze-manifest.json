@@ -1,0 +1,29 @@
+{
+  "schema": "kat.translation.postfreeze-comparison-freeze.v1",
+  "status": "FROZEN",
+  "created_utc": "2026-12-02T12:09:53.229357+00:00",
+  "files": [
+    {
+      "path": "e10-nativelong-independent-comparison-r1/comparison.json",
+      "bytes": 22001,
+      "sha256": "ed9c0efe9ed52133cea1372ddddf3fcbc6c279fe2af7e024513a7a875a80f5e7"
+    },
+    {
+      "path": "e10-nativelong-independent-comparison-r1/identity-audit.json",
+      "bytes": 726,
+      "sha256": "3729bc5e2a313d198ddc25d87c99ae39731daab572e5dab303ada887c52687e6"
+    },
+    {
+      "path": "e10-nativelong-independent-comparison-r1/README.md",
+      "bytes": 3305,
+      "sha256": "474ec98b741eece5fb8fc2a90f9822b9b69af1b61a3ea20f945b03822bddc1d5"
+    },
+    {
+      "path": "e10-nativelong-independent-comparison-r1/README.ru.md",
+      "bytes": 5011,
+      "sha256": "74eaf4b5038f0ecaddf17b3a3ea81ae50acccb1ee0f4159b03ee72f69263f6af"
+    }
+  ],
+  "no_rescoring": true,
+  "no_model_mapping_or_metrics_read": true
+}

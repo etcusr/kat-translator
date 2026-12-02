@@ -1,0 +1,15 @@
+{
+  "analyzer_successful_execution_count": 1,
+  "first_outer_launch_failed_before_analyzer": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-analysis-launch-failure-r1/receipt.json",
+    "bytes": 3913,
+    "sha256": "dd7f88c1bebf2f80d4f63d97801fcf7f2e454960764d9dc3d963765a189995b9"
+  },
+  "successful_operation": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-analysis-operation-r1/receipt.json",
+    "bytes": 1953,
+    "sha256": "a5e640f2418c4636578539f4206d542ec54fbdb9b7e6e96230b9b740553a651e"
+  },
+  "model_inference_repeated": false,
+  "analyzer_source_or_inputs_changed": false
+}

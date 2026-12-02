@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_REVIEW_ONLY",
+  "created_utc": "2026-12-02T09:25:40.867558+00:00",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-review/source-review-final-r3.json",
+      "bytes": 9253,
+      "sha256": "5ab701e0bc0b2bc4a89dfb6e1fa16293f229e707bad68ba349457ba3401fd3a8"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-review/README.ru.md",
+      "bytes": 2362,
+      "sha256": "f7bb80456df19dc19a7569db36a35523ce50149e6a9f0cd8723ef60e5905fc31"
+    }
+  ]
+}

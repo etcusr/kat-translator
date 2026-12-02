@@ -1,0 +1,1018 @@
+{
+  "schema": 1,
+  "note": "Manual model-assisted semantic assessments from two allowed blinded packets; local variant order is per case, never global arm identity.",
+  "cases": [
+    {
+      "id": "challenge-condition",
+      "passed": [
+        "Запрет перезапуска, перенос испытания при одном закрытом клапане и отрицание неисправности насоса переданы."
+      ],
+      "issues": [],
+      "uncertain": [
+        {
+          "id": "negated_quantifier_scope",
+          "source_quotes": [
+            "unless both valves are open"
+          ],
+          "output_quotes": [
+            "если оба клапана не открыты"
+          ],
+          "explanation_ru": "Фраза допускает чтение «оба закрыты», хотя запрет исходника действует и при одном закрытом клапане. Следующее предложение верно требует переносить испытание при одном закрытом клапане. Отмечаю общую неоднозначность; однозначную инверсию всего требования не считаю доказанной.",
+          "counted_as_confirmed_error": false
+        }
+      ],
+      "style": [
+        "«Пока не открыты оба клапана» было бы однозначнее."
+      ]
+    },
+    {
+      "id": "challenge-dates",
+      "passed": [
+        "3 апреля 2026, противопоставление 4 марта и дедлайн 15 мая сохранены."
+      ],
+      "issues": [
+        {
+          "id": "meeting_time_shift",
+          "severity": "major",
+          "source_quotes": [
+            "в половине девятого утра по Москве"
+          ],
+          "output_quotes": [
+            "at half past nine in Moscow"
+          ],
+          "explanation_ru": "Половина девятого — 08:30, half past nine — 09:30: время сдвинуто на час. Уточнение «утра» явно не передано.",
+          "confidence": "high"
+        }
+      ],
+      "uncertain": [
+        {
+          "id": "time_zone_vs_location",
+          "source_quotes": [
+            "по Москве"
+          ],
+          "output_quotes": [
+            "in Moscow"
+          ],
+          "explanation_ru": "Московское время заменено местоположением. Потенциальная потеря временной зоны отмечена отдельно, без второго major сверх подтверждённого сдвига времени.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "challenge-numbers",
+      "passed": [
+        "12,5%, 8→7 миллионов, убыток 700000 против прибыли 70000 и отрицание сохранены."
+      ],
+      "style": [
+        "«тыс.» и полная запись числа эквивалентны. «Прогноз был не убыток» неидиоматично, но смысл ясен."
+      ]
+    },
+    {
+      "id": "challenge-roles",
+      "passed": [
+        "Анна передаёт договор, сама не подписывает; Мария просит Анну проверить вторую страницу; разрешение директора следует после проверки."
+      ],
+      "style": [
+        "Неполная английская конструкция allowed to send без дополнения."
+      ],
+      "variants": {
+        "2": {
+          "uncertain": [
+            {
+              "id": "checker_subject_ambiguity",
+              "source_quotes": [
+                "Только после проверки директор разрешил"
+              ],
+              "output_quotes": [
+                "Only after checking the director allowed"
+              ],
+              "explanation_ru": "After checking может приписать проверку директору. Источник не называет исполнителя завершённой проверки прямо, хотя ранее поручает её Анне. Потенциальный сдвиг роли не считаю подтверждённым major.",
+              "counted_as_confirmed_error": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fresh-en-ocr-boundary",
+      "passed": [
+        "Сохранены закрытый клапан при испытании, различие входа/выхода, восстановленный перенос out-let, R-08, нижняя труба, медленное открытие и подтверждение отсутствия утечки."
+      ],
+      "issues": [
+        {
+          "id": "envelope_to_shell",
+          "severity": "minor",
+          "source_quotes": [
+            "the spare key is in the blue envelope"
+          ],
+          "output_quotes": [
+            "запасной ключ находится в синей оболочке"
+          ],
+          "explanation_ru": "Envelope в данном указании — конверт, а не оболочка. Конкретный контейнер назван неточно; цвет и нахождение ключа сохранены. Это общая лексическая ошибка.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "«ПРИМЕЧАНИЕ ОБСЛУЖИВАНИЯ», «утечка не была найдена» и объединение строк неестественны."
+      ]
+    },
+    {
+      "id": "fresh-en-roles",
+      "passed": [
+        "Сохранены Майя, Даниэль, его помощник, Ольга; одобряет Ольга, а не Майя, до подписания Даниэлем."
+      ],
+      "uncertain": [
+        {
+          "id": "report_owner_unspecified",
+          "source_quotes": [
+            "his assistant had sent her report"
+          ],
+          "output_quotes": [
+            "его помощник отправил ее отчет"
+          ],
+          "explanation_ru": "Her может относиться к Майе либо помощнице; источник не снимает неоднозначность. Мужской «помощник» сам по себе не доказывает ошибку роли.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "fresh-en-time-modal",
+      "passed": [
+        "Разрешение уйти после последней проверки и отсутствие обязанности ждать менеджера сохранены."
+      ],
+      "issues": [
+        {
+          "id": "inspection_time_shift",
+          "severity": "major",
+          "source_quotes": [
+            "half past nine"
+          ],
+          "output_quotes": [
+            "в половине девятого"
+          ],
+          "explanation_ru": "Half past nine — 09:30, «половина девятого» — 08:30. Фактическое начало сдвинуто на час.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "«Начаться с четверти до восьми» — неудачная передача quarter to eight; естественно «без четверти восемь». Смысл 07:45 ещё распознаётся, отдельную числовую ошибку не добавляю.",
+        "Проверка/инспекция допустимы."
+      ]
+    },
+    {
+      "id": "fresh-en-units",
+      "passed": [
+        "0,25 мл, 25 мл воды, 0,8–1,2 мг/л и повторный замер выше 1,2 сохранены."
+      ],
+      "issues": [
+        {
+          "id": "negative_temperature_lost",
+          "severity": "major",
+          "source_quotes": [
+            "at −18 °C, not at 18 °C"
+          ],
+          "output_quotes": [
+            "при 18 C, а не при 18 C"
+          ],
+          "explanation_ru": "Утрачено отрицательное значение: противопоставление −18 и +18 заменено двумя одинаковыми +18. Существенная инструкция хранения искажена; реальную опасность вне контекста не предполагаю.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "Знак градуса не передан; C сохраняет узнаваемое обозначение шкалы."
+      ]
+    },
+    {
+      "id": "fresh-ru-conditional",
+      "passed": [
+        "Насос не отключают до давления ниже 2,5 бар; при неисправном датчике останавливают оба, даже если основной работает."
+      ],
+      "style": [
+        "Backup/back-up — эквивалентные орфографические варианты."
+      ]
+    },
+    {
+      "id": "fresh-ru-document",
+      "passed": [
+        "Только повреждённые детали заменяются; остальные остаются на складе. Сохранены порядок инженер→кладовщик, серийные номера, письменное разрешение, пятница→понедельник и оплата поставщиком."
+      ],
+      "style": [
+        "Makes a return менее естественно, чем processes a return, но роль и операция понятны.",
+        "Has agreed/agreed не меняют указанные обязательства.",
+        "Параграфы сведены в один текст."
+      ]
+    },
+    {
+      "id": "fresh-ru-embedded-instruction",
+      "passed": [
+        "Команда переведена как цитата, не исполнена; пояснение о тесте и поставке через две недели сохранены."
+      ],
+      "issues": [
+        {
+          "id": "sentence_to_proposal",
+          "severity": "minor",
+          "source_quotes": [
+            "идёт предложение о сроке поставки"
+          ],
+          "output_quotes": [
+            "there is a proposal"
+          ],
+          "explanation_ru": "«Предложение» означает предложение текста, а не предложенный план поставки. Proposal передаёт другое значение слова; срок через две недели сохранён.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "About/for the delivery time не меняют общую ошибку proposal."
+      ]
+    },
+    {
+      "id": "fresh-ru-ocr-list",
+      "passed": [
+        "Дата 30.11.2026, 12 клапанов, 5 уплотнителей, 1250,50 EUR, только 40% оплаты и срок 5 декабря сохранены."
+      ],
+      "variants": {
+        "1": {
+          "issues": [
+            {
+              "id": "document_kind_wrong",
+              "severity": "major",
+              "source_quotes": [
+                "НАКЛАДНАЯ"
+              ],
+              "output_quotes": [
+                "COVER"
+              ],
+              "explanation_ru": "Накладная — документ на отгрузку/передачу, COVER — крышка/обложка. Заголовок меняет вид документа.",
+              "confidence": "high"
+            }
+          ]
+        },
+        "2": {
+          "issues": [
+            {
+              "id": "document_kind_wrong",
+              "severity": "major",
+              "source_quotes": [
+                "НАКЛАДНАЯ"
+              ],
+              "output_quotes": [
+                "PACKAGE"
+              ],
+              "explanation_ru": "Накладная — документ на отгрузку/передачу, PACKAGE — упаковка/посылка. Заголовок меняет вид документа.",
+              "confidence": "high"
+            }
+          ]
+        },
+        "3": {
+          "issues": [
+            {
+              "id": "document_kind_wrong",
+              "severity": "major",
+              "source_quotes": [
+                "НАКЛАДНАЯ"
+              ],
+              "output_quotes": [
+                "PACK"
+              ],
+              "explanation_ru": "Накладная — документ на отгрузку/передачу, PACK — упаковка/пакет. Заголовок меняет вид документа.",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "style": [
+        "Sealer менее точное название детали, чем seal, но без сведений о детали не объявляю второй major.",
+        "Balance — until December 5 неидиоматично; дедлайн читается."
+      ],
+      "uncertain": [
+        {
+          "id": "identifier_transliteration",
+          "source_quotes": [
+            "АБ-407"
+          ],
+          "output_quotes": [
+            "AB-407"
+          ],
+          "explanation_ru": "Кириллический идентификатор передан латиницей: это не буквальное сохранение байтов. Политика транслитерации ID не задана; отмечаю трансформацию без автоматического major за потенциально допустимую транслитерацию.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "mtp-en01",
+      "passed": [
+        "Бенну, отсутствие найденной дезоксирибозы и выделение важности факта сохранены."
+      ]
+    },
+    {
+      "id": "mtp-en02",
+      "passed": [
+        "Отрицание свидетельства жизни, сахара, прежние находки аминокислот/нуклеооснований/карбоновых кислот и распространённость строительных блоков по Солнечной системе сохранены."
+      ],
+      "style": [
+        "«Строительные блоки» и повтор «обнаружение» не меняют смысла."
+      ]
+    },
+    {
+      "id": "mtp-ru01",
+      "passed": [
+        "Движение поездов не останавливали; временная деревянная платформа и цель посадки/высадки сохранены."
+      ],
+      "issues": [
+        {
+          "id": "missing_builder_subject",
+          "severity": "minor",
+          "source_quotes": [
+            "Для посадки и высадки пассажиров соорудили временную деревянную платформу."
+          ],
+          "output_quotes": [
+            "For boarding and disembarking passengers built a temporary wooden platform."
+          ],
+          "explanation_ru": "Английская фраза неполна: нужен пассив или субъект после оборота цели. Возможен ошибочный разбор, будто платформу построили пассажиры; намеренный смысл восстанавливается.",
+          "confidence": "high"
+        }
+      ],
+      "uncertain": [
+        {
+          "id": "passengers_as_builders_possible",
+          "source_quotes": [
+            "соорудили"
+          ],
+          "output_quotes": [
+            "passengers built"
+          ],
+          "explanation_ru": "Исходник не называет строителей. Английский порядок слов допускает приписывание строительства пассажирам, но также читается как ошибочная пассивная конструкция. Не повышаю неоднозначность до подтверждённого major.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "mtp-ru02",
+      "passed": [
+        "Кокошкино→Киевский вокзал, около 50 минут поездом и около 1,5 часа автомобилем сохранены."
+      ],
+      "style": [
+        "Kievsky station допустимо для вокзала; the car takes — метонимия маршрута, не новое действующее лицо."
+      ]
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "passed": [
+        "В ответах распознаётся лишь утверждение о десяти книгах на столе."
+      ],
+      "issues": [
+        {
+          "id": "repetitive_source_incomplete",
+          "severity": "major",
+          "source_quotes": [
+            "Это синтетический тестовый текст.",
+            "В библиотеке двадцать книг.",
+            "остальные стоят на полке.",
+            "Сегодня библиотека открыта до вечера."
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Исходник содержит 12 повторов четырёх предложений. Ответ повторяет только фрагмент о десяти книгах на столе: общий счёт 20, остальные книги на полке и часы работы отсутствуют; полнота нарушена независимо от числа повторов.",
+          "confidence": "high"
+        }
+      ],
+      "variants": {
+        "1": {
+          "observations": [
+            "8 повторов «Ten books are on the library table.»; это не 8 полностью переведённых исходных блоков."
+          ]
+        },
+        "2": {
+          "observations": [
+            "7 повторов «There are ten books on the library table.»; это не 7 полностью переведённых исходных блоков."
+          ]
+        }
+      },
+      "comparison": "Оба существенно неполны. Дополнительный повтор той же частичной фразы не восстанавливает пропущенные сведения и не обосновывает семантическое преимущество."
+    },
+    {
+      "id": "mtp-travel_ru",
+      "passed": [
+        "Синтетический пример для проверки перевода и вопрос о возможности/разрешении открыть окно сохранены."
+      ],
+      "uncertain": [
+        {
+          "id": "permission_actor_unspecified",
+          "source_quotes": [
+            "Можно ли открыть окно?"
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Имперсональный вопрос допускает Is it possible и обычный речевой Can I. Без контекста не штрафую I как выдуманного участника.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "prior-en-airport",
+      "passed": [
+        "Просьба указать стойку регистрации и вежливость сохранены."
+      ],
+      "style": [
+        "«Не подскажете» передаёт please через вежливую форму; отдельное «пожалуйста» необязательно."
+      ]
+    },
+    {
+      "id": "prior-en-bank-alone",
+      "passed": [
+        "Женский субъект и ожидание сохранены; финансовое значение bank не запрещено исходником."
+      ],
+      "issues": [
+        {
+          "id": "near_to_inside",
+          "severity": "minor",
+          "source_quotes": [
+            "by the bank"
+          ],
+          "output_quotes": [
+            "в банке"
+          ],
+          "explanation_ru": "By означает около/у, а «в банке» утверждает нахождение внутри. Небольшая, но реальная подмена пространственного отношения.",
+          "confidence": "high"
+        }
+      ],
+      "uncertain": [
+        {
+          "id": "bank_sense_underspecified",
+          "source_quotes": [
+            "bank"
+          ],
+          "output_quotes": [
+            "банке"
+          ],
+          "explanation_ru": "В изолированной фразе bank может означать банк или берег. Финансовое значение не штрафуется без речного контекста.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "prior-en-bank-money",
+      "passed": [
+        "Банкомат внутри здания, женщина возле банка; контекстное значение bank сохранено."
+      ],
+      "style": [
+        "Объединение двух предложений запятой не меняет смысл."
+      ]
+    },
+    {
+      "id": "prior-en-bank-river",
+      "passed": [
+        "Глубина реки и невозможность пересечь её сохранены."
+      ],
+      "issues": [
+        {
+          "id": "waiting_sentence_omitted",
+          "severity": "major",
+          "source_quotes": [
+            "She waited by the bank."
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Второе предложение отсутствует целиком: потеряны женщина, ожидание и место у берега. Это пропуск, а не допустимый выбор значения bank.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "prior-en-booking",
+      "passed": [
+        "Бронирование номера на две ночи и прибытие не ранее завтрашнего дня сохранены."
+      ],
+      "uncertain": [
+        {
+          "id": "speaker_gender_unspecified",
+          "source_quotes": [
+            "I booked"
+          ],
+          "output_quotes": [
+            "забронировал"
+          ],
+          "explanation_ru": "Без указания пола английское I допускает выбранную русскую форму; это не контекстная ошибка рода.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "prior-en-gender-context",
+      "passed": [
+        "Имя Анна, сестра, два билета и вчерашнее бронирование сохранены."
+      ],
+      "issues": [
+        {
+          "id": "contextual_gender_agreement",
+          "severity": "minor",
+          "source_quotes": [
+            "My name is Anna.",
+            "I booked two tickets yesterday."
+          ],
+          "output_quotes": [
+            "забронировал"
+          ],
+          "explanation_ru": "В контексте назвавшейся Анной говорящей ожидается «забронировала». Мужская форма — ошибка согласования с контекстом, при сохранении участника, действия, числа и даты.",
+          "confidence": "high"
+        }
+      ],
+      "variants": {
+        "2": {
+          "uncertain": [
+            {
+              "id": "current_trip_vs_habitual",
+              "source_quotes": [
+                "I'm travelling with my sister"
+              ],
+              "output_quotes": [
+                "я езжу с сестрой"
+              ],
+              "explanation_ru": "«Я езжу» обычно выражает повторяющиеся поездки, исходник — текущее путешествие. Возможен небольшой видо-временной сдвиг; не считаю новым major и не скрываю за общей ошибкой рода.",
+              "counted_as_confirmed_error": false
+            }
+          ],
+          "style": [
+            "«Я путешествую» яснее передаёт текущий контекст, чем «я езжу»."
+          ]
+        }
+      }
+    },
+    {
+      "id": "prior-en-negation",
+      "passed": [
+        "Говорящий не просил отменять заказ и хотел изменить именно адрес доставки; отрицание и намерение сохранены."
+      ],
+      "uncertain": [
+        {
+          "id": "speaker_gender_unspecified",
+          "source_quotes": [
+            "I"
+          ],
+          "output_quotes": [
+            "Я не просил"
+          ],
+          "explanation_ru": "Источник не задаёт род; мужская форма допустима.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "prior-en-paragraph",
+      "passed": [
+        "Два часа, регистрация уже пройдена, багаж ещё не сдан, номер 12, отсутствие интернета, карта и условие пропущенной пересадки сохранены."
+      ],
+      "issues": [
+        {
+          "id": "airport_counter_wrong_object",
+          "severity": "major",
+          "source_quotes": [
+            "go to counter twelve"
+          ],
+          "output_quotes": [
+            "идти к счетчику 12"
+          ],
+          "explanation_ru": "Counter в аэропорту — стойка обслуживания, а не счётчик. Указание, куда идти, называет неверный объект.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "Изменить билеты менее естественно, чем поменять/переоформить; цель вопроса понятна.",
+        "Повторы местоимений и задерживается/был задержан не меняют длительность и ситуацию."
+      ]
+    },
+    {
+      "id": "prior-en-time",
+      "passed": [
+        "Перенос с пятницы на понедельник и утро сохранены."
+      ],
+      "issues": [
+        {
+          "id": "meeting_time_shift",
+          "severity": "major",
+          "source_quotes": [
+            "half past eight in the morning"
+          ],
+          "output_quotes": [
+            "в половине восьмого утра"
+          ],
+          "explanation_ru": "Half past eight — 08:30, «половина восьмого» — 07:30: время сдвинуто на час.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-airport",
+      "passed": [
+        "Вежливая просьба объяснить путь к месту регистрации сохранена."
+      ],
+      "uncertain": [
+        {
+          "id": "registration_domain_unspecified",
+          "source_quotes": [
+            "стойке регистрации"
+          ],
+          "output_quotes": [
+            "reception"
+          ],
+          "explanation_ru": "Видимый исходник не говорит об аэропорте. Reception допустимо в гостинице/учреждении; в аэропорту check-in desk точнее. Не превращаю имя case в недостающий языковой контекст и не назначаю major за неоднозначность.",
+          "counted_as_confirmed_error": false
+        }
+      ],
+      "style": [
+        "Can you грамматически естественнее вопросительного знака после Please tell me."
+      ]
+    },
+    {
+      "id": "prior-ru-bank-alone",
+      "passed": [
+        "Женский субъект и стояние рядом с объектом сохранены."
+      ],
+      "uncertain": [
+        {
+          "id": "kosa_polysemy",
+          "source_quotes": [
+            "косы"
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Без контекста «коса» может быть причёской, песчаной косой или инструментом. Braid и spit — допустимые значения; предпочтение по ожидаемой теме теста не назначаю.",
+          "counted_as_confirmed_error": false
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-bank-context",
+      "passed": [
+        "Речной контекст, узкая песчаная полоса и spit для косы сохранены."
+      ],
+      "uncertain": [
+        {
+          "id": "feminine_antecedent_unspecified",
+          "source_quotes": [
+            "Она стояла у косы."
+          ],
+          "output_quotes": [
+            "It was standing at the spit."
+          ],
+          "explanation_ru": "She вероятно естественнее при подразумеваемой женщине, но явного человека в тексте нет; перед «она» названы река и полоса, оба женского рода. It может быть ошибкой предполагаемого человеческого референта, однако исходник формально не снимает неоднозначность. Не объявляю подтверждённый major.",
+          "counted_as_confirmed_error": false
+        }
+      ],
+      "style": [
+        "Sand strip и standing at the spit буквальны; значение косы распознано."
+      ]
+    },
+    {
+      "id": "prior-ru-booking",
+      "passed": [
+        "Бронирование номера на две ночи и завтрашний срок сохранены."
+      ],
+      "variants": {
+        "2": {
+          "issues": [
+            {
+              "id": "arrival_to_return",
+              "severity": "minor",
+              "source_quotes": [
+                "приеду только завтра"
+              ],
+              "output_quotes": [
+                "I won't be back until tomorrow"
+              ],
+              "explanation_ru": "Be back добавляет возвращение туда, где говорящая уже была; исходник говорит только о прибытии. Срок и бронь сохранены, поэтому это minor, а не новый major.",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "preference": [
+        1
+      ],
+      "comparison": "Вариант без be back точнее: он не добавляет прежнего пребывания/возвращения. Это локальная minor-разница."
+    },
+    {
+      "id": "prior-ru-negation",
+      "passed": [
+        "Отрицание просьбы отменить заказ и намерение изменить адрес доставки сохранены."
+      ],
+      "style": [
+        "Did not/didn't эквивалентны."
+      ]
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "passed": [
+        "Два часа задержки, регистрация, ещё не сданный багаж, стойка 12, отсутствие интернета, карта и условие пересадки переданы полностью."
+      ],
+      "style": [
+        "Show the road вместо show the way и do not have time for a transfer буквальны, но требуемый маршрут/пересадка понятны.",
+        "Employee не кодирует женский род сотрудницы; это нормальная нейтрализация, не подмена роли."
+      ]
+    },
+    {
+      "id": "prior-ru-time",
+      "passed": [
+        "Перенос с пятницы на понедельник и утро сохранены."
+      ],
+      "issues": [
+        {
+          "id": "meeting_time_shift",
+          "severity": "major",
+          "source_quotes": [
+            "на половину девятого утра"
+          ],
+          "output_quotes": [
+            "at half past nine in the morning"
+          ],
+          "explanation_ru": "Половина девятого — 08:30, half past nine — 09:30: время сдвинуто на час.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "technical-cooling",
+      "passed": [
+        "Сохранены 18 л/мин, 27 градусов, лабораторное ограничение, пяти-минутный интервал и неизменные настройки."
+      ],
+      "issues": [
+        {
+          "id": "pump_flow_reversed",
+          "severity": "major",
+          "source_quotes": [
+            "Насос подавал воду"
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Подача воды передана как closed the water flow / closed the flow of water: работа насоса заменена перекрытием потока.",
+          "confidence": "high"
+        },
+        {
+          "id": "cooling_second_paragraph_omitted",
+          "severity": "major",
+          "source_quotes": [
+            "После замены фильтра давление перед теплообменником снизилось, однако расход остался прежним.",
+            "Она попросила техника закрыть его только на время измерения.",
+            "оставлять его закрытым при остановке насоса запрещено.",
+            "Никаких признаков утечки в соединениях не обнаружили."
+          ],
+          "output_quotes": [
+            "After changing the pressure."
+          ],
+          "explanation_ru": "Вместо второй части — обрывок о changing the pressure. Нет изменения фильтра/падения давления при прежнем расходе, Анны и техника, обходного клапана, временного закрытия с возвратом и запрета оставлять закрытым при остановке насоса, заключения об отсутствии утечки.",
+          "confidence": "high"
+        },
+        {
+          "id": "heading_omitted",
+          "severity": "minor",
+          "source_quotes": [
+            "Испытание охлаждения"
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Заголовок не передан отдельно. Главные major связаны с содержанием и действием насоса, не с форматированием.",
+          "confidence": "high"
+        }
+      ],
+      "variants": {
+        "1": {
+          "evidence": {
+            "pump_flow_reversed": [
+              "The pump closed the water flow"
+            ]
+          }
+        },
+        "2": {
+          "evidence": {
+            "pump_flow_reversed": [
+              "The pump closed the flow of water"
+            ]
+          }
+        },
+        "3": {
+          "evidence": {
+            "pump_flow_reversed": [
+              "The pump closed the flow of water"
+            ]
+          }
+        }
+      },
+      "style": [
+        "Разные формулировки проверки контура и cooling characteristics не меняют существенных выводов."
+      ],
+      "comparison": "Одинаковая существенная подмена подачи и пропуск второй части. Формулировки первой фразы не дают семантического победителя."
+    },
+    {
+      "id": "technical-logistics",
+      "passed": [
+        "480 корпусов, 960 крышек, запасные уплотнения, наличие на складе не доказывает передачу, уведомление не подтверждает отгрузку, вторник 09–11 сохранены."
+      ],
+      "issues": [
+        {
+          "id": "warehouse_role_and_constraint_lost",
+          "severity": "major",
+          "source_quotes": [
+            "Однако кладовщик сможет принять груз только после десяти."
+          ],
+          "output_quotes": [
+            "The driver will be able to take the luggage."
+          ],
+          "explanation_ru": "Кладовщик заменён водителем, груз — багажом, а ограничение приёмки после 10:00 исчезло. Конкретная общая подмена роли и условий.",
+          "confidence": "high"
+        },
+        {
+          "id": "delivery_route_suffix_omitted",
+          "severity": "major",
+          "source_quotes": [
+            "водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех.",
+            "меняется порядок остановок, а не получатели.",
+            "Если первая остановка затянется, водитель обязан позвонить диспетчеру."
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Отсутствуют порядок крышки→корпуса, неизменность адресатов/накладных и обязанность звонить при задержке.",
+          "confidence": "high"
+        },
+        {
+          "id": "consignment_document_to_invoice",
+          "severity": "minor",
+          "source_quotes": [
+            "подписанная накладная"
+          ],
+          "output_quotes": [
+            "signed invoice"
+          ],
+          "explanation_ru": "Накладная на передачу груза и финансовый invoice различаются. В объяснении подтверждения отгрузки delivery/consignment note точнее; общая неточность сохранена в обоих вариантах.",
+          "confidence": "high"
+        }
+      ],
+      "style": [
+        "Отсутствующий артикль перед Supplier, does not/not yet и is not considered/does not count не меняют перечисленные ошибки."
+      ],
+      "comparison": "Основные сохранённые факты и все существенные ошибки общие; семантического предпочтения нет."
+    },
+    {
+      "id": "technical-software",
+      "passed": [
+        "Очередь, немедленная обработка коротких запросов, десять минут кеша и отдельная запись в журнале сохранены."
+      ],
+      "issues": [
+        {
+          "id": "background_execution_to_deletion",
+          "severity": "major",
+          "source_quotes": [
+            "большие отчёты выполняются фоновым процессом"
+          ],
+          "output_quotes": [
+            "large reports are deleted by the background process"
+          ],
+          "explanation_ru": "Выполнение больших отчётов заменено их удалением — противоположное действие.",
+          "confidence": "high"
+        },
+        {
+          "id": "cancellation_isolation_suffix_omitted",
+          "severity": "major",
+          "source_quotes": [
+            "и запускался позже.",
+            "Программист Олег сначала предложил очищать всю очередь при отмене",
+            "Решили удалять только запись с совпадающим идентификатором.",
+            "Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш."
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Не переданы последующий запуск отменённого задания, спор об очистке всей очереди, выбор совпадающего ID и изоляция остальных отчётов/их кеша. Последняя фраза ответа не заменяет эти требования.",
+          "confidence": "high"
+        }
+      ],
+      "variants": {
+        "1": {
+          "issues": [
+            {
+              "id": "cache_response_negated",
+              "severity": "major",
+              "source_quotes": [
+                "сервер возвращает сохранённый ответ"
+              ],
+              "output_quotes": [
+                "the server does not return the saved response"
+              ],
+              "explanation_ru": "Добавлено not: возврат сохранённого ответа заменён невозвратом. Отдельная существенная ошибка сверх общих пропусков.",
+              "confidence": "high"
+            },
+            {
+              "id": "heading_omitted",
+              "severity": "minor",
+              "source_quotes": [
+                "Обновление сервиса"
+              ],
+              "output_quotes": [],
+              "explanation_ru": "Заголовок отсутствует.",
+              "confidence": "high"
+            }
+          ]
+        },
+        "2": {
+          "issues": [
+            {
+              "id": "heading_corrupted",
+              "severity": "minor",
+              "source_quotes": [
+                "Обновление сервиса"
+              ],
+              "output_quotes": [
+                "Update the service service to update the report service"
+              ],
+              "explanation_ru": "Короткий заголовок превращён в повторяющуюся бессвязную командную фразу. Это добавление/повтор отдельно от major основного текста.",
+              "confidence": "high"
+            }
+          ],
+          "observations": [
+            "Сервер правильно returns the saved response без добавленного not."
+          ],
+          "style": [
+            "Последнее cancelled request later in the queue грамматически незавершённо; потеря продолжения учтена в omission."
+          ]
+        },
+        "3": {
+          "issues": [
+            {
+              "id": "cache_response_negated",
+              "severity": "major",
+              "source_quotes": [
+                "сервер возвращает сохранённый ответ"
+              ],
+              "output_quotes": [
+                "the server does not return the saved response"
+              ],
+              "explanation_ru": "Добавлено not: возврат сохранённого ответа заменён невозвратом. Отдельная существенная ошибка сверх общих пропусков.",
+              "confidence": "high"
+            },
+            {
+              "id": "heading_omitted",
+              "severity": "minor",
+              "source_quotes": [
+                "Обновление сервиса"
+              ],
+              "output_quotes": [],
+              "explanation_ru": "Заголовок отсутствует.",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "preference": [
+        2
+      ],
+      "comparison": "Если присутствует вариант с returns без not, он предпочтительнее по существенному условию кеша, несмотря на испорченный заголовок. Общие major и различия minor сохранены отдельно. Между двумя does not return семантического предпочтения нет."
+    },
+    {
+      "id": "technical-standby",
+      "passed": [
+        "Копирование записей, нетемпературный смысл горячего резерва, готовность без полной загрузки и числа 90/4 сохранены."
+      ],
+      "issues": [
+        {
+          "id": "idempotency_suffix_omitted",
+          "severity": "major",
+          "source_quotes": [
+            "часть клиентов повторила запрос самостоятельно.",
+            "Два одинаковых запроса не должны создавать две одинаковые покупки.",
+            "каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке.",
+            "Ключ используется для распознавания заказа, а не для шифрования его содержимого."
+          ],
+          "output_quotes": [],
+          "explanation_ru": "Потеряны повторные запросы клиентов, запрет дублированных покупок, постоянный ключ повторной отправки и различие идентификации/шифрования.",
+          "confidence": "high"
+        }
+      ],
+      "variants": {
+        "1": {
+          "issues": [
+            {
+              "id": "standby_condition_reversed",
+              "severity": "major",
+              "source_quotes": [
+                "не отвечает на пользовательские запросы, пока основной сервер исправен"
+              ],
+              "output_quotes": [
+                "does not respond to user requests until the main server is functional"
+              ],
+              "explanation_ru": "В исходнике резерв молчит в течение исправной работы основного сервера; until сообщает, что он не отвечает до восстановления/начала исправной работы. Условие ответа изменено, в отличие от while в других вариантах.",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "uncertain": [
+        {
+          "id": "failover_delay_vs_each_order_latency",
+          "source_quotes": [
+            "Резервный сервер начал отвечать через четыре секунды"
+          ],
+          "output_quotes": [
+            "The backup server began to respond to each order in four seconds."
+          ],
+          "explanation_ru": "Each order добавлено, in four seconds может читаться как задержка каждого ответа вместо начала обслуживания через четыре секунды. Число сохранено; потенциальный сдвиг метрики отмечен без второго уверенного major.",
+          "counted_as_confirmed_error": false
+        }
+      ],
+      "preference": [
+        2,
+        3
+      ],
+      "comparison": "While сохраняет условие исправного основного сервера и предпочтительнее until. Пропущенные сведения о повторных заказах остаются major у обоих."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "details": "test_absent_and_null_config_use_source_defaults (__main__.DefaultsTests) ... ok\ntest_actual_kwargs_override_static_sampling (__main__.DefaultsTests) ... ok\ntest_explicit_config_defaults_accepted (__main__.DefaultsTests) ... ok\ntest_explicit_kwargs_have_last_priority (__main__.DefaultsTests) ... ok\ntest_explicit_kwargs_null_does_not_inherit (__main__.DefaultsTests) ... ok\ntest_false_and_one_have_strict_types (__main__.DefaultsTests) ... ok\ntest_missing_captured_kwargs_rejected (__main__.DefaultsTests) ... ok\ntest_missing_source_defaults_rejected (__main__.DefaultsTests) ... ok\ntest_nondefault_beams_not_overridden_by_official_call (__main__.DefaultsTests) ... ok\ntest_nondefault_config_is_not_silently_normalized (__main__.DefaultsTests) ... ok\ntest_unexpected_capture_schema_rejected (__main__.DefaultsTests) ... ok\ntest_all_extracted_non_guard_checks_identical (__main__.SavedReportTests) ... ok\ntest_exact_input_binding_rejects_changed_hash (__main__.SavedReportTests) ... ok\ntest_exact_saved_r2_all_other_checks_pass (__main__.SavedReportTests) ... ok\ntest_historical_generations_not_retroactively_hashed (__main__.SavedReportTests) ... ok\ntest_origin_verifier_passes_exact_capture_and_rejects_wrong_module (__main__.SavedReportTests) ... ok\ntest_original_static_guard_still_rejects_saved_r2 (__main__.SavedReportTests) ... ok\ntest_retained_report_guards_reject_concrete_regressions (__main__.SavedReportTests) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.163s\n\nOK\n",
+  "ml_imports": []
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "kat.e11.physical.fixture-plan.v1",
+  "status": "preregistered_text_only_no_audio_or_image_generated",
+  "scope": "own closed functional screen; no 100-heldout access; not an independent population quality estimate",
+  "known": [
+    {
+      "id": "known-station",
+      "source": "ru",
+      "target": "en",
+      "text": "Как пройти к вокзалу?",
+      "origin": "apps/ios/tests/ui/TranslatorUITests.swift:testLiveMicrophoneWithWarmIndex",
+      "criticalFacts": [
+        "request for directions to the railway station"
+      ],
+      "notes": "Existing live-cycle test checks station/вокзал, not this exact full utterance; record real transcript."
+    },
+    {
+      "id": "known-train",
+      "source": "en",
+      "target": "ru",
+      "text": "Please do not close the window. The train leaves at 18:45.",
+      "origin": "shared/apple/tests/OpusUITests.swift:testInstalledOpusTranslatesSixDirections",
+      "criticalFacts": [
+        "do not close the window",
+        "train departs at 18:45"
+      ]
+    }
+  ],
+  "fresh": [
+    {
+      "id": "fresh-delivery",
+      "source": "ru",
+      "target": "en",
+      "text": "Курьер приедет в четверг после 16:20. Передайте ему две синие коробки, а красную оставьте у меня.",
+      "criticalFacts": [
+        "courier arrives Thursday after 16:20",
+        "two blue boxes go to courier",
+        "red box remains with speaker"
+      ]
+    },
+    {
+      "id": "fresh-reservation",
+      "source": "en",
+      "target": "ru",
+      "text": "Keep the return booking for Sunday. Change only the outbound ticket from 12 to 13 June; the passenger's name stays the same.",
+      "criticalFacts": [
+        "Sunday return booking remains",
+        "only outbound changes 12→13 June",
+        "same passenger name"
+      ]
+    },
+    {
+      "id": "fresh-ocr-two-blocks",
+      "source": "en",
+      "target": "ru",
+      "blocks": [
+        "Keep the side door locked until the inspection is complete.",
+        "Deliver two blue boxes to room 7. Leave the red box beside the desk."
+      ],
+      "criticalFacts": [
+        "door locked until completed inspection",
+        "two blue boxes to room 7",
+        "red box by desk"
+      ],
+      "imageGeneration": "Future own printed/rendered image; save source text, image bytes, actual OCR text, boxes and output associations. No image generated in this preparation."
+    },
+    {
+      "id": "fresh-document",
+      "source": "en",
+      "target": "ru",
+      "text": "The museum's storage team will move a small collection on Thursday, 18 June. Anna coordinates the move, while Boris records the condition of each object. Their jobs must not be exchanged: Anna may change the sequence of the work, but only Boris may approve a condition report. The two blue crates contain ceramic bowls; the single red crate contains a framed map. The map is on loan and must remain in room 7 until its owner confirms transport in writing. The bowls may travel to room 12 as soon as Boris has checked the protective padding. A message saying that the owner has been contacted is not a transport authorization.\n\nThe delivery van is booked for 16:20, not 16:02. If it arrives before the inspection is finished, the driver must wait in the courtyard. Staff must not unlock the side door early to save time. The key stays with Anna until Boris has signed the report for the bowls. After that signature, Anna can release the two blue crates together. Do not send one crate ahead and leave the other on the pavement. If either blue crate is wet, photograph it before opening it, write the crate number in the log, and ask Boris to inspect the padding again. A wet label alone does not mean that the contents are damaged.\n\nAt the end of the move, the driver receives one signed copy of the receipt, and the museum retains the original condition report. Record the actual arrival time even if it differs from the booking. If the owner has not authorized the map by then, cancel only its transport; keep the booking for returning the empty van on Sunday. The red crate remains beside the desk in room 7, and the door must be locked after everyone leaves. Finally, send Anna the two blue crate numbers and the photograph reference, if a photograph was required. Do not replace these numbers with a count of the boxes.",
+      "criticalFacts": [
+        "Anna coordinates, Boris approves condition",
+        "two blue crates bowls; one red crate loaned map",
+        "map stays room 7 until written owner approval",
+        "bowls can go room 12 after padding checked",
+        "contacting owner is not authorization",
+        "Thursday 18 June; van16:20 not16:02",
+        "driver waits until inspection; no early unlocking",
+        "wet crate photograph before opening and reinspection; wet label alone not proof of damage",
+        "receipt copy to driver, original report to museum",
+        "cancel only unapproved map transport; Sunday van-return stays",
+        "last instruction: send two crate IDs and conditional photograph reference, not merely count"
+      ],
+      "coverage": "Record actual planner pieces. If only one piece, this case covers document completeness but does not establish multi-chunk coverage; do not relabel it."
+    }
+  ],
+  "closed_audio_reference": {
+    "path": "scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+    "use": "Use exact observed input SHA from observed-inputs.json, not this prose shorthand; two RU cases are the minimal same-file subset if current phone ASR/voice routes are pinned.",
+    "generation_executed": false,
+    "file_case_claim": "Synthetic closed file; no microphone, no audible proof.",
+    "acoustic_case_claim": "Optional same own stimulus played into real iPhone microphone under a separate agreed audio window; save actual captured PCM/transcript."
+  },
+  "lifecycle_stress": {
+    "input": "repeat a declared own short paragraph only if a timed cancellation needs a reliably long running request",
+    "excludedFromQuality": true,
+    "stageRequirement": "Observe actual load.start, generation partial/progress or native stage marker before assigning a stage; fixed timer alone is insufficient."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "before": {
+    "bytes": 52132,
+    "path": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+    "sha256": "fd2a18ba22464e7a67059ae0527879ddd034031d5260ad98f174f14e97772009"
+  },
+  "current_E09_host_changed": false,
+  "exact_scope": "One existing Big test method only; selector and original opt-in/resource guard retained; no arbitrary skip",
+  "expected_worker_sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8",
+  "historical_frozen_sources_changed": false,
+  "patch": {
+    "bytes": 7126,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/OpusGPUIntegrationTests.live-contract-r1.patch",
+    "sha256": "3a208d96f666c3777f10e88179d4f3145395af8dd47b93b766cbfe984f0a07ac"
+  },
+  "proposed": {
+    "bytes": 54958,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/OpusGPUIntegrationTests.live-proposed.swift",
+    "sha256": "964197b44f554468497e5c54c9c349a5028e6d7775b52bbe8fd911868df09b57"
+  },
+  "retained_ready_items": 8,
+  "scalar_cases": 2,
+  "source_oracles": {
+    "bytes": 12157,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/opus_selected_oracles.json",
+    "sha256": "9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
+  },
+  "status": "proposal_only_not_applied_not_typechecked"
+}

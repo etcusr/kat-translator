@@ -1,0 +1,1571 @@
+{
+  "sources": {
+    "files": {
+      "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py": {
+        "path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+        "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+        "bytes": 13440,
+        "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+      },
+      "<REPO>/scripts/research/mac-index-runtime/omni_environment.py": {
+        "path": "<REPO>/scripts/research/mac-index-runtime/omni_environment.py",
+        "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_environment.py",
+        "bytes": 4681,
+        "sha256": "fc550f5aebee5e8a4cc7e73dfe41cd25c884613169b057d90e0fc0435fa4ed63"
+      },
+      "<REPO>/scripts/research/mac-index-runtime/omni_download.py": {
+        "path": "<REPO>/scripts/research/mac-index-runtime/omni_download.py",
+        "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_download.py",
+        "bytes": 3960,
+        "sha256": "9f9770bd8558f8216aec78610a2fd42e4bd7524939c9afd8a1f8c183a144acfb"
+      },
+      "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py": {
+        "path": "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py",
+        "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py",
+        "bytes": 4554,
+        "sha256": "90120084b9d21db6a84001a9aa0748bfcef08ce2e37f7fa4f74e1c5e21be6aa4"
+      },
+      "<REPO>/.build/e10-omni-prep/helper-manifest.json": {
+        "path": "<REPO>/.build/e10-omni-prep/helper-manifest.json",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/helper-manifest.json",
+        "bytes": 1094,
+        "sha256": "c3de521d880d92f420547252e6a186e62c495e3eb37a78c0790b47f705aa4d18"
+      },
+      "<REPO>/.build/e10-omni-prep/environment-plan.json": {
+        "path": "<REPO>/.build/e10-omni-prep/environment-plan.json",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/environment-plan.json",
+        "bytes": 204649,
+        "sha256": "443852a14385f31d5be3eee38bd09cda4ae2a25b3cbe29e979358b4ac0a162ab"
+      },
+      "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json": {
+        "path": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+        "bytes": 11009,
+        "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+      },
+      "<REPO>/.build/e10-omni-prep/audio-profile.json": {
+        "path": "<REPO>/.build/e10-omni-prep/audio-profile.json",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/audio-profile.json",
+        "bytes": 2126,
+        "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0"
+      },
+      "<REPO>/.build/e10-omni-prep/audio-download-manifest.json": {
+        "path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+        "bytes": 14235,
+        "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+      },
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+        "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+        "bytes": 2645,
+        "sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52"
+      },
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json",
+        "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json",
+        "bytes": 3019,
+        "sha256": "8222602fde441d4cdfa1ea93bc076f9cb2c9b08f60172ff5880372d7bb57e4fd"
+      },
+      "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py": {
+        "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "bytes": 96454,
+        "sha256": "3e2b6239e4b2c3e512d4f9836a1dba12e975ae652407e84f2d3c2beebf0c9528"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+        "bytes": 130530,
+        "sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"
+      },
+      "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py": {
+        "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+        "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+        "bytes": 40505,
+        "sha256": "2a80bb92259b69439d6d180e7a42f5d49677fab14246f7139797eec1979574da"
+      },
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+        "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+        "bytes": 19579,
+        "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+      },
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json",
+        "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json",
+        "bytes": 3138,
+        "sha256": "76c6d438c7deade8cbc026b45c4f258dbfc8b0202c54c09b5c8c0d17f52db9c8"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA",
+        "bytes": 7079,
+        "sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD",
+        "bytes": 835,
+        "sha256": "83b5c9d8299407d89b50163c31c5df3b6489f099391c5e1cc4d9fe9808bf455c"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA",
+        "bytes": 38915,
+        "sha256": "46c6607ad635c5bb2837bf5469e53e74f4725eae4abcdc479bc5969b5bc8d7c1"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD",
+        "bytes": 1552445,
+        "sha256": "7326d9fb63b5468726062a0199085a8d8e1e4295c7a4da5f376089f08145161b"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA",
+        "bytes": 2028,
+        "sha256": "13cef4f5394eede99fa578d493e22e063e9aa007d90b7145c18c21cb2ea0102a"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD",
+        "bytes": 3488,
+        "sha256": "28943224fe0c429d4ae78210da69e0f3e3ee7edff28afa9ee47750cd052cb6a7"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA",
+        "bytes": 3310,
+        "sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD",
+        "bytes": 580,
+        "sha256": "61d86db5843e537a7a8d095771289016a5bbfe26fdeace2b655dd0c7503f042a"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA",
+        "bytes": 12816,
+        "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD",
+        "bytes": 245586,
+        "sha256": "8ed8d8eb453906cabd6515e8ea57602eec188af5bcfd7d6a7dc9a38ac02ccdcd"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA",
+        "bytes": 6783,
+        "sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD",
+        "bytes": 102458,
+        "sha256": "062a288dc1a4210734ee0c8b5f8d79794cfc46389311f2aa045bf53466d77f05"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA",
+        "bytes": 2871,
+        "sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD",
+        "bytes": 3619,
+        "sha256": "1cdb905163b71bcd3528f9d0f46aafd59670242cdbd0ed1a34de3e96dab0cf3b"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA",
+        "bytes": 10609,
+        "sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD",
+        "bytes": 8457,
+        "sha256": "fc3b8fd4789d4306fad628a241cc02af4014faf23fe82ecd6688997f65a971ab"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA",
+        "bytes": 3544,
+        "sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD",
+        "bytes": 3581,
+        "sha256": "d809e069eb5ed0248f046e18502bd4ccd13a417d8e1112079952ddf4433a213d"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA",
+        "bytes": 2351,
+        "sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD",
+        "bytes": 2695,
+        "sha256": "84f11d38508593fd90513ac1d4198ee36af0217f705dc40129672da654fc9f40"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA",
+        "bytes": 40564,
+        "sha256": "33859377dbf8dd38ee3de73fd97faebf4a63d50576e3cc1a9dfe44df08b0936a"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD",
+        "bytes": 1103,
+        "sha256": "d317ff28a94a3154b369e50302fe83ed5d48327b17e37501d413da5721504022"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+        "bytes": 7254,
+        "sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD",
+        "bytes": 3778,
+        "sha256": "cd5bb15216c5d083bbe39ccc172f58e4114a8fe5b786f4f8f8239e53053ad9c3"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA",
+        "bytes": 57366,
+        "sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD",
+        "bytes": 4543,
+        "sha256": "6bbec951608c75b0348921b2227c8f320be4cf4069d88f59844929a60cc08827"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA",
+        "bytes": 6540,
+        "sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD",
+        "bytes": 18537,
+        "sha256": "ec33a40a10542e4add68a28ad6d50103e54032410dff3f1d6277aba7948b9f43"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA",
+        "bytes": 4806,
+        "sha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD",
+        "bytes": 3063,
+        "sha256": "95f5b02ec24d1187982de368c0f5cafc8006fb2c409d624fc7140a184c6040a8"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA",
+        "bytes": 2474,
+        "sha256": "ef5af1638fbb23676ac3c5777dfcfc2cd9c348fe4172ed5ba3d277655b248090"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD",
+        "bytes": 1301,
+        "sha256": "f2d513bb7e6ba764c2a8ffdbbb04ce7c81c3b1829b94243fbc97151268c0dc68"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA",
+        "bytes": 46395,
+        "sha256": "89ce6362bb7be88558f4be99a98f5d1b4da93d19cd0323e5ee0bac05cf883dfb"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD",
+        "bytes": 2765,
+        "sha256": "1a39accf1887d3a8ec319d916eb12bff41ed62c3a3ca0573a70636b5af2587d3"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA",
+        "bytes": 7207,
+        "sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD",
+        "bytes": 1785,
+        "sha256": "e588817b32bdff7557892b892ef2e8378b84a1ded1f6521fbf7a63a6e21d0493"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA",
+        "bytes": 7389,
+        "sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD",
+        "bytes": 5528,
+        "sha256": "f87d8c54005fc26bbff3946861e1f8876e8af9c5c2024716a4f041022a527f70"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA",
+        "bytes": 8630,
+        "sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD",
+        "bytes": 12686,
+        "sha256": "4d067ead8a648e6c16b46974f315c0e08132b51d1612b6a98ba36dcb4c334e53"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA",
+        "bytes": 2690,
+        "sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4"
+      },
+      "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD",
+        "bytes": 1106,
+        "sha256": "a9aa7b58380512ca68f2703b9160e081b27083f41d2154642687a7f966238a98"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA",
+        "bytes": 16334,
+        "sha256": "bee565776d66f486d224f74024b656a69ed42e2639d80b18811fca4365adc42e"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD",
+        "bytes": 32624,
+        "sha256": "dbdd56d2851fd365bb14b67f2fad5f0ca04d96d944ce08729a161b95c6f9ad00"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA",
+        "bytes": 4882,
+        "sha256": "05975b1239f188bb418539f178ef68a693ea6824f20c30583a02eea94faf650a"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD",
+        "bytes": 706,
+        "sha256": "69745e48bf2916a4faf2b5c45e902d4d61b495adde9bf069fc8828538b73ab12"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA",
+        "bytes": 7052,
+        "sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD",
+        "bytes": 3522,
+        "sha256": "aadb54becaef640846e39df5da11680984bbeda8f72cd5641500a4037d3609ed"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA",
+        "bytes": 21529,
+        "sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD",
+        "bytes": 4762,
+        "sha256": "36bec67b7063830936845ab96e5ea8340673e25414860e865929e465f7d00175"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA",
+        "bytes": 8348,
+        "sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD",
+        "bytes": 1830,
+        "sha256": "8e391456f4e0da0be0a48c231c89bcdf4f4ac33237f03a9b247b3fc2458f1983"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA",
+        "bytes": 4733,
+        "sha256": "043aecb571af7189e8a6c528f5d8e32545f1b2cdfaaf761d51e6d5b67ea3ca81"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD",
+        "bytes": 6796,
+        "sha256": "b0bf832444c3e07a552f27b779db650c6e3a23c1e6a5bf2fd670ab04da6475ba"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA",
+        "bytes": 16394,
+        "sha256": "fc2cbb86c4fd175326b63427e9a3fa13e79364d7333a945414d9c6ac80c0f0e4"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD",
+        "bytes": 4987,
+        "sha256": "9f4875f57b2b77fa122cdcda4b73547b09b8e39a254e7e23494ad8ef6503f9a4"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA",
+        "bytes": 2567,
+        "sha256": "e87bce0bd194de70dfb8e708e0a6b0483009f25611804eaf87bfeb63e6c20501"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD",
+        "bytes": 2533,
+        "sha256": "4a422099194046f68c30cc3d7ef8eea6f91185842623182989406a652fe69272"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA",
+        "bytes": 18445,
+        "sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD",
+        "bytes": 13208,
+        "sha256": "598cbab337b2796964ed07dc0d21bcf8c091e703db1daba4281a6ea37175fd53"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA",
+        "bytes": 2527,
+        "sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD",
+        "bytes": 48122,
+        "sha256": "ac0e51cb873e6ece3e2d2c2a8831015d982ed943bf057912315487b20d59c837"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA",
+        "bytes": 7410,
+        "sha256": "72c36ff516755443b1ecb61e17b2567a990230b49a504b0eb0c42d5f82448a9c"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD",
+        "bytes": 10847,
+        "sha256": "2369ca9acd84072775dfb7f54778d87d9f59b7341d81b317be098aac9ea2439a"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA",
+        "bytes": 1638,
+        "sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD",
+        "bytes": 1152,
+        "sha256": "2652eae77e98c35e6b681d60e4f2a8f401530363156d426928a797f3b985916e"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA",
+        "bytes": 3461,
+        "sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD",
+        "bytes": 1525,
+        "sha256": "86e2e3022824d0909aaf0aeeb5fda27355b5576c3cd689243198cc93c0dbce7f"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA",
+        "bytes": 6516,
+        "sha256": "8c24d70c5d9153d22123353a906042fd7603df2d15c2196290b0f8a962558c46"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD",
+        "bytes": 868,
+        "sha256": "211b5417e98907d372553a4424e9193e0af4fdb53962d902735f907c9895289a"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA",
+        "bytes": 22187,
+        "sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f"
+      },
+      "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD": {
+        "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD",
+        "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD",
+        "bytes": 1877,
+        "sha256": "fc733ead94d016aad9e89ad18d64173725a903eee9a80ba83d81d5dbf59d07ff"
+      }
+    },
+    "links": {
+      "__pycache__": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/__pycache__",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/__pycache__"
+      },
+      "annotated_doc": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc"
+      },
+      "annotated_doc-0.0.5.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info"
+      },
+      "anyio": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio"
+      },
+      "anyio-4.15.1.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info"
+      },
+      "certifi": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi"
+      },
+      "certifi-2026.7.22.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info"
+      },
+      "charset_normalizer": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer"
+      },
+      "charset_normalizer-3.5.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info"
+      },
+      "click": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/click",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/click"
+      },
+      "click-8.5.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info"
+      },
+      "cloudpickle": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle"
+      },
+      "cloudpickle-3.1.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info"
+      },
+      "filelock": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock"
+      },
+      "filelock-4.0.12.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info"
+      },
+      "fsspec": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec"
+      },
+      "fsspec-2026.9.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info"
+      },
+      "functorch": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/functorch",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/functorch"
+      },
+      "h11": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11"
+      },
+      "h11-0.16.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info"
+      },
+      "hf_xet": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet"
+      },
+      "hf_xet-1.7.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info"
+      },
+      "httpcore": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore"
+      },
+      "httpcore-1.0.9.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info"
+      },
+      "httpx": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx"
+      },
+      "httpx-0.28.1.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info"
+      },
+      "huggingface_hub": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub"
+      },
+      "huggingface_hub-1.33.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info"
+      },
+      "idna": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna"
+      },
+      "idna-3.20.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info"
+      },
+      "jinja2": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2"
+      },
+      "jinja2-3.1.6.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info"
+      },
+      "joblib": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib"
+      },
+      "joblib-1.6.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info"
+      },
+      "markdown_it": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it"
+      },
+      "markdown_it_py-4.2.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info"
+      },
+      "markupsafe": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe"
+      },
+      "markupsafe-3.0.4.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info"
+      },
+      "mdurl": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl"
+      },
+      "mdurl-0.1.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info"
+      },
+      "mpmath": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath"
+      },
+      "mpmath-1.3.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info"
+      },
+      "networkx": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx"
+      },
+      "networkx-3.6.1.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info"
+      },
+      "packaging": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging"
+      },
+      "packaging-26.3.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info"
+      },
+      "psutil": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil"
+      },
+      "psutil-7.2.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info"
+      },
+      "pygments": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments"
+      },
+      "pygments-2.21.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info"
+      },
+      "pyyaml-6.0.3.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info"
+      },
+      "regex": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex"
+      },
+      "regex-2026.9.29.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info"
+      },
+      "requests": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests"
+      },
+      "requests-2.34.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info"
+      },
+      "rich": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich"
+      },
+      "rich-15.0.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info"
+      },
+      "shellingham": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham"
+      },
+      "shellingham-1.5.4.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info"
+      },
+      "sympy": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy"
+      },
+      "sympy-1.14.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info"
+      },
+      "tokenizers": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers"
+      },
+      "tokenizers-0.22.2.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info"
+      },
+      "torch": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch"
+      },
+      "torch-2.14.1.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info"
+      },
+      "torchgen": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torchgen",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torchgen"
+      },
+      "tqdm": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm"
+      },
+      "tqdm-4.70.1.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info"
+      },
+      "typer": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer"
+      },
+      "typer-0.27.3.dist-info": {
+        "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info",
+        "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info"
+      },
+      "typing_extensions-4.16.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info"
+      },
+      "typing_extensions.py": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions.py",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions.py"
+      },
+      "urllib3": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3"
+      },
+      "urllib3-2.8.0.dist-info": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info"
+      },
+      "yaml": {
+        "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/yaml",
+        "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/yaml"
+      }
+    },
+    "site_entries": [
+      "PIL",
+      "__pycache__",
+      "_cffi_backend.cpython-311-darwin.so",
+      "_distutils_hack",
+      "_soundfile.py",
+      "_soundfile_data",
+      "accelerate",
+      "accelerate-1.16.0.dist-info",
+      "annotated_doc",
+      "annotated_doc-0.0.5.dist-info",
+      "anyio",
+      "anyio-4.15.1.dist-info",
+      "audioread",
+      "audioread-3.0.1.dist-info",
+      "bin",
+      "certifi",
+      "certifi-2026.7.22.dist-info",
+      "cffi",
+      "cffi-1.17.1.dist-info",
+      "charset_normalizer",
+      "charset_normalizer-3.5.2.dist-info",
+      "click",
+      "click-8.5.0.dist-info",
+      "cloudpickle",
+      "cloudpickle-3.1.2.dist-info",
+      "decorator-5.2.1.dist-info",
+      "decorator.py",
+      "distutils-precedence.pth",
+      "filelock",
+      "filelock-4.0.12.dist-info",
+      "fsspec",
+      "fsspec-2026.9.0.dist-info",
+      "functorch",
+      "h11",
+      "h11-0.16.0.dist-info",
+      "hf_xet",
+      "hf_xet-1.7.0.dist-info",
+      "httpcore",
+      "httpcore-1.0.9.dist-info",
+      "httpx",
+      "httpx-0.28.1.dist-info",
+      "huggingface_hub",
+      "huggingface_hub-1.33.0.dist-info",
+      "idna",
+      "idna-3.20.dist-info",
+      "jinja2",
+      "jinja2-3.1.6.dist-info",
+      "joblib",
+      "joblib-1.6.0.dist-info",
+      "lazy_loader",
+      "lazy_loader-0.4.dist-info",
+      "librosa",
+      "librosa-0.11.0.dist-info",
+      "llvmlite",
+      "llvmlite-0.44.0.dist-info",
+      "markdown_it",
+      "markdown_it_py-4.2.0.dist-info",
+      "markupsafe",
+      "markupsafe-3.0.4.dist-info",
+      "mdurl",
+      "mdurl-0.1.2.dist-info",
+      "mpmath",
+      "mpmath-1.3.0.dist-info",
+      "msgpack",
+      "msgpack-1.1.1.dist-info",
+      "networkx",
+      "networkx-3.6.1.dist-info",
+      "numba",
+      "numba-0.61.2.dist-info",
+      "numpy",
+      "numpy-2.2.6.dist-info",
+      "packaging",
+      "packaging-26.3.dist-info",
+      "pillow-13.0.0.dist-info",
+      "pkg_resources",
+      "platformdirs",
+      "platformdirs-4.4.0.dist-info",
+      "pooch",
+      "pooch-1.8.2.dist-info",
+      "psutil",
+      "psutil-7.2.2.dist-info",
+      "pycparser",
+      "pycparser-2.23.dist-info",
+      "pygments",
+      "pygments-2.21.0.dist-info",
+      "pyyaml-6.0.3.dist-info",
+      "regex",
+      "regex-2026.9.29.dist-info",
+      "requests",
+      "requests-2.34.2.dist-info",
+      "rich",
+      "rich-15.0.0.dist-info",
+      "safetensors",
+      "safetensors-0.7.0.dist-info",
+      "scikit_learn-1.7.2.dist-info",
+      "scipy",
+      "scipy-1.15.3.dist-info",
+      "setuptools",
+      "setuptools-80.9.0.dist-info",
+      "shellingham",
+      "shellingham-1.5.4.dist-info",
+      "sklearn",
+      "soundfile-0.13.1.dist-info",
+      "soundfile.py",
+      "soxr",
+      "soxr-0.5.0.post1.dist-info",
+      "sympy",
+      "sympy-1.14.0.dist-info",
+      "threadpoolctl-3.6.0.dist-info",
+      "threadpoolctl.py",
+      "tokenizers",
+      "tokenizers-0.22.2.dist-info",
+      "torch",
+      "torch-2.14.1.dist-info",
+      "torchgen",
+      "tqdm",
+      "tqdm-4.70.1.dist-info",
+      "transformers",
+      "transformers-5.6.0.dist-info",
+      "typer",
+      "typer-0.27.3.dist-info",
+      "typing_extensions-4.16.0.dist-info",
+      "typing_extensions.py",
+      "urllib3",
+      "urllib3-2.8.0.dist-info",
+      "yaml"
+    ],
+    "python_executable_stat": {
+      "path": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "bytes": 17294560,
+      "device": 16777230,
+      "inode": 2100304,
+      "mtime_ns": 1704067200000000000
+    }
+  },
+  "extra_sources": {
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/run_model.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/run_model.py",
+      "bytes": 37780,
+      "sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/child_origins.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/child_origins.py",
+      "bytes": 3353,
+      "sha256": "acd7f95dd864aab13406c6331f6a5f1a33f812256b7c49ea0c5df0a367d5bd83"
+    },
+    "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py": {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py",
+      "bytes": 180895,
+      "sha256": "a58e414ce37fac93c192a49a766a73ed3cefbe1af0a2b61b76f3c161aab1de47"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/run.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/run.json",
+      "bytes": 4940,
+      "sha256": "0fba689d974f4318ff6029f46f1315ae5fe9254df3cea97cd5a4774379d5b57a"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+      "bytes": 2839,
+      "sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326"
+    },
+    "<REPO>/.build/e10-omni-prep/fresh-texts/prepared-corpus.json": {
+      "path": "<REPO>/.build/e10-omni-prep/fresh-texts/prepared-corpus.json",
+      "bytes": 5130,
+      "sha256": "82f6f64d1cb194106b094a99cd476003419e2792e7f13342d4e11d5479a7bb30"
+    }
+  },
+  "ops": {
+    "run_sha256": "0fba689d974f4318ff6029f46f1315ae5fe9254df3cea97cd5a4774379d5b57a",
+    "report_sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326",
+    "primitive_rows": 3
+  },
+  "model": {
+    "model_root": "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+    "manifest": {
+      "path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "bytes": 14235,
+      "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+    },
+    "input": {
+      "path": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/download-input.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/download-input.json",
+      "bytes": 14235,
+      "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+    },
+    "receipt": {
+      "path": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/download-receipt.json",
+      "bytes": 1724,
+      "sha256": "6b17d65d983ff8912e4b96f3390e56981453cd3ccc7ad1701127ecff47524bc0"
+    },
+    "weight_admission": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-weights-admission-r1.json",
+      "bytes": 3421,
+      "sha256": "c4908acd8a8a6c92abb0b50d27318bb4becb7c3f967244e6a1f031063209d48e"
+    },
+    "files": {
+      "NATIVE_INFERENCE.md": {
+        "stat": {
+          "bytes": 2845,
+          "device": 16777230,
+          "inode": 8504977,
+          "mtime_ns": 1796208452831174584
+        },
+        "expected_sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748",
+        "checked_sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748"
+      },
+      "README.md": {
+        "stat": {
+          "bytes": 3498,
+          "device": 16777230,
+          "inode": 8504978,
+          "mtime_ns": 1796208452831659376
+        },
+        "expected_sha256": "2ad00ffc4cc222bed0c6355e92e39138e7b667a2bc6ee4c471243f3af9be27a3",
+        "checked_sha256": "2ad00ffc4cc222bed0c6355e92e39138e7b667a2bc6ee4c471243f3af9be27a3"
+      },
+      "assets/2B/image_processor/config.json": {
+        "stat": {
+          "bytes": 2910,
+          "device": 16777230,
+          "inode": 8504982,
+          "mtime_ns": 1796208452832359501
+        },
+        "expected_sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71",
+        "checked_sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71"
+      },
+      "assets/2B/image_processor/generation_config.json": {
+        "stat": {
+          "bytes": 100,
+          "device": 16777230,
+          "inode": 8504983,
+          "mtime_ns": 1796208452832897169
+        },
+        "expected_sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f",
+        "checked_sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+      },
+      "assets/2B/image_processor/preprocessor_config.json": {
+        "stat": {
+          "bytes": 390,
+          "device": 16777230,
+          "inode": 8504984,
+          "mtime_ns": 1796208452834142587
+        },
+        "expected_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "checked_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "assets/2B/image_processor/tokenizer_config.json": {
+        "stat": {
+          "bytes": 16712,
+          "device": 16777230,
+          "inode": 8504985,
+          "mtime_ns": 1796208452834697504
+        },
+        "expected_sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+        "checked_sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+      },
+      "assets/2B/native-omni-config.json": {
+        "stat": {
+          "bytes": 13671,
+          "device": 16777230,
+          "inode": 8504986,
+          "mtime_ns": 1796208452835125254
+        },
+        "expected_sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d",
+        "checked_sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d"
+      },
+      "assets/2B/runtime-config.json": {
+        "stat": {
+          "bytes": 338,
+          "device": 16777230,
+          "inode": 8504987,
+          "mtime_ns": 1796208452835447879
+        },
+        "expected_sha256": "a2c5ebc22bc333e89292b546a7d9c5f59f20544d71e4adc3ee8337e898f7215f",
+        "checked_sha256": "a2c5ebc22bc333e89292b546a7d9c5f59f20544d71e4adc3ee8337e898f7215f"
+      },
+      "config.json": {
+        "stat": {
+          "bytes": 13671,
+          "device": 16777230,
+          "inode": 8504988,
+          "mtime_ns": 1796208452835874380
+        },
+        "expected_sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d",
+        "checked_sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d"
+      },
+      "index_omni/__init__.py": {
+        "stat": {
+          "bytes": 73,
+          "device": 16777230,
+          "inode": 8504990,
+          "mtime_ns": 1796208452836220880
+        },
+        "expected_sha256": "62a29fc4cd34e25e447eb1e5b83a51e7cae8f4be9bb40ce6643283d47e885f11",
+        "checked_sha256": "62a29fc4cd34e25e447eb1e5b83a51e7cae8f4be9bb40ce6643283d47e885f11"
+      },
+      "index_omni/audio_encoding_2b35b.py": {
+        "stat": {
+          "bytes": 2232,
+          "device": 16777230,
+          "inode": 8504991,
+          "mtime_ns": 1796208452836503464
+        },
+        "expected_sha256": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e",
+        "checked_sha256": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e"
+      },
+      "index_omni/audio_encoding_9b.py": {
+        "stat": {
+          "bytes": 1775,
+          "device": 16777230,
+          "inode": 8504992,
+          "mtime_ns": 1796208452836999381
+        },
+        "expected_sha256": "8e780b01edf7fa2c2a57540d585630a63ca2470351b829a487782251287cbcac",
+        "checked_sha256": "8e780b01edf7fa2c2a57540d585630a63ca2470351b829a487782251287cbcac"
+      },
+      "index_omni/audio_frontends.py": {
+        "stat": {
+          "bytes": 2062,
+          "device": 16777230,
+          "inode": 8504993,
+          "mtime_ns": 1796208452837285756
+        },
+        "expected_sha256": "697e8609167f2c6abb82ed7a7cba24903a43576d44c604b495d9bdc7f44f8e73",
+        "checked_sha256": "697e8609167f2c6abb82ed7a7cba24903a43576d44c604b495d9bdc7f44f8e73"
+      },
+      "index_omni/audio_generation.py": {
+        "stat": {
+          "bytes": 1743,
+          "device": 16777230,
+          "inode": 8504994,
+          "mtime_ns": 1796208452837568673
+        },
+        "expected_sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2",
+        "checked_sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2"
+      },
+      "index_omni/audio_input_rows.py": {
+        "stat": {
+          "bytes": 2701,
+          "device": 16777230,
+          "inode": 8504995,
+          "mtime_ns": 1796208452837887257
+        },
+        "expected_sha256": "e4eabf2049a22c1f1357a04b8aa8a8417e251295a99f99e2a9efa984016a699b",
+        "checked_sha256": "e4eabf2049a22c1f1357a04b8aa8a8417e251295a99f99e2a9efa984016a699b"
+      },
+      "index_omni/image_view_2b.py": {
+        "stat": {
+          "bytes": 1097,
+          "device": 16777230,
+          "inode": 8504996,
+          "mtime_ns": 1796208452838163590
+        },
+        "expected_sha256": "e98b90937bc2029b8eb4e9d877c86c7ba8a6ae650103171e20a65521855bc624",
+        "checked_sha256": "e98b90937bc2029b8eb4e9d877c86c7ba8a6ae650103171e20a65521855bc624"
+      },
+      "index_omni/image_view_large.py": {
+        "stat": {
+          "bytes": 1160,
+          "device": 16777230,
+          "inode": 8504997,
+          "mtime_ns": 1796208452838427257
+        },
+        "expected_sha256": "af926466024d8c61d5516831bacb5000ad33a0ebf5e19df28918b659be662c0c",
+        "checked_sha256": "af926466024d8c61d5516831bacb5000ad33a0ebf5e19df28918b659be662c0c"
+      },
+      "index_omni/independent3_inference.py": {
+        "stat": {
+          "bytes": 5570,
+          "device": 16777230,
+          "inode": 8504998,
+          "mtime_ns": 1796208452838812966
+        },
+        "expected_sha256": "7faeb277b68150ca64f35408414a82eb5e4f7b11f03471867da7e16b8ee9e1e9",
+        "checked_sha256": "7faeb277b68150ca64f35408414a82eb5e4f7b11f03471867da7e16b8ee9e1e9"
+      },
+      "index_omni/language_serialization.py": {
+        "stat": {
+          "bytes": 1133,
+          "device": 16777230,
+          "inode": 8504999,
+          "mtime_ns": 1796208452839204175
+        },
+        "expected_sha256": "adbad2bbcae59859b33ca4d52b648b31f161045cc7d8e3d4933aa35361bb9811",
+        "checked_sha256": "adbad2bbcae59859b33ca4d52b648b31f161045cc7d8e3d4933aa35361bb9811"
+      },
+      "index_omni/loader.py": {
+        "stat": {
+          "bytes": 19905,
+          "device": 16777230,
+          "inode": 8505000,
+          "mtime_ns": 1796208452839625217
+        },
+        "expected_sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb",
+        "checked_sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+      },
+      "index_omni/processor_prompt_adapter.py": {
+        "stat": {
+          "bytes": 2479,
+          "device": 16777230,
+          "inode": 8505001,
+          "mtime_ns": 1796208452839940134
+        },
+        "expected_sha256": "cdf3ae84ad6df41b6a7af5199346be44b07c7ad01611489850588a5c1a4b14bc",
+        "checked_sha256": "cdf3ae84ad6df41b6a7af5199346be44b07c7ad01611489850588a5c1a4b14bc"
+      },
+      "index_omni/zh_conditional_guard.py": {
+        "stat": {
+          "bytes": 2745,
+          "device": 16777230,
+          "inode": 8505002,
+          "mtime_ns": 1796208452840213176
+        },
+        "expected_sha256": "28afcb571664959631d52c61d48f7066e98c8d20544bd3d44df51265197270eb",
+        "checked_sha256": "28afcb571664959631d52c61d48f7066e98c8d20544bd3d44df51265197270eb"
+      },
+      "inference.py": {
+        "stat": {
+          "bytes": 1843,
+          "device": 16777230,
+          "inode": 8505003,
+          "mtime_ns": 1796208452840492301
+        },
+        "expected_sha256": "4144e5497207601fc515f5b5f05bb8a88bcf252e184ea723f08fd1f39bbe8808",
+        "checked_sha256": "4144e5497207601fc515f5b5f05bb8a88bcf252e184ea723f08fd1f39bbe8808"
+      },
+      "language/config.json": {
+        "stat": {
+          "bytes": 2910,
+          "device": 16777230,
+          "inode": 8505005,
+          "mtime_ns": 1796208452840833052
+        },
+        "expected_sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71",
+        "checked_sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71"
+      },
+      "language/generation_config.json": {
+        "stat": {
+          "bytes": 100,
+          "device": 16777230,
+          "inode": 8505006,
+          "mtime_ns": 1796208452841108385
+        },
+        "expected_sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f",
+        "checked_sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+      },
+      "language/merges.txt": {
+        "stat": {
+          "bytes": 3353259,
+          "device": 16777230,
+          "inode": 8505027,
+          "mtime_ns": 1796208467638341420
+        },
+        "expected_sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "checked_sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+      },
+      "language/model.safetensors": {
+        "stat": {
+          "bytes": 4780810864,
+          "device": 16777230,
+          "inode": 8505029,
+          "mtime_ns": 1796208923631741492
+        },
+        "expected_sha256": "be79b148b97c00990a973eaa536671c002958e642070e4abb3f137e75666c474"
+      },
+      "language/preprocessor_config.json": {
+        "stat": {
+          "bytes": 390,
+          "device": 16777230,
+          "inode": 8505007,
+          "mtime_ns": 1796208452841444969
+        },
+        "expected_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "checked_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "language/tokenizer.json": {
+        "stat": {
+          "bytes": 12807196,
+          "device": 16777230,
+          "inode": 8505216,
+          "mtime_ns": 1796208927898867988
+        },
+        "expected_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+        "checked_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"
+      },
+      "language/tokenizer_config.json": {
+        "stat": {
+          "bytes": 16712,
+          "device": 16777230,
+          "inode": 8505008,
+          "mtime_ns": 1796208452841872094
+        },
+        "expected_sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+        "checked_sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+      },
+      "language/video_preprocessor_config.json": {
+        "stat": {
+          "bytes": 386,
+          "device": 16777230,
+          "inode": 8505009,
+          "mtime_ns": 1796208452842173470
+        },
+        "expected_sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085",
+        "checked_sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085"
+      },
+      "language/vocab.json": {
+        "stat": {
+          "bytes": 6722759,
+          "device": 16777230,
+          "inode": 8505219,
+          "mtime_ns": 1796208929236167677
+        },
+        "expected_sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "checked_sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      },
+      "modules/audio529.safetensors": {
+        "stat": {
+          "bytes": 1312692284,
+          "device": 16777230,
+          "inode": 8505221,
+          "mtime_ns": 1796209056118692892
+        },
+        "expected_sha256": "1241e5e8710579ad79a3a4cef3a627fe4993ed5f4fffe01a99f9fbe0be6e9d05"
+      },
+      "raw-weights-manifest.original.json": {
+        "stat": {
+          "bytes": 2264,
+          "device": 16777230,
+          "inode": 8505010,
+          "mtime_ns": 1796208452842468720
+        },
+        "expected_sha256": "f2839464b528d7385b1b3fa002ae8e15c130096f8b52dc7482f7570b5ff9a512",
+        "checked_sha256": "f2839464b528d7385b1b3fa002ae8e15c130096f8b52dc7482f7570b5ff9a512"
+      },
+      "release.json": {
+        "stat": {
+          "bytes": 452,
+          "device": 16777230,
+          "inode": 8505011,
+          "mtime_ns": 1796208452842742845
+        },
+        "expected_sha256": "874d61cc156798d51ae4c2a906c51d3910cc178e353850c701b8e647bd02ce39",
+        "checked_sha256": "874d61cc156798d51ae4c2a906c51d3910cc178e353850c701b8e647bd02ce39"
+      },
+      "requirements.txt": {
+        "stat": {
+          "bytes": 79,
+          "device": 16777230,
+          "inode": 8505013,
+          "mtime_ns": 1796208452843169846
+        },
+        "expected_sha256": "6c2f43f6ea171931e999c9e2dfa6c75c807745192d7f86c312df5bf9e6181990",
+        "checked_sha256": "6c2f43f6ea171931e999c9e2dfa6c75c807745192d7f86c312df5bf9e6181990"
+      },
+      "weights-manifest.json": {
+        "stat": {
+          "bytes": 6370,
+          "device": 16777230,
+          "inode": 8505014,
+          "mtime_ns": 1796208452843585096
+        },
+        "expected_sha256": "b701a22b1879933a876cca4500217ca76ae547a3df62bcaa6bb4b7206471d141",
+        "checked_sha256": "b701a22b1879933a876cca4500217ca76ae547a3df62bcaa6bb4b7206471d141"
+      }
+    },
+    "audio_header": {
+      "header_sha256": "0823c2e622fd3434a9eee0ea1c63bd141a01b1a2f7c2f05e6d50793559673333",
+      "header_bytes": 60720,
+      "weight_sha_validation": "Pinned immutable loader verify_files=True; no outer full-weight rehash",
+      "audio_dtype": "torch.bfloat16",
+      "connector_dtype": "torch.bfloat16"
+    },
+    "embedding_width": 2048,
+    "full_weight_verification": "Source-enforced in immutable loader before model load, inside child deadline"
+  },
+  "fixtures": {
+    "source": {
+      "path": "<REPO>/.build/e10-omni-prep/fresh-texts/prepared-corpus.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/fresh-texts/prepared-corpus.json",
+      "bytes": 5130,
+      "sha256": "82f6f64d1cb194106b094a99cd476003419e2792e7f13342d4e11d5479a7bb30"
+    },
+    "fixture": {
+      "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+      "bytes": 13272,
+      "sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2"
+    },
+    "files": {
+      "omni-fresh-en-01.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-01.txt",
+        "bytes": 61,
+        "sha256": "909e56ddacd4a92b13f5778d89b411f5fa439105d19bf157e74651e065675e82"
+      },
+      "omni-fresh-en-01.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-01.wav",
+        "bytes": 112966,
+        "sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585"
+      },
+      "omni-fresh-en-02.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-02.txt",
+        "bytes": 57,
+        "sha256": "0989fa1c701d88d6c1d34613fdb20cece0ddfa000aab41edfd1c1b4b08c7a9a7"
+      },
+      "omni-fresh-en-02.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-02.wav",
+        "bytes": 117518,
+        "sha256": "9fe297462235b4f677948ef0cf743afc8322b66c182da783b803f4a2c550efb5"
+      },
+      "omni-fresh-en-03.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-03.txt",
+        "bytes": 68,
+        "sha256": "cd8792f6207cf71e3dfc1a0dbbbba04f070aa70c10bc7d5d44a86886fdbfd013"
+      },
+      "omni-fresh-en-03.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-03.wav",
+        "bytes": 142434,
+        "sha256": "3e92ee92d3b6411b9ecec3d532c4f3196a2dddfeecddfc3c7c1ebe8d1c486248"
+      },
+      "omni-fresh-en-04.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-04.txt",
+        "bytes": 75,
+        "sha256": "626e04e8e140e3a43ec3b81eb1bd2afa8d6409b4924f4985e7e07cb484be448a"
+      },
+      "omni-fresh-en-04.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-en-04.wav",
+        "bytes": 147440,
+        "sha256": "d0389086310fa562e78f12ff6a2927b70efa45e938f137cec37a61331eef403f"
+      },
+      "omni-fresh-zh-01.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-01.txt",
+        "bytes": 43,
+        "sha256": "d47df7a8763283629e5a3e816da045af988a228cbd48f04f7bb208f5c9ba94de"
+      },
+      "omni-fresh-zh-01.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-01.wav",
+        "bytes": 109594,
+        "sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d"
+      },
+      "omni-fresh-zh-02.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-02.txt",
+        "bytes": 46,
+        "sha256": "00fae7364d651ff3050813ae0ed00d39a580d32fb313b064c728db00c8d8c11d"
+      },
+      "omni-fresh-zh-02.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-02.wav",
+        "bytes": 115180,
+        "sha256": "c7f324c5729628094c23c2ec0033fa346bce28dceda9b33912ee45ec18dbf49c"
+      },
+      "omni-fresh-zh-03.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-03.txt",
+        "bytes": 64,
+        "sha256": "fdaf9ed0a1f70351766d1c120603e286126d105b14d9d5df949d84d19ca9b15e"
+      },
+      "omni-fresh-zh-03.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-03.wav",
+        "bytes": 159514,
+        "sha256": "96a5e031e7f79a3b31fd7965ad566a785b76883c4a11c26f5002bd84ebe2325f"
+      },
+      "omni-fresh-zh-04.txt": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-04.txt",
+        "bytes": 64,
+        "sha256": "0e7ada004ca714b4a28a4029e9008aacd3dd1da296a383d589db9731966d55ea"
+      },
+      "omni-fresh-zh-04.wav": {
+        "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/omni-fresh-zh-04.wav",
+        "bytes": 165502,
+        "sha256": "af43566766c40338cc5f0508f6ead3d5a87849e3eca61b543819e94b8e93a539"
+      }
+    },
+    "audio": {
+      "omni-fresh-en-01": {
+        "duration_seconds": 3.4021875,
+        "absolute_peak": 0.729278564453125,
+        "window_class": "short<=8s",
+        "wav_sha256": "0a3e3f5fb1b83fe2a3b3c569187caaa8da60cf50738cd9251c052447405d2585"
+      },
+      "omni-fresh-en-02": {
+        "duration_seconds": 3.5444375,
+        "absolute_peak": 0.754058837890625,
+        "window_class": "short<=8s",
+        "wav_sha256": "9fe297462235b4f677948ef0cf743afc8322b66c182da783b803f4a2c550efb5"
+      },
+      "omni-fresh-en-03": {
+        "duration_seconds": 4.3230625,
+        "absolute_peak": 0.79095458984375,
+        "window_class": "short<=8s",
+        "wav_sha256": "3e92ee92d3b6411b9ecec3d532c4f3196a2dddfeecddfc3c7c1ebe8d1c486248"
+      },
+      "omni-fresh-en-04": {
+        "duration_seconds": 4.4795,
+        "absolute_peak": 0.822357177734375,
+        "window_class": "short<=8s",
+        "wav_sha256": "d0389086310fa562e78f12ff6a2927b70efa45e938f137cec37a61331eef403f"
+      },
+      "omni-fresh-zh-01": {
+        "duration_seconds": 3.2968125,
+        "absolute_peak": 0.703704833984375,
+        "window_class": "short<=8s",
+        "wav_sha256": "a0f69bcdb7e674f6d42ed9a966b2c50c63469ce7935d879d730a76578e9ed89d"
+      },
+      "omni-fresh-zh-02": {
+        "duration_seconds": 3.471375,
+        "absolute_peak": 0.747161865234375,
+        "window_class": "short<=8s",
+        "wav_sha256": "c7f324c5729628094c23c2ec0033fa346bce28dceda9b33912ee45ec18dbf49c"
+      },
+      "omni-fresh-zh-03": {
+        "duration_seconds": 4.8568125,
+        "absolute_peak": 0.693695068359375,
+        "window_class": "short<=8s",
+        "wav_sha256": "96a5e031e7f79a3b31fd7965ad566a785b76883c4a11c26f5002bd84ebe2325f"
+      },
+      "omni-fresh-zh-04": {
+        "duration_seconds": 5.0439375,
+        "absolute_peak": 0.61871337890625,
+        "window_class": "short<=8s",
+        "wav_sha256": "af43566766c40338cc5f0508f6ead3d5a87849e3eca61b543819e94b8e93a539"
+      }
+    }
+  },
+  "input_identity": {
+    "model_root": "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+    "download_receipt_sha256": "6b17d65d983ff8912e4b96f3390e56981453cd3ccc7ad1701127ecff47524bc0",
+    "download_input_sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+    "fixture_sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2",
+    "corpus_sha256": "82f6f64d1cb194106b094a99cd476003419e2792e7f13342d4e11d5479a7bb30",
+    "profile_sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0",
+    "environment_sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+    "helper_sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+    "runner_sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e",
+    "child_sha256": "acd7f95dd864aab13406c6331f6a5f1a33f812256b7c49ea0c5df0a367d5bd83"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "config_sha256": "56792475727072872a80c8302a9a8ac5bb4d408a2ec5baab6ca23a5c17cad319",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796185831.666108,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e06-loading-pilot-01-baseline",
+      "variant": "ct2-4.6.0-cpu-int8-directions-residency1",
+      "started": 1796185831.666286,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-01-baseline.jsonl",
+      "pid": 4139,
+      "exit_code": 0,
+      "measured_results": 12,
+      "skipped_results": 0,
+      "jsonl_sha256": "89e949c9809bb04444d71ad310796765f1127236e567bebcbe06fadc2b42ff93",
+      "finished": 1796185835.430018,
+      "elapsed_seconds": 3.7637319564819336
+    }
+  ],
+  "finished": 1796185835.430443
+}

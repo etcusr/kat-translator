@@ -1,0 +1,89 @@
+{
+  "schema": "kat.e11.execution-review-freeze.v1",
+  "host_id": "m1-max",
+  "status": "SOURCE_AND_METADATA_PREPARATION_ONLY",
+  "created": "2026-12-02T02:38:30.279012-08:00",
+  "files": {
+    "CHECKLIST.ru.md": {
+      "bytes": 21047,
+      "sha256": "c42238dcd44c7b9a91d2cedd5e3b0792fbbe6647c14d4f4c77e7f88566612c1f"
+    },
+    "macmlx-adoption/MacMLXIntegrationTests.before.swift": {
+      "bytes": 89429,
+      "sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe"
+    },
+    "macmlx-adoption/MacMLXIntegrationTests.proposed.swift": {
+      "bytes": 96121,
+      "sha256": "510b193cae75fd942988e09b5ed06eb6f756e788e00bb68d034cb545afefb914"
+    },
+    "macmlx-adoption/adoption.diff": {
+      "bytes": 17585,
+      "sha256": "40be5b7722f35b53524e8727afe3117ab2893dc48a7e0409a7d6c80e0af4b432"
+    },
+    "macmlx-adoption/proposal.json": {
+      "bytes": 2909,
+      "sha256": "c8b5acf61b7418d0f78e5e0559beaaf3e73d42c10fcbca7981336a9535d0d3a6"
+    },
+    "observations.json": {
+      "bytes": 8914,
+      "sha256": "22dece41a302c826605bd899ecac6d15f480e1681e1714ab457ee3bfd5ecda7d"
+    },
+    "omni-ops-source-review.json": {
+      "bytes": 1604,
+      "sha256": "d4d1c082679e6ade1d04e1022e52d822a78a3d88002650195f28531a4aa510cb"
+    },
+    "source-checks.json": {
+      "bytes": 1544,
+      "sha256": "54fb2c971cc88b4758208a6ee8c38e97634bccccb2a95a6b8182bd990d988f5d"
+    },
+    "supervise_proposal.py": {
+      "bytes": 13428,
+      "sha256": "fd899163eaf2ae72a257f1050d09422196e44791a7865a4f908afd6a2910ca24"
+    }
+  },
+  "referenced_inputs": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_compare_app.py",
+      "bytes": 16603,
+      "sha256": "42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "bytes": 34315,
+      "sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_app_host.py",
+      "bytes": 36290,
+      "sha256": "dea15b5ba79144ef3c1e94260d910f4e2f93c06c2d5b1a1c0a7c4dc3447ef196"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/source-manifest-r2.json",
+      "bytes": 7725,
+      "sha256": "ed12518b8aa820b962f8c378f64f443e4318c50ddf0e5a050c60b176a5dcd07c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/review.json",
+      "bytes": 6671,
+      "sha256": "6bfccbd3e1cc52017adfcda05d446f4c4c079a1dcd02b943fb5e3b9d973552d8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-independent-review/freeze-manifest.json",
+      "bytes": 761,
+      "sha256": "5e22d4eb852d41d3cbcd57373bccae54ab86f5aa40cd21f9b9107ace8a69e69d"
+    }
+  ],
+  "executed_acceptance": false,
+  "old_sources_hosts_receipts_modified": false,
+  "independent_review": "pending separate receipt"
+}

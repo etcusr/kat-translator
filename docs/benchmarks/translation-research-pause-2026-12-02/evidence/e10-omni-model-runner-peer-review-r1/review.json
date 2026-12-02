@@ -1,0 +1,130 @@
+{
+  "schema": "kat.omni.model-runner-peer-review.v1",
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_ACTUAL_PHASE_EXECUTION",
+  "host_id": "m1-max",
+  "reviewer": "e10_e11_prepare",
+  "created_utc": "2026-12-02T11:34:15.192704+00:00",
+  "scope": "Narrow source review of frozen exact minimal8/functional32 wrapper, child origins, immutable smoke and native loader/connector contracts",
+  "source_manifest_sha256": "d41e4d93e0a497b94e2076f687f48726a8737504bab798b90902b8a34efafd3c",
+  "reviewed_pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/source-manifest-r1.json",
+      "bytes": 2268,
+      "sha256": "d41e4d93e0a497b94e2076f687f48726a8737504bab798b90902b8a34efafd3c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/run_model.py",
+      "bytes": 37780,
+      "sha256": "3c20af14c1c7ee171bb7247101e3cbca9e088b0f7ac58b873b0e744804fcbd8a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py",
+      "bytes": 3110,
+      "sha256": "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/source-checks-r1.json",
+      "bytes": 2734,
+      "sha256": "08cd6f5ba7533a64f636bef72c1694f0d78ec6804b6dbd5c1ac2303a7c016721"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/admission.minimal8.template.json",
+      "bytes": 5056,
+      "sha256": "706beefef3bb6cd9eaeacab3c5f598abcf6e6a903f18a6216cd70cd776524e44"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/admission.functional32.template.json",
+      "bytes": 5770,
+      "sha256": "2a7bc49dfe5105da2adb0a736d009e3926f45a5a9471f69723e858f0d1294ed5"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/minimal-review.template.json",
+      "bytes": 1133,
+      "sha256": "4b27fbd4551aac9500498f2f2d502a020ee774d2cbc467a349c31ccd1e5a5794"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/README.ru.md",
+      "bytes": 11588,
+      "sha256": "9ca731c61f07e4af1ffcf99ff77f499aac3cea2072e9a434e51c11a119968390"
+    },
+    {
+      "path": ".build/e10-omni-prep/audio-download-manifest.json",
+      "bytes": 14235,
+      "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+    },
+    {
+      "path": ".build/e10-omni-prep/official-2b/index_omni/loader.py",
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    },
+    {
+      "path": ".build/e10-omni-prep/official-2b/index_omni/audio_encoding_2b35b.py",
+      "bytes": 2232,
+      "sha256": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+      "bytes": 19579,
+      "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "bytes": 13440,
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "id": "O01",
+      "result": "supported_by_source",
+      "detail": "Exact6 permission set, local research/no redistribution scope, root source pins, fresh timezone admission and compute reservation; templates cannot execute without filled pins/date."
+    },
+    {
+      "id": "O02",
+      "result": "supported_by_source",
+      "detail": "Exact37 download path/size/source pins and receipt/admission/ops binding; no extra model files except declared progress receipt. Loader verifies full language/audio529 SHA under verify_files=True inside bounded child; outer weight checks limited to stat/header."
+    },
+    {
+      "id": "O03",
+      "result": "supported_by_source",
+      "detail": "All8 original fixture IDs/source/voice/text/WAV SHA/PCM headers checked. minimal8 selects first EN/ZH exactly; functional32 uses all8. Actual tuple order 2 repeats x fixtures x ASR/translation is exhaustive and duplicate-free."
+    },
+    {
+      "id": "O04",
+      "result": "supported_by_source",
+      "detail": "Positive complete text, all token IDs, exact kwargs, terminal EOS, non-limit flags, actual embedding shape/device/dtype and durations/memory rows required; all repeat differences retained without seed/repeat selection."
+    },
+    {
+      "id": "O05",
+      "result": "supported_by_source",
+      "detail": "Native loader assign=True preserves checkpoint audio/connector dtype; device-only moves and direct connector outputs match observed dtype guard. Language BF16 placement and attention observations remain separately reported."
+    },
+    {
+      "id": "O06",
+      "result": "supported_by_source",
+      "detail": "Child captures actual module files in finally; outer pins PID/helper argv/executable/no-site flags and required file roots. Missing required modules or wrong sys.path/origin fail; synthetic non-file module attributes are explicitly separate."
+    },
+    {
+      "id": "O07",
+      "result": "supported_by_source",
+      "detail": "Only owned new process group is terminated on child900/2700s deadline plus <=10s grace. Errors and partial outputs preserved; before/after source/model metadata/fixtures/admission guard remains. Pre/post verification is outside child deadline."
+    },
+    {
+      "id": "O08",
+      "result": "supported_by_source",
+      "detail": "functional32 revalidates exact prior actual8 run/report/origins/current input identity and separately pinned semantic decision covering all8 tuples; no automatic continuation."
+    }
+  ],
+  "limits": [
+    "No helper/module import or execution, build, inference, WAV read, safetensors read or runtime/model hash performed by reviewer.",
+    "AST/source checks are not typecheck/runtime or model compatibility PASS.",
+    "Synthetic closed audio files only; no live microphone, audible playback, TTS, streaming, app or physical iPhone claim.",
+    "8 or32 calls are2 or8 unique audio inputs; checkpoint placement observations cover first tower parameter and connector output, not every parameter.",
+    "Technical pass requires separate semantic review. Functional timing and sampled model memory do not establish speed gain, continuous peak or whole-app budget.",
+    "Actual current fixture durations/long-window coverage are determined by root execution evidence; this review does not assert >8s coverage."
+  ],
+  "files_changed_by_reviewer": "Only this new peer-review directory",
+  "helpers_imported_or_executed": false,
+  "models_or_audio_opened": false
+}

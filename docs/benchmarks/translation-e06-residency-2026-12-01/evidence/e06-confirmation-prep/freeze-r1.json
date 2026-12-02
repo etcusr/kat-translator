@@ -1,0 +1,257 @@
+{
+  "bundle_id": "app.kattranslator.mlxacceptance.e0120261202.r3",
+  "host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1",
+  "native_container_metadata": {
+    "bytes": 1559,
+    "path": "<REPO>/Dependencies/build/opus/OpusRuntime.xcframework/Info.plist",
+    "sha256": "9277d18ed118d140b29f3109938c2ef88355bdb4c4af2c3bc7b6888b5d707201"
+  },
+  "native_files": {
+    "macos-arm64/OpusRuntime.framework/OpusRuntime": {
+      "bytes": 3520456,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "sha256": "0006f37353fe34225cc2e0142f639624c19834be053123cdb5abc7f5e5f34233"
+    },
+    "macos-arm64/OpusRuntime.framework/Versions/A/Headers/OpusRuntime.h": {
+      "bytes": 2318,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/Versions/A/Headers/OpusRuntime.h",
+      "sha256": "5f409b40c3a577c9df0d3dc8bb9dc42de0c724d17c0cdcdbebfc2df2cdb72f9f"
+    },
+    "macos-arm64/OpusRuntime.framework/Versions/A/OpusRuntime": {
+      "bytes": 3520456,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "sha256": "0006f37353fe34225cc2e0142f639624c19834be053123cdb5abc7f5e5f34233"
+    },
+    "macos-arm64/OpusRuntime.framework/Versions/A/Resources/Info.plist": {
+      "bytes": 815,
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework/Versions/A/Resources/Info.plist",
+      "sha256": "361a94bed2b8a4fade326a3d765d2416d95c48781a58ef06416982b38363b02e"
+    }
+  },
+  "native_framework": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework",
+  "native_kind": "framework",
+  "native_sections": {
+    "cpu": 16777228,
+    "sections": {
+      "__DATA,__data": {
+        "bytes": 1287,
+        "sha256": "7a1809e491a96b0ee088d2514a1b8531cdc8cd2aef4dc5793c3cdf2320952904"
+      },
+      "__DATA,__thread_data": {
+        "bytes": 128,
+        "sha256": "58ab974e331c917e8736911da9124a133f38856dcadaa0f6256287709d813601"
+      },
+      "__DATA,__thread_vars": {
+        "bytes": 384,
+        "sha256": "45bb8ace1f3f6389874aea01fb29d92e6db8bf85d9ad9d3c20b5c2d37326d800"
+      },
+      "__DATA_CONST,__const": {
+        "bytes": 64160,
+        "sha256": "c58acdf60a35b219eea881b8f106ee825e9b050892311c98fe654907526cd087"
+      },
+      "__DATA_CONST,__got": {
+        "bytes": 2176,
+        "sha256": "9c678f5ca26576884c075489fa2d974b9d822b903a5bf9afaf15531535e8e514"
+      },
+      "__TEXT,__const": {
+        "bytes": 152144,
+        "sha256": "5bb70c862d7ce36a98e5b616fba623b7d1ef7907a6be3449b9c0e59fba1f2d31"
+      },
+      "__TEXT,__cstring": {
+        "bytes": 33408,
+        "sha256": "5ff372aef609c4a8bbd2da1e6d6e2951bbc904bf444b6b2e709f98818e0af1b7"
+      },
+      "__TEXT,__eh_frame": {
+        "bytes": 1048,
+        "sha256": "750d5edf006180ff8b6753d0222edbf1e09094c6491de4647431536909744f07"
+      },
+      "__TEXT,__gcc_except_tab": {
+        "bytes": 99432,
+        "sha256": "f5bdace5b84d9202b6bec1459a265d49173aa69b8ad9ca179a0ca1762ca1ae8b"
+      },
+      "__TEXT,__init_offsets": {
+        "bytes": 28,
+        "sha256": "c28748b1ffe81ad721056d354498326807f217af6bb02d30ca1eabaef1f6f158"
+      },
+      "__TEXT,__stubs": {
+        "bytes": 2616,
+        "sha256": "36838dc5b19c0a5adf6b6d56cfc3ab89f6f820d0138b59fda6b266402e69c427"
+      },
+      "__TEXT,__text": {
+        "bytes": 1684508,
+        "sha256": "80a0414986e5af42647cc53b59ee109fd53e94e8b9c1f0df17b191ea70f6515a"
+      },
+      "__TEXT,__unwind_info": {
+        "bytes": 30264,
+        "sha256": "b93b43c34f403caaa63425b2c459c597230815f5eb2c09dbdd2967d1724c5694"
+      }
+    },
+    "subcpu": 0
+  },
+  "old_resource_receipt": {
+    "bytes": 2240,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/resource-freeze.json",
+    "sha256": "08fd687c8ea41ce8bd90298ad939f960549369e69523cf20120fb7559ad73aa9"
+  },
+  "overlays": {
+    "apps/macos/OpusGPUTranslationBackend.swift": {
+      "bytes": 16171,
+      "path": "<REPO>/apps/macos/OpusGPUTranslationBackend.swift",
+      "sha256": "710bac30c3b3bd6a67cc51498b4dc1cbf7f763635b2b519e1fb1a61b623568cc"
+    },
+    "apps/macos/tests/runtime/MacIntegrationTests.swift": {
+      "bytes": 50545,
+      "path": "<REPO>/apps/macos/tests/runtime/MacIntegrationTests.swift",
+      "sha256": "ac39259c1c95a69efc120e8fadbf6c426a748190b619b46812ec7decc09c7de4"
+    },
+    "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift": {
+      "bytes": 34166,
+      "path": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+    },
+    "apps/macos/tests/runtime/OpusRoutingTests.swift": {
+      "bytes": 18605,
+      "path": "<REPO>/apps/macos/tests/runtime/OpusRoutingTests.swift",
+      "sha256": "0b861f07e89db003917b3283cf634675bc722a228d5d7b435b914e9bff36eaff"
+    },
+    "shared/apple/Translation/OpusTranslationBackend.swift": {
+      "bytes": 28837,
+      "path": "<REPO>/shared/apple/Translation/OpusTranslationBackend.swift",
+      "sha256": "047d806f0c26964f94a4e59ffa1a3f58d6be3dd84d6ee2f744d2f0f3881149a0"
+    },
+    "shared/apple/Translation/RoutedTranslationBackend.swift": {
+      "bytes": 5530,
+      "path": "<REPO>/shared/apple/Translation/RoutedTranslationBackend.swift",
+      "sha256": "34a80f4336c6befa04c367f34b9c2144b28ec696c5bd9e656e84e8fa5dcaedff"
+    },
+    "shared/native/OpusGPU/opus_gpu.py": {
+      "bytes": 9480,
+      "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    "shared/native/OpusRuntime/OpusRuntime.cpp": {
+      "bytes": 13209,
+      "path": "<REPO>/shared/native/OpusRuntime/OpusRuntime.cpp",
+      "sha256": "821b7ca34fc5b187eac8d5816475557dd60b69f79e4950fa841643afbcf92422"
+    },
+    "shared/native/OpusRuntime/OpusRuntime.h": {
+      "bytes": 2318,
+      "path": "<REPO>/shared/native/OpusRuntime/OpusRuntime.h",
+      "sha256": "5f409b40c3a577c9df0d3dc8bb9dc42de0c724d17c0cdcdbebfc2df2cdb72f9f"
+    },
+    "shared/native/OpusRuntime/exports.txt": {
+      "bytes": 258,
+      "path": "<REPO>/shared/native/OpusRuntime/exports.txt",
+      "sha256": "7305ed08ae577c4b4b09a0199a789efe21cd1560ef96a835ba8d4a33bcb8531c"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift": {
+      "bytes": 65932,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift",
+      "sha256": "cf227fd1de57708cb4e5c7222a8ffca5d77bbca9fb525ca5a462faf3911ca5ee"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift": {
+      "bytes": 13737,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift",
+      "sha256": "28757c3ad24951c93857db64d944a003cc38c4b9f2fcd1d26fd8a8ec81c8a9c5"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/OpusTextSegments.swift": {
+      "bytes": 7109,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/OpusTextSegments.swift",
+      "sha256": "cdc4460697c8407ed908cd1a88479df63d178f7fb67e9e07bd2f0ec362a44661"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/RetainedTranslationBackend.swift": {
+      "bytes": 7495,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/RetainedTranslationBackend.swift",
+      "sha256": "f98278545e8be6fa33ed858ce9dcf677865d8fdd686f56eb2e1c0ea212144cc0"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift": {
+      "bytes": 8810,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift",
+      "sha256": "e75df08451ebfd26464b092bc61488eb7ac9e008cb0776b2e2254e05591ac062"
+    },
+    "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift": {
+      "bytes": 1587,
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "sha256": "7a47b13f18fcc90075ec8133efb497b3bfb3a283105bdf33a3ec48b882572a66"
+    },
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift": {
+      "bytes": 141295,
+      "path": "<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift",
+      "sha256": "e86ff5242e53698b712aaa37860ac75249a295f0b98e0fd0710748b199e70526"
+    },
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/ImageTranslationTests.swift": {
+      "bytes": 19556,
+      "path": "<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ImageTranslationTests.swift",
+      "sha256": "ff55a0b4515041443991575e3fa26f4390322bf20a5c4616e3c04eb7fc907b7f"
+    },
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/OpusModelTests.swift": {
+      "bytes": 5054,
+      "path": "<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/OpusModelTests.swift",
+      "sha256": "cc298a3ff53fe1bc1e208713bd37e4334ec4d197a80a5557575adf1e401361e8"
+    },
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/RetainedTranslationTests.swift": {
+      "bytes": 6134,
+      "path": "<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/RetainedTranslationTests.swift",
+      "sha256": "0a2efb1f562a7aa5ff47b5696ea1d9b2b2c65e26550b3f800f463a3d8af78689"
+    },
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/TranslationProgressTests.swift": {
+      "bytes": 2362,
+      "path": "<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/TranslationProgressTests.swift",
+      "sha256": "4e8898e64d134a41d9e068d7539d1113bcc4d1b7015c90b545955d87e3fb6a87"
+    }
+  },
+  "parent_receipt": {
+    "bytes": 378719,
+    "path": "<REPO>/.build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/acceptance.json",
+    "sha256": "eb119154b300ae6351a6066f894fb0f146f2bd54d083d044d45f4d6c41c91b8e"
+  },
+  "schema": "kat.e05.app-host-freeze.v1",
+  "settings": {
+    ".build/acceptance-host.entitlements": {
+      "bytes": 436,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/.build/acceptance-host.entitlements",
+      "sha256": "86c7a335ba9c5fdc89cfea50a996a75338628a95b6fecfe6eb738ee7f206ffb1"
+    },
+    ".build/macos-signing.xcconfig": {
+      "bytes": 99,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/.build/macos-signing.xcconfig",
+      "sha256": "23644316904e80948082e080760dac958ba7588ff84bff1cf09e3d09af016df9"
+    },
+    "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": {
+      "bytes": 115481,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "sha256": "9b4bd1af0e517fc6dbb28928e72292c97008b12c08c487512fee1aa248a818f0"
+    },
+    "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": {
+      "bytes": 4771,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "sha256": "601217a8ec139b103bc17c323c71862490d12e433b206b9966ffec216940aa03"
+    }
+  },
+  "signed_parent_entitlements": {
+    "bytes": 803,
+    "path": "<REPO>/.build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/signed-fixture-entitlements.plist",
+    "sha256": "49da580df01781202197b2a3315aa84ca823dd80f5a800c5fd2265b28acb8acf"
+  },
+  "source_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/source",
+  "status": "frozen_not_copied_not_built",
+  "template": {
+    "bytes": 7131,
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/template.json",
+    "sha256": "15fd8d83c3b8ad8cf73b8914e46205b74edb48b1dced425e13d22d87d309f1e5"
+  },
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery",
+    "MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionLRURetainsPreparedOutputsAndNeverCreatesThirdContext",
+    "MacRuntimeTests/OpusRoutingTests/testFailedPreparationDoesNotBecomeAHitOrDestroyUnrelatedWarmDirection",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionIdentityChangesCannotReuseStalePreparedWeights",
+    "MacRuntimeTests/OpusRoutingTests/testPressureKeepsActiveOutputAndTrimsSpareThenIdleContextWithoutCancellation",
+    "MacRuntimeTests/OpusRoutingTests/testCoalescedWarningThenNormalStillTrimsIdleCache",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionOwnerDefaultsAndPressureSubscriptionReleaseWithoutWeights",
+    "MacRuntimeTests/OpusRoutingTests/testCatalogDirectionLeaseForwardsReadyAndUnloadsOnModelSwitch",
+    "MacRuntimeTests/OpusRoutingTests/testPendingCancellationRejectsOutputAndAllowsTheNextSubmission"
+  ]
+}

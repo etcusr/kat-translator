@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "created_unix": 1796194642.701588,
+  "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+  "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+  "source_url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B-GGUF/resolve/f42e8581c94e4d1b2259d6171fa199a7fae56edd/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+  "license": "Apache-2.0",
+  "license_sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+  "base_repository": "tencent/Hy-MT3-30B-A3B",
+  "base_revision": "e49cfa2853de9219845c81d3e96cb1010cacf133",
+  "chat_template_sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f",
+  "artifacts": [
+    {
+      "path": "model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 19502694048,
+      "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+    }
+  ],
+  "full_sha_verified": true,
+  "entry_gate": {
+    "schema": "kat.hy30.admission.v1",
+    "eligible": true,
+    "host_id": "m1-max",
+    "created": "2026-12-01T22:25:24.103822-08:00",
+    "reason": "E03 is completed: accepted Index9B Bn still has material nucleobases/nucleosides and participant-role errors on the frozen ordinary inputs, while Hy7B retains three material errors and is not accepted. The agreed E10 plan permits investigation of a separate Mac quality profile; M1 Max64GiB can screen the official19.5GB Q4 artifact. This authorizes isolated preparation and evaluation, not automatic default or catalogue integration.",
+    "scope": "isolated_research_separate_mac_quality_profile",
+    "evidence": {
+      "e03_report": "docs/benchmarks/translation-e03-hymt3-2026-12-01/README.ru.md",
+      "e03_report_sha256": "0a7cd5a1a71e89e9402d81c4d509da1bbcb2d77a622b7a080c9747cb0ccb530b",
+      "e03_commit": "c2eef2698df254e0d87f700e09c1d61c8141b245"
+    },
+    "model": {
+      "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+      "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+      "file": "Hy-MT3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 19502694048,
+      "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "source": ".build/translation-continuation-2026-12-01/e10-prep/hy30-LICENSE.txt",
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    "schedule_note": "Preparation only in an idle M1 window while E08 prototype is developed. No download/build may overlap measurements. E10 inference follows E08/E09 decisions.",
+    "constraints": [
+      "No production catalogue/Auto changes by admission",
+      "No other Mac inference/build/download",
+      "Greedy/native versus HF stopping versus sampling are separate factors",
+      "Fresh paired Bn controls required",
+      "Finalist requires working/heldout confirmation and target-app acceptance"
+    ]
+  },
+  "scope": "Research only; no product catalogue change"
+}

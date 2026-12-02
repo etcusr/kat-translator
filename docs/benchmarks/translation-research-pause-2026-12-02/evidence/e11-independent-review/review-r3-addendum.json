@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "narrow_r3_source_correction_reviewed_build_pending",
+  "supersedes_for_source_use": "review-r2.json",
+  "manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r3.json",
+    "sha256": "b6f6958e430ff3b05f0b4c398915973f718f225cdcd1b00479e6f6c39de2b2cb"
+  },
+  "patch": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/revisions/r2-before-async-autoclosure-fix/patch-to-r3.diff",
+    "sha256": "830694891efc8f18544ac3510d3893e3ee12331786f85ab755bead94a654b5cb"
+  },
+  "changed_files": [
+    "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+    "scripts/research/mac-index-runtime/e11_fullchain_common.swift"
+  ],
+  "checks": {
+    "all_nine_final_pins_match": true,
+    "exact_change": "Two async diagnostics calls move into awaited Data locals before XCTUnwrap; order first diagnostics -> memory mark -> last diagnostics is preserved",
+    "mirror_exact": true,
+    "registered_original_31137_bytes_preserved": true
+  },
+  "first_failure": {
+    "evidence": "Parent reported first B0 reconstruction compile failed at two test-only async calls inside XCTest autoclosures; parent retains original host/build log. No tests ran.",
+    "interpretation": "R2 AST/frontend parse and independent source review did not establish Swift typecheck and did not catch these two errors. R3 source review does not itself establish successful rebuild."
+  },
+  "limitations": "All other E11 source-review limitations remain: no runtime PASS, no audible/device/update/OS-pressure acceptance."
+}

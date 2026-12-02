@@ -1,0 +1,452 @@
+--- working-r1
++++ candidate-r2
+@@ -9,6 +9,8 @@
+ import importlib.metadata
+ import json
+ import math
++import os
++import uuid
+ from pathlib import Path
+ import platform
+ import statistics
+@@ -103,6 +105,8 @@
+     attention = recurrent = 0
+     for entry in cache:
+         kind = type(entry).__name__
++        for name in ("_speculation","_omlx_gdn_pending"):
++            require(getattr(entry,name,None) is None,"Live class-level speculative state: "+name)
+         kinds.append(kind)
+         if kind == "KVCache":
+             require(set(vars(entry)) == {"keys", "values", "offset"}, "Unknown KV state attributes")
+@@ -192,18 +196,19 @@
+     def __init__(self, key, prefix_ids, entry=None):
+         self.key = key
+         self.prefix_ids = tuple(prefix_ids)
+-        self.block_size = len(prefix_ids)
++        self.boundary = len(prefix_ids)
++        self.block_size = 0 if entry is not None else self.boundary
+         self.entry = entry
+         self.pending = None
+         self.store_calls = self.restore_calls = 0
+ 
+     def matches(self, tokens, boundary, extra_keys, key_start, key_ranges):
+-        return (boundary == self.block_size and tuple(tokens[:boundary]) == self.prefix_ids
++        return (boundary == self.boundary and tuple(tokens[:boundary]) == self.prefix_ids
+                 and extra_keys == (self.key,) and key_start is None and key_ranges is None)
+ 
+     def store_mtp_prefix_snapshot(self, tokens, boundary_tokens, snapshot, *,
+                                   extra_keys=None, extra_key_token_start=None, extra_key_ranges=None):
+-        if not self.matches(tokens, boundary_tokens, extra_keys, extra_key_token_start, extra_key_ranges):
++        if self.entry is not None or not self.matches(tokens, boundary_tokens, extra_keys, extra_key_token_start, extra_key_ranges):
+             return False
+         if self.pending is None:
+             self.pending = snapshot
+@@ -258,13 +263,31 @@
+ class Runner:
+     def __init__(self, engine, identity):
+         from omlx.patches.mlx_lm_mtp import prompt_priming
+-        self.engine, self.identity, self.priming = engine, identity, prompt_priming
++        self.engine, self.priming = engine, prompt_priming
++        self.identity = copy.deepcopy(identity)
++        self.identity.update(engine_epoch=uuid.uuid4().hex,
++                             eos_token_ids=list(map(int, engine.tokenizer.eos_token_ids)),
++                             environment={k:v for k,v in os.environ.items() if k.startswith(("OMLX_","MLX_"))},
++                             generation_policy=dict(input_limit=1536,context_limit=2048,prefill_step_size=512,
++                                                    sampler="greedy BatchGenerator default",mtp_depth=2,
++                                                    prefill_batch_size=1,completion_batch_size=1))
++        self.owner_host = prompt_priming._eligible_host(engine.model)
++        require(self.owner_host is not None,"MTP owner host is unavailable")
++        self.owner_attr = prompt_priming._OWNED_ATTR
++        self.had_owner = hasattr(self.owner_host,self.owner_attr)
++        self.original_owner = getattr(self.owner_host,self.owner_attr,None)
++        if self.original_owner is not None:
++            require(not self.original_owner.requests and not self.original_owner.uids,"Engine already owns live priming work")
+         self.store = Store()
+         self.sequence = 0
+ 
+     def clear_owned(self):
+         self.priming.clear_owned(self.engine.model)
+         self.priming.drop_ctx(self.engine.model)
++        if self.had_owner:
++            setattr(self.owner_host,self.owner_attr,self.original_owner)
++        elif hasattr(self.owner_host,self.owner_attr):
++            delattr(self.owner_host,self.owner_attr)
+ 
+     def worker(self, spec):
+         self.clear_owned()
+@@ -282,11 +305,13 @@
+         finally:
+             self.clear_owned()
+ 
+-    def run(self, spec, mode="cache", diagnostic=False, cancel_phase=None, output_limit=None):
++    def run(self, spec, mode="cache", diagnostic=False, cancel_phase=None, output_limit=None, cancelled_callback=lambda: False):
+         """Cold segmented B or warm C; every serving cost remains inside total."""
+         from mlx_lm.generate import BatchGenerator, PromptProcessingBatch
+         mx, priming, engine = self.engine.mx, self.priming, self.engine
+         self.clear_owned()
++        require({k:v for k,v in os.environ.items() if k.startswith(("OMLX_","MLX_"))}==self.identity["environment"],
++                "Relevant environment changed during this Engine lifetime")
+         profile.set_glossary(engine, spec)
+         mx.synchronize()
+         start = time.perf_counter()
+@@ -297,8 +322,9 @@
+         require(tokens == spec["full_token_ids"] and count == len(tokens), "Frozen full input changed")
+         base = dict(prompt_tokens=count, prefix_tokens=spec["prefix_tokens"], full_token_sha256=spec["full_token_sha256"],
+                     variant=mode, cache_hit=False, restored_prefix_tokens=0, source_text=spec["text"])
+-        if cancel_phase == "pre" or count > 1536:
+-            code = 2 if cancel_phase == "pre" else 1
++        pre_cancelled = cancel_phase == "pre" or cancelled_callback()
++        if pre_cancelled or count > 1536:
++            code = 2 if pre_cancelled else 1
+             end = time.perf_counter()
+             return dict(base, code=code, output="", raw_output="", output_token_ids=[], emitted_token_ids=[],
+                         count_seconds=counted-start, run_seconds=end-counted, total_seconds=end-start,
+@@ -322,6 +348,7 @@
+         partials = 0
+         last_partial = ""
+         mtp = False
++        head_history_primed = False
+         cancelled = False
+         observed_cancel = None
+         proof = {}
+@@ -329,8 +356,6 @@
+         original_prompt = PromptProcessingBatch.prompt
+         try:
+             with scoped_prefill(priming):
+-                with mx.stream():
+-                    pass
+                 gen = BatchGenerator(engine.model, max_tokens=output_limit or 2048-count,
+                                      stop_tokens=[[int(x)] for x in engine.tokenizer.eos_token_ids],
+                                      completion_batch_size=1, prefill_batch_size=1, prefill_step_size=512)
+@@ -381,11 +406,15 @@
+                 phases["clone_restore_seconds"] = time.perf_counter()-restore_start
+                 step = 0
+                 while finish is None:
++                    if cancelled_callback():
++                        cancelled=True;observed_cancel="between_scheduler_steps";break
+                     if time.perf_counter()-counted > 180:
+                         raise TimeoutError("Research request exceeded 180s")
+                     prompt_responses, responses = gen.next()
+                     batch = gen._generation_batch
+                     mtp = mtp or any(getattr(batch,x,None) is not None for x in ("_omlx_mtp_state","_omlx_mtp_batch_state"))
++                    active_state=getattr(batch,"_omlx_mtp_state",None)
++                    head_history_primed=head_history_primed or bool(getattr(active_state,"head_history_primed",False))
+                     if step == 0:
+                         mx.synchronize(gen.stream)
+                         if entry is None:
+@@ -399,6 +428,30 @@
+                             require(ctx is not None and ctx.valid and ctx.expected_offset==spec["prefix_tokens"]
+                                     and ctx.folded==spec["prefix_tokens"]-1 and ctx.folded_this_request==spec["prefix_tokens"]-1
+                                     and ctx.deferred_pairs is None, "Cold MTP boundary invalid")
++                            # extract() canonicalizes batch metadata; admit only a singleton with no padding.
++                            require(gen._prompt_batch.uids==[uid],"Non-singleton prefix extraction")
++                            source_padding=[]
++                            for live in gen._prompt_batch.prompt_cache:
++                                if type(live).__name__=="ArraysCache":
++                                    require(set(vars(live))=={"cache","left_padding","lengths"},
++                                            "Unknown live recurrent metadata/rollback attributes")
++                                    padding=None if live.left_padding is None else list(live.left_padding.tolist())
++                                    require(live.lengths is None and (padding is None or all(x<=0 for x in padding)),
++                                            "Recurrent batch has active padding/length metadata")
++                                    source_padding.append(dict(left_padding=padding,lengths=None,
++                                                               extraction="canonical None for inactive nonpositive mask"))
++                                elif type(live).__name__=="BatchKVCache":
++                                    require(live._right_padding is None and list(live.left_padding.tolist())==[0]
++                                            and list(live.offset.tolist())==[spec["prefix_tokens"]],
++                                            "Attention batch offset/padding mismatch")
++                                else:
++                                    raise RuntimeError("Unknown live batch cache class: "+type(live).__name__)
++                                for name in ("_speculation","_omlx_gdn_pending"):
++                                    require(getattr(live,name,None) is None,"Class-level speculative boundary state: "+name)
++                                for name,value in vars(live).items():
++                                    require(not (("rollback" in name or "stash" in name) and value is not None),
++                                            "Live speculative state at prefix boundary: "+name)
++                            require(not responses and not gen._generation_batch.uids,"Decode already active at snapshot boundary")
+                             trunk, cached_tokens = gen.extract_cache([uid])[uid]
+                             require(cached_tokens==spec["prefix_token_ids"], "Extracted cache token history exceeds prefix")
+                             trunk = detached(mx,trunk,gen.stream)
+@@ -408,12 +461,12 @@
+                                     "Exact prefix sidecar was not captured")
+                             head = copy.deepcopy(adapter.pending)
+                             size = materialize(mx,[trunk,head.mtp_cache,head.pending_hidden],gen.stream)
+-                            pending_entry = Entry(key,payload,tuple(spec["prefix_token_ids"]),trunk,head,size)
++                            pending_entry = Entry(key,copy.deepcopy(payload),tuple(spec["prefix_token_ids"]),trunk,head,size)
+                             if diagnostic:
+                                 pending_fingerprint = fingerprint(mx,pending_entry.tree())
+                             proof = dict(captured_prefix_tokens=spec["prefix_tokens"], head_offset=ctx.folded,
+                                          expected_offset=ctx.expected_offset, pending_hidden_shape=list(ctx.pending_hidden.shape),
+-                                         sidecar_store_calls=adapter.store_calls,backbone=backbone_proof)
++                                         sidecar_store_calls=adapter.store_calls,backbone=backbone_proof,source_recurrent_padding=source_padding)
+                             phases["capture_seconds"] = time.perf_counter()-capture_start
+                         if cancel_phase=="prefill":
+                             cancelled=True;observed_cancel="after_observed_prefill_return";break
+@@ -431,6 +484,8 @@
+                         cancelled=True;observed_cancel="after_observed_mtp_decode_token";break
+                     step+=1
+                 mx.synchronize(gen.stream)
++                if cancelled_callback() or cancel_phase=="postdecode":
++                    cancelled=True;observed_cancel="after_final_fence_before_store"
+                 raw=engine.tokenizer.decode(output_ids)
+                 code=2 if cancelled else (0 if finish=="stop" and raw.strip() else 1 if finish!="stop" else -1)
+                 require(cancel_phase not in ("prefill","decode") or cancelled,"Requested cancellation phase was not observed")
+@@ -439,26 +494,42 @@
+                         require(fingerprint(mx,pending_entry.tree())==pending_fingerprint,"Cold snapshot mutated during suffix/decode")
+                     if entry is not None:
+                         require(fingerprint(mx,entry.tree())==entry_fingerprint,"Stored snapshot mutated during restore/decode")
++                if cancelled_callback():
++                    code=2;cancelled=True;observed_cancel="before_atomic_store_commit"
++                if code==0:
++                    require(mtp and head_history_primed,"MTP activation silently lost primed head history")
+                 if code==0 and pending_entry is not None:
+                     self.store.commit(pending_entry)
+                 counters=asdict(gen._counters)
+                 require(counters["prompt_tokens"]==count-1-(spec["prefix_tokens"] if entry is not None else 0)
+                         or code!=0,"Actual reused prompt-token count mismatch")
+         finally:
+-            if gen is not None:
+-                mx.synchronize(gen.stream)
+-                gen.close()
+-            priming.release_request(engine.model,request)
+-            host,owned=priming._owned(engine.model)
+-            cleanup=dict(requests=len(owned.requests) if owned else 0,uids=len(owned.uids) if owned else 0)
+-            self.clear_owned()
+-            require(PromptProcessingBatch.prompt is original_prompt,"Research prompt wrapper leaked")
+-            require(cleanup==dict(requests=0,uids=0),"Request/UID state leaked")
++            try:
++                if gen is not None:
++                    try:
++                        mx.synchronize(gen.stream)
++                    finally:
++                        gen.close()
++            finally:
++                try:
++                    priming.release_request(engine.model,request)
++                    host,owned=priming._owned(engine.model)
++                    cleanup=dict(requests=len(owned.requests) if owned else 0,uids=len(owned.uids) if owned else 0)
++                    host_slot_empty=priming._find_ctx(engine.model) is None and priming._find_plan(engine.model) is None
++                finally:
++                    self.clear_owned()
++                require(PromptProcessingBatch.prompt is original_prompt,"Research prompt wrapper leaked")
++                require((getattr(self.owner_host,self.owner_attr,None) is self.original_owner) if self.had_owner else
++                        not hasattr(self.owner_host,self.owner_attr),"Research owner attribute leaked into shipping worker")
++                require(cleanup==dict(requests=0,uids=0) and host_slot_empty,"Request/UID/host-slot state leaked")
+         end=time.perf_counter()
+         successful=code==0
+         return dict(base,code=code,output=raw.strip() if successful else "",raw_output=raw if successful else "",
+                     output_token_ids=output_ids if successful else [],emitted_token_ids=emitted if successful else [],
+                     observed_tokens_before_non_success=0 if successful else len(output_ids),
++                    observed_raw_output_before_non_success=None if successful else raw,
++                    observed_output_token_ids_before_non_success=[] if successful else output_ids,
++                    observed_emitted_token_ids_before_non_success=[] if successful else emitted,
+                     output_sha256=hashlib.sha256((raw.strip() if successful else "").encode()).hexdigest(),
+                     raw_output_sha256=hashlib.sha256((raw if successful else "").encode()).hexdigest(),
+                     finish_reason=finish,count_seconds=counted-start,run_seconds=end-counted,total_seconds=end-start,
+@@ -466,8 +537,8 @@
+                     cache_hit=entry is not None,cache_lookup_performed=True,cache_miss_reason=miss_reason,
+                     restored_prefix_tokens=spec["prefix_tokens"] if entry is not None else 0,
+                     cache_key=key,cache_key_payload=payload,stored_bytes=self.store.bytes,stored_entries=len(self.store.entries),
+-                    phase_seconds=phases,state_proof=proof,counters=counters,mtp_active_observed=mtp,
+-                    cleanup=cleanup,wrapper_restored=True,cancellation_phase=observed_cancel,
++                    phase_seconds=phases,state_proof=proof,counters=counters,mtp_active_observed=mtp,head_history_primed_observed=head_history_primed,
++                    cleanup=cleanup,host_slot_empty=host_slot_empty,wrapper_restored=True,original_owner_restored=True,cancellation_phase=observed_cancel,
+                     diagnostic_fingerprints=diagnostic,immutable_snapshot_verified=diagnostic,
+                     scope="research full coupled-state prefix cache; functional fingerprints are not timed-series work")
+ 
+@@ -481,6 +552,8 @@
+         dict(profile.CASES[3],id="cache-new-ru-en-changed-terms",
+              glossary=[dict(source="насос",target="circulation pump",aliases=["насос","насоса"]),
+                        dict(source="давление",target="pressure reading",aliases=["давление"])]),
++        dict(profile.CASES[3],id="cache-new-ru-en-unmatched-terms",
++             text="Зелёная коробка останется на столе до утра."),
+     ]
+ 
+ 
+@@ -514,7 +587,11 @@
+     runtime_files,runtime_verification=profile.verify_runtime_inventory(args.runtime,manifest)
+     profile.write_json(out/"runtime-inventory.json",runtime_files)
+     # Exact current model data is reverified before load; never timed as cold storage.
++    for item in profile_meta["source_artifacts"]:
++        require(profile.artifact(Path(item["path"]))["sha256"]==item["sha256"],"Profile source/runtime input changed")
++    require(profile.artifact(args.metrics)["sha256"]==profile_meta["metrics_artifact"]["sha256"],"Metrics input changed")
+     for item in profile_meta["model_artifacts"]:
++        require((args.model/item["relative_path"]).resolve()==Path(item["path"]).resolve(),"Model root differs from admitted profile")
+         require(profile.artifact(Path(item["path"]))["sha256"]==item["sha256"],"Model artifact changed")
+     accepted={str((ROOT/x["path"]).resolve()):x for x in manifest["files"] if "sha256" in x}
+     Engine,worker_verification=profile.import_verified_worker(worker_dir,dict(
+@@ -529,7 +606,16 @@
+                   worker=worker_verification["module_origins"],versions=versions,
+                   model_path=str(args.model.resolve()),mtp_depth=2,context_limit=2048,
+                   cache_schema="kat-e08-coupled-v1")
+-    plan=dict(mode=args.mode,cases=profile.CASES,fresh_state_cases=extra_cases(),
++    profile_pins={name:profile.artifact(args.profile_dir/name) for name in
++                  ("summary.json","tokenized-inputs.json","results.jsonl","predeclared-plan.json")}
++    profile_digest=profile.digest_json({name:value["sha256"] for name,value in profile_pins.items()})
++    if args.mode=="series":
++        require(smoke["identity_sha256"]==profile.digest_json(identity) and
++                smoke["profile_digest"]==profile_digest,"Smoke model/runtime/profile identity differs")
++        smoke_rows=[json.loads(line) for line in (args.smoke_receipt.parent/"results.jsonl").read_text().splitlines()]
++        require(smoke_rows[-1]["type"]=="completed" and smoke_rows[-1]["summary"]["status"]=="PASS",
++                "Smoke completed marker missing")
++    plan=dict(mode=args.mode,cases=profile.CASES,fresh_state_cases=extra_cases(),profile_pins=profile_pins,
+               variants=dict(A="actual accepted shipping Engine",B="cold segmented capture",C="actual warm full-state restore"),
+               max_entries=MAX_ENTRIES,max_array_bytes=MAX_BYTES,helper=this_pin,
+               profile_helper_sha256=PROFILE_SHA,profile_gate=profile_summary["conditional_gate_by_case"],
+@@ -545,17 +631,27 @@
+         def run(operation,**tags):
+             wait=metrics.cool();before=metrics.snapshot();result=operation();after=metrics.snapshot()
+             row=dict(result,**tags,metrics_before=before,metrics_after=after,thermal_wait_seconds=wait,
+-                     thermal_valid=before["thermal"]<2 and after["thermal"]<2)
++                     thermal_valid=before["thermal"]<2 and after["thermal"]<2,
++                     cache_events=copy.deepcopy(runner.store.events),
++                     cache_counters=dict(lookup_matches=runner.store.hits,lookup_misses=runner.store.misses,
++                                         evictions=runner.store.evictions,entries=len(runner.store.entries),
++                                         held_array_bytes=runner.store.bytes))
+             save(row);print(json.dumps({k:row.get(k) for k in ("type","id","code","cache_hit","total_seconds")}),flush=True)
+             return row
+         try:
+             save(dict(type="metadata",helper=this_pin,identity=identity,runtime_verification=runtime_verification,
+                       worker_verification=worker_verification,started=time.time(),metrics_scope="request boundary snapshots, not sampled peaks"))
+             engine=Engine(str(args.model));runner=Runner(engine,identity)
+-            save(dict(type="loaded",runtime=imported_runtime(),metrics=metrics.snapshot()))
++            engine_policy_digest=profile.digest_json({k:v for k,v in runner.identity.items() if k!="engine_epoch"})
++            if args.mode=="series":
++                require(smoke["engine_policy_sha256"]==engine_policy_digest,"Smoke actual Engine policy/ENV differs")
++            save(dict(type="loaded",runtime=imported_runtime(),metrics=metrics.snapshot(),engine_policy_sha256=engine_policy_digest))
+             specs=[prepare(engine,c) for c in profile.CASES]
+             fresh=[prepare(engine,c) for c in extra_cases()]
+             profile.write_json(out/"tokenized-inputs.json",dict(cases=specs+fresh,eos_token_ids=list(map(int,engine.tokenizer.eos_token_ids))))
++            tokenized_input_sha=profile.sha256(out/"tokenized-inputs.json")
++            if args.mode=="series":
++                require(smoke["tokenized_input_sha256"]==tokenized_input_sha,"Smoke tokenizer/corpus identity differs")
+             refs={}
+             def same(row,reference,label):
+                 require(row["code"]==0 and row["output"]==reference["output"],label+" output differs")
+@@ -574,11 +670,42 @@
+                     c=run(lambda s=spec:runner.run(s,"cache",True),type="warm",id=spec["id"])
+                     same(c,f,"warm/full");require(c["cache_hit"] and c["mtp_active_observed"],"No genuine primed hit")
+                 # Same-prefix reuse after a different source, then original-source recovery.
+-                for spec in (specs[0],fresh[0],specs[0],specs[2],fresh[1],specs[2],specs[3],fresh[2],specs[3]):
++                for switch_index,spec in enumerate((specs[0],fresh[0],specs[0],specs[2],fresh[1],specs[2],specs[3],fresh[2],specs[3])):
+                     row=run(lambda s=spec:runner.run(s,"cache",True),type="source_language_glossary_switch",id=spec["id"])
+                     same(row,refs[spec["id"]],"switch")
++                    if switch_index in (1,2,4,5):
++                        require(row["cache_hit"],"Different previous source did not use the same exact prefix")
++                # Five exact keys prove the bounded LRU; the source-only same-prefix aliases do not count as extra entries.
++                runner.store.clear("five-key LRU functional gate")
++                lru_cases=[specs[0],specs[2],specs[3],fresh[2],fresh[3]]
++                lru_keys=[exact_key(runner.identity,x)[0] for x in lru_cases]
++                require(len(set(lru_keys))==5,"LRU fixtures do not have five distinct exact keys")
++                evictions_before=runner.store.evictions
++                for item in lru_cases[:4]:
++                    row=run(lambda s=item:runner.run(s,"cache",True),type="lru_fill",id=item["id"])
++                    same(row,refs[item["id"]],"LRU fill");require(not row["cache_hit"],"LRU fill unexpectedly hit")
++                row=run(lambda:runner.run(lru_cases[0],"cache",True),type="lru_touch",id=lru_cases[0]["id"])
++                same(row,refs[lru_cases[0]["id"]],"LRU touch");require(row["cache_hit"],"LRU touch missed")
++                row=run(lambda:runner.run(lru_cases[4],"cache",True),type="lru_fifth_key",id=lru_cases[4]["id"])
++                same(row,refs[lru_cases[4]["id"]],"LRU fifth key")
++                require(runner.store.evictions==evictions_before+1 and lru_keys[1] not in runner.store.entries
++                        and lru_keys[0] in runner.store.entries and len(runner.store.entries)==4
++                        and runner.store.bytes<=MAX_BYTES,"Bounded LRU eviction was not exact")
++                row=run(lambda:runner.run(lru_cases[1],"cache",True),type="lru_evicted_recovery",id=lru_cases[1]["id"])
++                same(row,refs[lru_cases[1]["id"]],"Evicted-key recovery");require(not row["cache_hit"],"Evicted key hit stale state")
+                 spec=specs[0]
+-                for phase in ("pre","prefill","decode"):
++                for cold_phase in ("prefill","postdecode"):
++                    runner.store.clear("cold pending cancellation")
++                    commits_before=sum(x["kind"]=="commit" for x in runner.store.events)
++                    row=run(lambda p=cold_phase:runner.run(spec,"cache",True,cancel_phase=p),
++                            type="cold_pending_cancel",id=spec["id"],phase=cold_phase)
++                    require(row["code"]==2 and not row["output"] and not runner.store.entries
++                            and sum(x["kind"]=="commit" for x in runner.store.events)==commits_before,
++                            "Cancelled cold request published a snapshot")
++                    for recover in (fresh[0],spec):
++                        row=run(lambda s=recover:runner.run(s,"cache",True),type="cold_cancel_recovery",id=recover["id"],phase=cold_phase)
++                        same(row,refs[recover["id"]],"cold cancellation recovery")
++                for phase in ("pre","prefill","decode","postdecode"):
+                     row=run(lambda p=phase:runner.run(spec,"cache",True,cancel_phase=p),type="cancel",id=spec["id"],phase=phase)
+                     require(row["code"]==2 and row["output"]=="" and row["emitted_token_ids"]==[],"Cancellation leaked output")
+                     for recover in (fresh[0],spec):
+@@ -590,36 +717,61 @@
+                 limited=run(lambda:runner.run(large,"cache",True),type="input_limit",id=large["id"])
+                 require(limited["code"]==1 and not limited["cache_lookup_performed"],"Input limit touched cache")
+                 row=run(lambda:runner.run(spec,"cache",True),type="limit_recovery",id=spec["id"]);same(row,refs[spec["id"]],"limit recovery")
+-                key,payload=exact_key(identity,spec)
++                key,payload=exact_key(runner.identity,spec)
+                 runner.store.entries[key].sidecar=None
+                 row=run(lambda:runner.run(spec,"cache",True),type="stale_head_fallback",id=spec["id"])
+                 same(row,refs[spec["id"]],"stale sidecar fallback");require(not row["cache_hit"] and row["cache_miss_reason"],"Stale head became a hit")
++                for fault in ("stale_backbone","mismatch_key","short_head_offset"):
++                    entry=runner.store.entries[key]
++                    if fault=="stale_backbone":
++                        next(x for x in entry.backbone if type(x).__name__=="KVCache").offset+=1
++                    elif fault=="mismatch_key":
++                        entry.payload["target"]="invalid-key-test"
++                    else:
++                        next(x for x in runner.priming._flat_cache_entries(entry.sidecar.mtp_cache) if hasattr(x,"offset")).offset=0
++                    row=run(lambda:runner.run(spec,"cache",True),type=fault+"_fallback",id=spec["id"])
++                    same(row,refs[spec["id"]],fault);require(not row["cache_hit"] and row["cache_miss_reason"],"Invalid snapshot became hit")
+                 runner.store.clear("explicit unload");runner.clear_owned();engine.close();engine=None
+-                save(dict(type="unloaded",metrics=metrics.snapshot(),cache_entries=len(runner.store.entries)))
++                save(dict(type="unloaded",metrics=metrics.snapshot(),cache_entries=len(runner.store.entries),
++                          cache_events=copy.deepcopy(runner.store.events)))
+                 engine=Engine(str(args.model));runner=Runner(engine,identity)
+                 row=run(lambda:runner.run(spec,"cache",True),type="reload_miss",id=spec["id"])
+                 same(row,refs[spec["id"]],"reload");require(not row["cache_hit"],"Unload retained snapshot")
+                 row=run(lambda:runner.run(spec,"cache",True),type="reload_hit",id=spec["id"]);same(row,refs[spec["id"]],"reload hit")
+                 require(row["cache_hit"],"Reload did not create an actual reusable state")
+                 result=dict(status="PASS",scope="research functional smoke only",helper_sha256=this_pin["sha256"],
++                            identity_sha256=profile.digest_json(identity),profile_digest=profile_digest,
++                            engine_policy_sha256=engine_policy_digest,tokenized_input_sha256=tokenized_input_sha,
+                             requests=sum("code" in r for r in records),cache_events=runner.store.events,
++                            references={k:{field:v[field] for field in ("output","raw_output","output_token_ids","emitted_token_ids")}
++                                        for k,v in refs.items()},
+                             product_or_device_acceptance=False,completed=time.time())
+             else:
+                 by_id={s["id"]:s for s in specs}
+                 for block in profile.SCHEDULE:
+                     variant="shipping" if block["variant"]=="full" else "cache"
++                    before_clear=metrics.snapshot();held_before=runner.store.bytes
+                     runner.store.clear("new "+block["block"]);runner.clear_owned();engine.mx.clear_cache()
++                    save(dict(type="cache_clear",block=block["block"],held_array_bytes_before=held_before,
++                              metrics_before=before_clear,metrics_after=metrics.snapshot(),held_array_bytes_after=runner.store.bytes))
+                     # Same four conditioning inputs. C performs real cold capture, A stays uncached.
+                     for spec in specs:
++                        if variant=="cache":
++                            cold_key,_=exact_key(runner.identity,spec)
++                            runner.store.entries.pop(cold_key,None)
+                         row=run(lambda s=spec,v=variant:runner.worker(s) if v=="shipping" else runner.run(s,"cache"),
+                                 type="conditioning",id=spec["id"],block=block["block"],variant=variant)
+-                        require(row["code"]==0,"Conditioning failure")
++                        require(row["code"]==0 and (variant=="shipping" or not row["cache_hit"]),"Conditioning was not a real cold/control request")
++                        same(row,smoke["references"][spec["id"]] if variant=="cache" else
++                             {"output":smoke["references"][spec["id"]]["output"]},"conditioning")
+                     order=[x["id"] for x in profile.ordered(block)]
+                     for key in order:
+                         spec=by_id[key]
+                         row=run(lambda s=spec,v=variant:runner.worker(s) if v=="shipping" else runner.run(s,"cache"),
+                                 type="result",id=key,block=block["block"],pair=block["pair"],variant=variant)
+                         require(row["code"]==0 and (variant=="shipping" or row["cache_hit"]),"Measured request was not a completed real hit/control")
++                        same(row,smoke["references"][key] if variant=="cache" else
++                             {"output":smoke["references"][key]["output"]},"measured")
+                 measured=[r for r in records if r["type"]=="result"]
+                 first={r["id"]:r for r in measured if r["block"]=="control-begin"}
+                 last={r["id"]:r for r in measured if r["block"]=="control-end"}
+@@ -630,7 +782,17 @@
+                     c=[r for r in measured if r["pair"]==pair and r["variant"]=="cache"]
+                     require(all(next(x for x in a if x["id"]==r["id"])["output"]==r["output"] for r in c),"Timed worker/hit text differs")
+                     pairs.append(dict(pair=pair,delta=sum(x["total_seconds"] for x in c)/sum(x["total_seconds"] for x in a)-1))
+-                result=dict(status="COMPLETED_SCREEN",helper_sha256=this_pin["sha256"],pairs=pairs,control_drift=drift,
++                per_case=[]
++                for key in by_id:
++                    a=statistics.median(r["total_seconds"] for r in measured if r["id"]==key and r["variant"]=="shipping" and r["pair"]!=0)
++                    c=statistics.median(r["total_seconds"] for r in measured if r["id"]==key and r["variant"]=="cache")
++                    cold=statistics.median(r["total_seconds"] for r in records if r["type"]=="conditioning" and r["id"]==key and r["variant"]=="cache")
++                    d=last[key]["total_seconds"]/first[key]["total_seconds"]-1
++                    per_case.append(dict(id=key,cache_key=exact_key(runner.identity,by_id[key])[0],shipping_median_seconds=a,warm_hit_median_seconds=c,cold_miss_median_seconds=cold,
++                                         control_drift=d,cold_penalty_seconds=cold-a,
++                                         additional_hits_to_amortize_cold=math.ceil(max(0.,cold-a)/(a-c)) if a>c else None,
++                                         exact_case_speed_claim_allowed=abs(drift)<=.05 and abs(d)<=.05))
++                result=dict(status="COMPLETED_SCREEN",helper_sha256=this_pin["sha256"],pairs=pairs,control_drift=drift,per_case=per_case,
+                             precise_speed_claim_allowed=abs(drift)<=.05 and all(r["thermal_valid"] for r in measured),
+                             requests=len(measured),conditioning_requests=sum(r["type"]=="conditioning" for r in records),
+                             p95_acceptance=False,product_or_device_acceptance=False)

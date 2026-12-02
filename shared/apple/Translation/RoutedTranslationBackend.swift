@@ -26,12 +26,12 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     private static func indexBackend() -> any TranslationBackend { LlamaTranslationBackend() }
     private static func opusBackend() -> any TranslationBackend { OpusTranslationBackend() }
     #endif
-    init(llama: (any TranslationBackend)? = nil, opus: (any TranslationBackend)? = nil) {
+    init(llama: (any TranslationBackend)? = nil, opus: (any TranslationBackend)? = nil, opusDirections: (any TranslationBackend)? = nil) {
         #if os(macOS)
         self.llama = RetainedTranslationBackend(base: llama ?? Self.indexBackend(), idleSeconds: Self.idleSeconds)
         self.opus = RetainedTranslationBackend(base: opus ?? Self.opusBackend(), idleSeconds: Self.idleSeconds)
         compact = RetainedTranslationBackend(base: LlamaTranslationBackend(), idleSeconds: Self.idleSeconds)
-        directions = RetainedTranslationBackend(base: OpusTranslationBackend(), idleSeconds: Self.idleSeconds)
+        directions = RetainedTranslationBackend(base: opusDirections ?? OpusTranslationBackend(directionCapacity: 2), idleSeconds: Self.idleSeconds)
         residencyObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: nil) { [weak self] _ in
             guard let self else { return }
             let seconds = Self.idleSeconds
@@ -42,7 +42,7 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
         #else
         self.llama = llama ?? Self.indexBackend(); self.opus = opus ?? Self.opusBackend()
         compact = self.llama
-        directions = OpusTranslationBackend()
+        directions = opusDirections ?? OpusTranslationBackend()
         #endif
     }
     deinit {
@@ -82,6 +82,11 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
                    progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
         try await active.translate(text: text, source: source, target: target, document: document, progress: progress, partial: partial)
+    }
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        try await active.translateReady(texts: texts, source: source, target: target, progress: progress, completed: completed)
     }
     func cancel() { llama.cancel(); compact.cancel(); opus.cancel(); directions.cancel() }
     func unload() async { cancel(); await llama.unload(); await compact.unload(); await opus.unload(); await directions.unload() }

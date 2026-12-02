@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "97c571968faa91680809e2c251d6346603b915a05801186ec0a8213fa297cbf7",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796178985.9141319,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e04b-big-smoke-01-baseline",
+      "variant": "ct2-4.9.1-cpu-float32-from-fp16",
+      "started": 1796178985.914304,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-01-baseline.jsonl",
+      "pid": 92686,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "60c9898da2c045b23ce483438af0a315f823a609599ab4a58f393126041b5a69",
+      "finished": 1796179001.082556,
+      "elapsed_seconds": 15.168251991271973
+    },
+    {
+      "id": "e04b-big-smoke-02-candidate",
+      "variant": "ct2-4.9.1-mps-float16",
+      "started": 1796179001.082932,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-02-candidate.jsonl",
+      "pid": 92705,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "b3a4c6e031fa9464571a9997354252d3d67705a3c5db1527515e93c0d889dba0",
+      "finished": 1796179007.178475,
+      "elapsed_seconds": 6.095542907714844
+    }
+  ],
+  "finished": 1796179007.1789398
+}

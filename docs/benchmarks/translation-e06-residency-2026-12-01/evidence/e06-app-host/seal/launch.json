@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/E05.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "-resultBundlePath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06UnusedSeal.xcresult"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "functional_success_requires": [
+    "selected cases passed",
+    "zero skipped",
+    "real OPUS marker",
+    "new source/resource hashes",
+    "sandbox guards passed",
+    "retain xcresult and before/after source/fixture receipts"
+  ],
+  "prepared": {
+    "bytes": 190649,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/preparation.json",
+    "sha256": "b8ba68407ce290b9b881b8d39d719b230c4644077b3c47f1d9b7edd4ecaf6fea"
+  },
+  "resource_receipt": {
+    "bytes": 1865,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/e05-resources.json",
+    "sha256": "b33e38bfdb611c9e7c56f5ecb50b8201d36eb259c0eba04de56eaf6e5073affb"
+  },
+  "schema": "kat.e05.app-host-launch.v1",
+  "status": "sealed_not_run",
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery",
+    "MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionLRURetainsPreparedOutputsAndNeverCreatesThirdContext",
+    "MacRuntimeTests/OpusRoutingTests/testFailedPreparationDoesNotBecomeAHitOrDestroyUnrelatedWarmDirection",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionIdentityChangesCannotReuseStalePreparedWeights",
+    "MacRuntimeTests/OpusRoutingTests/testPressureKeepsActiveOutputAndTrimsSpareThenIdleContextWithoutCancellation",
+    "MacRuntimeTests/OpusRoutingTests/testCoalescedWarningThenNormalStillTrimsIdleCache",
+    "MacRuntimeTests/OpusRoutingTests/testDirectionOwnerDefaultsAndPressureSubscriptionReleaseWithoutWeights",
+    "MacRuntimeTests/OpusRoutingTests/testCatalogDirectionLeaseForwardsReadyAndUnloadsOnModelSwitch",
+    "MacRuntimeTests/OpusRoutingTests/testPendingCancellationRejectsOutputAndAllowsTheNextSubmission"
+  ],
+  "xctestrun": {
+    "bytes": 11690,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/E05.xctestrun",
+    "sha256": "80a8f8f55a7e721ff87b97e1cff932d7df332ec59309df68441c695fc64c6511"
+  }
+}

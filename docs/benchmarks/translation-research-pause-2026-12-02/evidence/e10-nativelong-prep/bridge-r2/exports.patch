@@ -1,0 +1,8 @@
+--- bridge-r1/exports.txt
++++ bridge-r2/exports.txt
+@@ -1,4 +1,5 @@
+ _ot_mt_load
++_ot_mt_load_config
+ _ot_mt_free
+ _ot_mt_flag_create
+ _ot_mt_flag_cancel

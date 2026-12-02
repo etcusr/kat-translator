@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_SUPPORTED_FOR_GATED_APP_PREPARATION",
+  "host_id": "m1-max",
+  "scope": "Independent source-only review of the new E09 Swift test append, observation shim, launch adapter and guarded append installer. Existing E05 builder/default worker/resource guard were inspected only at the relevant interfaces, not re-audited in full.",
+  "runtime_or_model_execution": false,
+  "swift_frontend_or_typecheck": false,
+  "large_model_hashes": false,
+  "reviewed_new_sources": [
+    {
+      "file": "e09_app_tests_append.swift",
+      "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff",
+      "scope": "complete"
+    },
+    {
+      "file": "observe_packaged_worker.py",
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695",
+      "scope": "complete"
+    },
+    {
+      "file": "prepare_launch.py",
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded",
+      "scope": "complete"
+    },
+    {
+      "file": "install_test_append.py",
+      "sha256": "dd9fc0d1862c0b92573a7123e4307efd852781545a13d1bdc9c5857cf1aadc14",
+      "scope": "complete"
+    },
+    {
+      "file": "host-template-proposed.json",
+      "sha256": "36a5153772052ec5c790694c1676f6e635ff90ade939d3e80a524d3ada6516eb",
+      "scope": "complete small metadata"
+    }
+  ],
+  "findings": [
+    {
+      "id": "actual_default_and_observer_separated",
+      "result": "supported",
+      "evidence": "Default scalar and ready Text/OCR tests construct OpusGPUTranslationBackend() without script override. Existing backend resolves Bundle resources OpusPython/opus_gpu.py. The independent observation pass explicitly uses script: and is not described as an uninstrumented timing run."
+    },
+    {
+      "id": "exact_packaged_worker_identity",
+      "result": "supported",
+      "evidence": "Existing requireE05Resources verifies a SHA-pinned resource receipt and packed worker/native entries. New context also verifies oracle SHA and bundled worker SHA against the successful candidate bridge. Observer resolves the actual packaged worker relative to its bundled executable, verifies its SHA before and after import, and records worker/config identity in the trace."
+    },
+    {
+      "id": "observer_does_not_change_generation",
+      "result": "supported_by_source",
+      "evidence": "model_for calls the original method, wraps each returned model once, forwards the original positional and keyword generate arguments unchanged and returns the original result. It records actual kwargs/device/dtype/tokens and request/response data. It does not choose beams or replace tensors, request content or returned responses.",
+      "limitation": "Token copying/trace flushing add observer overhead; this pass supports no timing or memory-performance claim."
+    },
+    {
+      "id": "profiles_and_oracles_not_equated",
+      "result": "supported",
+      "evidence": "Six route-specific scalar output/token oracles require RU↔EN beam3 and UK/BE routes beam5. Observation checks actual six scalar generate calls and a separate eight-row ready call with beam5. Default Text/OCR compare to the retained actual E05 ready5 oracle, not scalar3. The trace must have exactly seven successful generations and corresponding responses."
+    },
+    {
+      "id": "request_cancel_reuse_and_cleanup",
+      "result": "supported_with_scope",
+      "evidence": "Default scalar and ready cancellation tests require CancellationError and exact scalar recovery in the same worker PID. Each active backend/image session unloads/closes on normal completion and thrown errors. Observer files are created in a fresh UUID child of the guarded owned host and retained as evidence.",
+      "limitation": "100 ms cancellation timers establish request-level cancellation only, not a particular native decode/prefill phase. No claim of callback-level phase observation is made."
+    },
+    {
+      "id": "text_ocr_integration",
+      "result": "supported_by_source",
+      "evidence": "The ready test uses actual RoutedTranslationBackend and ImageTranslationSession; it checks full joined paragraph output and ordered OCR originals/translations/boxes. The existing native direction batch2 test is the fourth selected case.",
+      "limitation": "These integration outputs are not a new quality corpus or a claim that translations are error-free."
+    },
+    {
+      "id": "append_and_fresh_host_boundary",
+      "result": "supported",
+      "evidence": "The append installer requires exact current 34166-byte prefix SHA, exact reviewed append SHA and absence of duplicate methods. It retains before/after snapshots, rechecks original bytes immediately before replacement and preserves the exact prefix. The unchanged E05 builder checks selected test methods in the live registered source, freezes allowed overlays and settings, copies pinned sources to a fresh child and seals the packed worker. Four exact tests flow through the launch adapter.",
+      "limitation": "The planned append, prepare, build, resource seal and app test run have not been executed by this reviewer. Their actual receipts and zero-skipped results remain required."
+    },
+    {
+      "id": "user_data_signing_and_history_scope",
+      "result": "supported_by_source",
+      "evidence": "New snippets/helpers do not change accounts, signing settings, project configuration, UserDefaults, history or user model stores. Owned host/template uses retained parent identity/settings and existing data-root/startup guard hooks. Source and trace backups are retained; no destructive model cleanup is added."
+    }
+  ],
+  "remaining_blocking_findings": [],
+  "external_oracle_review": {
+    "path": ".build/translation-continuation-2026-12-01/e09-app-oracle-review/source-review-final-r2.json",
+    "sha256": "2fd958db44c4d2506bc4e38843fbdedb66a8017613f3b6f10d9c66ed6011d1d9",
+    "scope": "Independent parallel review of stage_oracles.py and exact functional-bridge/E05 reference provenance. Its calculations were not duplicated in this Swift/shim review."
+  },
+  "limitations": [
+    "This is source review, not Swift parse/typecheck/build success or an app PASS. Root must retain any compiler or runtime failures and execute the four selected cases with zero skips.",
+    "Actual product worker promotion remains gated on root's completed scalar timing decision and the later app acceptance; these helpers do not automatically promote it.",
+    "Observation holds the bound generate method and can retain model references until worker exit. No immediate memory-release claim is supported.",
+    "Resource/model verification is performed by the future existing seal/staging workflow; this review hashes only small source/metadata files.",
+    "No real microphone/speaker, physical iPhone, production installation/update, Store publication or signed-release acceptance is established."
+  ],
+  "created_utc": "2026-12-02T09:25:40.867558+00:00",
+  "evidence_pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/e09_app_tests_append.swift",
+      "bytes": 17965,
+      "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/observe_packaged_worker.py",
+      "bytes": 5732,
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/prepare_launch.py",
+      "bytes": 5706,
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/install_test_append.py",
+      "bytes": 3903,
+      "sha256": "dd9fc0d1862c0b92573a7123e4307efd852781545a13d1bdc9c5857cf1aadc14"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/host-template-proposed.json",
+      "bytes": 5643,
+      "sha256": "36a5153772052ec5c790694c1676f6e635ff90ade939d3e80a524d3ada6516eb"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-gate-prep/source-manifest-r3.json",
+      "bytes": 3372,
+      "sha256": "147f5761c501d023b7afb46413846b389453d7bc98b8b1eb48821fd021da43ec"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+      "bytes": 24153,
+      "sha256": "9c328a243ca5e308d9b203cdb141f9f7cbbe85c7113041312c5566366b52c936"
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "bytes": 34166,
+      "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+    },
+    {
+      "path": "apps/macos/OpusGPUTranslationBackend.swift",
+      "bytes": 16171,
+      "sha256": "710bac30c3b3bd6a67cc51498b4dc1cbf7f763635b2b519e1fb1a61b623568cc"
+    },
+    {
+      "path": "scripts/bundle-macos-runtimes.py",
+      "bytes": 12200,
+      "sha256": "ee5d5e26e005748d71b8b316a5f5066e1497d9f12238a6391cde4c9da5217658"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-app-oracle-review/source-review-final-r2.json",
+      "bytes": 5714,
+      "sha256": "2fd958db44c4d2506bc4e38843fbdedb66a8017613f3b6f10d9c66ed6011d1d9"
+    }
+  ]
+}

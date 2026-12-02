@@ -1,0 +1,116 @@
+{
+  "schema": "kat.hy30.finalist-parent-inputs.v1",
+  "host_id": "m1-max",
+  "scope": "Full parent metadata and exact current source inputs; no result/quality/timing packet or heldout/all corpus text read",
+  "parents": {
+    "screen-plan": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/predeclared-plan.json",
+      "bytes": 9155,
+      "sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/screen-plan.json"
+    },
+    "screen-greedy-schedule": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-schedule.json",
+      "bytes": 18858,
+      "sha256": "f6986137880848db92110b0ce767db8d4b7c0d665b9293038344ce55b84ddd5f",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/screen-greedy-schedule.json"
+    },
+    "screen-profiles-schedule": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-schedule.json",
+      "bytes": 21328,
+      "sha256": "e464a859e272ad450df1a79a7669119377670a2b0f21532c6a2c48d1560aafac",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/screen-profiles-schedule.json"
+    },
+    "research-native-manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/manifest.json",
+      "bytes": 17818,
+      "sha256": "3ab62b83f29ec89e4cc89adbd3f52c682977f03ebc892ddfc1aeac9196d25ef5",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/research-native-manifest.json"
+    },
+    "research-build-receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/build-receipt.json",
+      "bytes": 306,
+      "sha256": "5f1d77b03d90efbf25422a85afeba78a28a39b3b4605a3a420b3e93a8ee5e825",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/research-build-receipt.json"
+    },
+    "model-manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+      "bytes": 2909,
+      "sha256": "3bbae1f98b061f9c252468e394a9c24ba934d55ac63434227631b081930a276e",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/model-manifest.json"
+    },
+    "bn-reference-verification": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-bn-verification-r2.json",
+      "bytes": 4380,
+      "sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/bn-reference-verification.json"
+    },
+    "corpus-manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/manifest.json",
+      "bytes": 4239,
+      "sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f",
+      "snapshot": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs/corpus-manifest.json"
+    }
+  },
+  "helpers": {
+    "scripts/research/mac-index-runtime/bench.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    "scripts/research/mac-index-runtime/hy30_bench.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+      "bytes": 6413,
+      "sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2"
+    },
+    "scripts/research/mac-index-runtime/hy30_profile.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_profile.py",
+      "bytes": 4603,
+      "sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582"
+    },
+    "scripts/research/mac-index-runtime/hy30_native_smoke.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_native_smoke.py",
+      "bytes": 14701,
+      "sha256": "73d8bb3999a56447c59b7b1de647dad0a16b7d73188419c507720e0d8574eaec"
+    },
+    "scripts/research/mac-index-runtime/hy30_schedule.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/hy30_schedule.py",
+      "bytes": 10635,
+      "sha256": "8013571be3f1616e7fff223e7e5523ee1e4661640c4553ee79f8f63071c0d060"
+    },
+    "scripts/research/mac-index-runtime/run_series.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    "scripts/research/mac-index-runtime/analyze_series.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    },
+    ".build/translation-continuation-2026-12-01/verify_bn_e10_r2.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/verify_bn_e10_r2.py",
+      "bytes": 4613,
+      "sha256": "25a68e6a82836e643a394f280c90428bd8b848f038c3ad16bb1710168b09bcb0"
+    },
+    "shared/native/IndexMLX/index_mlx.py": {
+      "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    "Dependencies/index-mlx.lock.json": {
+      "path": "<REPO>/Dependencies/index-mlx.lock.json",
+      "bytes": 6741,
+      "sha256": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674"
+    }
+  },
+  "native_smoke": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-native-smoke.jsonl",
+    "sha256": "2c483275893507a1a0973db704335b657c474092df6476588bcf7edea5459c73",
+    "pin_origin": "frozen screen predeclared-plan; not opened by this source-only preparation"
+  },
+  "new_heldout_texts_opened": false,
+  "all100_opened": false,
+  "working80_opened": false,
+  "runtime_or_model_bytes_read": false
+}

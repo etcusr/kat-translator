@@ -1,0 +1,38 @@
+{
+  "schema": "kat.omni.ops-review-freeze.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T02:07:06-08:00",
+  "status": "FROZEN_SOURCE_REVIEW_ONLY",
+  "files": [
+    {
+      "path": "README.ru.md",
+      "sha256": "a19b790e8ad3fd77dc3dcb920bc085e3c32eb22c4585156031d908726e1d1362"
+    },
+    {
+      "path": "review.json",
+      "sha256": "605741db8b46f67f76ae09540e3439508c73ceb930eb995ef2bc2f8077314af2"
+    },
+    {
+      "path": "source-pins.json",
+      "sha256": "76c6d438c7deade8cbc026b45c4f258dbfc8b0202c54c09b5c8c0d17f52db9c8"
+    },
+    {
+      "path": "launch-contract.json",
+      "sha256": "8c1efa8e8d6f9237a5c5aebe1efa97d1b378f8259d67d205684fde13ca10dbd6"
+    },
+    {
+      "path": "ops-admission.template.json",
+      "sha256": "956d076d2ff40424ada13e52e4e51d44fcc1b89a81f504b7264550813bf916e5"
+    },
+    {
+      "path": "phase-gates.json",
+      "sha256": "e7a80fef3864d73ff4d73e21ca5268165eb2cf7f7bbbffa06370667d558b1c40"
+    }
+  ],
+  "source_runtime_executed": false,
+  "models_loaded": false,
+  "environment_reinstalled": false,
+  "large_files_hashed": false,
+  "frozen_preparation_changed": false,
+  "conclusion": "Primitive-only root launch supported with exact outer provenance and report guards; all later phases need separate admissions. No operational compatibility PASS yet."
+}

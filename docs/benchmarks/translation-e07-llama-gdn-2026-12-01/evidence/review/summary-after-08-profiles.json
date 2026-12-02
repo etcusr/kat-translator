@@ -1,0 +1,1239 @@
+{
+  "schema": "kat.e07.completed-profile-recomputation.v1",
+  "generated_unix": 1796190044.188396,
+  "experiment_status_at_read": "running",
+  "plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/predeclared-plan.json",
+    "bytes": 4170,
+    "sha256": "3f9ef6df63cb0e58a2aa79d264d31d260435965eeeb1a49878f3c3d4d3b7fa65"
+  },
+  "pins": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/input-pins.json",
+    "bytes": 5735,
+    "sha256": "580583cc4b0ca823b3bc783724dbfb270ead8c08c50f6c4fb18a438cc89f2fac"
+  },
+  "auditor_sha256": "80aacde21acbd307dcb9ee5a51b821d38775c93dbe87a9f31cc5bc24a0db4a63",
+  "reviewed_profiles": [
+    "baseline-nomtp",
+    "baseline-nomtp-trace",
+    "baseline-mtp-trace",
+    "baseline-mtp",
+    "candidate-nomtp",
+    "candidate-nomtp-trace",
+    "candidate-mtp-trace",
+    "candidate-mtp"
+  ],
+  "all_eight_present": true,
+  "statuses": {
+    "baseline-nomtp": "PASS",
+    "baseline-nomtp-trace": "PASS",
+    "baseline-mtp-trace": "PASS",
+    "baseline-mtp": "PASS",
+    "candidate-nomtp": "PASS",
+    "candidate-nomtp-trace": "PASS",
+    "candidate-mtp-trace": "PASS",
+    "candidate-mtp": "PASS"
+  },
+  "named_checks": 188,
+  "native_call_records": 196,
+  "ordinary_response_records": 64,
+  "natural_context": {
+    "baseline-nomtp-trace": {
+      "status": "observed_native_context_budget",
+      "covered": true,
+      "prompt_tokens": 1420,
+      "effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "full_observation": {
+        "type": "coverage",
+        "name": "natural_context_boundary",
+        "status": "observed_native_context_budget",
+        "reason": "Native output-budget guard reached without a research override",
+        "prompt_tokens": 1420,
+        "code": 1,
+        "output": "",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 23.958938875002787,
+        "first_token_seconds": 4.262552625,
+        "first_polled_partial_seconds": 4.277632958022878,
+        "cancel_reason": null,
+        "watchdog_triggered": false,
+        "cancel_requested_seconds": null,
+        "cancel_return_seconds": null,
+        "partial_changed_after_return": false,
+        "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+        "trace": {
+          "prefill_batches": 3,
+          "prefill_cancelled": 0,
+          "cancel_seconds": -1.0,
+          "effective_budget": 628,
+          "budget_hits": 1,
+          "protocol": 2,
+          "configured_output_budget": 0,
+          "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+          "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+        },
+        "metrics_before": {
+          "footprint": 262280256,
+          "resident": 5957173248,
+          "resident_process_peak": 5970542592,
+          "thermal": 0,
+          "metal_allocated": 5874679808
+        },
+        "metrics_after": {
+          "footprint": 263181376,
+          "resident": 5958369280,
+          "resident_process_peak": 5970542592,
+          "thermal": 0,
+          "metal_allocated": 5874679808
+        },
+        "memory_peak": {
+          "footprint": 263246912,
+          "resident": 5958402048,
+          "resident_process_peak": 5970542592,
+          "thermal": 0,
+          "metal_allocated": 5875679232
+        },
+        "sample_count": 231
+      }
+    },
+    "baseline-mtp-trace": {
+      "status": "observed_native_context_budget",
+      "covered": true,
+      "prompt_tokens": 1420,
+      "effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "full_observation": {
+        "type": "coverage",
+        "name": "natural_context_boundary",
+        "status": "observed_native_context_budget",
+        "reason": "Native output-budget guard reached without a research override",
+        "prompt_tokens": 1420,
+        "code": 1,
+        "output": "",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 18.84954054094851,
+        "first_token_seconds": 3.92579375,
+        "first_polled_partial_seconds": 3.9485543749760836,
+        "cancel_reason": null,
+        "watchdog_triggered": false,
+        "cancel_requested_seconds": null,
+        "cancel_return_seconds": null,
+        "partial_changed_after_return": false,
+        "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+        "trace": {
+          "prefill_batches": 3,
+          "prefill_cancelled": 0,
+          "cancel_seconds": -1.0,
+          "effective_budget": 628,
+          "budget_hits": 1,
+          "protocol": 2,
+          "configured_output_budget": 0,
+          "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+          "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+        },
+        "metrics_before": {
+          "footprint": 461641080,
+          "resident": 6326091776,
+          "resident_process_peak": 6340345856,
+          "thermal": 0,
+          "metal_allocated": 6084427776
+        },
+        "metrics_after": {
+          "footprint": 463115664,
+          "resident": 6328025088,
+          "resident_process_peak": 6340345856,
+          "thermal": 0,
+          "metal_allocated": 6084427776
+        },
+        "memory_peak": {
+          "footprint": 471225744,
+          "resident": 6335676416,
+          "resident_process_peak": 6340345856,
+          "thermal": 0,
+          "metal_allocated": 6087475200
+        },
+        "sample_count": 182
+      }
+    },
+    "candidate-nomtp-trace": {
+      "status": "observed_native_context_budget",
+      "covered": true,
+      "prompt_tokens": 1420,
+      "effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "full_observation": {
+        "type": "coverage",
+        "name": "natural_context_boundary",
+        "status": "observed_native_context_budget",
+        "reason": "Native output-budget guard reached without a research override",
+        "prompt_tokens": 1420,
+        "code": 1,
+        "output": "",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 23.923118959064595,
+        "first_token_seconds": 3.72403675,
+        "first_polled_partial_seconds": 3.7297535419929773,
+        "cancel_reason": null,
+        "watchdog_triggered": false,
+        "cancel_requested_seconds": null,
+        "cancel_return_seconds": null,
+        "partial_changed_after_return": false,
+        "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+        "trace": {
+          "prefill_batches": 3,
+          "prefill_cancelled": 0,
+          "cancel_seconds": -1.0,
+          "effective_budget": 628,
+          "budget_hits": 1,
+          "protocol": 2,
+          "configured_output_budget": 0,
+          "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+          "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+        },
+        "metrics_before": {
+          "footprint": 260002904,
+          "resident": 5958139904,
+          "resident_process_peak": 5989072896,
+          "thermal": 0,
+          "metal_allocated": 5302566912
+        },
+        "metrics_after": {
+          "footprint": 260691032,
+          "resident": 5959155712,
+          "resident_process_peak": 5989072896,
+          "thermal": 0,
+          "metal_allocated": 5302566912
+        },
+        "memory_peak": {
+          "footprint": 260838488,
+          "resident": 5959188480,
+          "resident_process_peak": 5989072896,
+          "thermal": 0,
+          "metal_allocated": 5303566336
+        },
+        "sample_count": 230
+      }
+    },
+    "candidate-mtp-trace": {
+      "status": "observed_native_context_budget",
+      "covered": true,
+      "prompt_tokens": 1420,
+      "effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "full_observation": {
+        "type": "coverage",
+        "name": "natural_context_boundary",
+        "status": "observed_native_context_budget",
+        "reason": "Native output-budget guard reached without a research override",
+        "prompt_tokens": 1420,
+        "code": 1,
+        "output": "",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 18.598538125050254,
+        "first_token_seconds": 4.057027084,
+        "first_polled_partial_seconds": 4.073315207962878,
+        "cancel_reason": null,
+        "watchdog_triggered": false,
+        "cancel_requested_seconds": null,
+        "cancel_return_seconds": null,
+        "partial_changed_after_return": false,
+        "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+        "trace": {
+          "prefill_batches": 3,
+          "prefill_cancelled": 0,
+          "cancel_seconds": -1.0,
+          "effective_budget": 628,
+          "budget_hits": 1,
+          "protocol": 2,
+          "configured_output_budget": 0,
+          "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+          "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+        },
+        "metrics_before": {
+          "footprint": 299406616,
+          "resident": 6147538944,
+          "resident_process_peak": 6147735552,
+          "thermal": 0,
+          "metal_allocated": 5411094528
+        },
+        "metrics_after": {
+          "footprint": 300062000,
+          "resident": 6149062656,
+          "resident_process_peak": 6149226496,
+          "thermal": 0,
+          "metal_allocated": 5411094528
+        },
+        "memory_peak": {
+          "footprint": 300553520,
+          "resident": 6149193728,
+          "resident_process_peak": 6149226496,
+          "thermal": 0,
+          "metal_allocated": 5422481408
+        },
+        "sample_count": 180
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "baseline-nomtp",
+      "right": "baseline-mtp",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "target_only_vs_mtp2",
+      "left": "candidate-nomtp",
+      "right": "candidate-mtp",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-nomtp",
+      "right": "candidate-nomtp",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "runtime_change",
+      "left": "baseline-mtp",
+      "right": "candidate-mtp",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-nomtp",
+      "right": "baseline-nomtp-trace",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "baseline-mtp",
+      "right": "baseline-mtp-trace",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-nomtp",
+      "right": "candidate-nomtp-trace",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "en-negation",
+      "input": {
+        "id": "en-negation",
+        "text": "Do not switch off the router until the update has finished.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "right_full_output": "Не выключайте маршрутизатор до завершения обновления."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "en-number",
+      "input": {
+        "id": "en-number",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "right_full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "en-roles",
+      "input": {
+        "id": "en-roles",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "right_full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "en-unicode",
+      "input": {
+        "id": "en-unicode",
+        "text": "The sign says “Café № 7” — it is open until 18:30.",
+        "target": "ru"
+      },
+      "equal": true,
+      "left_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "right_full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "ru-condition",
+      "input": {
+        "id": "ru-condition",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "If the train is delayed, call Anna, not Boris.",
+      "right_full_output": "If the train is delayed, call Anna, not Boris."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "ru-last-sentence",
+      "input": {
+        "id": "ru-last-sentence",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "right_full_output": "The first box is blue. The second box is red. Do not open the second box."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "ru-list",
+      "input": {
+        "id": "ru-list",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "right_full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon."
+    },
+    {
+      "purpose": "ordinary_vs_trace",
+      "left": "candidate-mtp",
+      "right": "candidate-mtp-trace",
+      "id": "ru-time",
+      "input": {
+        "id": "ru-time",
+        "text": "Встреча начнётся завтра в половине восьмого утра.",
+        "target": "en"
+      },
+      "equal": true,
+      "left_full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "right_full_output": "The meeting will start tomorrow at half past seven in the morning."
+    },
+    {
+      "purpose": "long_target_only_vs_mtp2",
+      "left": "baseline-nomtp-trace",
+      "right": "baseline-mtp-trace",
+      "id": "fresh-long",
+      "input": {
+        "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+        "target": "en"
+      },
+      "inputs_equal": true,
+      "equal": true,
+      "left_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "right_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning."
+    },
+    {
+      "purpose": "long_target_only_vs_mtp2",
+      "left": "candidate-nomtp-trace",
+      "right": "candidate-mtp-trace",
+      "id": "fresh-long",
+      "input": {
+        "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+        "target": "en"
+      },
+      "inputs_equal": true,
+      "equal": true,
+      "left_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "right_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning."
+    },
+    {
+      "purpose": "long_runtime_change",
+      "left": "baseline-nomtp-trace",
+      "right": "candidate-nomtp-trace",
+      "id": "fresh-long",
+      "input": {
+        "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+        "target": "en"
+      },
+      "inputs_equal": true,
+      "equal": true,
+      "left_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "right_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning."
+    },
+    {
+      "purpose": "long_runtime_change",
+      "left": "baseline-mtp-trace",
+      "right": "candidate-mtp-trace",
+      "id": "fresh-long",
+      "input": {
+        "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+        "target": "en"
+      },
+      "inputs_equal": true,
+      "equal": true,
+      "left_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "right_full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning."
+    }
+  ],
+  "changed_comparisons": [],
+  "meaning": "Full exact comparisons; semantic quality/correctness conclusions are recorded separately after reading the complete texts.",
+  "no_inference_build_or_large_input_hash": true
+}

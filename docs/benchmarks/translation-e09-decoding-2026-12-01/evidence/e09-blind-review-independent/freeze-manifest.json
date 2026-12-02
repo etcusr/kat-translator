@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "FROZEN_BEFORE_UNMASK",
+  "created_utc": "2026-12-02T07:48:22.399401+00:00",
+  "host_id": "m1-max",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-review-independent/root-independent-review.json",
+      "bytes": 366813,
+      "sha256": "27123047bc9c787946f258500e3984260147cbc8306dfb67ac24a9388ef1bc36"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-review-independent/assessment-notes.json",
+      "bytes": 49295,
+      "sha256": "80058de532fc93242e66f8cf839f8b603e8f97232bff25357fd37e347bf9714e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-review-independent/assemble-review.py",
+      "bytes": 9539,
+      "sha256": "c0dd39d250432580c56cdacf3f0cd3d642cd8d17cea5407798637030587bca54"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-review-independent/README.md",
+      "bytes": 6110,
+      "sha256": "1e60c2cfa5765179f91b512a822defd7976cf95b2cd7a720ea84a6f048a07601"
+    }
+  ],
+  "input_packets": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-screen-r1/bundle-1.json",
+      "bytes": 44098,
+      "sha256": "d7b898fd0daf56d1b750338ccd283ce0c761977b124c1f3bdf93f958704e94d5"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-screen-r1/bundle-2.json",
+      "bytes": 44203,
+      "sha256": "2526652ce03763e84b61d42dbf0f1af10048ad1b2b205b91b44e0e563ba6a927"
+    }
+  ],
+  "mapping_read": false,
+  "labelled_or_timing_outputs_read": false,
+  "other_reviewer_read": false,
+  "full_source_output_hash_validation": "PASS",
+  "reviewed_pairs": 76,
+  "reviewed_sides": 152,
+  "raw_inputs_unmodified": true,
+  "freeze_policy": "Read-only permissions on own frozen artifacts; follow-up adjudication must use a new file, preserving this review."
+}

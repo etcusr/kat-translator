@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**Mac package format (25 October):** direct builds now produce only a DMG and SHA-256 checksum file; ZIP packages are no longer generated. Four existing ZIPs were removed; their DMGs are retained and verified. Keep up to three latest releases per line; direct-download packages currently remain modern 68/69 and compatible macOS 15–26 builds 61/69. Mac App Store archives: 77/78/79; iOS: 73/74/75. Older binaries were removed; build logs were retained separately. The Mac App Store package and review are unchanged. ZIP mentions below describe historical checks.
+
 **24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](../publication/apple-store-submission-2026-10-24.md).
 
 **Local development update, 22 October:** Mac **0.6.9 (66)** and iPhone **1.0.1 (71)** add grouped Settings categories. Quick setup sits beside Models and voices; translation, recognition, OCR, voice search and downloads share one hierarchy. Model storage and saved choices are preserved. [Design](../design/apple-settings-2026-10-22.md). DMG/ZIP, compatibility and Store releases below are unchanged.
@@ -37,7 +39,7 @@ Native SwiftUI/AppKit application for Apple Silicon. There are two distribution 
 | Channel | Version | Bundle ID | Signing | Status |
 |---|---|---|---|---|
 | **Mac App Store** | **1.1.0 / build79** | `app.kattranslator` | Apple Distribution, App Sandbox | Waiting for Review; submitted 25 October, manual release |
-| Direct download (DMG/ZIP) | **0.7.0 / build69** modern + **macos15-26** | `org.openoffline.translator.mac` | Apple Development | Prepared locally; not notarized |
+| Direct download (DMG) | **0.7.0 / build69** modern + **macos15-26** | `org.openoffline.translator.mac` | Apple Development | Prepared locally; not notarized |
 
 The direct build requires macOS 27+ (the compatibility download declares macOS 15). Index 9B uses MLX + MTP2; Index 2B uses a separate llama.cpp/Metal backend. The legacy OPUS EN↔RU/UK/BE package uses a PyTorch Metal FP16 worker; catalog directions use CTranslate2 CPU INT8. The initial translation selection is Auto: installed 9B, then 2B on a strong device; otherwise a supported OPUS direction, then 2B and 9B. Saved manual choices persist. Recognition Auto is separate: Parakeet (Core ML) or classic Whisper for supported languages, Meta Omnilingual for additional recognition. See [current state](../CURRENT_STATE.md), [store build report](../publication/macos-appstore-build-2026-10-14.md) and [latest runtime acceptance](../publication/runtime-acceptance-2026-10-14.md).
 
@@ -59,6 +61,55 @@ Store-only packaging rules (in `scripts/bundle-macos-runtimes.py`, active when `
 
 The script stops if the archive contains XCTest bundles, unsandboxed executables, development-signed resource bundles, a resource bundle reusing the app ID or OpenSSL/rustls/BoringSSL markers. Details, test results inside the sandbox and the history of builds 61–66: [store build report](../publication/macos-appstore-build-2026-10-14.md).
 
+## Verified Index runtime inputs
+
+The `modern` build input now pins MLX/MLX-metal **0.32.5**, including the two extensions rebuilt with nanobind 3.1.0 / ABI v22. The `macos15` profile retains **0.32.2 / nanobind 2.15.0 / ABI v21** and is derived from the separate immutable `compatible_base`; it is never copied from the active modern runtime.
+
+| Profile | Prepared directory | Role |
+|---|---|---|
+| `modern` | `Dependencies/build/index-mlx` | Modern Mac packaging |
+| `compatible_base` | `Dependencies/build/index-mlx-base-0.32.2` | Immutable 0.32.2 input |
+| `macos15` | `Dependencies/build/index-mlx-macos15` | macOS 15–26 packaging |
+
+From the repository root, prepare these inputs explicitly when creating or replacing a frozen runtime:
+
+```bash
+python3 -B scripts/prepare-index-mlx.py \
+  --profile compatible_base \
+  --source .build/translation-experiments-2026-12-01/baseline/IndexPython \
+  --source-manifest .build/translation-experiments-2026-12-01/baseline/runtime-files.json
+
+python3 -B scripts/prepare-index-mlx.py \
+  --profile modern \
+  --source .build/translation-experiments-2026-12-01/candidate/IndexPython \
+  --source-manifest .build/translation-experiments-2026-12-01/candidate/candidate-files.json
+
+python3 -B scripts/prepare-macos15-runtime.py
+```
+
+These commands require the already verified frozen inputs and their manifests. They do not bootstrap all dependencies in an empty `Dependencies` directory. Compatibility preparation may fetch pinned runtime archives if absent from cache; it does not download model weights. Both profiles reuse the existing pinned Index model package.
+
+B0 is also archived at `.build/translation-experiments-2026-12-01/baseline`. Promotion stages a complete tree and retains the previous destination for rollback; the exact paths are in `.build/apple-mlx-integration-2026-12-02/runtime-promotion/promotion-state.json`. Bundling rejects missing, mixed or unverified profile inputs before changing the build product. For the compatibility download, prepare `compatible_base` first, then use `bash scripts/build-macos15-26.sh`.
+
+**2 December acceptance:** M1 Max 64 GiB passed six hosted checks, including real AppModel translation/cancellation/reuse/reload, and strict source/model/runtime verification. Compatibility 0.32.2 passed ten native checks on the same macOS 27.2.1 host. The fixture uses a unique sandbox container and ad-hoc signing; it is not a Store or installed release. The current CLI session has not completed production signing. iOS remains on llama.cpp/Metal/MTP2; its arm64 simulator Release build and ordinary startup passed. See the [integration evidence and limits](../benchmarks/apple-mlx-integration-2026-12-02/README.md).
+
+## E09 OPUS decoding profile
+
+The current shared worker uses scalar beam3 for RU↔EN, scalar beam5 for EN↔UK/BE and ready beam5 for prepared Text/OCR. E09 needs no additional native rebuild; packaging must use the current shared/native/OpusGPU/opus_gpu.py. The Swift readiness log no longer declares one beam: actual generation options were checked in a separate observation pass of the same packaged worker. A fresh host passed4/4 checks without skips; before/after preserved25,511 packaged Python/OPUS files,28 model files and source/settings. Direct, Store/no-TLS and Compatible share the source worker but retain separate E11 package/runtime gates. [E09 measurements and app acceptance](../benchmarks/translation-e09-decoding-2026-12-01/README.md).
+
+## E06 native direction residency
+
+The Mac catalog-direction backend now retains two prepared CT2 contexts with bounded LRU, explicit unload and safe pressure trimming. It reuses the already tested E05 native dependency; no further native ABI rebuild is required for E06. The Swift owner and lifecycle tests changed, including pending cancellation. The fresh Release host passed18 test executions with unchanged project, scheme, signing settings and entitlements. In the first launch, a build-product symlink into Downloads blocked dyld on a TCC prompt before tests; the retry used the existing embedded frameworks first and verified their actual loaded path. No access permissions were changed. Capacity-one iOS, OS-event delivery, full Voice and production installation remain separately scoped. [E06 results](../benchmarks/translation-e06-residency-2026-12-01/README.md).
+
+
+## E05 OPUS inputs and native rebuild
+
+Text and image OCR use ready segments with bounded batches: up to eight for modern Mac PyTorch Big, up to two for native CT2 catalog directions. Both enforce a combined input budget of 960 tokens, at most 480 input tokens per segment, beam five and a 512-token output limit per segment. EOS and individual retry are preserved. Voice, Quick and audio import keep scalar translation; batches never wait for a later request. iOS retains the serial fallback. [E05 implementation](../IMPLEMENTATION-opus-big.md).
+
+A build with these Swift adapters needs the matching `shared/native/OpusGPU/opus_gpu.py` worker and an OpusRuntime framework exporting `ot_opus_run_batch_direction`, with the corresponding header. `scripts/build-macos-runtimes.sh` does **not** rebuild OpusRuntime. On a fresh checkout, prepare that dependency with `bash scripts/build-opus-runtime.sh` before building the app. This script builds Mac, iOS and simulator slices from the pinned CT2 4.6.0/SentencePiece 0.2.1 sources and retains the previous generated XCFramework. If the matching framework is already prepared, reuse it. Rebuilding or relinking the Swift target alone cannot update an older native ABI.
+
+E05 verified the packed worker and native binary, passed all seven selected hosted Mac tests with unchanged signing settings, and installed the tested bridge only into the normal local **Mac dependency slice**, retaining the exact previous framework for rollback. The iOS slices were preserved. These are functional Mac results on the tested fixtures, separate from quality review and physical-iPhone acceptance. They do not record a production app installation or Store publication. [E05 report](../benchmarks/translation-e05-batch-2026-12-01/README.md) · [Retained inputs and reproduction](../benchmarks/translation-e05-batch-2026-12-01/REPRODUCE.md).
+
 ## Building the direct release
 
 Prerequisites on the build Mac: Xcode, CMake, the pinned project dependencies, Homebrew Python 3.11 for packaging, the prepared Wayu Python frontend and ONNX Runtime 1.30.0 in `.build/wayu-env`. The **destination Mac needs none of these**.
@@ -68,9 +119,9 @@ Prerequisites on the build Mac: Xcode, CMake, the pinned project dependencies, H
 3. `xcodebuild -project apps/macos/KatTranslatorMac.xcodeproj -scheme KatTranslatorMac -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/MacDerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build`
 4. `bash scripts/package-macos.sh`
 
-Artifacts: `dist/macos/Kat-translator-<version>-build<build>-mac-arm64.dmg`, ZIP and SHA256SUMS. The build bundles and relinks non-system libraries, Python and the Thai frontend. XCTest bundles and Python build configuration archives are excluded. The packaging audit rejects dependencies on absolute Homebrew/project library paths.
+Artifacts: `dist/macos/Kat-translator-<version>-build<build>-mac-arm64.dmg` and SHA256SUMS. The build bundles and relinks non-system libraries, Python and the Thai frontend. XCTest bundles and Python build configuration archives are excluded. The packaging audit rejects dependencies on absolute Homebrew/project library paths.
 
-For the compatibility download, run `bash scripts/build-macos15-26.sh` after preparing the modern Index runtime. It fetches SHA-verified macOS 15 MLX 0.32.2 wheels and standalone Python 3.11.17, builds in `.build/MacOS15DerivedData`, packages file names with `-macos15-26` and restores the default modern Xcode project on exit. It does not install the app or download model weights. The final bundle audit rejects any component requiring an OS newer than the declared minimum.
+For the compatibility download, prepare the independent `compatible_base` using the explicit commands above, then run `bash scripts/build-macos15-26.sh`. It obtains SHA-verified macOS 15 MLX 0.32.2 wheels and standalone Python 3.11.17, builds in `.build/MacOS15DerivedData`, adds `-macos15-26` to package names and restores the default modern Xcode project on exit. It does not install the app or download model weights. The final bundle audit rejects components requiring an OS newer than the declared minimum.
 
 Direct builds use the existing Apple Development certificate, **not Developer ID signed or notarized**. Both project generation and packaging use `scripts/mac-signing.py`: retain the installed Kat certificate when its key is available; otherwise, on a machine without a certificate-signed Kat, select a unique Developer ID Application identity, then a unique Apple Development identity. An unavailable installed key or ambiguous selection stops the operation. `KAT_MAC_SIGNING_IDENTITY` explicitly selects a certificate by fingerprint or exact name. The generated project reads the resolved fingerprint from ignored `.build/macos-signing.xcconfig`; run the generator before opening/building a fresh checkout. No personal certificate information belongs in the tracked project. `KAT_MAC_SIGNING_IDENTITY=-` is only for disposable builds: never install these over the main app. Hardened runtime remains disabled for the direct build. Public distribution outside the App Store without warnings still needs Developer ID signing and notarization.
 

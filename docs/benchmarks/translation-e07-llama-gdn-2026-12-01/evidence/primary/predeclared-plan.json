@@ -1,0 +1,116 @@
+{
+  "experiment": "E07 llama.cpp 0.6.0 d812 to 1.1.0 171527, same Index9B GGUF",
+  "profile": {
+    "platform": "Mac Metal, iOS-like MTP2",
+    "threads": 4,
+    "gpu_layers": 99,
+    "flash_attention": true,
+    "context": 2048,
+    "batch": 512,
+    "ubatch": 128,
+    "sampler": "existing native greedy",
+    "target_n_rs_seq": 2,
+    "draft_n_rs_seq": 0
+  },
+  "sources": {
+    "baseline": "d81235049384534c167caea52b85a694f6103d14",
+    "candidate": "171527522610996f5f0acf12334e185156ca8f44"
+  },
+  "functional_order": [
+    "baseline-nomtp",
+    "baseline-nomtp-trace",
+    "baseline-mtp-trace",
+    "baseline-mtp",
+    "candidate-nomtp",
+    "candidate-nomtp-trace",
+    "candidate-mtp-trace",
+    "candidate-mtp"
+  ],
+  "functional_cases": [
+    {
+      "id": "en-negation",
+      "target": "ru",
+      "text": "Do not switch off the router until the update has finished."
+    },
+    {
+      "id": "ru-condition",
+      "target": "en",
+      "text": "Если поезд задержится, позвоните Анне, а не Борису."
+    },
+    {
+      "id": "en-number",
+      "target": "ru",
+      "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles."
+    },
+    {
+      "id": "ru-time",
+      "target": "en",
+      "text": "Встреча начнётся завтра в половине восьмого утра."
+    },
+    {
+      "id": "en-roles",
+      "target": "ru",
+      "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday."
+    },
+    {
+      "id": "ru-list",
+      "target": "en",
+      "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон."
+    },
+    {
+      "id": "en-unicode",
+      "target": "ru",
+      "text": "The sign says “Café № 7” — it is open until 18:30."
+    },
+    {
+      "id": "ru-last-sentence",
+      "target": "en",
+      "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку."
+    }
+  ],
+  "functional_corpus": "new synthetic cases, kept separate from known timing corpus",
+  "functional_required": [
+    "successful full responses",
+    "pre/prefill/after-partial cancellation",
+    "empty cancelled raw output",
+    "reuse after cancellation and limits",
+    "long prefill",
+    "natural 2048-token context budget (mandatory integration coverage)",
+    "unload/reload",
+    "ordinary MTP2 equals the same runtime trace output",
+    "natural full/partial accept and rejection",
+    "actual candidate replay allocation"
+  ],
+  "diagnostic_output_budget_guard": {
+    "tokens": 4,
+    "scope": "Guard branch only; not actual 2048-token context exhaustion"
+  },
+  "natural_context_required_profiles": [
+    "baseline-nomtp-trace",
+    "baseline-mtp-trace",
+    "candidate-nomtp-trace",
+    "candidate-mtp-trace"
+  ],
+  "missing_natural_context_policy": "Preserve timing with a coverage limitation; block integration eligibility",
+  "baseline_static_reuse_diagnostic_only": false,
+  "target_only_parity": "Differences require independent semantic/correctness review; never automatically accepted.",
+  "upstream_cases": [
+    "rollback",
+    "rollback_bound",
+    "replay"
+  ],
+  "upstream_scope": "Exact restored logits, rollback bounds and multi-sequence replay; includes dirty fill patterns. Test-specific n_rs_seq8/context overrides are complementary to product MTP2.",
+  "timings": "Known corpus; seven blocks B1/C1,C2/B2,B3/C3,B1-end, one warmup per language direction",
+  "drift_max_absolute_percent": 5,
+  "speed_target_percent": 10,
+  "memory_target_percent": 15,
+  "quality_policy": "Every changed output and any repeated same-variant output drift needs independent review.",
+  "memory_scope": "Sampled harness process memory and upstream allocation logs; not whole-app acceptance.",
+  "attribution": "Whole llama runtime version, not isolated GDN causality; no comparison against Mac MLX.",
+  "ios_generic_compile_requested": true,
+  "device_limits": [
+    "Physical iPhone not covered",
+    "Android MTP1/Vulkan/Mali not executed",
+    "No signing, App Store, install or production integration"
+  ]
+}

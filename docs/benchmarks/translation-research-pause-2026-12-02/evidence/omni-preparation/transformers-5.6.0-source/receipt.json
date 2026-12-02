@@ -1,0 +1,76 @@
+{
+  "revision": "3e80155a968c1080f11b2710e8b31741ac5ab0ed",
+  "when": "2026-12-02T03:15:50.919416+00:00",
+  "files": [
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/LICENSE",
+      "bytes": 11418,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py",
+      "bytes": 180895,
+      "sha256": "a58e414ce37fac93c192a49a766a73ed3cefbe1af0a2b61b76f3c161aab1de47",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/models/qwen3_omni_moe/configuration_qwen3_omni_moe.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/qwen3_omni_moe/configuration_qwen3_omni_moe.py",
+      "bytes": 27330,
+      "sha256": "37931354f43a624607ee410c0161d480ea6cbdc6f26f374e19955400037ecd76",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "bytes": 96454,
+      "sha256": "3e2b6239e4b2c3e512d4f9836a1dba12e975ae652407e84f2d3c2beebf0c9528",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/models/qwen3_5/configuration_qwen3_5.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/qwen3_5/configuration_qwen3_5.py",
+      "bytes": 7572,
+      "sha256": "e2ca3e05c3f3e7ed2c4f452043bc33640c67a24799adb054ba24fab6badfbd8c",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/integrations/sdpa_attention.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/integrations/sdpa_attention.py",
+      "bytes": 4851,
+      "sha256": "87f933d1a2d8508df572da5c0748c6b24c22ff2b625796949957dcd86cc57564",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/integrations/flash_attention.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/integrations/flash_attention.py",
+      "bytes": 3370,
+      "sha256": "eb89a619af81cac345605272ee7628604fdde59bf472d397e33f20b4a7077ad9",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/models/whisper/feature_extraction_whisper.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/whisper/feature_extraction_whisper.py",
+      "bytes": 16784,
+      "sha256": "34a6d8aad9f7f274819622929e4ff74be2a136fcd61f80ec968f9e05c45c7f3a",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/audio_utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/audio_utils.py",
+      "bytes": 55156,
+      "sha256": "1c8512efe433ab0e529510fa7453f5500393e5093a9634e1e8f9179a5af57016",
+      "ok": true
+    },
+    {
+      "file": "src/transformers/modeling_utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/modeling_utils.py",
+      "bytes": 258912,
+      "sha256": "b78bf8e138b88c2b0db96c7f2c9686238351ec9b8ea9db93072aaef387959d1c",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+e04a-directions-05-baseline 0 warm-de-ru result 0.2294
+e04a-directions-05-baseline 0 warm-en-es result 0.2829
+e04a-directions-05-baseline 0 warm-es-en result 0.199
+e04a-directions-05-baseline 0 warm-ru-de result 0.229
+e04a-directions-05-baseline 1 de-ru-date result 0.2725
+e04a-directions-05-baseline 1 ru-de-pressure result 0.2388
+e04a-directions-05-baseline 1 en-es-parts result 0.2716
+e04a-directions-05-baseline 1 en-es-negation-time result 0.2095
+e04a-directions-05-baseline 1 es-en-condition result 0.2349
+e04a-directions-05-baseline 1 es-en-price result 0.1283
+e04a-directions-05-baseline 1 ru-de-roles result 0.2195
+e04a-directions-05-baseline 1 de-ru-replacement result 0.2158

@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "native_adapter_checks": [
+    "ctypes pointer ABI and order",
+    "per-item capacity",
+    "reject cancel partial contents"
+  ],
+  "worker_unit_tests": 15,
+  "worker_unit_seconds": 0.145,
+  "scalar_ast_unchanged": true,
+  "torch_imported": false,
+  "native_library_loaded": false,
+  "heavy_work_performed": false,
+  "files": [
+    {
+      "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "<REPO>/scripts/validation/test_opus_gpu_worker.py",
+      "bytes": 10303,
+      "sha256": "7368c02573ec217bf59dbb961bf23edbc4000e4acf04970cc71fa80abd69683e"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_native_production.py",
+      "bytes": 18588,
+      "sha256": "cc0ff4e88627df013276e3b0cca5a59b9941a186bdb04204fc3666c56ee04e8f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_bench.py",
+      "bytes": 12659,
+      "sha256": "61782a6c9f1e8ac59d81efd212d9ffe09ba15a3286fa196fdfec9b666783b978"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_probe.py",
+      "bytes": 11075,
+      "sha256": "b707e54f35ed4bbb6837bebbbcaa2f22782af26978174d50d7851c3930b75793"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_production_confirm.py",
+      "bytes": 13171,
+      "sha256": "63fe1000c6414728c4fb146710355492f46598b64a2079231193341b00fa319c"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e05_native_production_bench.py",
+      "bytes": 12301,
+      "sha256": "39e1f9edadf60f5af338351ed2631283e5b2c2fab05bd4b6339d20a8153274b5"
+    }
+  ]
+}

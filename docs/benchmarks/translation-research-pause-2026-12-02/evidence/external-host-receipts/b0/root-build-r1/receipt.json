@@ -1,0 +1,49 @@
+{
+  "schema": "kat.e11.root-build.v1",
+  "status": "build_passed_not_executed",
+  "host_id": "m1-max",
+  "variant": "b0-reconstruction",
+  "preparation": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/preparation.json",
+    "bytes": 250175,
+    "sha256": "e335d3a3dcc98f666d00a8e788e60f3de77e069148a083eff45785d4bc0d76cd"
+  },
+  "argv": [
+    "xcodebuild",
+    "-project",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/source/apps/macos/KatTranslatorMac.xcodeproj",
+    "-scheme",
+    "KatTranslatorMac",
+    "-configuration",
+    "Release",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-derivedDataPath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/DerivedData",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES",
+    "build-for-testing",
+    "-only-testing:MacRuntimeTests/MacMLXIntegrationTests/testE11ClosedAudioSelectedBackendsAndCombinedMemory"
+  ],
+  "command_environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "cwd": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/source",
+  "started": "2026-12-01T22:43:34.216916-08:00",
+  "scope": "Compile/link/build-for-testing only, no test execution, model inference, installation or publication",
+  "source_files_verified_before": 1404,
+  "build_pid": 19270,
+  "exit_code": 0,
+  "source_files_verified_after": 1404,
+  "finished": "2026-12-01T22:46:01.691220-08:00",
+  "log": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/root-build-r1/build.log",
+    "bytes": 1227165,
+    "sha256": "302a1e20e2c0a6d9b8fa9ab558ffb1ad8f07a74427399eed19b8aed15d9baa3d"
+  }
+}

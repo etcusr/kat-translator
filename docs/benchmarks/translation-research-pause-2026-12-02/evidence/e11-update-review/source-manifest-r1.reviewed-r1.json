@@ -1,0 +1,76 @@
+{
+  "schema": "kat.e11.update-source-manifest.v1",
+  "created": "2026-12-01T23:41:35.566332-08:00",
+  "status": "source_frozen_pending_independent_review_typecheck_build_execution",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_fixture.py",
+      "bytes": 30367,
+      "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_preservation.swift",
+      "bytes": 25722,
+      "sha256": "1fa71ad5d1ed6c1f998842cd17164a883668bfc9e9c8ec565e5f58bfbbf3ab6d"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/README.ru.md",
+      "bytes": 17364,
+      "sha256": "c680c0058c3e56c45d73bc975c477a9d47f9250155fb0ea7204ae5555b5fdba9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-checks-r2.json",
+      "bytes": 7649,
+      "sha256": "ff57d59434471715ca33db043b4a8eb38302fcd2c77b133b81f0b790d14bb2b8"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/check_sources_r2.py",
+      "bytes": 5967,
+      "sha256": "e22d9d4d3124a36ce52e56910b180dca9e39f66f342efcaa9fd7b4e97c0e56d1"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r2/MacMLXIntegrationTests.swift",
+      "bytes": 93161,
+      "sha256": "58e008fe39b602ed15fa1e1e76dd80377b1e21d25602f3fa53700615961f9c54"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r2/KatMacApp.swift",
+      "bytes": 12162,
+      "sha256": "cbb62701d051d5c1ae9d75894f56405bcc1b2a629cb81408baffac2ca1a8f934"
+    }
+  ],
+  "core_r4": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r4.json",
+    "bytes": 2572,
+    "sha256": "c57a81716fd1bae3752893d02c294c8228dbf99cad23dfb666580ac64ba87911"
+  },
+  "checks": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-checks-r2.json",
+    "bytes": 7649,
+    "sha256": "ff57d59434471715ca33db043b4a8eb38302fcd2c77b133b81f0b790d14bb2b8"
+  },
+  "same_container": true,
+  "source_controlled_changes": [
+    "scripts/research/mac-index-runtime/e11_update_fixture.py",
+    "scripts/research/mac-index-runtime/e11_update_preservation.swift"
+  ],
+  "scope": "Two new research helper/template files only; original registered test, production sources/settings, B0/Bn core freezes and successful hosts unchanged.",
+  "performed": [
+    "Python AST",
+    "Swift frontend parse of combined test and exact startup-hook preview",
+    "12 small source/catalog Bn comparisons",
+    "9 core source pins unchanged",
+    "targeted self-review"
+  ],
+  "not_performed": [
+    "independent review",
+    "Swift typecheck",
+    "build",
+    "helper import or prepare/stage/seal/activation",
+    "large runtime/model hashes/copies",
+    "model inference",
+    "app installation",
+    "device or signing operations",
+    "production update"
+  ]
+}

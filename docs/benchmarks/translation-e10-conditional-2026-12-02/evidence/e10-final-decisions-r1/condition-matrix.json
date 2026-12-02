@@ -1,0 +1,51 @@
+[
+  {
+    "branch": "Hy30 working80 review/disclosure",
+    "entry_condition": "Existing completed working80 with corrected public packet",
+    "condition_met": true,
+    "executed": "Both full semantic freezes, all574occurrences verified; no repeated working inference/analyzer/extraction",
+    "result": "Prospective final100 admitted"
+  },
+  {
+    "branch": "Hy30 final100",
+    "entry_condition": "Frozen working quality signal and transparent cost justify prospective confirmation",
+    "condition_met": true,
+    "executed": "Fresh Bn/model input verification, fixed native greedy,7processes,700+14,2complete freezes,714occurrences audited",
+    "result": "not_promoted_after_final100"
+  },
+  {
+    "branch": "Hy30 app/integration/expansion",
+    "entry_condition": "Final confirmation supports a useful bounded product profile",
+    "condition_met": false,
+    "executed": false,
+    "result": "No app/catalog/default integration; source feasibility retained, not an access blocker"
+  },
+  {
+    "branch": "NativeLong expansion/integration",
+    "entry_condition": "Both full document-screen reviews demonstrate quality advantage with acceptable costs",
+    "condition_met": false,
+    "executed": "Existing both reviews/disclosure retained; no new model runs",
+    "result": "not_promoted_from_limited_document_screen; retain Bn chunking"
+  },
+  {
+    "branch": "Omni technical sidecar",
+    "entry_condition": "Saved r2 child completed8calls but outer static-null guard fails",
+    "condition_met": true,
+    "executed": "Only source-bound defaults/actualkwargs guard revalidation and independent review, no new inference",
+    "result": "Scoped technical pass; historical outer fail unchanged"
+  },
+  {
+    "branch": "Omni functional32/app-baseline/integration",
+    "entry_condition": "Minimal semantic target-language gate passes",
+    "condition_met": false,
+    "executed": false,
+    "result": "4wrong-target translations on2unique synthetic audio remain; local BF16/MPS/SDPA profile only"
+  },
+  {
+    "branch": "New base Index weights screen",
+    "entry_condition": "Base Index weights changed",
+    "condition_met": false,
+    "executed": false,
+    "result": "Fresh accepted Bn inventory/model pins unchanged; no rescreen"
+  }
+]

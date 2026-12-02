@@ -1,0 +1,21 @@
+Kat Index: MLX MTP2; native kernels active
+NATIVE_CASE_BEGIN pre_cancel
+NATIVE_CASE_END pre_cancel code=2 pass=1 partials=0 seconds=0.000000
+NATIVE_CASE_BEGIN input_limit
+NATIVE_CASE_END input_limit code=1 pass=1 partials=0 seconds=0.006953
+NATIVE_CASE_BEGIN output_limit
+NATIVE_CASE_END output_limit code=1 pass=1 partials=0 seconds=2.152750
+NATIVE_CASE_BEGIN ru_en_stream
+NATIVE_CASE_END ru_en_stream code=0 pass=1 partials=20 seconds=0.591774
+NATIVE_CASE_BEGIN first_partial_cancel
+NATIVE_CASE_END first_partial_cancel code=2 pass=1 partials=1 seconds=0.450666
+NATIVE_CASE_BEGIN reuse_after_partial_cancel
+NATIVE_CASE_END reuse_after_partial_cancel code=0 pass=1 partials=20 seconds=0.593207
+NATIVE_CASE_BEGIN en_ru_stream
+NATIVE_CASE_END en_ru_stream code=0 pass=1 partials=20 seconds=0.619262
+NATIVE_CASE_BEGIN ru_en_after_direction_switch
+NATIVE_CASE_END ru_en_after_direction_switch code=0 pass=1 partials=20 seconds=0.604738
+NATIVE_CASE_BEGIN external_thread_cancel
+NATIVE_CASE_END external_thread_cancel code=2 pass=1 partials=0 seconds=0.410590
+NATIVE_CASE_BEGIN reuse_after_thread_cancel
+NATIVE_CASE_END reuse_after_thread_cancel code=0 pass=1 partials=20 seconds=0.612985

@@ -1,0 +1,51 @@
+{
+  "schema": "kat.nativelong.masking-source-freeze.v1",
+  "host_id": "m1-max",
+  "status": "SOURCE_AND_SYNTHETIC_CHECKS_FROZEN_ACTUAL_EXTRACTION_PENDING",
+  "files": [
+    {
+      "path": "blind_documents.py",
+      "bytes": 25512,
+      "sha256": "6381a3c1831f63dd0259393bd2fa2f9453758395f28badd9f920810e4934c40c"
+    },
+    {
+      "path": "input-pins.private.json",
+      "bytes": 5134,
+      "sha256": "7e03f05324fc9a28e2d792754b1aa00439843f5f1d0b3a47e0cac3cc7f1a2726"
+    },
+    {
+      "path": "label-key.private.bin",
+      "bytes": 32,
+      "sha256": "eb7bf758068217b944f25008306d12203d12620c626a9a3195480fc952df9207"
+    },
+    {
+      "path": "source-checks-r1.json",
+      "bytes": 2190,
+      "sha256": "b1eec5ddde04a0956a71e76ccf987b4e2c557b507b667bb0ef63ac9851deb1f0"
+    },
+    {
+      "path": "source-checks-r2.json",
+      "bytes": 1245,
+      "sha256": "e6165fc027525c9e98aca2543e5b2b84a0bd59230e4eadb0a353767d3622763d"
+    },
+    {
+      "path": "source-before-completed-raw-pin.py",
+      "bytes": 25463,
+      "sha256": "1e480f2204c55a64c3da72b938a5b5c23b92a1c1b0adff9a9b717a80a8ea3db8"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 5432,
+      "sha256": "2b706ee67cd96976b2ef5997a901b48f25da5c39054249193e3d6560a89e5377"
+    }
+  ],
+  "active_candidate_plan_sha256": "319eaa2ec01b772d94e26f83edbf5975c9553702de3eca03ed451a252980fac0",
+  "active_bridge_manifest_sha256": "ddee55d7ba8d556c848afa934b10b8c4543fc8b56783ecacf142816c728f8bbe",
+  "expected_candidate_raw_sha256": "1dbe2d54e1b3dcecc06311c1424987494d1192fe4f5434a49c2f3f7f21c276fe",
+  "raw_pin_source": "root completion message; candidate outputs not read by preparer before freeze",
+  "checks": "source-checks-r2.json",
+  "actual_candidate_output_read": false,
+  "model_runtime_imports_or_execution": false,
+  "independent_source_review": "pending",
+  "next_gate": "Independent narrow source review, then root-authorized PACKETS GO. No further source change without a concrete blocker and preserved successor evidence."
+}

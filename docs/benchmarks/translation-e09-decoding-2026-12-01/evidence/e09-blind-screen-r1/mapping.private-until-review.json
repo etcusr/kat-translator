@@ -1,0 +1,373 @@
+{
+  "seed": 941209,
+  "bundles": {
+    "bundle-1": {
+      "schedule": ".build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-schedule.json",
+      "schedule_sha256": "d928e77f48b432c887500afa2db6da9c250bcd7da619886185ddf86ea72ca628",
+      "source_results": [
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-01-baseline.jsonl",
+          "sha256": "fa6b8b5dbe9b96a3511cb8fff092df7252edd483cead355539133f13fe0670ce"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-02-candidate.jsonl",
+          "sha256": "2aaa3be151ca33dde5749c2a7bc854033b9033c13cb574832bcdd76ca5c166fb"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-03-candidate.jsonl",
+          "sha256": "42850ed34fda44e7c40a46b5d000268bb9efbaf6fa1ade30919f82099780add1"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-04-baseline.jsonl",
+          "sha256": "f1bc62c168c70bcdd82853d4241558101adedd0528085e5a65b81663939f19dd"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-05-baseline.jsonl",
+          "sha256": "78b5e04696edd1906282abcdb013c70a1ed21dfd0198d76a0f7fea1af74b9ae4"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs1-06-candidate.jsonl",
+          "sha256": "fa398406a357a787ca4e948e37b678dff13186568ad2b5d88526de07a4015326"
+        }
+      ],
+      "cases": {
+        "prior-ru-airport": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-booking": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-time": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-negation": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-bank-alone": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-bank-context": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-paragraph": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-airport": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-booking": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-time": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-negation": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-bank-alone": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-river": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-bank-money": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-gender-context": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-paragraph": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-en01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-en02": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-ru01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-ru02": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-synthetic_long_ru": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-travel_ru": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-cooling": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-software": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-logistics": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-standby": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "challenge-dates": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-condition": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "challenge-numbers": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "challenge-roles": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-conditional": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-roles": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-ru-ocr-list": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-time-modal": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-embedded-instruction": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-units": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-document": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-ocr-boundary": {
+          "A": "candidate",
+          "B": "baseline"
+        }
+      }
+    },
+    "bundle-2": {
+      "schedule": ".build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-schedule.json",
+      "schedule_sha256": "c1d5fd3a67dc4dc523930c5a7249e01b888300448a2a3fff78eb8acdfe5db97d",
+      "source_results": [
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-01-baseline.jsonl",
+          "sha256": "03e13b24217ba8ba1e3c6c32673f259784dd52760f192367af649c0fb324a20e"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-02-candidate.jsonl",
+          "sha256": "7961d5b36dceb29a46a01c0a9a086980f7901e5ffcd02ad59d6075e9ac91b664"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-03-candidate.jsonl",
+          "sha256": "5337b5df10fea9e56dc25a16c1465aefdd133f8be4cc468337e774009efb410b"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-04-baseline.jsonl",
+          "sha256": "07521dadfdd1010a5f8af2501fc11088e0093e2e27df5775fd92e2d097f65944"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-05-baseline.jsonl",
+          "sha256": "5d34850d300793219e36f6b1f8812f6df1f4b370f1b5b27ca57a7b66c1f8cac4"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/e09-screen-beam5-vs3-06-candidate.jsonl",
+          "sha256": "eb5530627ec2bc3e8cb11d45d27971ee7257cc1547d33903712eea103486f715"
+        }
+      ],
+      "cases": {
+        "prior-ru-airport": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-booking": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-time": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-negation": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-bank-alone": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-bank-context": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-paragraph": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-airport": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-booking": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-time": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-negation": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-alone": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-river": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-money": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-gender-context": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-paragraph": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-en01": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-en02": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-ru01": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-ru02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-synthetic_long_ru": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-travel_ru": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-cooling": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-software": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-logistics": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-standby": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-dates": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "challenge-condition": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-numbers": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-roles": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-ru-conditional": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-roles": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-ocr-list": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-time-modal": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-ru-embedded-instruction": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-units": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-document": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-en-ocr-boundary": {
+          "A": "baseline",
+          "B": "candidate"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "<MAC_DEVICE_ID>",
+        "deviceName" : "My Mac",
+        "modelName" : "MacBook Pro",
+        "osBuildNumber" : "26B131",
+        "osVersion" : "27.2.1",
+        "platform" : "macOS"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "KatTranslatorMac · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796188067.042,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796187735.049,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "The test runner hung before establishing connection.",
+      "targetName" : "MacRuntimeTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "Kat translator (7584) encountered an error",
+      "testName" : "Kat translator (7584) encountered an error"
+    }
+  ],
+  "title" : "Test - KatTranslatorMac",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

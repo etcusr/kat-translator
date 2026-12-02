@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "status": "prepared_not_compiled_or_run",
+  "host": "Apple M1 Max",
+  "runtime": "<REPO>/Dependencies/build/index-mlx/IndexPython",
+  "worker": "<REPO>/shared/native/IndexMLX",
+  "model": "<REPO>/model-store/research/index9b-mlx-60fdfb",
+  "metrics": {
+    "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+    "bytes": 50864,
+    "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+  },
+  "python": {
+    "path": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "bytes": 17294560,
+    "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c"
+  },
+  "run_environment": {
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ""
+  },
+  "bn_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+    "bytes": 3109,
+    "sha256": "87a725b0cbc9464ea8e8991500419d38472c62917a489148c615e3f9b46a2018"
+  },
+  "accepted_description": "Index9B / MLX0.32.5 / MTP2",
+  "known_corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/known-corpus.json",
+    "bytes": 11447,
+    "sha256": "da6d7843ebd74e3c399e8c1a61952c456936d875788440bc5e36b103188a65b9"
+  },
+  "fresh_corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/fresh-corpus.json",
+    "bytes": 23384,
+    "sha256": "485f1d7caa679c0f8479439fab3239801b8edfc2e853dccff8690a8ec3d9d6b8"
+  },
+  "planner_sources": [
+    {
+      "relative": "scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+      "path": "<REPO>/scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+      "bytes": 5991,
+      "sha256": "c1bf366a04b7333fd1de2eaf41d4455eba953dab58eb3f6d01ac9824290f6e01",
+      "frozen_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/scripts/research/mac-context-terms/DocumentGatePlanner.swift"
+    },
+    {
+      "relative": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+      "bytes": 3838,
+      "sha256": "5250faafa7975d836b501536085adfcb72a2a6ae690f2b9ef9fd6bfa99b455c0",
+      "frozen_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift"
+    },
+    {
+      "relative": "shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+      "bytes": 1900,
+      "sha256": "191ab4983d301fc06594af315cf87d9c80113077590e81bbff49fd77e459ef6a",
+      "frozen_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift"
+    },
+    {
+      "relative": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+      "bytes": 759,
+      "sha256": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786",
+      "frozen_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift"
+    },
+    {
+      "relative": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "bytes": 1419,
+      "sha256": "75789240d204646eae21343bc0aa46e38cb3c723e0bdf1563090473cd79de34f",
+      "frozen_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift"
+    }
+  ],
+  "context_sources": [
+    {
+      "relative": "apps/macos/MLXTranslationBackend.swift",
+      "path": "<REPO>/apps/macos/MLXTranslationBackend.swift",
+      "bytes": 12154,
+      "sha256": "5132af61ee5880fe4f02f760d35efa2928d103f2c04d4b7155c7e00657abb103"
+    },
+    {
+      "relative": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "bytes": 5958,
+      "sha256": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f"
+    },
+    {
+      "relative": "scripts/research/mac-context-terms/corpus_runner.py",
+      "path": "<REPO>/scripts/research/mac-context-terms/corpus_runner.py",
+      "bytes": 4658,
+      "sha256": "250cf12dcba69239ea46db611f7ff9ab2b69f41c31745c1a8472b049d3bf90f7"
+    },
+    {
+      "relative": "scripts/research/mac-context-terms/runner.py",
+      "path": "<REPO>/scripts/research/mac-context-terms/runner.py",
+      "bytes": 9974,
+      "sha256": "cb9d544377140bcbd2e6b4d14a357697cb4f45e37cf1d1c4245194756a86404a"
+    },
+    {
+      "relative": "scripts/research/mac-index-runtime/bench.py",
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "relative": "scripts/research/mac-index-runtime/opus_bench.py",
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "relative": "shared/native/IndexMLX/index_mlx.py",
+      "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+      "bytes": 6497,
+      "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+    },
+    {
+      "relative": "Dependencies/index-mlx.lock.json",
+      "path": "<REPO>/Dependencies/index-mlx.lock.json",
+      "bytes": 6741,
+      "sha256": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-context-terms/document_gate.py",
+      "bytes": 20654,
+      "sha256": "6797a453791d63777452da5b140e73ca422b075679a6a276fe7cd65246c1254b"
+    }
+  ],
+  "swift_planner": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/DocumentGatePlanner",
+  "planner_compile_argv": [
+    "xcrun",
+    "swiftc",
+    "-O",
+    "-target",
+    "arm64-apple-macos15.0",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/sources/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+    "-o",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/DocumentGatePlanner"
+  ],
+  "schedule": [
+    {
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 1
+    },
+    {
+      "case_id": "cooling",
+      "repeat": 1
+    },
+    {
+      "case_id": "support_dialogue",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "repeat": 1
+    },
+    {
+      "case_id": "logistics",
+      "repeat": 1
+    },
+    {
+      "case_id": "support_dialogue",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "repeat": 2
+    },
+    {
+      "case_id": "logistics",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 2
+    },
+    {
+      "case_id": "cooling",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 2
+    }
+  ],
+  "repeats": 2,
+  "order_seed": 10071,
+  "controls": [
+    {
+      "id": "control-ru-en",
+      "source": "ru",
+      "target": "en",
+      "text": "Поезд отправляется завтра в 07:45. Не забудьте билет."
+    },
+    {
+      "id": "control-en-ru",
+      "source": "en",
+      "target": "ru",
+      "text": "The library opens on Monday at ten. Please keep the receipt."
+    }
+  ],
+  "hypothesis": "Check current accepted product chunks for material document completeness/coherence/terminology errors before downloading NativeLong.",
+  "settings": {
+    "chunks": true,
+    "chunk_tokens": 128,
+    "glossary": false,
+    "context": 2048,
+    "prompt_cap": 1536,
+    "mtp_depth": 2
+  },
+  "run_argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-context-terms/document_gate.py",
+    "run",
+    "--plan",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-prepared/plan.json"
+  ],
+  "criteria": {
+    "candidate_gate": "Explicit review finds important remaining document errors; runtime failures are diagnosed separately.",
+    "no_auto_admission": true,
+    "review_before_candidate_outputs": true,
+    "absolute_control_drift_percent": 5,
+    "fresh_cohort_separate": true,
+    "no_speed_gain_claim": true
+  },
+  "limitations": [
+    "Research CLI executes unchanged production Swift planning/preflight/retry/joiner and real Bn worker; not a hosted app/UI test",
+    "OCR mode replays recognized blocks; no OCR recognition or image layout scoring",
+    "Existing corpus results were historical M3 measurements; this fresh M1 run is a separate gate",
+    "Runtime/model full verification occurs only in the explicit run; preparation checks metadata and source pins"
+  ]
+}

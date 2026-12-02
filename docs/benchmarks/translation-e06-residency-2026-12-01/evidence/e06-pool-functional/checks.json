@@ -1,0 +1,110 @@
+[
+  {
+    "name": "reference_A_complete",
+    "passed": true
+  },
+  {
+    "name": "reference_B_complete",
+    "passed": true
+  },
+  {
+    "name": "reference_C_complete",
+    "passed": true
+  },
+  {
+    "name": "reference_pool_freed_before_candidate",
+    "passed": true
+  },
+  {
+    "name": "lru_1_exact_output",
+    "passed": true
+  },
+  {
+    "name": "lru_1_native_load_counter",
+    "passed": true
+  },
+  {
+    "name": "lru_1_order_and_bound",
+    "passed": true
+  },
+  {
+    "name": "lru_2_exact_output",
+    "passed": true
+  },
+  {
+    "name": "lru_2_native_load_counter",
+    "passed": true
+  },
+  {
+    "name": "lru_2_order_and_bound",
+    "passed": true
+  },
+  {
+    "name": "lru_3_exact_output",
+    "passed": true
+  },
+  {
+    "name": "lru_3_native_load_counter",
+    "passed": true
+  },
+  {
+    "name": "lru_3_order_and_bound",
+    "passed": true
+  },
+  {
+    "name": "lru_4_exact_output",
+    "passed": true
+  },
+  {
+    "name": "lru_4_native_load_counter",
+    "passed": true
+  },
+  {
+    "name": "lru_4_order_and_bound",
+    "passed": true
+  },
+  {
+    "name": "lru_5_exact_output",
+    "passed": true
+  },
+  {
+    "name": "lru_5_native_load_counter",
+    "passed": true
+  },
+  {
+    "name": "lru_5_order_and_bound",
+    "passed": true
+  },
+  {
+    "name": "precancel_C_empty_and_no_load",
+    "passed": true
+  },
+  {
+    "name": "recovery_C_exact_warm",
+    "passed": true
+  },
+  {
+    "name": "precancel_B_empty_and_no_load",
+    "passed": true
+  },
+  {
+    "name": "recovery_B_exact_warm",
+    "passed": true
+  },
+  {
+    "name": "both_models_unloaded_with_counters_retained",
+    "passed": true
+  },
+  {
+    "name": "reload_C_exact_one_load",
+    "passed": true
+  },
+  {
+    "name": "reload_B_exact_one_load",
+    "passed": true
+  },
+  {
+    "name": "all_contexts_freed",
+    "passed": true
+  }
+]

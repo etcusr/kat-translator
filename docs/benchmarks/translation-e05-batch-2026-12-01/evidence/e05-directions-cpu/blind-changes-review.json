@@ -1,0 +1,34 @@
+{
+  "scope": "Masked model-assisted review of every changed E05 native directional document across batch1/2/4. Full source and all unique answers reviewed before revealing batch labels; no human-panel claim.",
+  "cases": [
+    {
+      "id": "e05-de-ru-rental",
+      "preferred": "B",
+      "differences": [
+        {
+          "answer": "A",
+          "severity": "minor",
+          "confidence": "high",
+          "type": "noun_phrase",
+          "finding": "Der Mietwagen means the rented car. Аренда автомобиля должна быть возвращена names the rental instead of the car and is awkward; the vehicle-return action, date and deadline remain recoverable from context. B explicitly names the car."
+        }
+      ],
+      "shared_checks": "All four segments are present; 22 November, 08:10, the child seat/navigation negation, closed-office condition, silver mailbox and before-engine-off instruction are preserved."
+    },
+    {
+      "id": "e05-ru-de-equipment",
+      "preferred": "tie",
+      "differences": [],
+      "shared_limitations": [
+        {
+          "severity": "minor",
+          "confidence": "medium",
+          "type": "terminology",
+          "finding": "Zeitschrift usually means periodical; the report/table context suggests log/register. The same choice occurs in both variants."
+        }
+      ],
+      "shared_checks": "zeigt ... an versus zeigt ... are equivalent display formulations; 6.4 volts, disconnected lower sensor, retaining cable until measurement is complete, April and only-first-version restriction are preserved."
+    }
+  ],
+  "decision_before_unmask": "One local minor noun-phrase difference and one equivalent formulation; no new critical or major semantic error established in the changed outputs. Byte parity is still false and the predeclared batch8 gate must remain false."
+}

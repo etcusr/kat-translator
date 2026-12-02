@@ -1,0 +1,168 @@
+{
+  "input_pins": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/run.json",
+      "bytes": 8218,
+      "sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/failed.json",
+      "bytes": 8218,
+      "sha256": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/before.json",
+      "bytes": 98189,
+      "sha256": "5113c6ac0dd4e5092985688bfeeb429b06638bfe3ba798deb2bf2b9276f36bc7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/after.json",
+      "bytes": 98189,
+      "sha256": "5113c6ac0dd4e5092985688bfeeb429b06638bfe3ba798deb2bf2b9276f36bc7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/model/report.json",
+      "bytes": 16940,
+      "sha256": "52cd0bcfd1fcaad320be9f9b6c4f64e91189ca44ecb7f744336e6cff27930c28"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r2/model/import-origins.json",
+      "bytes": 202034,
+      "sha256": "8fe3ab90b58d1a688d13257c264874b3a544ff9e56989b96dc797a8eb714070b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r2.json",
+      "bytes": 6121,
+      "sha256": "e7f8b90c532cba32e5733ef7c53535d17732076a81a43b40d6f1ae0c411a9ba6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-quality-r1/review.json",
+      "bytes": 11246,
+      "sha256": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r2/run_model.py",
+      "bytes": 37780,
+      "sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+      "bytes": 19579,
+      "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "bytes": 13440,
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/environment-plan.json",
+      "bytes": 204649,
+      "sha256": "443852a14385f31d5be3eee38bd09cda4ae2a25b3cbe29e979358b4ac0a162ab"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+      "bytes": 11009,
+      "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+      "bytes": 13272,
+      "sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/audio-profile.json",
+      "bytes": 2126,
+      "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/generation/utils.py",
+      "bytes": 211610,
+      "sha256": "2cf094451e1f30391c3449cfd44828ab8b27ba721ae2cdc0a0415413689b0f9c"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/generation/configuration_utils.py",
+      "bytes": 97035,
+      "sha256": "2835c193bfad29bdea151bf02fba7fff81da1d678cd8c57ef32bbd1faca17309"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers-5.6.0.dist-info/RECORD",
+      "bytes": 248854,
+      "sha256": "5c274b554035376984616fe3f076568d89395eabae2abd8633da136a5c686fa3"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/index_omni/audio_generation.py",
+      "bytes": 1743,
+      "sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2"
+    },
+    {
+      "path": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/index_omni/loader.py",
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    }
+  ],
+  "source_global_defaults": {
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "do_sample": false
+  },
+  "null_constructor": {
+    "num_beams": "self.num_beams = kwargs.pop(\"num_beams\", None)",
+    "num_return_sequences": "self.num_return_sequences = kwargs.pop(\"num_return_sequences\", None)",
+    "do_sample": "self.do_sample = kwargs.pop(\"do_sample\", None)"
+  },
+  "merge_order": [
+    "generation_config.update(**self.generation_config.to_dict(), defaults_only=True, allow_custom_entries=True)",
+    "generation_config.update(**global_defaults, defaults_only=True)",
+    "model_kwargs = generation_config.update(**kwargs)"
+  ],
+  "official_generate_keyword_names": [
+    "inputs_embeds",
+    "attention_mask",
+    "max_new_tokens",
+    "do_sample",
+    "temperature",
+    "eos_token_id",
+    "pad_token_id"
+  ],
+  "record_matches": [
+    {
+      "path": "transformers/generation/utils.py",
+      "record_hash": "sha256=LPCURR4fMDkcNEnP1Egoq4snunIa4s3AoEFUE2ibD5w",
+      "bytes": 211610
+    },
+    {
+      "path": "transformers/generation/configuration_utils.py",
+      "record_hash": "sha256=KDXBk7-tKb3qFRvwL7p__4HaHWeM2MV-8yu9H6yhcwk",
+      "bytes": 97035
+    }
+  ],
+  "historical_actual_module_paths": {
+    "transformers.generation.utils": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/generation/utils.py",
+    "transformers.generation.configuration_utils": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/generation/configuration_utils.py",
+    "index_omni.audio_generation": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/index_omni/audio_generation.py",
+    "index_omni.loader": "<REPO>/.build/e10-omni-prep/weights-official2b-audio/index_omni/loader.py"
+  },
+  "historical_per_file_sha_capture": {
+    "transformers.generation.utils": {
+      "captured": false
+    },
+    "transformers.generation.configuration_utils": {
+      "captured": false
+    },
+    "index_omni.audio_generation": {
+      "captured": true,
+      "section": "model.files",
+      "sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2"
+    },
+    "index_omni.loader": {
+      "captured": true,
+      "section": "model.files",
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    }
+  },
+  "effective_runtime_capture": false,
+  "evidence_limit": "New source hashes/RECORD verification and old actual module paths support inference; old preflight did not hash the two generation files individually.",
+  "prepare_generation_config_source": "def _prepare_generation_config(\n        self: \"GenerativePreTrainedModel\",\n        generation_config: GenerationConfig | None,\n        **kwargs: Any,\n    ) -> tuple[GenerationConfig, dict]:\n        \"\"\"\n        Prepares the base generation config, then applies any generation configuration options from kwargs. This\n        function handles retrocompatibility with respect to configuration files.\n        \"\"\"\n        # parameterization priority:\n        # user-defined kwargs or `generation_config` > `self.generation_config` > global default values\n        # TODO (joao): per-model generation config classes.\n\n        generation_config_provided = generation_config is not None\n        if generation_config is None:\n            # Users may modify `model.config` to control generation. This is a legacy behavior and is not supported anymore\n            if len(self.config._get_generation_parameters()) > 0:\n                raise ValueError(\n                    \"You have modified the pretrained model configuration to control generation \"\n                    f\"We detected the following values set - {self.config._get_generation_parameters()}. \"\n                    \"This strategy to control generation is not supported anymore. Please use and modify `model.generation_config` \"\n                    \"(see https://huggingface.co/docs/transformers/generation_strategies#default-text-generation-configuration )\",\n                )\n            generation_config = GenerationConfig()\n\n        # `torch.export.export` usually raises an exception if it is called\n        # with ``strict=True``. deepcopy can only be processed if ``strict=False``.\n        generation_config = copy.deepcopy(generation_config)\n\n        # First set values from the loaded `self.generation_config`, then set default values (BC)\n        #\n        # Only update values that are `None`, i.e. these values were not explicitly set by users to `generate()`,\n        # or values that are not present in the current config, i.e. custom entries that were set via `**kwargs`.\n        # Thus we use the specific kwargs `defaults_only=True` (`None` values only) and `allow_custom_entries=True`\n        # (custom entries are carried over).\n        global_defaults = self.generation_config._get_default_generation_params()\n        generation_config.update(**self.generation_config.to_dict(), defaults_only=True, allow_custom_entries=True)\n        generation_config.update(**global_defaults, defaults_only=True)\n\n        # Finally, if there are any kwargs, update config with it -> highest priority at the end\n        model_kwargs = generation_config.update(**kwargs)\n\n        # Related to #40039: prior to this PR, models with sliding window attention were forced to have\n        # `cache_implementation=\"hybrid\"` (the static sliding window cache). For these models, we now want to use\n        # the dynamic sliding window cache by default, so we UNSET `cache_implementation` if it is a default value.\n        # (if we're inside this branch, then it is because we're using default values from the Hub)\n        if generation_config.cache_implementation == \"hybrid\":\n            generation_config.cache_implementation = None\n\n        # It doesn't make sense to allow kwargs and `generation_config`, that should be mutually exclusive\n        if generation_config_provided and set(kwargs.keys()) - set(model_kwargs.keys()):\n            generation_kwargs = set(kwargs.keys()) - set(model_kwargs.keys())\n            logger.warning_once(\n                f\"Passing `generation_config` together with generation-related \"\n                f\"arguments=({generation_kwargs}) is deprecated and will be removed in future versions. \"\n                \"Please pass either a `generation_config` object OR all generation \"\n                \"parameters explicitly, but not both.\",\n            )\n\n        # Finally keep output_xxx args in `model_kwargs` so it can be passed to `forward`\n        output_attentions = generation_config.output_attentions\n        output_hidden_states = generation_config.output_hidden_states\n        model_kwargs.update({\"output_attentions\": output_attentions} if output_attentions else {})\n        model_kwargs.update({\"output_hidden_states\": output_hidden_states} if output_hidden_states else {})\n\n        return generation_config, model_kwargs",
+  "official_generate_one_source": "def generate_one(model, tok, prompt: str, embs, max_new_tokens: int, temperature: float = 0.0):\n    ids = tok(prompt, return_tensors=\"pt\").input_ids.to(model.device)\n    embed = model.llm.get_input_embeddings()\n    inputs_embeds = embed(ids)\n    pad_mask = ids == 248076  # <|audio_pad|>\n    assert int(pad_mask.sum()) == sum(e.shape[0] for e in embs)\n    inputs_embeds = inputs_embeds.clone()\n    inputs_embeds[pad_mask] = torch.cat(embs).to(inputs_embeds.dtype)\n    attn = torch.ones_like(ids)\n    im_end = tok.convert_tokens_to_ids(\"<|im_end|>\")\n    out = model.llm.generate(\n        inputs_embeds=inputs_embeds,\n        attention_mask=attn,\n        max_new_tokens=max_new_tokens,\n        do_sample=temperature > 0,  # 2026-09-11 AD-27: eval 一律 temp=0 greedy; 0.3=AD-26 旧口径(复现用)\n        temperature=temperature if temperature > 0 else None,\n        eos_token_id=[tok.eos_token_id, im_end],\n        pad_token_id=tok.eos_token_id,\n    )\n    return tok.decode(out[0], skip_special_tokens=True).strip()"
+}

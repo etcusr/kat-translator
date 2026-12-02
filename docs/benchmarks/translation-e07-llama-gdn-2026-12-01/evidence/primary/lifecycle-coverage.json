@@ -1,0 +1,42 @@
+{
+  "baseline-nomtp": {
+    "observed_prefill": "not_requested",
+    "output_budget_guard": "not_requested",
+    "natural_context_boundary": "not_requested"
+  },
+  "baseline-nomtp-trace": {
+    "observed_prefill": "passed",
+    "output_budget_guard": "passed",
+    "natural_context_boundary": "observed_native_context_budget"
+  },
+  "baseline-mtp-trace": {
+    "observed_prefill": "passed",
+    "output_budget_guard": "passed",
+    "natural_context_boundary": "observed_native_context_budget"
+  },
+  "baseline-mtp": {
+    "observed_prefill": "not_requested",
+    "output_budget_guard": "not_requested",
+    "natural_context_boundary": "not_requested"
+  },
+  "candidate-nomtp": {
+    "observed_prefill": "not_requested",
+    "output_budget_guard": "not_requested",
+    "natural_context_boundary": "not_requested"
+  },
+  "candidate-nomtp-trace": {
+    "observed_prefill": "passed",
+    "output_budget_guard": "passed",
+    "natural_context_boundary": "observed_native_context_budget"
+  },
+  "candidate-mtp-trace": {
+    "observed_prefill": "passed",
+    "output_budget_guard": "passed",
+    "natural_context_boundary": "observed_native_context_budget"
+  },
+  "candidate-mtp": {
+    "observed_prefill": "not_requested",
+    "output_budget_guard": "not_requested",
+    "natural_context_boundary": "not_requested"
+  }
+}

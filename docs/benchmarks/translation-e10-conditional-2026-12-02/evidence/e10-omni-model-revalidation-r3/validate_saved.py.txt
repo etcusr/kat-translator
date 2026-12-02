@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Read-only technical sidecar for exact saved Omni r2. No ML imports/execution."""
+import ast
+import base64
+import csv
+import datetime
+import hashlib
+import importlib.util
+import io
+import json
+import pathlib
+import platform
+import sys
+import types
+
+HERE = pathlib.Path(__file__).resolve().parent
+WORK = HERE.parent
+ROOT = HERE.parents[2]
+PREP = ROOT / ".build/e10-omni-prep"
+RUN = WORK / "e10-omni-minimal8-r2"
+SITE = PREP / "env-native-mps/site"
+MODEL = PREP / "weights-official2b-audio"
+PINS = {
+    RUN / "run.json": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884",
+    RUN / "failed.json": "c0b0e72ef28cd1645a2f1a633c46db1ed3b58e78139578eb8c75a4db11b8d884",
+    RUN / "before.json": "5113c6ac0dd4e5092985688bfeeb429b06638bfe3ba798deb2bf2b9276f36bc7",
+    RUN / "after.json": "5113c6ac0dd4e5092985688bfeeb429b06638bfe3ba798deb2bf2b9276f36bc7",
+    RUN / "model/report.json": "52cd0bcfd1fcaad320be9f9b6c4f64e91189ca44ecb7f744336e6cff27930c28",
+    RUN / "model/import-origins.json": "8fe3ab90b58d1a688d13257c264874b3a544ff9e56989b96dc797a8eb714070b",
+    WORK / "e10-omni-minimal8-admission-r2.json": "e7f8b90c532cba32e5733ef7c53535d17732076a81a43b40d6f1ae0c411a9ba6",
+    WORK / "e10-omni-minimal8-quality-r1/review.json": "e0c8923cfc1e8db82f51f67c89ae748af37ddec560aa8eb41aeb1657d1991ba5",
+    WORK / "e10-omni-model-runner-r2/run_model.py": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e",
+    WORK / "e10-omni-ops-runner-r1/run_ops.py": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67",
+    ROOT / "scripts/research/mac-index-runtime/omni_audio_smoke.py": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+    PREP / "environment-plan.json": "443852a14385f31d5be3eee38bd09cda4ae2a25b3cbe29e979358b4ac0a162ab",
+    PREP / "env-native-mps/environment-install.json": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+    PREP / "fresh-audio-v1/fixtures.json": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2",
+    PREP / "audio-profile.json": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0",
+    SITE / "transformers/generation/utils.py": "2cf094451e1f30391c3449cfd44828ab8b27ba721ae2cdc0a0415413689b0f9c",
+    SITE / "transformers/generation/configuration_utils.py": "2835c193bfad29bdea151bf02fba7fff81da1d678cd8c57ef32bbd1faca17309",
+    SITE / "transformers-5.6.0.dist-info/RECORD": "5c274b554035376984616fe3f076568d89395eabae2abd8633da136a5c686fa3",
+    MODEL / "index_omni/audio_generation.py": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2",
+    MODEL / "index_omni/loader.py": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb",
+}
+MAX_BYTES = 8 * 1024 * 1024
+
+
+def need(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def read_pin(path, expected=None):
+    path = pathlib.Path(path)
+    expected = expected or PINS.get(path)
+    need(expected is not None, "No exact pin allowlisted for " + str(path))
+    need(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path.absolute(),
+         "Input must be an exact non-symlink file: " + str(path))
+    signature = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    before = path.stat()
+    need(before.st_size <= MAX_BYTES, "Large inputs forbidden in this sidecar")
+    data = path.read_bytes()
+    need(signature(before) == signature(path.stat()), "Input changed while reading")
+    sha = hashlib.sha256(data).hexdigest()
+    need(sha == expected, "Pinned input differs: " + str(path))
+    return data, {"path": str(path), "bytes": len(data), "sha256": sha}
+
+
+def json_input(path, expected=None):
+    data, pin = read_pin(path, expected)
+    return json.loads(data), pin
+
+
+def node_function(source, name):
+    found = [n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.FunctionDef) and n.name == name]
+    need(len(found) == 1, "Ambiguous function: " + name)
+    return found[0]
+
+
+def source_binding():
+    pins = {str(p): read_pin(p)[1] for p in PINS}
+    config_source = read_pin(SITE / "transformers/generation/configuration_utils.py")[0].decode()
+    utils_source = read_pin(SITE / "transformers/generation/utils.py")[0].decode()
+    official_source = read_pin(MODEL / "index_omni/audio_generation.py")[0].decode()
+    config_tree = ast.parse(config_source)
+    classes = [n for n in config_tree.body if isinstance(n, ast.ClassDef) and n.name == "GenerationConfig"]
+    need(len(classes) == 1, "GenerationConfig class missing")
+    cls = classes[0]
+    constructor = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+    defaults_function = node_function(config_source, "_get_default_generation_params")
+    returns = [n for n in defaults_function.body if isinstance(n, ast.Return)]
+    need(len(returns) == 1 and isinstance(returns[0].value, ast.Dict), "Global default dictionary changed")
+    values = {ast.literal_eval(k): v for k, v in zip(returns[0].value.keys, returns[0].value.values)}
+    keys = ("num_beams", "num_return_sequences", "do_sample")
+    defaults = {k: ast.literal_eval(values[k]) for k in keys}
+    null_constructor = {}
+    for key in keys:
+        found = [n for n in constructor.body if isinstance(n, ast.Assign)
+                 and any(isinstance(t, ast.Attribute) and t.attr == key for t in n.targets)]
+        need(len(found) == 1, "Missing constructor assignment " + key)
+        expr = found[0].value
+        need(isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute) and expr.func.attr == "pop"
+             and isinstance(expr.func.value, ast.Name) and expr.func.value.id == "kwargs"
+             and len(expr.args) == 2 and ast.literal_eval(expr.args[0]) == key
+             and ast.literal_eval(expr.args[1]) is None, "Constructor default changed " + key)
+        null_constructor[key] = ast.get_source_segment(config_source, found[0])
+    prepare = node_function(utils_source, "_prepare_generation_config")
+    prepare_source = ast.get_source_segment(utils_source, prepare)
+    statements = [
+        "generation_config.update(**self.generation_config.to_dict(), defaults_only=True, allow_custom_entries=True)",
+        "generation_config.update(**global_defaults, defaults_only=True)",
+        "model_kwargs = generation_config.update(**kwargs)",
+    ]
+    positions = [prepare_source.find(s) for s in statements]
+    need(all(p >= 0 for p in positions) and positions == sorted(positions),
+         "Pinned merge/update order not found")
+    official = node_function(official_source, "generate_one")
+    calls = [n for n in ast.walk(official) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute) and n.func.attr == "generate"]
+    need(len(calls) == 1 and not calls[0].args, "Unexpected official generation call")
+    keyword_names = [k.arg for k in calls[0].keywords]
+    need(keyword_names == ["inputs_embeds", "attention_mask", "max_new_tokens", "do_sample",
+                           "temperature", "eos_token_id", "pad_token_id"],
+         "Official call includes changed or dynamic kwargs")
+    need(not any(k in keyword_names for k in ("num_beams", "num_return_sequences", "generation_config")),
+         "Model-config/default inference not applicable")
+    record = read_pin(SITE / "transformers-5.6.0.dist-info/RECORD")[0].decode()
+    record_rows = {r[0]: r[1:] for r in csv.reader(io.StringIO(record))}
+    record_matches = []
+    for rel in ("transformers/generation/utils.py", "transformers/generation/configuration_utils.py"):
+        data, pin = read_pin(SITE / rel)
+        expected = "sha256=" + base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode()
+        need(record_rows.get(rel) == [expected, str(len(data))], "Wheel RECORD entry differs: " + rel)
+        record_matches.append({"path": rel, "record_hash": expected, "bytes": len(data)})
+    origins, _ = json_input(RUN / "model/import-origins.json")
+    before, _ = json_input(RUN / "before.json")
+    module_paths = {
+        "transformers.generation.utils": SITE / "transformers/generation/utils.py",
+        "transformers.generation.configuration_utils": SITE / "transformers/generation/configuration_utils.py",
+        "index_omni.audio_generation": MODEL / "index_omni/audio_generation.py",
+        "index_omni.loader": MODEL / "index_omni/loader.py",
+    }
+    for name, path in module_paths.items():
+        need(origins["modules"].get(name) == str(path), "Actual module path differs: " + name)
+    # This is explicitly a present source check, not a retroactive per-file hash
+    # claim for generation/utils.py or generation/configuration_utils.py.
+    old_files = before["sources"]["files"]
+    prior_capture = {}
+    for name, path in module_paths.items():
+        if str(path) in old_files:
+            record = old_files[str(path)]
+            prior_capture[name] = {"captured": True, "section": "sources.files", "sha256": record["sha256"]}
+        elif path.is_relative_to(MODEL) and str(path.relative_to(MODEL)) in before["model"]["files"]:
+            record = before["model"]["files"][str(path.relative_to(MODEL))]
+            prior_capture[name] = {"captured": True, "section": "model.files", "sha256": record["checked_sha256"]}
+        else:
+            prior_capture[name] = {"captured": False}
+        if prior_capture[name]["captured"]:
+            need(prior_capture[name]["sha256"] == PINS[path], "Historical source SHA differs: " + name)
+    return defaults, {
+        "input_pins": list(pins.values()), "source_global_defaults": defaults,
+        "null_constructor": null_constructor, "merge_order": statements,
+        "official_generate_keyword_names": keyword_names, "record_matches": record_matches,
+        "historical_actual_module_paths": {k: str(v) for k, v in module_paths.items()},
+        "historical_per_file_sha_capture": prior_capture,
+        "effective_runtime_capture": False,
+        "evidence_limit": "New source hashes/RECORD verification and old actual module paths support inference; "
+                          "old preflight did not hash the two generation files individually.",
+        "prepare_generation_config_source": prepare_source,
+        "official_generate_one_source": ast.get_source_segment(official_source, official),
+    }
+
+
+def load_checks(defaults):
+    extraction, _ = json_input(HERE / "extraction.json", "e356606c6039c0db9f48d7da34bd5781f07511a8408c31e8bd7cb6ab28c3d00a")
+    # No arbitrary runner import: this module has only stdlib imports and five
+    # exact extracted check functions, plus one explicit guard replacement.
+    path = HERE / "checks_guard_only.py"
+    read_pin(path, extraction["patched_module_sha256"])
+    spec = importlib.util.spec_from_file_location("omni_guard_only", path)
+    checks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checks)
+    checks.SOURCE_DEFAULTS = defaults
+    checks.ROOT, checks.BASE, checks.PREP, checks.MODEL = ROOT, WORK, PREP, MODEL
+    checks.REVISION = "00303f1ec75bc736f81e3be0561e151ff0c4ec72"
+    checks.ALL_IDS = ["omni-fresh-" + lang + "-" + f"{n:02}" for lang in ("en", "zh") for n in range(1, 5)]
+    checks.MINIMAL_IDS = ["omni-fresh-en-01", "omni-fresh-zh-01"]
+    checks.TASKS = {"en": ["en_asr", "en_to_zh"], "zh": ["zh_asr", "zh_to_en"]}
+    checks.DEADLINES = {"minimal8": 900, "functional32": 2700}
+    checks.MPS = ("mps", "mps:0")
+    checks.AUDIO_CODE = SITE / "transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py"
+    pyhome = ROOT / "Dependencies/build/macos15/StandalonePython/python"
+    checks.O = types.SimpleNamespace(
+        json_input=json_input,
+        RECEIPT_SHA=PINS[PREP / "env-native-mps/environment-install.json"],
+        PLAN=PREP / "environment-plan.json", PLAN_SHA=PINS[PREP / "environment-plan.json"],
+        TORCH_INIT=ROOT / "Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+        TRANSFORMERS_INIT=SITE / "transformers/__init__.py", SITE=SITE, PYHOME=pyhome,
+        PYTHON=pyhome / "bin/python3.11",
+        HELPER=ROOT / "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+        HELPER_SHA=PINS[ROOT / "scripts/research/mac-index-runtime/omni_audio_smoke.py"])
+    return checks
+
+
+def validate():
+    need(platform.system() == "Darwin" and platform.machine() == "arm64"
+         and platform.node().split(".")[0] == "<HOSTNAME>", "This sidecar is M1 host only")
+    forbidden = ("torch", "transformers", "index_omni", "numpy")
+    need(not any(k.split(".")[0] in forbidden for k in sys.modules), "ML modules already imported")
+    defaults, source = source_binding()
+    run, _ = json_input(RUN / "run.json")
+    failed, _ = json_input(RUN / "failed.json")
+    before, _ = json_input(RUN / "before.json")
+    after, _ = json_input(RUN / "after.json")
+    need(run == failed and before == after, "Historical outer/snapshots differ")
+    need(run["status"] == "fail" and run["phase"] == "minimal8" and run["child_exit"] == 0
+         and run["child_started"] is True and run["postflight_unchanged"] is True
+         and len(run["errors"]) == 1 and run["errors"][0]["message"] == "Unexpected generation configuration",
+         "Sidecar accepts only exact static-null r2 failure")
+    fixture, _ = json_input(PREP / "fresh-audio-v1/fixtures.json")
+    profile, _ = json_input(PREP / "audio-profile.json")
+    report, _ = json_input(RUN / "model/report.json")
+    quality, _ = json_input(WORK / "e10-omni-minimal8-quality-r1/review.json")
+    checks = load_checks(defaults)
+    need(run["input_identity"] == before["input_identity"], "Historical input identity differs")
+    for rel, pin in run["output_pins"].items():
+        read_pin(RUN / rel, pin["sha256"])
+    acceptance = checks.verify_report(RUN / "model/report.json", "minimal8", run["admission"]["sha256"],
+                                      fixture, profile, before)
+    origins = checks.verify_origins(RUN / "model/import-origins.json", run["child_pid"], run["helper_argv"])
+    from generation_defaults import validate_report_generation
+    inferred = validate_report_generation(report["generation_config"], report["cases"], defaults)
+    need(not any(k.split(".")[0] in forbidden for k in sys.modules), "Sidecar unexpectedly imported ML")
+    # Verify exact original bytes again after all pure validation.
+    for p in PINS:
+        read_pin(p)
+    result = {
+        "schema": "kat.omni.saved-r2-technical-sidecar.v1",
+        "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "host_id": "m1-max", "status": "technical_pass_pending_independent_review",
+        "historical_outer_status_preserved": "fail",
+        "historical_outer_sha256": PINS[RUN / "run.json"],
+        "historical_child_exit": 0, "new_inference_calls": 0,
+        "read_only_source_json_validation": True, "ml_imports": [],
+        "effective_runtime_config_captured": False,
+        "effective_config_interpretation": inferred,
+        "unchanged_original_report_checks": acceptance,
+        "unchanged_original_origin_checks": origins,
+        "historical_before_after_equal": True, "historical_inputs_sha_unchanged_after_sidecar": True,
+        "independent_source_review": "required; this candidate sidecar does not assert independent acceptance",
+        "semantic_review": {
+            "sha256": PINS[WORK / "e10-omni-minimal8-quality-r1/review.json"],
+            "coverage": quality["coverage"], "decision": quality["decision"],
+        },
+        "functional32_allowed": False, "app_baseline_allowed": False,
+        "product_integration_allowed": False, "redistribution_allowed": False,
+        "limits": [
+            "Technical completion and greedy inference are not semantic quality acceptance.",
+            "Only two unique synthetic audio inputs and eight original calls, not eight independent examples.",
+            "No new model load, inference, prompt tuning, microphone, audible playback, timing series or app test.",
+            "MPS BF16 profile only; no conclusion about CUDA or all Omni configurations.",
+            source["evidence_limit"],
+        ],
+    }
+    return result, source
+
+
+def write_exclusive(path, value):
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(value, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    result, source = validate()
+    write_exclusive(HERE / "source-evidence.json", source)
+    write_exclusive(HERE / "candidate-validation.json", result)
+    print(json.dumps({k: result[k] for k in ("status", "historical_outer_status_preserved",
+                                            "new_inference_calls", "ml_imports")}))

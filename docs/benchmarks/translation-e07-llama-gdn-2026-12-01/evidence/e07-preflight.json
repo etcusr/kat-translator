@@ -1,0 +1,12 @@
+{
+  "time": 1796189451.344125,
+  "host_id": "m1-max",
+  "helpers": {
+    "llama_build_candidate.py": "68882fa054625713f3a83c4cdf9b8218cb73ba57dbd15407982ccfe816f9204a",
+    "llama_state_smoke.py": "929cf214a52046a13e6b440a2cee26f40cd35851ee1d2169c4836c4ae7328394",
+    "llama_e07.py": "42763fcc9426ea7a44d5d03fa18a3c8abcf7ea9b9009594ff39f1e73b4980155"
+  },
+  "conflicting_processes": [],
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+  "source_head": "51898bbdc7f7ff120ecc315eada0a3f261191936"
+}

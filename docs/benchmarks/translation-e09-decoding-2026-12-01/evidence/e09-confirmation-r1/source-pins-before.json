@@ -1,0 +1,47 @@
+[
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e09.py",
+    "bytes": 19761,
+    "sha256": "d407c676c6f51d38b67ffad10881e8a6b16e5ce9504bceca46abe56e0701eecd"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+    "bytes": 12666,
+    "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+    "bytes": 19314,
+    "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_torch_batch.py",
+    "bytes": 4685,
+    "sha256": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+    "bytes": 18490,
+    "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+    "bytes": 8755,
+    "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+  },
+  {
+    "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+    "bytes": 25047,
+    "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+  },
+  {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  },
+  {
+    "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+    "bytes": 50864,
+    "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+  }
+]

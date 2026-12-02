@@ -1,0 +1,721 @@
+{
+  "working80": {
+    "root": {
+      "ru->en": {
+        "cases": 40,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "F003",
+              "N009",
+              "N018"
+            ],
+            "pass": [
+              "K001",
+              "K002",
+              "K003",
+              "K004",
+              "K005",
+              "K006",
+              "K007",
+              "K019",
+              "K020",
+              "K021",
+              "K022",
+              "K023",
+              "K024",
+              "K025",
+              "K026",
+              "K029",
+              "F001",
+              "F005",
+              "F007",
+              "N001",
+              "N002",
+              "N003",
+              "N004",
+              "N005",
+              "N006",
+              "N007",
+              "N008",
+              "N010",
+              "N011",
+              "N012",
+              "N013",
+              "N014",
+              "N015",
+              "N016",
+              "N017",
+              "N019",
+              "N020"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "K020",
+              "K025",
+              "F003",
+              "N009",
+              "N017",
+              "N018"
+            ],
+            "pass": [
+              "K001",
+              "K002",
+              "K003",
+              "K004",
+              "K005",
+              "K006",
+              "K007",
+              "K019",
+              "K021",
+              "K022",
+              "K023",
+              "K024",
+              "K026",
+              "K029",
+              "F001",
+              "F005",
+              "F007",
+              "N001",
+              "N002",
+              "N003",
+              "N004",
+              "N005",
+              "N006",
+              "N007",
+              "N008",
+              "N010",
+              "N011",
+              "N012",
+              "N013",
+              "N014",
+              "N015",
+              "N016",
+              "N019",
+              "N020"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 37,
+        "candidate_losses": 0,
+        "uncertain": 3
+      },
+      "en->ru": {
+        "cases": 40,
+        "variants": {
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [
+              "K018",
+              "F002",
+              "N039",
+              "N041"
+            ],
+            "minor": [
+              "N042"
+            ],
+            "pass": [
+              "K008",
+              "K009",
+              "K010",
+              "K011",
+              "K012",
+              "K013",
+              "K014",
+              "K015",
+              "K016",
+              "K017",
+              "K027",
+              "K028",
+              "F004",
+              "F006",
+              "F008",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N028",
+              "N029",
+              "N030",
+              "N031",
+              "N032",
+              "N033",
+              "N034",
+              "N035",
+              "N036",
+              "N037",
+              "N038",
+              "N040",
+              "N043"
+            ]
+          },
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "K027",
+              "F008"
+            ],
+            "pass": [
+              "K008",
+              "K009",
+              "K010",
+              "K011",
+              "K012",
+              "K013",
+              "K014",
+              "K015",
+              "K016",
+              "K017",
+              "K018",
+              "K028",
+              "F002",
+              "F004",
+              "F006",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N028",
+              "N029",
+              "N030",
+              "N031",
+              "N032",
+              "N033",
+              "N034",
+              "N035",
+              "N036",
+              "N037",
+              "N038",
+              "N039",
+              "N040",
+              "N041",
+              "N042",
+              "N043"
+            ]
+          }
+        },
+        "candidate_wins": 3,
+        "ties": 33,
+        "candidate_losses": 0,
+        "uncertain": 4
+      }
+    },
+    "independent": {
+      "ru->en": {
+        "cases": 40,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "F003",
+              "N009",
+              "N018"
+            ],
+            "pass": [
+              "K001",
+              "K002",
+              "K003",
+              "K004",
+              "K005",
+              "K006",
+              "K007",
+              "K019",
+              "K020",
+              "K021",
+              "K022",
+              "K023",
+              "K024",
+              "K025",
+              "K026",
+              "K029",
+              "F001",
+              "F005",
+              "F007",
+              "N001",
+              "N002",
+              "N003",
+              "N004",
+              "N005",
+              "N006",
+              "N007",
+              "N008",
+              "N010",
+              "N011",
+              "N012",
+              "N013",
+              "N014",
+              "N015",
+              "N016",
+              "N017",
+              "N019",
+              "N020"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "K020",
+              "K025",
+              "F003",
+              "N009",
+              "N018"
+            ],
+            "pass": [
+              "K001",
+              "K002",
+              "K003",
+              "K004",
+              "K005",
+              "K006",
+              "K007",
+              "K019",
+              "K021",
+              "K022",
+              "K023",
+              "K024",
+              "K026",
+              "K029",
+              "F001",
+              "F005",
+              "F007",
+              "N001",
+              "N002",
+              "N003",
+              "N004",
+              "N005",
+              "N006",
+              "N007",
+              "N008",
+              "N010",
+              "N011",
+              "N012",
+              "N013",
+              "N014",
+              "N015",
+              "N016",
+              "N017",
+              "N019",
+              "N020"
+            ]
+          }
+        },
+        "candidate_wins": 3,
+        "ties": 34,
+        "candidate_losses": 0,
+        "uncertain": 3
+      },
+      "en->ru": {
+        "cases": 40,
+        "variants": {
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [
+              "K018",
+              "F002",
+              "N039",
+              "N041"
+            ],
+            "minor": [],
+            "pass": [
+              "K008",
+              "K009",
+              "K010",
+              "K011",
+              "K012",
+              "K013",
+              "K014",
+              "K015",
+              "K016",
+              "K017",
+              "K027",
+              "K028",
+              "F004",
+              "F006",
+              "F008",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N028",
+              "N029",
+              "N030",
+              "N031",
+              "N032",
+              "N033",
+              "N034",
+              "N035",
+              "N036",
+              "N037",
+              "N038",
+              "N040",
+              "N042",
+              "N043"
+            ]
+          },
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "K028",
+              "F008"
+            ],
+            "pass": [
+              "K008",
+              "K009",
+              "K010",
+              "K011",
+              "K012",
+              "K013",
+              "K014",
+              "K015",
+              "K016",
+              "K017",
+              "K018",
+              "K027",
+              "F002",
+              "F004",
+              "F006",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N028",
+              "N029",
+              "N030",
+              "N031",
+              "N032",
+              "N033",
+              "N034",
+              "N035",
+              "N036",
+              "N037",
+              "N038",
+              "N039",
+              "N040",
+              "N041",
+              "N042",
+              "N043"
+            ]
+          }
+        },
+        "candidate_wins": 4,
+        "ties": 33,
+        "candidate_losses": 2,
+        "uncertain": 1
+      }
+    }
+  },
+  "new20": {
+    "root": {
+      "ru->en": {
+        "cases": 10,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "H001",
+              "H002",
+              "H003",
+              "H004",
+              "H005",
+              "H006",
+              "H007",
+              "H008",
+              "H009",
+              "H010"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "H006",
+              "H008",
+              "H009"
+            ],
+            "pass": [
+              "H001",
+              "H002",
+              "H003",
+              "H004",
+              "H005",
+              "H007",
+              "H010"
+            ]
+          }
+        },
+        "candidate_wins": 2,
+        "ties": 7,
+        "candidate_losses": 0,
+        "uncertain": 1
+      },
+      "en->ru": {
+        "cases": 10,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [
+              "H012"
+            ],
+            "minor": [
+              "H017"
+            ],
+            "pass": [
+              "H011",
+              "H013",
+              "H014",
+              "H015",
+              "H016",
+              "H018",
+              "H019",
+              "H020"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "H015",
+              "H017"
+            ],
+            "pass": [
+              "H011",
+              "H012",
+              "H013",
+              "H014",
+              "H016",
+              "H018",
+              "H019",
+              "H020"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 8,
+        "candidate_losses": 1,
+        "uncertain": 1
+      }
+    },
+    "independent": {
+      "ru->en": {
+        "cases": 10,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "H001",
+              "H002",
+              "H003",
+              "H004",
+              "H005",
+              "H006",
+              "H007",
+              "H008",
+              "H009",
+              "H010"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "H006",
+              "H008",
+              "H009"
+            ],
+            "pass": [
+              "H001",
+              "H002",
+              "H003",
+              "H004",
+              "H005",
+              "H007",
+              "H010"
+            ]
+          }
+        },
+        "candidate_wins": 3,
+        "ties": 7,
+        "candidate_losses": 0,
+        "uncertain": 0
+      },
+      "en->ru": {
+        "cases": 10,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [
+              "H012"
+            ],
+            "minor": [
+              "H017"
+            ],
+            "pass": [
+              "H011",
+              "H013",
+              "H014",
+              "H015",
+              "H016",
+              "H018",
+              "H019",
+              "H020"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [
+              "H015",
+              "H017"
+            ],
+            "pass": [
+              "H011",
+              "H012",
+              "H013",
+              "H014",
+              "H016",
+              "H018",
+              "H019",
+              "H020"
+            ]
+          }
+        },
+        "candidate_wins": 1,
+        "ties": 8,
+        "candidate_losses": 1,
+        "uncertain": 0
+      }
+    }
+  },
+  "warm2": {
+    "root": {
+      "ru->en": {
+        "cases": 1,
+        "variants": {
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W001"
+            ]
+          },
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W001"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 1,
+        "candidate_losses": 0,
+        "uncertain": 0
+      },
+      "en->ru": {
+        "cases": 1,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W002"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W002"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 1,
+        "candidate_losses": 0,
+        "uncertain": 0
+      }
+    },
+    "independent": {
+      "ru->en": {
+        "cases": 1,
+        "variants": {
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W001"
+            ]
+          },
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W001"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 1,
+        "candidate_losses": 0,
+        "uncertain": 0
+      },
+      "en->ru": {
+        "cases": 1,
+        "variants": {
+          "hy30-finalist-native-control": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W002"
+            ]
+          },
+          "accepted-bn-index9b-mlx-mtp2": {
+            "critical": [],
+            "major": [],
+            "minor": [],
+            "pass": [
+              "W002"
+            ]
+          }
+        },
+        "candidate_wins": 0,
+        "ties": 1,
+        "candidate_losses": 0,
+        "uncertain": 0
+      }
+    }
+  }
+}

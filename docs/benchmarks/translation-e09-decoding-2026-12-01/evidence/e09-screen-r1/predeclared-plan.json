@@ -1,0 +1,71 @@
+{
+  "factor": "beam size only",
+  "baseline_beam": 5,
+  "candidate_beams": [
+    3,
+    1
+  ],
+  "phase": "screen",
+  "bottleneck": {
+    "evidence": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-prep/bottleneck-evidence.json",
+      "bytes": 14733,
+      "sha256": "5ac5692ee3e332d276aa875b2c30e1caf752404f1749e81ff159170931273b4b"
+    },
+    "reason": "Completed E05 warm aggregate run dominates; isolate beam5 versus3/1 at batch1; decode-alone share is unknown"
+  },
+  "runtime_label": "e05-current-pytorch-mps-fp16-residency2-batch1",
+  "runtime": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9480,
+    "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+  },
+  "manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/pytorch-model-pins.json",
+    "bytes": 3531,
+    "sha256": "34e291851d78c049c0bdff3debb1e42a0ff50b3da8fb39fae75b1b9d139f4b4c"
+  },
+  "runtime_input_receipt": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-runtime-freeze-r1/runtime-input-receipt.json",
+    "bytes": 6350480,
+    "sha256": "03621ed8e32b67be5edc578ef962d37664f06401cf2515f89c6967042e4b2b85"
+  },
+  "device": "mps",
+  "compute": "float16",
+  "residency": 2,
+  "batch": 1,
+  "token_budget": 960,
+  "max_input_per_item": 480,
+  "max_output_per_item": 512,
+  "sampling": false,
+  "design": "Separate three-pair series plus same-seed first/end drift for each candidate beam.",
+  "quality_policy": "Cohorts remain separate; review every new/changed error. No automatic acceptance or heldout scheduling.",
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-screen-r1/corpus.json",
+    "bytes": 24915,
+    "sha256": "28bfc79b141d02ca5e698b05794b00b92e0db6cb2b11d221e5b49513651510d3"
+  },
+  "profile_freeze": null,
+  "artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e09.py",
+      "bytes": 19761,
+      "sha256": "d407c676c6f51d38b67ffad10881e8a6b16e5ce9504bceca46abe56e0701eecd"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_torch_batch.py",
+      "bytes": 4685,
+      "sha256": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "comparison_scopes": [
+    "Primary: identical serialized FP16 weights and CT2 4.9.1, CPU float32 versus MPS float16; backend and execution precision vary.",
+    "Adjacent product: existing PyTorch MPS (both directions resident) versus CT2 MPS residency1, separately labelled.",
+    "Adjacent product: selected shipping INT8 CPU versus CT2 MPS FP16, separately labelled; not an isolated backend comparison."
+  ],
+  "generator": {
+    "beam": 5,
+    "sampling": false,
+    "max_input_per_item": 480,
+    "max_output_per_item": 512,
+    "batch": 1
+  },
+  "protocol": "Each process: one warmup/direction plus one full corpus conditioning pass, retained unmeasured; three alternating pairs plus first/end control.",
+  "speed_acceptance_percent": 10,
+  "absolute_drift_limit_percent": 5,
+  "critical_regressions_allowed": 0,
+  "quality": "Every changed answer must be reviewed. Repeats do not increase unique quality sample size.",
+  "cpu_fp16_note": "ARM CPU executes saved FP16 weights as float32 by explicit request; no silent automatic compute selection.",
+  "directions": "Official source revisions/tokenizers pinned in ct2_direction_sources.json; download and convert after independent installed-direction MPS smoke.",
+  "shipping_directional_limit": "Historical original source revisions for shipping INT8 were not recorded. New FP16 CPU/MPS uses identical originals; product comparison may also change original weights.",
+  "artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e04b.py",
+      "bytes": 10532,
+      "sha256": "902bfd3b55d126e962f4f687aabdf37db9a9d8fbbde31b4ce1892a2f5d5e65f4"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_product_control.py",
+      "bytes": 2208,
+      "sha256": "5c2db0d24382304e3904dc0c85984198dd8f520e09b815ec70668482711c2ad9"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_direction_sources.json",
+      "bytes": 13051,
+      "sha256": "bdba966def42aef6b1d88f78bf79bf0034cd6dabbcc487a38dd6448df0f317fd"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_directions_fp16.py",
+      "bytes": 8882,
+      "sha256": "a2850b47071414a2194e68035796381c7ff1591b2f0dab6d4cfa2b280375f1c0"
+    }
+  ]
+}

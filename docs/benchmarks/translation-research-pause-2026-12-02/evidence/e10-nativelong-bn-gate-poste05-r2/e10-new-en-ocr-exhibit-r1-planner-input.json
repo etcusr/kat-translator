@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    "Exhibition loan — working notes\nPanel A: the original and the replica",
+    "The brass compass marked L-62 is the original instrument. The plastic compass displayed beside it is a replica made for visitors to handle. In these notes, the word instrument refers to the original unless the replica is named explicitly. Cleaning instructions for the replica must not be applied to the original.",
+    "Panel B: custody\nThe lending museum still owns the original. The receiving museum is responsible for its care during the exhibition. The transport company carries the sealed crate between them and does not become an owner. Irene signs the receiving record for the museum; her colleague Sam checks the crate number.",
+    "Panel C: arrival\nThe crate arrived on 6 September at 14:40. The exhibition opened on 8 September at 10:00. These events should remain separate in the report. Sam found a scratch on the outside of the crate and photographed it before opening. The photograph does not establish that the instrument inside was scratched.",
+    "Panel D: inspection\nIrene inspected the original and found no new damage. She asked Sam to keep the photograph with the transport record. He placed a copy in the exhibition folder. The original image file remained in the transport archive. Keeping a copy in a second folder did not move the original or create a second damage report.",
+    "Panel E: visitor activity\nOnly the replica may be removed from its stand during the handling session. It can be wiped with the supplied cloth after each group. The original remains behind glass. A note that says 'wipe it after each group' refers to the replica in this activity, not to the original mentioned on the first panel.",
+    "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+  ],
+  "layout": "ocr",
+  "prefix": "<|im_start|>user\n请将以下文本翻译为俄语，直接输出翻译结果，不要进行任何解释。\n\n",
+  "suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}

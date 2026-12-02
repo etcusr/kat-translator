@@ -1,0 +1,27 @@
+[
+  {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/state.json",
+    "bytes": 9516,
+    "sha256": "9e1495e4eacc1d73e0f9104f7aea3f576bcaa41343c5113de9c0fc63b3fea671"
+  },
+  {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/loading-gate.json",
+    "bytes": 804,
+    "sha256": "944a48dff84fcd8917b31caca85685c280f61d24e34712bb48864d2523d52c25"
+  },
+  {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/predeclared-plan.json",
+    "bytes": 3139,
+    "sha256": "b7835ab22c18afdb9c97e9396ed41f5fa21af0ac75c3237b2cdb0d9dbc04f06b"
+  },
+  {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-summary.json",
+    "bytes": 1052684,
+    "sha256": "e65b1345a1b183ce8a569c74115c1cb4d85a20af609a85059d1a43e443009c1e"
+  },
+  {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-load-audit.json",
+    "bytes": 13616,
+    "sha256": "55e41de3dbbfa676d485e23e5439fca6132e07958104aad6e4392888d4651836"
+  }
+]

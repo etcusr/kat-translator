@@ -1,0 +1,179 @@
+{
+  "schema": "kat.e11.execution-preflight-observations.v1",
+  "status": "METADATA_ONLY_NOT_ACCEPTANCE",
+  "created": "2026-12-02T02:31:53.475462-08:00",
+  "host_id": "m1-max",
+  "controls": {
+    "b0": {
+      "host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2",
+      "preparation": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/preparation.json",
+        "bytes": 250175,
+        "sha256": "e335d3a3dcc98f666d00a8e788e60f3de77e069148a083eff45785d4bc0d76cd"
+      },
+      "build_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/root-build-r1/receipt.json",
+        "bytes": 2019,
+        "sha256": "c8601111cba02eba4cae3917b9a009b4ccf76d1ba2f2783a172c51526d353186"
+      },
+      "build_status": "build_passed_not_executed",
+      "build_exit": 0,
+      "fixture_stage": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/e11-inputs/stage.json",
+        "bytes": 90849,
+        "sha256": "f1bf3abaf00e854d74156b3e1258ac7bc7890d7c2019d2b9a79843831aecacec"
+      },
+      "stage_schema": "kat.e11.fixture-stage.v1",
+      "staged_file_count": 395,
+      "index_file_count": 8,
+      "variant": "b0-reconstruction",
+      "source_revision": "50c22c5ecee3fc88261e7e2997483edc66926404",
+      "source_count": 1404,
+      "direction_capacity": 1,
+      "config_sha256": {
+        ".build/acceptance-host.entitlements": "86c7a335ba9c5fdc89cfea50a996a75338628a95b6fecfe6eb738ee7f206ffb1",
+        ".build/macos-signing.xcconfig": "23644316904e80948082e080760dac958ba7588ff84bff1cf09e3d09af016df9",
+        "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": "9b4bd1af0e517fc6dbb28928e72292c97008b12c08c487512fee1aa248a818f0",
+        "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": "601217a8ec139b103bc17c323c71862490d12e433b206b9966ffec216940aa03"
+      },
+      "command_environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      },
+      "tests": [
+        "MacRuntimeTests/MacMLXIntegrationTests/testE11ClosedAudioSelectedBackendsAndCombinedMemory"
+      ],
+      "source_registered_test": {
+        "bytes": 57057,
+        "sha256": "ef3768e9ee266905e00cf15fb9c7b4ba05846eb69f6d64568a550419f6eb142a"
+      },
+      "app": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/DerivedData/Build/Products/Release/Kat translator.app",
+      "app_metadata": {
+        "CFBundleIdentifier": "app.kattranslator.mlxacceptance.e0120261202.r3",
+        "CFBundleExecutable": "Kat translator",
+        "LSMinimumSystemVersion": "27.0"
+      },
+      "raw_xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/DerivedData/Build/Products/KatTranslatorMac_macosx27.2-arm64.xctestrun",
+        "bytes": 12877,
+        "sha256": "9c5ef60b44d40f418351972680ab2fea93d309f38ad1be000bdd1d237f7cab84"
+      },
+      "raw_targets": [
+        {
+          "name": "MacRuntimeTests",
+          "OnlyTestIdentifiers": null,
+          "TestHostPath": "__TESTROOT__/Release/Kat translator.app"
+        },
+        {
+          "name": "MacUITests",
+          "OnlyTestIdentifiers": null,
+          "TestHostPath": "__TESTROOT__/Release/MacUITests-Runner.app"
+        }
+      ],
+      "seal_receipts_exist": {
+        "resource": false,
+        "input": false
+      },
+      "fixture_audio_manifest": {
+        "bytes": 9103,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/audio-manifest.json",
+        "sha256": "035a6e41f18a68cde39c55433f6f2867102e9e99b7d4376fb940fcdaf4ad20d9"
+      }
+    },
+    "bn": {
+      "host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3",
+      "preparation": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/preparation.json",
+        "bytes": 253758,
+        "sha256": "bf2855462baf459f7891006831e567a0737e6549739fb788666586ab9be1e8f0"
+      },
+      "build_receipt": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/root-build-r1/receipt.json",
+        "bytes": 2019,
+        "sha256": "02088acba20c41b1c92e8d63ccc1fb67fd656ca9348d602abaf12e0c4cc63dcc"
+      },
+      "build_status": "build_passed_not_executed",
+      "build_exit": 0,
+      "fixture_stage": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/e11-inputs/stage.json",
+        "bytes": 90849,
+        "sha256": "2bd8a671c0a1298e1f0214669cd73dbff2a30285da154395d9c4edbc01b8502c"
+      },
+      "stage_schema": "kat.e11.fixture-stage.v1",
+      "staged_file_count": 395,
+      "index_file_count": 8,
+      "variant": "bn-reconstruction",
+      "source_revision": "7539b101263d9c45d553650fa127507672ffc655",
+      "source_count": 1415,
+      "direction_capacity": 1,
+      "config_sha256": {
+        ".build/acceptance-host.entitlements": "86c7a335ba9c5fdc89cfea50a996a75338628a95b6fecfe6eb738ee7f206ffb1",
+        ".build/macos-signing.xcconfig": "23644316904e80948082e080760dac958ba7588ff84bff1cf09e3d09af016df9",
+        "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": "9b4bd1af0e517fc6dbb28928e72292c97008b12c08c487512fee1aa248a818f0",
+        "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": "601217a8ec139b103bc17c323c71862490d12e433b206b9966ffec216940aa03"
+      },
+      "command_environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      },
+      "tests": [
+        "MacRuntimeTests/MacMLXIntegrationTests/testE11ClosedAudioSelectedBackendsAndCombinedMemory"
+      ],
+      "source_registered_test": {
+        "bytes": 67371,
+        "sha256": "4f6dc7c0782c9c55105bf01ad018fa37a335e34314dc03fdc0ced37ed86b6626"
+      },
+      "app": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/DerivedData/Build/Products/Release/Kat translator.app",
+      "app_metadata": {
+        "CFBundleIdentifier": "app.kattranslator.mlxacceptance.e0120261202.r3",
+        "CFBundleExecutable": "Kat translator",
+        "LSMinimumSystemVersion": "27.0"
+      },
+      "raw_xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/DerivedData/Build/Products/KatTranslatorMac_macosx27.2-arm64.xctestrun",
+        "bytes": 12877,
+        "sha256": "9c5ef60b44d40f418351972680ab2fea93d309f38ad1be000bdd1d237f7cab84"
+      },
+      "raw_targets": [
+        {
+          "name": "MacRuntimeTests",
+          "OnlyTestIdentifiers": null,
+          "TestHostPath": "__TESTROOT__/Release/Kat translator.app"
+        },
+        {
+          "name": "MacUITests",
+          "OnlyTestIdentifiers": null,
+          "TestHostPath": "__TESTROOT__/Release/MacUITests-Runner.app"
+        }
+      ],
+      "seal_receipts_exist": {
+        "resource": false,
+        "input": false
+      },
+      "fixture_audio_manifest": {
+        "bytes": 9103,
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/audio-manifest.json",
+        "sha256": "035a6e41f18a68cde39c55433f6f2867102e9e99b7d4376fb940fcdaf4ad20d9"
+      }
+    }
+  },
+  "shared_small_metadata_equal": {
+    "files": true,
+    "fixtures": true,
+    "paths": true,
+    "textSegments": true,
+    "ocrText": true,
+    "index_model_files": true,
+    "config_sha256": true,
+    "command_environment": true
+  },
+  "shared_audio_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-shared-audio-r1/audio-manifest.json",
+    "bytes": 9103,
+    "sha256": "035a6e41f18a68cde39c55433f6f2867102e9e99b7d4376fb940fcdaf4ad20d9"
+  },
+  "selected_proposed_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Selected-E09-20261201-r1",
+  "selected_host_exists": false,
+  "read_scope": "Only small preparation/stage/build receipt, app Info and raw xctestrun files. No runtime/model bytes or native binary read; no build/seal/helper import/launch.",
+  "compatible_correction": "Compatible0.32.2 separate6561-file inventory is not immutable B0 6587-file inventory; use exact profile manifests."
+}

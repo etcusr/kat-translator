@@ -1,0 +1,51 @@
+{
+  "started": 1796173685.206156,
+  "status": "completed",
+  "commands": [
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "-S",
+        "<REPO>/shared/native/OpusRuntime",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-DCT2_SOURCE=<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1",
+        "-DSPM_SOURCE=<REPO>/Dependencies/vendor/sentencepiece",
+        "-DWITH_MPS=OFF"
+      ],
+      "started": 1796173685.227377,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-candidate-0.log",
+      "pid": 77309,
+      "exit_code": 0,
+      "finished": 1796173687.515424
+    },
+    {
+      "argv": [
+        "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+        "--build",
+        "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1",
+        "--target",
+        "OpusRuntime",
+        "--parallel",
+        "4"
+      ],
+      "started": 1796173687.516032,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-candidate-1.log",
+      "pid": 77521,
+      "exit_code": 0,
+      "finished": 1796173728.758744
+    }
+  ],
+  "source_pin_sha256": "71b168a9adf3afa6dbc414f4580b4f2f8a69b0b47a15d3012516e7c6fb4a0147",
+  "artifact": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3987624,
+    "sha256": "1372b5d660b9daa34b63c34be22599d3247388c53109338926bd9b0004b9b50f"
+  },
+  "finished": 1796173728.761715
+}

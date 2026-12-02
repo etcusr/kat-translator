@@ -1,0 +1,25 @@
+{
+  "schema": "kat.hy30.working-review-decision.v1",
+  "host_id": "m1-max",
+  "status": "PENDING",
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+  "profile_unchanged": false,
+  "new_heldout20_not_read": false,
+  "reason": "",
+  "quality_evidence": [],
+  "plan": {
+    "path": "",
+    "bytes": 0,
+    "sha256": ""
+  },
+  "receipts": {
+    "path": "",
+    "bytes": 0,
+    "sha256": ""
+  },
+  "analysis": {
+    "path": "",
+    "bytes": 0,
+    "sha256": ""
+  }
+}

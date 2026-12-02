@@ -1,0 +1,295 @@
+{
+  "schema": "kat.nativelong.bridge.v1",
+  "status": "prepared_not_compiled",
+  "root": "<REPO>",
+  "llama_revision": "d81235049384534c167caea52b85a694f6103d14",
+  "frozen_input_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/manifest.json",
+    "bytes": 15099,
+    "sha256": "0cee9082232871a4b2342c26594e07ca21f1ff4c33c22465fc0f3d2ed2abca33"
+  },
+  "budget": {
+    "context": 8192,
+    "prompt_cap": 4096,
+    "output_cap": 4096,
+    "mtp_depth": 0,
+    "sampler": "greedy",
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repetition_penalty": 1,
+    "enable_thinking": false
+  },
+  "default_stop_ids": [
+    248044,
+    248046
+  ],
+  "profile": "official document greedy, no thinking",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "library": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/libNativeLongDocument.dylib",
+  "compile_argv": [
+    "xcrun",
+    "clang++",
+    "-target",
+    "arm64-apple-macos15.0",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-std=c++17",
+    "-O2",
+    "-dynamiclib",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/TranslationRuntime.cpp",
+    "-I<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/include",
+    "-I<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include",
+    "-Wl,-all_load",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/src/libllama.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+    "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+    "-framework",
+    "Foundation",
+    "-framework",
+    "Metal",
+    "-framework",
+    "MetalKit",
+    "-framework",
+    "Accelerate",
+    "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/exports.txt",
+    "-install_name",
+    "@rpath/libNativeLongDocument.dylib",
+    "-o",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/libNativeLongDocument.dylib"
+  ],
+  "inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/CMakeCache.txt",
+      "bytes": 31589,
+      "sha256": "f5762238632d0d0ea63243aa607319868b2d4a9c4609ee4b3606cc7d6b05a76b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+      "bytes": 21136,
+      "sha256": "3902e1a4d5d68e37b8043370c36c1db0e8edc2dce7eece8b6a29893e648ec3f4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+      "bytes": 5616896,
+      "sha256": "3f583b6dda0c261004b7e3ee6394aff60588b88c564473cde52063c6a7098dac"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+      "bytes": 1040352,
+      "sha256": "1ca45e6e88d07190dbc1199c1fa851e5bfb54b78a834251ff7364d257d8e6b31"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+      "bytes": 1210256,
+      "sha256": "f1269233a0a7c13656fadb20718df6dc5b1aa175a755db87b450706469f6e696"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/ggml/src/libggml.a",
+      "bytes": 41928,
+      "sha256": "f2f23fe6c38929162bef4d4a66d4e7f78fdb8de96be76dfb5060ee121667040c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/src/libllama.a",
+      "bytes": 5880112,
+      "sha256": "f2aecfa4dcf874cf1c517751c2681e4683e3686bc2d97c03fd034b83097f10ec"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+      "bytes": 57888,
+      "sha256": "3a8728c397cc542cf5b3a8a14f1fa76efd988dea7b185ecbfeb78c33fa154c9d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-backend.h",
+      "bytes": 25776,
+      "sha256": "5791edae1fb7622027621d15bc7a160198bd3b75ed8f96d06cb7b85e2b873756"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-blas.h",
+      "bytes": 586,
+      "sha256": "e76cb8594dc9866d99e7d63191b9fff6ab8b50244b4a28ce3af0f962964a6b5b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cann.h",
+      "bytes": 4553,
+      "sha256": "2cdb134f27fe5c4ec19d52f1eb58f5355aa42b8f54bf385f0e487501c5df7362"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpp.h",
+      "bytes": 1652,
+      "sha256": "bc15ba002c68685df23faae42df0d2b3d58032011f88b649021ab92485862c72"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-cuda.h",
+      "bytes": 1565,
+      "sha256": "9cbfcea49f6da4d07f41dc22fa8dbf870825faaa2a68e34e65fe30ea6c41e042"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-et.h",
+      "bytes": 887,
+      "sha256": "33118c0642b8059a99ea930fd4e4a045e78ccb41760b173ede221f1297c35977"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-hexagon.h",
+      "bytes": 351,
+      "sha256": "b2c12bac390f14707b16bdd27c8c75ce4f075ed509c729ee28fd4f03b17e7375"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-metal.h",
+      "bytes": 2141,
+      "sha256": "322f36cd30f3e9e7aad7b5b9bc63078012fd0b7706ac4e24f5721b604f3d8980"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-opencl.h",
+      "bytes": 581,
+      "sha256": "8e443e1aa9c8bc6e0cf116c4cc3f42f4858938fa15e65b06bc07b26686e1233a"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-openvino.h",
+      "bytes": 1034,
+      "sha256": "c2e3f301e28ad815b4285888aad6130808a77e6acb4e8b558de63a648cf9743e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-rpc.h",
+      "bytes": 1184,
+      "sha256": "196d2a7434f0abdb01f13c5360e0b118b9f2d66c6452e3a7a844fbecc890205c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-sycl.h",
+      "bytes": 2492,
+      "sha256": "728e4f15d0853d63feb95dd596821c750181c26995fff57fe035e964e70fd85f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-virtgpu.h",
+      "bytes": 194,
+      "sha256": "ed231e7db3f0f58b84073f5ee67f9ec9d63046d1a7ed091c36a6cfe9f685a463"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-vulkan.h",
+      "bytes": 952,
+      "sha256": "7eae5dad2cc7bb4d3eca828539f441816d5fd59fdc7b224d49aa229fc7b7248c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-webgpu.h",
+      "bytes": 328,
+      "sha256": "a91d855313a9e85e75ba597ff869a267247dea936a2c0faef03aeb7f1ea6e79c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-zdnn.h",
+      "bytes": 361,
+      "sha256": "13e42214e6743abeb250b1ec9aa4be386a9f778d644001dbbb51e3f778bd84a9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml-zendnn.h",
+      "bytes": 498,
+      "sha256": "2cb034b842438281616ce647232d922fb224450323f0d422d2af567c334aa8ff"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/ggml.h",
+      "bytes": 116144,
+      "sha256": "12ee71f99db7db9b353bc02b1fbb57c344ee17c01ac5fb7952b41a637a747ea9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/ggml/include/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/include/llama-cpp.h",
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/include/llama.h",
+      "bytes": 89978,
+      "sha256": "c9a5f025ad7dbf07eda6660c8ff2c32cd80c07ba440d80728707a9c9d13c1bc3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "bytes": 151751,
+      "sha256": "b40cfaa2337575f9c68c6a291435b20f2d07bc4705484867946680b50db05660"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/shared/native/TranslationRuntime/IndexMTP.h",
+      "bytes": 673,
+      "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "bytes": 11838,
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/shared/native/TranslationRuntime/TranslationRuntime.h",
+      "bytes": 1368,
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/tree/shared/native/TranslationRuntime/exports.txt",
+      "bytes": 118,
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    }
+  ],
+  "generated": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/TranslationRuntime.cpp",
+      "bytes": 15474,
+      "sha256": "e59620a7e477ceda5f51c8a1f83b7f646a21b5cad4695f6639bb16a729c1e015"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/TranslationRuntime.h",
+      "bytes": 2078,
+      "sha256": "a4c7a92f9674c96febd76b7c469d7c8e1aaea153a3cabc908e3b9089381984b8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/exports.txt",
+      "bytes": 307,
+      "sha256": "92ad6318222d9b27f78f87ee4f99514f62ecac5eb6059ef79cb9ef6d0d1e6516"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/build.py",
+      "bytes": 1222,
+      "sha256": "5092cb7870d213db8b38af15985de33f8fc319ab9361d0227c0f9364d8fb681e"
+    }
+  ],
+  "limitations": [
+    "No native build/inference performed",
+    "MTP0 only; explicit source compile guard",
+    "Load cancellation and concurrent free unsupported",
+    "Official EOS is default; native EOG is independent stop-only control",
+    "8192 cap is a separate document screen, not full262144 support or unchanged product profile",
+    "Python wrapper must verify actual GGUF and EOS/template/token IDs before inference"
+  ]
+}

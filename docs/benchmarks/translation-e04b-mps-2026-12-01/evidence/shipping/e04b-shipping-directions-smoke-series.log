@@ -1,0 +1,4 @@
+{"event": "start", "id": "e04b-shipping-directions-smoke-01-baseline"}
+{"event": "completed", "id": "e04b-shipping-directions-smoke-01-baseline"}
+{"event": "start", "id": "e04b-shipping-directions-smoke-02-candidate"}
+{"event": "completed", "id": "e04b-shipping-directions-smoke-02-candidate"}

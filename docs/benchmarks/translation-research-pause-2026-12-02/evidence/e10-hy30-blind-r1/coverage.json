@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "ALL_SCREEN_OUTPUT_OCCURRENCES_COVERED",
+  "source_freeze_sha256": "6cc8eada0a17104eb6125417e4ce689e87eda5d4f227eb0368a145cdd460e4bf",
+  "measured_occurrences": 492,
+  "supplemental_warm_occurrences": 32,
+  "conditioning_occurrences": 0,
+  "case_counts": {
+    "known29": 29,
+    "fresh8": 8,
+    "stress1": 1,
+    "supplemental_warm": 2
+  },
+  "distinct_answers": {
+    "known29": 95,
+    "fresh8": 32,
+    "stress1": 5,
+    "supplemental_warm": 3
+  },
+  "text_policy": "Exact UTF-8 raw_output when recorded, otherwise exact output; no normalization.",
+  "deduplication": "Only identical full answer bytes within the same case; all origins retained privately.",
+  "masking": "Per-case independent deterministic permutation; labels have no global profile identity. Frequencies and origins omitted.",
+  "review": "Review every answer and shared error; keep ordinary known, fresh, stress and supplemental cohorts separate."
+}

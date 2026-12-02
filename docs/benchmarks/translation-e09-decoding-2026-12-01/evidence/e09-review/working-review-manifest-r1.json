@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "created_unix": 1796198940.277227,
+  "frozen": true,
+  "scope": "E09 screen/working arithmetic, coverage addendum and conditional source-only production mapping; no semantic assessment or new timing disclosure",
+  "files": [
+    {
+      "path": "audit_e09.py",
+      "bytes": 28168,
+      "sha256": "e2b1713c9f1c14d45c194c00d4ae1ac61fc8e8a2bb9574a3353cf4905319aec8"
+    },
+    {
+      "path": "source-preparation-r1.json",
+      "bytes": 1990,
+      "sha256": "6b93dbbb9c8dcb893dad3b6790944dbedaad5a26c003da86bd6b43685aba19ec"
+    },
+    {
+      "path": "screen-r1-independent.json",
+      "bytes": 127699,
+      "sha256": "34203494e62df436dca8f4547c6149dc94aa25b3991dad09c1c5b0ffd4f85d0e"
+    },
+    {
+      "path": "working-r1-independent.json",
+      "bytes": 91727,
+      "sha256": "452be03fb773d84442057039a2e4a6c6a82b04793e4853ffac03112406addc6c"
+    },
+    {
+      "path": "coverage_addendum.py",
+      "bytes": 11964,
+      "sha256": "fae41fd7e6ca234e399c2aaaafdefbac31d38e3120a6d22db47a877d6e5adb35"
+    },
+    {
+      "path": "screen-working-output-coverage-r1.json",
+      "bytes": 757767,
+      "sha256": "9ecb1e12c001c83806253f76bb5bebbc40c5e33d140137f33e9817548d65b969"
+    },
+    {
+      "path": "coverage-summary-r1.ru.md",
+      "bytes": 3545,
+      "sha256": "3043f479ca96e336aaa1f6dc15856af9232a464661ff487298d9b417c479ab0e"
+    },
+    {
+      "path": "scalar-production-bridge-plan.ru.md",
+      "bytes": 9980,
+      "sha256": "fdbe00c9154221efb40afdb8420d3d50384410d1542de1f495ecea7152d6df78"
+    },
+    {
+      "path": "scalar-production-bridge-source.json",
+      "bytes": 3072,
+      "sha256": "b5c25221664d95f2303af0e432d52c7796e0b703e5d3d95b9a33427bf5d8d02d"
+    }
+  ]
+}

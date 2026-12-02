@@ -1,0 +1,92 @@
+{
+  "checked_date": "2026-12-01",
+  "project_source_revision": "6ddd67d",
+  "method": "Read public Hugging Face model metadata; no weight downloads or inference. Values are decimal bytes.",
+  "models": [
+    {
+      "repo": "IndexTeam/Index-Translate-9B-GGUF",
+      "revision": "645939fbab839a656f1bc39975a872bc8ad749f8",
+      "lastModified": "2026-10-10T16:59:17.000Z",
+      "files": [
+        {
+          "file": "Index-Translate-9B.Q4_K_M.gguf",
+          "bytes": 5780090304,
+          "lfs": {
+            "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+            "size": 5780090304,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "source": "https://huggingface.co/api/models/IndexTeam/Index-Translate-9B-GGUF?blobs=true"
+    },
+    {
+      "repo": "IndexTeam/Index-Translate-2B-GGUF",
+      "revision": "3a0eca6ce931d88d00614d427ab3ed8ff0743902",
+      "lastModified": "2026-10-10T16:59:13.000Z",
+      "files": [
+        {
+          "file": "Index-Translate-2B.Q4_K_M.gguf",
+          "bytes": 1312164352,
+          "lfs": {
+            "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+            "size": 1312164352,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "source": "https://huggingface.co/api/models/IndexTeam/Index-Translate-2B-GGUF?blobs=true"
+    },
+    {
+      "repo": "rariruluis/Index-Translate-9B-MLX-4bit-MTP",
+      "revision": "60fdfb05568b8a370cf0d95b0959fd8ac9877533",
+      "lastModified": "2026-10-02T16:27:03.000Z",
+      "files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 5223280226,
+          "lfs": {
+            "sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05",
+            "size": 5223280226,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "source": "https://huggingface.co/api/models/rariruluis/Index-Translate-9B-MLX-4bit-MTP?blobs=true"
+    },
+    {
+      "repo": "tencent/Hy-MT3-1.8B-GGUF",
+      "revision": "02969629feae5b30a9c084179517a5de188f8862",
+      "lastModified": "2026-11-27T09:50:10.000Z",
+      "files": [
+        {
+          "file": "Hy-MT3-1.8B-Q4_K_M.gguf",
+          "bytes": 1348432160,
+          "lfs": {
+            "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+            "size": 1348432160,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "source": "https://huggingface.co/api/models/tencent/Hy-MT3-1.8B-GGUF?blobs=true"
+    },
+    {
+      "repo": "tencent/Hy-MT3-7B-GGUF",
+      "revision": "4447cb3fa166b0a9b7219fe942a7fa979ac46423",
+      "lastModified": "2026-11-27T09:50:26.000Z",
+      "files": [
+        {
+          "file": "Hy-MT3-7B-Q4_K_M.gguf",
+          "bytes": 5145531232,
+          "lfs": {
+            "sha256": "e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9",
+            "size": 5145531232,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "source": "https://huggingface.co/api/models/tencent/Hy-MT3-7B-GGUF?blobs=true"
+    }
+  ]
+}

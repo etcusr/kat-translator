@@ -1,0 +1,19 @@
+{
+  "attempts": [
+    {
+      "name": "quiet-window supervisor",
+      "status": "stopped_before_experiments",
+      "reason": "Initial coordination gate waited for an inactive file-ownership row; no inference ran. A new supervisor used observed active-process checks after a quiet reservation."
+    },
+    {
+      "name": "native-functional-smoke",
+      "status": "passed",
+      "scope": "Functional only; not comparative timing"
+    },
+    {
+      "name": "measured-series",
+      "status": "completed",
+      "scope": "Sequential, no observed competing build/Simulator/GPU process; thermal0."
+    }
+  ]
+}

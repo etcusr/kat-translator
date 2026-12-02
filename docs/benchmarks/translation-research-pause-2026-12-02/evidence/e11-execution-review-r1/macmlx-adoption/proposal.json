@@ -1,0 +1,41 @@
+{
+  "schema": "kat.e11.live-macmlx-adoption-proposal.v1",
+  "status": "UNAPPLIED_PENDING_SELECTED_ACTUAL_ACCEPTANCE",
+  "created": "2026-12-02T02:31:09.140473-08:00",
+  "host_id": "m1-max",
+  "live_path": "<REPO>/apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+  "live_before_sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe",
+  "head_blob_sha256": "187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791",
+  "prefix_bytes": 31137,
+  "prefix_sha256": "187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791",
+  "new_common_sha256": "39ac89bbae98936352ed6c6d2f48df30bf38d49b8b6594923e77623d01824ed6",
+  "new_candidate_sha256": "f426687eb18652dd515abb143747be7d7990d777f8a8358ebb70257942decb61",
+  "proposed_sha256": "510b193cae75fd942988e09b5ed06eb6f756e788e00bb68d034cb545afefb914",
+  "files": {
+    "MacMLXIntegrationTests.before.swift": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/MacMLXIntegrationTests.before.swift",
+      "bytes": 89429,
+      "sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe"
+    },
+    "MacMLXIntegrationTests.proposed.swift": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/MacMLXIntegrationTests.proposed.swift",
+      "bytes": 96121,
+      "sha256": "510b193cae75fd942988e09b5ed06eb6f756e788e00bb68d034cb545afefb914"
+    },
+    "adoption.diff": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/adoption.diff",
+      "bytes": 17585,
+      "sha256": "40be5b7722f35b53524e8727afe3117ab2893dc48a7e0409a7d6c80e0af4b432"
+    }
+  },
+  "structural_difference": "The live old file has two separator newlines and labels its final block CANDIDATE CHECKS. The selected adapter uses one separator newline and VARIANT SUPPORT. The proposal follows the selected adapter exact assembly, preserving every byte of the original 31137-byte prefix.",
+  "initial_source_preparation_check": "An initial assumption of one live separator newline failed before files were written; source inspection established two. No live source or old evidence changed.",
+  "future_apply_gates": [
+    "Selected committed HEAD host freeze/build/functional/common and interactions receipts must pass with zero skips",
+    "Compare proposed whole file SHA with the actual selected host source pin and bytes before touching live source",
+    "Live SHA must still equal live_before_sha256; preserve before snapshot and abort on any unrelated changes",
+    "B0/Bn frozen hosts, sources, receipts and old historical helper files remain untouched"
+  ],
+  "applied": false,
+  "runtime_or_build_executed": false
+}

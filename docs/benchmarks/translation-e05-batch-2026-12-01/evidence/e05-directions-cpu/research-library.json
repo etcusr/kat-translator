@@ -1,0 +1,12 @@
+{
+  "artifact": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3520872,
+    "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+  },
+  "source_receipt": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/selected-source.json",
+    "bytes": 2027,
+    "sha256": "af4e1a48012e5111bd2ae98c11fba246fdc05975b6a0352c092fe7f0e4f41900"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scale": "2B",
+  "canonical_language_tensors": 321,
+  "original_inactive_language_tensors": 0,
+  "profiles": [
+    "image",
+    "asr",
+    "en_to_zh",
+    "zh_to_en"
+  ],
+  "repo_id": "IndexTeam/Index-Translate-omni-2B",
+  "schema": "INDEX_TRANSLATE_OMNI_BYTE_PRESERVING_CHECKPOINT_V1",
+  "language_directory": "language",
+  "module_directory": "modules",
+  "LLM_weight_writes": 0,
+  "new_training": false,
+  "old_default_routes_preserved": true
+}

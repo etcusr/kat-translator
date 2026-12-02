@@ -1,0 +1,15 @@
+{
+  "schema": "kat.e11.runtime-clone-fix.v1",
+  "created": "2026-12-01T22:56:33.789226-08:00",
+  "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+  "before_sha256": "c561cbccd548cc0fe9499b0f68aa260f7717e14c1b2ffd1b50daf07fe14c2855",
+  "after_sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658",
+  "changes": [
+    "Bn/selected exact revision lock pinned separately in freeze",
+    "fresh owned real APFS runtime clone and exact sibling inventory/lock copies",
+    "unchanged frozen validate_prepared executed during future prepare before a build",
+    "source and cloned runtime verified without ML imports",
+    "old B0 path unchanged; no old host or production input mutated"
+  ],
+  "execution_scope": "source edit only; this command did not clone or hash any runtime tree, import a validator, build or infer"
+}

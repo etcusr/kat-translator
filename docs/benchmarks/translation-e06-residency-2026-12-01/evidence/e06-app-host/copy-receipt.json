@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-03.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-03.xctestrun",
+      "sha256": "ceed55ea85efac53be99fefb833ebf85fff81ff8485c145478d1c3bf78ad0a0a",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/corpus.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/corpus.json",
+      "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1",
+      "bytes": 956
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/state.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/state.json",
+      "sha256": "e3e64ce102e15087c4da6d37cec1e1ccbe02b62f3a7a00f350cce1f76806e932",
+      "bytes": 189328
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-05.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-05.xctestrun",
+      "sha256": "d67f733764ae0bc21be6d6d19ca9efcc490fd4551ec734f49a044f50b2024a85",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/functional.xctestrun",
+      "sha256": "c61bd83caea5fff2518402cd149be007c807ff003c5c5dea64c4f895520690ef",
+      "bytes": 12546
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-02.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-02.xctestrun",
+      "sha256": "3a7e23dd1dcb89f9b930de9cdf307b2d043f21a729936a77ba0644826e97ed02",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-04.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-04.xctestrun",
+      "sha256": "58e05db579b7a039dfe6ee1d607fcc92f434a95f4d080492d1e58ee94d35ce54",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/functional-rows.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/functional-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-01.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-01.xctestrun",
+      "sha256": "f5e92e1cc1ab62c86f27ad3a125bc2a837a5eb93f0cc86722becada3500c40a3",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/functional.log",
+      "sha256": "312ce14e613a4fb94317aec54affc2121cbafec285d2a69a442d5a2e06cc840c",
+      "bytes": 1974
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-07.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-07.xctestrun",
+      "sha256": "9e6797f4dbe308be47a113fe0bfd4fe8218db3e868f9c60858d6b23d197f90c5",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/schedule.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/schedule.json",
+      "sha256": "4e89670d73f43c582c3dbd13840d0584df6965812b5b3aca0ef36491ba62e6e2",
+      "bytes": 13534
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-06.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/block-06.xctestrun",
+      "sha256": "fd5dedf9e5433505580d07dd36735e8083b55ab945dff08b3d58e45f127cd9d2",
+      "bytes": 11654
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r1/functional-xcresult-summary.json",
+      "sha256": "35a24a856a1223808f9e3272aff2fea61810e45521ed6bfbe573e6ac029b2d1e",
+      "bytes": 1287
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-02-rows.json",
+      "sha256": "08f20f54c97861ea30ca4fff89b6cc470dc3f120c2d71cc24db9d5b853d8bdb8",
+      "bytes": 159834
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-03-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-02-xcresult-summary.json",
+      "sha256": "dd8975162b7edaebdb9f4e9d69ceaed657f948c8bc999b7e0b096040369fabdf",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-03.xctestrun",
+      "sha256": "3f456993f8e54e7ddd9ef075c4476a3fcb75b1115f40be242fe69f4201e3c5fd",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/corpus.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/corpus.json",
+      "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1",
+      "bytes": 956
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/state.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/state.json",
+      "sha256": "5549ef8be4cf78f2e9afae36c1eab50896c530c2a96ed4fa151817b7cfca426a",
+      "bytes": 396251
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-07-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-04-rows.json",
+      "sha256": "93538b621cca42466efc271d4b0dc971d1eba2015f2732fa127a9de568c6b6f7",
+      "bytes": 187287
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-05.xctestrun",
+      "sha256": "f8f1dede6a69d44f12f05f0bc9332393fbfb890f87b7d7ad12a25cf3ce79aeb3",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/functional.xctestrun",
+      "sha256": "40acdd9a7a13406965e84b69f5644a84ffbafda8a6b765fcba269a9424fc0b01",
+      "bytes": 13442
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-02.xctestrun",
+      "sha256": "d59d83765bbf6d2858e74038f268d738d7b15ddf45eb6714f71dd337e6a95497",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-03-rows.json",
+      "sha256": "c47ccafafdd82f45ea47c2a85266ba3604456e6d2bf439a16342accefc27a73a",
+      "bytes": 160395
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-06-xcresult-summary.json",
+      "sha256": "0201389e4e4ca7ae32d3ea8f2fc2dea577be60170380a7770f3c94171e78aafa",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-04-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-04.xctestrun",
+      "sha256": "67c865f1055bc4134d79d79121c7ed6d32ba73872b55689ada8c39f0d5ae1255",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/functional-rows.json",
+      "sha256": "fadb4329ce6ec33a97eb6fc003395fe3481c662dcfe7c7b74571132a2f6626ae",
+      "bytes": 171502
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-05-rows.json",
+      "sha256": "ae65951c43876b84cbceaa692dbabea616345834e2eb631fa6014d5300da10fa",
+      "bytes": 186082
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-04-xcresult-summary.json",
+      "sha256": "7c90273ff720a5dc690aad358f559201102ffa32c13366e86df897ac0644dc73",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/functional-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-01.xctestrun",
+      "sha256": "4a8ec166c04e7d78ea42afeb32fbbdf23b844982ccf732f8567037046d7a35fd",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-03-xcresult-summary.json",
+      "sha256": "9eaf370d082f22ea39b72874b3052a24306448c2b59dd849eaec722791d6fbf7",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-06-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/functional.log",
+      "sha256": "9b9e4c602fd97578f42cd9e9ebf9ecef274754e50bfa7886f837ecf426b5583d",
+      "bytes": 543528
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-06-rows.json",
+      "sha256": "7f71b38514b3d75762a02f22c591dd958be8f7b7e548cd9557ea8a4ea16433bf",
+      "bytes": 158760
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-07.xctestrun",
+      "sha256": "373c9b9460bbcee1c72cbb6af240a951442829a8569da91f36a177c0cb5cc44d",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-01-xcresult-summary.json",
+      "sha256": "21628ec374ced71b6f812b49574342aabaa110a96e9b42f4658520fdf5ae0c0c",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/schedule.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/schedule.json",
+      "sha256": "b9fd68b44f08fc54cace42a02d578559f01423d6ebc1af13bd896bc9e7f4cace",
+      "bytes": 14977
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-02-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-07-xcresult-summary.json",
+      "sha256": "362cadc507a74031fb1413005d2f69d779efed799fd840c1b715fc6dcce0cbb9",
+      "bytes": 989
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-01.log",
+      "sha256": "514c68ccd103b85e364b2d5c519aa7dcac0734f1439ba6e4d6530832d9516d30",
+      "bytes": 550420
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-01-rows.json",
+      "sha256": "8697e1a73a33751aac296385d1617fa41cb75b05356124666939cf3cbcf2afe0",
+      "bytes": 185844
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-01-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-01-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-02.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-02.log",
+      "sha256": "79669b846a99bb88debc05fe5e4144266c403bfdd647ab986af9d9e40e010014",
+      "bytes": 531579
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-03.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-03.log",
+      "sha256": "936898e718fc44f9e9127ed837859c38b0b3ac5bd3f86c1f99163ce54c186071",
+      "bytes": 531937
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-06.xctestrun",
+      "sha256": "9297702309ff88ba3235141977ec43a014b1a835e423bd3f5c815a74b79dae97",
+      "bytes": 12550
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/functional-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/functional-xcresult-summary.json",
+      "sha256": "dfbe44c8a28fb5fdbb3995a94885c61ed0244bb90634717b0638fcabd58a4704",
+      "bytes": 1182
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-xcresult-summary.stderr",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-05-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-07.log",
+      "sha256": "0f6dab2b48fa1693f3794947630f1a456133ec38e30141358731941b76091cd7",
+      "bytes": 550071
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-07-rows.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-07-rows.json",
+      "sha256": "1743c9d4fe3fe0bc837556aff1630e27f9eb2e5fbd0a410a05307ff0807a98d8",
+      "bytes": 185362
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05-xcresult-summary.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-05-xcresult-summary.json",
+      "sha256": "58be9d1c1123345f4eb5c8f1666c9ad79bd94029695821b288d84f2e7e5541b0",
+      "bytes": 988
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-06.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-06.log",
+      "sha256": "80a9e16c701619a6b60f529f3693c1e09b13643ada69191a964a8d5c52754974",
+      "bytes": 530842
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-04.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-04.log",
+      "sha256": "ad7bf67926781198f77b2f999a7eeda25c67d8ed14d6dfc117b5c850b9312fe7",
+      "bytes": 551498
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2/block-05.log",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/series-r2/block-05.log",
+      "sha256": "febb74f5c648bed1219092695f3c0241e85a54e1e417019a5ad3bf4d6a08aa59",
+      "bytes": 550667
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/e05-resources.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/seal/e05-resources.json",
+      "sha256": "b33e38bfdb611c9e7c56f5ecb50b8201d36eb259c0eba04de56eaf6e5073affb",
+      "bytes": 1865
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/E05.xctestrun",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/seal/E05.xctestrun",
+      "sha256": "80a8f8f55a7e721ff87b97e1cff932d7df332ec59309df68441c695fc64c6511",
+      "bytes": 11690
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/launch.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/seal/launch.json",
+      "sha256": "13e00eb875ec4f16557e9772cdec78b6c3f3e00014f96fa73275b0d5c3568a56",
+      "bytes": 2921
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/preparation.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/preparation.json",
+      "sha256": "b8ba68407ce290b9b881b8d39d719b230c4644077b3c47f1d9b7edd4ecaf6fea",
+      "bytes": 190649
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/base-index-resources.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/base-index-resources.json",
+      "sha256": "08fd687c8ea41ce8bd90298ad939f960549369e69523cf20120fb7559ad73aa9",
+      "bytes": 2240
+    },
+    {
+      "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/manifest.json",
+      "copy": ".build/translation-continuation-2026-12-01/e06-app-host/public-fixtures-manifest.json",
+      "sha256": "0721adaf21e2c5a253fa65e3c9e2f2f204632384da5ab8a65f2ddafa40acc3b5",
+      "bytes": 9031
+    }
+  ]
+}

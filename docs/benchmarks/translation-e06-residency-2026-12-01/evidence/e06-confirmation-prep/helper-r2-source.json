@@ -1,0 +1,8 @@
+{
+  "status": "source_prepared_not_run",
+  "old_sha256": "4b45055736942c57b8b7a5e95c3dfeb91966be8a969a973c42729a422d124bbe",
+  "backup": "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/helper-r1.py",
+  "helper_sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa",
+  "scope": "Runtime search paths and actual dyld evidence only; preserved app/source/sign/TCC and all r1 artifacts",
+  "ast_parse": "PASS"
+}

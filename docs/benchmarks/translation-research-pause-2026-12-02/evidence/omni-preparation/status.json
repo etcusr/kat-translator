@@ -1,0 +1,33 @@
+{
+  "schema": "kat.omni.prepared-status.v1",
+  "host_id": "m1-max",
+  "scope": "EN-ZH audio-only conditional E10",
+  "scenario": "applicable",
+  "license_gate": "pending scope decision; official HF and ModelScope package fields absent, official root Index Apache evidence preserved",
+  "environment_gate": "metadata closure passed; install/import/MPS untested",
+  "model_smoke": "not run",
+  "full_baseline": "source prepared; no compilation/run",
+  "counts": {
+    "official_small_files_verified": 32,
+    "download_files_pinned": 37,
+    "selected_distributions": 58,
+    "active_dependency_constraints": 82,
+    "python_preparation_checks": 19,
+    "new_fixture_texts": 8
+  },
+  "not_performed": [
+    "pip install",
+    "wheel download",
+    "weights/tokenizer download",
+    "torch/transformers import",
+    "GPU",
+    "audio synthesis",
+    "Swift compilation",
+    "XCTest",
+    "Xcode/device inventory",
+    "signature/account/profile changes",
+    "commit",
+    "push"
+  ],
+  "helper_manifest_sha256": "c3de521d880d92f420547252e6a186e62c495e3eb37a78c0790b47f705aa4d18"
+}

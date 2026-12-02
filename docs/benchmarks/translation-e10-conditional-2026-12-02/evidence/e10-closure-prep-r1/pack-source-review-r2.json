@@ -1,0 +1,24 @@
+{
+  "schema": "kat.e10.packaging-source-review.v2",
+  "reviewer": "root",
+  "created_utc": "2026-12-02T16:39:42.616563+00:00",
+  "status": "approved_exact_r2_and_eight_explicit_metadata_pointers",
+  "helper": {
+    "path": "e10-closure-prep-r1/pack_evidence_r2.py",
+    "sha256": "08486f6b8c5b8b3a384aa5fbfe60fe4bde869dbe8026c093fdacd13d5ba7fec9"
+  },
+  "reviewed": [
+    "full pack_evidence_r2.py",
+    "pack-r2.diff",
+    "diagnostic-redaction-audit-r1.json",
+    "8 stdlib guard results"
+  ],
+  "limit": "Exactly the eight classified reference-path/diagnostic-output pointers; no additional exceptions without concrete review. All actual synthetic source/answer/output and recorded SHA values remain byte-exact.",
+  "publication_authorization": "Root final E10 freeze confirmed; one execute permitted",
+  "final_pins": {
+    "e10-final-decisions-r1/decision.json": "f776be02ca40a23117e706d20bc0a7c70d8323bcefbbc176d372ce31c3d9fbb9",
+    "e10-final-decisions-r1/freeze.json": "6ebfe9d35a61b10b5784fef9a68e188a1c490e68fb913099b36663479f001e39",
+    "e10-hy30-final100-decision-review-r1/decision-review.json": "e506da4bcde2b4c3eac6f81ec417997f9fe07c7bcf7fe90e66c0cfd7c8013c75",
+    "e10-hy30-final100-decision-review-r1/freeze.json": "5774bfa2a52cbebb5be7de271897e341a1fde49187a9813e7a01005d66b01d19"
+  }
+}

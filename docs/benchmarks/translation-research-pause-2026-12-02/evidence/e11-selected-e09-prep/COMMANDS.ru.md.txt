@@ -1,0 +1,87 @@
+# Короткий CLI selected E11
+
+Будущее root-исполнение на M1 Max после selected commit. Операции ниже не выполнялись при подготовке. Пути fresh; существующие outputs не перезаписывать.
+
+## Host
+
+~~~sh
+KAT_E11_NEW=.build/translation-continuation-2026-12-01/e11-selected-e09-prep
+KAT_E11_SELECTED=<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Selected-E09-20261201-r1
+
+python3 -B "$KAT_E11_NEW/e11_prepare_app_host.py" freeze --variant selected-combination --host-root "$KAT_E11_SELECTED" --output .build/translation-continuation-2026-12-01/e11-selected-e09-freeze-r1
+python3 -B "$KAT_E11_NEW/e11_prepare_app_host.py" prepare --freeze .build/translation-continuation-2026-12-01/e11-selected-e09-freeze-r1/freeze.json
+python3 -B .build/translation-continuation-2026-12-01/e11_build_from_preparation.py --preparation "$KAT_E11_SELECTED/preparation.json"
+python3 -B "$KAT_E11_NEW/e11_prepare_fixtures.py" stage --prepared "$KAT_E11_SELECTED/preparation.json" --audio-manifest "$KAT_E11_SHARED_AUDIO_MANIFEST"
+~~~
+
+KAT_E11_SHARED_AUDIO_MANIFEST — один фактический manifest тех же четырёх audio files для B0/Bn/selected; не повторно синтезированный набор. KAT_E11_XCTESTRUN и KAT_E11_ENTITLEMENTS — фактические новые xctestrun и read-only signed-entitlements dump этого host.
+
+~~~sh
+python3 -B "$KAT_E11_NEW/e11_prepare_app_host.py" seal \
+  --prepared "$KAT_E11_SELECTED/preparation.json" \
+  --app "$KAT_E11_SELECTED/DerivedData/Build/Products/Release/Kat translator.app" \
+  --xctestrun "$KAT_E11_XCTESTRUN" --signed-entitlements "$KAT_E11_ENTITLEMENTS" \
+  --fixture-stage "$KAT_E11_SELECTED/e11-inputs/stage.json" \
+  --output-name e11-functional-selected-e09-r1
+~~~
+
+Root выполняет exact launches из полученного JSON по одному, проверяет 1/0/0 и actual embedded Opus path. Для каждого B0/Bn control используются его старые sealed launch/fixtures, без новой сборки.
+
+~~~sh
+python3 -B scripts/research/mac-index-runtime/e11_compare_app.py schedule \
+  --control-launch "$KAT_E11_CONTROL_LAUNCH" \
+  --candidate-launch "$KAT_E11_SELECTED/e11-functional-selected-e09-r1/launch.json" \
+  --warm-passes 6 --output "$KAT_E11_COMPARISON_DIRECTORY"
+
+python3 -B scripts/research/mac-index-runtime/e11_compare_app.py run \
+  --schedule "$KAT_E11_COMPARISON_DIRECTORY/schedule.json"
+
+python3 -B scripts/research/mac-index-runtime/e11_compare_app.py audit \
+  --schedule "$KAT_E11_COMPARISON_DIRECTORY/schedule.json" \
+  --output "$KAT_E11_COMPARISON_DIRECTORY/audit.json"
+~~~
+
+Сначала одна серия, затем вторая с новым output и другим control. 108 mixed / 36 per profile, drift gate сохраняется.
+
+## Update
+
+Перед подробными командами README: новый before freeze — original helper с bn-reconstruction; after freeze — новый selected helper; один fresh KatMLXAcceptance-E11-Update-E09-* root. Затем original e11_update_fixture.py freeze → prepare → build before → build after → stage → seal before/after. Он не менялся.
+
+Последовательность actual launches: seed (before), verify (after, с actual successful seed summary), rollback (before, с actual successful verify summary), cleanup. Между activate обязателен actual запуск и summary. Нельзя выполнить все activate подряд. Original preference backup/cleanup и byte/model/history checks сохраняются.
+
+## Product profiles
+
+Original build-recipes.json и snapshot_product_inputs.py остаются gate для actual Direct/Store/Compatible builds. Новый probe и opus_selected_oracles.json копируются byte-identical рядом в отдельный owned gate-source каталог.
+
+Переменные KAT_E11_PROFILE_APP, KAT_E11_PROFILE_SEAL, KAT_E11_PROFILE_RESOURCE_SHA256, KAT_E11_GATE_SOURCE берутся из своего фактически построенного и запечатанного profile. KAT_E11_SELECTED_STAGE_SHA256 — SHA фактического selected fixture stage.
+
+### OPUS model-free
+
+~~~sh
+env \
+  PYTHONHOME="$KAT_E11_PROFILE_APP/Contents/Resources/python" \
+  PYTHONPATH="$KAT_E11_PROFILE_APP/Contents/Resources/OpusPython" \
+  PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 \
+  TOKENIZERS_PARALLELISM=false PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_FAST_MATH=0 \
+  "$KAT_E11_PROFILE_APP/Contents/MacOS/OpusPython" -S -B \
+  "$KAT_E11_GATE_SOURCE/packaged_runtime_probe.py" probe \
+  --seal "$KAT_E11_PROFILE_SEAL" --seal-sha256 "$KAT_E11_PROFILE_RESOURCE_SHA256" --worker opus
+~~~
+
+### OPUS actual independent scalar / ready / reuse
+
+~~~sh
+env \
+  PYTHONHOME="$KAT_E11_PROFILE_APP/Contents/Resources/python" \
+  PYTHONPATH="$KAT_E11_PROFILE_APP/Contents/Resources/OpusPython" \
+  PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 \
+  TOKENIZERS_PARALLELISM=false PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_FAST_MATH=0 \
+  "$KAT_E11_PROFILE_APP/Contents/MacOS/OpusPython" -S -B \
+  "$KAT_E11_GATE_SOURCE/packaged_runtime_probe.py" probe \
+  --seal "$KAT_E11_PROFILE_SEAL" --seal-sha256 "$KAT_E11_PROFILE_RESOURCE_SHA256" --worker opus --models \
+  --stage "$KAT_E11_SELECTED/e11-inputs/stage.json" --stage-sha256 "$KAT_E11_SELECTED_STAGE_SHA256"
+~~~
+
+Для Index — те же два прохода с единственным PYTHONPATH=Contents/Resources/IndexPython и --worker index. Не соединять два package path. Полные stdout/stderr и exit сохраняются отдельно для каждого pass/profile. Здесь нет запуска product main app, установки, Store submission или подтверждения macOS15.

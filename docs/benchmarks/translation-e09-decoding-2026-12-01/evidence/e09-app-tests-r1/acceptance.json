@@ -1,0 +1,109 @@
+{
+  "schema": "kat.e09.app-acceptance.v1",
+  "status": "passed",
+  "created": "2026-12-02T01:44:08.729981-08:00",
+  "state": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/state.json",
+    "bytes": 6039,
+    "sha256": "07d0762ae58484a9319fedbf5eae8c37416891425764c3678c825c9ef10886db"
+  },
+  "test_counts": {
+    "totalTestCount": 4,
+    "passedTests": 4,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "appPID": 35422,
+  "default_workerPID": 35439,
+  "observed_workerPID": 35448,
+  "ready_workerPID": 35457,
+  "default_scalar_outputs_exact": 6,
+  "observed_scalar_profiles_and_tokens_exact": 6,
+  "observed_ready_profile": {
+    "beam": 5,
+    "batch": 8,
+    "full_outputs_exact": true
+  },
+  "text_ocr_ready_exact": true,
+  "cancellation": "Request-level cancel and exact next output in same worker; active decode cancellation was separately observed in direct functional bridge",
+  "models_sources_settings_resources_unchanged": {
+    "source_files": 1413,
+    "settings": 4,
+    "resource_pins": 10,
+    "retained_model_files": 28
+  },
+  "packaged_opus_python_files_unchanged": 25511,
+  "packaged_package_metadata": {
+    "torch": {
+      "version": "2.14.1",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/torch-2.14.1.dist-info/METADATA",
+        "bytes": 38915,
+        "sha256": "46c6607ad635c5bb2837bf5469e53e74f4725eae4abcdc479bc5969b5bc8d7c1"
+      }
+    },
+    "transformers": {
+      "version": "4.57.6",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/transformers-4.57.6.dist-info/METADATA",
+        "bytes": 43991,
+        "sha256": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3"
+      }
+    },
+    "tokenizers": {
+      "version": "0.22.2",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+        "bytes": 7254,
+        "sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc"
+      }
+    },
+    "sentencepiece": {
+      "version": "0.2.2",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/sentencepiece-0.2.2.dist-info/METADATA",
+        "bytes": 33748,
+        "sha256": "bb49c79797fff1b8f3048efd4849d86dce4adbe26f7f3f0a5b37239a59d88ee8"
+      }
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/numpy-2.4.6.dist-info/METADATA",
+        "bytes": 6608,
+        "sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0"
+      }
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/safetensors-0.8.0.dist-info/METADATA",
+        "bytes": 4189,
+        "sha256": "645be7b8d55e91534f991d144dc9e279581ea8dbea1a8c5b0be14e529d01e345"
+      }
+    }
+  },
+  "actual_embedded_native_loaded": true,
+  "strict_signature_verification": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/strict-signature-read.json",
+    "bytes": 294,
+    "sha256": "b1de234f0eba928b0b7168af64a1b3dcce1831e1a986b9b28c1615e3a417bb0c"
+  },
+  "outputs": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/app-outputs.json",
+    "bytes": 6159,
+    "sha256": "62b9aba240c643a506b53b5c445be770f86a1d3f90f0667a66a6ff484ecc2de8"
+  },
+  "observer_trace": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/host-evidence/observer/trace.jsonl",
+    "bytes": 13272,
+    "sha256": "e8f180e56d1e3ab9c82c2275348121104c7ab8664c3ed9d234428828af0bf17b"
+  },
+  "native_outputs": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/native-outputs.json",
+    "bytes": 1088,
+    "sha256": "77a26918c8e4af77065a0db72b4202c7d3f156ca6db6de1a9dc63edbdab0de53"
+  },
+  "scope": "Modern actual app on M1 Max/macOS27.2.1; no production installation, Store/Compatible15 acceptance, actual image recognition, ASR/TTS/microphone/audible latency or phone claim",
+  "native_quality_note": "Unchanged retained RU-DE outputs include known locks->Burgen and package opening->Autopsie errors. This test proves unchanged native behavior, not translation quality."
+}

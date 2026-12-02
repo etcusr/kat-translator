@@ -1,0 +1,557 @@
+{
+  "kind": "batch",
+  "strict_series_status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+    "bytes": 21390,
+    "sha256": "a6b0a44f700b47de38aa64547fc4ce09eb3c3e3533b044c947843f44aa3ba20e"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-receipts/state.json",
+    "bytes": 4859,
+    "sha256": "b4a197aa119f423a9877eb2d95ec00fa9dc72b43e38db7a605c217cd06b017fb"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/corpus.json",
+    "bytes": 6326,
+    "sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a"
+  },
+  "auditor": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+    "bytes": 7215,
+    "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+  },
+  "independent_quality_cases": 8,
+  "unique_nested_segments": 32,
+  "interpretation": "Document/turn is the independent quality unit. Nested segments and repeated passes are not independent samples.",
+  "changed_unique_documents": [
+    "e05-ru-de-equipment"
+  ],
+  "changed_unique_segments": [
+    [
+      "e05-ru-de-equipment",
+      "e05-ru-de-equipment-1"
+    ]
+  ],
+  "all_segment_outputs_byte_equal": false,
+  "runs": {
+    "e05-native-production-batch1-vs2-01-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 33,
+      "cache_hits": 7,
+      "total_prepare_seconds": 2.1328776637092233,
+      "prepare_fraction_percent": 8.516431673509535,
+      "loading_request_prepare_seconds": 2.1328352466225624,
+      "loading_prepare_fraction_percent": 8.516262305042472,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 7.327284752042033,
+        "mean": 0.18318211880105081,
+        "p50": 0.18651658296585083,
+        "p95": 0.2120537079172209,
+        "min": 0.11764733400195837,
+        "max": 0.30398783402051777
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 585286688,
+      "process_peak_resident_bytes": 600686592,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-02-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 33,
+      "cache_hits": 7,
+      "total_prepare_seconds": 2.163943497580476,
+      "prepare_fraction_percent": 11.79336098138302,
+      "loading_request_prepare_seconds": 2.16389920655638,
+      "loading_prepare_fraction_percent": 11.793119597984614,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 10.276977540692315,
+        "mean": 0.25692443851730784,
+        "p50": 0.25211545801721513,
+        "p95": 0.3403526669135317,
+        "min": 0.17293833405710757,
+        "max": 0.45521129202097654
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 600097848,
+      "process_peak_resident_bytes": 615514112,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-03-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 33,
+      "cache_hits": 7,
+      "total_prepare_seconds": 2.1597931252326816,
+      "prepare_fraction_percent": 11.78227732843618,
+      "loading_request_prepare_seconds": 2.1597550412407145,
+      "loading_prepare_fraction_percent": 11.782069569577292,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 10.237314711906947,
+        "mean": 0.25593286779767366,
+        "p50": 0.2530440839473158,
+        "p95": 0.337534291902557,
+        "min": 0.17268524994142354,
+        "max": 0.4537941670278087
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 601998392,
+      "process_peak_resident_bytes": 617414656,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-04-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 33,
+      "cache_hits": 7,
+      "total_prepare_seconds": 2.1639679580694064,
+      "prepare_fraction_percent": 8.149200890363783,
+      "loading_request_prepare_seconds": 2.16392766602803,
+      "loading_prepare_fraction_percent": 8.149049156167242,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 7.64948183321394,
+        "mean": 0.1912370458303485,
+        "p50": 0.19752708298619837,
+        "p95": 0.2247200420824811,
+        "min": 0.12286454101558775,
+        "max": 0.2256815420696512
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 551945224,
+      "process_peak_resident_bytes": 567361536,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-05-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 34,
+      "cache_hits": 6,
+      "total_prepare_seconds": 2.2492668338818476,
+      "prepare_fraction_percent": 9.04891453827967,
+      "loading_request_prepare_seconds": 2.249234458897263,
+      "loading_prepare_fraction_percent": 9.048784292074874,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 7.315382417291403,
+        "mean": 0.18288456043228507,
+        "p50": 0.1891789580695331,
+        "p95": 0.21052262501325458,
+        "min": 0.11550370894838125,
+        "max": 0.21345504093915224
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 581305376,
+      "process_peak_resident_bytes": 596705280,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-06-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 34,
+      "cache_hits": 6,
+      "total_prepare_seconds": 2.2922385410638526,
+      "prepare_fraction_percent": 12.378036330925946,
+      "loading_request_prepare_seconds": 2.2922019159886986,
+      "loading_prepare_fraction_percent": 12.377838556347621,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 10.38088908197824,
+        "mean": 0.259522227049456,
+        "p50": 0.2550127919530496,
+        "p95": 0.347230292041786,
+        "min": 0.1810280829668045,
+        "max": 0.40102766710333526
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 601818168,
+      "process_peak_resident_bytes": 617234432,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-native-production-batch1-vs2-07-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 40,
+      "actual_model_loads": 33,
+      "cache_hits": 7,
+      "total_prepare_seconds": 2.1639735811622813,
+      "prepare_fraction_percent": 8.28371533477224,
+      "loading_request_prepare_seconds": 2.1639354991493747,
+      "loading_prepare_fraction_percent": 8.283569556396273,
+      "first_complete_batch_seconds": {
+        "n": 40,
+        "sum": 7.600785790127702,
+        "mean": 0.19001964475319255,
+        "p50": 0.19415658293291926,
+        "p95": 0.22306991694495082,
+        "min": 0.12307133304420859,
+        "max": 0.2842177500715479
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 562529288,
+      "process_peak_resident_bytes": 577945600,
+      "metal_allocated_peak_bytes": 65536
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "e05-native-production-batch1-vs2-01-baseline",
+      "candidate": "e05-native-production-batch1-vs2-02-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 2,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 3,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 4,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 5,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 7.327284752042033,
+      "first_complete_batch_sum_candidate": 10.276977540692315,
+      "first_complete_batch_delta_percent": 40.25628713048492
+    },
+    {
+      "baseline": "e05-native-production-batch1-vs2-04-baseline",
+      "candidate": "e05-native-production-batch1-vs2-03-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 2,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 3,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 4,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 5,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 7.64948183321394,
+      "first_complete_batch_sum_candidate": 10.237314711906947,
+      "first_complete_batch_delta_percent": 33.83017222757068
+    },
+    {
+      "baseline": "e05-native-production-batch1-vs2-05-baseline",
+      "candidate": "e05-native-production-batch1-vs2-06-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 2,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 3,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 4,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        },
+        {
+          "pass_number": 5,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 7.315382417291403,
+      "first_complete_batch_sum_candidate": 10.38088908197824,
+      "first_complete_batch_delta_percent": 41.90494071015185
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e05-native-production-batch1-vs2-01-baseline",
+    "candidate": "e05-native-production-batch1-vs2-07-baseline",
+    "baseline_variant": "native-production-scalar",
+    "candidate_variant": "native-production-scalar",
+    "time_key": "request_seconds",
+    "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+    "expected_ids": [
+      "e05-en-es-archive",
+      "e05-es-en-workshop",
+      "e05-ru-de-delivery",
+      "e05-de-ru-museum",
+      "e05-en-es-library",
+      "e05-es-en-travel",
+      "e05-ru-de-equipment",
+      "e05-de-ru-rental"
+    ],
+    "expected_passes": 5,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 40,
+      "baseline_sum_seconds": 25.044264375930652,
+      "candidate_sum_seconds": 26.12322482978925,
+      "delta_seconds": 1.078960453858599,
+      "delta_percent": 4.3082137996257375,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 40,
+      "baseline_sum_seconds": 25.044264375930652,
+      "candidate_sum_seconds": 26.12322482978925,
+      "delta_seconds": 1.078960453858599,
+      "delta_percent": 4.3082137996257375,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 40,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 40,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-equipment"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 2,
+          "id": "e05-ru-de-equipment"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 3,
+          "id": "e05-ru-de-equipment"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 4,
+          "id": "e05-ru-de-equipment"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 5,
+          "id": "e05-ru-de-equipment"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  },
+  "limits": "First complete batch is not first token/TTS. Explicit runtime unload does not establish OS memory-pressure or app lifecycle acceptance. Process metrics are separate and non-additive."
+}

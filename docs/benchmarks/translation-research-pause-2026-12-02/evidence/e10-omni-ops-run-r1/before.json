@@ -1,0 +1,969 @@
+{
+  "files": {
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "bytes": 13440,
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    },
+    "<REPO>/scripts/research/mac-index-runtime/omni_environment.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_environment.py",
+      "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_environment.py",
+      "bytes": 4681,
+      "sha256": "fc550f5aebee5e8a4cc7e73dfe41cd25c884613169b057d90e0fc0435fa4ed63"
+    },
+    "<REPO>/scripts/research/mac-index-runtime/omni_download.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_download.py",
+      "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_download.py",
+      "bytes": 3960,
+      "sha256": "9f9770bd8558f8216aec78610a2fd42e4bd7524939c9afd8a1f8c183a144acfb"
+    },
+    "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py",
+      "resolved_path": "<REPO>/scripts/research/mac-index-runtime/omni_fixtures.py",
+      "bytes": 4554,
+      "sha256": "90120084b9d21db6a84001a9aa0748bfcef08ce2e37f7fa4f74e1c5e21be6aa4"
+    },
+    "<REPO>/.build/e10-omni-prep/helper-manifest.json": {
+      "path": "<REPO>/.build/e10-omni-prep/helper-manifest.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/helper-manifest.json",
+      "bytes": 1094,
+      "sha256": "c3de521d880d92f420547252e6a186e62c495e3eb37a78c0790b47f705aa4d18"
+    },
+    "<REPO>/.build/e10-omni-prep/environment-plan.json": {
+      "path": "<REPO>/.build/e10-omni-prep/environment-plan.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/environment-plan.json",
+      "bytes": 204649,
+      "sha256": "443852a14385f31d5be3eee38bd09cda4ae2a25b3cbe29e979358b4ac0a162ab"
+    },
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json": {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+      "bytes": 11009,
+      "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+    },
+    "<REPO>/.build/e10-omni-prep/audio-profile.json": {
+      "path": "<REPO>/.build/e10-omni-prep/audio-profile.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/audio-profile.json",
+      "bytes": 2126,
+      "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0"
+    },
+    "<REPO>/.build/e10-omni-prep/audio-download-manifest.json": {
+      "path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "bytes": 14235,
+      "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+      "bytes": 2645,
+      "sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-environment-admission.json",
+      "bytes": 3019,
+      "sha256": "8222602fde441d4cdfa1ea93bc076f9cb2c9b08f60172ff5880372d7bb57e4fd"
+    },
+    "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py": {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "bytes": 96454,
+      "sha256": "3e2b6239e4b2c3e512d4f9836a1dba12e975ae652407e84f2d3c2beebf0c9528"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch/__init__.py",
+      "bytes": 130530,
+      "sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"
+    },
+    "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py": {
+      "path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+      "resolved_path": "<REPO>/.build/e10-omni-prep/env-native-mps/site/transformers/__init__.py",
+      "bytes": 40505,
+      "sha256": "2a80bb92259b69439d6d180e7a42f5d49677fab14246f7139797eec1979574da"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-runner-r1/run_ops.py",
+      "bytes": 19579,
+      "sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+    },
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json",
+      "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-ops-review-r1/source-pins.json",
+      "bytes": 3138,
+      "sha256": "76c6d438c7deade8cbc026b45c4f258dbfc8b0202c54c09b5c8c0d17f52db9c8"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/METADATA",
+      "bytes": 7079,
+      "sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info/RECORD",
+      "bytes": 835,
+      "sha256": "83b5c9d8299407d89b50163c31c5df3b6489f099391c5e1cc4d9fe9808bf455c"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/METADATA",
+      "bytes": 38915,
+      "sha256": "46c6607ad635c5bb2837bf5469e53e74f4725eae4abcdc479bc5969b5bc8d7c1"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info/RECORD",
+      "bytes": 1552445,
+      "sha256": "7326d9fb63b5468726062a0199085a8d8e1e4295c7a4da5f376089f08145161b"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/METADATA",
+      "bytes": 2028,
+      "sha256": "13cef4f5394eede99fa578d493e22e063e9aa007d90b7145c18c21cb2ea0102a"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info/RECORD",
+      "bytes": 3488,
+      "sha256": "28943224fe0c429d4ae78210da69e0f3e3ee7edff28afa9ee47750cd052cb6a7"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/METADATA",
+      "bytes": 3310,
+      "sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info/RECORD",
+      "bytes": 580,
+      "sha256": "61d86db5843e537a7a8d095771289016a5bbfe26fdeace2b655dd0c7503f042a"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/METADATA",
+      "bytes": 12816,
+      "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info/RECORD",
+      "bytes": 245586,
+      "sha256": "8ed8d8eb453906cabd6515e8ea57602eec188af5bcfd7d6a7dc9a38ac02ccdcd"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/METADATA",
+      "bytes": 6783,
+      "sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info/RECORD",
+      "bytes": 102458,
+      "sha256": "062a288dc1a4210734ee0c8b5f8d79794cfc46389311f2aa045bf53466d77f05"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/METADATA",
+      "bytes": 2871,
+      "sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info/RECORD",
+      "bytes": 3619,
+      "sha256": "1cdb905163b71bcd3528f9d0f46aafd59670242cdbd0ed1a34de3e96dab0cf3b"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/METADATA",
+      "bytes": 10609,
+      "sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info/RECORD",
+      "bytes": 8457,
+      "sha256": "fc3b8fd4789d4306fad628a241cc02af4014faf23fe82ecd6688997f65a971ab"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/METADATA",
+      "bytes": 3544,
+      "sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info/RECORD",
+      "bytes": 3581,
+      "sha256": "d809e069eb5ed0248f046e18502bd4ccd13a417d8e1112079952ddf4433a213d"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/METADATA",
+      "bytes": 2351,
+      "sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info/RECORD",
+      "bytes": 2695,
+      "sha256": "84f11d38508593fd90513ac1d4198ee36af0217f705dc40129672da654fc9f40"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/METADATA",
+      "bytes": 40564,
+      "sha256": "33859377dbf8dd38ee3de73fd97faebf4a63d50576e3cc1a9dfe44df08b0936a"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info/RECORD",
+      "bytes": 1103,
+      "sha256": "d317ff28a94a3154b369e50302fe83ed5d48327b17e37501d413da5721504022"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+      "bytes": 7254,
+      "sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info/RECORD",
+      "bytes": 3778,
+      "sha256": "cd5bb15216c5d083bbe39ccc172f58e4114a8fe5b786f4f8f8239e53053ad9c3"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/METADATA",
+      "bytes": 57366,
+      "sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info/RECORD",
+      "bytes": 4543,
+      "sha256": "6bbec951608c75b0348921b2227c8f320be4cf4069d88f59844929a60cc08827"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/METADATA",
+      "bytes": 6540,
+      "sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info/RECORD",
+      "bytes": 18537,
+      "sha256": "ec33a40a10542e4add68a28ad6d50103e54032410dff3f1d6277aba7948b9f43"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/METADATA",
+      "bytes": 4806,
+      "sha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info/RECORD",
+      "bytes": 3063,
+      "sha256": "95f5b02ec24d1187982de368c0f5cafc8006fb2c409d624fc7140a184c6040a8"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/METADATA",
+      "bytes": 2474,
+      "sha256": "ef5af1638fbb23676ac3c5777dfcfc2cd9c348fe4172ed5ba3d277655b248090"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info/RECORD",
+      "bytes": 1301,
+      "sha256": "f2d513bb7e6ba764c2a8ffdbbb04ce7c81c3b1829b94243fbc97151268c0dc68"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/METADATA",
+      "bytes": 46395,
+      "sha256": "89ce6362bb7be88558f4be99a98f5d1b4da93d19cd0323e5ee0bac05cf883dfb"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info/RECORD",
+      "bytes": 2765,
+      "sha256": "1a39accf1887d3a8ec319d916eb12bff41ed62c3a3ca0573a70636b5af2587d3"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/METADATA",
+      "bytes": 7207,
+      "sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info/RECORD",
+      "bytes": 1785,
+      "sha256": "e588817b32bdff7557892b892ef2e8378b84a1ded1f6521fbf7a63a6e21d0493"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/METADATA",
+      "bytes": 7389,
+      "sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info/RECORD",
+      "bytes": 5528,
+      "sha256": "f87d8c54005fc26bbff3946861e1f8876e8af9c5c2024716a4f041022a527f70"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/METADATA",
+      "bytes": 8630,
+      "sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info/RECORD",
+      "bytes": 12686,
+      "sha256": "4d067ead8a648e6c16b46974f315c0e08132b51d1612b6a98ba36dcb4c334e53"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/METADATA",
+      "bytes": 2690,
+      "sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4"
+    },
+    "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info/RECORD",
+      "bytes": 1106,
+      "sha256": "a9aa7b58380512ca68f2703b9160e081b27083f41d2154642687a7f966238a98"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/METADATA",
+      "bytes": 16334,
+      "sha256": "bee565776d66f486d224f74024b656a69ed42e2639d80b18811fca4365adc42e"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info/RECORD",
+      "bytes": 32624,
+      "sha256": "dbdd56d2851fd365bb14b67f2fad5f0ca04d96d944ce08729a161b95c6f9ad00"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/METADATA",
+      "bytes": 4882,
+      "sha256": "05975b1239f188bb418539f178ef68a693ea6824f20c30583a02eea94faf650a"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info/RECORD",
+      "bytes": 706,
+      "sha256": "69745e48bf2916a4faf2b5c45e902d4d61b495adde9bf069fc8828538b73ab12"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/METADATA",
+      "bytes": 7052,
+      "sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info/RECORD",
+      "bytes": 3522,
+      "sha256": "aadb54becaef640846e39df5da11680984bbeda8f72cd5641500a4037d3609ed"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/METADATA",
+      "bytes": 21529,
+      "sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info/RECORD",
+      "bytes": 4762,
+      "sha256": "36bec67b7063830936845ab96e5ea8340673e25414860e865929e465f7d00175"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/METADATA",
+      "bytes": 8348,
+      "sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info/RECORD",
+      "bytes": 1830,
+      "sha256": "8e391456f4e0da0be0a48c231c89bcdf4f4ac33237f03a9b247b3fc2458f1983"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/METADATA",
+      "bytes": 4733,
+      "sha256": "043aecb571af7189e8a6c528f5d8e32545f1b2cdfaaf761d51e6d5b67ea3ca81"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info/RECORD",
+      "bytes": 6796,
+      "sha256": "b0bf832444c3e07a552f27b779db650c6e3a23c1e6a5bf2fd670ab04da6475ba"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/METADATA",
+      "bytes": 16394,
+      "sha256": "fc2cbb86c4fd175326b63427e9a3fa13e79364d7333a945414d9c6ac80c0f0e4"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info/RECORD",
+      "bytes": 4987,
+      "sha256": "9f4875f57b2b77fa122cdcda4b73547b09b8e39a254e7e23494ad8ef6503f9a4"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/METADATA",
+      "bytes": 2567,
+      "sha256": "e87bce0bd194de70dfb8e708e0a6b0483009f25611804eaf87bfeb63e6c20501"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info/RECORD",
+      "bytes": 2533,
+      "sha256": "4a422099194046f68c30cc3d7ef8eea6f91185842623182989406a652fe69272"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/METADATA",
+      "bytes": 18445,
+      "sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info/RECORD",
+      "bytes": 13208,
+      "sha256": "598cbab337b2796964ed07dc0d21bcf8c091e703db1daba4281a6ea37175fd53"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/METADATA",
+      "bytes": 2527,
+      "sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info/RECORD",
+      "bytes": 48122,
+      "sha256": "ac0e51cb873e6ece3e2d2c2a8831015d982ed943bf057912315487b20d59c837"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/METADATA",
+      "bytes": 7410,
+      "sha256": "72c36ff516755443b1ecb61e17b2567a990230b49a504b0eb0c42d5f82448a9c"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info/RECORD",
+      "bytes": 10847,
+      "sha256": "2369ca9acd84072775dfb7f54778d87d9f59b7341d81b317be098aac9ea2439a"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/METADATA",
+      "bytes": 1638,
+      "sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info/RECORD",
+      "bytes": 1152,
+      "sha256": "2652eae77e98c35e6b681d60e4f2a8f401530363156d426928a797f3b985916e"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/METADATA",
+      "bytes": 3461,
+      "sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info/RECORD",
+      "bytes": 1525,
+      "sha256": "86e2e3022824d0909aaf0aeeb5fda27355b5576c3cd689243198cc93c0dbce7f"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/METADATA",
+      "bytes": 6516,
+      "sha256": "8c24d70c5d9153d22123353a906042fd7603df2d15c2196290b0f8a962558c46"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info/RECORD",
+      "bytes": 868,
+      "sha256": "211b5417e98907d372553a4424e9193e0af4fdb53962d902735f907c9895289a"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/METADATA",
+      "bytes": 22187,
+      "sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f"
+    },
+    "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD": {
+      "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD",
+      "resolved_path": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info/RECORD",
+      "bytes": 1877,
+      "sha256": "fc733ead94d016aad9e89ad18d64173725a903eee9a80ba83d81d5dbf59d07ff"
+    }
+  },
+  "links": {
+    "__pycache__": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/__pycache__",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/__pycache__"
+    },
+    "annotated_doc": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc"
+    },
+    "annotated_doc-0.0.5.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/annotated_doc-0.0.5.dist-info"
+    },
+    "anyio": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio"
+    },
+    "anyio-4.15.1.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/anyio-4.15.1.dist-info"
+    },
+    "certifi": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi"
+    },
+    "certifi-2026.7.22.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/certifi-2026.7.22.dist-info"
+    },
+    "charset_normalizer": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer"
+    },
+    "charset_normalizer-3.5.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/charset_normalizer-3.5.2.dist-info"
+    },
+    "click": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/click",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/click"
+    },
+    "click-8.5.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/click-8.5.0.dist-info"
+    },
+    "cloudpickle": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle"
+    },
+    "cloudpickle-3.1.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/cloudpickle-3.1.2.dist-info"
+    },
+    "filelock": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock"
+    },
+    "filelock-4.0.12.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/filelock-4.0.12.dist-info"
+    },
+    "fsspec": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec"
+    },
+    "fsspec-2026.9.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/fsspec-2026.9.0.dist-info"
+    },
+    "functorch": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/functorch",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/functorch"
+    },
+    "h11": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11"
+    },
+    "h11-0.16.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/h11-0.16.0.dist-info"
+    },
+    "hf_xet": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet"
+    },
+    "hf_xet-1.7.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/hf_xet-1.7.0.dist-info"
+    },
+    "httpcore": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore"
+    },
+    "httpcore-1.0.9.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpcore-1.0.9.dist-info"
+    },
+    "httpx": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx"
+    },
+    "httpx-0.28.1.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/httpx-0.28.1.dist-info"
+    },
+    "huggingface_hub": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub"
+    },
+    "huggingface_hub-1.33.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/huggingface_hub-1.33.0.dist-info"
+    },
+    "idna": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna"
+    },
+    "idna-3.20.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/idna-3.20.dist-info"
+    },
+    "jinja2": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2"
+    },
+    "jinja2-3.1.6.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/jinja2-3.1.6.dist-info"
+    },
+    "joblib": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib"
+    },
+    "joblib-1.6.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/joblib-1.6.0.dist-info"
+    },
+    "markdown_it": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it"
+    },
+    "markdown_it_py-4.2.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/markdown_it_py-4.2.0.dist-info"
+    },
+    "markupsafe": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe"
+    },
+    "markupsafe-3.0.4.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/markupsafe-3.0.4.dist-info"
+    },
+    "mdurl": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl"
+    },
+    "mdurl-0.1.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/mdurl-0.1.2.dist-info"
+    },
+    "mpmath": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath"
+    },
+    "mpmath-1.3.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/mpmath-1.3.0.dist-info"
+    },
+    "networkx": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx"
+    },
+    "networkx-3.6.1.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/networkx-3.6.1.dist-info"
+    },
+    "packaging": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging"
+    },
+    "packaging-26.3.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/packaging-26.3.dist-info"
+    },
+    "psutil": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil"
+    },
+    "psutil-7.2.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/psutil-7.2.2.dist-info"
+    },
+    "pygments": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments"
+    },
+    "pygments-2.21.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/pygments-2.21.0.dist-info"
+    },
+    "pyyaml-6.0.3.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/pyyaml-6.0.3.dist-info"
+    },
+    "regex": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex"
+    },
+    "regex-2026.9.29.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/regex-2026.9.29.dist-info"
+    },
+    "requests": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests"
+    },
+    "requests-2.34.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/requests-2.34.2.dist-info"
+    },
+    "rich": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich"
+    },
+    "rich-15.0.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/rich-15.0.0.dist-info"
+    },
+    "shellingham": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham"
+    },
+    "shellingham-1.5.4.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/shellingham-1.5.4.dist-info"
+    },
+    "sympy": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy"
+    },
+    "sympy-1.14.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/sympy-1.14.0.dist-info"
+    },
+    "tokenizers": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers"
+    },
+    "tokenizers-0.22.2.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tokenizers-0.22.2.dist-info"
+    },
+    "torch": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch"
+    },
+    "torch-2.14.1.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torch-2.14.1.dist-info"
+    },
+    "torchgen": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torchgen",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/torchgen"
+    },
+    "tqdm": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm"
+    },
+    "tqdm-4.70.1.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/tqdm-4.70.1.dist-info"
+    },
+    "typer": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer"
+    },
+    "typer-0.27.3.dist-info": {
+      "target": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info",
+      "resolved": "<REPO>/Dependencies/build/index-mlx/IndexPython/typer-0.27.3.dist-info"
+    },
+    "typing_extensions-4.16.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions-4.16.0.dist-info"
+    },
+    "typing_extensions.py": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions.py",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/typing_extensions.py"
+    },
+    "urllib3": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3"
+    },
+    "urllib3-2.8.0.dist-info": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/urllib3-2.8.0.dist-info"
+    },
+    "yaml": {
+      "target": "<REPO>/Dependencies/build/opus-gpu/OpusPython/yaml",
+      "resolved": "<REPO>/Dependencies/build/opus-gpu/OpusPython/yaml"
+    }
+  },
+  "site_entries": [
+    "PIL",
+    "__pycache__",
+    "_cffi_backend.cpython-311-darwin.so",
+    "_distutils_hack",
+    "_soundfile.py",
+    "_soundfile_data",
+    "accelerate",
+    "accelerate-1.16.0.dist-info",
+    "annotated_doc",
+    "annotated_doc-0.0.5.dist-info",
+    "anyio",
+    "anyio-4.15.1.dist-info",
+    "audioread",
+    "audioread-3.0.1.dist-info",
+    "bin",
+    "certifi",
+    "certifi-2026.7.22.dist-info",
+    "cffi",
+    "cffi-1.17.1.dist-info",
+    "charset_normalizer",
+    "charset_normalizer-3.5.2.dist-info",
+    "click",
+    "click-8.5.0.dist-info",
+    "cloudpickle",
+    "cloudpickle-3.1.2.dist-info",
+    "decorator-5.2.1.dist-info",
+    "decorator.py",
+    "distutils-precedence.pth",
+    "filelock",
+    "filelock-4.0.12.dist-info",
+    "fsspec",
+    "fsspec-2026.9.0.dist-info",
+    "functorch",
+    "h11",
+    "h11-0.16.0.dist-info",
+    "hf_xet",
+    "hf_xet-1.7.0.dist-info",
+    "httpcore",
+    "httpcore-1.0.9.dist-info",
+    "httpx",
+    "httpx-0.28.1.dist-info",
+    "huggingface_hub",
+    "huggingface_hub-1.33.0.dist-info",
+    "idna",
+    "idna-3.20.dist-info",
+    "jinja2",
+    "jinja2-3.1.6.dist-info",
+    "joblib",
+    "joblib-1.6.0.dist-info",
+    "lazy_loader",
+    "lazy_loader-0.4.dist-info",
+    "librosa",
+    "librosa-0.11.0.dist-info",
+    "llvmlite",
+    "llvmlite-0.44.0.dist-info",
+    "markdown_it",
+    "markdown_it_py-4.2.0.dist-info",
+    "markupsafe",
+    "markupsafe-3.0.4.dist-info",
+    "mdurl",
+    "mdurl-0.1.2.dist-info",
+    "mpmath",
+    "mpmath-1.3.0.dist-info",
+    "msgpack",
+    "msgpack-1.1.1.dist-info",
+    "networkx",
+    "networkx-3.6.1.dist-info",
+    "numba",
+    "numba-0.61.2.dist-info",
+    "numpy",
+    "numpy-2.2.6.dist-info",
+    "packaging",
+    "packaging-26.3.dist-info",
+    "pillow-13.0.0.dist-info",
+    "pkg_resources",
+    "platformdirs",
+    "platformdirs-4.4.0.dist-info",
+    "pooch",
+    "pooch-1.8.2.dist-info",
+    "psutil",
+    "psutil-7.2.2.dist-info",
+    "pycparser",
+    "pycparser-2.23.dist-info",
+    "pygments",
+    "pygments-2.21.0.dist-info",
+    "pyyaml-6.0.3.dist-info",
+    "regex",
+    "regex-2026.9.29.dist-info",
+    "requests",
+    "requests-2.34.2.dist-info",
+    "rich",
+    "rich-15.0.0.dist-info",
+    "safetensors",
+    "safetensors-0.7.0.dist-info",
+    "scikit_learn-1.7.2.dist-info",
+    "scipy",
+    "scipy-1.15.3.dist-info",
+    "setuptools",
+    "setuptools-80.9.0.dist-info",
+    "shellingham",
+    "shellingham-1.5.4.dist-info",
+    "sklearn",
+    "soundfile-0.13.1.dist-info",
+    "soundfile.py",
+    "soxr",
+    "soxr-0.5.0.post1.dist-info",
+    "sympy",
+    "sympy-1.14.0.dist-info",
+    "threadpoolctl-3.6.0.dist-info",
+    "threadpoolctl.py",
+    "tokenizers",
+    "tokenizers-0.22.2.dist-info",
+    "torch",
+    "torch-2.14.1.dist-info",
+    "torchgen",
+    "tqdm",
+    "tqdm-4.70.1.dist-info",
+    "transformers",
+    "transformers-5.6.0.dist-info",
+    "typer",
+    "typer-0.27.3.dist-info",
+    "typing_extensions-4.16.0.dist-info",
+    "typing_extensions.py",
+    "urllib3",
+    "urllib3-2.8.0.dist-info",
+    "yaml"
+  ],
+  "python_executable_stat": {
+    "path": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "bytes": 17294560,
+    "device": 16777230,
+    "inode": 2100304,
+    "mtime_ns": 1704067200000000000
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "actual_runtime_revalidated": false,
+  "accepted_opus_receipt": {
+    "path": "Dependencies/build/opus-gpu/runtime-files.json",
+    "bytes": 3303369,
+    "sha256": "11acc9547876983fdace3cad05a429df022a00f78e05d39b95c43bb3ea2822a7",
+    "records": 19228,
+    "versions_from_receipt_filenames_only": [
+      "numpy-2.4.6.dist-info",
+      "safetensors-0.8.0.dist-info",
+      "sentencepiece-0.2.2.dist-info",
+      "tokenizers-0.22.2.dist-info",
+      "torch-2.14.1.dist-info",
+      "transformers-4.57.6.dist-info"
+    ]
+  },
+  "python_provenance": {
+    "path": "Dependencies/build/macos15/runtime-provenance.json",
+    "sha256": "5e3c6c943f56f71dfea66c47ac3bfb119ec9e297268f08e9b48869d1def05f79",
+    "archive": {
+      "pythonVersion": "3.11.17",
+      "pythonArchive": "cpython-3.11.17+20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "pythonURL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.11.17%2B20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "pythonSHA256": "f58d38af4680fbf9f89c329e732b7cca1bd06ff7a93884798b27d541bee138f6"
+    }
+  },
+  "limitation": "No accepted complete inventory of the installed standalone Python tree was found; root must run the prepared generator in a fresh output directory before E09. Reading these metadata does not validate current runtime file bytes."
+}

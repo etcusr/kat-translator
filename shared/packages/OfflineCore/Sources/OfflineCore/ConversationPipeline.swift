@@ -457,7 +457,7 @@ public struct ConversationFields: Sendable {
                 let streaming = translatedText.isEmpty ? streamedStart : nil
                 let previousTranslation = translatedText, requestID = UUID()
                 partialRequest = requestID
-                let result = try await translator.translate(text: part.source, source: source, target: target, progress: { [weak self] update in
+                let reportProgress: @Sendable (TranslationProgress) -> Void = { [weak self] update in
                     Task { @MainActor [weak self] in
                         guard let self, self.generation == id, let current = self.translationProgress,
                               update.totalCharacters == current.totalCharacters,
@@ -465,7 +465,8 @@ public struct ConversationFields: Sendable {
                               update.completedCharacters >= current.completedCharacters else { return }
                         self.translationProgress = update
                     }
-                }, partial: { [weak self] text in
+                }
+                let reportPartial: @Sendable (String) -> Void = { [weak self] text in
                     Task { @MainActor [weak self] in
                         guard let self, self.generation == id else { return }
                         if displayParts, self.partialRequest == requestID {
@@ -495,7 +496,18 @@ public struct ConversationFields: Sendable {
                             return Task { try await self.player.play(prepared.pcm) }
                         })
                     }
-                })
+                }
+                let result: TranslationResult
+                if audio == nil, activeMode == .text, [.opusBig, .opusDirections].contains(files.translationModel) {
+                    let ready = try await translator.translateReady(texts: [part.source], source: source, target: target,
+                        progress: { _, update in reportProgress(update) }, completed: { _, _ in })
+                    guard ready.items.count == 1, let item = ready.items.first else { throw PipelineError.inference }
+                    result = TranslationResult(text: item.text, firstTokenSeconds: nil,
+                        processingSeconds: ready.processingSeconds, fragments: item.fragments)
+                } else {
+                    result = try await translator.translate(text: part.source, source: source, target: target,
+                        progress: reportProgress, partial: reportPartial)
+                }
                 partialRequest = nil; currentFields.partialTranslation = nil
                 translationProgress = nil
                 try check(id)

@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-02T01:37:49.519749+00:00",
+  "host_id": "m1-max",
+  "scope": "public-source-metadata-only",
+  "sources": [
+    {
+      "file": "hy30-gguf-api.json",
+      "key": "e10api0",
+      "url": "https://huggingface.co/api/models/tencent/Hy-MT3-30B-A3B-GGUF?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 15040,
+      "truncated": false,
+      "bytes": 15040,
+      "sha256": "0372c53b88dd863e29a303d520fe476a4d612363e748bbed9cdde1301e3b5572"
+    },
+    {
+      "file": "hy30-base-api.json",
+      "key": "e10api1",
+      "url": "https://huggingface.co/api/models/tencent/Hy-MT3-30B-A3B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 19266,
+      "truncated": false,
+      "bytes": 19266,
+      "sha256": "acc6decbc7a2fd2171a519e4609b1d77249fb8d2b41d69a4eaf5c0099430aaf1"
+    },
+    {
+      "file": "index-readme-contents-api.json",
+      "key": "e10api2",
+      "url": "https://api.github.com/repos/bilibili/Index-Translate/contents/README.md",
+      "status": 200,
+      "http_reported_bytes": 72169,
+      "truncated": false,
+      "bytes": 72169,
+      "sha256": "fc2a19353d9693672a21b4075ee1042d22301bc4b280d5b2decaea6786eacd01"
+    },
+    {
+      "file": "hy30-config.json",
+      "key": "e10_hy30-config",
+      "url": "https://huggingface.co/api/resolve-cache/models/tencent/Hy-MT3-30B-A3B/e49cfa2853de9219845c81d3e96cb1010cacf133/config.json?%2Ftencent%2FHy-MT3-30B-A3B%2Fresolve%2Fe49cfa2853de9219845c81d3e96cb1010cacf133%2Fconfig.json=&etag=%224f7d1257a14cbf1a3e7587765f28d1ceeb50e9d7%22",
+      "status": 200,
+      "http_reported_bytes": 1127,
+      "truncated": false,
+      "bytes": 1127,
+      "sha256": "1212e1c3d7e015085d58b14060130e966e94f143218ffcaedf660d8769b51aae"
+    },
+    {
+      "file": "hy30-tokenizer-config.json",
+      "key": "e10_hy30-tokenizer-config",
+      "url": "https://huggingface.co/api/resolve-cache/models/tencent/Hy-MT3-30B-A3B/e49cfa2853de9219845c81d3e96cb1010cacf133/tokenizer_config.json?%2Ftencent%2FHy-MT3-30B-A3B%2Fresolve%2Fe49cfa2853de9219845c81d3e96cb1010cacf133%2Ftokenizer_config.json=&etag=%226d23e58718f8d36426f44de2ff11bdba27ca5b46%22",
+      "status": 200,
+      "http_reported_bytes": 165617,
+      "truncated": false,
+      "bytes": 165617,
+      "sha256": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f"
+    },
+    {
+      "file": "hy30-LICENSE.txt",
+      "key": "e10_hy30-license",
+      "url": "https://huggingface.co/api/resolve-cache/models/tencent/Hy-MT3-30B-A3B-GGUF/f42e8581c94e4d1b2259d6171fa199a7fae56edd/LICENSE.txt?%2Ftencent%2FHy-MT3-30B-A3B-GGUF%2Fresolve%2Ff42e8581c94e4d1b2259d6171fa199a7fae56edd%2FLICENSE.txt=&etag=%227a3099d9e85efe74232548b47874c3fafe71c96c%22",
+      "status": 200,
+      "http_reported_bytes": 9673,
+      "truncated": false,
+      "bytes": 9673,
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    {
+      "file": "hy30-README.md",
+      "key": "e10_hy30-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/tencent/Hy-MT3-30B-A3B/e49cfa2853de9219845c81d3e96cb1010cacf133/README.md?%2Ftencent%2FHy-MT3-30B-A3B%2Fresolve%2Fe49cfa2853de9219845c81d3e96cb1010cacf133%2FREADME.md=&etag=%227866d79a87d83197aa2d12d46740a66dbd657229%22",
+      "status": 200,
+      "http_reported_bytes": 21266,
+      "truncated": false,
+      "bytes": 21266,
+      "sha256": "4c8d425cc2284854b24f832442e2909e198666ab5e5f55d1aea9d03ac3ce019d"
+    },
+    {
+      "file": "index-README.md",
+      "key": "e10_index-readme",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/main/README.md",
+      "status": 200,
+      "http_reported_bytes": 51792,
+      "truncated": false,
+      "bytes": 51792,
+      "sha256": "824dc50471928bc74c9cc0189418c6e405a05b195d5343d01c5b4fbac44ce72c"
+    },
+    {
+      "file": "index-main-ref.json",
+      "key": "e10_index-main-ref",
+      "url": "https://api.github.com/repos/bilibili/Index-Translate/git/ref/heads/main",
+      "status": 200,
+      "http_reported_bytes": 346,
+      "truncated": false,
+      "bytes": 346,
+      "sha256": "e2c66519ab4b1fd9240afe36aa2bd334c620d7ff3b2274994bee8aa6f187fd6c"
+    },
+    {
+      "file": "index-tree.json",
+      "key": "e10_index-tree",
+      "url": "https://api.github.com/repos/bilibili/Index-Translate/git/trees/5bc437dffea3a7605604e70e6a459c44e6fea19f?recursive=1",
+      "status": 200,
+      "http_reported_bytes": 65616,
+      "truncated": false,
+      "bytes": 65616,
+      "sha256": "40f5272c814b23647fefd4ceab6977a5d8e2a5d7155990f331c1512f8c8ed792"
+    },
+    {
+      "file": "nativelong-README.md",
+      "key": "e10_nativelong-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Nailong-9B/b1eb976718173316d254756d73d5eb1a7d87ab61/README.md?%2FIndexTeam%2FIndex-Nailong-9B%2Fresolve%2Fb1eb976718173316d254756d73d5eb1a7d87ab61%2FREADME.md=&etag=%2241991cf842776ade5b9d199f5de1ec1d8bced82a%22",
+      "status": 200,
+      "http_reported_bytes": 8000,
+      "truncated": false,
+      "bytes": 8000,
+      "sha256": "2ba8aae0fdab12e43cdab12121fa7cde128cb7400605d9384a116009cab3f8fb"
+    },
+    {
+      "file": "nativelong-gguf-README.md",
+      "key": "e10_nativelong-gguf-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Nailong-9B-GGUF/6a495efa273b70f41ac94ce649b1bdb2465dc520/README.md?%2FIndexTeam%2FIndex-Nailong-9B-GGUF%2Fresolve%2F6a495efa273b70f41ac94ce649b1bdb2465dc520%2FREADME.md=&etag=%22881d875e493ddfb9440fc25f1f96acf3d9c79d16%22",
+      "status": 200,
+      "http_reported_bytes": 5455,
+      "truncated": false,
+      "bytes": 5455,
+      "sha256": "30f365949d681db35c35695be0ab7772207a74d349d9fdffdc86112bcd4befae"
+    },
+    {
+      "file": "omni2-README.md",
+      "key": "e10_omni2-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-2B/00303f1ec75bc736f81e3be0561e151ff0c4ec72/README.md?%2FIndexTeam%2FIndex-Translate-omni-2B%2Fresolve%2F00303f1ec75bc736f81e3be0561e151ff0c4ec72%2FREADME.md=&etag=%22562aa978bb70bf9e41eaa08b12f690a6ba308376%22",
+      "status": 200,
+      "http_reported_bytes": 3498,
+      "truncated": false,
+      "bytes": 3498,
+      "sha256": "2ad00ffc4cc222bed0c6355e92e39138e7b667a2bc6ee4c471243f3af9be27a3"
+    },
+    {
+      "file": "omni9-README.md",
+      "key": "e10_omni9-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-9B/9815a970b71f961064a4605fe4a6f6dd927f7769/README.md?%2FIndexTeam%2FIndex-Translate-omni-9B%2Fresolve%2F9815a970b71f961064a4605fe4a6f6dd927f7769%2FREADME.md=&etag=%22f8f77a81dc2a947278762e901463ae8094c20483%22",
+      "status": 200,
+      "http_reported_bytes": 3498,
+      "truncated": false,
+      "bytes": 3498,
+      "sha256": "af0fcaecfd4b6d62f370626191669cbba4dd8aed0a4bacaece9540495ea7c24e"
+    },
+    {
+      "file": "omni2-NATIVE_INFERENCE.md",
+      "key": "e10_omni2-native",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-2B/00303f1ec75bc736f81e3be0561e151ff0c4ec72/NATIVE_INFERENCE.md?%2FIndexTeam%2FIndex-Translate-omni-2B%2Fresolve%2F00303f1ec75bc736f81e3be0561e151ff0c4ec72%2FNATIVE_INFERENCE.md=&etag=%22481bc2cdd920e975b521131d617fcf5a64fcbb69%22",
+      "status": 200,
+      "http_reported_bytes": 2845,
+      "truncated": false,
+      "bytes": 2845,
+      "sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748"
+    },
+    {
+      "file": "omni9-NATIVE_INFERENCE.md",
+      "key": "e10_omni9-native",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-9B/9815a970b71f961064a4605fe4a6f6dd927f7769/NATIVE_INFERENCE.md?%2FIndexTeam%2FIndex-Translate-omni-9B%2Fresolve%2F9815a970b71f961064a4605fe4a6f6dd927f7769%2FNATIVE_INFERENCE.md=&etag=%22481bc2cdd920e975b521131d617fcf5a64fcbb69%22",
+      "status": 200,
+      "http_reported_bytes": 2845,
+      "truncated": false,
+      "bytes": 2845,
+      "sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748"
+    },
+    {
+      "file": "omni2-loader.py.txt",
+      "key": "e10_omni-loader",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-2B/00303f1ec75bc736f81e3be0561e151ff0c4ec72/index_omni%2Floader.py?%2FIndexTeam%2FIndex-Translate-omni-2B%2Fresolve%2F00303f1ec75bc736f81e3be0561e151ff0c4ec72%2Findex_omni%2Floader.py=&etag=%22f08c1bb39c2e00c49588c01600e50da724b7f67e%22",
+      "status": 200,
+      "http_reported_bytes": 19905,
+      "truncated": false,
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    },
+    {
+      "file": "omni2-requirements.txt",
+      "key": "e10_omni-requirements",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-omni-2B/00303f1ec75bc736f81e3be0561e151ff0c4ec72/requirements.txt?%2FIndexTeam%2FIndex-Translate-omni-2B%2Fresolve%2F00303f1ec75bc736f81e3be0561e151ff0c4ec72%2Frequirements.txt=&etag=%22ae43f6e19507ef9413f9b8e90d8e37e0c919d30e%22",
+      "status": 200,
+      "http_reported_bytes": 79,
+      "truncated": false,
+      "bytes": 79,
+      "sha256": "6c2f43f6ea171931e999c9e2dfa6c75c807745192d7f86c312df5bf9e6181990"
+    },
+    {
+      "file": "index9-base-api.json",
+      "key": "e10_index9-base-api",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-9B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 11450,
+      "truncated": false,
+      "bytes": 11450,
+      "sha256": "154a436be5f197daef46a611e205ff6edcdd485ecd6a4ce273d1a24aa85e2bc0"
+    },
+    {
+      "file": "index9-gguf-api.json",
+      "key": "e10_index9-gguf-api",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-9B-GGUF?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 12730,
+      "truncated": false,
+      "bytes": 12730,
+      "sha256": "60e478deade975ccc6f3974aa3e91609692821f95ccc347d2d821bf78af8e6c8"
+    },
+    {
+      "file": "index2-gguf-api.json",
+      "key": "e10_index2-gguf-api",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-2B-GGUF?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 12724,
+      "truncated": false,
+      "bytes": 12724,
+      "sha256": "a7a33efba2cf0ade8ad95768835ed31cc1e368d6e32af4d0866a4384ec8b85cd"
+    },
+    {
+      "file": "index9-mlx-api.json",
+      "key": "e10_index9-mlx-api",
+      "url": "https://huggingface.co/api/models/rariruluis/Index-Translate-9B-MLX-4bit-MTP?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 10654,
+      "truncated": false,
+      "bytes": 10654,
+      "sha256": "d7f7267ff1f8fa0a115a90911c170eae2d00a43b06f4cc5038138ceda29b94d8"
+    },
+    {
+      "file": "index9-base-README.md",
+      "key": "e10_index9-base-readme",
+      "url": "https://huggingface.co/api/resolve-cache/models/IndexTeam/Index-Translate-9B/4e06279e62352dab96bbeb6fa0579bca5e822d75/README.md?%2FIndexTeam%2FIndex-Translate-9B%2Fresolve%2F4e06279e62352dab96bbeb6fa0579bca5e822d75%2FREADME.md=&etag=%22064ce492275a55f3c55401ea663d0a1a5145c784%22",
+      "status": 200,
+      "http_reported_bytes": 24616,
+      "truncated": false,
+      "bytes": 24616,
+      "sha256": "ae39ba362479461e6b8c1c885254157e1cb49a6038622bfc8c5e301586e76e72"
+    },
+    {
+      "file": "index-inference-README.md",
+      "key": "e10_index-inference-guide",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/README.md",
+      "status": 200,
+      "http_reported_bytes": 18261,
+      "truncated": false,
+      "bytes": 18261,
+      "sha256": "3fe13cc00afa96cc6acee1935f6f5b9b3ce7e172d115204e7688f29fbd483b3b"
+    },
+    {
+      "file": "index-doc-translate.py.txt",
+      "key": "e10_index-doc-client",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/doc_translate.py",
+      "status": 200,
+      "http_reported_bytes": 5334,
+      "truncated": false,
+      "bytes": 5334,
+      "sha256": "a59e184e660114dca3a44e193c070da8f4abfaa8b6d17214502a3cda9b9267f5"
+    },
+    {
+      "file": "index-translate.py.txt",
+      "key": "e10_index-text-client",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/translate.py",
+      "status": 200,
+      "http_reported_bytes": 16623,
+      "truncated": false,
+      "bytes": 16623,
+      "sha256": "336cc15fd4fb586d9aaf55600ef07144c20aa78b013ed6b214d451f950d31eca"
+    },
+    {
+      "file": "index-LICENSE.txt",
+      "key": "e10_index-root-license",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/LICENSE",
+      "status": 200,
+      "http_reported_bytes": 11358,
+      "truncated": false,
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "file": "nailong_ru-en.txt",
+      "key": "e10_nativelong-ru-en-template",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/prompts/nailong_ru-en.txt",
+      "status": 200,
+      "http_reported_bytes": 534,
+      "truncated": false,
+      "bytes": 534,
+      "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+    },
+    {
+      "file": "nailong_en-ru.txt",
+      "key": "e10_nativelong-en-ru-template",
+      "url": "https://raw.githubusercontent.com/bilibili/Index-Translate/5bc437dffea3a7605604e70e6a459c44e6fea19f/inference/llm/prompts/nailong_en-ru.txt",
+      "status": 200,
+      "http_reported_bytes": 534,
+      "truncated": false,
+      "bytes": 534,
+      "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+    },
+    {
+      "file": "nativelong-base-api.json",
+      "key": "e10api_IndexTeam/Index-Nailong-9B",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Nailong-9B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 11392,
+      "truncated": false,
+      "bytes": 11392,
+      "sha256": "8ffe110dd35ef21dec4631376e648e88806d59327dcb2cd1b1961bf3cdd48d27"
+    },
+    {
+      "file": "nativelong-gguf-api.json",
+      "key": "e10api_IndexTeam/Index-Nailong-9B-GGUF",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Nailong-9B-GGUF?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 12216,
+      "truncated": false,
+      "bytes": 12216,
+      "sha256": "2330e2ea3c75c1bd29ea81252b9f8c47984ecc7c6589a1163d2ae9951c321158"
+    },
+    {
+      "file": "omni2-api.json",
+      "key": "e10api_IndexTeam/Index-Translate-omni-2B",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-omni-2B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 5712,
+      "truncated": false,
+      "bytes": 5712,
+      "sha256": "a80f92ece93aa0b57ce34ee7305e4ef8d4837914f3519f26b106a955b1734627"
+    },
+    {
+      "file": "omni9-api.json",
+      "key": "e10api_IndexTeam/Index-Translate-omni-9B",
+      "url": "https://huggingface.co/api/models/IndexTeam/Index-Translate-omni-9B?blobs=true",
+      "status": 200,
+      "http_reported_bytes": 6706,
+      "truncated": false,
+      "bytes": 6706,
+      "sha256": "f1a8e64947b0265a31a1551d93ca4559c746825e2f7a1158b199afb76ea1302d"
+    }
+  ],
+  "verification": {
+    "http_body_lengths_match": true,
+    "byte_mismatches": [],
+    "index_readme_blob_matches_api": true,
+    "index_readme_blob_matches_commit_tree": true,
+    "checked_at": "2026-12-02T01:37:49.519419+00:00",
+    "template_checks": [
+      {
+        "file": "nailong_ru-en.txt",
+        "direction": "ru-en",
+        "bytes": 534,
+        "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60",
+        "git_blob_sha1": "2e0d5b19734afa76a39a206944c49f37008c6e22",
+        "matches_tree": true,
+        "exactly_one_source_marker": true
+      },
+      {
+        "file": "nailong_en-ru.txt",
+        "direction": "en-ru",
+        "bytes": 534,
+        "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1",
+        "git_blob_sha1": "ac04fc92df6818c0498bc810801c4e6c947f4f04",
+        "matches_tree": true,
+        "exactly_one_source_marker": true
+      }
+    ]
+  }
+}

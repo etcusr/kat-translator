@@ -1,0 +1,75 @@
+--- pack_evidence.py
++++ pack_evidence_r2.py
+@@ -88,11 +88,30 @@
+     return []
+ 
+ 
+-def sanitize(data, suffix):
++def sanitize(data, suffix, metadata_fields=None):
+     text = data.decode("utf-8", errors="strict")
+-    protected_before = semantic_strings(text, suffix)
++    all_before = semantic_strings(text, suffix)
+     published = text.replace(str(ROOT), "<REPO>").replace(str(pathlib.Path.home()), "<HOME>")
+-    need(protected_before == semantic_strings(published, suffix), "Synthetic text/output changed by path redaction")
++    all_after = semantic_strings(published, suffix)
++    metadata_fields = metadata_fields or {}
++    need(isinstance(metadata_fields, dict), "Explicit metadata pointer map required")
++    before_map, after_map = dict(all_before), dict(all_after)
++    metadata_records = []
++    for pointer, reason in metadata_fields.items():
++        need(reason in ("artifact_reference_path", "diagnostic_process_output"), "Unknown metadata classification")
++        need(pointer in before_map and pointer in after_map, "Unknown metadata pointer")
++        value, value_after = before_map[pointer], after_map[pointer]
++        need(value != value_after and (str(ROOT) in value or str(pathlib.Path.home()) in value),
++             "Metadata exception must contain only an actual known-path redaction")
++        if reason == "artifact_reference_path":
++            need(value.startswith(str(ROOT) + "/") or value.startswith(str(pathlib.Path.home()) + "/"),
++                 "Artifact reference must be a local path")
++        metadata_records.append({"pointer": pointer, "reason": reason,
++            "source_sha256": sha(value.encode("utf-8")), "published_sha256": sha(value_after.encode("utf-8")),
++            "source_bytes": len(value.encode("utf-8")), "published_bytes": len(value_after.encode("utf-8"))})
++    protected_before = [(p, v) for p, v in all_before if p not in metadata_fields]
++    protected_after = [(p, v) for p, v in all_after if p not in metadata_fields]
++    need(protected_before == protected_after, "Synthetic text/output changed by path redaction")
+     need(collections.Counter(SHA.findall(text)) == collections.Counter(SHA.findall(published)),
+          "A recorded SHA changed")
+     need(re.search(r"/" + r"Users/[^/\s\\\"<>]+", published) is None, "Unredacted absolute home path")
+@@ -104,6 +123,7 @@
+         "repository_path_replacements": text.count(str(ROOT)),
+         "remaining_home_path_replacements": text.replace(str(ROOT), "<REPO>").count(str(pathlib.Path.home())),
+         "recorded_sha_occurrences": len(SHA.findall(text)),
++        "explicit_nonsemantic_metadata_fields": metadata_records,
+     }
+ 
+ 
+@@ -135,7 +155,7 @@
+         need(public_rel.parts[0] == "evidence", "Publication must stay inside evidence")
+         need(str(public_rel) not in destinations, "Duplicate publication path")
+         destinations.add(str(public_rel))
+-        payload, fields, redactions = sanitize(data, path.suffix)
++        payload, fields, redactions = sanitize(data, path.suffix, row.get("metadata_redactions"))
+         total += len(payload)
+         need(total <= MAX_TOTAL, "Evidence exceeds agreed small-output scope")
+         prepared.append((public_rel, payload, {
+@@ -154,6 +174,7 @@
+         "root_input_manifest_sha256": sha(input_path.read_bytes()),
+         "policy": "Exact pinned new text evidence only. Repository/home path redactions are recorded separately. "
+                   "Synthetic source/output/transcript/prompt fields and all recorded SHA values are preserved. "
++                  "Eight explicitly classified artifact-path/diagnostic-output fields may undergo only the same path redaction; their hashes are recorded. "
+                   "Inherited pause evidence is referenced without duplication.",
+         "files": [v[2] for v in prepared], "prior_references": inherited,
+         "new_files": len(prepared), "new_bytes": total,
+@@ -161,6 +182,13 @@
+         "working80_disclosure_authorized": True, "scientific_rerun": False,
+     }
+     if args.execute:
++        if any("final100" in row["source"] for row in rows):
++            need(specification.get("final100_disclosure_authorized_after_both_freezes") is True and
++                 specification.get("final_decision_frozen") is True,
++                 "Final100 requires both freezes/disclosure and a frozen final decision")
++            decision = specification.get("final_decision", {})
++            need(any(row["source"] == decision.get("source") and row["sha256"] == decision.get("sha256")
++                     for row in rows), "Frozen final decision must be pinned in published evidence")
+         need(not (REPORT / "evidence").exists() and not (REPORT / "evidence-index.json").exists(),
+              "Use a fresh evidence publication; preserve existing artifacts")
+         (REPORT / "evidence").mkdir(parents=True, exist_ok=False)

@@ -1,0 +1,160 @@
+{
+  "schema": "kat.e10.nativelong.semantic-prereg-receipt.v1",
+  "created": "2026-12-01T22:48:04.494162-08:00",
+  "host_id": "m1-max",
+  "scope": "source-only semantic expectations before reading any Bn/candidate outputs; no models, inference, held-out100 or runtime imports",
+  "inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+      "bytes": 11825,
+      "sha256": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/known-corpus.json",
+      "bytes": 11447,
+      "sha256": "da6d7843ebd74e3c399e8c1a61952c456936d875788440bc5e36b103188a65b9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/fresh-corpus.json",
+      "bytes": 23384,
+      "sha256": "485f1d7caa679c0f8479439fab3239801b8edfc2e853dccff8690a8ec3d9d6b8"
+    }
+  ],
+  "source_blocks_hash_format": "UTF-8 json.dumps(blocks, ensure_ascii=False, separators=(comma,colon))",
+  "artifact": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-semantic-prereg-r1/expectations.json",
+    "bytes": 40777,
+    "sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2"
+  },
+  "checks": [
+    {
+      "id": "cooling",
+      "cohort": "known-prior-context-corpus",
+      "source_blocks": 5,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checks": 5,
+      "input_sha256": "1ab27eefcd53975746d0cb373ef604aa1b64da4041d52f861b9c680472a7c332"
+    },
+    {
+      "id": "logistics",
+      "cohort": "known-prior-context-corpus",
+      "source_blocks": 5,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checks": 5,
+      "input_sha256": "a8a6d742f843c011e5f179ff7f02efdfacebc3b1e74db27dba620091aac33613"
+    },
+    {
+      "id": "support_dialogue",
+      "cohort": "known-prior-context-corpus",
+      "source_blocks": 8,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "checks": 6,
+      "input_sha256": "50c4971c70214c4ecdd2920f124da89762d49e18cb3c328e83ab3090fd9f153c"
+    },
+    {
+      "id": "e10-new-ru-commissioning",
+      "cohort": "new-e10-document-screen",
+      "source_blocks": 11,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "checks": 10,
+      "input_sha256": "1511ae5a888f9ed6c6c4d82997a063e9d8ce7746a239ddea278b3da99fa01792"
+    },
+    {
+      "id": "e10-new-en-archive",
+      "cohort": "new-e10-document-screen",
+      "source_blocks": 14,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "checks": 13,
+      "input_sha256": "5f3cdd367b22a5f5e3cdcd8d11b2ff1a7533c97cd8ce6b42cddb29e280fe3dfd"
+    },
+    {
+      "id": "e10-new-ru-ocr-courier",
+      "cohort": "new-e10-document-screen",
+      "source_blocks": 7,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": 6,
+      "input_sha256": "2ff69118fab9525dcab4ae04c2c846495871a4e2aa4eb5c9aae23425a833aa22"
+    },
+    {
+      "id": "e10-new-en-ocr-exhibit",
+      "cohort": "new-e10-document-screen",
+      "source_blocks": 7,
+      "covered_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": 7,
+      "input_sha256": "df79612f04d0d4cd8875bc48a05996a9f594773eaa625e4e55131405e2284a28"
+    }
+  ],
+  "all_source_blocks_covered": true,
+  "cohorts_separate": true,
+  "known_documents": 3,
+  "fresh_documents": 4,
+  "semantic_expectations": 52,
+  "model_outputs_read": false,
+  "heldout100_opened": false,
+  "inference_executed": false,
+  "runtime_or_production_changed": false
+}

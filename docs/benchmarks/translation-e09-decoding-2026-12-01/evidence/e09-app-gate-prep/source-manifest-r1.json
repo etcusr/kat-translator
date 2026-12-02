@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "source-only-E09-app-gates-proposal",
+  "status": "not_registered_not_built_not_executed",
+  "files": {
+    "e09_app_tests_append.swift": {
+      "bytes": 17965,
+      "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff"
+    },
+    "observe_packaged_worker.py": {
+      "bytes": 5732,
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+    },
+    "stage_oracles.py": {
+      "bytes": 12041,
+      "sha256": "abe9e380a9b37f1c7b0018eb25230c5f3aa2ed99f89e72d37f439567d78e85e9"
+    },
+    "prepare_launch.py": {
+      "bytes": 5706,
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded"
+    }
+  },
+  "existing_registered_file": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+  "mutation": "future append only; no current registered/product/frozen helper edits",
+  "source_check_sha256": "b4b1784f49dc5dafea40990905b0e5540a2d38b444ae3c423b3597d4ea885db7"
+}

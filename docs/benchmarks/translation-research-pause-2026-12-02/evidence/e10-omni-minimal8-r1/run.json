@@ -1,0 +1,143 @@
+{
+  "schema": "kat.omni.model-run.v1",
+  "host_id": "m1-max",
+  "phase": "minimal8",
+  "status": "fail",
+  "started": "2026-12-02T11:52:12.629982+00:00",
+  "pid": 44545,
+  "argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py",
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model/import-origins.json",
+    "--",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model",
+    "--model",
+    "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "--fixtures",
+    "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+    "--repeats",
+    "2",
+    "--execute"
+  ],
+  "helper_argv": [
+    "<REPO>/scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "--environment",
+    "<REPO>/.build/e10-omni-prep/env-native-mps/environment-install.json",
+    "--admission",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "--out",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model",
+    "--model",
+    "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "--fixtures",
+    "<REPO>/.build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+    "--repeats",
+    "2",
+    "--execute"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HOME": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model/cache/hf",
+    "NUMBA_CACHE_DIR": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model/cache/numba",
+    "TORCH_HOME": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/model/cache/torch",
+    "TMPDIR": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/tmp"
+  },
+  "environment_inheritance": "none; exact allowlisted child environment",
+  "contract": {
+    "phase": "minimal8",
+    "fixture_ids": [
+      "omni-fresh-en-01",
+      "omni-fresh-zh-01"
+    ],
+    "repeats": 2,
+    "all_cases": false,
+    "tasks_by_source": {
+      "en": [
+        "en_asr",
+        "en_to_zh"
+      ],
+      "zh": [
+        "zh_asr",
+        "zh_to_en"
+      ]
+    },
+    "generate_calls": 8,
+    "asr_calls": 4,
+    "translation_calls": 4,
+    "unique_audio_inputs": 2,
+    "child_timeout_seconds": 900
+  },
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "Model child exited unsuccessfully; keep partial report/logs",
+      "traceback": "Traceback (most recent call last):\n  File \"<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/run_model.py\", line 563, in main\n    need(result[\"child_exit\"] == 0, \"Model child exited unsuccessfully; keep partial report/logs\")\n  File \"<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/run_model.py\", line 57, in need\n    raise RuntimeError(message)\nRuntimeError: Model child exited unsuccessfully; keep partial report/logs\n"
+    }
+  ],
+  "child_pid": 44547,
+  "child_exit": 1,
+  "child_started": true,
+  "cleanup_events": [],
+  "product_integration": false,
+  "redistribution": false,
+  "deadline_scope": "Whole child including loader verification, load and calls; TERM/KILL grace <=10s",
+  "admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "resolved_path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-admission-r1.json",
+    "bytes": 5970,
+    "sha256": "8c00a76ebf607cbf933f8794a1686f69d6e0fd73e8afb2c0d8d9271f933b4a62"
+  },
+  "input_identity": {
+    "model_root": "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+    "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+    "download_receipt_sha256": "6b17d65d983ff8912e4b96f3390e56981453cd3ccc7ad1701127ecff47524bc0",
+    "download_input_sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+    "fixture_sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2",
+    "corpus_sha256": "82f6f64d1cb194106b094a99cd476003419e2792e7f13342d4e11d5479a7bb30",
+    "profile_sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0",
+    "environment_sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+    "helper_sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+    "runner_sha256": "3c20af14c1c7ee171bb7247101e3cbca9e088b0f7ac58b873b0e744804fcbd8a",
+    "child_sha256": "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c"
+  },
+  "cpu_brand": "Apple M1 Max",
+  "child_started_at": "2026-12-02T11:52:12.719645+00:00",
+  "child_finished_at": "2026-12-02T11:52:12.764806+00:00",
+  "child_elapsed_seconds": 0.046461292000000015,
+  "postflight_unchanged": true,
+  "output_pins": {
+    "stdout.log": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr.log": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-minimal8-r1/stderr.log",
+      "bytes": 492,
+      "sha256": "b04a647b0f8bd77c5e276c38620a3c9e8c363f3efdaf240fd2ee01a3f26c21ee"
+    }
+  },
+  "finished": "2026-12-02T11:52:12.829811+00:00",
+  "scope": "Exact file-only functional phase; separate semantic review required. No speed/app/live/cancel/product acceptance",
+  "placement_limit": "First tower parameter and encoded connector output observed; not every parameter or full state"
+}

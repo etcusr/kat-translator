@@ -1,0 +1,36 @@
+{
+  "schema": "kat.nativelong.admission.v2",
+  "status": "TEMPLATE_ONLY_NOT_AUTHORIZATION_BN_BASELINE_PENDING",
+  "decision": "PENDING_BN_BASELINE_REVIEW",
+  "allow_weights": false,
+  "allow_inference": false,
+  "license_reviewed": true,
+  "eligibility": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/eligibility.json",
+    "bytes": 8642,
+    "sha256": "50393568a230b9233fccfadf2e74ae0cc7e7030ae4e2de263fd09501e92d0c16"
+  },
+  "bn_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+    "bytes": 11825,
+    "sha256": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19"
+  },
+  "bn_results": {
+    "path": "REPLACE_WITH_ABSOLUTE_COMPLETED_BN_RESULTS",
+    "bytes": 0,
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+  },
+  "quality_review": {
+    "path": "REPLACE_WITH_ABSOLUTE_FROZEN_BN_REVIEW",
+    "bytes": 0,
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+  },
+  "remaining_material_defects": [],
+  "interpretation": "Defects are reported observations, not a launch gate. Empty is valid after actual baseline review; do not invent defects.",
+  "candidate_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r1/plan.json",
+    "bytes": 11728,
+    "sha256": "a826d60874e6a192833cc773f51fff4db0608ad0f0fabe37bc582899f9ffa53e"
+  },
+  "instructions": "Root copies this template to a fresh admission file after reviewing completed Bn results, fills exact pins/observations and explicitly sets run_limited_screen plus allow flags."
+}

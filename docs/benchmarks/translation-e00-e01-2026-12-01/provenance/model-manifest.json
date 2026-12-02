@@ -1,0 +1,55 @@
+{
+  "artifacts": [
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/model.safetensors",
+      "bytes": 5223280226,
+      "sha256": "cdd9bfb2fa7471edb8616b4cb42c2b68bc3b502e5dbde1ba21d8fa9c584ebd05"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/config.json",
+      "bytes": 2741,
+      "sha256": "fa8a56873cf965eaabbca9a142cec6ff0e8c5ddac3dace954d66e0db3028cb72"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/tokenizer_config.json",
+      "bytes": 1164,
+      "sha256": "a778ef4fe2a8be4e55782abdaa66dcf66ba7e96828940150607264420fb3a7cf"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/model.safetensors.index.json",
+      "bytes": 83549,
+      "sha256": "3aa3d264edc9d049fe09c5fba0043cb1f348a52d6141b92f399c0bb9111d8cd7"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "model-store/research/index9b-mlx-60fdfb/LICENSE",
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": "model-store/research/index-2b/Index-Translate-2B.Q4_K_M.gguf",
+      "bytes": 1312164352,
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a"
+    },
+    {
+      "path": "model-store/downloads/Index-Translate-9B.Q4_K_M.gguf",
+      "bytes": 5780090304,
+      "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713"
+    }
+  ],
+  "completed": 1796161150.391959
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "e05-de-ru-rental",
+    "runs": {
+      "e05-batch1-vs2-01-baseline": "B",
+      "e05-batch1-vs2-02-candidate": "B",
+      "e05-batch1-vs2-03-candidate": "B",
+      "e05-batch1-vs2-04-baseline": "B",
+      "e05-batch1-vs2-05-baseline": "B",
+      "e05-batch1-vs2-06-candidate": "B",
+      "e05-batch1-vs4-01-baseline": "B",
+      "e05-batch1-vs4-02-candidate": "A",
+      "e05-batch1-vs4-03-candidate": "A",
+      "e05-batch1-vs4-04-baseline": "B",
+      "e05-batch1-vs4-05-baseline": "B",
+      "e05-batch1-vs4-06-candidate": "A"
+    }
+  },
+  {
+    "id": "e05-ru-de-equipment",
+    "runs": {
+      "e05-batch1-vs2-01-baseline": "B",
+      "e05-batch1-vs2-02-candidate": "A",
+      "e05-batch1-vs2-03-candidate": "A",
+      "e05-batch1-vs2-04-baseline": "B",
+      "e05-batch1-vs2-05-baseline": "B",
+      "e05-batch1-vs2-06-candidate": "A",
+      "e05-batch1-vs4-01-baseline": "B",
+      "e05-batch1-vs4-02-candidate": "A",
+      "e05-batch1-vs4-03-candidate": "A",
+      "e05-batch1-vs4-04-baseline": "B",
+      "e05-batch1-vs4-05-baseline": "B",
+      "e05-batch1-vs4-06-candidate": "A"
+    }
+  }
+]

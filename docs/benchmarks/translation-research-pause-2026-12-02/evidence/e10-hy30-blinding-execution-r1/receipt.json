@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "scope": "Bounded stdlib data extraction only after all schedules and source/peer gates; no benchmark/model/runtime execution",
+  "argv": [
+    "python3",
+    "-B",
+    ".build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/blind_screen.py",
+    "--execute-after-completion",
+    "--output",
+    ".build/translation-continuation-2026-12-01/e10-hy30-blind-r1"
+  ],
+  "started_utc": "2026-12-02T10:29:10.296960+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-12-02T10:29:10.447034+00:00",
+  "stdout.log_sha256": "8419dbde4d3536f6568fc5a1a75b597f553996ca4389286f05be7b44822f618d",
+  "stderr.log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

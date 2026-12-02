@@ -50,6 +50,13 @@ private actor TestMT: TranslationBackend {
         partialCallback = partial
         return try await translate(text: text, source: source, target: target, progress: progress)
     }
+    var readyInputs: [[String]] = []
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        readyInputs.append(texts)
+        return try await translateReadySequentially(texts: texts, source: source, target: target, progress: progress, completed: completed)
+    }
     var translatedInputs: [String] = []
     var progressCallback: (@Sendable (TranslationProgress) -> Void)?
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, progress: @escaping @Sendable (TranslationProgress) -> Void) async throws -> TranslationResult {
@@ -1563,6 +1570,49 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(pipeline.sourceText, "Не добавляйте сахар")
         XCTAssertEqual(pipeline.translatedText, "Do not add sugar")
     }
+
+    func testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar() async {
+        let profiles: [(TranslationModel, SpeechLanguage)] = [(.opusBig, .english), (.opusDirections, .german)]
+        for (model, target) in profiles {
+            let calls = Calls(); let mt = TestMT(calls)
+            let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+            let opus = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: model)
+            await pipeline.prepare(opus, memorySaving: false, resultMode: .text)
+            XCTAssertTrue(pipeline.isReady)
+            XCTAssertNil(pipeline.error)
+            if !model.supports(source: .russian, target: target) {
+                // SwiftPM has no app direction catalog. Keep the real availability guard enabled;
+                // the fresh Mac app test supplies that catalog and exercises native RU↔DE.
+                XCTAssertEqual(model, .opusDirections)
+                XCTAssertTrue(OpusDirectionRoutes.all.isEmpty, "A populated app catalog must support the RU-DE fixture")
+                await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
+                    speakResult: false, inputMode: "text", thermal: "nominal")
+                XCTAssertEqual(pipeline.error, PipelineError.modelLanguageUnavailable.localizedDescription)
+                let ready = await mt.readyInputs, scalar = await mt.translatedInputs
+                XCTAssertTrue(ready.isEmpty); XCTAssertTrue(scalar.isEmpty)
+                await pipeline.unload()
+                continue
+            }
+            await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
+                speakResult: false, inputMode: "text", thermal: "nominal")
+            XCTAssertNil(pipeline.error)
+            let textCalls = await mt.readyInputs
+            XCTAssertEqual(textCalls, [["Первое предложение. Второе предложение."]])
+            XCTAssertEqual(pipeline.fields(for: .text).translatedText, TestMT.result.text)
+            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: target,
+                speakResult: false, inputMode: "audio-file", thermal: "nominal")
+            XCTAssertNil(pipeline.error)
+            await pipeline.run(audio: nil, text: "Быстрая реплика.", source: .russian, target: target,
+                speakResult: false, inputMode: "quick", thermal: "nominal", resultMode: .quick)
+            XCTAssertNil(pipeline.error)
+            let afterVoiceAndQuick = await mt.readyInputs
+            XCTAssertEqual(afterVoiceAndQuick, textCalls, "Voice/audio import/Quick must never collect ready batches")
+            let inputs = await mt.translatedInputs
+            XCTAssertEqual(inputs.count, 3)
+            await pipeline.unload()
+        }
+    }
+
     func testTypedTextSkipsRecognition() async {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))

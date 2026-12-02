@@ -1,0 +1,23 @@
+{
+  "schema": "kat.e11.autoclosure-fix.v1",
+  "at": "2026-12-01T22:41:40.979353-08:00",
+  "reason": "Root B0 r1 build failed: async call inside XCTest autoclosure. Evaluate asynchronous diagnostics before XCTUnwrap; retain diagnostics/memory/diagnostics ordering.",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "before_sha256": "a25cdc221d8758f558683f366ea0450d0a5228752806b5e6a8099faf584d29d7",
+      "after_sha256": "5000caef652ee829f420d70ace5a4e72c9d5d05c84e4bfa24fec4c7bd34fc49c",
+      "before_copy": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/revisions/r2-before-async-autoclosure-fix/e11_fullchain_common.swift"
+    },
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "before_sha256": "336cdfc91373b21bc73ecc79dd1f1266642ef4365f135c1062348f0839cc182e",
+      "after_sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe",
+      "before_copy": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/revisions/r2-before-async-autoclosure-fix/MacMLXIntegrationTests.swift"
+    }
+  ],
+  "original_registered_prefix_bytes": 31137,
+  "original_prefix_preserved": true,
+  "frozen_hosts_modified": false,
+  "runtime_or_production_changed": false
+}

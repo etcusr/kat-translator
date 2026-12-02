@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "config_sha256": "3aaaeb51d9898f0f55912ffdf3bd4f8c510489fe12a8b9c222979d1c05fdd741",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796175532.6746979,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e03-bridge-greedy-native",
+      "variant": "hy7b-greedy-native",
+      "started": 1796175532.674926,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-bridge-greedy-native.jsonl",
+      "pid": 85572,
+      "exit_code": 0,
+      "measured_results": 38,
+      "skipped_results": 0,
+      "jsonl_sha256": "136492ce7b8aa8d3e8639dd91343ea5135f58f75eba6fa3356da4d9dac308d7e",
+      "finished": 1796175646.84478,
+      "elapsed_seconds": 114.16985392570496
+    },
+    {
+      "id": "e03-bridge-greedy-hf",
+      "variant": "hy7b-greedy-hf7b",
+      "started": 1796175646.84548,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-bridge-greedy-hf.jsonl",
+      "pid": 85704,
+      "exit_code": 0,
+      "measured_results": 38,
+      "skipped_results": 0,
+      "jsonl_sha256": "4f2d1ff57860613874e5219a6e08d5e49981073d63d05bd8073a766711b5b105",
+      "finished": 1796175758.305048,
+      "elapsed_seconds": 111.45956802368164
+    },
+    {
+      "id": "e03-readme-seed2301-hf",
+      "variant": "hy7b-readme-hf7b",
+      "started": 1796175758.305623,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-readme-seed2301-hf.jsonl",
+      "pid": 85840,
+      "exit_code": 0,
+      "measured_results": 38,
+      "skipped_results": 0,
+      "jsonl_sha256": "48e649d9bdf607cd47443225e18d2d8d8d2bd1fb24e0ee43551a5e344ab2e1d6",
+      "finished": 1796175866.229601,
+      "elapsed_seconds": 107.92397785186768
+    }
+  ],
+  "finished": 1796175866.230454
+}

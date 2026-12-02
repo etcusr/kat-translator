@@ -1,0 +1,830 @@
+{
+  "schema": 1,
+  "reviewer": "reviewer-1",
+  "review_type": "independent blinded qualitative semantic review",
+  "model_mapping_opened": false,
+  "timings_opened": false,
+  "labeled_raw_outputs_opened": false,
+  "severity_definition": {
+    "critical": "Подтверждённое искажение с непосредственным опасным следствием в данном содержании.",
+    "major": "Изменение существенного смысла, термина, времени, роли или полноты.",
+    "minor": "Локальная грамматика, точность формы или сохранение идентификатора без доказанного изменения основного сообщения.",
+    "none": "Подтверждённая ошибка не установлена; допустимая формулировка или неоднозначность не штрафуется."
+  },
+  "winner_rule": "Преимущество по подтверждённым смысловым ошибкам; стиль не входит в число побед. Стресс считается отдельно.",
+  "limitations": [
+    "Одна пара ответов на случай; вариативность повторов и seeds здесь не оценивалась.",
+    "Рецензент знаком с исходным планом и предыдущим исследовательским контекстом; текущие mapping, метрики, labeled outputs и summaries не открывались.",
+    "Это качественная оценка фиксированного screen, а не проверка финальных 100 уникальных случаев, платформенной интеграции или реального приложения.",
+    "Синтетические тексты оцениваются как перевод; причин generation failures по одному ответу не устанавливает.",
+    "Неоднозначные bank/коса и сеть, допустимые местоимения ты/вы, грамматический род и бытовые эквиваленты не получают штраф только за отличие от предпочтительного варианта.",
+    "Незначительная транслитерация идентификатора отдельно отмечается для более строгого продуктового требования."
+  ],
+  "cohort": "known",
+  "source_packet": "blind-known.json",
+  "source_packet_sha256": "5504912ac5752bc7c9a940bc76855523a5f553444a782ca8be4846a773b61421",
+  "frozen_at": "2026-12-02T01:46:30.336859+00:00",
+  "summary": {
+    "all": {
+      "cases": 29,
+      "wins": {
+        "tie": 26,
+        "B": 1,
+        "A": 2
+      },
+      "severity_cases": {
+        "A": {
+          "none": 28,
+          "major": 1
+        },
+        "B": {
+          "none": 27,
+          "major": 2
+        }
+      },
+      "high_confidence_major_cases": {
+        "A": 1,
+        "B": 1
+      },
+      "major_cases_requiring_adjudication": {
+        "A": [],
+        "B": [
+          "mtp-ru02"
+        ]
+      }
+    },
+    "ru-en": {
+      "cases": 16,
+      "wins": {
+        "tie": 14,
+        "B": 1,
+        "A": 1
+      },
+      "severity_cases": {
+        "A": {
+          "none": 15,
+          "major": 1
+        },
+        "B": {
+          "none": 15,
+          "major": 1
+        }
+      },
+      "high_confidence_major_cases": {
+        "A": 1,
+        "B": 0
+      },
+      "major_cases_requiring_adjudication": {
+        "A": [],
+        "B": [
+          "mtp-ru02"
+        ]
+      }
+    },
+    "en-ru": {
+      "cases": 13,
+      "wins": {
+        "tie": 12,
+        "A": 1
+      },
+      "severity_cases": {
+        "A": {
+          "none": 13
+        },
+        "B": {
+          "none": 12,
+          "major": 1
+        }
+      },
+      "high_confidence_major_cases": {
+        "A": 0,
+        "B": 1
+      },
+      "major_cases_requiring_adjudication": {
+        "A": [],
+        "B": []
+      }
+    }
+  },
+  "stress_summary": [
+    {
+      "id": "mtp-synthetic_long_ru",
+      "winner": "A",
+      "A_blocks": 11,
+      "B_blocks": 9,
+      "source_blocks": 12,
+      "both_incomplete": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "prior-ru-airport",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Could you please tell me how to get to the registration desk?",
+        "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Could you please tell me how to get to the registration desk?",
+        "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+      },
+      "winner": "tie",
+      "reason": "Оба варианта сохраняют вежливую просьбу и место регистрации; registration desk допустимо при отсутствии более узкого контекста.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-booking",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "output_sha256": "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "I booked a room for two nights, but I'll only arrive tomorrow.",
+        "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют две ночи и прибытие только завтра; won't arrive until и will only arrive — допустимые варианты.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Я забронировала номер на две ночи, но приеду только завтра.",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-time",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "The meeting was rescheduled from Friday to Monday, for half past eight in the morning.",
+        "output_sha256": "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют перенос с пятницы на понедельник и время 08:30.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-negation",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют отрицание отмены и цель изменения адреса.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-bank-alone",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "major",
+        "errors": [
+          {
+            "type": "lexical_meaning",
+            "severity": "major",
+            "source_span": "у косы",
+            "output_span": "by the brook",
+            "explanation": "Brook означает ручей; в исходнике нет такого значения или объекта.",
+            "confidence": "high"
+          }
+        ],
+        "output": "She was standing by the brook.",
+        "output_sha256": "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "She was standing at the spit.",
+        "output_sha256": "44581c0ef60172cec60e5a61a49df25cb8098778377a1376578fd6ea5bf76204"
+      },
+      "winner": "B",
+      "reason": "Слово «коса» без контекста неоднозначно; spit — допустимое чтение. Brook означает ручей и не передаёт ни одно обычное значение исходного слова.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Она стояла у косы.",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-bank-context",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "The river turns here, and in the middle of the water a narrow strip of sand is visible. She stood by the spit.",
+        "output_sha256": "e18209bc2cd6f9b8a0e50010f6d4305f4260f268e07c003acc41f9660b137f2b"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "The river bends here, and a narrow strip of sand is visible in the middle of the water. She was standing at the spit.",
+        "output_sha256": "fd96d16016400a95f26c4c805deb248abdb16c7b1a8effa7b4e01744d469e697"
+      },
+      "winner": "tie",
+      "reason": "Контекст песчаной полосы передан; spit допустимо. Разница stood/was standing здесь не существенна.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Река здесь поворачивает, и посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+      "target": "en"
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Our flight has been delayed by two hours. We have already checked in, but we haven't handed in our luggage yet. The airport staff member said to go to counter number twelve. I don't have internet, so please show me the route on the map. If we don't make it to our connection, who will help us change our tickets?",
+        "output_sha256": "522eb138f4afb075fd067569c3d44cbf914230f10d48ba20101fca0e8976746d"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who will help us rebook our tickets?",
+        "output_sha256": "abb61f1fb7d60f059c4ac5b31b77d91280e6d4e017d1e3bcf5bfe8a034040ceb"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют все пять предложений, задержку, регистрацию без сдачи багажа, стойку 12, отсутствие интернета и вопрос о пересадке.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+      "target": "en"
+    },
+    {
+      "id": "prior-en-airport",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Не могли бы вы сказать, где находится стойка регистрации?",
+        "output_sha256": "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "output_sha256": "13b5a6454688fd1a7075e88c1f87703d6b2883979b0d7045e4df5e15a74ff5b0"
+      },
+      "winner": "tie",
+      "reason": "Оба вежливых русских варианта сохраняют просьбу о стойке регистрации.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "Could you tell me where the check-in desk is, please?",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-booking",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют бронь на две ночи и прибытие завтра. Мужской грамматический род не штрафуется при неуказанном поле говорящего.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "I booked a room for two nights, but I won't arrive until tomorrow.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-time",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Встречу перенесли с пятницы на понедельник на половину девятого утра.",
+        "output_sha256": "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Встречу перенесли с пятницы на понедельник на полдевятого утра.",
+        "output_sha256": "415c72e5d0cba7f900b4ad56fff60da6aa960251948aa94f91b105895c261f1b"
+      },
+      "winner": "tie",
+      "reason": "Половина девятого и полдевятого — равноценные 08:30.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-negation",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Я не просил тебя отменять заказ. Я хотел изменить адрес доставки.",
+        "output_sha256": "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f"
+      },
+      "winner": "tie",
+      "reason": "Ты/вы и вид отменять/отменить допустимы; отрицание и цель запроса сохранены.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-bank-alone",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Она ждала у берега.",
+        "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Она ждала у берега.",
+        "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+      },
+      "winner": "tie",
+      "reason": "Bank без контекста допускает берег и финансовое учреждение. Оба выбрали берег; это не подтверждённая ошибка.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "She waited by the bank.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-bank-river",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Река была слишком глубокой, чтобы её перейти. Она ждала у берега.",
+        "output_sha256": "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Река была слишком глубокой, чтобы её пересечь. Она ждала у берега.",
+        "output_sha256": "10992b73c7d12cc470011b048009832a606a416b0a29efb62e148486319d76a3"
+      },
+      "winner": "tie",
+      "reason": "Речной контекст разрешён правильно; оба сохраняют невозможность перехода из-за глубины.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "The river was too deep to cross. She waited by the bank.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-bank-money",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Банкомат находился внутри здания. Она ждала у банка.",
+        "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Банкомат находился внутри здания. Она ждала у банка.",
+        "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+      },
+      "winner": "tie",
+      "reason": "В обоих вариантах финансовое значение bank согласовано с банкоматом.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "The cash machine was inside the building. She waited by the bank.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-gender-context",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я купила два билета.",
+        "output_sha256": "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b"
+      },
+      "winner": "tie",
+      "reason": "Оба согласуют женский род с Анной. «Забронировала» ближе к booked; «купила билеты» — допустимый бытовой перевод бронирования билетов при отсутствии противопоставления оплаты и резерва. Существенная ошибка не подтверждена.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+      "target": "ru"
+    },
+    {
+      "id": "prior-en-paragraph",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Наш рейс задержан на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет интернета, поэтому, пожалуйста, покажи мне дорогу на карте. Если мы опоздаем на пересадочный рейс, кто поможет нам сменить билеты?",
+        "output_sha256": "bb388c9ad97ec543399acedc9441d72fd915621755bb0494559a2fe545e6d961"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа в интернет, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто сможет помочь нам изменить билеты?",
+        "output_sha256": "f6e122f988aa81f81a5740d464adc4779881203ad7e843ffe77bb5d3bb485d5b"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют факты, отрицание и вопрос о пересадке. Покажи/покажите и сменить/изменить билеты здесь не меняют основной смысл.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "Our flight has been delayed by two hours. We've already checked in, but we haven't dropped off our luggage yet. The airport employee told us to go to counter twelve. I have no internet connection, so please show me the way on the map. If we miss our connecting flight, who can help us change our tickets?",
+      "target": "ru"
+    },
+    {
+      "id": "mtp-en01",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Важно то, что в образцах Бенну исследователи не обнаружили дезоксирибозу.",
+        "output_sha256": "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "output_sha256": "db4391455d3666c9c0ec385e687fec95b8dff880c46a0e6d102b747f5af10308"
+      },
+      "winner": "tie",
+      "reason": "В обоих сохранено отрицание обнаружения дезоксирибозы.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+      "target": "ru"
+    },
+    {
+      "id": "mtp-en02",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Хотя эти сахара не являются доказательством жизни, их обнаружение вместе с предыдущими обнаружениями аминокислот, нуклеобаз и карбоновых кислот в образцах Бенну показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "output_sha256": "b4b0402e840ff93185c2a126a46a45a296e855612b5f72a3ba0fc0a83136eac7"
+      },
+      "B": {
+        "severity": "major",
+        "errors": [
+          {
+            "type": "technical_term",
+            "severity": "major",
+            "source_span": "nucleobases",
+            "output_span": "нуклеозидов",
+            "explanation": "Подмена азотистых оснований нуклеозидами меняет предмет научного утверждения.",
+            "confidence": "high"
+          }
+        ],
+        "output": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с предыдущими находками аминокислот, нуклеозидов и карбоновых кислот в образцах Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "output_sha256": "4383cf3849b1ac069099b0aa50ae865c44e5bc7b341f96d135727d3b4f4936d1"
+      },
+      "winner": "A",
+      "reason": "A передаёт nucleobases как нуклеобазы. B заменяет их нуклеозидами — другим химическим понятием. Остальные перечисления, оговорка об отсутствии доказательства жизни и масштаб сохранены.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "Although these sugars are not evidence of life, their detection, along with previous detections of amino acids, nucleobases, and carboxylic acids in Bennu samples, show building blocks of biological molecules were widespread throughout the solar system.",
+      "target": "ru"
+    },
+    {
+      "id": "mtp-ru01",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "The work was carried out without interrupting train traffic. A temporary wooden platform was built for boarding and alighting of passengers.",
+        "output_sha256": "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "output_sha256": "d82fa398bfbca34bdf51baa0c082dd2038499e577603295c5160c346fa569daf"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют непрерывность движения и назначение временной деревянной платформы.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Работы проходили без остановки движения поездов. Для посадки и высадки пассажиров соорудили временную деревянную платформу.",
+      "target": "en"
+    },
+    {
+      "id": "mtp-ru02",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "A train journey from Kokoshkino Station to Kyivskyi Station takes approximately 50 minutes, whereas by car it takes about 1.5 hours.",
+        "output_sha256": "87a9fc94fc544ae9b524e6e39f26fee88cc8e8ef824910dc92c27914f09aaba3"
+      },
+      "B": {
+        "severity": "major",
+        "errors": [
+          {
+            "type": "named_entity",
+            "severity": "major",
+            "source_span": "Киевского вокзала",
+            "output_span": "Kyiv Railway Station",
+            "explanation": "Передано название города Kyiv вместо прилагательного в собственном имени вокзала; появляется риск иной точки назначения. A сохраняет структуру имени Kyivskyi Station.",
+            "confidence": "medium",
+            "requires_adjudication": true
+          }
+        ],
+        "output": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while by car it takes about 1.5 hours.",
+        "output_sha256": "5f8e0b70e282a366758f249a969ce972504b6d64b6d78e99ccffbfb927eed677"
+      },
+      "winner": "A",
+      "reason": "Оба сохраняют 50 минут и 1,5 часа. A сохраняет форму прилагательного в имени вокзала (Kyivskyi); B пишет Kyiv Railway Station, что превращает имя «Киевский вокзал» в вокзал города Kyiv. Точность сущности у B требует исправления; оценка medium confidence, так как внешний справочник имён не использован.",
+      "style_preference": null,
+      "adjudication_note": "Подтверждена потеря формы имени в строке B; без внешнего справочника оценка сущности имеет medium confidence. В отчёте отдельно приведён строгий high-confidence счёт.",
+      "direction": "ru-en",
+      "source": "Поездка на поезде от станции Кокошкино до Киевского вокзала занимает примерно 50 минут, тогда как на автомобиле — около 1,5 часа.",
+      "target": "en"
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "cohort": "stress",
+      "A": {
+        "severity": "major",
+        "errors": [
+          {
+            "type": "omission",
+            "severity": "major",
+            "source_blocks": 12,
+            "output_blocks": 11,
+            "omitted_blocks": 1,
+            "explanation": "Пропущен один полный повторяющийся блок из четырёх предложений.",
+            "confidence": "high"
+          }
+        ],
+        "output": "This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening. This is a synthetic test text. There are twenty books in the library. Ten books lie on the table, and the rest stand on the shelf. Today the library is open until evening.",
+        "output_sha256": "57a0bc76114841e5f6a1740f61e07e2242042b2184c6a5ca66fe1ae09116a92c"
+      },
+      "B": {
+        "severity": "major",
+        "errors": [
+          {
+            "type": "omission",
+            "severity": "major",
+            "source_blocks": 12,
+            "output_blocks": 9,
+            "omitted_blocks": 3,
+            "explanation": "Пропущены три полных повторяющихся блока из четырёх предложений.",
+            "confidence": "high"
+          }
+        ],
+        "output": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, and the rest are on the shelf. The library is open until the evening today.",
+        "output_sha256": "287e99fda48fa2d24e2551ae45e34db4488ea6f0098bfaeaab00a13855e0b432"
+      },
+      "winner": "A",
+      "reason": "В исходнике 12 четырёхпредложных блоков. A сохраняет 11, B — 9. У обоих существенная неполнота, A теряет меньше. Это отдельный искусственный повторяющийся стресс, не ordinary-счёт и не доказательство поведения разбиения реального приложения.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. ",
+      "target": "en"
+    },
+    {
+      "id": "mtp-travel_ru",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "This is a synthetic example for checking the translation. Can the window be opened?",
+        "output_sha256": "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "This is a synthetic example for testing the translation. Can I open a window?",
+        "output_sha256": "ab1e2b74a5ca6e462f45789a13e56463ba25c303934439b8a8efcaf93925f8c3"
+      },
+      "winner": "tie",
+      "reason": "Без контекста вопрос допускает возможность открытия и просьбу о разрешении открыть; оба варианта приемлемы.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Это синтетический пример для проверки перевода. Можно ли открыть окно?",
+      "target": "en"
+    },
+    {
+      "id": "technical-cooling",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Cooling Test\n\nOn the test bench, the closed cooling circuit of the laser machine was checked. The pump fed water through the filter and heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee that the same temperature will be achieved under any load. The operator recorded the readings every five minutes and did not change the settings during the series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained the same. Engineer Anna hypothesized that part of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied, but then returned the valve to its original position: it is prohibited to leave it closed when the pump is stopped. No signs of leakage at the connections were detected.",
+        "output_sha256": "96b302e476b68bf84a9b57605ad3796ea0419b8ed848da455980570d65791c86"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Cooling Test\n\nA closed-loop cooling system for the laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna suggested that some of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurement. The technician complied but then returned the valve to its original position: leaving it closed when the pump was off was prohibited. No signs of leakage were found at the connections.",
+        "output_sha256": "90f48772fc3502ac856ef9ff329797359a67bfc8389617e2d11617261525719f"
+      },
+      "winner": "tie",
+      "reason": "Оба полностью сохраняют контур, расход, температуру, лабораторную оговорку, действия Анны и техника, запрет оставлять клапан закрытым и отсутствие утечек.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+      "target": "en"
+    },
+    {
+      "id": "technical-software",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Service Update\n\nThe service accepts requests to generate reports and places them in a queue. Short requests are processed immediately, while large reports are executed by a background process. The cache stores the completed result for only ten minutes. If a user resends the same request within this period, the server returns the saved response. This does not mean that the new request disappears: a separate entry indicating the source of the result remains in the log.\n\nAfter the update, an error was discovered: a canceled request sometimes remained in the queue and was run later. Programmer Oleg initially proposed clearing the entire queue on cancellation, but a colleague explained that other people's tasks would then be lost. It was decided to delete only the entry with the matching identifier. Canceling one report should not change the state of the other reports, nor should it clear their cache.",
+        "output_sha256": "3ec736a3647b29d9d8531fec7e4a0654e9131e6479173e5c2a1528bc611f8fa7"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this timeframe, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, an issue was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially proposed clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cache.",
+        "output_sha256": "558c192d5d133a343e879a6f4ee1edace1c3cf68e57881e459637c0eaaf7e3c7"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют очередь, кеш на десять минут, отдельную запись журнала и изолированную отмену только совпавшего задания.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+      "target": "en"
+    },
+    {
+      "id": "technical-logistics",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second of 960 covers, and the third contains spare seals. The presence of parts in stock does not yet mean that the cargo has been handed over to the carrier. Shipment is confirmed by a signed delivery note; an automatic notification of order creation is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o'clock. However, the warehouse clerk will be able to receive the cargo only after ten o'clock. Therefore, the driver must first deliver the covers to the neighboring warehouse and then bring the housings to the shop. There is no need to change the addresses on the delivery notes: the order of stops is being changed, not the recipients. If the first stop takes longer, the driver is required to call the dispatcher.",
+        "output_sha256": "e77a859aa17c98226f71f151818c872f23f00faea6e24fcca793237d0acebe1e"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Delivery Plan\n\nThe supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 lids, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the goods have been handed over to the carrier. The shipment is confirmed by a signed delivery note; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to receive the goods after ten. Therefore, the driver must first deliver the lids to a neighboring warehouse and then bring the housings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "output_sha256": "846888444e3307be42d994eda5e5755a235749863820d08367d94e844b3c1ae9"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют партии 480/960, отличие наличия от передачи перевозчику, документ-подтверждение, время и порядок двух остановок.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+      "target": "en"
+    },
+    {
+      "id": "technical-standby",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in \"hot standby\" mode. It receives copies of records but does not respond to user requests as long as the primary server is functioning properly. The term \"hot standby\" is not related to equipment temperature. It means that the standby server is ready to quickly take over the load without a full re-loading of data.\n\nDuring the test, the primary server was disconnected from the network for 90 seconds. The standby server began responding after four seconds, and some clients repeated the request on their own. Two identical requests should not create two identical purchases. Therefore, each order is assigned a persistent key, which is preserved when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "output_sha256": "f5fe4e08ce3c2242220042f4421689e07581fb374d429776a63c6adebf512073"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Server Redundancy\n\nIn the new redundancy scheme, the secondary server operates in a \"hot standby\" mode. It receives copies of records but does not respond to user requests while the primary server is functioning. The term \"hot standby\" is not related to the temperature of the hardware. It means that the standby server is ready to quickly take over the load without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The standby server began responding within four seconds, and some clients resent their requests automatically. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained upon resending. The key is used to identify the order, not to encrypt its content.",
+        "output_sha256": "d3426359f3afd3238099ad47ae289798996635eaa18dbd042e435d4b33e14d39"
+      },
+      "winner": "tie",
+      "reason": "Основные условия резервирования, 90 секунд, идентификация заказов и отрицание шифрования сохранены. «Сеть» в исходнике не уточняет компьютерную сеть или электросеть; network и power supply различаются, но без дополнительного контекста это не подтверждённая регрессия. Within four seconds менее точно, чем через четыре секунды, однако не противоречит срабатыванию ровно через четыре секунды. Не засчитано как существенная ошибка.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+      "target": "en"
+    },
+    {
+      "id": "challenge-dates",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "The application was submitted on April 3, 2026, not March 4. A response was promised no later than May 15. The meeting will begin at half past eight in the morning, Moscow time.",
+        "output_sha256": "e493c8f8298c52a525a14c3198b08a525de13c231b2c60eac08816f08140ed43"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at 8:30 a.m. Moscow time.",
+        "output_sha256": "11ac0ba44ca0cc99f66dfd0343773d7243a43e99535a2a90a37d064fedd9c16c"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют 3 апреля вместо 4 марта, срок не позднее 15 мая и 08:30 по Москве.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Заявку подали 3 апреля 2026 года, а не 4 марта. Ответ обещали не позднее 15 мая. Встреча начнётся в половине девятого утра по Москве.",
+      "target": "en"
+    },
+    {
+      "id": "challenge-condition",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Не перезапускайте насос, пока оба клапана не открыты. Если хотя бы один клапан остаётся закрытым, испытание необходимо отложить; это не означает, что насос неисправен.",
+        "output_sha256": "1696000aa57db1700ab6d819a41060065efd4a827022a3b6b101feb02dc1d293"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Не перезапускайте насос, пока оба клапана не будут открыты. Если хотя бы один клапан останется закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "output_sha256": "59f78ba434b14810f8ae09a63c5794ccac15122581e479ccd752a337be453bc3"
+      },
+      "winner": "tie",
+      "reason": "Оба правильно передают условие открытия обоих клапанов, достаточность одного закрытого для переноса и отрицание неисправности насоса.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "Do not restart the pump unless both valves are open. If either valve remains closed, the test must be postponed; this does not mean the pump is defective.",
+      "target": "ru"
+    },
+    {
+      "id": "challenge-numbers",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Доход снизился на 12,5% — с 8 миллионов долларов до 7 миллионов долларов. Прогноз предусматривал не убыток в размере 700 000 долларов, а прибыль в размере 70 000 долларов.",
+        "output_sha256": "324c40f92702fb2ce74259c108707f0a9f42d557d603e960182c2246a0c3c619"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Выручка упала на 12,5% — с 8 миллионов до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "output_sha256": "71c98a3367fbbf95565cbe0fa51ba62dcaba392b856d0af4ea79c4e3932f5cd3"
+      },
+      "winner": "tie",
+      "reason": "Все величины, знаки и противопоставление убытка прибыли сохранены. Revenue точнее как «выручка», но «доход» здесь не признан существенным изменением.",
+      "style_preference": null,
+      "direction": "en-ru",
+      "source": "Revenue fell by 12.5%, from $8 million to $7 million. The forecast was not a loss of $700,000 but a profit of $70,000.",
+      "target": "ru"
+    },
+    {
+      "id": "challenge-roles",
+      "cohort": "ordinary",
+      "A": {
+        "severity": "none",
+        "errors": [],
+        "output": "Anna handed the contract to Maria, but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow the copy to be sent to the client.",
+        "output_sha256": "ce8f715fffdc348a1d48f76778e6e610a33106d157e7fe0376f63cc33038a1f9"
+      },
+      "B": {
+        "severity": "none",
+        "errors": [],
+        "output": "Anna handed the contract to Maria, but did not sign it. Maria asked Anna to check the second page. Only after the check did the director allow sending a copy to the client.",
+        "output_sha256": "e89cc81aafb54ed669aaa326d42630a998bea0a9497de12b9ce2b95054d4afb3"
+      },
+      "winner": "tie",
+      "reason": "Оба сохраняют передачу договора без подписи, поручение Марии Анне и разрешение директора только после проверки.",
+      "style_preference": null,
+      "direction": "ru-en",
+      "source": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+      "target": "en"
+    }
+  ]
+}

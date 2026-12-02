@@ -1,0 +1,26 @@
+{
+  "status": "ADAPTER_SOURCE_PREPARED_AND_SELFCHECKED_NO_FINAL100_DATA_READ",
+  "created_utc": "2026-12-02T15:41:36.440020+00:00",
+  "host_id": "m1-max",
+  "prior_context": "fresh independent; no other review or mapping/timings read",
+  "prepared_files": {
+    "adapt_blind_review.py": {
+      "sha256": "33b5bd3a1f1e335e7008f4c44c601a84d616ee70fc8088aa18ef87b0664632ad",
+      "bytes": 20213
+    },
+    "selfcheck.json": {
+      "sha256": "9d0112bc3b83b6dda01de98a5dbc0b6f4c9e99e035a76d60e261cbc147c9be02",
+      "bytes": 1171
+    },
+    "PREPARATION.md": {
+      "sha256": "cf164c764256134a18aed3f0fd2187e282623fac342f13553e7364023bc25487",
+      "bytes": 7323
+    }
+  },
+  "prior_freeze_sha256": "437d4e938b5ad24830e5d5284e1b06b74e3e0ea213f9403133d2cc389bb77e3b",
+  "all_prior_frozen_artifacts_and_fragments_unchanged": true,
+  "prior_bound_files_verified": 13,
+  "new_or_future_packet_read": false,
+  "model_inference_performed": false,
+  "writes_confined_to_preparation_directory": true
+}

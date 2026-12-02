@@ -1,0 +1,329 @@
+{
+  "schema": "kat.hy30.finalist-profile-descriptions.v1",
+  "status": "PROSPECTIVE_METADATA_NOT_ADMISSION",
+  "builder_sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253",
+  "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+  "corpus_manifest_sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f",
+  "profiles": {
+    "native-control": {
+      "profile": {
+        "profile": "native-control",
+        "templates": [
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "greedy",
+              "--sampling-seed",
+              "2301",
+              "--stop-profile",
+              "native",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>",
+              "--native-control"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          }
+        ],
+        "control": "Index9B/MLX0.32.5/metal0.32.5/MTP2",
+        "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+        "budget": {
+          "name": "product2048",
+          "context": 2048,
+          "prompt_cap": 1536,
+          "max_generated": 0,
+          "meaning": "remaining context; unchanged Kat product limit"
+        },
+        "sampling_seeds": [
+          2301,
+          2301,
+          2301
+        ],
+        "seed_policy": "Greedy; sampling seed2301 is inactive",
+        "comparison": "Model with its supported runtime; sampler/stop profile fixed, no runtime-only claim"
+      },
+      "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a"
+    },
+    "greedy-native": {
+      "profile": {
+        "profile": "greedy-native",
+        "templates": [
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "greedy",
+              "--sampling-seed",
+              "2301",
+              "--stop-profile",
+              "native",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          }
+        ],
+        "control": "Index9B/MLX0.32.5/metal0.32.5/MTP2",
+        "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+        "budget": {
+          "name": "product2048",
+          "context": 2048,
+          "prompt_cap": 1536,
+          "max_generated": 0,
+          "meaning": "remaining context; unchanged Kat product limit"
+        },
+        "sampling_seeds": [
+          2301,
+          2301,
+          2301
+        ],
+        "seed_policy": "Greedy; sampling seed2301 is inactive",
+        "comparison": "Model with its supported runtime; sampler/stop profile fixed, no runtime-only claim"
+      },
+      "profile_fingerprint_sha256": "94b034a5cd2e09a172de596298677bfe70c0a07c5ac167b4db47596207f867da"
+    },
+    "greedy-hf": {
+      "profile": {
+        "profile": "greedy-hf",
+        "templates": [
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "greedy",
+              "--sampling-seed",
+              "2301",
+              "--stop-profile",
+              "hf30",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          }
+        ],
+        "control": "Index9B/MLX0.32.5/metal0.32.5/MTP2",
+        "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+        "budget": {
+          "name": "product2048",
+          "context": 2048,
+          "prompt_cap": 1536,
+          "max_generated": 0,
+          "meaning": "remaining context; unchanged Kat product limit"
+        },
+        "sampling_seeds": [
+          2301,
+          2301,
+          2301
+        ],
+        "seed_policy": "Greedy; sampling seed2301 is inactive",
+        "comparison": "Model with its supported runtime; sampler/stop profile fixed, no runtime-only claim"
+      },
+      "profile_fingerprint_sha256": "7e1f1e020533648ccc34d1fd34a6186bea8025364f3f632830d1eabcbb51c41f"
+    },
+    "sampled-hf-allseeds": {
+      "profile": {
+        "profile": "sampled-hf-allseeds",
+        "templates": [
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "readme",
+              "--sampling-seed",
+              "2301",
+              "--stop-profile",
+              "hf30",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          },
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "readme",
+              "--sampling-seed",
+              "2302",
+              "--stop-profile",
+              "hf30",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          },
+          {
+            "argv": [
+              "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+              "-S",
+              "-B",
+              "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+              "--model",
+              "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+              "--library",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+              "--manifest",
+              "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+              "--sampler-mode",
+              "readme",
+              "--sampling-seed",
+              "2303",
+              "--stop-profile",
+              "hf30",
+              "--budget-profile",
+              "product2048",
+              "--label",
+              "<per-phase>",
+              "--output",
+              "<per-phase>",
+              "--metrics",
+              "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+              "--corpus",
+              "<per-phase>",
+              "--repeats",
+              "1",
+              "--order-seed",
+              "<per-phase>"
+            ],
+            "environment": {
+              "PYTHONPATH": ""
+            }
+          }
+        ],
+        "control": "Index9B/MLX0.32.5/metal0.32.5/MTP2",
+        "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+        "budget": {
+          "name": "product2048",
+          "context": 2048,
+          "prompt_cap": 1536,
+          "max_generated": 0,
+          "meaning": "remaining context; unchanged Kat product limit"
+        },
+        "sampling_seeds": [
+          2301,
+          2302,
+          2303
+        ],
+        "seed_policy": "All three predeclared seeds, one per pair; same seed per request; no best-of-seed",
+        "comparison": "Model with its supported runtime; sampler/stop profile fixed, no runtime-only claim"
+      },
+      "profile_fingerprint_sha256": "f703f4692558b54ec2db11b240bc0a4a7706c309498f1c2241bc6ed9fbb49a4f"
+    }
+  },
+  "method": "Derived from complete frozen command metadata and source literals; helper was parsed as AST, not imported or executed; no corpus text opened"
+}

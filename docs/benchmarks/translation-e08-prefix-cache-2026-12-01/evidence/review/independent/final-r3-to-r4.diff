@@ -1,0 +1,54 @@
+--- final-r3
++++ final-r4
+@@ -347,6 +347,7 @@
+         uid = None
+         pending_entry = None
+         pending_fingerprint = entry_fingerprint = None
++        fingerprint_evidence = {}
+         phases = dict(key_lookup_seconds=lookup_done-key_start, clone_restore_seconds=0., capture_seconds=0.)
+         emitted, output_ids = [], []
+         finish = None
+@@ -397,10 +398,13 @@
+                             and ctx.deferred_pairs is None and ctx.pending_hidden is not None, "Invalid restored MTP frontier")
+                     materialize(mx, [cloned, ctx.mtp_cache, ctx.pending_hidden], gen.stream)
+                     if diagnostic:
+-                        require(fingerprint(mx, cloned)==fingerprint(mx, entry.backbone), "Backbone restore changed exact state")
+-                        require(fingerprint(mx, [ctx.mtp_cache,ctx.pending_hidden])==
+-                                fingerprint(mx, [entry.sidecar.mtp_cache,entry.sidecar.pending_hidden]),
+-                                "MTP restore changed exact state")
++                        restored_backbone=fingerprint(mx,cloned);stored_backbone=fingerprint(mx,entry.backbone)
++                        restored_head=fingerprint(mx,[ctx.mtp_cache,ctx.pending_hidden])
++                        stored_head=fingerprint(mx,[entry.sidecar.mtp_cache,entry.sidecar.pending_hidden])
++                        require(restored_backbone==stored_backbone,"Backbone restore changed exact state")
++                        require(restored_head==stored_head,"MTP restore changed exact state")
++                        fingerprint_evidence.update(backbone_stored=stored_backbone,backbone_restored=restored_backbone,
++                                                    head_stored=stored_head,head_restored=restored_head)
+                     uid = gen.insert_segments([[tokens[spec["prefix_tokens"]:]]],
+                                               caches=[cloned], all_tokens=[list(spec["prefix_token_ids"])])[0]
+                     proof = dict(restored_prefix_tokens=spec["prefix_tokens"], head_offset=ctx.folded,
+@@ -498,9 +502,13 @@
+                 require(cancel_phase not in ("prefill","decode") or cancelled,"Requested cancellation phase was not observed")
+                 if diagnostic:
+                     if pending_entry is not None:
+-                        require(fingerprint(mx,pending_entry.tree())==pending_fingerprint,"Cold snapshot mutated during suffix/decode")
++                        after=fingerprint(mx,pending_entry.tree())
++                        require(after==pending_fingerprint,"Cold snapshot mutated during suffix/decode")
++                        fingerprint_evidence.update(cold_snapshot_before=pending_fingerprint,cold_snapshot_after=after)
+                     if entry is not None:
+-                        require(fingerprint(mx,entry.tree())==entry_fingerprint,"Stored snapshot mutated during restore/decode")
++                        after=fingerprint(mx,entry.tree())
++                        require(after==entry_fingerprint,"Stored snapshot mutated during restore/decode")
++                        fingerprint_evidence.update(warm_entry_before=entry_fingerprint,warm_entry_after=after)
+                 if cancelled_callback():
+                     code=2;cancelled=True;observed_cancel="before_atomic_store_commit"
+                 if code==0:
+@@ -546,7 +554,8 @@
+                     cache_key=key,cache_key_payload=payload,stored_bytes=self.store.bytes,stored_entries=len(self.store.entries),
+                     phase_seconds=phases,state_proof=proof,counters=counters,mtp_active_observed=mtp,head_history_primed_observed=head_history_primed,
+                     cleanup=cleanup,host_slot_empty=host_slot_empty,wrapper_restored=True,original_owner_restored=True,cancellation_phase=observed_cancel,
+-                    diagnostic_fingerprints=diagnostic,immutable_snapshot_verified=diagnostic,
++                    diagnostic_fingerprints=diagnostic,immutable_snapshot_verified=bool(fingerprint_evidence),
++                    state_fingerprints=fingerprint_evidence,
+                     scope="research full coupled-state prefix cache; functional fingerprints are not timed-series work")
+ 
+ 

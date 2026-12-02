@@ -1,0 +1,28 @@
+{
+  "schema": "kat.translation.stage-decision-freeze.v1",
+  "created_utc": "2026-12-02T16:37:25.366745+00:00",
+  "status": "E10_APPLICABLE_WORK_COMPLETE_NO_NEW_CANDIDATE_PROMOTED",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-final-decisions-r1/condition-matrix.json",
+      "bytes": 2249,
+      "sha256": "328bd62e6821923b005115063d8004f13aa54d7330adb5a0dfabf3274bc2ee40"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-final-decisions-r1/decision.json",
+      "bytes": 10993,
+      "sha256": "f776be02ca40a23117e706d20bc0a7c70d8323bcefbbc176d372ce31c3d9fbb9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-final-decisions-r1/original-criteria.json",
+      "bytes": 2274,
+      "sha256": "1d9790b8747963a40a03ef811995f584db870b5397c24c83bdd2170cd6abf5c5"
+    }
+  ],
+  "decision_helper": {
+    "path": ".build/translation-continuation-2026-12-01/resume-2026-12-02-r1/freeze_e10_decision.py",
+    "bytes": 11412,
+    "sha256": "21baa9178ecb7d86bf822ace7080dcb27b2c6845ee60ffea5c645ee7ad5970b7"
+  },
+  "scientific_rerun": false
+}

@@ -1,0 +1,38 @@
+{
+  "role": "candidate",
+  "pid": 32096,
+  "argv": [
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+    "probe",
+    "--prepared",
+    "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "--before",
+    "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/before/verified.json",
+    "--variant",
+    "candidate",
+    "--output",
+    "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate"
+  ],
+  "environment": {
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONPATH": "<REPO>/Dependencies/build/opus-gpu/OpusPython",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "0",
+    "PYTORCH_MPS_FAST_MATH": "0",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+  },
+  "started_unix": 1796202585.779476,
+  "prepared": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "bytes": 16312,
+    "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "read_only_inventory_complete_no_physical_device_listed",
+  "observed_devices": [
+    {
+      "hardware": {
+        "marketingName": "iPhone 18 Pro",
+        "productType": "iPhone19,2",
+        "deviceType": "iPhone",
+        "platform": "iOS",
+        "reality": "simulated"
+      },
+      "software": {
+        "bootState": "shutdown",
+        "osVersionNumber": "27.2",
+        "osBuildUpdate": "24B8117",
+        "ddiServicesAvailable": false
+      },
+      "connection": {
+        "pairingState": "paired",
+        "tunnelState": "disconnected",
+        "transportType": "sameMachine",
+        "isMobileDeviceOnly": false
+      }
+    }
+  ],
+  "raw_private_file": "physical-devices-private.json",
+  "raw_sha256": "8908499456747931b11230fd86906d9c190b04286007826acff41c5926d3538f",
+  "scope": "One devicectl list devices invocation only; no device interaction, Simulator launch, model, install or signing action",
+  "next": "At E11 recheck availability and coordinate exclusive physical-device use. This snapshot contains only a simulated entry and cannot establish later physical-device availability.",
+  "current_tests_run": 0
+}

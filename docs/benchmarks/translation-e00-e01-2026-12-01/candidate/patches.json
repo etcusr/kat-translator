@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "reason": "Exact unified-diff text is stored in JSON strings so context-only blank lines retain their required space without creating trailing-whitespace additions in Git. Original generated .patch files remain in the local candidate directory.",
+  "patches": {
+    "build-only.patch": {
+      "text": "--- baseline/omlx/custom_kernels/qwen35_prefill/csrc/CMakeLists.txt\n+++ candidate/omlx/custom_kernels/qwen35_prefill/csrc/CMakeLists.txt\n@@ -48,7 +48,7 @@\n   PRIVATE \"-framework Accelerate\" \"-framework Foundation\"\n           \"-framework IOSurface\" \"-framework Metal\")\n \n-if(MLX_BUILD_METAL)\n+if(MLX_BUILD_METAL AND NOT OMLX_REUSE_FROZEN_METALLIBS)\n   set(OMLX_QWEN35_PREFILL_METAL_SOURCES\n       ${CMAKE_CURRENT_LIST_DIR}/qwen35_attention.metal\n       ${CMAKE_CURRENT_LIST_DIR}/qwen35_qmm.metal\n--- baseline/omlx/custom_kernels/decode_fast/csrc/CMakeLists.txt\n+++ candidate/omlx/custom_kernels/decode_fast/csrc/CMakeLists.txt\n@@ -24,7 +24,7 @@\n   ${CMAKE_CURRENT_LIST_DIR})\n target_link_libraries(omlx_decode_fast_kernel_ops PUBLIC mlx)\n \n-if(MLX_BUILD_METAL)\n+if(MLX_BUILD_METAL AND NOT OMLX_REUSE_FROZEN_METALLIBS)\n   set(SDPA_METAL ${CMAKE_CURRENT_LIST_DIR}/sdpa_decode.metal)\n   set(SDPA_AIR ${CMAKE_CURRENT_BINARY_DIR}/sdpa_decode.air)\n   set(SDPA_METALLIB\n",
+      "original_sha256": "53b5cde2ec5c1534a3f3a64ae923d85c72ade5309d905d559cfcac3fc8cf9afe",
+      "text_sha256": "53b5cde2ec5c1534a3f3a64ae923d85c72ade5309d905d559cfcac3fc8cf9afe",
+      "source": ".build/translation-experiments-2026-12-01/candidate/build-only.patch"
+    },
+    "compatibility.patch": {
+      "text": "--- baseline/qwen35_prefill.cpp\n+++ candidate/qwen35_prefill.cpp\n@@ -973,7 +973,7 @@\n \n std::tuple<int, int> set_command_buffer_caps(int ops, int mb) {\n   auto& d = metal::device(mlx::core::Device::gpu);\n-  auto previous = d.get_max_ops_mb_per_buffer();\n+  auto previous = d.get_default_max_ops_mb_per_buffer();\n   d.*field(OpsPerBuffer{}) = ops;\n   d.*field(MbPerBuffer{}) = mb;\n   return previous;\n",
+      "original_sha256": "2e16a01560c77911086704c40dba51c0e7d9569bd68ecdd5e7fbadae644c31b3",
+      "text_sha256": "2e16a01560c77911086704c40dba51c0e7d9569bd68ecdd5e7fbadae644c31b3",
+      "source": ".build/translation-experiments-2026-12-01/candidate/compatibility.patch"
+    }
+  }
+}

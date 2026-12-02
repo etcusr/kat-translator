@@ -1,0 +1,17 @@
+{
+  "file": ".build/translation-continuation-2026-12-01/e09-blind-review-root/semantic-review.json",
+  "sha256": "76d0b5a73321280ca8858ef54ca560f1bd9d9fa1e026897a9e168d2ca28e7221",
+  "cases": 76,
+  "ordinary_major_cases_by_blind_side": {
+    "bundle-1": {
+      "A": 11,
+      "B": 11
+    },
+    "bundle-2": {
+      "A": 11,
+      "B": 11
+    }
+  },
+  "mapping_opened": false,
+  "timings_opened": false
+}

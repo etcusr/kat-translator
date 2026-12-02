@@ -1,0 +1,236 @@
+{
+  "stage": "E04b-shipping-INT8",
+  "status": "completed",
+  "started": 1796180458.718675,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e04b-shipping-directions-smoke-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-receipts"
+      ],
+      "started": 1796180460.199836,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-series.log",
+      "pid": 94446,
+      "exit_code": 0,
+      "finished": 1796180472.0099132
+    },
+    {
+      "name": "e04b-shipping-directions-smoke-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-summary.json",
+        "--pair",
+        "e04b-shipping-directions-smoke-01-baseline:e04b-shipping-directions-smoke-02-candidate"
+      ],
+      "started": 1796180472.0104709,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-analysis.log",
+      "pid": 94461,
+      "exit_code": 0,
+      "finished": 1796180472.052428
+    },
+    {
+      "name": "e04b-shipping-directions-same-version-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-receipts"
+      ],
+      "started": 1796180472.05438,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-series.log",
+      "pid": 94462,
+      "exit_code": 0,
+      "finished": 1796180527.108695
+    },
+    {
+      "name": "e04b-shipping-directions-same-version-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-summary.json",
+        "--pair",
+        "e04b-shipping-directions-same-version-01-baseline:e04b-shipping-directions-same-version-02-candidate",
+        "--pair",
+        "e04b-shipping-directions-same-version-04-baseline:e04b-shipping-directions-same-version-03-candidate",
+        "--pair",
+        "e04b-shipping-directions-same-version-05-baseline:e04b-shipping-directions-same-version-06-candidate",
+        "--drift",
+        "e04b-shipping-directions-same-version-01-baseline:e04b-shipping-directions-same-version-07-baseline"
+      ],
+      "started": 1796180527.1093109,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-analysis.log",
+      "pid": 94525,
+      "exit_code": 0,
+      "finished": 1796180527.1866062
+    },
+    {
+      "name": "e04b-shipping-directions-selected-cpu-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-receipts"
+      ],
+      "started": 1796180527.1889012,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-series.log",
+      "pid": 94527,
+      "exit_code": 0,
+      "finished": 1796180582.602261
+    },
+    {
+      "name": "e04b-shipping-directions-selected-cpu-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-summary.json",
+        "--pair",
+        "e04b-shipping-directions-selected-cpu-01-baseline:e04b-shipping-directions-selected-cpu-02-candidate",
+        "--pair",
+        "e04b-shipping-directions-selected-cpu-04-baseline:e04b-shipping-directions-selected-cpu-03-candidate",
+        "--pair",
+        "e04b-shipping-directions-selected-cpu-05-baseline:e04b-shipping-directions-selected-cpu-06-candidate",
+        "--drift",
+        "e04b-shipping-directions-selected-cpu-01-baseline:e04b-shipping-directions-selected-cpu-07-baseline"
+      ],
+      "started": 1796180582.6029708,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-analysis.log",
+      "pid": 94600,
+      "exit_code": 0,
+      "finished": 1796180582.6824389
+    }
+  ],
+  "scenarios": {
+    "directions-smoke": {
+      "status": "completed",
+      "started": 1796180460.1989539,
+      "finished": 1796180472.0529091,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-smoke-02-candidate.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-shipping-directions-smoke-01-baseline",
+            "e04b-shipping-directions-smoke-02-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "directions-same-version": {
+      "status": "completed",
+      "started": 1796180472.053189,
+      "finished": 1796180527.187188,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-same-version-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-shipping-directions-same-version-01-baseline",
+            "e04b-shipping-directions-same-version-02-candidate"
+          ],
+          [
+            "e04b-shipping-directions-same-version-04-baseline",
+            "e04b-shipping-directions-same-version-03-candidate"
+          ],
+          [
+            "e04b-shipping-directions-same-version-05-baseline",
+            "e04b-shipping-directions-same-version-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "directions-selected-cpu-adjacent": {
+      "status": "completed",
+      "started": 1796180527.188004,
+      "finished": 1796180582.683146,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/e04b-shipping-directions-selected-cpu-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-shipping-directions-selected-cpu-01-baseline",
+            "e04b-shipping-directions-selected-cpu-02-candidate"
+          ],
+          [
+            "e04b-shipping-directions-selected-cpu-04-baseline",
+            "e04b-shipping-directions-selected-cpu-03-candidate"
+          ],
+          [
+            "e04b-shipping-directions-selected-cpu-05-baseline",
+            "e04b-shipping-directions-selected-cpu-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    }
+  },
+  "decision": "Review route-specific quality, drift, active MPS cancellation and app acceptance. No production promotion.",
+  "finished": 1796180582.803703
+}

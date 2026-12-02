@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "scope": "Known E05 actual batch8 with beam5 through Text/OCR ready API; not scalar3-derived",
+  "inputs": [
+    "Machine 42 must remain switched off until the inspection is complete.",
+    "Replace the blue cable, but keep the red connector.",
+    "If the pressure exceeds 3.2 bar, close valve B before opening valve A.",
+    "The final inspection is scheduled for Thursday, not Tuesday.",
+    "The ferry departs from pier 6 at 21:10.",
+    "The ticket includes a bicycle but does not include a car.",
+    "Passengers who arrive after boarding closes must contact Lea at the desk.",
+    "Do not cancel the return journey when changing the outward date."
+  ],
+  "outputs": [
+    "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.",
+    "Замените синий кабель, но сохраните красный разъем.",
+    "Если давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.",
+    "Окончательная проверка назначена на четверг, а не на вторник.",
+    "Паром отправляется с пирса 6 в 21:10.",
+    "Билет включает в себя велосипед, но не включает в себя автомобиль.",
+    "Пассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.",
+    "Не отменяйте обратный рейс при изменении даты выезда."
+  ],
+  "documentOutput": "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.\n\nЗамените синий кабель, но сохраните красный разъем.\n\nЕсли давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.\n\nОкончательная проверка назначена на четверг, а не на вторник.\n\nПаром отправляется с пирса 6 в 21:10.\n\nБилет включает в себя велосипед, но не включает в себя автомобиль.\n\nПассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.\n\nНе отменяйте обратный рейс при изменении даты выезда.",
+  "provenance": {
+    "acceptance.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/acceptance.json",
+      "bytes": 11603,
+      "sha256": "a5d0ccf3ee27f8929168da5c468a3c65078c7e02728a6b11fe9919e84a0dd66d"
+    },
+    "state.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/state.json",
+      "bytes": 1439,
+      "sha256": "d7d9d528ecb453c5b42acb04520210ce4eb453a396985ba0493464754f12251e"
+    },
+    "xcresult-summary.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/xcresult-summary.json",
+      "bytes": 988,
+      "sha256": "27a7da08c927b3642a27b4e45f6cad4e0054aeaeba96d9d9f6358b30d89d884e"
+    },
+    "app-outputs.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-app-tests-r1/app-outputs.json",
+      "bytes": 4332,
+      "sha256": "4af199ecff48aa87136c261667837cdb9bfa3e07960b25315dfc176ecd291277"
+    }
+  }
+}

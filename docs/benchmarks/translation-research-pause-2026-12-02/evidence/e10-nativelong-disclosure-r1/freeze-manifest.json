@@ -1,0 +1,20 @@
+{
+  "schema": "kat.research.freeze.v1",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-disclosure-r1/joined-review.json",
+      "bytes": 50665,
+      "sha256": "191c59859471e6be5f90829c6d276e835fb70f48678ba9e8922b6ae4bc09826e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-disclosure-r1/decision.json",
+      "bytes": 2443,
+      "sha256": "5d45f6bb8937f7f7b6110e57c5238f41d0fba017507feb1a1994255f4ab87aa0"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/disclose_nativelong_r1.py",
+      "bytes": 9500,
+      "sha256": "e296b52265394aa09bd488afff23e7ed4d7fde55b20d36c5fa50d54a7f510b1a"
+    }
+  ]
+}

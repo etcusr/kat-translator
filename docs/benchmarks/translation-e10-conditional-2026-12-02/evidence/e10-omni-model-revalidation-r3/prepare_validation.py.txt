@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Extract exact existing report/origin checks; change only the static-null guard."""
+import ast
+import difflib
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WORK = HERE.parent
+ORIGINAL = WORK / "e10-omni-model-runner-r2/run_model.py"
+ORIGINAL_SHA = "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e"
+EXPECTED_OLD = '''    need(generation_config.get("num_beams") == 1 and generation_config.get("num_return_sequences") == 1 and
+         generation_config.get("do_sample") is False, "Unexpected generation configuration")'''
+EXPECTED_NEW = '''    validate_report_generation(generation_config, report.get("cases"), SOURCE_DEFAULTS)'''
+FUNCTIONS = ("need", "finite_number", "contract", "verify_report", "verify_origins")
+HEADER = '''"""Pure stdlib extraction of exact r2 report/origin checks; no model runner."""
+import math
+import pathlib
+from generation_defaults import validate_report_generation
+
+# The sidecar assigns these from exact source constants and pinned small files.
+O = None
+SOURCE_DEFAULTS = {}
+'''
+
+def main():
+    raw = ORIGINAL.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == ORIGINAL_SHA
+    source = raw.decode("utf-8")
+    tree = ast.parse(source)
+    parts = {node.name: ast.get_source_segment(source, node) for node in tree.body
+             if isinstance(node, ast.FunctionDef) and node.name in FUNCTIONS}
+    assert set(parts) == set(FUNCTIONS)
+    original = "\n\n\n".join(parts[name] for name in FUNCTIONS) + "\n"
+    assert original.count(EXPECTED_OLD) == 1
+    patched = original.replace(EXPECTED_OLD, EXPECTED_NEW)
+    for name in ("checks-original.py", "checks_guard_only.py", "guard-only.diff", "extraction.json"):
+        assert not (HERE / name).exists(), "Preserve existing extraction: " + name
+    (HERE / "checks-original.py").write_text(original)
+    (HERE / "checks_guard_only.py").write_text(HEADER + patched)
+    diff = "".join(difflib.unified_diff(
+        original.splitlines(True), patched.splitlines(True),
+        fromfile="r2:verify_report+unchanged_functions", tofile="r3:one_guard_replacement"))
+    (HERE / "guard-only.diff").write_text(diff)
+    result = {
+        "original": str(ORIGINAL), "original_sha256": ORIGINAL_SHA,
+        "functions": list(FUNCTIONS), "unchanged_functions": [n for n in FUNCTIONS if n != "verify_report"],
+        "change": "Exactly one three-field static configuration need() replaced by source-bound per-call inference",
+        "all_other_report_and_origin_checks_text_identical": True,
+        "new_header": HEADER,
+        "original_extracted_sha256": hashlib.sha256(original.encode()).hexdigest(),
+        "patched_module_sha256": hashlib.sha256((HEADER + patched).encode()).hexdigest(),
+        "diff_sha256": hashlib.sha256(diff.encode()).hexdigest(),
+    }
+    (HERE / "extraction.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+if __name__ == "__main__":
+    main()

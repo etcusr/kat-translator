@@ -1,0 +1,164 @@
+{
+  "artifacts": [
+    {
+      "path": "model-store/downloads/opus-big/en-zle/LICENSE-CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657
+    },
+    {
+      "path": "model-store/downloads/opus-big/en-zle/config.json",
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "bytes": 233
+    },
+    {
+      "path": "model-store/downloads/opus-big/en-zle/model.bin",
+      "sha256": "fbd24e6fdfa27fb69d4bbce7968eccef693b7a6249ec09733269e96cf2d1a319",
+      "bytes": 242630403
+    },
+    {
+      "path": "model-store/downloads/opus-big/en-zle/shared_vocabulary.json",
+      "sha256": "558fb7414f75540fc3e9f272dac90cb85272083014978e5a8f81c7e35ae2a49b",
+      "bytes": 2152164
+    },
+    {
+      "path": "model-store/downloads/opus-big/en-zle/source.spm",
+      "sha256": "3612abfe04bf08344ba91115f0e15e228a7a15a621ea856bfd548097dbaeb43c",
+      "bytes": 802747
+    },
+    {
+      "path": "model-store/downloads/opus-big/en-zle/target.spm",
+      "sha256": "22940e744b3a9fd166a04880938fb61f7dfa8ba4b5d2d3f6371a6c4ba8f3b019",
+      "bytes": 1017004
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/LICENSE-CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/config.json",
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "bytes": 233
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/model.bin",
+      "sha256": "860d99f70a826652be43f1f79bcb6dd81e936f8cd5b27c67767b326daa1e21a7",
+      "bytes": 242053603
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/shared_vocabulary.json",
+      "sha256": "ee12302f160cdc16bbdf0c5ebf339d1413ca4e9285d27ee7425cbc1e99a4d86f",
+      "bytes": 2137483
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/source.spm",
+      "sha256": "a982dbb9362861151e36b0db1595b324cd1ce09acf46ce1f4d6d624e11c5807f",
+      "bytes": 1016851
+    },
+    {
+      "path": "model-store/downloads/opus-big/zle-en/target.spm",
+      "sha256": "e69faed7f1e60eec38c64cceba35cc4fb05ec6478082f4c8a14b141fd6596e9e",
+      "bytes": 802387
+    },
+    {
+      "path": "model-store/research/opus-pairs/zle-de/config.json",
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af",
+      "bytes": 223
+    },
+    {
+      "path": "model-store/research/opus-pairs/zle-de/model.bin",
+      "sha256": "e9468448e61f8ceb2ab819dc0c0cc2a235febc22d5fb3804e3d86c16b6873227",
+      "bytes": 242207073
+    },
+    {
+      "path": "model-store/research/opus-pairs/zle-de/shared_vocabulary.json",
+      "sha256": "6af5d5d9ced5fdc4bf84b40c36f19e9e25e251155268be3641e77a14bc15c3f6",
+      "bytes": 2087259
+    },
+    {
+      "path": "model-store/research/opus-pairs/zle-de/source.spm",
+      "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f",
+      "bytes": 1008968
+    },
+    {
+      "path": "model-store/research/opus-pairs/zle-de/target.spm",
+      "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda",
+      "bytes": 823197
+    },
+    {
+      "path": "model-store/research/opus-pairs/de-zle/config.json",
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "bytes": 233
+    },
+    {
+      "path": "model-store/research/opus-pairs/de-zle/model.bin",
+      "sha256": "2534ced3ddba7feeb35745f4039a4133ac660ffcfd615e45a442471097803cf0",
+      "bytes": 242171023
+    },
+    {
+      "path": "model-store/research/opus-pairs/de-zle/shared_vocabulary.json",
+      "sha256": "5b8652a61db35b73b254f0390930e7174ed1bfa047acc5b2df082ff97c03c911",
+      "bytes": 2148905
+    },
+    {
+      "path": "model-store/research/opus-pairs/de-zle/source.spm",
+      "sha256": "dde526685600b958138d2b3863bf9b8be10774bf8a99573aede7db619c9b5eb0",
+      "bytes": 822915
+    },
+    {
+      "path": "model-store/research/opus-pairs/de-zle/target.spm",
+      "sha256": "3341e4c42304e509ef8068c1b0726be116a8ad90b513c62638db210bf47b4fb6",
+      "bytes": 1009491
+    },
+    {
+      "path": "model-store/research/opus-pairs/en-es/config.json",
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "bytes": 233
+    },
+    {
+      "path": "model-store/research/opus-pairs/en-es/model.bin",
+      "sha256": "9332e2dd98f10fba1c3cf762d366c76f5f514122e630b074f2e7b9b1cc2072ea",
+      "bytes": 235883903
+    },
+    {
+      "path": "model-store/research/opus-pairs/en-es/shared_vocabulary.json",
+      "sha256": "c7a6f1e3f43c2bff87035785f00792c3daeb079272263e4f5715b720c3269065",
+      "bytes": 1058959
+    },
+    {
+      "path": "model-store/research/opus-pairs/en-es/source.spm",
+      "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009",
+      "bytes": 804235
+    },
+    {
+      "path": "model-store/research/opus-pairs/en-es/target.spm",
+      "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da",
+      "bytes": 824118
+    },
+    {
+      "path": "model-store/research/opus-pairs/cat_oci_spa-en/config.json",
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+      "bytes": 233
+    },
+    {
+      "path": "model-store/research/opus-pairs/cat_oci_spa-en/model.bin",
+      "sha256": "01db09bd751bf4f835180f8ff811997d431eedce25c8c5b7921bbc3f90b53f88",
+      "bytes": 235576963
+    },
+    {
+      "path": "model-store/research/opus-pairs/cat_oci_spa-en/shared_vocabulary.json",
+      "sha256": "9079b872ce91bd50f78b7eca04e6fe72ff295a7ef2c726d177b43b23aeb6d126",
+      "bytes": 1048434
+    },
+    {
+      "path": "model-store/research/opus-pairs/cat_oci_spa-en/source.spm",
+      "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134",
+      "bytes": 820182
+    },
+    {
+      "path": "model-store/research/opus-pairs/cat_oci_spa-en/target.spm",
+      "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e",
+      "bytes": 802657
+    }
+  ]
+}

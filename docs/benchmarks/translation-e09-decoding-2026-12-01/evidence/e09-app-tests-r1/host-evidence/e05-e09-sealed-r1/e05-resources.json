@@ -1,0 +1,21 @@
+{
+  "allowed_host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3",
+  "bundle_id": "app.kattranslator.mlxacceptance.e0120261202.r3",
+  "files": {
+    "Frameworks/OpusRuntime.framework/OpusRuntime": "2bb1a9747b3ae596a70dfd4a3d56c419cd9886c0db26150f7a15bc66c32c98ae",
+    "Resources/IndexPython/index_glossary.py": "d22e94b7a60a911f4400f303a134a0c79727c191eb31747beb1616f586e7df09",
+    "Resources/IndexPython/index_mlx.py": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+    "Resources/IndexPython/mlx-0.32.5.dist-info/METADATA": "70794d35dc31dfd052f50c94b3f940c7bc152bab9fc193c9edd5a070aa7e9db8",
+    "Resources/IndexPython/mlx/lib/mlx.metallib": "2623f038a7d41fac6e5554328d8a10f783727b9738bad254b698cc9854ab9630",
+    "Resources/IndexPython/mlx_metal-0.32.5.dist-info/METADATA": "f4de898ff1b089c3eaa42ec803d45eb9d2a3a6efa9b1225947d792413c92bb75",
+    "Resources/IndexPython/omlx/custom_kernels/decode_fast/omlx_decode_fast_kernels.metallib": "6c37df9e981ca05947174827826d11703328e40d6839dc852282fc2ec0290d10",
+    "Resources/IndexPython/omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels.metallib": "c5e97bc56b7612c10cc514fde171f3eb470daa80e9cd43b352e85d2a66e4cbaf",
+    "Resources/IndexPython/omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels_nax.metallib": "6eed0df6f0558c11c7b0125700143adfac6761d5c283065a54be460db6133f12",
+    "Resources/OpusPython/opus_gpu.py": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+  },
+  "native_input_sha256": "0006f37353fe34225cc2e0142f639624c19834be053123cdb5abc7f5e5f34233",
+  "native_section_equivalence": true,
+  "prepared_receipt_sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd",
+  "schema": 1,
+  "signed_entitlements_sha256": "49da580df01781202197b2a3315aa84ca823dd80f5a800c5fd2265b28acb8acf"
+}

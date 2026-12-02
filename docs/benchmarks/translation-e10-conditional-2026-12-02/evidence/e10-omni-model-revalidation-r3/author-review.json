@@ -1,0 +1,29 @@
+{
+  "schema": "kat.omni.sidecar-author-source-review.v1",
+  "created_utc": "2026-12-02T15:22:08.810448+00:00",
+  "independent": false,
+  "review_scope": "narrow source default interpretation and exact saved-r2 validator preservation",
+  "checks": {
+    "all_five_input_source_sha_match": true,
+    "record_two_generation_files_match": true,
+    "official_call_no_beam_return_generation_config_kwargs": true,
+    "kwargs_priority_last_including_explicit_null": true,
+    "effective_greedy_inferred_not_directly_captured": true,
+    "all_non_guard_report_origin_ast_identical": true,
+    "exact_r2_only_no_model_import_or_execution": true,
+    "original_outer_failure_still_reproduced": true,
+    "negative_report_boundaries": 23,
+    "unittests": 18,
+    "semantic_negative_preserved": true,
+    "source_sha_gap_not_retroactively_hidden": true
+  },
+  "status": "ready_for_independent_review",
+  "limitations": [
+    "Technical completion and greedy inference are not semantic quality acceptance.",
+    "Only two unique synthetic audio inputs and eight original calls, not eight independent examples.",
+    "No new model load, inference, prompt tuning, microphone, audible playback, timing series or app test.",
+    "MPS BF16 profile only; no conclusion about CUDA or all Omni configurations.",
+    "New source hashes/RECORD verification and old actual module paths support inference; old preflight did not hash the two generation files individually."
+  ],
+  "prior_test_harness_failure": "tests-attempt-r1.json, test_validation.initial.py and stderr retained; rename only"
+}

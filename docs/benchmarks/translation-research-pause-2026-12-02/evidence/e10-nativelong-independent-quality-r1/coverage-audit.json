@@ -1,0 +1,489 @@
+{
+  "schema": "kat.translation.nativelong.masked-coverage-audit.v1",
+  "status": "PASS",
+  "scope": "Stdlib recheck of exact public bytes, full review coverage and quote containment. Not another semantic reviewer, no private mapping/frequencies, no runtime or model calls.",
+  "review": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-r1/review.json",
+    "bytes": 305344,
+    "sha256": "7d4e306a70ec5423e1253ec803f9d70002ba4f5d9e948006f690761163682103"
+  },
+  "counts": {
+    "source_documents": 7,
+    "source_blocks": 57,
+    "unique_full_answers": 14,
+    "preregistered_criteria": 52,
+    "criterion_assessments": 104,
+    "block_presence_assessments": 114,
+    "publicly_declared_preserved_occurrences": 28,
+    "runtime_inference_calls_performed": 0
+  },
+  "overall": {
+    "unique_answers": 14,
+    "answer_scores": {
+      "major": 5,
+      "pass": 6,
+      "minor": 2,
+      "uncertain": 1
+    },
+    "criterion_assessments": 104,
+    "criterion_scores": {
+      "pass": 88,
+      "major": 7,
+      "minor": 6,
+      "uncertain": 3
+    },
+    "distinct_within_answer_findings": 17,
+    "finding_severity": {
+      "major": 7,
+      "minor": 7,
+      "uncertain": 3
+    },
+    "confirmed_findings": 14
+  },
+  "by_cohort": {
+    "known3": {
+      "unique_answers": 6,
+      "answer_scores": {
+        "major": 3,
+        "pass": 2,
+        "minor": 1
+      },
+      "criterion_assessments": 32,
+      "criterion_scores": {
+        "pass": 28,
+        "major": 3,
+        "minor": 1
+      },
+      "distinct_within_answer_findings": 4,
+      "finding_severity": {
+        "major": 3,
+        "minor": 1
+      },
+      "confirmed_findings": 4
+    },
+    "fresh4": {
+      "unique_answers": 8,
+      "answer_scores": {
+        "minor": 1,
+        "pass": 4,
+        "uncertain": 1,
+        "major": 2
+      },
+      "criterion_assessments": 72,
+      "criterion_scores": {
+        "minor": 5,
+        "pass": 60,
+        "uncertain": 3,
+        "major": 4
+      },
+      "distinct_within_answer_findings": 13,
+      "finding_severity": {
+        "minor": 6,
+        "uncertain": 3,
+        "major": 4
+      },
+      "confirmed_findings": 10
+    }
+  },
+  "by_direction": {
+    "ru->en": {
+      "unique_answers": 10,
+      "answer_scores": {
+        "major": 3,
+        "pass": 4,
+        "minor": 2,
+        "uncertain": 1
+      },
+      "criterion_assessments": 64,
+      "criterion_scores": {
+        "pass": 57,
+        "major": 3,
+        "minor": 2,
+        "uncertain": 2
+      },
+      "distinct_within_answer_findings": 7,
+      "finding_severity": {
+        "major": 3,
+        "minor": 2,
+        "uncertain": 2
+      },
+      "confirmed_findings": 5
+    },
+    "en->ru": {
+      "unique_answers": 4,
+      "answer_scores": {
+        "pass": 2,
+        "major": 2
+      },
+      "criterion_assessments": 40,
+      "criterion_scores": {
+        "pass": 31,
+        "uncertain": 1,
+        "major": 4,
+        "minor": 4
+      },
+      "distinct_within_answer_findings": 10,
+      "finding_severity": {
+        "uncertain": 1,
+        "major": 4,
+        "minor": 5
+      },
+      "confirmed_findings": 9
+    }
+  },
+  "case_summary": [
+    {
+      "id": "K01",
+      "cohort": "known3",
+      "direction": "ru->en",
+      "source_blocks": 8,
+      "criteria_per_answer": 6,
+      "answers": [
+        {
+          "label": "A",
+          "score": "major",
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc",
+          "criteria": {
+            "pass": 5,
+            "major": 1
+          },
+          "findings": {
+            "major": 1
+          }
+        },
+        {
+          "label": "B",
+          "score": "major",
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65",
+          "criteria": {
+            "pass": 5,
+            "major": 1
+          },
+          "findings": {
+            "major": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "cohort": "known3",
+      "direction": "ru->en",
+      "source_blocks": 5,
+      "criteria_per_answer": 5,
+      "answers": [
+        {
+          "label": "A",
+          "score": "pass",
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17",
+          "criteria": {
+            "pass": 5
+          },
+          "findings": {}
+        },
+        {
+          "label": "B",
+          "score": "minor",
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143",
+          "criteria": {
+            "pass": 4,
+            "minor": 1
+          },
+          "findings": {
+            "minor": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "cohort": "known3",
+      "direction": "ru->en",
+      "source_blocks": 5,
+      "criteria_per_answer": 5,
+      "answers": [
+        {
+          "label": "A",
+          "score": "major",
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116",
+          "criteria": {
+            "major": 1,
+            "pass": 4
+          },
+          "findings": {
+            "major": 1
+          }
+        },
+        {
+          "label": "B",
+          "score": "pass",
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1",
+          "criteria": {
+            "pass": 5
+          },
+          "findings": {}
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "cohort": "fresh4",
+      "direction": "ru->en",
+      "source_blocks": 7,
+      "criteria_per_answer": 6,
+      "answers": [
+        {
+          "label": "A",
+          "score": "minor",
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad",
+          "criteria": {
+            "minor": 1,
+            "pass": 4,
+            "uncertain": 1
+          },
+          "findings": {
+            "minor": 1,
+            "uncertain": 1
+          }
+        },
+        {
+          "label": "B",
+          "score": "pass",
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a",
+          "criteria": {
+            "pass": 6
+          },
+          "findings": {}
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "cohort": "fresh4",
+      "direction": "en->ru",
+      "source_blocks": 7,
+      "criteria_per_answer": 7,
+      "answers": [
+        {
+          "label": "A",
+          "score": "pass",
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109",
+          "criteria": {
+            "pass": 7
+          },
+          "findings": {}
+        },
+        {
+          "label": "B",
+          "score": "pass",
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa",
+          "criteria": {
+            "pass": 7
+          },
+          "findings": {}
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "cohort": "fresh4",
+      "direction": "ru->en",
+      "source_blocks": 11,
+      "criteria_per_answer": 10,
+      "answers": [
+        {
+          "label": "A",
+          "score": "uncertain",
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9",
+          "criteria": {
+            "uncertain": 1,
+            "pass": 9
+          },
+          "findings": {
+            "uncertain": 1
+          }
+        },
+        {
+          "label": "B",
+          "score": "pass",
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5",
+          "criteria": {
+            "pass": 10
+          },
+          "findings": {}
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "cohort": "fresh4",
+      "direction": "en->ru",
+      "source_blocks": 14,
+      "criteria_per_answer": 13,
+      "answers": [
+        {
+          "label": "A",
+          "score": "major",
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c",
+          "criteria": {
+            "pass": 11,
+            "uncertain": 1,
+            "major": 1
+          },
+          "findings": {
+            "uncertain": 1,
+            "major": 1
+          }
+        },
+        {
+          "label": "B",
+          "score": "major",
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba",
+          "criteria": {
+            "minor": 4,
+            "pass": 6,
+            "major": 3
+          },
+          "findings": {
+            "minor": 5,
+            "major": 3
+          }
+        }
+      ]
+    }
+  ],
+  "quotes_verified": {
+    "source": 23,
+    "output": 23
+  },
+  "prereg_source_blocks_serialization_matches": {
+    "K01": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "K02": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "K03": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "F01": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "F02": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "F03": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ],
+    "F04": [
+      {
+        "ensure_ascii": false,
+        "compact_separators": true,
+        "trailing_newline": false
+      },
+      {
+        "ensure_ascii": true,
+        "compact_separators": true,
+        "trailing_newline": false
+      }
+    ]
+  },
+  "criterion_definitions_unchanged": true,
+  "source_and_output_full_strings_and_sha_unchanged": true,
+  "all_nonpass_criteria_have_exact_quote_evidence": true,
+  "no_private_or_model_data_read": true,
+  "interpretation_limits": [
+    "104 criterion judgements are not 104 independent errors or inference requests.",
+    "14 opaque answers derive from seven sources; labels are local, not global model assignments.",
+    "28 occurrence coverage is asserted by public packet metadata; private origin frequencies were not inspected.",
+    "Quote containment and block flags check evidence integrity, not the truth of semantic ratings.",
+    "Uncertain findings are not confirmed errors. Grammar/style observations are not automatically semantic defects."
+  ],
+  "read_inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-r1/review.json",
+      "bytes": 305344,
+      "sha256": "7d4e306a70ec5423e1253ec803f9d70002ba4f5d9e948006f690761163682103"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/known3.json",
+      "bytes": 31569,
+      "sha256": "8047c21a30b2222c8ba8302ea27c985eb3505b012373554372963d71f86a3ebd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/fresh4.json",
+      "bytes": 84185,
+      "sha256": "8845662813437b94e608a2dd1b46261978d38d0e53a9b5130cc994cc627a3e03"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/coverage.json",
+      "bytes": 579,
+      "sha256": "1a5a5187e6d873a67f223e2ddf85860b012513b9a52b34abe9a9b901f21ba2e6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/packet-manifest.json",
+      "bytes": 676,
+      "sha256": "579c99d93bc22c9d56d0f7855d06471847399e4deb8caa396303010711e65e83"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-prep-r1/protocol.json",
+      "bytes": 46377,
+      "sha256": "79043ae65b400ae4703845133a874bce7d56e538216b0c1a53274eff461f179b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-prep-r1/freeze-manifest.json",
+      "bytes": 953,
+      "sha256": "1b65838052c74c7a6c5251bcc33a5d486eee84d586731e3b680e2ae765dfd8a9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/known3.json",
+      "bytes": 31569,
+      "sha256": "8047c21a30b2222c8ba8302ea27c985eb3505b012373554372963d71f86a3ebd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/fresh4.json",
+      "bytes": 84185,
+      "sha256": "8845662813437b94e608a2dd1b46261978d38d0e53a9b5130cc994cc627a3e03"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/coverage.json",
+      "bytes": 579,
+      "sha256": "1a5a5187e6d873a67f223e2ddf85860b012513b9a52b34abe9a9b901f21ba2e6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/packet-manifest.json",
+      "bytes": 676,
+      "sha256": "579c99d93bc22c9d56d0f7855d06471847399e4deb8caa396303010711e65e83"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-independent-quality-prep-r1/protocol.json",
+      "bytes": 46377,
+      "sha256": "79043ae65b400ae4703845133a874bce7d56e538216b0c1a53274eff461f179b"
+    }
+  ],
+  "blockers": []
+}

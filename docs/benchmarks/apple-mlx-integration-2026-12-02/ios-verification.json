@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "platform": "iOS 27.2 Simulator on Apple M1 Max",
+  "device_type": "iPhone 18 Pro",
+  "build": "Release arm64",
+  "build_exit_code": 0,
+  "signing": "local simulator ad-hoc, verified --deep --strict",
+  "app_bundle_id": "app.kattranslator",
+  "marketing_version": "1.2.0",
+  "build_number": "75",
+  "architectures": "arm64",
+  "initial_frame_observation": "At 8 seconds the first launch showed Checking models; this is not a startup timing measurement.",
+  "settled_frame_observation": "A separate relaunch after 40 seconds showed the normal Voice screen, Russian to English, expected empty-model download hints and the translation-model download button. No inference or interaction test.",
+  "model_inference": false,
+  "mlx_runtime_in_ios": false,
+  "personal_app_install": false,
+  "owned_simulator_shutdown_verified": true,
+  "owned_simulator_deleted": true,
+  "deletion_exit_code": 0,
+  "images": {
+    "ios-simulator-launch.png": {
+      "bytes": 131551,
+      "sha256": "76f5f6dfce9614590320319df9253d1f1bc96fdfc0ec5f1a82e7460e522d30c9"
+    },
+    "ios-simulator-settled.png": {
+      "bytes": 193601,
+      "sha256": "cf5c2d9e342d3e686d1cf809e1c69eb09a12418c26ea5bd2a2a797e1f9f7004b"
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "stage": "E04b",
+  "status": "completed",
+  "started": 1796178967.459069,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "convert-big",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_convert_fp16.py",
+        "--output-root",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/fp16-big"
+      ],
+      "started": 1796178969.744849,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/convert-big.log",
+      "pid": 92667,
+      "exit_code": 0,
+      "finished": 1796178984.994415
+    },
+    {
+      "name": "e04b-big-smoke-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-receipts"
+      ],
+      "started": 1796178985.8898711,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-series.log",
+      "pid": 92685,
+      "exit_code": 0,
+      "finished": 1796179007.209103
+    },
+    {
+      "name": "e04b-big-smoke-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-summary.json",
+        "--pair",
+        "e04b-big-smoke-01-baseline:e04b-big-smoke-02-candidate"
+      ],
+      "started": 1796179007.209697,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-analysis.log",
+      "pid": 92714,
+      "exit_code": 0,
+      "finished": 1796179007.251586
+    },
+    {
+      "name": "e04b-big-fp16-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-receipts"
+      ],
+      "started": 1796179007.253715,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-series.log",
+      "pid": 92715,
+      "exit_code": 0,
+      "finished": 1796179493.6529799
+    },
+    {
+      "name": "e04b-big-fp16-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-summary.json",
+        "--pair",
+        "e04b-big-fp16-01-baseline:e04b-big-fp16-02-candidate",
+        "--pair",
+        "e04b-big-fp16-04-baseline:e04b-big-fp16-03-candidate",
+        "--pair",
+        "e04b-big-fp16-05-baseline:e04b-big-fp16-06-candidate",
+        "--drift",
+        "e04b-big-fp16-01-baseline:e04b-big-fp16-07-baseline"
+      ],
+      "started": 1796179493.653621,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-analysis.log",
+      "pid": 93271,
+      "exit_code": 0,
+      "finished": 1796179493.7325199
+    },
+    {
+      "name": "e04b-big-pytorch-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-receipts"
+      ],
+      "started": 1796179493.735015,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-series.log",
+      "pid": 93272,
+      "exit_code": 0,
+      "finished": 1796179707.4915578
+    },
+    {
+      "name": "e04b-big-pytorch-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-summary.json",
+        "--pair",
+        "e04b-big-pytorch-01-baseline:e04b-big-pytorch-02-candidate",
+        "--pair",
+        "e04b-big-pytorch-04-baseline:e04b-big-pytorch-03-candidate",
+        "--pair",
+        "e04b-big-pytorch-05-baseline:e04b-big-pytorch-06-candidate",
+        "--drift",
+        "e04b-big-pytorch-01-baseline:e04b-big-pytorch-07-baseline"
+      ],
+      "started": 1796179707.492182,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-analysis.log",
+      "pid": 93516,
+      "exit_code": 0,
+      "finished": 1796179707.570991
+    },
+    {
+      "name": "e04b-big-int8-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-receipts"
+      ],
+      "started": 1796179707.5734642,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-series.log",
+      "pid": 93517,
+      "exit_code": 0,
+      "finished": 1796179917.169576
+    },
+    {
+      "name": "e04b-big-int8-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-summary.json",
+        "--pair",
+        "e04b-big-int8-01-baseline:e04b-big-int8-02-candidate",
+        "--pair",
+        "e04b-big-int8-04-baseline:e04b-big-int8-03-candidate",
+        "--pair",
+        "e04b-big-int8-05-baseline:e04b-big-int8-06-candidate",
+        "--drift",
+        "e04b-big-int8-01-baseline:e04b-big-int8-07-baseline"
+      ],
+      "started": 1796179917.170388,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-analysis.log",
+      "pid": 93752,
+      "exit_code": 0,
+      "finished": 1796179917.262511
+    },
+    {
+      "name": "e04b-direction-existing-mps-smoke-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-receipts"
+      ],
+      "started": 1796179917.2656698,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-series.log",
+      "pid": 93753,
+      "exit_code": 0,
+      "finished": 1796179925.071373
+    },
+    {
+      "name": "e04b-direction-existing-mps-smoke-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-summary.json"
+      ],
+      "started": 1796179925.072105,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-analysis.log",
+      "pid": 93764,
+      "exit_code": 0,
+      "finished": 1796179925.115703
+    },
+    {
+      "name": "download-convert-directions",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_directions_fp16.py",
+        "--output-root",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/direction-originals"
+      ],
+      "started": 1796179925.1175208,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/download-convert-directions.log",
+      "pid": 93765,
+      "exit_code": 0,
+      "finished": 1796180155.951305
+    },
+    {
+      "name": "e04b-directions-fp16-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-receipts"
+      ],
+      "started": 1796180157.726372,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-series.log",
+      "pid": 94060,
+      "exit_code": 0,
+      "finished": 1796180257.174887
+    },
+    {
+      "name": "e04b-directions-fp16-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-summary.json",
+        "--pair",
+        "e04b-directions-fp16-01-baseline:e04b-directions-fp16-02-candidate",
+        "--pair",
+        "e04b-directions-fp16-04-baseline:e04b-directions-fp16-03-candidate",
+        "--pair",
+        "e04b-directions-fp16-05-baseline:e04b-directions-fp16-06-candidate",
+        "--drift",
+        "e04b-directions-fp16-01-baseline:e04b-directions-fp16-07-baseline"
+      ],
+      "started": 1796180257.1758,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-analysis.log",
+      "pid": 94183,
+      "exit_code": 0,
+      "finished": 1796180257.2261372
+    },
+    {
+      "name": "e04b-directions-int8-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-receipts"
+      ],
+      "started": 1796180257.228655,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-series.log",
+      "pid": 94184,
+      "exit_code": 0,
+      "finished": 1796180297.951756
+    },
+    {
+      "name": "e04b-directions-int8-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-summary.json",
+        "--pair",
+        "e04b-directions-int8-01-baseline:e04b-directions-int8-02-candidate",
+        "--pair",
+        "e04b-directions-int8-04-baseline:e04b-directions-int8-03-candidate",
+        "--pair",
+        "e04b-directions-int8-05-baseline:e04b-directions-int8-06-candidate",
+        "--drift",
+        "e04b-directions-int8-01-baseline:e04b-directions-int8-07-baseline"
+      ],
+      "started": 1796180297.9526231,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-analysis.log",
+      "pid": 94242,
+      "exit_code": 0,
+      "finished": 1796180298.0027032
+    }
+  ],
+  "scenarios": {
+    "prepare-big-fp16": {
+      "status": "completed",
+      "started": 1796178969.744589,
+      "finished": 1796178985.888223,
+      "result": {
+        "model_root": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/fp16-big",
+        "manifest": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/fp16-big/model-manifest.json",
+          "bytes": 2896,
+          "sha256": "5cea4c0d990c58802d89041771b757f95a8d0ee3c55a7706fedfce5d43ee45f1"
+        }
+      }
+    },
+    "big-smoke": {
+      "status": "completed",
+      "started": 1796178985.889069,
+      "finished": 1796179007.252125,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-smoke-02-candidate.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-big-smoke-01-baseline",
+            "e04b-big-smoke-02-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "big-fp16-cpu-mps": {
+      "status": "completed",
+      "started": 1796179007.2524421,
+      "finished": 1796179493.733137,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-fp16-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-big-fp16-01-baseline",
+            "e04b-big-fp16-02-candidate"
+          ],
+          [
+            "e04b-big-fp16-04-baseline",
+            "e04b-big-fp16-03-candidate"
+          ],
+          [
+            "e04b-big-fp16-05-baseline",
+            "e04b-big-fp16-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "big-pytorch-adjacent": {
+      "status": "completed",
+      "started": 1796179493.7339299,
+      "finished": 1796179707.571703,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-pytorch-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-big-pytorch-01-baseline",
+            "e04b-big-pytorch-02-candidate"
+          ],
+          [
+            "e04b-big-pytorch-04-baseline",
+            "e04b-big-pytorch-03-candidate"
+          ],
+          [
+            "e04b-big-pytorch-05-baseline",
+            "e04b-big-pytorch-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "big-int8-adjacent": {
+      "status": "completed",
+      "started": 1796179707.572358,
+      "finished": 1796179917.263249,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-big-int8-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-big-int8-01-baseline",
+            "e04b-big-int8-02-candidate"
+          ],
+          [
+            "e04b-big-int8-04-baseline",
+            "e04b-big-int8-03-candidate"
+          ],
+          [
+            "e04b-big-int8-05-baseline",
+            "e04b-big-int8-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "directional-existing-weight-mps-smoke": {
+      "status": "completed",
+      "started": 1796179917.264389,
+      "finished": 1796179925.116422,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-direction-existing-mps-smoke-01-baseline.jsonl"
+        ]
+      }
+    },
+    "prepare-directional-fp16": {
+      "status": "completed",
+      "started": 1796179925.117017,
+      "finished": 1796180157.724355,
+      "result": {
+        "model_root": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/direction-originals/ct2-fp16",
+        "manifest": {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/direction-originals/ct2-fp16/model-manifest.json",
+          "bytes": 6081,
+          "sha256": "c62106df10f61e24326e506313630491e84d87c3312638fdfc7109a32f4eb2bd"
+        }
+      }
+    },
+    "directions-fp16-cpu-mps": {
+      "status": "completed",
+      "started": 1796180157.7253602,
+      "finished": 1796180257.2269251,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-fp16-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-directions-fp16-01-baseline",
+            "e04b-directions-fp16-02-candidate"
+          ],
+          [
+            "e04b-directions-fp16-04-baseline",
+            "e04b-directions-fp16-03-candidate"
+          ],
+          [
+            "e04b-directions-fp16-05-baseline",
+            "e04b-directions-fp16-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    },
+    "directions-int8-adjacent": {
+      "status": "completed",
+      "started": 1796180257.227644,
+      "finished": 1796180298.00353,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e04b-mps/e04b-directions-int8-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e04b-directions-int8-01-baseline",
+            "e04b-directions-int8-02-candidate"
+          ],
+          [
+            "e04b-directions-int8-04-baseline",
+            "e04b-directions-int8-03-candidate"
+          ],
+          [
+            "e04b-directions-int8-05-baseline",
+            "e04b-directions-int8-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review."
+      }
+    }
+  },
+  "finished": 1796180298.004104
+}

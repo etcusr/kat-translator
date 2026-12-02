@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "state": "prepared_not_compiled",
+  "root": "<REPO>",
+  "host_class": "Apple M1 Max",
+  "llama_commit": "d81235049384534c167caea52b85a694f6103d14",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+  "library": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/libTranslationRuntime-hy-sampler.dylib",
+  "compile_argv": [
+    "xcrun",
+    "clang++",
+    "-target",
+    "arm64-apple-macos15.0",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "-std=c++17",
+    "-O2",
+    "-dynamiclib",
+    "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/TranslationRuntime.cpp",
+    "-I<REPO>/Dependencies/vendor/llama.cpp/include",
+    "-I<REPO>/Dependencies/vendor/llama.cpp/ggml/include",
+    "-Wl,-all_load",
+    "<REPO>/Dependencies/build/macos/llama/src/libllama.a",
+    "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml.a",
+    "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+    "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+    "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+    "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+    "<REPO>/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+    "-framework",
+    "Foundation",
+    "-framework",
+    "Metal",
+    "-framework",
+    "MetalKit",
+    "-framework",
+    "Accelerate",
+    "-Wl,-exported_symbols_list,<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/exports.txt",
+    "-install_name",
+    "@rpath/libTranslationRuntime-hy-sampler.dylib",
+    "-o",
+    "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/libTranslationRuntime-hy-sampler.dylib"
+  ],
+  "inputs": [
+    {
+      "path": "<REPO>/shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+      "bytes": 11838
+    },
+    {
+      "path": "<REPO>/shared/native/TranslationRuntime/TranslationRuntime.h",
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+      "bytes": 1368
+    },
+    {
+      "path": "<REPO>/shared/native/TranslationRuntime/exports.txt",
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+      "bytes": 118
+    },
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/include/llama.h",
+      "sha256": "c9a5f025ad7dbf07eda6660c8ff2c32cd80c07ba440d80728707a9c9d13c1bc3",
+      "bytes": 89978
+    },
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/src/llama-sampler.cpp",
+      "sha256": "b40cfaa2337575f9c68c6a291435b20f2d07bc4705484867946680b50db05660",
+      "bytes": 151751
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/CMakeCache.txt",
+      "sha256": "f5762238632d0d0ea63243aa607319868b2d4a9c4609ee4b3606cc7d6b05a76b",
+      "bytes": 31589
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/src/libllama.a",
+      "sha256": "f2aecfa4dcf874cf1c517751c2681e4683e3686bc2d97c03fd034b83097f10ec",
+      "bytes": 5880112
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml.a",
+      "sha256": "f2f23fe6c38929162bef4d4a66d4e7f78fdb8de96be76dfb5060ee121667040c",
+      "bytes": 41928
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-base.a",
+      "sha256": "1ca45e6e88d07190dbc1199c1fa851e5bfb54b78a834251ff7364d257d8e6b31",
+      "bytes": 1040352
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/ggml/src/libggml-cpu.a",
+      "sha256": "f1269233a0a7c13656fadb20718df6dc5b1aa175a755db87b450706469f6e696",
+      "bytes": 1210256
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-blas/libggml-blas.a",
+      "sha256": "3902e1a4d5d68e37b8043370c36c1db0e8edc2dce7eece8b6a29893e648ec3f4",
+      "bytes": 21136
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/ggml/src/ggml-metal/libggml-metal.a",
+      "sha256": "3f583b6dda0c261004b7e3ee6394aff60588b88c564473cde52063c6a7098dac",
+      "bytes": 5616896
+    },
+    {
+      "path": "<REPO>/Dependencies/build/macos/llama/vendor/hash/libvendor-hash.a",
+      "sha256": "3a8728c397cc542cf5b3a8a14f1fa76efd988dea7b185ecbfeb78c33fa154c9d",
+      "bytes": 57888
+    }
+  ],
+  "generated": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/TranslationRuntime.cpp",
+      "sha256": "a3b7c55a2b6bcf8fa6c898f61e0961cca90c235c24ab946e1b64df0fc7368ffe",
+      "bytes": 19323
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/TranslationRuntime.h",
+      "sha256": "330b0de4ad0317ff4f4cf9c7b305a1d73aa60c33226eb545716c9b76d70a8426",
+      "bytes": 2728
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/exports.txt",
+      "sha256": "185d8967f7cb748d28af9512743744c614a802bd82d1e1cf78084b069ffdd19a",
+      "bytes": 263
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/build.py",
+      "sha256": "daecea0c2de26a1b3ebcd55fa699df3f2efc7eeb44565ede911356f62a3be77c",
+      "bytes": 1731
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-sampler/README.md",
+      "sha256": "3a7e2e5b55480cf5ab58fa320cd69982dd3d1df736a28522675463e7c869827d",
+      "bytes": 3597
+    }
+  ],
+  "generator": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/prepare_hy_sampler.py",
+    "sha256": "523c0fe0441d7e993aa5d866bc4c822df9c978712c3483128edcaa7261339ca6",
+    "bytes": 23516
+  },
+  "native_control_library": {
+    "path": "<REPO>/Dependencies/build/macos/libTranslationRuntime.dylib",
+    "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+    "bytes": 10310152
+  },
+  "profiles": {
+    "default": {
+      "mode": 0,
+      "stop_profile": 0,
+      "sampler": "native greedy"
+    },
+    "stop_only": {
+      "mode": 0,
+      "stop_profile": 1,
+      "eos_ids": [
+        127960,
+        127967
+      ]
+    },
+    "readme": {
+      "mode": 1,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.6,
+      "repetition_penalty": 1.05,
+      "seeds": [
+        2301,
+        2302,
+        2303
+      ],
+      "history": "full prompt and generated tokens",
+      "stop_profile": "explicit independent choice; not implied by sampler"
+    },
+    "generation_config": {
+      "top_p": 0.8,
+      "status": "not the README profile"
+    }
+  },
+  "new_exports": [
+    "ot_mt_research_configure",
+    "ot_mt_research_get_config",
+    "ot_mt_research_is_eog",
+    "ot_mt_research_diagnostics",
+    "ot_mt_research_token_text"
+  ],
+  "compiled": false,
+  "inference_run": false,
+  "limitations": [
+    "HF RNG/numerical/top-k/top-p bit equivalence not claimed",
+    "Native context/prompt/output budgets unchanged",
+    "Load cancellation not implemented",
+    "Concurrent free of handle remains unsupported"
+  ]
+}

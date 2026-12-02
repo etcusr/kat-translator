@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-02T01:33:27.641927+00:00",
+  "host_id": "m1-max",
+  "scope": "static-source-metadata-only",
+  "vendor_revision": "d81235049384534c167caea52b85a694f6103d14",
+  "vendor_status": "",
+  "files": [
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/src/llama-arch.cpp",
+      "relative_path": "src/llama-arch.cpp",
+      "sha256": "3e3768da61fc3cff0b946c29fe7b60d0158d648b74d0b15a72e5ff2dbe22daba",
+      "bytes": 87614,
+      "matching_lines": [
+        {
+          "line": 125,
+          "text": "    { LLM_ARCH_HY_V3,            \"hy_v3\"            },"
+        }
+      ]
+    },
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/src/llama-model.cpp",
+      "relative_path": "src/llama-model.cpp",
+      "sha256": "c29d7f29c3e760f90855755748edc56fcdf62f0628b0c572f06ffb4c377db5f5",
+      "bytes": 163123,
+      "matching_lines": [
+        {
+          "line": 291,
+          "text": "        case LLM_ARCH_HY_V3:"
+        },
+        {
+          "line": 292,
+          "text": "            return new llama_model_hy_v3(params);"
+        },
+        {
+          "line": 3171,
+          "text": "        case LLM_ARCH_HY_V3:"
+        }
+      ]
+    },
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/src/models/hy-v3.cpp",
+      "relative_path": "src/models/hy-v3.cpp",
+      "sha256": "224921b8ce6f9be02dc1252ef6847a93f81386021b24d7d08eb25444e787d62e",
+      "bytes": 18317,
+      "matching_lines": [
+        {
+          "line": 11,
+          "text": "    // HY V3 uses a sigmoid router with expert selection bias by default"
+        },
+        {
+          "line": 17,
+          "text": "        case 48: type = LLM_TYPE_30B_A3B; break;"
+        },
+        {
+          "line": 53,
+          "text": "        create_tensor_qkv(layer, i, n_embd, n_embd_head_k * n_head, n_embd_k_gqa, n_embd_v_gqa, flags);"
+        },
+        {
+          "line": 66,
+          "text": "        // MoE routed experts (sigmoid router + expert selection bias)"
+        },
+        {
+          "line": 72,
+          "text": "        // shared expert (always active, no gate)"
+        },
+        {
+          "line": 92,
+          "text": "        layer.nextn.shared_head_head = create_tensor(tn(LLM_TENSOR_NEXTN_SHARED_HEAD_HEAD, \"weight\", i), { n_embd, n_vocab },    TENSOR_NOT_REQUIRED);"
+        },
+        {
+          "line": 94,
+          "text": "        // after the decoder block, before the shared LM head)."
+        },
+        {
+          "line": 95,
+          "text": "        layer.nextn.shared_head_norm = create_tensor(tn(LLM_TENSOR_NEXTN_SHARED_HEAD_NORM, \"weight\", i), { n_embd },             TENSOR_NOT_REQUIRED);"
+        },
+        {
+          "line": 101,
+          "text": "        return std::make_unique<graph_mtp>(*this, params);"
+        },
+        {
+          "line": 133,
+          "text": "            auto [Qcur, Kcur, Vcur] = build_qkv(model.layers[il], cur, n_embd_head, n_head, n_head_kv, il);"
+        },
+        {
+          "line": 172,
+          "text": "            // MoE routed experts (sigmoid gating + expert selection bias)"
+        },
+        {
+          "line": 173,
+          "text": "            ggml_tensor * moe_out = build_moe_ffn(cur,"
+        },
+        {
+          "line": 189,
+          "text": "            cb(moe_out, \"ffn_moe_out\", il);"
+        },
+        {
+          "line": 191,
+          "text": "            // shared expert (always active, no gate)"
+        },
+        {
+          "line": 198,
+          "text": "            cb(sh_out, \"ffn_shared_out\", il);"
+        },
+        {
+          "line": 200,
+          "text": "            cur = ggml_add(ctx0, moe_out, sh_out);"
+        },
+        {
+          "line": 236,
+          "text": "//   hy_v3 decoder block -> final_layernorm (stored as nextn.shared_head_norm) ->"
+        },
+        {
+          "line": 237,
+          "text": "//   shared LM head (the main model's lm_head; the checkpoint has no separate"
+        },
+        {
+          "line": 239,
+          "text": "llama_model_hy_v3::graph_mtp::graph_mtp(const llama_model & model, const llm_graph_params & params)"
+        },
+        {
+          "line": 241,
+          "text": "    GGML_ASSERT(hparams.n_layer_nextn > 0 && \"HY_V3 MTP requires n_layer_nextn > 0\");"
+        },
+        {
+          "line": 299,
+          "text": "        auto [Qcur, Kcur, Vcur] = build_qkv(layer, cur, n_embd_head, n_head, n_head_kv, il);"
+        },
+        {
+          "line": 334,
+          "text": "        ggml_tensor * moe_out = build_moe_ffn(cur,"
+        },
+        {
+          "line": 350,
+          "text": "        cb(moe_out, \"mtp_ffn_moe_out\", il);"
+        },
+        {
+          "line": 358,
+          "text": "        cb(sh_out, \"mtp_ffn_shared_out\", il);"
+        },
+        {
+          "line": 360,
+          "text": "        cur = ggml_add(ctx0, moe_out, sh_out);"
+        },
+        {
+          "line": 367,
+          "text": "    // final_layernorm applied after the decoder block, before the shared head."
+        },
+        {
+          "line": 370,
+          "text": "    ggml_tensor * head_norm_w = layer.nextn.shared_head_norm"
+        },
+        {
+          "line": 371,
+          "text": "            ? layer.nextn.shared_head_norm"
+        },
+        {
+          "line": 373,
+          "text": "    GGML_ASSERT(head_norm_w && \"HY_V3 MTP: missing both nextn.shared_head_norm and output_norm\");"
+        },
+        {
+          "line": 380,
+          "text": "    cb(cur, \"mtp_shared_head_norm\", -1);"
+        },
+        {
+          "line": 382,
+          "text": "    ggml_tensor * head_w = layer.nextn.shared_head_head ? layer.nextn.shared_head_head : model.output;"
+        },
+        {
+          "line": 383,
+          "text": "    ggml_tensor * head_s = layer.nextn.shared_head_head ? layer.nextn.shared_head_head_s : model.output_s;"
+        },
+        {
+          "line": 384,
+          "text": "    GGML_ASSERT(head_w && \"HY_V3 MTP: missing LM head (nextn.shared_head_head or model.output)\");"
+        }
+      ]
+    },
+    {
+      "path": "<REPO>/Dependencies/vendor/llama.cpp/conversion/hunyuan.py",
+      "relative_path": "conversion/hunyuan.py",
+      "sha256": "f437578aa60f0b601e960912bdbc664ebe22c814440063b05c15ad4bb1c3681b",
+      "bytes": 22631,
+      "matching_lines": [
+        {
+          "line": 79,
+          "text": "        self.gguf_writer.add_expert_shared_feed_forward_length(hparams[\"intermediate_size\"])"
+        },
+        {
+          "line": 83,
+          "text": "        self.gguf_writer.add_expert_feed_forward_length(moe_intermediate_size[0])"
+        },
+        {
+          "line": 87,
+          "text": "        self.gguf_writer.add_expert_used_count(moe_topk[0])"
+        },
+        {
+          "line": 89,
+          "text": "        moe_shared_expert = hparams[\"num_shared_expert\"]"
+        },
+        {
+          "line": 90,
+          "text": "        assert all(n == moe_shared_expert[0] for n in moe_shared_expert)"
+        },
+        {
+          "line": 91,
+          "text": "        self.gguf_writer.add_expert_shared_count(moe_shared_expert[0])"
+        },
+        {
+          "line": 112,
+          "text": "    _experts: list[dict[str, Tensor]] | None = None"
+        },
+        {
+          "line": 120,
+          "text": "        if name.find(\"mlp.experts\") != -1:"
+        },
+        {
+          "line": 121,
+          "text": "            n_experts = self.find_hparam([\"num_local_experts\", \"num_experts\"])"
+        },
+        {
+          "line": 124,
+          "text": "            if self._experts is None:"
+        },
+        {
+          "line": 125,
+          "text": "                self._experts = [{} for _ in range(self.block_count)]"
+        },
+        {
+          "line": 127,
+          "text": "            self._experts[bid][name] = data_torch"
+        },
+        {
+          "line": 129,
+          "text": "            if len(self._experts[bid]) >= n_experts * 3:"
+        },
+        {
+          "line": 130,
+          "text": "                # merge the experts into a single 3d tensor"
+        },
+        {
+          "line": 134,
+          "text": "                    for xid in range(n_experts):"
+        },
+        {
+          "line": 135,
+          "text": "                        ename = f\"model.layers.{bid}.mlp.experts.{xid}.{w_name}.weight\""
+        },
+        {
+          "line": 136,
+          "text": "                        datas.append(self._experts[bid][ename])"
+        },
+        {
+          "line": 137,
+          "text": "                        del self._experts[bid][ename]"
+        },
+        {
+          "line": 140,
+          "text": "                    merged_name = f\"model.layers.{bid}.mlp.experts.{w_name}.weight\""
+        },
+        {
+          "line": 151,
+          "text": "        if self._experts is not None:"
+        },
+        {
+          "line": 152,
+          "text": "            experts = [k for d in self._experts for k in d.keys()]"
+        },
+        {
+          "line": 153,
+          "text": "            if len(experts) > 0:"
+        },
+        {
+          "line": 154,
+          "text": "                raise ValueError(f\"Unprocessed experts: {experts}\")"
+        },
+        {
+          "line": 249,
+          "text": "        # Some HunYuanVL variants set num_experts=1 (not real MoE);"
+        },
+        {
+          "line": 250,
+          "text": "        # prevent the parent class from emitting expert_count metadata in that case."
+        },
+        {
+          "line": 251,
+          "text": "        saved_num_experts = self.hparams.pop(\"num_experts\", None)"
+        },
+        {
+          "line": 253,
+          "text": "        if saved_num_experts is not None and saved_num_experts > 1:"
+        },
+        {
+          "line": 254,
+          "text": "            self.hparams[\"num_experts\"] = saved_num_experts"
+        },
+        {
+          "line": 363,
+          "text": "@ModelBase.register(\"HYV3ForCausalLM\")"
+        },
+        {
+          "line": 366,
+          "text": "    model_arch = gguf.MODEL_ARCH.HY_V3"
+        },
+        {
+          "line": 392,
+          "text": "        self.gguf_writer.add_expert_feed_forward_length(self.hparams[\"moe_intermediate_size\"])"
+        },
+        {
+          "line": 393,
+          "text": "        self.gguf_writer.add_expert_shared_feed_forward_length("
+        },
+        {
+          "line": 394,
+          "text": "            self.hparams[\"moe_intermediate_size\"] * self.hparams.get(\"num_shared_experts\", 1)"
+        },
+        {
+          "line": 396,
+          "text": "        self.gguf_writer.add_expert_weights_norm(self.hparams.get(\"route_norm\", True))"
+        },
+        {
+          "line": 397,
+          "text": "        self.gguf_writer.add_expert_weights_scale(float(self.hparams.get(\"router_scaling_factor\", 1.0)))"
+        },
+        {
+          "line": 398,
+          "text": "        # sigmoid router with expert selection bias"
+        },
+        {
+          "line": 399,
+          "text": "        self.gguf_writer.add_expert_gating_func(gguf.ExpertGatingFuncType.SIGMOID)"
+        },
+        {
+          "line": 432,
+          "text": "    _experts: list[dict[str, Tensor]] | None = None"
+        },
+        {
+          "line": 435,
+          "text": "        # merge the per-expert tensors into stacked 3d tensors"
+        },
+        {
+          "line": 436,
+          "text": "        if name.startswith(\"model.layers.\") and \".mlp.experts.\" in name:"
+        },
+        {
+          "line": 437,
+          "text": "            n_experts = self.find_hparam([\"num_local_experts\", \"num_experts\"])"
+        },
+        {
+          "line": 440,
+          "text": "            if self._experts is None:"
+        },
+        {
+          "line": 441,
+          "text": "                self._experts = [{} for _ in range(self.block_count)]"
+        },
+        {
+          "line": 443,
+          "text": "            self._experts[bid][name] = data_torch"
+        },
+        {
+          "line": 445,
+          "text": "            if len(self._experts[bid]) >= n_experts * 3:"
+        },
+        {
+          "line": 448,
+          "text": "                    for xid in range(n_experts):"
+        },
+        {
+          "line": 449,
+          "text": "                        ename = f\"model.layers.{bid}.mlp.experts.{xid}.{w_name}.weight\""
+        },
+        {
+          "line": 450,
+          "text": "                        datas.append(self._experts[bid][ename])"
+        },
+        {
+          "line": 451,
+          "text": "                        del self._experts[bid][ename]"
+        },
+        {
+          "line": 454,
+          "text": "                    yield from super().modify_tensors(merged, f\"model.layers.{bid}.mlp.experts.{w_name}.weight\", bid)"
+        },
+        {
+          "line": 461,
+          "text": "        if self._experts is not None:"
+        },
+        {
+          "line": 462,
+          "text": "            experts = [k for d in self._experts for k in d.keys()]"
+        },
+        {
+          "line": 463,
+          "text": "            if experts:"
+        },
+        {
+          "line": 464,
+          "text": "                raise ValueError(f\"Unprocessed experts: {experts}\")"
+        }
+      ]
+    },
+    {
+      "path": "<REPO>/shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "relative_path": "shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+      "bytes": 11838
+    },
+    {
+      "path": "<REPO>/docs/research/TRANSLATION_TEST_PLAN.ru.md",
+      "relative_path": "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+      "sha256": "3f2b9f447b2b73661fcf49de766dcf93f95ce239ba5016cfa6414ddc4f141849",
+      "bytes": 46448
+    },
+    {
+      "path": "<REPO>/docs/research/translation-models-2026-12-01.md",
+      "relative_path": "docs/research/translation-models-2026-12-01.md",
+      "sha256": "b58005497708200c79f488914386e13b45ab1ecb47d12e931c73f3671b6bf31e",
+      "bytes": 30897
+    },
+    {
+      "path": "<REPO>/docs/research/translation-models-2026-12-01.sources.json",
+      "relative_path": "docs/research/translation-models-2026-12-01.sources.json",
+      "sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943",
+      "bytes": 3088
+    }
+  ]
+}

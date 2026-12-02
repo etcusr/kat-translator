@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py", line 244, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py", line 243, in main
+    else:start_run(a,"smoke" if a.command=="smoke" else "results")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py", line 135, in start_run
+    engine=Engine(lib,plan["model"]);load=time.perf_counter()-t
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_runtime.py", line 29, in __init__
+    f=getattr(L,"ot_mt_"+name);f.argtypes=args;f.restype=result
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11/ctypes/__init__.py", line 389, in __getattr__
+    func = self.__getitem__(name)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11/ctypes/__init__.py", line 394, in __getitem__
+    func = self._FuncPtr((name_or_ordinal, self))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: dlsym(0x6dfd82c0, ot_mt_load_config): symbol not found

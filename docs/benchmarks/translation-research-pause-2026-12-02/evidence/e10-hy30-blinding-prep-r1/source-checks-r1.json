@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "SYNTHETIC_SOURCE_CHECKS_PASS",
+  "checks": [
+    "labels_deterministic_independent_of_occurrence_order",
+    "distinct_bytes_and_repeat_instability_preserved",
+    "same_case_only_exact_dedup",
+    "every_profile_seed_occurrence_mapped",
+    "public_key_allowlist_no_profile_seed_frequency_timing",
+    "full_recorded_raw_bytes_preferred",
+    "corrupt_output_hash_rejected",
+    "duplicate_occurrence_reference_rejected",
+    "more_than_26_unique_answers_supported",
+    "complete_measured_and_warm_population_accepted",
+    "missing_measured_rejected",
+    "missing_warm_rejected",
+    "duplicate_measured_rejected"
+  ],
+  "helper_sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be",
+  "actual_result_reads": 0,
+  "runtime_imports": false,
+  "model_execution": false
+}

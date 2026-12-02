@@ -1,0 +1,90 @@
+{
+  "schema": "kat.e11.execution-independent-review.v1",
+  "created": "2026-12-02T03:11:29-08:00",
+  "host_id": "m1-max",
+  "review_type": "independent model-assisted narrow source and small-metadata review",
+  "status": "NO_CONCRETE_SOURCE_BLOCKER_FOUND_RUNTIME_EXECUTION_PENDING",
+  "scope": {
+    "reviewed": [
+      "supervise_proposal.py fd899163…",
+      "CHECKLIST.ru.md and frozen preparation/source-check receipts",
+      "pinned e11_compare_app.py 42c14b60… contracts",
+      "current original seal helper 227424f3… versus actual B0-r2/Bn-r3 prepared schemas",
+      "versioned selected adapter dea15b5b… seal contract",
+      "MacMLX adoption proposal/diff and complete before/proposed/small source blocks"
+    ],
+    "not_run": [
+      "supervisor or compare helpers (including no imports)",
+      "seal or fixture preparation",
+      "build/compiler/frontend/tests/inference",
+      "model/runtime-file inventory hashing",
+      "device scans/signing/configuration/process termination"
+    ],
+    "frozen_inputs_modified": false,
+    "live_source_modified": false
+  },
+  "basis": {
+    "author_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/manifest.json",
+      "sha256": "1c251beadc65f2e49fb9fe7c94c77c91555c996a0f64a2f27329a4cc2299403d"
+    },
+    "supervisor": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/supervise_proposal.py",
+      "sha256": "fd899163eaf2ae72a257f1050d09422196e44791a7865a4f908afd6a2910ca24"
+    },
+    "pin_checks": "pin-checks.json"
+  },
+  "checks": [
+    {
+      "id": "bounded_ownership_cleanup",
+      "result": "supported_by_source",
+      "evidence": "Only a still-live Popen root and descendants observed in a PPID tree are recorded. Ownership is saved before signals; every PID is rechecked by lstart+executable before individual SIGTERM/SIGKILL, deepest first. No killpg/setsid/name-based killing. Initial ps snapshot has 10s timeout, later cleanup has a 20s budget.",
+      "limit": "Platform-launched GUI processes outside ancestry are excluded; if the child already exited before failure, no new ownership tree is inferred. All failures require a separate root idle confirmation. The code does not prove that every process has terminated."
+    },
+    {
+      "id": "session_and_command_deadline",
+      "result": "supported_by_source",
+      "evidence": "Popen retains the responsible session. Explicit 30..14400s child wait limit; checklist chooses 1800s functional and 7200s series. No process polling during normal timing. SIGINT/SIGTERM become recorded failure with scoped cleanup.",
+      "limit": "Deadline bounds child command waiting, not source/input filesystem verification; functional xcresult postflight has its separate 60s timeout. No absolute whole-operation deadline is claimed."
+    },
+    {
+      "id": "functional_exact_test",
+      "result": "supported_by_source",
+      "evidence": "Requires one runtime target, exact fullchain/interactions identifier, exact sealed xcodebuild test-without-building argv, host path and input/output env, functional warmPasses1, existing-result refusal. Actual xcresult must be total1/pass1/fail0/skip0. Fullchain requires18 rows/6 warm, complete ASR+scalar MT+PCM, memory and candidate pair residency. Interactions requires schema/status/input SHA/nonempty rows in addition to the exact XCTest PASS. Actual positive AppPID plus embedded native DYLD path and native pin are checked.",
+      "limit": "PASS would prove the specified test assertions and preserved output, not human translation accuracy, audible playback, live microphone behavior or iPhone acceptance."
+    },
+    {
+      "id": "paired_series_completion",
+      "result": "supported_by_pinned_compare_source",
+      "evidence": "Frozen generator creates A B B A A B A, pairs[1,2]/[4,3]/[5,6], drift[1,7], warm6. Frozen run verifies each input/native/xctestrun, exact1PASS0skip, full row coverage, unique AppPID and embedded native. Wrapper additionally requires completed7 blocks with exit0/pass. 48 rows/block =36 warm+6 conditioning+6 explicit reload; paired mixture108 per variant,36 per profile.",
+      "limit": "Wrapper accepts a pinned schedule produced by the frozen generator and is not an independent arbitrary-schedule validator. Raw audit and semantic review remain separate. Per-profile p95 has only36 samples, not100."
+    },
+    {
+      "id": "seal_preflight_and_history",
+      "result": "compatible_schema_by_source_and_current_small_receipts",
+      "evidence": "Actual B0-r2 and Bn-r3 preparations, build receipts, stages and raw xctestrun hashes match author observations. Both build receipts have exit0/build_passed_not_executed and target the exact common method. Current original helper supports absent owned_runtime for B0 and validated APFS receipt for Bn; it verifies the frozen source/config/entitlements, runtime inventory and packaged overlays. It does not import/run the stale nested archived B0 helper.",
+      "limit": "Future actual seal remains required. It writes resource-freeze before later guards, so a failed attempt may leave partial evidence; checklist correctly prohibits deleting/resealing merely under a different output name. Source review is not a successful seal."
+    },
+    {
+      "id": "selected_helper_and_paths",
+      "result": "compatible_pending_selected_build_and_seal",
+      "evidence": "Original helper is used for B0/Bn; versioned selected adapter is selected-only and adds inline independent OPUS policy/oracles without changing shared file/audio/model inventory. Both emit kat.e11.launch.v1 with the exact fields consumed by arm/supervisor. Checklist xctestrun filename and host paths match the built historical receipts; same config/environment/index pins and stage content are confirmed.",
+      "limit": "Selected committed-HEAD host, executable/resource guards and actual test outputs are still pending. Future execution must use the final chosen selected configuration; this review does not pre-accept later source/runtime changes."
+    },
+    {
+      "id": "adoption_proposal",
+      "result": "exact_source_blocks_supported_unapplied",
+      "evidence": "Live source SHA is still a0d2d894…; proposed file510b193c… preserves original31137B. One extra separator newline is removed outside that prefix. Extracted common/candidate blocks equal reviewed39ac89bb…/f426687e…; marker changes CANDIDATE CHECKS to VARIANT SUPPORT match the selected builder. The diff changes selected-only guards/oracles/OCR fixture, not historical host files.",
+      "limit": "The proposal is not applied. Require actual selected build/functional pass and whole-file equality to actual selected host source plus unchanged live-before SHA before applying."
+    }
+  ],
+  "blockers": [],
+  "remaining_acceptance_limits": [
+    "No runtime behavior or timeout/cleanup failure injection was performed during this review.",
+    "Historical hosts reconstruct frozen configurations with the current toolchain; they are not historical installed production binaries.",
+    "Immutable B0 inventory6587 is distinct from compatibility0.32.2 inventory6561; retain that distinction in final paired documentation.",
+    "Synthetic closed audio and captured PCM do not establish microphone, endpointing or speaker-audible onset. Memory samples are bounded app/child observations, not summed unique RAM or continuous global peak.",
+    "Injected pressure callbacks, actual OS delivery, update preservation, macOS compatibility, physical iPhone and release/store gates remain independent as required by the plan.",
+    "No exact performance claim is authorized by this source review; drift and output assessment must use the completed future raw series."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "kat.e11.profile-source-checks.v1",
+  "created": "2026-12-02T00:18:14.849221-08:00",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/snapshot_product_inputs.py",
+      "bytes": 5771,
+      "sha256": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/packaged_runtime_probe.py",
+      "bytes": 12121,
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    }
+  ],
+  "python_ast": "passed",
+  "identity_scope_cases": [
+    {
+      "path": "apps/macos/Info.plist",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "path": "apps/macos/tests/runtime/X.swift",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "shared/packages/OfflineCore/Package.swift",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/X.swift",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "path": "shared/packages/OfflineCore/Tests/OfflineCoreTests/X.swift",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "scripts/bundle-macos-runtimes.py",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "path": "scripts/research/x.py",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "Dependencies/index-mlx.lock.json",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "path": "Dependencies/build/index-mlx/runtime-files.json",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "shared/apple/Config/Signing.xcconfig",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "path": "assets/catalogs/index-mlx-package.json",
+      "expected": true,
+      "observed": true
+    }
+  ],
+  "missing_input_set_guard_mock": "rejects deleted committed identity input",
+  "exact_resource_and_model_inventory_guards_present": true,
+  "performed": "AST of2 new helpers and isolated pure identity-path predicate on12 synthetic paths; no full helper import/execution",
+  "not_performed": [
+    "product input snapshot execution",
+    "large runtime/model/asset hashes",
+    "build",
+    "code signing",
+    "runtime import",
+    "model inference",
+    "app/device execution"
+  ],
+  "status": "source_checks_passed_not_runtime_validation"
+}

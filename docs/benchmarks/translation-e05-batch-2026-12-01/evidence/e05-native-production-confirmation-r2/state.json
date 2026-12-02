@@ -1,0 +1,90 @@
+{
+  "stage": "E05 actual native production batch2 confirmation",
+  "status": "completed",
+  "started": 1796183268.908024,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e05-native-production-batch1-vs2-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-receipts"
+      ],
+      "started": 1796183381.816097,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-series.log",
+      "pid": 99376,
+      "exit_code": 0,
+      "finished": 1796183617.60615
+    },
+    {
+      "name": "e05-native-production-batch1-vs2-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-summary.json",
+        "--pair",
+        "e05-native-production-batch1-vs2-01-baseline:e05-native-production-batch1-vs2-02-candidate",
+        "--pair",
+        "e05-native-production-batch1-vs2-04-baseline:e05-native-production-batch1-vs2-03-candidate",
+        "--pair",
+        "e05-native-production-batch1-vs2-05-baseline:e05-native-production-batch1-vs2-06-candidate",
+        "--drift",
+        "e05-native-production-batch1-vs2-01-baseline:e05-native-production-batch1-vs2-07-baseline"
+      ],
+      "started": 1796183617.606747,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-analysis.log",
+      "pid": 99656,
+      "exit_code": 0,
+      "finished": 1796183617.685051
+    },
+    {
+      "name": "e05-native-production-batch1-vs2-nested-audit",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "--kind",
+        "batch",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-receipts/state.json",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/corpus.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/nested-audit.json"
+      ],
+      "started": 1796183617.685648,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-nested-audit.log",
+      "pid": 99658,
+      "exit_code": 0,
+      "finished": 1796183617.8191612
+    }
+  ],
+  "scenarios": {},
+  "prepared": 1796183268.9421928,
+  "config": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-schedule.json",
+  "corpus": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/corpus.json",
+  "pins": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/pins.json",
+  "finished": 1796183619.2340338,
+  "summary": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/e05-native-production-batch1-vs2-summary.json",
+  "nested_audit": "<REPO>/.build/translation-continuation-2026-12-01/e05-native-production-confirmation-r2/nested-audit.json",
+  "decision": "Review direct drift/deltas/outputs plus separate app and device acceptance."
+}

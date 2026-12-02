@@ -1,0 +1,78 @@
+{
+  "schema": "kat.e11.closed-audio-cases.v1",
+  "origin": "own-scripted-synthetic-closed-audio",
+  "claims": {
+    "liveMicrophone": false,
+    "humanSpeechQualityBenchmark": false,
+    "audiblePlayback": false
+  },
+  "cases": [
+    {
+      "id": "e11-ru-delivery",
+      "source": "ru",
+      "target": "en",
+      "voice": "Milena",
+      "locale": "ru_RU",
+      "rate": 165,
+      "text": "Доставка назначена на пятницу после двух часов дня. Не оставляйте посылку у красной двери.",
+      "criticalFacts": [
+        "Friday after two in the afternoon",
+        "Do not leave the parcel at the red door"
+      ]
+    },
+    {
+      "id": "e11-ru-tickets",
+      "source": "ru",
+      "target": "en",
+      "voice": "Milena",
+      "locale": "ru_RU",
+      "rate": 165,
+      "text": "Вместо пяти билетов нужны только два. Обратную поездку не отменяйте.",
+      "criticalFacts": [
+        "Two tickets instead of five",
+        "Do not cancel the return journey"
+      ]
+    },
+    {
+      "id": "e11-es-visit",
+      "source": "es",
+      "target": "en",
+      "voice": "Mónica",
+      "locale": "es_ES",
+      "rate": 165,
+      "text": "La visita empieza el jueves a las diez y cuarto. No cambie la fecha de regreso.",
+      "criticalFacts": [
+        "Thursday at quarter past ten",
+        "Do not change the return date"
+      ]
+    },
+    {
+      "id": "e11-es-boxes",
+      "source": "es",
+      "target": "en",
+      "voice": "Mónica",
+      "locale": "es_ES",
+      "rate": 165,
+      "text": "Deje las dos cajas azules junto a la puerta siete. La caja roja debe quedarse aquí.",
+      "criticalFacts": [
+        "Two blue boxes next to door seven",
+        "The red box must remain here"
+      ]
+    }
+  ],
+  "textSegments": [
+    "Keep valve C closed until the yellow indicator goes out.",
+    "Move the two blue boxes to door seven.",
+    "Leave the red box beside the desk.",
+    "The inspection starts on Thursday at quarter past ten.",
+    "Only two tickets are needed instead of five.",
+    "Do not cancel the return journey.",
+    "If the package is wet, photograph it before opening it.",
+    "Please give the receipt to the driver after checking the address."
+  ],
+  "ocrText": [
+    "Keep valve C closed until the yellow indicator goes out.",
+    "Move the two blue boxes to door seven. Leave the red box here."
+  ],
+  "separation": "Fresh own examples; cancellation repetition is separately labelled stress and is excluded from quality review."
+}

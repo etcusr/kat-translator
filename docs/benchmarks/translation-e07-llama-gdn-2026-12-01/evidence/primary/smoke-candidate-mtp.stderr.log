@@ -1,0 +1,5 @@
+Kat Index: MTP enabled, 2 draft tokens
+graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
+process_ubatch: failed to compute graph, compute status: 1
+spec        draft: llama_process[1] returned 2
+Kat Index: MTP enabled, 2 draft tokens

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "FROZEN_INDEPENDENT_BN_SEMANTIC_REVIEW",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/review-protocol.json",
+      "bytes": 3662,
+      "sha256": "d8e74e19183393e31a5293aef19c103c224c3eacd6244e6a351bc262ddc02bb1"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/review-inputs.json",
+      "bytes": 322989,
+      "sha256": "be3f8e3617b7eefc67f929ceed7ae40e35afa8adb1e14e6595bb4e16807db743"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/coverage.json",
+      "bytes": 5030,
+      "sha256": "73de5f601cd75f1c996181081830113f11503e14d1b39b1fa6be95bf4a43a09b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/annotations.json",
+      "bytes": 35990,
+      "sha256": "2aed96aab5cd3f2793059bc32a69863e445211ba0aa5f92a4ce99e198fe16779"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/review.json",
+      "bytes": 474117,
+      "sha256": "fdd12c823c34cf44ae666efa818e01edb59d565be45af08f961d2aad3c435da9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-quality-r1/README.ru.md",
+      "bytes": 7834,
+      "sha256": "c3faa98d756bf5c41c032939714aac6265832775f04cbed98467918ed912e67b"
+    }
+  ],
+  "source_outputs_preserved": true,
+  "criteria": 52,
+  "criterion_repetition_assessments": 104,
+  "quality_admission_automatic": false,
+  "timing_claim": false
+}

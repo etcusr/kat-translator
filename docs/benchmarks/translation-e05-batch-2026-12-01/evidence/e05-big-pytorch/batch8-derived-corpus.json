@@ -1,0 +1,177 @@
+{
+  "origin": "Frozen concatenation of same-direction E05 documents; no new independent quality examples",
+  "cases": [
+    {
+      "id": "joined-ru-receipt-ru-ocr-notice",
+      "source": "ru",
+      "target": "en",
+      "segments": [
+        {
+          "id": "ru-receipt-1",
+          "text": "Квитанция № 73 относится только к первой доставке."
+        },
+        {
+          "id": "ru-receipt-2",
+          "text": "За три ящика заплатили 4 800 рублей, упаковка включена в стоимость."
+        },
+        {
+          "id": "ru-receipt-3",
+          "text": "Не добавляйте повторно плату за упаковку."
+        },
+        {
+          "id": "ru-receipt-4",
+          "text": "Последний ящик доставят 18 декабря после 16:30."
+        },
+        {
+          "id": "ru-ocr-notice-1",
+          "text": "Вход со двора.\nЛестница находится слева от лифта."
+        },
+        {
+          "id": "ru-ocr-notice-2",
+          "text": "Кабинет 205 открыт с 09:15 до 12:45."
+        },
+        {
+          "id": "ru-ocr-notice-3",
+          "text": "Во вторник приёма нет; документы можно оставить у дежурного."
+        },
+        {
+          "id": "ru-ocr-notice-4",
+          "text": "Не оставляйте оригинал паспорта вместе с копиями."
+        }
+      ],
+      "source_document_ids": [
+        "ru-receipt",
+        "ru-ocr-notice"
+      ]
+    },
+    {
+      "id": "joined-ru-workflow-ru-lab",
+      "source": "ru",
+      "target": "en",
+      "segments": [
+        {
+          "id": "ru-workflow-1",
+          "text": "Олег проверяет файл, который Анна отправила утром."
+        },
+        {
+          "id": "ru-workflow-2",
+          "text": "Если подпись отсутствует, верните копию Анне, а оригинал оставьте у Олега."
+        },
+        {
+          "id": "ru-workflow-3",
+          "text": "Резервная папка содержит 18 записей, две из них ещё не проверены."
+        },
+        {
+          "id": "ru-workflow-4",
+          "text": "Не запускайте следующую проверку до завершения текущей."
+        },
+        {
+          "id": "ru-lab-1",
+          "text": "В каждом контейнере должно быть ровно 250 миллилитров раствора."
+        },
+        {
+          "id": "ru-lab-2",
+          "text": "Первый образец хранили при 4 градусах, второй — при 20."
+        },
+        {
+          "id": "ru-lab-3",
+          "text": "Не смешивайте образцы и не меняйте местами крышки."
+        },
+        {
+          "id": "ru-lab-4",
+          "text": "После измерения запишите время и номер контейнера в журнал."
+        }
+      ],
+      "source_document_ids": [
+        "ru-workflow",
+        "ru-lab"
+      ]
+    },
+    {
+      "id": "joined-en-maintenance-en-travel",
+      "source": "en",
+      "target": "ru",
+      "segments": [
+        {
+          "id": "en-maintenance-1",
+          "text": "Machine 42 must remain switched off until the inspection is complete."
+        },
+        {
+          "id": "en-maintenance-2",
+          "text": "Replace the blue cable, but keep the red connector."
+        },
+        {
+          "id": "en-maintenance-3",
+          "text": "If the pressure exceeds 3.2 bar, close valve B before opening valve A."
+        },
+        {
+          "id": "en-maintenance-4",
+          "text": "The final inspection is scheduled for Thursday, not Tuesday."
+        },
+        {
+          "id": "en-travel-1",
+          "text": "The ferry departs from pier 6 at 21:10."
+        },
+        {
+          "id": "en-travel-2",
+          "text": "The ticket includes a bicycle but does not include a car."
+        },
+        {
+          "id": "en-travel-3",
+          "text": "Passengers who arrive after boarding closes must contact Lea at the desk."
+        },
+        {
+          "id": "en-travel-4",
+          "text": "Do not cancel the return journey when changing the outward date."
+        }
+      ],
+      "source_document_ids": [
+        "en-maintenance",
+        "en-travel"
+      ]
+    },
+    {
+      "id": "joined-en-ocr-invoice-en-contract",
+      "source": "en",
+      "target": "ru",
+      "segments": [
+        {
+          "id": "en-ocr-invoice-1",
+          "text": "Invoice 814\nDelivery address: 12 Green Street."
+        },
+        {
+          "id": "en-ocr-invoice-2",
+          "text": "The total is 219.50 euros, including the 9.50-euro delivery charge."
+        },
+        {
+          "id": "en-ocr-invoice-3",
+          "text": "A replacement is available only if the seal has not been broken."
+        },
+        {
+          "id": "en-ocr-invoice-4",
+          "text": "Send the damaged item to the warehouse; keep the receipt."
+        },
+        {
+          "id": "en-contract-1",
+          "text": "The agreement starts on 3 January and expires on 28 February."
+        },
+        {
+          "id": "en-contract-2",
+          "text": "An extension requires written approval from both parties."
+        },
+        {
+          "id": "en-contract-3",
+          "text": "Failure to reply does not count as approval."
+        },
+        {
+          "id": "en-contract-4",
+          "text": "The last paragraph applies to rented equipment only, not to purchased equipment."
+        }
+      ],
+      "source_document_ids": [
+        "en-ocr-invoice",
+        "en-contract"
+      ]
+    }
+  ]
+}

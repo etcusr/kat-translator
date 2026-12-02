@@ -1,0 +1,17 @@
+{
+  "status": "source_checks_pass",
+  "helper_sha256": "4b45055736942c57b8b7a5e95c3dfeb91966be8a969a973c42729a422d124bbe",
+  "functional_tests": 11,
+  "measured_tests": 1,
+  "selected_methods_exist": true,
+  "frozen_e05_helper_unchanged": true,
+  "sampler_typecheck": {
+    "passed": true,
+    "swift_version": "5",
+    "strict_concurrency": "targeted",
+    "target": "arm64-apple-macos26.2"
+  },
+  "no_model_or_native_load": true,
+  "no_host_or_build": true,
+  "full_app_typecheck_pending": true
+}

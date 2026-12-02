@@ -1,0 +1,76 @@
+{
+  "schema": "kat.omni.model-runner-source.v1",
+  "revision": "r2-separator-fix",
+  "status": "FROZEN_SOURCE_AND_ARGV_TESTED_RUNTIME_PENDING",
+  "host_id": "m1-max",
+  "created_utc": "2026-12-02T11:59:13.764183+00:00",
+  "parent_source_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/source-manifest-r1.json",
+    "sha256": "d41e4d93e0a497b94e2076f687f48726a8737504bab798b90902b8a34efafd3c"
+  },
+  "files": [
+    {
+      "path": "README.ru.md",
+      "bytes": 5105,
+      "sha256": "cb9992bb45cfbe5a415317e455625c54564021675475fcea4f3e789fd57d45b3"
+    },
+    {
+      "path": "actual-r1-command.json",
+      "bytes": 2612,
+      "sha256": "eafe352f790d068e1dbe3883a4c3522df7ab3484dc807c9ca3cd3332fcbc6f28"
+    },
+    {
+      "path": "admission.functional32.template.json",
+      "bytes": 5770,
+      "sha256": "5ec18dc769d4ceba28f6215df68a1bec1a61a3d3c72b4f540cdd3538dce7ee00"
+    },
+    {
+      "path": "admission.minimal8.template.json",
+      "bytes": 5056,
+      "sha256": "b5040ed9a87fd40dc7e21c2dc582937cd58d83fdcab31043af7e43b8a7bbe9fa"
+    },
+    {
+      "path": "argv-tests-result.json",
+      "bytes": 2029,
+      "sha256": "fd64d4a3ca46033daaaf040081c9c88838c1ab242a1bc137db3ed87334955ddc"
+    },
+    {
+      "path": "argv_tests.py",
+      "bytes": 3725,
+      "sha256": "31f878a7faf6844f5572dfa11e09461659dd5d04ba449447a1a94de0229e161d"
+    },
+    {
+      "path": "child_origins.py",
+      "bytes": 3353,
+      "sha256": "acd7f95dd864aab13406c6331f6a5f1a33f812256b7c49ea0c5df0a367d5bd83"
+    },
+    {
+      "path": "child_origins.py.diff",
+      "bytes": 1516,
+      "sha256": "88f7c47e6ce7e72742a531ec9779a216980697e2b7c8665a4e178e684b8bc4cc"
+    },
+    {
+      "path": "minimal-review.template.json",
+      "bytes": 1133,
+      "sha256": "4b27fbd4551aac9500498f2f2d502a020ee774d2cbc467a349c31ccd1e5a5794"
+    },
+    {
+      "path": "run_model.py",
+      "bytes": 37780,
+      "sha256": "57b2181207a6ce35461eb0acd1bda4be581f50914664a6ada87134dca0743a7e"
+    },
+    {
+      "path": "run_model.py.diff",
+      "bytes": 731,
+      "sha256": "289f4c1d3a71a7eabde7f7c7b4c1bc1480b77b38c150a096b592a2d9c60afd45"
+    },
+    {
+      "path": "source-checks-r2.json",
+      "bytes": 637,
+      "sha256": "30dc389311adcd1599f9a7f37badb13aa2eaf2f9a9ea76a6a70e2c8d8ac72a00"
+    }
+  ],
+  "immutable_helper_sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a",
+  "reused_ops_guard_sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67",
+  "actual_model_phase_executed": false
+}

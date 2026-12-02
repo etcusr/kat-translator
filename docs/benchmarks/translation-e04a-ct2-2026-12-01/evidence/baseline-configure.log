@@ -1,0 +1,519 @@
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Deprecation Warning at <REPO>/Dependencies/vendor/CTranslate2/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Build spdlog: 1.10.0
+-- Build type: Release
+-- Compiling for multiple CPU ISA and enabling runtime dispatch
+-- Looking for dgemm_
+-- Looking for dgemm_ - found
+-- Found BLAS: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/Accelerate.framework
+CMake Deprecation Warning at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/third_party/cpuinfo/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/third_party/cpuinfo/deps/clog/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:23 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:40 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:61 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:86 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:97 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:114 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:148 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:175 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:194 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:207 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:260 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:291 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:304 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:343 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:362 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:385 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:422 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:442 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:457 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:471 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:483 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:511 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:540 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:555 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:568 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:599 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:623 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:643 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:670 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:701 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:725 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:748 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:773 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:797 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:820 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:845 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:869 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:892 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:909 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:939 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:965 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:977 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1027 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1053 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1085 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1102 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1134 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1155 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1180 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1196 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1221 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/CMakeLists.txt:1284 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/profiler/CMakeLists.txt:17 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/cmake/ruy_cc_library.cmake:89 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/ruy/profiler/CMakeLists.txt:31 (ruy_cc_library)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+CMake Deprecation Warning at <REPO>/Dependencies/vendor/sentencepiece/CMakeLists.txt:15 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- VERSION: 0.2.1
+-- Configuring done (1.1s)
+CMake Warning (dev) at <REPO>/Dependencies/vendor/CTranslate2/third_party/ruy/third_party/cpuinfo/deps/clog/CMakeLists.txt:54 (ADD_LIBRARY):
+  Policy CMP0063 is not set: Honor visibility properties for all target
+  types.  Run "cmake --help-policy CMP0063" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Target "clog" of type "STATIC_LIBRARY" has the following visibility
+  properties set for C:
+
+    C_VISIBILITY_PRESET
+
+  For compatibility CMake is not honoring them for this target.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Generating done (0.2s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_POLICY_VERSION_MINIMUM
+    WITH_MPS
+
+
+-- Build files have been written to: <REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0

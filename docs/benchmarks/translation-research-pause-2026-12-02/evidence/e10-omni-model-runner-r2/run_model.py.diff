@@ -1,0 +1,14 @@
+--- r1/run_model.py
++++ r2/run_model.py
+@@ -21,9 +21,9 @@
+ ROOT = pathlib.Path("<REPO>")
+ BASE = ROOT / ".build/translation-continuation-2026-12-01"
+ PREP = ROOT / ".build/e10-omni-prep"
+-SELF = BASE / "e10-omni-model-runner-r1/run_model.py"
++SELF = BASE / "e10-omni-model-runner-r2/run_model.py"
+ CHILD = SELF.with_name("child_origins.py")
+-CHILD_SHA = "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c"
++CHILD_SHA = "acd7f95dd864aab13406c6331f6a5f1a33f812256b7c49ea0c5df0a367d5bd83"
+ OPS_RUNNER = BASE / "e10-omni-ops-runner-r1/run_ops.py"
+ OPS_RUNNER_SHA = "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67"
+ OPS_RUN = BASE / "e10-omni-ops-run-r1/run.json"

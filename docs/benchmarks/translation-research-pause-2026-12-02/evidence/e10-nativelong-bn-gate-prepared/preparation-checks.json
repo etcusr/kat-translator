@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Python AST/CLI and frozen source preparation only; Swift not compiled",
+  "checks": {
+    "no_binary": true,
+    "no_build_receipt": true,
+    "no_results": true,
+    "schedule_documents": 14,
+    "known": 3,
+    "fresh": 4,
+    "source_hashes": true
+  }
+}

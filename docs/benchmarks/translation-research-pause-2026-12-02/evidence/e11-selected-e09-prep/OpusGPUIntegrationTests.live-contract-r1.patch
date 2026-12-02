@@ -1,0 +1,97 @@
+--- a/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift
++++ b/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift
+@@ -87,12 +87,20 @@
+         guard ProcessInfo.processInfo.environment["KAT_OPUS_GPU_TEST"] == "1" else { throw XCTSkip("Opt-in E05 GPU weights") }
+         try requireE05Resources()
+         let path = try XCTUnwrap(ProcessInfo.processInfo.environment["KAT_OPUS_GPU_PATH"])
++        // Selector retained; selected scalar3 and ready5 now have independent known oracles.
++        let packedWorker = Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/OpusPython/opus_gpu.py")
++        let workerSHA = SHA256.hash(data: try Data(contentsOf: packedWorker)).map { String(format: "%02x", $0) }.joined()
++        guard workerSHA == "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8" else {
++            XCTFail("This live selected-profile test requires the admitted E09 worker; historical E05 uses its frozen test source")
++            throw PipelineError.inference
++        }
+         let worker = OpusGPUTranslationBackend()
+         let router = RoutedTranslationBackend(opus: worker)
+         let image = ImageTranslationSession(backend: router)
++        do {
+         await image.prepare(URL(fileURLWithPath: path), model: .opusBig)
+         XCTAssertTrue(image.ready)
+-        // Frozen E05 en-maintenance + en-travel sources, known corpus; this is integration parity.
++        // Known E05 batch8/beam5 sources and actual outputs; scalar uses separate bridge cards.
+         let texts = [
+             "Machine 42 must remain switched off until the inspection is complete.",
+             "Replace the blue cable, but keep the red connector.",
+@@ -103,17 +111,35 @@
+             "Passengers who arrive after boarding closes must contact Lea at the desk.",
+             "Do not cancel the return journey when changing the outward date."
+         ]
+-        var scalar: [String] = []
+-        for text in texts {
+-            let result = try await router.translate(text: text, source: .english, target: .russian)
+-            scalar.append(result.text)
+-        }
++        // Retained actual E05 app-outputs SHA4af199ec…; no output is computed from scalar here.
++        let expectedReady = [
++            "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.",
++            "Замените синий кабель, но сохраните красный разъем.",
++            "Если давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.",
++            "Окончательная проверка назначена на четверг, а не на вторник.",
++            "Паром отправляется с пирса 6 в 21:10.",
++            "Билет включает в себя велосипед, но не включает в себя автомобиль.",
++            "Пассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.",
++            "Не отменяйте обратный рейс при изменении даты выезда."
++        ]
++        // Actual successful E09 bridge decision SHA2dd6ec16…; each scalar output is independent.
++        let scalarCases: [(SpeechLanguage, SpeechLanguage, String, String)] = [
++            (.english, .russian, "Leave the blue box in room 204, but do not open it.", "Оставьте синюю коробку в комнате 204, но не открывайте ее."),
++            (.russian, .english, "Оставьте синюю коробку в комнате 204, но не открывайте её.", "Leave the blue box in room 204, but do not open it.")
++        ]
++        var scalarOutputs: [String] = []
++        for (source, target, text, expected) in scalarCases {
++            let result = try await router.translate(text: text, source: source, target: target)
++            scalarOutputs.append(result.text)
++            XCTAssertEqual(result.text, expected, "Scalar must match its actual bridge oracle")
++        }
++        try recordE05("big-selected-scalar-oracles", sources: scalarCases.map { $0.2 }, outputs: scalarOutputs)
+         let pid = try XCTUnwrap(worker.workerProcessIdentifier)
+         let document = texts.joined(separator: "\n\n")
+         let ready = try await router.translateReady(texts: [document], source: .english, target: .russian,
+             progress: { _, _ in }, completed: { _, _ in })
+         XCTAssertEqual(ready.items.count, 1)
+-        XCTAssertEqual(ready.items.first?.text, scalar.joined(separator: "\n\n"))
++        XCTAssertEqual(ready.items.first?.text, expectedReady.joined(separator: "\n\n"))
+         let blocks = texts.enumerated().map { index, text in
+             ImageTextBlock(text: text, box: .init(x: 0, y: Double(index) / 8, width: 1, height: 0.1))
+         }
+@@ -121,7 +147,7 @@
+         await image.waitForIdle()
+         XCTAssertTrue(image.complete); XCTAssertNil(image.error)
+         XCTAssertEqual(image.translated.map(\.original), texts)
+-        XCTAssertEqual(image.translated.map(\.translation), scalar)
++        XCTAssertEqual(image.translated.map(\.translation), expectedReady)
+         XCTAssertEqual(image.translated.map(\.box), blocks.map(\.box))
+         // Request-level cancellation; the separate worker probe observes the native generation phase.
+         let cancelled = Task {
+@@ -131,14 +157,18 @@
+         try await Task.sleep(nanoseconds: 100_000_000); cancelled.cancel()
+         do { _ = try await cancelled.value; XCTFail("Ready request ignored cancellation") }
+         catch is CancellationError {} catch { XCTFail("Wrong ready cancellation: \(error)") }
+-        let voice = try await router.translate(text: texts[0], source: .english, target: .russian)
+-        XCTAssertEqual(voice.text, scalar[0], "Voice's scalar API must still work after ready work and cancellation")
++        let voice = try await router.translate(text: scalarCases[0].2, source: scalarCases[0].0, target: scalarCases[0].1)
++        XCTAssertEqual(voice.text, scalarCases[0].3, "Voice's scalar API must preserve its independent oracle after cancellation")
+         XCTAssertEqual(worker.workerProcessIdentifier, pid)
+         try recordE05("big-scalar-and-ocr", sources: texts, outputs: image.translated.map(\.translation))
+         try recordE05("big-ready-text", sources: [document], outputs: ready.items.map(\.text))
+         await image.close()
+         XCTAssertNil(worker.workerProcessIdentifier)
+-        print("E05_APP_BIG_READY_OK text=true ocr=true scalar=true cancellation=request-level reuse=true")
++        print("E05_APP_BIG_READY_OK text=true ocr=true scalar=true independentProfileOracles=true cancellation=request-level reuse=true")
++        } catch {
++            await image.close()
++            throw error
++        }
+     }
+ 
+     func testRealDirectionsReadyBatchAndScalarParity() async throws {

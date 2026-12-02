@@ -1,0 +1,627 @@
+{
+  "source_analysis": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/analysis.json",
+    "bytes": 651511,
+    "sha256": "1ac451b03c1de85d35d08c0ddb7dbec47d6f83d4ae70e000fc7c876dc5db2fe4"
+  },
+  "analyzer_reexecuted": false,
+  "pairs": [
+    {
+      "available": true,
+      "requests": 100,
+      "baseline_sum_seconds": 135.82994100020733,
+      "candidate_sum_seconds": 146.34377758426126,
+      "delta_seconds": 10.513836584053934,
+      "delta_percent": 7.740441103510376,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    {
+      "available": true,
+      "requests": 100,
+      "baseline_sum_seconds": 128.5757379125571,
+      "candidate_sum_seconds": 145.85659071581904,
+      "delta_seconds": 17.28085280326195,
+      "delta_percent": 13.440212814500407,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    {
+      "available": true,
+      "requests": 100,
+      "baseline_sum_seconds": 128.81294507964049,
+      "candidate_sum_seconds": 148.14069475175347,
+      "delta_seconds": 19.327749672112986,
+      "delta_percent": 15.004508793866433,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    }
+  ],
+  "drift": {
+    "available": true,
+    "requests": 100,
+    "baseline_sum_seconds": 135.82994100020733,
+    "candidate_sum_seconds": 129.84813225560356,
+    "delta_seconds": -5.981808744603768,
+    "delta_percent": -4.403895562757132,
+    "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+  },
+  "quantile_method": "nearest rank: sorted[ceil(p*n)-1]; p50 is not averaged for even n; p95 is descriptive",
+  "per_run": [
+    {
+      "id": "e10-hy30-final100-01-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "latency": {
+        "n": 100,
+        "sum": 135.82994100020733,
+        "mean": 1.3582994100020733,
+        "p50": 1.1107570830499753,
+        "p95": 2.5584954590303823,
+        "min": 0.4926583750639111,
+        "max": 5.164202708983794,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 6243947296,
+          "resident": 5581438976,
+          "resident_process_peak": 5893947392,
+          "thermal": 0,
+          "metal_allocated": 5936807936
+        },
+        "process_footprint_sampled_peak_bytes": 6243947296,
+        "process_footprint_sampled_peak_mib": 5954.692169189453,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 3.4439358330564573,
+          "metrics": {
+            "footprint": 5616128608,
+            "resident": 5569855488,
+            "resident_process_peak": 5893947392,
+            "thermal": 0,
+            "metal_allocated": 5316968448
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": {
+            "versions": {
+              "mlx": "0.32.5",
+              "mlx-lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": null,
+              "transformers": "5.17.0",
+              "tokenizers": "0.23.3"
+            },
+            "module_versions": {
+              "mlx.core": "0.32.5",
+              "mlx_lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": "0.7.0"
+            },
+            "import_origins": {
+              "index_mlx": {
+                "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+                "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+              },
+              "mlx.core": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx/core.cpython-311-darwin.so",
+                "sha256": "38a02a3ec532b2f9ca880069c7bd5e713628de31286e6640dff21e53e6a04e19"
+              },
+              "mlx_lm": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx_lm/__init__.py",
+                "sha256": "c414708c48b0cd919fa2e155363527566ede53bd58d5d88994050cb9762d3260"
+              },
+              "omlx": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/__init__.py",
+                "sha256": "7abe74e57325174d287501a98bdba144df985bfc7df4841010735aa83aeea2e4"
+              },
+              "omlx.custom_kernels.qwen35_prefill._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+                "sha256": "7baa2fa7a115b31ae940226a59107f656278b40e641892e27f49d0c23827a112"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.gdn": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/gdn.py",
+                "sha256": "a8e0991f97ca59e3157bf04ab7b8406d798cf961a7584f70e4942c1c373b1101"
+              },
+              "omlx.custom_kernels.qwen35_prefill": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/__init__.py",
+                "sha256": "74b4f6862377d21ad80ffc2bd7d6da1b7d17fd78d9f4e0f6fdc100e22557f563"
+              },
+              "omlx.custom_kernels.nax": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/nax.py",
+                "sha256": "a8b99c77f82a1efff7e7258b0e18590b7fd81b3d380072e7a6dcd450cb4f9dac"
+              },
+              "omlx.custom_kernels.decode_fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+                "sha256": "bc67637d16775ef2900a2181c03c7addb6d672380827954f8c0a439d82b4d92d"
+              },
+              "omlx.custom_kernels.decode_fast.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/__init__.py",
+                "sha256": "90cf834c0cf06eade49357d152751233b9f2d7a32662711acd55f0e73b9c6ea6"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-02-candidate",
+      "variant": "hy30-finalist-native-control",
+      "latency": {
+        "n": 100,
+        "sum": 146.34377758426126,
+        "mean": 1.4634377758426127,
+        "p50": 1.127716709044762,
+        "p95": 3.213976791012101,
+        "min": 0.40955049998592585,
+        "max": 5.399226999958046,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 335903528,
+          "resident": 19474792448,
+          "resident_process_peak": 19474825216,
+          "thermal": 0,
+          "metal_allocated": 19766640640
+        },
+        "process_footprint_sampled_peak_bytes": 335903528,
+        "process_footprint_sampled_peak_mib": 320.34256744384766,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 8.993993583018892,
+          "metrics": {
+            "footprint": 314342064,
+            "resident": 19452346368,
+            "resident_process_peak": 19452346368,
+            "thermal": 0,
+            "metal_allocated": 19765886976
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-03-candidate",
+      "variant": "hy30-finalist-native-control",
+      "latency": {
+        "n": 100,
+        "sum": 145.85659071581904,
+        "mean": 1.4585659071581905,
+        "p50": 1.1248001670464873,
+        "p95": 3.1575158330379054,
+        "min": 0.4370430000126362,
+        "max": 5.535306500038132,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 338230056,
+          "resident": 19876560896,
+          "resident_process_peak": 19876593664,
+          "thermal": 0,
+          "metal_allocated": 19766640640
+        },
+        "process_footprint_sampled_peak_bytes": 338230056,
+        "process_footprint_sampled_peak_mib": 322.56131744384766,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 1.271190083003603,
+          "metrics": {
+            "footprint": 316504800,
+            "resident": 19854622720,
+            "resident_process_peak": 19854622720,
+            "thermal": 0,
+            "metal_allocated": 19765886976
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-04-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "latency": {
+        "n": 100,
+        "sum": 128.5757379125571,
+        "mean": 1.285757379125571,
+        "p50": 1.0148933340096846,
+        "p95": 2.2976245409809053,
+        "min": 0.49740554206073284,
+        "max": 4.8486292499583215,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 6284448520,
+          "resident": 5585027072,
+          "resident_process_peak": 5894684672,
+          "thermal": 0,
+          "metal_allocated": 5977735168
+        },
+        "process_footprint_sampled_peak_bytes": 6284448520,
+        "process_footprint_sampled_peak_mib": 5993.3171463012695,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 3.4234175420133397,
+          "metrics": {
+            "footprint": 5607412344,
+            "resident": 5571837952,
+            "resident_process_peak": 5894684672,
+            "thermal": 0,
+            "metal_allocated": 5308579840
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": {
+            "versions": {
+              "mlx": "0.32.5",
+              "mlx-lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": null,
+              "transformers": "5.17.0",
+              "tokenizers": "0.23.3"
+            },
+            "module_versions": {
+              "mlx.core": "0.32.5",
+              "mlx_lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": "0.7.0"
+            },
+            "import_origins": {
+              "index_mlx": {
+                "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+                "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+              },
+              "mlx.core": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx/core.cpython-311-darwin.so",
+                "sha256": "38a02a3ec532b2f9ca880069c7bd5e713628de31286e6640dff21e53e6a04e19"
+              },
+              "mlx_lm": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx_lm/__init__.py",
+                "sha256": "c414708c48b0cd919fa2e155363527566ede53bd58d5d88994050cb9762d3260"
+              },
+              "omlx": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/__init__.py",
+                "sha256": "7abe74e57325174d287501a98bdba144df985bfc7df4841010735aa83aeea2e4"
+              },
+              "omlx.custom_kernels.qwen35_prefill._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+                "sha256": "7baa2fa7a115b31ae940226a59107f656278b40e641892e27f49d0c23827a112"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.gdn": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/gdn.py",
+                "sha256": "a8e0991f97ca59e3157bf04ab7b8406d798cf961a7584f70e4942c1c373b1101"
+              },
+              "omlx.custom_kernels.qwen35_prefill": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/__init__.py",
+                "sha256": "74b4f6862377d21ad80ffc2bd7d6da1b7d17fd78d9f4e0f6fdc100e22557f563"
+              },
+              "omlx.custom_kernels.nax": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/nax.py",
+                "sha256": "a8b99c77f82a1efff7e7258b0e18590b7fd81b3d380072e7a6dcd450cb4f9dac"
+              },
+              "omlx.custom_kernels.decode_fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+                "sha256": "bc67637d16775ef2900a2181c03c7addb6d672380827954f8c0a439d82b4d92d"
+              },
+              "omlx.custom_kernels.decode_fast.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/__init__.py",
+                "sha256": "90cf834c0cf06eade49357d152751233b9f2d7a32662711acd55f0e73b9c6ea6"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-05-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "latency": {
+        "n": 100,
+        "sum": 128.81294507964049,
+        "mean": 1.288129450796405,
+        "p50": 1.0494583339896053,
+        "p95": 2.2539264160441235,
+        "min": 0.4888059999793768,
+        "max": 4.952510957955383,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 6254170888,
+          "resident": 5583945728,
+          "resident_process_peak": 5893488640,
+          "thermal": 0,
+          "metal_allocated": 5944672256
+        },
+        "process_footprint_sampled_peak_bytes": 6254170888,
+        "process_footprint_sampled_peak_mib": 5964.4421463012695,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 2.4596106660319492,
+          "metrics": {
+            "footprint": 5607969400,
+            "resident": 5570281472,
+            "resident_process_peak": 5893488640,
+            "thermal": 0,
+            "metal_allocated": 5308579840
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": {
+            "versions": {
+              "mlx": "0.32.5",
+              "mlx-lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": null,
+              "transformers": "5.17.0",
+              "tokenizers": "0.23.3"
+            },
+            "module_versions": {
+              "mlx.core": "0.32.5",
+              "mlx_lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": "0.7.0"
+            },
+            "import_origins": {
+              "index_mlx": {
+                "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+                "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+              },
+              "mlx.core": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx/core.cpython-311-darwin.so",
+                "sha256": "38a02a3ec532b2f9ca880069c7bd5e713628de31286e6640dff21e53e6a04e19"
+              },
+              "mlx_lm": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx_lm/__init__.py",
+                "sha256": "c414708c48b0cd919fa2e155363527566ede53bd58d5d88994050cb9762d3260"
+              },
+              "omlx": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/__init__.py",
+                "sha256": "7abe74e57325174d287501a98bdba144df985bfc7df4841010735aa83aeea2e4"
+              },
+              "omlx.custom_kernels.qwen35_prefill._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+                "sha256": "7baa2fa7a115b31ae940226a59107f656278b40e641892e27f49d0c23827a112"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.gdn": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/gdn.py",
+                "sha256": "a8e0991f97ca59e3157bf04ab7b8406d798cf961a7584f70e4942c1c373b1101"
+              },
+              "omlx.custom_kernels.qwen35_prefill": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/__init__.py",
+                "sha256": "74b4f6862377d21ad80ffc2bd7d6da1b7d17fd78d9f4e0f6fdc100e22557f563"
+              },
+              "omlx.custom_kernels.nax": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/nax.py",
+                "sha256": "a8b99c77f82a1efff7e7258b0e18590b7fd81b3d380072e7a6dcd450cb4f9dac"
+              },
+              "omlx.custom_kernels.decode_fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+                "sha256": "bc67637d16775ef2900a2181c03c7addb6d672380827954f8c0a439d82b4d92d"
+              },
+              "omlx.custom_kernels.decode_fast.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/__init__.py",
+                "sha256": "90cf834c0cf06eade49357d152751233b9f2d7a32662711acd55f0e73b9c6ea6"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-06-candidate",
+      "variant": "hy30-finalist-native-control",
+      "latency": {
+        "n": 100,
+        "sum": 148.14069475175347,
+        "mean": 1.4814069475175347,
+        "p50": 1.1247447499772534,
+        "p95": 3.347348083043471,
+        "min": 0.409101500059478,
+        "max": 5.4576000419911,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 337722128,
+          "resident": 19876069376,
+          "resident_process_peak": 19876102144,
+          "thermal": 0,
+          "metal_allocated": 19766640640
+        },
+        "process_footprint_sampled_peak_bytes": 337722128,
+        "process_footprint_sampled_peak_mib": 322.07691955566406,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 1.2897441249806434,
+          "metrics": {
+            "footprint": 315865752,
+            "resident": 19854032896,
+            "resident_process_peak": 19854032896,
+            "thermal": 0,
+            "metal_allocated": 19765886976
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    },
+    {
+      "id": "e10-hy30-final100-07-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "latency": {
+        "n": 100,
+        "sum": 129.84813225560356,
+        "mean": 1.2984813225560357,
+        "p50": 1.0454416250577196,
+        "p95": 2.3311403329716995,
+        "min": 0.5168375830398872,
+        "max": 4.957590749952942,
+        "time_key": "total_seconds"
+      },
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 6246273824,
+          "resident": 5588926464,
+          "resident_process_peak": 5894799360,
+          "thermal": 0,
+          "metal_allocated": 5936627712
+        },
+        "process_footprint_sampled_peak_bytes": 6246273824,
+        "process_footprint_sampled_peak_mib": 5956.910919189453,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 2.4898644170025364,
+          "metrics": {
+            "footprint": 5608575608,
+            "resident": 5573246976,
+            "resident_process_peak": 5894799360,
+            "thermal": 0,
+            "metal_allocated": 5308579840
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 215.88M  free = 808.12M  (encrypted)",
+          "runtime": {
+            "versions": {
+              "mlx": "0.32.5",
+              "mlx-lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": null,
+              "transformers": "5.17.0",
+              "tokenizers": "0.23.3"
+            },
+            "module_versions": {
+              "mlx.core": "0.32.5",
+              "mlx_lm": "0.31.4.dev132+g94cdcae13",
+              "omlx": "0.7.0"
+            },
+            "import_origins": {
+              "index_mlx": {
+                "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+                "sha256": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c"
+              },
+              "mlx.core": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx/core.cpython-311-darwin.so",
+                "sha256": "38a02a3ec532b2f9ca880069c7bd5e713628de31286e6640dff21e53e6a04e19"
+              },
+              "mlx_lm": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/mlx_lm/__init__.py",
+                "sha256": "c414708c48b0cd919fa2e155363527566ede53bd58d5d88994050cb9762d3260"
+              },
+              "omlx": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/__init__.py",
+                "sha256": "7abe74e57325174d287501a98bdba144df985bfc7df4841010735aa83aeea2e4"
+              },
+              "omlx.custom_kernels.qwen35_prefill._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+                "sha256": "7baa2fa7a115b31ae940226a59107f656278b40e641892e27f49d0c23827a112"
+              },
+              "omlx.custom_kernels.qwen35_prefill.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so",
+                "sha256": "7cc6c6a1d065335334bba934d80b037a0b850340ebf3927ff1347f64197c9b97"
+              },
+              "omlx.custom_kernels.qwen35_prefill.gdn": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/gdn.py",
+                "sha256": "a8e0991f97ca59e3157bf04ab7b8406d798cf961a7584f70e4942c1c373b1101"
+              },
+              "omlx.custom_kernels.qwen35_prefill": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/qwen35_prefill/__init__.py",
+                "sha256": "74b4f6862377d21ad80ffc2bd7d6da1b7d17fd78d9f4e0f6fdc100e22557f563"
+              },
+              "omlx.custom_kernels.nax": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/nax.py",
+                "sha256": "a8b99c77f82a1efff7e7258b0e18590b7fd81b3d380072e7a6dcd450cb4f9dac"
+              },
+              "omlx.custom_kernels.decode_fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast.fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+                "sha256": "bc67637d16775ef2900a2181c03c7addb6d672380827954f8c0a439d82b4d92d"
+              },
+              "omlx.custom_kernels.decode_fast.fast._ext": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so",
+                "sha256": "6f7b2aca7ced7750ad5156ee3afdd05941fa9fcdc1d4bca089bf2ae4cf54455f"
+              },
+              "omlx.custom_kernels.decode_fast": {
+                "path": "<REPO>/Dependencies/build/index-mlx/IndexPython/omlx/custom_kernels/decode_fast/__init__.py",
+                "sha256": "90cf834c0cf06eade49357d152751233b9f2d7a32662711acd55f0e73b9c6ea6"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

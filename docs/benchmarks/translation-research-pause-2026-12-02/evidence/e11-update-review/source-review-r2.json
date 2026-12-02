@@ -1,0 +1,97 @@
+{
+  "schema": "kat.e11.update-independent-source-review.v2",
+  "status": "SOURCE_REVIEW_SUPPORTED_PENDING_TYPECHECK_BUILD_EXECUTION",
+  "created_utc": "2026-12-02T07:54:42.502794+00:00",
+  "host": "m1-max",
+  "scope": "Narrow exact r1-to-r2 source diff review; no helper imports/execution, Swift compiler/typechecker, fixture data, runtime/models, builds, signing, devices or E09 results",
+  "supersedes": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-review/source-review-r1.json",
+    "sha256": "72fd2cc3a3ef0099a2407ac3a942f0d41c6197ccf6e218313c613328daa78e6f"
+  },
+  "source_manifest": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-manifest-r2.json",
+    "sha256": "ce52e5617a310ff1c37d35269c07eba6b78788e72b615767c377ff6c8810d549"
+  },
+  "verified_small_manifest_files": [
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_fixture.py",
+      "bytes": 30367,
+      "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_preservation.swift",
+      "bytes": 27826,
+      "sha256": "678b0012b41e5de18297cc230a9192afda47cf38acd6bbb12ec6406709aaf93b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/README.ru.md",
+      "bytes": 18802,
+      "sha256": "f09eb4dfd94249ee1008d991079c763073c335e16352385c236af52b5d910572"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-checks-r3.json",
+      "bytes": 7649,
+      "sha256": "e7822cd921e907d8ff61309b0a368466239fd4bf00211ac48292916330b75849"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/check_sources_r3.py",
+      "bytes": 5967,
+      "sha256": "d5a75ee64f09683cfd4b46c8d76b3001c5f8291f93d449cc184948fd6ef5f9ee"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r3/MacMLXIntegrationTests.swift",
+      "bytes": 95265,
+      "sha256": "da2acfeef1bcd4304ac124092d97391b5f726fb23916fc1712d2f8b7e5c7cf36"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r3/KatMacApp.swift",
+      "bytes": 12162,
+      "sha256": "cbb62701d051d5c1ae9d75894f56405bcc1b2a629cb81408baffac2ca1a8f934"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/history-assertions-r2.patch",
+      "bytes": 5789,
+      "sha256": "8f1e57d327787214d75d1bcd0c71314635ffd9c64e132c332d5167338ecb3429"
+    }
+  ],
+  "python_helper_unchanged": {
+    "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306",
+    "ast": "PASS"
+  },
+  "swift_template": {
+    "sha256": "678b0012b41e5de18297cc230a9192afda47cf38acd6bbb12ec6406709aaf93b",
+    "bytes": 27826
+  },
+  "exact_diff": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/history-assertions-r2.patch",
+    "sha256": "8f1e57d327787214d75d1bcd0c71314635ffd9c64e132c332d5167338ecb3429",
+    "matches_recomputed_unified_diff": true
+  },
+  "resolved_findings": [
+    {
+      "id": "U01",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Returned audio UUID is required; exact stored entry kind/source/target/text/audio/image flags and exact input byte/SHA pin are checked. Baseline Text entry is bound to the returned translation and EN/ES labels."
+    },
+    {
+      "id": "U02",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "Verify and rollback require exactly one new UUID outside old IDs and bind that exact entry to actual original/translated text, EN/ES languages, translation kind and absence of audio/image flags; previous preservation assertions remain."
+    }
+  ],
+  "remaining_concrete_source_blockers": [],
+  "api_review": "Inspected declarations support the used calls and Spanish/English enum cases; no concrete type mismatch found. Only producer-recorded frontend parse2/2 exists, not typecheck/build evidence.",
+  "preserved": [
+    "Python preparation/build/stage/seal/activation unchanged",
+    "pre-AppModel backup/startup hook unchanged",
+    "unfinishedAutomaticModelLoad remains covered by cleanup",
+    "original full fixture guard/settings/core-r4 helper pin unchanged",
+    "old r1 source copies and review preserved"
+  ],
+  "required_future_evidence": [
+    "Actual fresh before/after build-for-testing with frozen sources/settings",
+    "Exact one-test seed/verify/(optional rollback)/cleanup xcresult1/1/0/0",
+    "Actual installed package receipts, preserved model/history/audio snapshots and post-cleanup preference proof",
+    "No production/Store update or combined Voice/device acceptance inferred from this fixture"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "SOURCE_FROZEN_PENDING_ROOT_REVIEW_AND_EXECUTION",
+  "active_source_manifest": "source-manifest-r2.json",
+  "files": {
+    "README.ru.md": {
+      "bytes": 11122,
+      "sha256": "880f3cb6af85d9b3db53da5cfec3a0e553347347dff35d1bfa241ffac6703dd1"
+    },
+    "blind_finalist.py": {
+      "bytes": 21340,
+      "sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335"
+    },
+    "final100-label-key.private-until-review.hex": {
+      "bytes": 65,
+      "sha256": "0870b257c8cb31947f1ea7a4b4e0a2dc63cad0ae3ca6aa08170211068715bbcb"
+    },
+    "input-pins.json": {
+      "bytes": 3808,
+      "sha256": "4ada666b98f5ae1e38b002962dbd5514457f5af8f14824728843d4fff758c3cd"
+    },
+    "revisions/blind_finalist.before-cohort-clarification.py": {
+      "bytes": 20512,
+      "sha256": "6eadcc3419cca6bbdbe00c2fd173c83e0046ec2593660c863760eea452e6b778"
+    },
+    "source-checks-r2.json": {
+      "bytes": 1072,
+      "sha256": "ad3e84260259e751543d3167c2c03978e58d9940c597b8da5763723cced42035"
+    },
+    "source-checks.json": {
+      "bytes": 819,
+      "sha256": "306c6cb3a9e6e4058cd80c3458f0376df2f6f0ff0d4729486e8eff11b2cac015"
+    },
+    "source-manifest-r2.json": {
+      "bytes": 1181,
+      "sha256": "03c2554e6d32657248ca4154a81bd893890a2aaf37d330faee15985292362d09"
+    },
+    "source-manifest.json": {
+      "bytes": 996,
+      "sha256": "d4dc3bff9ab9471b1431216aeefb66fdb8d6a1386c45806b19f7e69f6891f95f"
+    },
+    "working80-label-key.private-until-review.hex": {
+      "bytes": 65,
+      "sha256": "c16398fd7880cb1059b6594b25ec47e9a3726a44513148f2c61a8364a78cf45c"
+    }
+  },
+  "actual_helper_execution": false,
+  "heldout20_or_all100_read": false,
+  "output_or_model_read": false
+}

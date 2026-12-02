@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "SOURCE_AND_AST_CHECKED_EXECUTION_PENDING",
+  "helper_sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335",
+  "functions": [
+    "need",
+    "digest",
+    "load_frozen",
+    "build",
+    "main"
+  ],
+  "parent_small_pins_checked": 8,
+  "checks": [
+    "Python AST",
+    "all7 process receipt gate before current corpus read",
+    "final100 working review gate before current corpus read",
+    "reuse exact base metadata/order/full-output/mask functions",
+    "no model verification or model load call",
+    "Explicit E03 fresh8/E09 working43 source exposure in every packet",
+    "Current E10 screen8 evidence remains outside80/100 and required for decision"
+  ],
+  "helper_imported_or_executed": false,
+  "actual_results_read": false,
+  "new_heldout20_or_all100_opened": false,
+  "working_schema_scope": "Only keys/types/cohort counts inspected in preparation; no text values printed",
+  "runtime_or_weight_hashed": false,
+  "previous_checks_sha256": "306c6cb3a9e6e4058cd80c3458f0376df2f6f0ff0d4729486e8eff11b2cac015"
+}

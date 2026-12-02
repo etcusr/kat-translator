@@ -1,0 +1,63 @@
+{
+  "runtime": "ct2-4.6.0-cpu-int8-directions",
+  "library": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3520872,
+    "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/corpus.json",
+    "bytes": 956,
+    "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1"
+  },
+  "manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/model-pins.json",
+    "bytes": 6179,
+    "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+  },
+  "direction_map": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/direction-map.json",
+    "bytes": 812,
+    "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+  },
+  "direction_map_source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/direction-map.json",
+    "bytes": 812,
+    "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+  },
+  "beam": 5,
+  "batch": 1,
+  "token_budget": 960,
+  "factor": "one active native translator versus one resident translator per direction",
+  "pilot": "Three passes of four short turns in strict alternating corpus order, actual model load counter.",
+  "gate": {
+    "minimum_loading_prepare_fraction_percent": 10.0
+  },
+  "design": "If gate passes: 10 passes/block, three alternating paired blocks and first/end control, full corpus conditioning.",
+  "repeats_are_not_independent_quality_cases": true,
+  "unique_quality_cases": 4,
+  "telemetry": "Native load_count before/after, per-request cache_hit, all live contexts, process footprint/RSS/Metal separate.",
+  "unload": "Explicit unload/reload and identical recovered output in every process. OS memory pressure and app dispatch remain E11 acceptance.",
+  "artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e06.py",
+      "bytes": 7606,
+      "sha256": "4ba14f94907d744b4194c940159a47263ebf0f6abc93d7dfe33d01ef6efa388b"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+      "bytes": 7215,
+      "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+    }
+  ]
+}

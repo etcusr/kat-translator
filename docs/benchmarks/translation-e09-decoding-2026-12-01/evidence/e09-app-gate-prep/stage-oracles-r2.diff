@@ -1,0 +1,56 @@
+--- stage_oracles.r1.py
++++ stage_oracles.py
+@@ -22,6 +22,9 @@
+     "xcresult-summary.json": "27a7da08c927b3642a27b4e45f6cad4e0054aeaeba96d9d9f6358b30d89d884e",
+     "app-outputs.json": "4af199ecff48aa87136c261667837cdb9bfa3e07960b25315dfc176ecd291277",
+ }
++BRIDGE_HELPER = dict(path=str(BASE / "e09-scalar-bridge-prep/scalar_bridge.py"),
++                     bytes=35442,
++                     sha256="32c3079168c338be01f0c571f978a2d9eda063a5e45888b4e26a08efda58e405")
+ IDS = ["bridge-en-ru", "bridge-en-uk", "bridge-en-be",
+        "bridge-ru-en", "bridge-uk-en", "bridge-be-en"]
+ 
+@@ -69,6 +72,11 @@
+     prepared_pin = completed["prepared"]
+     prepared = checked(prepared_pin)
+     require(prepared["schema"] == "kat.e09.scalar-bridge-prepared.v2", "Only reviewed bridge v2")
++    require(prepared["helper"] == BRIDGE_HELPER and
++            pin(BRIDGE_HELPER["path"]) == BRIDGE_HELPER, "Exact reviewed bridge helper required")
++    inputs = {Path(x["path"]).name: x for x in prepared["inputs"]}
++    for name in ("baseline_opus_gpu.py", "candidate_scalar_ruen_opus_gpu.py"):
++        require(pin(inputs[name]["path"]) == inputs[name], "Prepared worker input changed: " + name)
+     decision = checked(completed["comparison"])
+     operations = checked(completed["operations"])
+     require(decision["status"] == "FUNCTIONAL_SCALAR_BRIDGE_SUPPORTED" and
+@@ -86,6 +94,14 @@
+                 operation["exit_code"] == 0 and operation["timed_out"] is False and
+                 operation["prepared"] == prepared_pin and operation["pid"] == summary["actual_pid"],
+                 "Successful matching process exit and summary required")
++        expected_argv = [prepared["executable"], "-S", "-B", BRIDGE_HELPER["path"],
++            "probe", "--prepared", prepared_pin["path"],
++            "--before", summary["before_verification"]["path"], "--variant", role,
++            "--output", str(Path(summary["raw"]["path"]).parent)]
++        require(operation["argv"] == expected_argv and
++                operation["environment"] == prepared["environment"],
++                "Actual bridge argv/environment/variant must match the pinned prepared inputs")
++        require(pin(operation["log"]["path"]) == operation["log"], "Actual process log changed")
+         require(pin(summary["raw"]["path"]) == summary["raw"], "Successful variant raw evidence changed")
+         before = checked(summary["before_verification"])
+         require(before["status"] == "verified" and before["phase"] == "before" and
+@@ -96,7 +112,6 @@
+             after["prepared"] == prepared_pin and
+             after["started_unix"] >= max(x["finished_unix"] for x in summaries),
+             "Actual postflight must follow both scalar probes")
+-    inputs = {Path(x["path"]).name: x for x in prepared["inputs"]}
+     candidate = inputs["candidate_scalar_ruen_opus_gpu.py"]
+     require(pin(candidate["path"]) == candidate, "Prepared candidate worker changed")
+     require(app_prep["source_sha256"]["shared/native/OpusGPU/opus_gpu.py"] == candidate["sha256"] and
+@@ -145,7 +160,7 @@
+     items, document = groups["big-scalar-and-ocr"], groups["big-ready-text"]
+     require(len(items["sources"]) == len(items["outputs"]) == 8 and
+             document["sources"] == ["\n\n".join(items["sources"])] and
+-            document["outputs"] == ["\n\n".join(items["outputs"])], "Exact retained actual batch5 outputs")
++            document["outputs"] == ["\n\n".join(items["outputs"])], "Exact retained actual batch8 with beam5 outputs")
+     # Bind the reused app fixture tree to the same 18 source model hashes used by the bridge.
+     bridge_root = Path(prepared["model_binding"]["model_root"])
+     expected = {}

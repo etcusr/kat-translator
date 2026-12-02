@@ -1,0 +1,88 @@
+{
+  "scope": "E00 actual OPUS direction packages: eight synthetic engine requests; two per direction; not a broad multilingual quality benchmark.",
+  "origin": "Authored before the E00 direction inference runs. No private user text.",
+  "catalog": "assets/catalogs/opus-direction-packages.json",
+  "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214",
+  "cases": [
+    {
+      "id": "en-es-negation-time",
+      "source": "en",
+      "target": "es",
+      "text": "Do not cancel the reservation. The train leaves at 18:40, not at 18:14.",
+      "checks": [
+        "Preserve the prohibition on cancellation.",
+        "Preserve 18:40 as departure and reject 18:14."
+      ]
+    },
+    {
+      "id": "en-es-parts",
+      "source": "en",
+      "target": "es",
+      "text": "Send the 12 replacement parts to Ana on Thursday. Keep the two damaged parts for inspection.",
+      "checks": [
+        "Keep Ana as recipient and Thursday as delivery day.",
+        "Preserve 12 replacement parts and two damaged parts kept for inspection."
+      ]
+    },
+    {
+      "id": "es-en-price",
+      "source": "es",
+      "target": "en",
+      "text": "La habitación cuesta 85 euros por noche; el desayuno no está incluido.",
+      "checks": [
+        "Preserve 85 euros per night.",
+        "Breakfast is not included."
+      ]
+    },
+    {
+      "id": "es-en-condition",
+      "source": "es",
+      "target": "en",
+      "text": "Si el paquete llega después del viernes, no lo devuelva. Llame primero a Luis.",
+      "checks": [
+        "Condition is arrival after Friday.",
+        "Do not return the package; call Luis first."
+      ]
+    },
+    {
+      "id": "ru-de-pressure",
+      "source": "ru",
+      "target": "de",
+      "text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара.",
+      "checks": [
+        "Do not switch the pump off until the pressure falls below the threshold.",
+        "Threshold is 2.5 bar, not 25 or an upper-bound condition."
+      ]
+    },
+    {
+      "id": "ru-de-roles",
+      "source": "ru",
+      "target": "de",
+      "text": "Анна передала Олегу три ключа. Четвёртый ключ остался у неё.",
+      "checks": [
+        "Anna gives Oleg three keys.",
+        "The fourth key remains with Anna."
+      ]
+    },
+    {
+      "id": "de-ru-date",
+      "source": "de",
+      "target": "ru",
+      "text": "Der Zug fährt am 12. Dezember um 07:35 Uhr ab. Bitte kommen Sie zehn Minuten früher.",
+      "checks": [
+        "Departure is December 12 at 07:35.",
+        "Arrival should be ten minutes earlier."
+      ]
+    },
+    {
+      "id": "de-ru-replacement",
+      "source": "de",
+      "target": "ru",
+      "text": "Ersetzen Sie nur das beschädigte Kabel, nicht den gesamten Sensor.",
+      "checks": [
+        "Replace only the damaged cable.",
+        "Do not replace the entire sensor."
+      ]
+    }
+  ]
+}

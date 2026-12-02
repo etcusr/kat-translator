@@ -1,0 +1,142 @@
+{
+  "status": "reviewed_shared_stress_incompleteness_no_new_runtime_difference",
+  "generated_unix": 1796190960.592117,
+  "identity_disclosure": "Runtime/profile identities were known; this is a non-blinded content review plus independent raw recomputation.",
+  "new_functional_short_inputs": [
+    {
+      "id": "en-negation",
+      "source_text": "Do not switch off the router until the update has finished.",
+      "target": "ru",
+      "full_output": "Не выключайте маршрутизатор до завершения обновления.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены запрет выключения маршрутизатора и условие завершения обновления."
+    },
+    {
+      "id": "ru-condition",
+      "source_text": "Если поезд задержится, позвоните Анне, а не Борису.",
+      "target": "en",
+      "full_output": "If the train is delayed, call Anna, not Boris.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены условие задержки поезда, адресат Анна и исключение Бориса."
+    },
+    {
+      "id": "en-number",
+      "source_text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+      "target": "ru",
+      "full_output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены 12,5 кг, 24 бутылки и признак запечатанной упаковки; package передан словом «пакет»."
+    },
+    {
+      "id": "ru-time",
+      "source_text": "Встреча начнётся завтра в половине восьмого утра.",
+      "target": "en",
+      "full_output": "The meeting will start tomorrow at half past seven in the morning.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "«В половине восьмого утра» правильно передано как 07:30; сохранены завтра и начало встречи."
+    },
+    {
+      "id": "en-roles",
+      "source_text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+      "target": "ru",
+      "full_output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены передача велосипеда Алисой Бобу, возврат ей и вторник."
+    },
+    {
+      "id": "ru-list",
+      "source_text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+      "target": "en",
+      "full_output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены три строки и количества: два яблока, три груши, один лимон."
+    },
+    {
+      "id": "en-unicode",
+      "source_text": "The sign says “Café № 7” — it is open until 18:30.",
+      "target": "ru",
+      "full_output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Café локализовано как «Кафе»; сохранены№ 7 и 18:30. Это проверка смысла, не отдельное требование побуквенно сохранить название."
+    },
+    {
+      "id": "ru-last-sentence",
+      "source_text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+      "target": "en",
+      "full_output": "The first box is blue. The second box is red. Do not open the second box.",
+      "assessment": "no_material_semantic_error_detected_in_this_limited_review",
+      "note": "Сохранены цвета обеих коробок и запрет открывать именно вторую."
+    }
+  ],
+  "exact_overlap_with_declared_known_timing_corpus": 0,
+  "new_lifecycle_long": {
+    "source_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+    "target": "en",
+    "full_output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+    "prompt_tokens": 605,
+    "source_numbered_entries": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "output_numbered_entries": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "assessment": "All 8 complete entries retain twelve/four boxes, warehouse placement, the do-not-open condition, weight/report to Anna and tomorrow-morning deadline.",
+    "recovery_scope": "The full 2502-character reference is identical across 4 trace profiles and each of 8 same-input prefill/partial cancellation recoveries."
+  },
+  "known_stress": {
+    "id": "mtp-synthetic_long_ru",
+    "source_text": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. ",
+    "full_output": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+    "source_unit": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера.",
+    "output_unit": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+    "source_exact_repetition_count": 12,
+    "output_exact_repetition_count": 11,
+    "source_chars": 1848,
+    "output_chars": 1891,
+    "prompt_tokens": 511,
+    "process_runs": 7,
+    "return_code": 0,
+    "assessment": "Shared incompleteness: one whole repeated four-sentence unit is omitted despite code 0. All units that remain preserve the twenty/ten books, locations and opening time. Output equality does not establish semantic completeness.",
+    "attribution": "Observed in both 0.6.0 and 1.1.0 MTP2; no new runtime regression or quality correction. This is a known repeated synthetic stress input, separate from the new 605-token lifecycle long fixture."
+  },
+  "known_ordinary_scope": "All 29 known ordinary saved timing responses are stable and cross-runtime equal. They were not all semantically re-scored in this review; equality is not a blanket claim of error-free translation.",
+  "changed_timing_outputs": 0,
+  "within_variant_unstable_timing_outputs": 0,
+  "conclusion": "No observed quality correction or state-correctness difference supports a product upgrade by itself. Shared known stress incompleteness is retained explicitly.",
+  "sources": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/summary-after-08-profiles.json",
+      "bytes": 89087,
+      "sha256": "56c2f742d117d97dbaea779302afe94bba86d6214a8f3517765e252f6ab30891"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/timing-independent.json",
+      "bytes": 161690,
+      "sha256": "a9489c718e0a194251125d2126d2193603b5f7a3ff18bf9109db0c246e226b1b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-nomtp.json",
+      "bytes": 64197,
+      "sha256": "cc03e2ca96b6b3958d5717aa4a51292884894cac7374c96abfcd2e7342689fdc"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07-review/profile-baseline-nomtp-trace.json",
+      "bytes": 157515,
+      "sha256": "a34651b38a0a00b7a2b008a8901ef9287c5cdd4c5f9bf390b46dcda80baeec4d"
+    }
+  ]
+}

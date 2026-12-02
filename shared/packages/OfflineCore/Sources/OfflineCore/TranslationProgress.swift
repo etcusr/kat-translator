@@ -18,6 +18,8 @@ public struct TranslationWork: Sendable {
     private let total: Int
     public init(pieces: [String]) { self.pieces = pieces; total = pieces.reduce(0) { $0 + $1.count } }
     public var current: String? { index < pieces.count ? pieces[index] : nil }
+    /// A bounded lookahead does not advance source progress.
+    public func upcoming(limit: Int) -> [String] { Array(pieces.dropFirst(index).prefix(max(0, limit))) }
     public var progress: TranslationProgress { .init(completedCharacters: completed, totalCharacters: total, completedParts: index, totalParts: pieces.count, revision: revision) }
     public mutating func completeCurrent() {
         guard let current else { return }

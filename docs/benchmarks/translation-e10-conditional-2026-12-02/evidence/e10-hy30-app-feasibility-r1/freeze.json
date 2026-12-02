@@ -1,0 +1,16 @@
+{
+  "schema": "kat.hy30.source-feasibility.freeze.v1",
+  "scope": "source only; no promotion; final100/new20 unread",
+  "files": [
+    {
+      "path": "README.ru.md",
+      "bytes": 14106,
+      "sha256": "687b3f887fbc795be6452b86b9fdc0b630d20d181141b6da7896522741f47a6e"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 5126,
+      "sha256": "f35dd473954c648a6d1ef85716a8583fad5fa5989f0195c73d7da2fc6c8e2fa7"
+    }
+  ]
+}

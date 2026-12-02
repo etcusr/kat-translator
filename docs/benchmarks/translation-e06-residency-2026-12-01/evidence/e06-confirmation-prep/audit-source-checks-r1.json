@@ -1,0 +1,21 @@
+{
+  "status": "prepared_not_run",
+  "source": "audit_app.py",
+  "sha256": "bee567f8263df3f1c7a27069b9c12e542e3d096cda58c1282a36455f7e666245",
+  "validation": [
+    "AST parse PASS",
+    "compile in memory PASS; no execution",
+    "stdlib-only imports; no inference/native/model imports"
+  ],
+  "required_completed_series": true,
+  "expected_helper_sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa",
+  "expected_corpus_sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1",
+  "scope": "Independent arithmetic and raw integrity recomputation; author also prepared parts of harness; not blinded independent quality review",
+  "run_after_completed_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e06-confirmation-prep/audit_app.py",
+    "--series",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r2"
+  ]
+}

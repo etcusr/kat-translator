@@ -1,0 +1,12 @@
+--- r2:verify_report+unchanged_functions
++++ r3:one_guard_replacement
+@@ -37,8 +37,7 @@
+          "Observed language/audio dtype/device differs from pinned load policy/checkpoint")
+     need("language_attention" in actual and "audio_attention" in actual, "Missing attention observations")
+     generation_config = report["generation_config"]
+-    need(generation_config.get("num_beams") == 1 and generation_config.get("num_return_sequences") == 1 and
+-         generation_config.get("do_sample") is False, "Unexpected generation configuration")
++    validate_report_generation(generation_config, report.get("cases"), SOURCE_DEFAULTS)
+     need(finite_number(report.get("load_and_verify_seconds")), "Missing load/verify time")
+     ids = contract(phase)["fixture_ids"]
+     by_id = {r["id"]: r for r in fixture["cases"]}

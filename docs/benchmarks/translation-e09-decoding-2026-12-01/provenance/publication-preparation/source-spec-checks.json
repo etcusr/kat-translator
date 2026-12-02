@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_SPEC_READY",
+  "files": 403,
+  "source_bytes": 49919863,
+  "max_file_bytes": 6350480,
+  "relative_links": 102,
+  "broken_links": [],
+  "unchanged_response_fields": 27119,
+  "all_json_string_leaves": 451203,
+  "named_text_output_path_redactions": [],
+  "export_performed": false,
+  "note": "In-memory simulation of existing publish_stage path replacements; original files unchanged. No model/runtime reads. Root owns actual export and final validator.",
+  "all_json_path_redactions": 2554,
+  "metadata_reference_fields": [
+    {
+      "source": ".build/translation-continuation-2026-12-01/e09-app-tests-r1/acceptance.json",
+      "key_path": [
+        "outputs",
+        "path"
+      ],
+      "classification": "metadata-reference-dictionary; not an output string",
+      "original_bytes": 122,
+      "published_bytes": 83
+    }
+  ]
+}

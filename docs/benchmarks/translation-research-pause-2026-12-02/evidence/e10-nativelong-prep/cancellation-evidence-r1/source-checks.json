@@ -1,0 +1,309 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "predicate_checks": [
+    {
+      "name": "observed_before_request",
+      "args": [
+        "observed_partial",
+        false,
+        0.5,
+        0.51
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "equal_observed_request",
+      "args": [
+        "observed_partial",
+        false,
+        0.5,
+        0.5
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "watchdog_then_late_partial",
+      "args": [
+        "watchdog",
+        true,
+        0.7,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "watchdog_despite_earlier_partial",
+      "args": [
+        "watchdog",
+        true,
+        0.4,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "time_based_reason",
+      "args": [
+        "timeout",
+        false,
+        0.4,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "watchdog_flag_forbids_observed",
+      "args": [
+        "observed_partial",
+        true,
+        0.4,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "pre_cancel",
+      "args": [
+        "pre_cancel",
+        false,
+        0.5,
+        0.0
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "no_cancel",
+      "args": [
+        null,
+        false,
+        0.4,
+        null
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "no_partial",
+      "args": [
+        "observed_partial",
+        false,
+        null,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "no_request_timestamp",
+      "args": [
+        "observed_partial",
+        false,
+        0.4,
+        null
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "partial_after_request",
+      "args": [
+        "observed_partial",
+        false,
+        0.51,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "negative_timestamp",
+      "args": [
+        "observed_partial",
+        false,
+        -0.1,
+        0.5
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "ast": "PASS",
+  "unchanged_independent_build_source_pins": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_profile.py",
+      "expected": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e",
+      "actual": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_prepare.py",
+      "expected": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc",
+      "actual": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_document.py",
+      "expected": "ff6c5abbde5d70a4d42883b15fd7192069a5b09c0ce033ed485cd37d813c28c3",
+      "actual": "ff6c5abbde5d70a4d42883b15fd7192069a5b09c0ce033ed485cd37d813c28c3",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/TranslationRuntime.cpp",
+      "expected": "e59620a7e477ceda5f51c8a1f83b7f646a21b5cad4695f6639bb16a729c1e015",
+      "actual": "e59620a7e477ceda5f51c8a1f83b7f646a21b5cad4695f6639bb16a729c1e015",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/TranslationRuntime.h",
+      "expected": "a4c7a92f9674c96febd76b7c469d7c8e1aaea153a3cabc908e3b9089381984b8",
+      "actual": "a4c7a92f9674c96febd76b7c469d7c8e1aaea153a3cabc908e3b9089381984b8",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/exports.txt",
+      "expected": "92ad6318222d9b27f78f87ee4f99514f62ecac5eb6059ef79cb9ef6d0d1e6516",
+      "actual": "92ad6318222d9b27f78f87ee4f99514f62ecac5eb6059ef79cb9ef6d0d1e6516",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/build.py",
+      "expected": "5092cb7870d213db8b38af15985de33f8fc319ab9361d0227c0f9364d8fb681e",
+      "actual": "5092cb7870d213db8b38af15985de33f8fc319ab9361d0227c0f9364d8fb681e",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r1/manifest.json",
+      "expected": "b7445b527b6205f5b8ce131147b2687fa1a739073f7d1a3cd3ea4c92e860300d",
+      "actual": "b7445b527b6205f5b8ce131147b2687fa1a739073f7d1a3cd3ea4c92e860300d",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+      "expected": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19",
+      "actual": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/frozen-llama-d812-inputs/manifest.json",
+      "expected": "0cee9082232871a4b2342c26594e07ca21f1ff4c33c22465fc0f3d2ed2abca33",
+      "actual": "0cee9082232871a4b2342c26594e07ca21f1ff4c33c22465fc0f3d2ed2abca33",
+      "passed": true
+    }
+  ],
+  "bn_small_source_pins": [
+    {
+      "path": "<REPO>/scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+      "expected": "c1bf366a04b7333fd1de2eaf41d4455eba953dab58eb3f6d01ac9824290f6e01",
+      "actual": "c1bf366a04b7333fd1de2eaf41d4455eba953dab58eb3f6d01ac9824290f6e01",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+      "expected": "5250faafa7975d836b501536085adfcb72a2a6ae690f2b9ef9fd6bfa99b455c0",
+      "actual": "5250faafa7975d836b501536085adfcb72a2a6ae690f2b9ef9fd6bfa99b455c0",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+      "expected": "191ab4983d301fc06594af315cf87d9c80113077590e81bbff49fd77e459ef6a",
+      "actual": "191ab4983d301fc06594af315cf87d9c80113077590e81bbff49fd77e459ef6a",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+      "expected": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786",
+      "actual": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "expected": "7a47b13f18fcc90075ec8133efb497b3bfb3a283105bdf33a3ec48b882572a66",
+      "actual": "7a47b13f18fcc90075ec8133efb497b3bfb3a283105bdf33a3ec48b882572a66",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/apps/macos/MLXTranslationBackend.swift",
+      "expected": "5132af61ee5880fe4f02f760d35efa2928d103f2c04d4b7155c7e00657abb103",
+      "actual": "5132af61ee5880fe4f02f760d35efa2928d103f2c04d4b7155c7e00657abb103",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "expected": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f",
+      "actual": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-context-terms/corpus_runner.py",
+      "expected": "250cf12dcba69239ea46db611f7ff9ab2b69f41c31745c1a8472b049d3bf90f7",
+      "actual": "250cf12dcba69239ea46db611f7ff9ab2b69f41c31745c1a8472b049d3bf90f7",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-context-terms/runner.py",
+      "expected": "cb9d544377140bcbd2e6b4d14a357697cb4f45e37cf1d1c4245194756a86404a",
+      "actual": "cb9d544377140bcbd2e6b4d14a357697cb4f45e37cf1d1c4245194756a86404a",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "expected": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017",
+      "actual": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "expected": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005",
+      "actual": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/shared/native/IndexMLX/index_mlx.py",
+      "expected": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+      "actual": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/Dependencies/index-mlx.lock.json",
+      "expected": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674",
+      "actual": "79f7b044bb3678417704a16e623939291581ba86384a12f94b389265e70de674",
+      "passed": true
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-context-terms/document_gate.py",
+      "expected": "6797a453791d63777452da5b140e73ca422b075679a6a276fe7cd65246c1254b",
+      "actual": "6797a453791d63777452da5b140e73ca422b075679a6a276fe7cd65246c1254b",
+      "passed": true
+    }
+  ],
+  "scientific_plan_fields_unchanged": true,
+  "native_model_execution": false,
+  "downloads_builds": false,
+  "large_inputs_rehashed": false,
+  "not_executed": [
+    "Native smoke",
+    "Model inference",
+    "Jinja/tokenizer render rerun",
+    "Frozen archive hashing",
+    "Native build"
+  ]
+}

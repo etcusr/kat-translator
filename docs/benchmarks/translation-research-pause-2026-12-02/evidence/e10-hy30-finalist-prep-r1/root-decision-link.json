@@ -1,0 +1,10 @@
+{
+  "schema": "kat.hy30.finalist-root-decision-link.v1",
+  "decision": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen-decision-r1.json",
+    "bytes": 4928,
+    "sha256": "47188ea5cc3d33fc99256b7e04ed676ac5dbde4309dfb10ac425281a042a79a5"
+  },
+  "scope": "Scientific admission for working80 only; preparation/model hashes/series not executed here; final100 remains gated",
+  "metadata_linkage_matches": true
+}

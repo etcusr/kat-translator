@@ -1,0 +1,6 @@
+{
+  "status": "failed-before-compile",
+  "time": 1796182816.553111,
+  "cause": "CMake build framework omits public header directory until install; isolated copy now creates it explicitly",
+  "baseline_modified": false
+}

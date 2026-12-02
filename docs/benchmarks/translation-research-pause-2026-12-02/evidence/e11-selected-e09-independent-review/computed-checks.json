@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "NARROW_STATIC_REVIEW_PASS",
+  "errors": [],
+  "originals": [
+    {
+      "name": "e11_candidate_checks.swift",
+      "unchanged": true
+    },
+    {
+      "name": "e11_closed_audio_cases.json",
+      "unchanged": true
+    },
+    {
+      "name": "e11_fullchain_common.swift",
+      "unchanged": true
+    },
+    {
+      "name": "e11_guard_support.swift",
+      "unchanged": true
+    },
+    {
+      "name": "e11_prepare_app_host.py",
+      "unchanged": true
+    },
+    {
+      "name": "e11_prepare_fixtures.py",
+      "unchanged": true
+    },
+    {
+      "name": "packaged_runtime_probe.py",
+      "unchanged": true
+    }
+  ],
+  "measured_suffix_byte_equal": true,
+  "audio_byte_equal": true,
+  "fixtures_helper_byte_equal": true,
+  "scalar_oracles_exact_actual_E09_app": true,
+  "ready_oracles_exact_actual_E09_E05": true,
+  "same_18_model_pins": true,
+  "live_ready8_literals_exact": true,
+  "live_scalar2_literals_exact": true,
+  "live_patch_unapplied": true,
+  "four_diffs_exact": {
+    "e11_prepare_app_host.py": true,
+    "e11_fullchain_common.swift": true,
+    "e11_candidate_checks.swift": true,
+    "packaged_runtime_probe.py": true
+  },
+  "python_AST": 3,
+  "swift_frontend_typecheck_build_execution": false
+}

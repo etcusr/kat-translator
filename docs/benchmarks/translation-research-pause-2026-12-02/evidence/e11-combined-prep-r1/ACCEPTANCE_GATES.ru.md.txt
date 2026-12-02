@@ -1,0 +1,136 @@
+# E11: границы приёмки, установленные приложения и сохранность данных
+
+Статус: **source-only подготовка, 1 декабря 2026 года, M1 Max**. Документ дополняет `README.ru.md` и source freeze r4; не меняет замороженные helper/source receipts и не является результатом перечисленных ниже проверок. Во время подготовки не выполнялись поиск установленных приложений, запрос устройств, запуск приложений, создание аудио, сборка, inference, установка, изменение разрешений или подписи.
+
+Основание — раздел «Проверки приложения и интеграция» в `docs/research/TRANSLATION_TEST_PLAN.ru.md`. Источники конкретных правил упаковки/данных перечислены в конце и закреплены отдельным небольшим source manifest. Проверки каждого профиля применимы к фактически выбранной комбинации; новый selected freeze делается после решений E08/E09. Неизменные B0/Bn реконструируются отдельно.
+
+## 1. Что известно об установленных версиях
+
+Root проверил только отсутствие файла `/Applications/Kat translator.app/Contents/Info.plist`. Это наблюдение относится к одному пути. Оно **не доказывает**, что Kat отсутствует в другом каталоге, у пользователя, на другом томе либо зарегистрирован под другим именем.
+
+Сейчас неизвестны наличие, версия и данные конкретной production installation на M1. Поэтому текущая E11 подготовка не заявляет обновление установленной production версии. Исторический source B0/Bn и исследовательские hosted bundles — другие виды контроля.
+
+### Read-only discovery при окне E11
+
+Последовательность ниже — рецепт будущего короткого исследования, не запущенная команда:
+
+1. Прочитать актуальную координацию. Зарезервировать окно только для discovery, не запускать найденные приложения. Сохранить время, host_id, OS и точный список просматриваемых корней.
+2. Проверить непосредственные app-каталоги `/Applications` и `<HOME>/Applications`; известные принадлежащие проекту release/export-каталоги добавлять по актуальным handoff/receipts. Не обходить рекурсивно весь диск, модели и чужие пользовательские данные.
+3. Дополнить результат read-only Spotlight-поиском по точным идентификаторам и имени. Direct ID в текущем проекте — `org.openoffline.translator.mac`; значение Store по умолчанию в генераторе — `app.kattranslator`, но конкретный Store ID брать из существующего сохранённого проекта/receipt. Исследовательский `app.kattranslator.mlxacceptance.*` помечать как test host. Spotlight может возвращать устаревшие записи, каждый путь нужно проверить отдельно.
+4. Если нужно разрешить неполный индекс, читать LaunchServices через системный `lsregister -dump`, фильтруя вывод в процессе по найденным точным Kat ID/путям. Сохранять только релевантные записи; не печатать полный перечень других приложений. Не вызывать команды регистрации, сброса или пересоздания LaunchServices.
+5. Для кандидатов раскрыть symlink/alias, проверить существование обычного `Contents/Info.plist`, фактический bundle ID, short version/build, минимальную ОС и профиль. Сохранить read-only `stat`, подпись/entitlements/CDHash и источник обнаружения. Чтение подписи не означает её изменение.
+6. Разделить реально доступную installed app, архив/export, DerivedData/test host, устаревшую индексную запись и недоступный том. Не считать любой найденный app bundle production installation. Не запускать его для выяснения назначения.
+7. Итог discovery должен содержать «найдено в проверенных областях» либо «не найдено в перечисленных областях», точный scope и оставшиеся неизвестные. Частные пути/идентификаторы сохранять локально; в общем отчёте достаточно типа, версии, доступности и области проверки.
+
+Пример допустимых read-only запросов для будущего окна: `mdfind "kMDItemCFBundleIdentifier == 'org.openoffline.translator.mac'"`, аналогично фактическому Store ID; `plutil -p <проверенный Info.plist>`; `codesign -d --entitlements :- <проверенный app>`. Здесь нет инструкции запускать их во время чужих измерений. Никаких `xattr -d`, `tccutil`, переустановки, изменения bundle ID или удаления контейнеров в discovery.
+
+### Если production baseline найден
+
+Нужны конкретные before evidence: путь/версия/configuration, фактически используемые модели и их ID/receipts, выбранные настройки, история и источник данных. Проверки читают только необходимые данные; содержимое пользовательской истории не включается в общий Git-отчёт. Перед возможным обновлением сохранить восстанавливаемую копию именно установленного app bundle и независимую резервную копию его данных, с явной принадлежностью файлов.
+
+Дальнейшая проверка должна использовать штатный существующий release/installation flow владельца подписи, согласованный через COORDINATION, и тот же data root. При замене проверять сохранность model ID, неизменённых весов/receipts, настроек и истории, отсутствие повторной загрузки неизменённых пакетов, реальный запуск и небольшой функциональный сценарий. Сохранять прежний runtime/app для отката; откат не удаляет данные. Отсутствие нужной подписи или занятость устройства записывается отдельным незавершённым gate, независимые исследования продолжаются.
+
+Эта исследовательская сессия не меняет аккаунты/ключи/profiles, не запускает archive/export/upload скрипты, автоматически управляющие provisioning, и не публикует приложение.
+
+## 2. При отсутствии конкретной production installation: отдельное исследовательское обновление
+
+Полезный доступный substitute — **owned baseline→candidate update-preservation fixture**. Он проверяет совместимость данных при замене собственной сборки и явно называется исследовательским сценарием; он не доказывает обновление реальной пользовательской installation.
+
+Предлагаемый минимальный контроль — Bn source `7539b10` → выбранная комбинация E05/E06 и, только при принятии, E08/E09. Это адресно проверяет сохранность данных после новых изменений. B0 остаётся отдельным fullchain performance control; ему не приписывается существовавшая историческая app сборка.
+
+### Изоляция и неизменные настройки
+
+- Новый дочерний каталог под существующим разрешённым `<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3`, с именем `KatMLXAcceptance-E11-Update-...`. Использовать существующие test bundle ID/signing/entitlements и тот же host guard.
+- Два отдельных source/DerivedData/build дерева для before/after, один принадлежащий исследованию data root, один собственный app slot. Никакого изменения пользовательских моделей, настроек или истории.
+- Перед заменой сохранить baseline bundle byte-for-byte в отдельном собственном rollback-каталоге. Заменяется только app slot исследовательской копии. Data root, container и модельные файлы не удаляются.
+- Родительские каталоги, подпись, entitlements и sandbox scope не расширять. Если новое место не разрешено прежними настройками, выбрать существующий разрешённый дочерний путь; не менять TCC/права, чтобы принудительно пройти тест.
+- Не использовать текущий generator как безусловный шаг: `generate-macos-project.py` при direct режиме записывает `.build/macos-signing.xcconfig`. Нужен замороженный принадлежащий исследованию host/project с уже согласованными настройками, как в текущем E11 adapter.
+
+### Реальная подготовка данных через существующие API
+
+1. В исследовательский data root поместить проверенные собственные model copies в **штатный layout ModelDownloader/TranslationPackages** с существующими валидными receipts/catalog. Сохранить file inventory и сведения о выбранном model ID. Текущие `HOST/model`/`e11-inputs/models` специально обслуживают E11 test harness и сами по себе не доказывают совместимость обычного ModelStore.
+2. Baseline app должна действительно прочитать эти пакеты и создать собственные настройки через реальные пути приложения. Выбрать явные язык, модель, режим и политику истории; использовать только исследовательские значения.
+3. Создать собственные короткие записи истории через `TranslationHistory`/обычный pipeline: текст и аудио из source-controlled закрытого fixture. `HistoryModel` подтверждает policy при refresh; использовать свежие записи и явно закреплённые limits/applied policy, чтобы штатная очистка истории по возрасту/лимиту не выглядела потерей при обновлении.
+4. Сохранить before: model inventory/receipts/ID, настройки с существующими keys, список ID/типа/текста/перевода/date и SHA собственных audio/image attachments. Даты и IDs сохраняются при after comparison, не генерируются заново.
+5. Завершить baseline app штатно, заменить только собственный app slot на candidate и запустить с тем же owned data root/существующим sandbox. Candidate должна прочитать прежние модели без скачивания, увидеть прежние значения/историю и выполнить новый короткий запрос.
+6. Сохранить after теми же API, сравнить package IDs/bytes/hashes/receipts, значения настроек, ID и содержимое истории. Записать отсутствие сетевой загрузки/смены package paths; один sentinel-файл сам по себе недостаточен.
+7. Проверить rollback на сохранённый before bundle без удаления данных, если формат не мигрировал необратимо; результат отмечается отдельно. Не выполнять испытание на настоящих данных пользователя.
+
+Нужен небольшой новый phase-specific harness/receipt для этого сценария после решения root. **Он пока не реализован и не выполнен.** Нельзя подменять им текущие E11 reports или ослаблять `mlxAcceptanceModel()`: fixed `resource-freeze.json` относится к одной конкретной сборке. Для before/after сохраняются отдельные неизменяемые resource receipts; допустимый механизм их выбора должен оставлять исходную модельную, sandbox и resource проверку полной. Текущий candidate-only unique sentinel подтверждает только сохранность одного собственного файла в рамках lifecycle, не целую модельную/историческую миграцию.
+
+## 3. Минимальные gates затронутых Mac-профилей
+
+Успех изолированного hosted app показывает работу конкретно упакованных ресурсов в его существующем sandbox. Он не эквивалентен выпуску Direct/Store, исполнению на старой macOS или принятию production подписи.
+
+| Профиль | Точные выбранные входы на момент подготовки | Минимальная дальнейшая проверка |
+|---|---|---|
+| Modern Direct | `KAT_MAC_PROFILE=modern`; `mac-build-profile.py`: runtime `index-mlx`, deployment 26.2, declared minimum 27.0; Python `Dependencies/build/macos15/StandalonePython/python` | Fresh build из выбранного source с прежними Direct settings в новом собственном output. Проверка actual packaged MLX/native/Python/source pins и фактически загруженных путей; real Text/Voice/OCR, cancel/reuse/reload и combined memory. Не выдавать sandboxed research build за Direct distribution approval. |
+| Modern Store | Тот же modern MLX profile, `ENABLE_APP_SANDBOX=YES`; Python `Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python`; реальные Store bundle/signing settings из существующего owner project | Согласованный build-only gate существующего Store проекта/клона, новый output и неизменные signing settings. Проверка Store упаковки, зависимостей/наследования sandbox и коротких actual packaged MT путей. Release/signature/export/upload — отдельная соседняя сессия. |
+| Compatible macOS 15–26 | `KAT_MAC_PROFILE=macos15`; deployment/minimum 15.0, runtime `index-mlx-macos15`; отдельный сохранённый runtime 0.32.2, не автоматическая подмена текущим 0.32.5 либо B0 tree | Fresh compatible build с прежними settings и отдельными receipts. Проверить actual minimum OS/Mach-O/Metal dependency closure, ready Text/OCR и shared cache/lifecycle. M1 на текущей ОС даёт только current-OS smoke compatible binary; macOS 15/другие неподтверждённые ОС остаются явно незавершёнными. |
+
+### Общие runtime/resources
+
+- Принятый modern Index: MLX/MLX-metal **0.32.5**, собственные принятые расширения, MTP2. Runtime inventory `Dependencies/build/index-mlx/runtime-files.json`: 6574 файлов, inventory SHA `b898fbe348f151576f9f34dec594921023bc093df5ce01f1bd780fb107f9e8b0`; file SHA `e6757e22b931444b33f5f765245ff982aa151361b3948c7e5ad43f256821f7d0`. E08 может изменить worker source; это отдельный pinned source overlay выбранного freeze, не изменение истории inventory.
+- B0 control: **0.32.2**, сохранённый `.build/translation-experiments-2026-12-01/baseline/IndexPython`; 6587 файлов, inventory SHA `8301ecd4554047cdd837e7ba6706cb6b2d1a8809c38616ae79f5ad96c53d5059`. Это исторический контроль; compatible profile отдельно подтверждает свой runtime tree/manifest.
+- OPUS Big: существующий PyTorch MPS/FP16/beam5, принятый E05 ready batch максимум8; native directions: CT2 CPU **4.6.0**, beam5, ready batch максимум2. Общий ready token budget960. Voice/Quick/audio-import scalar; iOS ready fallback последовательный. Worker и Swift источники выбираются из конкретного source freeze.
+- Принятый Mac native E05 r2 framework: `.build/translation-continuation-2026-12-01/e05-native-production-r2/OpusRuntime.framework`, input binary SHA `0006f37353fe34225cc2e0142f639624c19834be053123cdb5abc7f5e5f34233`. До E05 сохранён `e05-native-product-install/before-OpusRuntime.framework`, input SHA `cf550b3d80e3bf3becbae246b1144e4ea955522a948d383a31bb9d84767a484c`. Packaged binary может иметь иной SHA после signing/relocation; receipt проверяет соответствующие Mach-O sections и отдельный фактический package SHA, а не объявляет эти два hash равными.
+- E06: Mac prepared directions capacity2; iOS capacity1, общий queued-cancel fix. Combined fullchain E11 требует доказательства двух живых prepared contexts в самом измеренном memory interval; candidate checks отдельно покрывают ready operations.
+- Index weights остаются теми же: восемь pinned model files из существующего acceptance receipt. Модели/ASR/TTS manifest и licenses/notices должны сохраняться при каждом профильном packaging; не путать family revision, file SHA и runtime inventory hash.
+- Fullchain resources в новом E11 guard включают actual app executable, Frameworks, IndexPython, OpusPython, standalone `Resources/python` и WayuPython. Whisper turbo, Lessac, Big, ES↔EN directions staged отдельно с SHA. Эти файлы не скачиваются автоматически.
+
+### Store gate без изменения подписи
+
+Источник различий — `scripts/mac-build-profile.py`, `scripts/bundle-macos-runtimes.py`, существующие Store project/settings и `scripts/validation/smoke-macos-store-python.py`.
+
+Store bundler исключает `_ssl`/`_hashlib`, `hf_xet` и неиспользуемый `protoc*`; worker/helper получает прежние inherited sandbox entitlements. При будущем gate сохранить точный packaged file inventory, native dependency closure, Info.plist/privacy resources, права встроенных исполняемых файлов и отсутствие незаявленного runtime. Затем выполнить тот же небольшой supported packaged translation/ready smoke, чтобы отдельный Python набор был проверен фактически.
+
+`archive-macos-appstore.sh` **не подходит как исследовательская build-only команда**: он генерирует signing/project inputs, запускает provisioning update/device registration, затем export/upload flow. В этой сессии его не запускать. Для применимого build gate использовать существующий согласованный проект/настройки, новый DerivedData/output и обычное build действие без provisioning/registration/export. Если такого project/settings сейчас нет, записать конкретно «Store build gate pending owner artifact», продолжить Direct/compatible/исследовательскую приёмку и не создавать новые credentials/settings.
+
+## 4. Физические устройства и E07
+
+| Путь | Что допускается считать доказанным только после дальнейшей проверки |
+|---|---|
+| iPhone/iPad | Свежий read-only physical-device discovery после сверки занятости с соседней сессией. Запись типа/реальности устройства, доступности, pairing/unlock/developer mode как наблюдаемых состояний. Private IDs — только локально. Simulator и simulated device не считаются физическим телефоном. |
+| Принятый iOS путь | Фактический существующий llama.cpp/Metal/MTP2, те же GGUF; реальные lifecycle/переключения/готовые Text/OCR через последовательный fallback, queued cancel/reuse после shared изменения; память всей ASR+MT+TTS цепочки на устройстве. Existing signing settings сохраняются. |
+| E07 candidate | Только если пригоден physical target и есть согласованное окно: отдельная whole-app memory проверка с сохранённым старым native runtime/control, одинаковыми source/model/MTP/input и полными receipts. Generic arm64 compile/link и native process footprint ранее дали основание сохранять кандидат, но не заменяют этот gate. Candidate receipt — `.build/translation-continuation-2026-12-01/e07/ios-generic/receipt.json`. |
+| Android | Текущая E05/E06 Swift/Mac интеграция не является Android изменением или испытанием. При реальном применимом Android кандидате нужен отдельный физический profile/MTP1, собственные manifests/данные; не смешивать его с iOS MTP2. |
+
+Не объявлять phone unavailable без свежего read-only discovery. Если устройство занято или подпись недоступна, фиксировать конкретное состояние/время и следующий независимый шаг. Не выполнять установки/launch на занятом устройстве. Не менять iOS project/vendor/signing ради подготовки. E07 candidate не включается в accepted modern Mac MLX combination.
+
+## 5. Какие границы новые E11 hosted tests ещё не закрывают
+
+Новые exact filters и comparison launcher приведены в `README.ru.md`. Они содержат настоящую Whisper ASR, настоящий MT и Sherpa TTS, реальные captured PCM и отдельные измерения app/worker memory; это содержательный combined app test. Но остаются независимые gates:
+
+| Gate | Граница текущего подготовленного теста | Следующий минимальный шаг |
+|---|---|---|
+| Реальный микрофон и endpointing | Вход — четыре собственных synthetic closed audio files, заранее сохранённые; файл читается до таймера | Согласованный короткий live microphone сценарий в actual app, с permission state, концом фразы и переходом в перевод. Не подменять случайно текущий user recording. |
+| Слышимый TTS/первая фраза | Test player сохраняет PCM/WAV и timestamp scheduling, не воспроизводит звук | Проверить слышимый вывод actual audio device и корректность переключения/остановки. PCM latency не называть audible latency. |
+| OS foreground/background | Candidate тест вызывает реальные AppModel lifecycle methods из harness | Наблюдаемые системные scene transitions actual app; введённые вызовы остаются injected lifecycle coverage. |
+| OS memory pressure | Cache listener registration/state и injected handling проверяются; callback injection не доказывает OS delivery | При воспроизводимом безопасном обстоятельстве зафиксировать настоящее событие/handler/app response. Без такого события указать delivery unobserved, не создавать бесконтрольную нагрузку ради метрики. |
+| Длительная голосовая сессия | Серии дают повторяемые closed-audio chains и warm/reload; четыре unique inputs | Отдельный заранее ограниченный long-session soak с реальными lifecycle/model switching, latency/memory trend и сообщённым числом/длительностью. Не выдавать repeated fixed fixtures за разнообразный корпус. |
+| Установленные данные и обновление | Candidate unique sentinel и model/resource guards, без actual production history migration | Discovery → concrete production baseline либо отдельный owned update-preservation сценарий раздела2. |
+| Старые ОС/физические устройства | Текущий M1 host и выбранный hosted package | Отдельные фактические target ОС/device gates; ограничения перечислять. |
+| Production release | Существующий ad-hoc исследовательский host, неизменные settings | Отдельный release owner flow; публикация/подпись/установка не считаются выполненными этим report. |
+
+Memory границы: ранний startup worker до получения PID не входит в child RSS series; app footprint/RSS и child RSS не складываются как уникальная unified memory. Boundary samples и периодическая серия показывают наблюдаемое совместное состояние, не непрерывный компонентный максимум каждого этапа. First-after-prepare, warm и after-reload измерения раздельные.
+
+## 6. Решение о закрытии E11
+
+Root закрывает каждый применимый пункт собственной записью: passed / failed / inconclusive / pending с конкретным evidence. «Подготовлено» не равно «испытано». B0/Bn/selected whole-chain comparisons выполняются свежими парными сериями; результаты E01/E05/E06 не суммируются.
+
+Текущая proposed серия — 7 fresh AppPID blocks с warm6: 108 paired warm chains на вариант в смеси трёх профилей, 36 на профиль, четыре уникальных аудио. Global и per-profile drift учитываются одновременно. Quality verdict разбирает фактические ASR/MT outputs; все полные ответы/PCM/logs/failed attempts сохраняются.
+
+Перед решением selected source/resources следует заново заморозить после E08/E09; прежние B0/Bn freeze/receipts и результаты не переписываются. Проверки упаковки/подписи, функционального поведения, численного ускорения, память, обновление данных и physical-device acceptance имеют разные scopes и записываются отдельно.
+
+## Первичные локальные источники
+
+- `docs/research/TRANSLATION_TEST_PLAN.ru.md`: E11/интеграция, данные и физические устройства.
+- `scripts/mac-build-profile.py`: runtime/Python/minimum/deployment для modern/compatible/Store.
+- `scripts/generate-macos-project.py`: direct и Store идентификаторы/настройки, самостоятельная запись signing config.
+- `scripts/bundle-macos-runtimes.py`: actual runtime overlays, Store exclusions/helper policy.
+- `scripts/archive-macos-appstore.sh`: archive/provisioning/export поведение; только прочитан.
+- `scripts/validation/smoke-macos-store-python.py`: существующий минимальный Python smoke.
+- `shared/apple/History/HistoryModel.swift`: история, applied policy и реальные store API.
+- `apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj`: текущий direct source/settings.
+- `source-manifest-r4.json`, `README.ru.md` и `../e11-independent-review/review-r2.json`: замороженный E11 harness, checks и независимое ревью.
+- `acceptance-gates-source-pins.json`: SHA только перечисленных небольших source files на момент этой заметки; это не runtime/fixture hash и не изменение прежних source manifests.

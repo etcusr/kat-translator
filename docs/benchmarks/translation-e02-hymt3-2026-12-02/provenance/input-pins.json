@@ -1,0 +1,172 @@
+{
+  "files": [
+    {
+      "large_model": false,
+      "path": ".build/mac-index-runtime/libmetrics.dylib",
+      "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4",
+      "stat": {
+        "bytes": 50864,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1792635565000000000
+      }
+    },
+    {
+      "large_model": false,
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-plan.json",
+      "sha256": "ea89da046b8a262b4b714853835bf4ffb6d696b53c6d95bdcbfc7aec0c83b428",
+      "stat": {
+        "bytes": 2926,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166368226313661
+      }
+    },
+    {
+      "large_model": false,
+      "path": ".build/translation-experiments-2026-12-01/e02-greedy-schedule.json",
+      "sha256": "e0778e3585eafb714c2b7ad86206ac37985fed5bae8acbd19cbe2a7c1d27bd0f",
+      "stat": {
+        "bytes": 18046,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166368225728410
+      }
+    },
+    {
+      "large_model": false,
+      "path": ".build/translation-experiments-2026-12-01/local-existing-model-manifest.json",
+      "sha256": "fc80308e196bb84809e2f02fc4e5d2f401e6eee6674b05e44e17ba6fd828a284",
+      "stat": {
+        "bytes": 6997,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796160183597343193
+      }
+    },
+    {
+      "large_model": false,
+      "path": "Dependencies/build/macos/libTranslationRuntime.dylib",
+      "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+      "stat": {
+        "bytes": 10310152,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1792252838000000000
+      }
+    },
+    {
+      "large_model": false,
+      "path": "Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c",
+      "stat": {
+        "bytes": 17294560,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1704067200000000000
+      }
+    },
+    {
+      "large_model": false,
+      "path": "docs/research/translation-models-2026-12-01.sources.json",
+      "sha256": "5b19b7f24185a80b106c2349a27b1a99e607da24a00c9eac673eecaafd626943",
+      "stat": {
+        "bytes": 3088,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796157520992617872
+      }
+    },
+    {
+      "large_model": false,
+      "path": "model-store/research/hy-mt3-1.8b/manifest.json",
+      "sha256": "23ae910cb38027cb5e2261aed8e6e1e0b89c9e5c3c4a71d2432693162dd6b63c",
+      "stat": {
+        "bytes": 4187,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166322087650627
+      }
+    },
+    {
+      "large_model": false,
+      "path": "scripts/research/index-quantization/corpus.json",
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03",
+      "stat": {
+        "bytes": 20524,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1792542788000000000
+      }
+    },
+    {
+      "large_model": false,
+      "path": "scripts/research/mac-index-runtime/analyze_series.py",
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+      "stat": {
+        "bytes": 25047,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796162117819307537
+      }
+    },
+    {
+      "large_model": false,
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "sha256": "bf48f3bebf528cd37582b957b33b7bc69028bc9977ba07bde4c34d116bf1d4c4",
+      "stat": {
+        "bytes": 20764,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166225363957768
+      }
+    },
+    {
+      "large_model": false,
+      "path": "scripts/research/mac-index-runtime/run_series.py",
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+      "stat": {
+        "bytes": 8755,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796160919451999082
+      }
+    },
+    {
+      "large_model": false,
+      "path": "scripts/validation/test_hy_translation_profile.py",
+      "sha256": "1f9623537b988a051775a5c145960bb7731c2aabec8e9a157f318b02232d2424",
+      "stat": {
+        "bytes": 11961,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166134825627489
+      }
+    },
+    {
+      "large_model": true,
+      "path": "model-store/research/hy-mt3-1.8b/Hy-MT3-1.8B-Q4_K_M.gguf",
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+      "stat": {
+        "bytes": 1348432160,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1796166180331207091
+      }
+    },
+    {
+      "large_model": true,
+      "path": "model-store/research/index-2b/Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "stat": {
+        "bytes": 1312164352,
+        "device": "<REDACTED_FILESYSTEM_ID>",
+        "inode": "<REDACTED_FILESYSTEM_ID>",
+        "mtime_ns": 1791837127000000000
+      }
+    }
+  ],
+  "prepared": 1796168575.4804869,
+  "schema_version": 1,
+  "scope": "Pinned seven-run E02 only; model full hashes checked at run preflight"
+}

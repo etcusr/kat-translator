@@ -1,0 +1,47 @@
+{
+  "r1": {
+    "library_sha256": "ec82eba6dde1d64b030e0105dab9cc6b557cfc5287b5855dcea734a2ff981356",
+    "missing": [
+      "_ot_mt_load_config"
+    ],
+    "symbols": [
+      "_ot_mt_count",
+      "_ot_mt_flag_cancel",
+      "_ot_mt_flag_create",
+      "_ot_mt_flag_free",
+      "_ot_mt_free",
+      "_ot_mt_load",
+      "_ot_mt_nativelong_chat_template",
+      "_ot_mt_nativelong_diagnostics",
+      "_ot_mt_nativelong_eog_tokens",
+      "_ot_mt_nativelong_probe",
+      "_ot_mt_nativelong_stop_profile",
+      "_ot_mt_nativelong_token_text",
+      "_ot_mt_partial",
+      "_ot_mt_run",
+      "_ot_mt_tokens"
+    ]
+  },
+  "r2": {
+    "library_sha256": "e808e077fc42d537117d1a887c9504df7e25e267a519e07992c8dca18e826cc1",
+    "missing": [],
+    "symbols": [
+      "_ot_mt_count",
+      "_ot_mt_flag_cancel",
+      "_ot_mt_flag_create",
+      "_ot_mt_flag_free",
+      "_ot_mt_free",
+      "_ot_mt_load",
+      "_ot_mt_load_config",
+      "_ot_mt_nativelong_chat_template",
+      "_ot_mt_nativelong_diagnostics",
+      "_ot_mt_nativelong_eog_tokens",
+      "_ot_mt_nativelong_probe",
+      "_ot_mt_nativelong_stop_profile",
+      "_ot_mt_nativelong_token_text",
+      "_ot_mt_partial",
+      "_ot_mt_run",
+      "_ot_mt_tokens"
+    ]
+  }
+}

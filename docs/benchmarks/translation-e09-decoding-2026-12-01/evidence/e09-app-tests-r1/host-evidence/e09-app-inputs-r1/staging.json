@@ -1,0 +1,30 @@
+{
+  "status": "staged_verified_not_run",
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/stage_oracles.py",
+    "bytes": 13200,
+    "sha256": "07575cb68c3fbce11b75eb6693a10636acfcdf47a50a4d247d9baf5da4c97a2b"
+  },
+  "prepared_host": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/preparation.json",
+    "bytes": 188852,
+    "sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd"
+  },
+  "oracle": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-inputs-r1/oracle.json",
+    "bytes": 14367,
+    "sha256": "1c7b7a826c4194a4e85d8d041d812d38f9c44a774b3c3fed4cbb8c0351646444"
+  },
+  "observer": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-inputs-r1/observe_packaged_worker.py",
+    "bytes": 5732,
+    "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+  },
+  "model_files_verified": 18,
+  "no_model_copy": true,
+  "tests_environment": {
+    "KAT_E09_APP_TEST": "1",
+    "KAT_E09_APP_ORACLE": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-inputs-r1/oracle.json",
+    "KAT_E09_APP_ORACLE_SHA256": "1c7b7a826c4194a4e85d8d041d812d38f9c44a774b3c3fed4cbb8c0351646444"
+  }
+}

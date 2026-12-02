@@ -1,0 +1,55 @@
+{
+  "schema": "kat.hy30.finalist-blind-packets.v1",
+  "status": "FROZEN_BLIND_PACKETS",
+  "phase": "final100",
+  "public_files": [
+    {
+      "path": "known29.json",
+      "bytes": 51756,
+      "sha256": "6d5c528b1ad3e51e8c26b984af4920e6e159420c6a0af06e1e682c443e51679e"
+    },
+    {
+      "path": "fresh_screen8.json",
+      "bytes": 14599,
+      "sha256": "75c09b0f1f345b8deb6fe344ace4c8bab3bb9f48ad1e07a51f118345a5261fc5"
+    },
+    {
+      "path": "new_working43.json",
+      "bytes": 59304,
+      "sha256": "1d32ee6ccf102f0fd7e61934843c119de5955c99c9b735fe57a8942086b8e48c"
+    },
+    {
+      "path": "new_heldout20.json",
+      "bytes": 37566,
+      "sha256": "505582bca2d3e04923b6d51943cf8e17cd907dc719dc2c7d8812c9af8e0f2fae"
+    },
+    {
+      "path": "supplemental_warm.json",
+      "bytes": 1606,
+      "sha256": "07049f9a8fcb6b67f11cc904c406c8818bd0647d1fe1171d2c852d6d3ddd54cb"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 1784,
+      "sha256": "100b5973a0334ee7d8bb065f1438baa3c4442abd80c741a806193c6108094db9"
+    }
+  ],
+  "private_files": [
+    {
+      "path": "mapping.private-until-review.json",
+      "bytes": 1057265,
+      "sha256": "485b70038f62f0fca3231f3f869168ae1e0ad07407928521fd18830685989290"
+    },
+    {
+      "path": "audit.private-until-review.json",
+      "bytes": 39023,
+      "sha256": "3423a09f03d03a0bb53f0c65e1a031bbe44293760a3359b96e6d308eddfde5b2"
+    },
+    {
+      "path": "label-key.private-until-review.hex",
+      "bytes": 65,
+      "sha256": "0870b257c8cb31947f1ea7a4b4e0a2dc63cad0ae3ca6aa08170211068715bbcb"
+    }
+  ],
+  "instructions": "Do not open private mapping/audit/key before semantic reviews are frozen."
+}

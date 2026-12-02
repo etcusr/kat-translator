@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "host_id": "m1-max",
+  "status": "source_prepared_condition_pending",
+  "checks": [
+    {
+      "name": "nativelong_document.py",
+      "ast": "PASS",
+      "help": "PASS"
+    },
+    {
+      "name": "nativelong_download.py",
+      "ast": "PASS",
+      "help": "PASS"
+    },
+    {
+      "name": "nativelong_prepare.py",
+      "ast": "PASS",
+      "help": "PASS"
+    },
+    {
+      "name": "nativelong_profile.py",
+      "ast": "PASS",
+      "help": "PASS"
+    },
+    {
+      "name": "nativelong_runtime.py",
+      "ast": "PASS",
+      "help": "not_cli"
+    },
+    {
+      "name": "generated_build_driver",
+      "ast": "PASS",
+      "compile_executed": false
+    },
+    {
+      "name": "same_corpora_and_schedule",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_official_jinja_render_7_and_token_budget_7",
+      "status": "PASS"
+    },
+    {
+      "name": "no_native_or_swift_build",
+      "status": "PASS"
+    },
+    {
+      "name": "no_candidate_weights_or_inference",
+      "status": "PASS"
+    }
+  ],
+  "helpers": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_document.py",
+      "bytes": 19491,
+      "sha256": "ff6c5abbde5d70a4d42883b15fd7192069a5b09c0ce033ed485cd37d813c28c3"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_download.py",
+      "bytes": 3798,
+      "sha256": "ccdf11591b53142f88dae8108aa3b54d11631ad7e31416ef7e5b5c3cef42fa95"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_runtime.py",
+      "bytes": 7514,
+      "sha256": "3e8e816c4e7949693dd470afcfa62150f2ed70dd720b2b41a75470466945f768"
+    }
+  ],
+  "weights_downloaded": false,
+  "builds_executed": false,
+  "inference_executed": false,
+  "bn_gate": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+  "candidate_plan": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r1/plan.json"
+}

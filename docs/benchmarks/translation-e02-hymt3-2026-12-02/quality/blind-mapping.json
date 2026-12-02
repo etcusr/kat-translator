@@ -1,0 +1,1641 @@
+{
+  "schema_version": 1,
+  "private_until_reviews_complete": true,
+  "seed": 22042026,
+  "mappings": [
+    {
+      "id": "case-01",
+      "label": "A",
+      "source_id": "challenge-roles",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15",
+          "raw_output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15",
+          "raw_output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15",
+          "raw_output_sha256": "10ee0821c47a5c10103c21764f5e224d664de188fe4bcd82cbfb348d7a0ead15"
+        }
+      ]
+    },
+    {
+      "id": "case-01",
+      "label": "B",
+      "source_id": "challenge-roles",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "0272f3d149786d857ef6740f2b131957d2267b2bcfe170f2597d93a506bad00c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "0272f3d149786d857ef6740f2b131957d2267b2bcfe170f2597d93a506bad00c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "0272f3d149786d857ef6740f2b131957d2267b2bcfe170f2597d93a506bad00c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "0272f3d149786d857ef6740f2b131957d2267b2bcfe170f2597d93a506bad00c",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "label": "A",
+      "source_id": "challenge-condition",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189",
+          "raw_output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189",
+          "raw_output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189",
+          "raw_output_sha256": "f586eb9cb76fe3502d292dab9863174611f0cc142f64ea964e49c7ffe871e189"
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "label": "B",
+      "source_id": "challenge-condition",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "80a0835e067488006bc88d05406af2124a80661233dff725e07536068dd000a0",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "80a0835e067488006bc88d05406af2124a80661233dff725e07536068dd000a0",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "80a0835e067488006bc88d05406af2124a80661233dff725e07536068dd000a0",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "80a0835e067488006bc88d05406af2124a80661233dff725e07536068dd000a0",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "label": "A",
+      "source_id": "technical-standby",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499",
+          "raw_output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499",
+          "raw_output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499",
+          "raw_output_sha256": "baf46c3e33b5da9eac3a535e25a3f4b5ecf115be315e265955693c0a6042d499"
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "label": "B",
+      "source_id": "technical-standby",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "8d634dfc5e0f3537f7708f7305c56abc0d0e44b92e13cc3f929d6475694e22eb",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "8d634dfc5e0f3537f7708f7305c56abc0d0e44b92e13cc3f929d6475694e22eb",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "8d634dfc5e0f3537f7708f7305c56abc0d0e44b92e13cc3f929d6475694e22eb",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "8d634dfc5e0f3537f7708f7305c56abc0d0e44b92e13cc3f929d6475694e22eb",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "label": "A",
+      "source_id": "technical-logistics",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788",
+          "raw_output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788",
+          "raw_output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788",
+          "raw_output_sha256": "ec5b6e24558ce2d2c2f6e9e74bd0fae54039032171d05ca3596906cb3b3a8788"
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "label": "B",
+      "source_id": "technical-logistics",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "baa75579c625b97de5d957bc5a3262fc06a5f7e58bc4ea7be8c85b6881df0cba",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "baa75579c625b97de5d957bc5a3262fc06a5f7e58bc4ea7be8c85b6881df0cba",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "baa75579c625b97de5d957bc5a3262fc06a5f7e58bc4ea7be8c85b6881df0cba",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "baa75579c625b97de5d957bc5a3262fc06a5f7e58bc4ea7be8c85b6881df0cba",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "label": "A",
+      "source_id": "prior-ru-negation",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "label": "B",
+      "source_id": "prior-ru-negation",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77",
+          "raw_output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77",
+          "raw_output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77",
+          "raw_output_sha256": "5bdda73d7748e463c61faa6daa89993303213c015ad9f44765370d405203fb77"
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "label": "A",
+      "source_id": "mtp-travel_ru",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "2fbc9cc518db70d0cc8ec95056beae34517b9af7f3de24475b1bdb3295711609",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "2fbc9cc518db70d0cc8ec95056beae34517b9af7f3de24475b1bdb3295711609",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "2fbc9cc518db70d0cc8ec95056beae34517b9af7f3de24475b1bdb3295711609",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "2fbc9cc518db70d0cc8ec95056beae34517b9af7f3de24475b1bdb3295711609",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "label": "B",
+      "source_id": "mtp-travel_ru",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594",
+          "raw_output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594",
+          "raw_output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594",
+          "raw_output_sha256": "77e4dc0c7f38419bd70a97622e9c683399d015bc176277d99464c4b9e8b18594"
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "label": "A",
+      "source_id": "prior-ru-airport",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "label": "B",
+      "source_id": "prior-ru-airport",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "label": "A",
+      "source_id": "mtp-synthetic_long_ru",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5",
+          "raw_output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5",
+          "raw_output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5",
+          "raw_output_sha256": "8d509d93ef0dab76c15cb3b026d88d8fa1abfaddebaa05a5c7864030cf7fcdc5"
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "label": "B",
+      "source_id": "mtp-synthetic_long_ru",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "a9bf400dee939818bdcae0bf493a0612063f05a8d621dc64d8ead77a1f9248f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "a9bf400dee939818bdcae0bf493a0612063f05a8d621dc64d8ead77a1f9248f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "a9bf400dee939818bdcae0bf493a0612063f05a8d621dc64d8ead77a1f9248f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "a9bf400dee939818bdcae0bf493a0612063f05a8d621dc64d8ead77a1f9248f8",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "label": "A",
+      "source_id": "prior-en-gender-context",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d",
+          "raw_output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d",
+          "raw_output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d",
+          "raw_output_sha256": "dafab6acc8ba3d1792e274f43b84f8624e39b4a8593f557cb1cd7ad35d092f1d"
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "label": "B",
+      "source_id": "prior-en-gender-context",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "label": "A",
+      "source_id": "prior-ru-time",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf",
+          "raw_output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf",
+          "raw_output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf",
+          "raw_output_sha256": "8728d8178cd1e2bd0723cea54551a8b490af02422e6b1075bd07d77224ddcadf"
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "label": "B",
+      "source_id": "prior-ru-time",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-11",
+      "label": "A",
+      "source_id": "prior-ru-bank-context",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "c371088ad58fb960e4eb71a567efcf64f4b98233bee4a70c20b59112a911c221",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "c371088ad58fb960e4eb71a567efcf64f4b98233bee4a70c20b59112a911c221",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "c371088ad58fb960e4eb71a567efcf64f4b98233bee4a70c20b59112a911c221",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "c371088ad58fb960e4eb71a567efcf64f4b98233bee4a70c20b59112a911c221",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-11",
+      "label": "B",
+      "source_id": "prior-ru-bank-context",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd",
+          "raw_output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd",
+          "raw_output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd",
+          "raw_output_sha256": "47d3324cc702fa8266b32d3127612d47e139e2ce0de50dd6873b7137d84520bd"
+        }
+      ]
+    },
+    {
+      "id": "case-12",
+      "label": "A",
+      "source_id": "prior-en-bank-alone",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-12",
+      "label": "B",
+      "source_id": "prior-en-bank-alone",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf",
+          "raw_output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf",
+          "raw_output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf",
+          "raw_output_sha256": "592aaec998c2dd77e7f7937760471a1bd7fd692153b7e80d19217dd764e25dcf"
+        }
+      ]
+    },
+    {
+      "id": "case-13",
+      "label": "A",
+      "source_id": "mtp-ru02",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797",
+          "raw_output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797",
+          "raw_output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797",
+          "raw_output_sha256": "91bf47b1d3a3e5f6531f30e97d8e6fe906de9d7df28f075f9c27a1aa8b289797"
+        }
+      ]
+    },
+    {
+      "id": "case-13",
+      "label": "B",
+      "source_id": "mtp-ru02",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "4351fafd54887f399811020a335ca85e2b9998df6afdcc118e2710b56db0f1de",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "4351fafd54887f399811020a335ca85e2b9998df6afdcc118e2710b56db0f1de",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "4351fafd54887f399811020a335ca85e2b9998df6afdcc118e2710b56db0f1de",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "4351fafd54887f399811020a335ca85e2b9998df6afdcc118e2710b56db0f1de",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-14",
+      "label": "A",
+      "source_id": "challenge-dates",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410",
+          "raw_output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410",
+          "raw_output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410",
+          "raw_output_sha256": "8ced3f98dcb9599ad700e1832cc33578592fbcc6bee4a7330437ff78f843c410"
+        }
+      ]
+    },
+    {
+      "id": "case-14",
+      "label": "B",
+      "source_id": "challenge-dates",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "b0bc4597dd8f1f376aa993e3e16e44100d91152ac15622b548f0a92f17970b1f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "b0bc4597dd8f1f376aa993e3e16e44100d91152ac15622b548f0a92f17970b1f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "b0bc4597dd8f1f376aa993e3e16e44100d91152ac15622b548f0a92f17970b1f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "b0bc4597dd8f1f376aa993e3e16e44100d91152ac15622b548f0a92f17970b1f",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-15",
+      "label": "A",
+      "source_id": "mtp-en02",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d",
+          "raw_output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d",
+          "raw_output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d",
+          "raw_output_sha256": "f1deb93b2202b16150364130faea0d5182d8de735abec10c511719196198da1d"
+        }
+      ]
+    },
+    {
+      "id": "case-15",
+      "label": "B",
+      "source_id": "mtp-en02",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "87b1914a89690fbccd79c9211f6c65c647b26c29eec92671b99ed11c52dab245",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "87b1914a89690fbccd79c9211f6c65c647b26c29eec92671b99ed11c52dab245",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "87b1914a89690fbccd79c9211f6c65c647b26c29eec92671b99ed11c52dab245",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "87b1914a89690fbccd79c9211f6c65c647b26c29eec92671b99ed11c52dab245",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-16",
+      "label": "A",
+      "source_id": "technical-cooling",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606",
+          "raw_output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606",
+          "raw_output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606",
+          "raw_output_sha256": "08fa9e1f72c6561a6aad9d852214d3597c95af9a523fea1d0d5db84beaa68606"
+        }
+      ]
+    },
+    {
+      "id": "case-16",
+      "label": "B",
+      "source_id": "technical-cooling",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "07380ede9724c44874946852a2cd08137c28e0918d981c78d0f5863a6b6470c8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "07380ede9724c44874946852a2cd08137c28e0918d981c78d0f5863a6b6470c8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "07380ede9724c44874946852a2cd08137c28e0918d981c78d0f5863a6b6470c8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "07380ede9724c44874946852a2cd08137c28e0918d981c78d0f5863a6b6470c8",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-17",
+      "label": "A",
+      "source_id": "technical-software",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c",
+          "raw_output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c",
+          "raw_output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c",
+          "raw_output_sha256": "bef21317252a04894d1f1bec6b8d2794fdb8744037f177ad7305b4315c0a023c"
+        }
+      ]
+    },
+    {
+      "id": "case-17",
+      "label": "B",
+      "source_id": "technical-software",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "9f1e97cec43ee36154ead447cae637e8ce4d65fd7d1a71696ac68c6be5a3de73",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "9f1e97cec43ee36154ead447cae637e8ce4d65fd7d1a71696ac68c6be5a3de73",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "9f1e97cec43ee36154ead447cae637e8ce4d65fd7d1a71696ac68c6be5a3de73",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "9f1e97cec43ee36154ead447cae637e8ce4d65fd7d1a71696ac68c6be5a3de73",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-18",
+      "label": "A",
+      "source_id": "mtp-en01",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "79150c93f8930eea2f32f355e54c5922b749e8e1e3b964673da6a7dc314d10f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "79150c93f8930eea2f32f355e54c5922b749e8e1e3b964673da6a7dc314d10f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "79150c93f8930eea2f32f355e54c5922b749e8e1e3b964673da6a7dc314d10f8",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "79150c93f8930eea2f32f355e54c5922b749e8e1e3b964673da6a7dc314d10f8",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-18",
+      "label": "B",
+      "source_id": "mtp-en01",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704",
+          "raw_output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704",
+          "raw_output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704",
+          "raw_output_sha256": "c4a925c6c7bc444a1a5a6a9bcc78632becd3e0af29fa830aaf2f128a95655704"
+        }
+      ]
+    },
+    {
+      "id": "case-19",
+      "label": "A",
+      "source_id": "prior-en-paragraph",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "ffb800a5984771b9fd8d656c2968a3aa71728ae5250f3adb15971fc415e6ef61",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "ffb800a5984771b9fd8d656c2968a3aa71728ae5250f3adb15971fc415e6ef61",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "ffb800a5984771b9fd8d656c2968a3aa71728ae5250f3adb15971fc415e6ef61",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "ffb800a5984771b9fd8d656c2968a3aa71728ae5250f3adb15971fc415e6ef61",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-19",
+      "label": "B",
+      "source_id": "prior-en-paragraph",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f",
+          "raw_output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f",
+          "raw_output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f",
+          "raw_output_sha256": "059bf2e067285c80717f8678c08d958973aa013592d0135fa2179db41d0a320f"
+        }
+      ]
+    },
+    {
+      "id": "case-20",
+      "label": "A",
+      "source_id": "prior-en-airport",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f",
+          "raw_output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f",
+          "raw_output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f",
+          "raw_output_sha256": "9ea48ec89696462bf754c3c76fa6e63369736e4558160472d5e92ec2d0edb29f"
+        }
+      ]
+    },
+    {
+      "id": "case-20",
+      "label": "B",
+      "source_id": "prior-en-airport",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "dd8bcd9962659b02dc9f5d7a9370f39cb33cdb9510788bad561972668c9f9565",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "dd8bcd9962659b02dc9f5d7a9370f39cb33cdb9510788bad561972668c9f9565",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "dd8bcd9962659b02dc9f5d7a9370f39cb33cdb9510788bad561972668c9f9565",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "dd8bcd9962659b02dc9f5d7a9370f39cb33cdb9510788bad561972668c9f9565",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-21",
+      "label": "A",
+      "source_id": "prior-ru-bank-alone",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "901501c5096e25af76ae8424078001ef523b33c7487759ed226ed56f858956b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "901501c5096e25af76ae8424078001ef523b33c7487759ed226ed56f858956b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "901501c5096e25af76ae8424078001ef523b33c7487759ed226ed56f858956b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "901501c5096e25af76ae8424078001ef523b33c7487759ed226ed56f858956b2",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-21",
+      "label": "B",
+      "source_id": "prior-ru-bank-alone",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951",
+          "raw_output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951",
+          "raw_output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951",
+          "raw_output_sha256": "854314a93d908998175a2554b22d1f5ee061841aa76cf4e6097670b8b3d07951"
+        }
+      ]
+    },
+    {
+      "id": "case-22",
+      "label": "A",
+      "source_id": "mtp-ru01",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "81b55c097941f90bf4dd14ae4b674a7b36ed0a177a1d811b6c5e0d06032caf76",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "81b55c097941f90bf4dd14ae4b674a7b36ed0a177a1d811b6c5e0d06032caf76",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "81b55c097941f90bf4dd14ae4b674a7b36ed0a177a1d811b6c5e0d06032caf76",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "81b55c097941f90bf4dd14ae4b674a7b36ed0a177a1d811b6c5e0d06032caf76",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-22",
+      "label": "B",
+      "source_id": "mtp-ru01",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b",
+          "raw_output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b",
+          "raw_output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b",
+          "raw_output_sha256": "4e632d659d5be17cbf742d19f291ebe911c8f8d674b25dbe58c162d963d3d94b"
+        }
+      ]
+    },
+    {
+      "id": "case-23",
+      "label": "A",
+      "source_id": "prior-en-time",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958",
+          "raw_output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958",
+          "raw_output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958",
+          "raw_output_sha256": "7b20eb43dcd8a7d2fb8d1a742a4d66915fa361d3884a11a88904f78597d36958"
+        }
+      ]
+    },
+    {
+      "id": "case-23",
+      "label": "B",
+      "source_id": "prior-en-time",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "0bda19f99f7d667047d6c9c340f21a993a4e58e166b8ee307632f2c744461217",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "0bda19f99f7d667047d6c9c340f21a993a4e58e166b8ee307632f2c744461217",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "0bda19f99f7d667047d6c9c340f21a993a4e58e166b8ee307632f2c744461217",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "0bda19f99f7d667047d6c9c340f21a993a4e58e166b8ee307632f2c744461217",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-24",
+      "label": "A",
+      "source_id": "prior-ru-booking",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db",
+          "raw_output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db",
+          "raw_output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db",
+          "raw_output_sha256": "09f717b66565211aac6d4eac929cde5baeb2c3c7ec9988992b48b0ba3576a2db"
+        }
+      ]
+    },
+    {
+      "id": "case-24",
+      "label": "B",
+      "source_id": "prior-ru-booking",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-25",
+      "label": "A",
+      "source_id": "prior-en-bank-river",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "066b8c3c38d25f1b041c85945d996e1c3a4e7031f8a27de96dc56f4aa82c99b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "066b8c3c38d25f1b041c85945d996e1c3a4e7031f8a27de96dc56f4aa82c99b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "066b8c3c38d25f1b041c85945d996e1c3a4e7031f8a27de96dc56f4aa82c99b2",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "066b8c3c38d25f1b041c85945d996e1c3a4e7031f8a27de96dc56f4aa82c99b2",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-25",
+      "label": "B",
+      "source_id": "prior-en-bank-river",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172",
+          "raw_output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172",
+          "raw_output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172",
+          "raw_output_sha256": "b7991d8a09fcb9e3aa607f3d04e6628440a23b23ded922d01fa86c8e01f19172"
+        }
+      ]
+    },
+    {
+      "id": "case-26",
+      "label": "A",
+      "source_id": "challenge-numbers",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b",
+          "raw_output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b",
+          "raw_output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b",
+          "raw_output_sha256": "efacce929a5602ac1ada19e7f250dd9864cb5f0112e1ba97f19f8dbf0a3f7f5b"
+        }
+      ]
+    },
+    {
+      "id": "case-26",
+      "label": "B",
+      "source_id": "challenge-numbers",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "1d4a1458d74675e32ae4417d98f045e4725cc6b93d06ae7c8c727768394a185c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "1d4a1458d74675e32ae4417d98f045e4725cc6b93d06ae7c8c727768394a185c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "1d4a1458d74675e32ae4417d98f045e4725cc6b93d06ae7c8c727768394a185c",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "1d4a1458d74675e32ae4417d98f045e4725cc6b93d06ae7c8c727768394a185c",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-27",
+      "label": "A",
+      "source_id": "prior-en-negation",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-27",
+      "label": "B",
+      "source_id": "prior-en-negation",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "raw_output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f"
+        }
+      ]
+    },
+    {
+      "id": "case-28",
+      "label": "A",
+      "source_id": "prior-en-bank-money",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "9d1cb22688e2270844d1ddac0e42966f7268be3d3d30cf74a47fbf99752160e9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "9d1cb22688e2270844d1ddac0e42966f7268be3d3d30cf74a47fbf99752160e9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "9d1cb22688e2270844d1ddac0e42966f7268be3d3d30cf74a47fbf99752160e9",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "9d1cb22688e2270844d1ddac0e42966f7268be3d3d30cf74a47fbf99752160e9",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-28",
+      "label": "B",
+      "source_id": "prior-en-bank-money",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+          "raw_output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+          "raw_output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+          "raw_output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+        }
+      ]
+    },
+    {
+      "id": "case-29",
+      "label": "A",
+      "source_id": "prior-ru-paragraph",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "04555c033285b0ec7ee478d8d9d5dadd9fb0019182f69c1bc07581774550c719",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "04555c033285b0ec7ee478d8d9d5dadd9fb0019182f69c1bc07581774550c719",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "04555c033285b0ec7ee478d8d9d5dadd9fb0019182f69c1bc07581774550c719",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "04555c033285b0ec7ee478d8d9d5dadd9fb0019182f69c1bc07581774550c719",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-29",
+      "label": "B",
+      "source_id": "prior-ru-paragraph",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81",
+          "raw_output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81",
+          "raw_output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81",
+          "raw_output_sha256": "32c8264a7b8ade48c99bd4493f81bb8190deea07e5ed5086345b2770f6806e81"
+        }
+      ]
+    },
+    {
+      "id": "case-30",
+      "label": "A",
+      "source_id": "prior-en-booking",
+      "variant": "index2b-gguf",
+      "primary_run": "e02-01-pair1-index2b",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-01-pair1-index2b",
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-04-pair2-index2b",
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-05-pair3-index2b",
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "raw_output_sha256": null
+        },
+        {
+          "run_id": "e02-07-drift-index2b",
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "raw_output_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "case-30",
+      "label": "B",
+      "source_id": "prior-en-booking",
+      "variant": "hymt3-1.8b-q4km-greedy",
+      "primary_run": "e02-02-pair1-hy",
+      "all_run_outputs": [
+        {
+          "run_id": "e02-02-pair1-hy",
+          "output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d",
+          "raw_output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d"
+        },
+        {
+          "run_id": "e02-03-pair2-hy",
+          "output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d",
+          "raw_output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d"
+        },
+        {
+          "run_id": "e02-06-pair3-hy",
+          "output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d",
+          "raw_output_sha256": "e649f73643f37fa6e085510b8048585b6c497111fb9b7e6a83adbd0ad987938d"
+        }
+      ]
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "run_id": "e02-01-pair1-index2b",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-01-pair1-index2b.jsonl",
+      "bytes": 51139,
+      "sha256": "c1d1aed28a8e973c9f9e66515415efd3166a3fc4ca6825d66176e39e0a300b70"
+    },
+    {
+      "run_id": "e02-02-pair1-hy",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-02-pair1-hy.jsonl",
+      "bytes": 63031,
+      "sha256": "065f26f78ac7e6c2ac06fafd3bd20c47fcaaf71e0d6969a60a26fb827284bb86"
+    },
+    {
+      "run_id": "e02-03-pair2-hy",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-03-pair2-hy.jsonl",
+      "bytes": 63013,
+      "sha256": "a8e79951b78f5e4e676c093970506e6acf3765c9bce06df8c65c95d8630838c8"
+    },
+    {
+      "run_id": "e02-04-pair2-index2b",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-04-pair2-index2b.jsonl",
+      "bytes": 51112,
+      "sha256": "a59a58c2838ff3d12846ba7942cac5a47bed87fc5add313b65c33b84cb0e775b"
+    },
+    {
+      "run_id": "e02-05-pair3-index2b",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-05-pair3-index2b.jsonl",
+      "bytes": 51130,
+      "sha256": "0ebdd444dbb7daf3b1ea12aed492132f60fbc7e61eafaadd6436f7a75dceea00"
+    },
+    {
+      "run_id": "e02-06-pair3-hy",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-06-pair3-hy.jsonl",
+      "bytes": 63021,
+      "sha256": "8cd00943f40b86a24912a4c57d34c18518fcf1bf46f34892594cda57f9723dc4"
+    },
+    {
+      "run_id": "e02-07-drift-index2b",
+      "path": "<REPO>/.build/translation-experiments-2026-12-01/e02-07-drift-index2b.jsonl",
+      "bytes": 51109,
+      "sha256": "62a87d9d132f6c551a1c04c4a2d191c1cc7bff9966489dffd18a4c2a66dba7b9"
+    }
+  ]
+}

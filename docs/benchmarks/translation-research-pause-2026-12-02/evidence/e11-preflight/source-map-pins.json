@@ -1,0 +1,76 @@
+{
+  "status": "read_only_source_preflight",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/prepare_e11_existing_host.py",
+      "bytes": 8449,
+      "sha256": "82b12560f112b3a16612b64b8f3208c83f0b7d210f53fa82e5e14a484a157570"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/prepare_app_acceptance.py",
+      "bytes": 24897,
+      "sha256": "3071a1c23462d16082de805fed6c5f8ec51bf8190907c878ec91a320fe3e7b1b"
+    },
+    {
+      "path": "scripts/generate-project.py",
+      "bytes": 23860,
+      "sha256": "cbb880789f596851a8db0ae5bd483985ec4ef7cba6fd91242429c4f98cf5133b"
+    },
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "bytes": 31137,
+      "sha256": "187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791"
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "bytes": 3761,
+      "sha256": "01ef74993e7a73c0251c5216b14a686414d4db587009305360b811103f1719b6"
+    },
+    {
+      "path": "apps/macos/tests/runtime/StreamedSpeechIntegrationTests.swift",
+      "bytes": 11324,
+      "sha256": "5524a5701fd35b67d78482f7ae66a152f1415838c7a0064020e234c16dc41218"
+    },
+    {
+      "path": "apps/macos/tests/runtime/CompactModelsIntegrationTests.swift",
+      "bytes": 3351,
+      "sha256": "30b6054aa77918a736cc9681b653146b8d1894428c4f0e7a0d27842f1f1cd1ad"
+    },
+    {
+      "path": "tests/benchmarks/IndexMTPIntegrationTests.swift",
+      "bytes": 9969,
+      "sha256": "e65ed40947eb6751ede0eafe9b47c7ecc21a4bdfb3f0d95b514a6e8cbb9aa8f1"
+    },
+    {
+      "path": "tests/benchmarks/ArticleDeviceBenchmarkTests.swift",
+      "bytes": 11804,
+      "sha256": "df508c49b3ec83ec7d076c5e6fb77a21045abc115738b4d5d27d4395452b167e"
+    },
+    {
+      "path": "tests/benchmarks/VoiceAutoRoutingIntegrationTests.swift",
+      "bytes": 21908,
+      "sha256": "ab8a2b17fe6b196e6723bdcfb2e76f4cae9150faf806f4ce2a8fd1c71612f15d"
+    },
+    {
+      "path": "tests/benchmarks/VoiceOriginalIntegrationTests.swift",
+      "bytes": 7794,
+      "sha256": "b666c716799c500a10d79b93adf474b436f05232e984ecd6f074f9f6446e44c7"
+    },
+    {
+      "path": "tests/benchmarks/AudioImportIntegrationTests.swift",
+      "bytes": 7256,
+      "sha256": "44740b2d343771cf37b05f7277290c8ce5e550b201f9782a1d5f7c15d39e5154"
+    },
+    {
+      "path": "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "bytes": 1975,
+      "sha256": "15cfffe818bcd87d8ad349393e8d24d39e528626100bd68ca22b17268b2da9ab"
+    },
+    {
+      "path": "apps/ios/OfflineTranslator.xcodeproj/xcshareddata/xcschemes/OfflineTranslator.xcscheme",
+      "bytes": 2354,
+      "sha256": "4b21d6a2e8231f3589b428fffd5eaa02e69dbd6ec61779ea55f72e1670bded94"
+    }
+  ],
+  "launcher_verification": "AST and --help only; no fixture clone, recipe execution, build, install or signing"
+}

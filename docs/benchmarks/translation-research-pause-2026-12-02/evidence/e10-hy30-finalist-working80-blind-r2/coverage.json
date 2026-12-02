@@ -1,0 +1,28 @@
+{
+  "schema": "kat.hy30.finalist-blind-coverage.v1",
+  "status": "ALL_PHASE_OUTPUT_OCCURRENCES_COVERED",
+  "phase": "working80",
+  "case_counts": {
+    "known29": 29,
+    "fresh_screen8": 8,
+    "new_working43": 43,
+    "supplemental_warm": 2
+  },
+  "measured_occurrences": 560,
+  "warm_occurrences": 14,
+  "semantic_acceptance": false,
+  "all_seven_controls_repeats_and_drift_retained": true,
+  "source_exposure": {
+    "known29": "Previously known source cases; current finalist answers are newly observed.",
+    "fresh_screen8": "The former E03 fresh8, now known sources; NOT the separate current E10 screen8.",
+    "new_working43": "Former E09 working43: source texts and OPUS answers already exposed; only current Hy30/Bn answers new.",
+    "new_heldout20": "Prospective E10 heldout20, SHA807f25ed6338f44b441320f5a545d70ba0b5bff47c686551be1f3d4c1fbb9d2d; disclosed only after final100 admission.",
+    "supplemental_warm": "Known warmup cases, excluded from ordinary-case semantic counts."
+  },
+  "separate_screen_evidence": "Current E10 screen8 remains required decision evidence even though absent from this80/100 corpus.",
+  "text_policy": "Exact full raw_output where present, otherwise exact output; no normalization.",
+  "deduplication": "Only byte-identical complete answers for the same case; every occurrence retained privately.",
+  "masking": "Independent per-case/per-phase HMAC order; no profile/seed/frequency/timing fields in public cases.",
+  "criteria": "Exact optional presence/value of essential_meaning/reference/kind; explicit availability; full source authoritative; supplemental warm separate.",
+  "review": "Review every unique answer and shared error; state prior exposure; freeze semantic reviews before opening private files."
+}

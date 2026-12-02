@@ -1,0 +1,108 @@
+{
+  "changes": [
+    {
+      "source": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/analysis_argv.receipt.json",
+      "path": [
+        "output"
+      ],
+      "value_length": 124,
+      "starts_repo_path": true,
+      "contains_newline": false,
+      "sha256": "999af9044d5e8818f6b686e94fa4c229eed2b8c9e56287499690dfbaa40bc845",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e10-hy30-blinding-execution-r1/profile_drift_argv.receipt.json",
+      "path": [
+        "output"
+      ],
+      "value_length": 126,
+      "starts_repo_path": true,
+      "contains_newline": false,
+      "sha256": "0120491a1da56a0366eb68e9f82713286fa5c89e9821da284ec53e9c807935c3",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/build-recipes.json",
+      "path": [
+        "profiles",
+        "direct",
+        "output"
+      ],
+      "value_length": 123,
+      "starts_repo_path": false,
+      "contains_newline": false,
+      "sha256": "405e90ecfea951cd1104e99a5c8674c881d173365c7c2c78959b5b06e59ba9a0",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/build-recipes.json",
+      "path": [
+        "profiles",
+        "store",
+        "output"
+      ],
+      "value_length": 122,
+      "starts_repo_path": false,
+      "contains_newline": false,
+      "sha256": "c4a53763c8bcb0d11d558587144c1a0300eff32d4748394ac4f442259a97b011",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/build-recipes.json",
+      "path": [
+        "profiles",
+        "compatible",
+        "output"
+      ],
+      "value_length": 127,
+      "starts_repo_path": false,
+      "contains_newline": false,
+      "sha256": "57984fad093661457560fdc0b73d478dfde42d94e5f4e101a350766d18f940bc",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/opus-macho-inputs.json",
+      "path": [
+        "selected_product_opus",
+        "metadata",
+        "dependencies",
+        "output"
+      ],
+      "value_length": 538,
+      "starts_repo_path": true,
+      "contains_newline": true,
+      "sha256": "f1490cac797ebab1a67d94670b83d1123cfd9f806db188a5282d3a676883dd16",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/opus-macho-inputs.json",
+      "path": [
+        "retained_e05_r2",
+        "metadata",
+        "dependencies",
+        "output"
+      ],
+      "value_length": 546,
+      "starts_repo_path": true,
+      "contains_newline": true,
+      "sha256": "618868a1583e3ebe570aee152f2d13fe8580b6c3a1e1709b54411bf69358c950",
+      "only_repo_home_redaction": true
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/opus-macho-inputs.json",
+      "path": [
+        "before_e05",
+        "metadata",
+        "dependencies",
+        "output"
+      ],
+      "value_length": 543,
+      "starts_repo_path": true,
+      "contains_newline": true,
+      "sha256": "a7abbe75d70885bfa6618129a60ee3a0216392e7e1bab78f62748051ba14df7d",
+      "only_repo_home_redaction": true
+    }
+  ],
+  "parse_errors": []
+}

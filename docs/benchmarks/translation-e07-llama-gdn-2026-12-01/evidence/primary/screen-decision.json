@@ -1,0 +1,136 @@
+{
+  "status": "screen_completed_pending_device_and_quality_acceptance",
+  "functional_lifecycle": "passed",
+  "natural_context_coverage": {
+    "baseline-nomtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "baseline-mtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "candidate-nomtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    },
+    "candidate-mtp-trace": {
+      "covered": true,
+      "status": "observed_native_context_budget",
+      "context_tokens": 2048,
+      "prompt_tokens": 1420,
+      "observed_effective_budget": 628,
+      "configured_output_budget": 0,
+      "budget_hits": 1,
+      "integration_blocked": false,
+      "note": "Natural limit attribution requires 2048 minus actual prompt tokens; trace budget 4 remains a separate guard test"
+    }
+  },
+  "required_runtime_coverage_passed": true,
+  "integration_blocked_by_coverage": false,
+  "diagnostic_guard_tokens": 4,
+  "diagnostic_guard_is_context_exhaustion": false,
+  "baseline_static_reuse_diagnostic_only": false,
+  "timing_coverage_limitation": null,
+  "static_reuse_limitation": null,
+  "upstream_recurrent_state": "passed",
+  "trace_coverage": {
+    "baseline": {
+      "passed": true,
+      "counts": {
+        "rounds": 943,
+        "accepted_tokens": 1510,
+        "rejected_tokens": 370,
+        "full_accept_rounds": 601,
+        "partial_accept_rounds": 310,
+        "zero_accept_rounds": 30
+      },
+      "invalid_rounds": [],
+      "replay_required": false,
+      "replay_allocation_lines": [],
+      "allocation_lines": [
+        "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+        "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+        "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+        "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB"
+      ],
+      "log": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-mtp-trace.stderr.log",
+        "bytes": 79822,
+        "sha256": "f0596a819f898431e355f582021618809d260989c359c7e538f3aa71f59b2cf1"
+      },
+      "scope": "Natural accepted/rejected draft coverage during a completed lifecycle suite; no forced token decisions"
+    },
+    "candidate": {
+      "passed": true,
+      "counts": {
+        "rounds": 943,
+        "accepted_tokens": 1510,
+        "rejected_tokens": 370,
+        "full_accept_rounds": 601,
+        "partial_accept_rounds": 310,
+        "zero_accept_rounds": 30
+      },
+      "invalid_rounds": [],
+      "replay_required": true,
+      "replay_allocation_lines": [
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB"
+      ],
+      "allocation_lines": [
+        "llama_memory_recurrent:       MTL0 RS buffer size =    54.21 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    54.21 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    54.21 MiB",
+        "llama_memory_recurrent: size =   54.21 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq replay), R (f32):    4.50 MiB, S (f32):   49.71 MiB, P (f32):    0.00 MiB"
+      ],
+      "log": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-candidate-mtp-trace.stderr.log",
+        "bytes": 91317,
+        "sha256": "a4e70426628972048622f5065c84e2b57ca3048c59becfb142695444b2e4f19b"
+      },
+      "scope": "Natural accepted/rejected draft coverage during a completed lifecycle suite; no forced token decisions"
+    }
+  },
+  "toolchain_matched": true,
+  "control_drift_percent": 3.700833820721927,
+  "paired_delta_percent_descriptive": [
+    0.16023719314057772,
+    2.3212803373412028,
+    0.5243110844946886
+  ],
+  "timing_comparison_valid": true,
+  "exact_speedup_claim_permitted": true,
+  "speed_gate_all_three_pairs": false,
+  "independent_quality_review_required": false,
+  "whole_application_memory_acceptance": false,
+  "physical_iphone_acceptance": false,
+  "android_mtp1_vulkan_acceptance": false,
+  "production_integration": false,
+  "interpretation": "Mac harness evidence only. A 15% process-memory change does not establish a 15% whole-app peak change."
+}

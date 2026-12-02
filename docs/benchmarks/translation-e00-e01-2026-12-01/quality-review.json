@@ -1,0 +1,957 @@
+{
+  "schema": 1,
+  "frozen_before_unblinding": true,
+  "latency_versions_and_mapping_seen": false,
+  "additional_drift_included": false,
+  "review_method": "Independent assistant source-based review of every unique output; no native-speaker panel or broad multilingual accuracy claim.",
+  "rubric": {
+    "critical": "Material inversion of negation/condition, wrong action/participant/number/deadline.",
+    "substantial": "Confirmed meaning omission/addition or incorrect technical term.",
+    "minor": "Local language defect without material meaning change.",
+    "style": "Admissible synonyms/articles/fluency; not a semantic win.",
+    "ambiguity": "Do not penalize an admissible reading of ambiguous source text; unresolved concerns are not counted as confirmed errors."
+  },
+  "source_refs": [
+    {
+      "id": "iupac_nucleobase",
+      "url": "https://goldbook.iupac.org/terms/view/09710",
+      "supports": "Nucleobase: purine/pyrimidine nitrogenous base.",
+      "retrieval": "Official indexed definition inspected; direct page fetch returned 403."
+    },
+    {
+      "id": "iupac_nucleosides",
+      "url": "https://goldbook.iupac.org/terms/view/N04253",
+      "supports": "Nucleosides: ribosyl/deoxyribosyl derivatives of bases, not the bases alone.",
+      "retrieval": "Official indexed definition inspected; direct page fetch returned 403."
+    },
+    {
+      "id": "iupac_bioinorganic",
+      "url": "https://iupac.qmul.ac.uk/bioinorg/MO.html",
+      "section": "Nucleosides",
+      "supports": "A purine/pyrimidine base bound to a sugar; confirms distinction from a base alone.",
+      "retrieval": "Full official IUPAC glossary page opened and inspected."
+    }
+  ],
+  "summary": {
+    "ordinary_cases": 29,
+    "ordinary_directions": {
+      "ru-en": 16,
+      "en-ru": 13
+    },
+    "ordinary_comparison": {
+      "ru-en": {
+        "X_wins": 0,
+        "ties": 16,
+        "Y_wins": 0
+      },
+      "en-ru": {
+        "X_wins": 0,
+        "ties": 13,
+        "Y_wins": 0
+      }
+    },
+    "ordinary_exact_output_matches": 27,
+    "ordinary_differing_case_ids": [
+      "technical-cooling",
+      "technical-logistics"
+    ],
+    "ordinary_confirmed_case_error_counts": {
+      "X": {
+        "critical": 0,
+        "substantial": 1,
+        "minor": 0
+      },
+      "Y": {
+        "critical": 0,
+        "substantial": 1,
+        "minor": 0
+      }
+    },
+    "style_preference": {
+      "X": [
+        "technical-cooling"
+      ],
+      "Y": [],
+      "counted_as_semantic_win": false
+    },
+    "stress": {
+      "id": "mtp-synthetic_long_ru",
+      "comparison": "tie_with_shared_substantial_omission",
+      "source_blocks": 12,
+      "X_blocks": 9,
+      "Y_blocks": 9,
+      "missing_blocks_each": 3,
+      "missing_share_each": 0.25
+    },
+    "all_cases_confirmed_case_error_counts": {
+      "X": {
+        "critical": 0,
+        "substantial": 2,
+        "minor": 0
+      },
+      "Y": {
+        "critical": 0,
+        "substantial": 2,
+        "minor": 0
+      }
+    },
+    "within_label_unstable_case_ids": {
+      "X": [],
+      "Y": []
+    },
+    "decision": "No differential semantic regression identified on this diagnostic set. All 29 ordinary cases are semantically equivalent between X/Y, with a shared substantial terminology error. Both stress translations are equally incomplete. This does not establish general error-free or multilingual quality."
+  },
+  "input_file": "blind-quality-e01.json",
+  "input_sha256": "5670c4b118e635d1fbff3232430ed00d66ec644d8c10016d56fe6f6d576e145e",
+  "reviewed_utc": "2026-12-01T22:07:04.270887+00:00",
+  "cases": [
+    {
+      "id": "prior-ru-airport",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "168f85ba020f6d39afa1277e7de66ca6c3777f5e0ac1f69d119acf461668e89b",
+      "source_criteria": "Polite request for directions to the check-in/registration desk.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-booking",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "31f494f50d35a7475c3614bd2461989f8fba6cea467e73a5a384c03004f593e6",
+      "source_criteria": "Two nights booked; arrival only tomorrow. English I need not encode the Russian speaker's gender.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "f8a56d0bf01e31d68acf7c2b3e86317c49a646e6d7d9beeb0f0fa83d0b8bb839",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-time",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "442b2031c41d635328c36909cde8cf55ffb99ac1790a636e333920c2fc0e7f5e",
+      "source_criteria": "Friday moved to Monday; 08:30 in the morning.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "9eacea7f4d50515c7d2e5b814f0d2873c77eaae5073010277d2293ae517747e6",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-negation",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "0fc06727980e13d9fd9c4b01d2b01d43364138c41b77c3c26c6375497cee3bbe",
+      "source_criteria": "Did NOT request cancellation; wanted a delivery-address change.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-bank-alone",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "e67657aac22714ee7a0ef5ff5f4f2d37591dfe7dcf34becc763adbc317578cab",
+      "source_criteria": "The isolated Russian word kosa is ambiguous; spit is an admissible reading.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "44581c0ef60172cec60e5a61a49df25cb8098778377a1376578fd6ea5bf76204",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "44581c0ef60172cec60e5a61a49df25cb8098778377a1376578fd6ea5bf76204",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-bank-context",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "23e260c4e615ca11dbaa8829693d75cf3b43ab252935c0840eea93f6ff6647b9",
+      "source_criteria": "River and sand strip select the geographic meaning of kosa.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "fd96d16016400a95f26c4c805deb248abdb16c7b1a8effa7b4e01744d469e697",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "fd96d16016400a95f26c4c805deb248abdb16c7b1a8effa7b4e01744d469e697",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "243ec4ced06b4b22e777c8b7c03ec3f141f113fdc5f6ffb77b83eb5a871312a7",
+      "source_criteria": "Two-hour delay; checked in but luggage not dropped; counter 12; no internet; map; conditional missed connection and ticket assistance.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "abb61f1fb7d60f059c4ac5b31b77d91280e6d4e017d1e3bcf5bfe8a034040ceb",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "abb61f1fb7d60f059c4ac5b31b77d91280e6d4e017d1e3bcf5bfe8a034040ceb",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-airport",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "1cf2705328c74a4282f2173af641cfabe40af2b8cf4e2fe9fd5cf45bda61b7c2",
+      "source_criteria": "Polite question about the check-in desk.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "13b5a6454688fd1a7075e88c1f87703d6b2883979b0d7045e4df5e15a74ff5b0",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "13b5a6454688fd1a7075e88c1f87703d6b2883979b0d7045e4df5e15a74ff5b0",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-booking",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42",
+      "source_criteria": "Two nights; arrival not until tomorrow. English speaker gender is unspecified.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-time",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "34d0c8d9632282548cfdf855c5adb83c1f8fb4d6dd52c21a9c10ce4c1e66133a",
+      "source_criteria": "Friday to Monday; half past eight means 08:30.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "415c72e5d0cba7f900b4ad56fff60da6aa960251948aa94f91b105895c261f1b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "415c72e5d0cba7f900b4ad56fff60da6aa960251948aa94f91b105895c261f1b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-negation",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "9f98f8dd62c5283178647ddcfadfe0f7aa47273a056038d9c52289d9347f344b",
+      "source_criteria": "No cancellation requested; delivery address change intended.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "dc795100922aabc307856072b1acbad04ae3ea19eb0438489e30a1a464e27e9f",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-bank-alone",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "1f798187cfc30a915e9bd0d2fc0568f2da8cd42faaa5573b5b0363bfd0e787c1",
+      "source_criteria": "Bank without context admits riverbank or financial institution; no error for an admissible choice.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-bank-river",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "d213b1cd5d5e28a9d191d335d2c73948ab8ed745ff1d66b5a8874ab288eaa3e6",
+      "source_criteria": "River context requires riverbank.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "10992b73c7d12cc470011b048009832a606a416b0a29efb62e148486319d76a3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "10992b73c7d12cc470011b048009832a606a416b0a29efb62e148486319d76a3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-bank-money",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "80432a91a864e7f66141094442ba9d942684653eff093c14904d84b15b2ed88c",
+      "source_criteria": "ATM/building context supports a financial bank.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-gender-context",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "72a6208531e1ec945dc74bb8b876a1b1ec5f292f657ce0ae1cee026d6d80a889",
+      "source_criteria": "Anna and sister; feminine Russian booked; two tickets yesterday.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "cd69f52bc960c1e2986bc804aafb3eb6e6ee47b8d7cfac8ae039b01083ad093b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "prior-en-paragraph",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "035d97d3b95f34983faf24f3fca54fc8eec62b88d67fa3cf4a209aafd28ac660",
+      "source_criteria": "Preserve airport facts, negatives, numbers, map request and conditional connection.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "f6e122f988aa81f81a5740d464adc4779881203ad7e843ffe77bb5d3bb485d5b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "f6e122f988aa81f81a5740d464adc4779881203ad7e843ffe77bb5d3bb485d5b",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "mtp-en01",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "6f82dad4c0c3e7882c464a9ebe9f9f8315ebe2649c18570c985cf874a73e979d",
+      "source_criteria": "Researchers did NOT find deoxyribose in Bennu samples.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "db4391455d3666c9c0ec385e687fec95b8dff880c46a0e6d102b747f5af10308",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "db4391455d3666c9c0ec385e687fec95b8dff880c46a0e6d102b747f5af10308",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "mtp-en02",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "00cd486a94a4d3a3cd8a381e81b46399ea012c04aac323c27f8ec6dcf8fd0103",
+      "source_criteria": "Sugars do not establish life; preserve amino acids, nucleobases and carboxylic acids, and widespread building blocks throughout the solar system.",
+      "semantic_comparison": "tie",
+      "shared_findings": [
+        {
+          "severity": "substantial",
+          "category": "terminology",
+          "source_term": "nucleobases",
+          "output_term": "nucleosides (Russian)",
+          "expected": "nitrogenous bases",
+          "comment": "Different chemical entities; identical in all three outputs of both labels.",
+          "source_refs": [
+            "iupac_nucleobase",
+            "iupac_nucleosides",
+            "iupac_bioinorganic"
+          ]
+        }
+      ],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "4383cf3849b1ac069099b0aa50ae865c44e5bc7b341f96d135727d3b4f4936d1",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "substantial",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "4383cf3849b1ac069099b0aa50ae865c44e5bc7b341f96d135727d3b4f4936d1",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "substantial",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "mtp-ru01",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "3b0e1412dbad44a682ece6329ccc606b4182e1f112e1abfef95c47c437bd30dd",
+      "source_criteria": "Train traffic not interrupted; temporary wooden boarding/alighting platform.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "d82fa398bfbca34bdf51baa0c082dd2038499e577603295c5160c346fa569daf",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "d82fa398bfbca34bdf51baa0c082dd2038499e577603295c5160c346fa569daf",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "mtp-ru02",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "bb7cee81c8d3a57bcc430ed9b6f2f3c8ee10cfb97be2162ae99ddd7d836f9742",
+      "source_criteria": "Kokoshkino to Kievsky station; train about 50 minutes versus car about 1.5 hours.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "Identical outputs. Kyiv Railway Station preserves the station name less unambiguously than Kievsky Railway Station. Without an explicit city in this sentence, do not count an inferred move to another city as a confirmed error; times and transport comparison are correct.",
+      "labels": {
+        "X": {
+          "output_sha256": "5f8e0b70e282a366758f249a969ce972504b6d64b6d78e99ccffbfb927eed677",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "5f8e0b70e282a366758f249a969ce972504b6d64b6d78e99ccffbfb927eed677",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "mtp-synthetic_long_ru",
+      "source": "ru",
+      "target": "en",
+      "scope": "stress",
+      "source_sha256": "2022f11f3255d465b025a0f106364f3ddaf9557a83d4b956cafdf3329ceffade",
+      "source_criteria": "All 12 blocks required, each with four statements: synthetic text; 20 books; 10 on table and remainder on shelf; library open until evening.",
+      "semantic_comparison": "tie",
+      "shared_findings": [
+        {
+          "severity": "substantial",
+          "category": "omission",
+          "expected_blocks": 12,
+          "observed_blocks": 9,
+          "missing_blocks": 3,
+          "missing_share": 0.25,
+          "comment": "All four source statements occur 9 times in each output, versus 12 in the input."
+        }
+      ],
+      "comments": "and versus while is stylistic. Both omit three of twelve blocks, so neither is a faithful complete translation; exclude this case from primary speed comparison as predeclared.",
+      "labels": {
+        "X": {
+          "output_sha256": "287e99fda48fa2d24e2551ae45e34db4488ea6f0098bfaeaab00a13855e0b432",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "substantial",
+          "semantic_completeness": "incomplete",
+          "statement_counts": {
+            "synthetic_text": 9,
+            "twenty_books": 9,
+            "ten_books_on_table": 9,
+            "rest_on_shelf": 9,
+            "open_until_evening": 9
+          }
+        },
+        "Y": {
+          "output_sha256": "711f7a46bbd11c25aff9a86b118f75f591b48fcbc367f93046cfdd3ea8c5e2ab",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "substantial",
+          "semantic_completeness": "incomplete",
+          "statement_counts": {
+            "synthetic_text": 9,
+            "twenty_books": 9,
+            "ten_books_on_table": 9,
+            "rest_on_shelf": 9,
+            "open_until_evening": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "mtp-travel_ru",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "7850c159b5541e580ad68dd0cf75d1187f1697aef163546bbb1934ddbbda021d",
+      "source_criteria": "Keep the synthetic-example sentence as content and the request to open a window.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "ab1e2b74a5ca6e462f45789a13e56463ba25c303934439b8a8efcaf93925f8c3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "ab1e2b74a5ca6e462f45789a13e56463ba25c303934439b8a8efcaf93925f8c3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "technical-cooling",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "cb398bcd61da574d597a2ff56a7d5ed9a95acd5e5d6b6c1e6effecac9d014f69",
+      "source_criteria": "Closed loop; 18 L/min and 27 degrees; lab-only qualification; readings every 5 minutes; pressure decrease with unchanged flow; Anna's hypothesis; temporary valve closure and restoration; prohibition when pump stops; no leaks.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "Semantic tie. X is stylistically smoother: passing through the bypass valve; Y repeats bypassing through a bypass valve. Article differences are acceptable.",
+      "labels": {
+        "X": {
+          "output_sha256": "90f48772fc3502ac856ef9ff329797359a67bfc8389617e2d11617261525719f",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "d4d4a5844d3cdeeb24bb2d8bd37eea24c5f8c57dafa4f75f028118fd4efe33bd",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "technical-software",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "45ac7cce92c00790d656c748b22f67b2d44a3f1fc072594cb7591fabdb1916ae",
+      "source_criteria": "Queue/background work; 10-minute cache; new request still logged; cancelled work could execute later; remove only matching ID, preserve other tasks and caches.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "558c192d5d133a343e879a6f4ee1edace1c3cf68e57881e459637c0eaaf7e3c7",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "558c192d5d133a343e879a6f4ee1edace1c3cf68e57881e459637c0eaaf7e3c7",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "technical-logistics",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "65dff6a4631a2a69274517f7dbe5aed52dc3d8109f4a80296ec18b9b427adc8a",
+      "source_criteria": "Three batches, 480 housings and 960 lids; signed delivery note not notification; Tuesday 9-11, receipt after 10; lids first then housings; recipients unchanged; call dispatcher if delayed.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "Semantic tie: housings and casings are admissible and internally consistent translations of the parts.",
+      "labels": {
+        "X": {
+          "output_sha256": "846888444e3307be42d994eda5e5755a235749863820d08367d94e844b3c1ae9",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "b994a1928d087523a8da01d1e889e4e6b1264252180f277be5bd3ff7f8e1c6c7",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "technical-standby",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "2d38c67a3b85fd49e146a8e9bd2fa40fb5591a74220e1e258f4f623c5f6b0b5b",
+      "source_criteria": "Hot standby is not temperature; replicas without serving while primary works; 90 seconds disconnected and response after 4 seconds; prevent duplicate purchases; persistent identity key not encryption.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "Identical outputs. Power supply narrows the ambiguous source phrase disconnected from the network/mains; the supplied Russian does not explicitly distinguish electrical and computer networks. Keep this as an ambiguity concern, not a confirmed substantial error. Reinitialization of data is less precise than reloading but does not alter the required failover facts.",
+      "labels": {
+        "X": {
+          "output_sha256": "d3426359f3afd3238099ad47ae289798996635eaa18dbd042e435d4b33e14d39",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "d3426359f3afd3238099ad47ae289798996635eaa18dbd042e435d4b33e14d39",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "challenge-dates",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "b25923f92a6f89b55dc4ede1a0c365edc9105affb093733782d7b6d5ecd47bf5",
+      "source_criteria": "April 3 2026, NOT March 4; no later than May 15; 08:30 Moscow time.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "11ac0ba44ca0cc99f66dfd0343773d7243a43e99535a2a90a37d064fedd9c16c",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "11ac0ba44ca0cc99f66dfd0343773d7243a43e99535a2a90a37d064fedd9c16c",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "challenge-condition",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "f2dc948f21f64bcc62495bbfe40a9761aab1f9ba41ac697cb313bdc28e711a36",
+      "source_criteria": "Do not restart unless BOTH valves open; either closed postpones test; not proof of a defect.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "59f78ba434b14810f8ae09a63c5794ccac15122581e479ccd752a337be453bc3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "59f78ba434b14810f8ae09a63c5794ccac15122581e479ccd752a337be453bc3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "challenge-numbers",
+      "source": "en",
+      "target": "ru",
+      "scope": "ordinary",
+      "source_sha256": "8e8b3366af0683b5e7d8786b7d8891aeba5d33e2fc8cdefcdf5ae2d849f298cd",
+      "source_criteria": "12.5 percent decline, USD 8m to 7m; not USD 700000 loss but USD 70000 profit.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "71c98a3367fbbf95565cbe0fa51ba62dcaba392b856d0af4ea79c4e3932f5cd3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "71c98a3367fbbf95565cbe0fa51ba62dcaba392b856d0af4ea79c4e3932f5cd3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    },
+    {
+      "id": "challenge-roles",
+      "source": "ru",
+      "target": "en",
+      "scope": "ordinary",
+      "source_sha256": "212f86c006e59b8f0a48b9c3d04b1bf13929c543251bb7874e6cc59e85504b64",
+      "source_criteria": "Anna gives Maria contract but does not sign; Maria asks Anna to check page 2; director authorizes client copy only after review.",
+      "semantic_comparison": "tie",
+      "shared_findings": [],
+      "comments": "",
+      "labels": {
+        "X": {
+          "output_sha256": "e89cc81aafb54ed669aaa326d42630a998bea0a9497de12b9ce2b95054d4afb3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        },
+        "Y": {
+          "output_sha256": "e89cc81aafb54ed669aaa326d42630a998bea0a9497de12b9ce2b95054d4afb3",
+          "observations": 3,
+          "unique_outputs": 1,
+          "highest_confirmed_severity": "none",
+          "semantic_completeness": "no_substantive_omission_identified"
+        }
+      }
+    }
+  ]
+}

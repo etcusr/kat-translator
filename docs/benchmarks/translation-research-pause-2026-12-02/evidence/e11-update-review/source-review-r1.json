@@ -1,0 +1,71 @@
+{
+  "schema": "kat.e11.update-independent-source-review.v1",
+  "status": "CHANGES_REQUESTED_FOR_ACCEPTANCE_ASSERTIONS",
+  "created_utc": "2026-12-02T07:51:59.312499+00:00",
+  "host": "m1-max",
+  "scope": "Narrow source-only review; no fixture-data reads, helper import/execution, Swift typecheck/build, runtime/model/signing/device operation or E09 blind material",
+  "sources": [
+    {
+      "original_path": "scripts/research/mac-index-runtime/e11_update_fixture.py",
+      "reviewed_from": "scripts/research/mac-index-runtime/e11_update_fixture.py",
+      "bytes": 30367,
+      "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306",
+      "copy": ".build/translation-continuation-2026-12-01/e11-update-review/e11_update_fixture.reviewed-r1.py"
+    },
+    {
+      "original_path": "scripts/research/mac-index-runtime/e11_update_preservation.swift",
+      "reviewed_from": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/revisions/r1-before-history-assertions/e11_update_preservation.swift",
+      "bytes": 25722,
+      "sha256": "1fa71ad5d1ed6c1f998842cd17164a883668bfc9e9c8ec565e5f58bfbbf3ab6d",
+      "copy": ".build/translation-continuation-2026-12-01/e11-update-review/e11_update_preservation.reviewed-r1.swift"
+    },
+    {
+      "original_path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-manifest-r1.json",
+      "reviewed_from": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-manifest-r1.json",
+      "bytes": 3031,
+      "sha256": "a2795e9c2aba4aecc26ab5268d9d642dd5d36b31c66bf57cc2d920ab7d1547db",
+      "copy": ".build/translation-continuation-2026-12-01/e11-update-review/source-manifest-r1.reviewed-r1.json"
+    }
+  ],
+  "api_feasibility": "No concrete API/type mismatch found in inspected AppModel, HistoryModel, TranslationHistory, package/coordinator and frozen host-helper declarations; producer parse2/2 is not typecheck/build acceptance.",
+  "blocking_before_acceptance": [
+    {
+      "id": "U01",
+      "severity": "P2",
+      "kind": "false-PASS validation gap",
+      "source": "e11_update_preservation.swift",
+      "lines": [
+        288,
+        293
+      ],
+      "finding": "Seed only checks a nonnil returned audio ID and any originalRecording/hasAudio entry. The entry and attachment are not bound to the returned ID, declared input audio text/language, or audioPin. A valid but wrong stored audio file/metadata could become the baseline and pass preservation checks.",
+      "minimal_fix": "Unwrap the returned ID; require exactly its originalRecording entry with source/target Russian, matching original text, empty translation, hasAudio true, hasImage false; compare the attachment pin at that UUID path to input.audioPin. Bind the baseline translation entry to the actual returned translated text and EN/ES languages."
+    },
+    {
+      "id": "U02",
+      "severity": "P2",
+      "kind": "false-PASS validation gap",
+      "source": "e11_update_preservation.swift",
+      "lines": [
+        330,
+        360
+      ],
+      "finding": "Verify and rollback assert one extra record plus unchanged old entries/files/attachments, but do not bind the new record to the actual successful Text request. Wrong kind, text, translation or language can satisfy the test.",
+      "minimal_fix": "Require exactly one new UUID outside old IDs; assert kind translation, source EN, target ES, original equal request source, translation equal returned AppModel value, and no audio/image attachments. Keep existing preservation assertions."
+    }
+  ],
+  "confirmed": [
+    "Persistent-domain backup occurs after bundle/data/temp guards and before AppModel construction.",
+    "Known PackageDownloadCoordinator/RetiredTranslationModels init migrations and AppModel.load preference changes are covered by cleanup keys.",
+    "Four actual package restore APIs match current declarations; normal DevelopmentModels staging/TranslationPackages destinations are used.",
+    "Snapshot compares all36 declared parts and4 receipts by bytes/SHA/inode/modification date, model IDs and package directories; complete decoded history entries and attachment pins are compared.",
+    "Fresh before/after source and DerivedData under one owned host; common identity/settings/catalog equality, original runtime validator, exact one-test activation and full original fixture guard are retained.",
+    "Actual xcresult1/1/0/0 and cleanup remain root execution gates; optional rollback is not claimed before running."
+  ],
+  "limits": [
+    "No Swift typecheck/build/runtime/acceptance PASS",
+    "No production or Store installation/update, microphone/playback, transcoding, complete network-isolation or combined-memory acceptance",
+    "No product/core-r4/old-host/signing changes by this reviewer"
+  ],
+  "next": "Only the two narrow assertion corrections in the new Swift template, then new source freeze and narrow diff review before root execution."
+}

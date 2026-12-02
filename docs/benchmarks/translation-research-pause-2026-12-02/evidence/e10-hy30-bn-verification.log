@@ -1,0 +1,5 @@
+{"status": "FAIL", "output": ".build/translation-continuation-2026-12-01/e10-hy30-bn-verification.json", "sha256": "25e2dcf8beae4b60f6ef6da636d8835b9bc6cf977e275ac0f71f8eccd6bc7154", "runtime_files": 6574, "unexpected_files": [], "missing_files": [".DS_Store", "transformers/.DS_Store"], "model_artifacts": 8}
+Traceback (most recent call last):
+  File "<REPO>/.build/translation-continuation-2026-12-01/verify_bn_e10.py", line 55, in <module>
+    if bad: raise RuntimeError("Runtime input mismatch")
+RuntimeError: Runtime input mismatch

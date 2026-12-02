@@ -1,0 +1,9 @@
+{
+  "status": "ready",
+  "phase": "build",
+  "baseline_preserved": true,
+  "changed_files": 203,
+  "completed_unix": 1796159920.087378,
+  "model_loaded": false,
+  "inference_performed": false
+}

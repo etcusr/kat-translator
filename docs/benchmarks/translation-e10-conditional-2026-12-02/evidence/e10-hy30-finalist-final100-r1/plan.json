@@ -1,0 +1,396 @@
+{
+  "schema": "kat.hy30.finalist-plan.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "phase": "final100",
+  "created_unix": 1796225769.1993039,
+  "builder": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/finalist_schedule.py",
+    "bytes": 20178,
+    "sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253"
+  },
+  "decision": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-admission-r1.json",
+    "bytes": 4632,
+    "sha256": "49f7cb9a6fa3590abafd510f025022205c0c9ca83158efbaa94a0867b7655336"
+  },
+  "parent_inputs": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/parent-inputs.json",
+    "bytes": 7216,
+    "sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783"
+  },
+  "profile": {
+    "profile": "native-control",
+    "templates": [
+      {
+        "argv": [
+          "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+          "-S",
+          "-B",
+          "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+          "--model",
+          "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+          "--library",
+          "<REPO>/.build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+          "--manifest",
+          "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+          "--sampler-mode",
+          "greedy",
+          "--sampling-seed",
+          "2301",
+          "--stop-profile",
+          "native",
+          "--budget-profile",
+          "product2048",
+          "--label",
+          "<per-phase>",
+          "--output",
+          "<per-phase>",
+          "--metrics",
+          "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+          "--corpus",
+          "<per-phase>",
+          "--repeats",
+          "1",
+          "--order-seed",
+          "<per-phase>",
+          "--native-control"
+        ],
+        "environment": {
+          "PYTHONPATH": ""
+        }
+      }
+    ],
+    "control": "Index9B/MLX0.32.5/metal0.32.5/MTP2",
+    "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+    "budget": {
+      "name": "product2048",
+      "context": 2048,
+      "prompt_cap": 1536,
+      "max_generated": 0,
+      "meaning": "remaining context; unchanged Kat product limit"
+    },
+    "sampling_seeds": [
+      2301,
+      2301,
+      2301
+    ],
+    "seed_policy": "Greedy; sampling seed2301 is inactive",
+    "comparison": "Model with its supported runtime; sampler/stop profile fixed, no runtime-only claim"
+  },
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+  "corpus_manifest_sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f",
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/corpus.json",
+    "bytes": 55727,
+    "sha256": "5f675988214b32d41b6c2a2e5c08aca427d7948def34845526864ee5df19c834"
+  },
+  "source_corpus": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/all.json",
+    "bytes": 55727,
+    "sha256": "5f675988214b32d41b6c2a2e5c08aca427d7948def34845526864ee5df19c834"
+  },
+  "cohorts": {
+    "working": [
+      "prior-ru-airport",
+      "prior-ru-booking",
+      "prior-ru-time",
+      "prior-ru-negation",
+      "prior-ru-bank-alone",
+      "prior-ru-bank-context",
+      "prior-ru-paragraph",
+      "prior-en-airport",
+      "prior-en-booking",
+      "prior-en-time",
+      "prior-en-negation",
+      "prior-en-bank-alone",
+      "prior-en-bank-river",
+      "prior-en-bank-money",
+      "prior-en-gender-context",
+      "prior-en-paragraph",
+      "mtp-en01",
+      "mtp-en02",
+      "mtp-ru01",
+      "mtp-ru02",
+      "mtp-travel_ru",
+      "technical-cooling",
+      "technical-software",
+      "technical-logistics",
+      "technical-standby",
+      "challenge-dates",
+      "challenge-condition",
+      "challenge-numbers",
+      "challenge-roles",
+      "fresh-ru-conditional",
+      "fresh-en-roles",
+      "fresh-ru-ocr-list",
+      "fresh-en-time-modal",
+      "fresh-ru-embedded-instruction",
+      "fresh-en-units",
+      "fresh-ru-document",
+      "fresh-en-ocr-boundary",
+      "q100-new-working-ru-01",
+      "q100-new-working-ru-02",
+      "q100-new-working-ru-03",
+      "q100-new-working-ru-04",
+      "q100-new-working-ru-05",
+      "q100-new-working-ru-06",
+      "q100-new-working-ru-07",
+      "q100-new-working-ru-08",
+      "q100-new-working-ru-09",
+      "q100-new-working-ru-10",
+      "q100-new-working-ru-11",
+      "q100-new-working-ru-12",
+      "q100-new-working-ru-13",
+      "q100-new-working-ru-14",
+      "q100-new-working-ru-15",
+      "q100-new-working-ru-16",
+      "q100-new-working-ru-17",
+      "q100-new-working-ru-18",
+      "q100-new-working-ru-19",
+      "q100-new-working-ru-20",
+      "q100-new-working-en-01",
+      "q100-new-working-en-02",
+      "q100-new-working-en-03",
+      "q100-new-working-en-04",
+      "q100-new-working-en-05",
+      "q100-new-working-en-06",
+      "q100-new-working-en-07",
+      "q100-new-working-en-08",
+      "q100-new-working-en-09",
+      "q100-new-working-en-10",
+      "q100-new-working-en-11",
+      "q100-new-working-en-12",
+      "q100-new-working-en-13",
+      "q100-new-working-en-14",
+      "q100-new-working-en-15",
+      "q100-new-working-en-16",
+      "q100-new-working-en-17",
+      "q100-new-working-en-18",
+      "q100-new-working-en-19",
+      "q100-new-working-en-20",
+      "q100-new-working-en-21",
+      "q100-new-working-en-22",
+      "q100-new-working-en-23"
+    ],
+    "new_heldout": [
+      "hy30-finalist-v1-heldout-ru-01",
+      "hy30-finalist-v1-heldout-ru-02",
+      "hy30-finalist-v1-heldout-ru-03",
+      "hy30-finalist-v1-heldout-ru-04",
+      "hy30-finalist-v1-heldout-ru-05",
+      "hy30-finalist-v1-heldout-ru-06",
+      "hy30-finalist-v1-heldout-ru-07",
+      "hy30-finalist-v1-heldout-ru-08",
+      "hy30-finalist-v1-heldout-ru-09",
+      "hy30-finalist-v1-heldout-ru-10",
+      "hy30-finalist-v1-heldout-en-01",
+      "hy30-finalist-v1-heldout-en-02",
+      "hy30-finalist-v1-heldout-en-03",
+      "hy30-finalist-v1-heldout-en-04",
+      "hy30-finalist-v1-heldout-en-05",
+      "hy30-finalist-v1-heldout-en-06",
+      "hy30-finalist-v1-heldout-en-07",
+      "hy30-finalist-v1-heldout-en-08",
+      "hy30-finalist-v1-heldout-en-09",
+      "hy30-finalist-v1-heldout-en-10"
+    ]
+  },
+  "count": 100,
+  "fresh_bn": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-final100-bn-verification-r1.json",
+    "bytes": 4381,
+    "sha256": "89264ad7e2bbca0b23a4c16c3c103be1f2f53b9014cc625a15effb0b1d1983a8"
+  },
+  "integrity": {
+    "model": {
+      "path": "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 19502694048,
+      "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+    },
+    "libraries": [
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/hy30-product-source/libTranslationRuntime-hy30-sampler.dylib",
+        "bytes": 10363880,
+        "sha256": "313ddbc11200a77cea10e8f8597d732229318a9b669b0cd105a1b654ded18efa"
+      },
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+        "sha256": "33ffc844a5c26371835c808825d93c9672e15985faa91b313d175c3a75832abe",
+        "bytes": 10310152
+      }
+    ],
+    "native_smoke": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-native-smoke.jsonl",
+      "sha256": "2c483275893507a1a0973db704335b657c474092df6476588bcf7edea5459c73",
+      "pin_origin": "frozen screen predeclared-plan; not opened by this source-only preparation"
+    },
+    "full_model_sha_verified_now": true
+  },
+  "working_admission": {
+    "review": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/working-review-decision.json",
+      "bytes": 3816,
+      "sha256": "e76256c64239595b141d3fee3ffd3420dae4d2475128bc381540c5565aed27bf"
+    },
+    "plan": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+      "bytes": 14779,
+      "sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+    },
+    "receipts": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/receipts/state.json",
+      "bytes": 4588,
+      "sha256": "c14b43168e5856e5ca57eb4a8c780dc07a548dcf4c1498161b25f6d6e320fe1f"
+    },
+    "analysis": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+      "bytes": 552879,
+      "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258"
+    }
+  },
+  "schedule": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/schedule.json",
+    "bytes": 37744,
+    "sha256": "c6c157811d70c921040de4a44564476fafacb8b242fc72f298f17810b91ddc0d"
+  },
+  "runner": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+    "bytes": 8755,
+    "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+  },
+  "analyzer": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+    "bytes": 25047,
+    "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+  },
+  "copied_inputs": {
+    "screen-plan.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/screen-plan.json",
+      "bytes": 9155,
+      "sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40"
+    },
+    "corpus-manifest.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/corpus-manifest.json",
+      "bytes": 4239,
+      "sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f"
+    },
+    "screen-profiles-schedule.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/screen-profiles-schedule.json",
+      "bytes": 21328,
+      "sha256": "e464a859e272ad450df1a79a7669119377670a2b0f21532c6a2c48d1560aafac"
+    },
+    "parent-inputs.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/parent-inputs.json",
+      "bytes": 7216,
+      "sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783"
+    },
+    "bn-verification.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/bn-verification.json",
+      "bytes": 4381,
+      "sha256": "89264ad7e2bbca0b23a4c16c3c103be1f2f53b9014cc625a15effb0b1d1983a8"
+    },
+    "research-build-receipt.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/research-build-receipt.json",
+      "bytes": 306,
+      "sha256": "5f1d77b03d90efbf25422a85afeba78a28a39b3b4605a3a420b3e93a8ee5e825"
+    },
+    "research-native-manifest.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/research-native-manifest.json",
+      "bytes": 17818,
+      "sha256": "3ab62b83f29ec89e4cc89adbd3f52c682977f03ebc892ddfc1aeac9196d25ef5"
+    },
+    "bn-reference-verification.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/bn-reference-verification.json",
+      "bytes": 4380,
+      "sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464"
+    },
+    "decision.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/decision.json",
+      "bytes": 4632,
+      "sha256": "49f7cb9a6fa3590abafd510f025022205c0c9ca83158efbaa94a0867b7655336"
+    },
+    "model-manifest.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/model-manifest.json",
+      "bytes": 2909,
+      "sha256": "3bbae1f98b061f9c252468e394a9c24ba934d55ac63434227631b081930a276e"
+    },
+    "screen-greedy-schedule.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/inputs/screen-greedy-schedule.json",
+      "bytes": 18858,
+      "sha256": "f6986137880848db92110b0ce767db8d4b7c0d665b9293038344ce55b84ddd5f"
+    }
+  },
+  "commands": {
+    "run": [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "--config",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/schedule.json",
+      "--output-dir",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/receipts"
+    ],
+    "analyze": [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "--config",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/schedule.json",
+      "--receipts",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/receipts/state.json",
+      "--output",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/analysis.json",
+      "--drift",
+      "e10-hy30-final100-01-bn:e10-hy30-final100-07-bn",
+      "--pair",
+      "e10-hy30-final100-01-bn:e10-hy30-final100-02-candidate",
+      "--pair",
+      "e10-hy30-final100-04-bn:e10-hy30-final100-03-candidate",
+      "--pair",
+      "e10-hy30-final100-05-bn:e10-hy30-final100-06-candidate"
+    ],
+    "environment": {
+      "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "cwd": "<REPO>"
+  },
+  "pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "drift": [
+    1,
+    7
+  ],
+  "fresh_processes": 7,
+  "paired_requests_per_arm": 300,
+  "criteria": {
+    "absolute_drift_percent": 5,
+    "critical_regressions": 0
+  },
+  "limits": [
+    "Complete raw JSONL answers; zero skips; no best seed or case exclusions",
+    "Sampled profile uses one predetermined seed per pair; not three repeats of one fixed seed",
+    "Nearest-rank quantiles; thermal/load/warmup and process-memory scope remain inherited",
+    "Model/runtime comparison; not model-only or runtime-only attribution",
+    "Final100 and new20 require separate semantic review; no automatic product admission"
+  ]
+}

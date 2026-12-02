@@ -1,0 +1,290 @@
+{
+  "schema": "kat.nativelong.document-screen.v1",
+  "status": "prepared_plan_aligned_admission_v2_baseline_pending_not_run",
+  "host": "Apple M1 Max",
+  "bn_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+    "bytes": 11825,
+    "sha256": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19"
+  },
+  "bridge_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r2/manifest.json",
+    "bytes": 18399,
+    "sha256": "ddee55d7ba8d556c848afa934b10b8c4543fc8b56783ecacf142816c728f8bbe"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r1/corpus.json",
+    "bytes": 34466,
+    "sha256": "422a00ca90291e8f2df1705b0b876f945d18813e50b374ca976844918677bf96"
+  },
+  "schedule": [
+    {
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 1
+    },
+    {
+      "case_id": "cooling",
+      "repeat": 1
+    },
+    {
+      "case_id": "support_dialogue",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 1
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "repeat": 1
+    },
+    {
+      "case_id": "logistics",
+      "repeat": 1
+    },
+    {
+      "case_id": "support_dialogue",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-ru-ocr-courier",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-en-archive",
+      "repeat": 2
+    },
+    {
+      "case_id": "logistics",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-ru-commissioning",
+      "repeat": 2
+    },
+    {
+      "case_id": "cooling",
+      "repeat": 2
+    },
+    {
+      "case_id": "e10-new-en-ocr-exhibit",
+      "repeat": 2
+    }
+  ],
+  "controls": [
+    {
+      "id": "control-ru-en",
+      "source": "ru",
+      "target": "en",
+      "text": "Поезд отправляется завтра в 07:45. Не забудьте билет."
+    },
+    {
+      "id": "control-en-ru",
+      "source": "en",
+      "target": "ru",
+      "text": "The library opens on Monday at ten. Please keep the receipt."
+    }
+  ],
+  "metadata": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata",
+  "templates": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep",
+  "tokenizer": "<REPO>/model-store/research/index9b-mlx-60fdfb/tokenizer.json",
+  "model": "<REPO>/model-store/research/nativelong9b-6a495efa/Index-Nailong-9B.Q4_K_M.gguf",
+  "model_expected": {
+    "repository": "IndexTeam/Index-Nailong-9B-GGUF",
+    "revision": "6a495efa273b70f41ac94ce649b1bdb2465dc520",
+    "file": "Index-Nailong-9B.Q4_K_M.gguf",
+    "bytes": 5629108800,
+    "sha256": "8ae7b1b66f52a854a3bfb65fff30ffc6bbda6db071b3c4d98972c2a3e61525f7"
+  },
+  "runtime_packages": "<REPO>/Dependencies/build/index-mlx/IndexPython",
+  "python": {
+    "path": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "bytes": 17294560,
+    "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c"
+  },
+  "metrics": {
+    "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+    "bytes": 50864,
+    "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+  },
+  "profile_inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/config.json",
+      "bytes": 1981,
+      "sha256": "e673432d4090538b482fbce2701a61ddb15154d94253cfa1a7549978f58359b6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/tokenizer_config.json",
+      "bytes": 1126,
+      "sha256": "353c083805d863719e54973335a38e252a92e1ac64d32b83bb0b333cc1644ef2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_ru-en.txt",
+      "bytes": 534,
+      "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-prep/nailong_en-ru.txt",
+      "bytes": 534,
+      "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1"
+    },
+    {
+      "path": "<REPO>/model-store/research/index9b-mlx-60fdfb/tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    }
+  ],
+  "helpers": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_profile.py",
+      "bytes": 8073,
+      "sha256": "516bb06287caf938d878b6fdfe71fade64042d6be2656af3f07c6eea730c1f7e"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_prepare.py",
+      "bytes": 12930,
+      "sha256": "c89ec9ad05bb30c36c705ddbfe25c2ef626b0e036c49a289d6a8fd2cbb131dcc"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py",
+      "bytes": 20043,
+      "sha256": "c6562b6a1a0375c9018fb32fc023e6c7623415ecb84cba4238ccabb334326b2b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_download.py",
+      "bytes": 4457,
+      "sha256": "0e918ea8e184440c5ce045ca107f8a13e97918bbe5bf66ce23f3eb3d8d7a5abf"
+    }
+  ],
+  "metrics_helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/opus_bench.py",
+    "bytes": 18490,
+    "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+  },
+  "budget": {
+    "context": 8192,
+    "prompt_cap": 4096,
+    "output_cap": 4096,
+    "mtp_depth": 0,
+    "sampler": "greedy",
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repetition_penalty": 1,
+    "enable_thinking": false
+  },
+  "comparison": "Current Bn MLX0.32.5/MTP2 actual Swift chunks versus NativeLong Q4_K_M/llama/MTP0 whole input; model+runtime+document policy all differ",
+  "admission_required": true,
+  "no_automatic_admission": true,
+  "not_proven": [
+    "256K operation",
+    "model-only gain",
+    "app RAM",
+    "live OCR",
+    "physical device",
+    "production acceptance"
+  ],
+  "future_commands": {
+    "render": [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/nativelong_document.py",
+      "render",
+      "--plan",
+      "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/plan.json"
+    ],
+    "smoke": "Use copied nativelong_document.py smoke --plan this successor plan --admission completed admission.v2 after baseline/download/build",
+    "run": "Use copied nativelong_document.py run --plan this successor plan --admission the same admission.v2 after successful exact native smoke"
+  },
+  "limits": [
+    "Any document prompt>4096 is recorded budget-rejected, never truncated/chunked secretly",
+    "Output cap4096 requires real EOS; code1/full partial retained and counted incomplete",
+    "This small eligibility/quality screen does not replace100-unique/heldout finalist verification",
+    "No relative speed claim from an unpaired screen; three alternating fresh Bn/candidate pairs are required before speed attribution"
+  ],
+  "evidence_amendment": {
+    "scope": "Cancellation evidence only; no model, tokenizer, template, sampler, native bridge, runtime, corpus, order, or scientific-profile change",
+    "previous_plan": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r1/plan.json",
+      "bytes": 8236,
+      "sha256": "8461c7c5f20ae53d35b948272ea34639ca4cbcba9897e534ad34dce7db781bfd"
+    },
+    "reason": "A watchdog cancellation followed by a late partial must never pass the observed-partial cancellation gate",
+    "helper_before": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/cancellation-evidence-r1/before/nativelong_runtime.py",
+      "bytes": 7514,
+      "sha256": "3e8e816c4e7949693dd470afcfa62150f2ed70dd720b2b41a75470466945f768"
+    },
+    "helper_after": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/nativelong_runtime.py",
+      "bytes": 9250,
+      "sha256": "4acfe8729bf866b622f3f5776ccce7535b9555a725330aff533db35546fe2b8b"
+    },
+    "observed_partial_contract": "Empty initial partial; cancel_reason=observed_partial; watchdog_fired=false; 0<=first_observed_partial_seconds<=cancel_request_seconds; native code=2 remains required by unchanged document smoke",
+    "status": "source_predicate_checks_passed_native_not_executed"
+  },
+  "plan_alignment_amendment": {
+    "previous_plan": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/document-r3/plan.json",
+      "bytes": 9689,
+      "sha256": "41ca7a78f104745384702e8958c1611b246206b743a877adbe108176b6cc2b26"
+    },
+    "eligibility": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/eligibility.json",
+      "bytes": 8642,
+      "sha256": "50393568a230b9233fccfadf2e74ae0cc7e7030ae4e2de263fd09501e92d0c16"
+    },
+    "admission_schema": "kat.nativelong.admission.v2",
+    "reason": "The agreed E10 gate is document need plus confirmed direction. Nonempty Bn major defects was an added preparation restriction and is removed only as an eligibility prerequisite.",
+    "unchanged": [
+      "model/revision/quantization",
+      "native bridge and frozen d812 inputs",
+      "tokenizer/templates/EOS",
+      "sampler/MTP/context/budgets",
+      "corpus/schedule/repeats/controls",
+      "cancellation evidence predicate"
+    ],
+    "retained_requirement": "Completed fresh Bn measurement and semantic review before download/inference; empty defects allowed",
+    "source_scope": "Copied helpers; only admission validation and explanatory docstring changed. Existing helpers/plans/results untouched."
+  },
+  "successor": {
+    "prior_plan": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r1/plan.json",
+      "bytes": 11728,
+      "sha256": "a826d60874e6a192833cc773f51fff4db0608ad0f0fabe37bc582899f9ffa53e"
+    },
+    "change": "Export-only native ABI correction; fresh evidence directory; original corpus reused. All schedule, controls, budgets, sampler and runtime dependencies unchanged.",
+    "bridge_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r2/manifest.json",
+      "bytes": 18399,
+      "sha256": "ddee55d7ba8d556c848afa934b10b8c4543fc8b56783ecacf142816c728f8bbe"
+    },
+    "failed_smoke": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r1/smoke.jsonl",
+      "bytes": 118,
+      "sha256": "789f2d83c67ee730597b47d54870a5bf46ea5f63809116e04c45bf78c2dbc7e5"
+    },
+    "preparation_interruption": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/preparation-interruption.json",
+      "bytes": 990,
+      "sha256": "76bd281505bfd099c1305b0bb5b695afb0d06980a232fcecc5c896cf5505f9cc"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "performed": false,
+  "future_syntax_ordinary_user": [
+    "/usr/bin/memory_pressure",
+    "-S",
+    "-l",
+    "warn",
+    "-s",
+    "1"
+  ],
+  "configured_sleep_seconds": 1,
+  "scope": "Systemwide OS-delivered synthetic warning, with purgeable-memory processing; not real RAM exhaustion or app-PID targeting",
+  "reset": {
+    "normal_completion": "Same kern.memorypressure_manual_trigger write, TEST_LOW_MEMORY_PURGEABLE_TRIGGER_ALL plus DISPATCH_MEMORYPRESSURE_NORMAL, after sleep(1)",
+    "boundedness": "Configured sleep is one second; notification/purge/sysctl work adds time. This is not a hard one-second process deadline. A reset write failure exits nonzero. No guaranteed reset on external interruption established.",
+    "source_file": "apple-memory_pressure.c",
+    "source_lines": [
+      692,
+      747
+    ]
+  },
+  "privileges": {
+    "current_uid": 501,
+    "current_euid": 501,
+    "installed_binary_uid": 0,
+    "installed_binary_gid": 0,
+    "installed_binary_mode": "0755",
+    "setuid": false,
+    "manual_trigger_oid_flags": [
+      "CTLTYPE_INT",
+      "CTLFLAG_WR",
+      "CTLFLAG_LOCKED",
+      "CTLFLAG_MASKED"
+    ],
+    "CTLFLAG_ANYBODY": false,
+    "primary_source_rule": "kern_newsysctl.c 1874–1885 enforces proc_suser for writes lacking CTLFLAG_ANYBODY; standard helper does not elevate",
+    "inference": "An ordinary uid501 invocation is expected to fail with EPERM on the initial sysctl write. It has not been attempted. No escalation or entitlement change is authorized by this prep.",
+    "source_url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_newsysctl.c",
+    "source_sha256": "4d4426379cbe88039154365974cb7a93aac002d0f85c9055fb75d8bb0c0df408"
+  },
+  "decision": "No blanket OS-delivery impossibility claim. Systemwide utility syntax exists; current no-escalation condition is not established and source predicts ordinary-user denial. Root decides whether a later quiet-window test is independently authorized/available."
+}

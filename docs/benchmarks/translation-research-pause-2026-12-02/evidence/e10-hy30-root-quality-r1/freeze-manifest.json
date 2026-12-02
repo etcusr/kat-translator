@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "created": "2026-12-02T02:37:41.666695-08:00",
+  "files": {
+    "validation.json": {
+      "bytes": 370,
+      "sha256": "7d004bc97f990bc6bfea853450e2679fea3c9167b8f3f06cddd10877fdf070e6"
+    },
+    "review.json": {
+      "bytes": 249528,
+      "sha256": "fafe561fdd3aca78c2feac3ae44df86393e9380872bd81472b5199032d38d5a4"
+    }
+  },
+  "assembly_helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/write_e10_hy30_root_quality.py",
+    "sha256": "9756721f522cd2de30a6af44e8e8740317c4d841202fbe16b5f98e8f316052d9"
+  },
+  "status": "frozen_before_identity_mapping_or_independent_review_disclosure"
+}

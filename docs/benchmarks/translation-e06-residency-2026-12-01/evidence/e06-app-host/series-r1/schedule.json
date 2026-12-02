@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "status": "prepared_not_run",
+  "host_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1",
+  "prepared": {
+    "bytes": 190649,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/preparation.json",
+    "sha256": "b8ba68407ce290b9b881b8d39d719b230c4644077b3c47f1d9b7edd4ecaf6fea"
+  },
+  "parent_launch": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-run-r1/launch.json",
+    "bytes": 2921,
+    "sha256": "13e00eb875ec4f16557e9772cdec78b6c3f3e00014f96fa73275b0d5c3568a56"
+  },
+  "fixtures": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/public-fixtures/manifest.json",
+    "bytes": 9031,
+    "sha256": "0721adaf21e2c5a253fa65e3c9e2f2f204632384da5ab8a65f2ddafa40acc3b5"
+  },
+  "corpus": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/corpus.json",
+    "bytes": 956,
+    "sha256": "2688770bf149a312e84ccb6de3826ab0ae54565c8c44ac02b5d46be8de647ee1"
+  },
+  "adapter": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py",
+    "bytes": 18193,
+    "sha256": "4b45055736942c57b8b7a5e95c3dfeb91966be8a969a973c42729a422d124bbe"
+  },
+  "runs": [
+    {
+      "id": "functional",
+      "capacity": null,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle",
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery",
+        "MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine",
+        "MacRuntimeTests/OpusRoutingTests/testDirectionLRURetainsPreparedOutputsAndNeverCreatesThirdContext",
+        "MacRuntimeTests/OpusRoutingTests/testFailedPreparationDoesNotBecomeAHitOrDestroyUnrelatedWarmDirection",
+        "MacRuntimeTests/OpusRoutingTests/testDirectionIdentityChangesCannotReuseStalePreparedWeights",
+        "MacRuntimeTests/OpusRoutingTests/testPressureKeepsActiveOutputAndTrimsSpareThenIdleContextWithoutCancellation",
+        "MacRuntimeTests/OpusRoutingTests/testCoalescedWarningThenNormalStillTrimsIdleCache",
+        "MacRuntimeTests/OpusRoutingTests/testDirectionOwnerDefaultsAndPressureSubscriptionReleaseWithoutWeights",
+        "MacRuntimeTests/OpusRoutingTests/testCatalogDirectionLeaseForwardsReadyAndUnloadsOnModelSwitch",
+        "MacRuntimeTests/OpusRoutingTests/testPendingCancellationRejectsOutputAndAllowsTheNextSubmission"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional.xctestrun",
+        "bytes": 12546,
+        "sha256": "c61bd83caea5fff2518402cd149be007c807ff003c5c5dea64c4f895520690ef"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/functional.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-functional.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-01",
+      "capacity": 1,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-01.xctestrun",
+        "bytes": 11654,
+        "sha256": "f5e92e1cc1ab62c86f27ad3a125bc2a837a5eb93f0cc86722becada3500c40a3"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-01.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-01.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-01.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-02",
+      "capacity": 2,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-02.xctestrun",
+        "bytes": 11654,
+        "sha256": "3a7e23dd1dcb89f9b930de9cdf307b2d043f21a729936a77ba0644826e97ed02"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-02.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-02.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-02.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-03",
+      "capacity": 2,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-03.xctestrun",
+        "bytes": 11654,
+        "sha256": "ceed55ea85efac53be99fefb833ebf85fff81ff8485c145478d1c3bf78ad0a0a"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-03.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-03.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-03.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-04",
+      "capacity": 1,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-04.xctestrun",
+        "bytes": 11654,
+        "sha256": "58e05db579b7a039dfe6ee1d607fcc92f434a95f4d080492d1e58ee94d35ce54"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-04.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-04.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-04.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-05",
+      "capacity": 1,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-05.xctestrun",
+        "bytes": 11654,
+        "sha256": "d67f733764ae0bc21be6d6d19ca9efcc490fd4551ec734f49a044f50b2024a85"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-05.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-05.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-05.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-06",
+      "capacity": 2,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-06.xctestrun",
+        "bytes": 11654,
+        "sha256": "fd5dedf9e5433505580d07dd36735e8083b55ab945dff08b3d58e45f127cd9d2"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-06.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-06.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-06.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    },
+    {
+      "id": "block-07",
+      "capacity": 1,
+      "tests": [
+        "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock"
+      ],
+      "xctestrun": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-07.xctestrun",
+        "bytes": 11654,
+        "sha256": "9e6797f4dbe308be47a113fe0bfd4fe8218db3e868f9c60858d6b23d197f90c5"
+      },
+      "result_bundle": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-07.xcresult",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/e05-e06-series-r1/block-07.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "4",
+        "-resultBundlePath",
+        "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/E06-block-07.xcresult"
+      ],
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "KAT_MAC_SIGNING_IDENTITY": "-"
+      }
+    }
+  ],
+  "pair_indices": [
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "drift_indices": [
+    0,
+    6
+  ],
+  "measured_blocks": 7,
+  "measured_per_block": 40,
+  "paired_per_variant": 120,
+  "total_measured": 280,
+  "warmup_conditioning": 42,
+  "source_scope": "Same E05 CPU4.6 native sections/weights and actual new Swift store; capacity1/2 factor",
+  "memory_scope": "Hosted Mac app process with this MT fixture; no ASR/TTS; worker absent, metrics not additive",
+  "limits": "System normal notification allowed; real pressure trimming or cache/load-proof failure preserves and invalidates the block. No selected reruns."
+}

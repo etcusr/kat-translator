@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "source": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e06_pool_probe.py",
+    "bytes": 14197,
+    "sha256": "5fd21b096244844ca074e2bec1c0bb8ea9997a30394e64416b20799b7f8653e6"
+  },
+  "checks": [
+    "AST/CLI",
+    "real Pool mock-native LRU order B then A",
+    "hit moves MRU",
+    "monotonic count across eviction",
+    "max2 live contexts",
+    "unload preserves counters",
+    "close releases all contexts"
+  ],
+  "scope": "Mock-native static preparation, no CTranslate2 library/model load or inference",
+  "history": [
+    [
+      [
+        "en-es"
+      ],
+      1,
+      1
+    ],
+    [
+      [
+        "en-es",
+        "es-en"
+      ],
+      2,
+      2
+    ],
+    [
+      [
+        "es-en",
+        "en-es"
+      ],
+      2,
+      2
+    ],
+    [
+      [
+        "en-es",
+        "ru-de"
+      ],
+      3,
+      2
+    ],
+    [
+      [
+        "ru-de",
+        "es-en"
+      ],
+      4,
+      2
+    ]
+  ]
+}

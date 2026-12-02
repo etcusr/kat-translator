@@ -1,0 +1,154 @@
+{
+  "prior-ru-airport": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-ru-booking": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-ru-time": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-ru-negation": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-ru-bank-alone": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-ru-bank-context": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-ru-paragraph": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-en-airport": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-en-booking": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-en-time": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-en-negation": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-en-bank-alone": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-en-bank-river": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-en-bank-money": {
+    "A": 2303,
+    "B": 2302
+  },
+  "prior-en-gender-context": {
+    "A": 2302,
+    "B": 2303
+  },
+  "prior-en-paragraph": {
+    "A": 2302,
+    "B": 2303
+  },
+  "mtp-en01": {
+    "A": 2303,
+    "B": 2302
+  },
+  "mtp-en02": {
+    "A": 2302,
+    "B": 2303
+  },
+  "mtp-ru01": {
+    "A": 2303,
+    "B": 2302
+  },
+  "mtp-ru02": {
+    "A": 2303,
+    "B": 2302
+  },
+  "mtp-synthetic_long_ru": {
+    "A": 2302,
+    "B": 2303
+  },
+  "mtp-travel_ru": {
+    "A": 2303,
+    "B": 2302
+  },
+  "technical-cooling": {
+    "A": 2302,
+    "B": 2303
+  },
+  "technical-software": {
+    "A": 2302,
+    "B": 2303
+  },
+  "technical-logistics": {
+    "A": 2302,
+    "B": 2303
+  },
+  "technical-standby": {
+    "A": 2303,
+    "B": 2302
+  },
+  "challenge-dates": {
+    "A": 2303,
+    "B": 2302
+  },
+  "challenge-condition": {
+    "A": 2302,
+    "B": 2303
+  },
+  "challenge-numbers": {
+    "A": 2302,
+    "B": 2303
+  },
+  "challenge-roles": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-ru-conditional": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-en-roles": {
+    "A": 2302,
+    "B": 2303
+  },
+  "fresh-ru-ocr-list": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-en-time-modal": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-ru-embedded-instruction": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-en-units": {
+    "A": 2302,
+    "B": 2303
+  },
+  "fresh-ru-document": {
+    "A": 2303,
+    "B": 2302
+  },
+  "fresh-en-ocr-boundary": {
+    "A": 2303,
+    "B": 2302
+  }
+}

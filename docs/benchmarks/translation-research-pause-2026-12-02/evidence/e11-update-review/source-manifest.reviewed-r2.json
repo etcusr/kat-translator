@@ -1,0 +1,86 @@
+{
+  "schema": "kat.e11.update-source-manifest.v1",
+  "created": "2026-12-01T23:52:16.209837-08:00",
+  "status": "source_frozen_pending_narrow_independent_review_typecheck_build_execution",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_fixture.py",
+      "bytes": 30367,
+      "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_update_preservation.swift",
+      "bytes": 27826,
+      "sha256": "678b0012b41e5de18297cc230a9192afda47cf38acd6bbb12ec6406709aaf93b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/README.ru.md",
+      "bytes": 18802,
+      "sha256": "f09eb4dfd94249ee1008d991079c763073c335e16352385c236af52b5d910572"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-checks-r3.json",
+      "bytes": 7649,
+      "sha256": "e7822cd921e907d8ff61309b0a368466239fd4bf00211ac48292916330b75849"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/check_sources_r3.py",
+      "bytes": 5967,
+      "sha256": "d5a75ee64f09683cfd4b46c8d76b3001c5f8291f93d449cc184948fd6ef5f9ee"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r3/MacMLXIntegrationTests.swift",
+      "bytes": 95265,
+      "sha256": "da2acfeef1bcd4304ac124092d97391b5f726fb23916fc1712d2f8b7e5c7cf36"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview-r3/KatMacApp.swift",
+      "bytes": 12162,
+      "sha256": "cbb62701d051d5c1ae9d75894f56405bcc1b2a629cb81408baffac2ca1a8f934"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/history-assertions-r2.patch",
+      "bytes": 5789,
+      "sha256": "8f1e57d327787214d75d1bcd0c71314635ffd9c64e132c332d5167338ecb3429"
+    }
+  ],
+  "core_r4": {
+    "path": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r4.json",
+    "bytes": 2572,
+    "sha256": "c57a81716fd1bae3752893d02c294c8228dbf99cad23dfb666580ac64ba87911"
+  },
+  "checks": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-checks-r3.json",
+    "bytes": 7649,
+    "sha256": "e7822cd921e907d8ff61309b0a368466239fd4bf00211ac48292916330b75849"
+  },
+  "supersedes": {
+    "path": ".build/translation-continuation-2026-12-01/e11-update-prep-r1/source-manifest-r1.json",
+    "bytes": 3031,
+    "sha256": "a2795e9c2aba4aecc26ab5268d9d642dd5d36b31c66bf57cc2d920ab7d1547db"
+  },
+  "correction": "Only Swift assertions bind the saved original recording to returned UUID/labels/source/target/input bytes and each new Text history entry to actual request/output/EN-ES/kind; Python helper unchanged.",
+  "source_controlled_changes": [
+    "scripts/research/mac-index-runtime/e11_update_fixture.py",
+    "scripts/research/mac-index-runtime/e11_update_preservation.swift"
+  ],
+  "scope": "Two new research helper/template files only; original registered test, production sources/settings, B0/Bn core freezes and successful hosts unchanged.",
+  "performed": [
+    "Python AST",
+    "Swift frontend parse2",
+    "12 small source/catalog Bn comparisons",
+    "9 core source pins unchanged",
+    "targeted self-review",
+    "independent r1 gaps corrected"
+  ],
+  "not_performed": [
+    "Swift typecheck",
+    "build",
+    "helper import or prepare/stage/seal/activation",
+    "large runtime/model hashes/copies",
+    "model inference",
+    "app installation",
+    "device or signing operations",
+    "production update"
+  ]
+}

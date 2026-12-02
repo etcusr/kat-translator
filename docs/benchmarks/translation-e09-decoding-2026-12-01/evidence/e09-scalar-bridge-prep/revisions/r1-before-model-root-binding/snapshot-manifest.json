@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "created_unix": 1796201788.566921,
+  "status": "superseded_before_model_execution",
+  "reason": "Narrow source review found missing config/receipt audit bindings and actual model-root/manifest binding. Original r1 preparation was run by root; no model execution. Original inputs/operation left untouched.",
+  "files": [
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bridge.py",
+      "snapshot": "preparation/scalar_bridge.py",
+      "bytes": 31571,
+      "sha256": "7724897fd4b7c805b68ba74fda18a332c1a6920ccae6096df84d4ab83b7e212e"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_bench.py",
+      "snapshot": "preparation/scalar_bench.py",
+      "bytes": 8647,
+      "sha256": "64388024862a912c1d338a1e9e9922df1dae31f6e07824e7150dcd880ea0b7ff"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/scalar_series.py",
+      "snapshot": "preparation/scalar_series.py",
+      "bytes": 7580,
+      "sha256": "01b695c1998eccb67c2470997d3210d739104392b055a8b529135707f13f1710"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/README.ru.md",
+      "snapshot": "preparation/README.ru.md",
+      "bytes": 8608,
+      "sha256": "2754749cbcbb556b313bc5ce2a538d2445aaca7f92819479cf89c57d5fc2fc79"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/admission-template.json",
+      "snapshot": "preparation/admission-template.json",
+      "bytes": 693,
+      "sha256": "2363063bad8ac46a1329adc848ddf7aed3d4ff5c446ae6365a3626d1748a3d58"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-prep/source-checks-r1.json",
+      "snapshot": "preparation/source-checks-r1.json",
+      "bytes": 2536,
+      "sha256": "af0efe1e434f34baf1089a3c09cc6a573d9eb4e7bfbb1fa640991265ff183e12"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/baseline_opus_gpu.py",
+      "snapshot": "inputs-r1/baseline_opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/candidate_scalar_ruen_opus_gpu.py",
+      "snapshot": "inputs-r1/candidate_scalar_ruen_opus_gpu.py",
+      "bytes": 9561,
+      "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/cases.json",
+      "snapshot": "inputs-r1/cases.json",
+      "bytes": 47635,
+      "sha256": "d8b502a3bbaf32de0d3d4bc756fdbdac9156a9b2297c39468310049c72348473"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/prepared.json",
+      "snapshot": "inputs-r1/prepared.json",
+      "bytes": 10515,
+      "sha256": "c998d9c353ac635c8f48df2f7abc64dabc28a5e07ef611ff26140f9076e2ded9"
+    },
+    {
+      "source": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r1/references.json",
+      "snapshot": "inputs-r1/references.json",
+      "bytes": 160085,
+      "sha256": "6b1b65cb126a0eddd9492780336fe04f7aa116860121572f733bc8cfb5f9b412"
+    }
+  ]
+}

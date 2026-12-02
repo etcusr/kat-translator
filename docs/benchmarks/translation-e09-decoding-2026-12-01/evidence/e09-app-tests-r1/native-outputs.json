@@ -1,0 +1,26 @@
+[
+  {
+    "name": "directions-ready",
+    "outputs": [
+      "Auf dem Frachtbrief sind sieben Schränke und vierzehn Regale angegeben.",
+      "Lassen Sie den Schrank mit der blauen Markierung in Raum 308.",
+      "Irina unterschreibt den Akt erst, nachdem Paulus die Burgen überprüft hat.",
+      "Wenn die Verpackung beschädigt ist, fotografieren Sie sie vor der Autopsie."
+    ],
+    "sources": [
+      "В накладной указаны семь шкафов и четырнадцать полок.",
+      "Шкаф с синей меткой оставьте в комнате 308.",
+      "Ирина подписывает акт только после того, как Павел проверит замки.",
+      "Если повреждена упаковка, сфотографируйте её до вскрытия."
+    ]
+  },
+  {
+    "name": "directions-reverse",
+    "outputs": [
+      "В среду выставка откроется только в 10:45."
+    ],
+    "sources": [
+      "Am Mittwoch öffnet die Ausstellung erst um 10:45 Uhr."
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "scope": "source checks only",
+  "python_ast_files": 3,
+  "swift_frontend": "not_run_root_timing_window",
+  "swift_typecheck": "not_run",
+  "runtime_model_imports": false,
+  "model_reads_hashes": false,
+  "three_new_methods": [
+    "testE09DefaultScalarProfilesAndRecovery",
+    "testE09ObservedGenerateProfilesAndTextParity",
+    "testE09ReadyBigTextOCRCancellationAndReuse"
+  ],
+  "app_pid_in_rows": true,
+  "existing_guard_reused": "requireE05Resources",
+  "new_source_mutations_only": true
+}

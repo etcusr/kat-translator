@@ -1,0 +1,57 @@
+{
+  "schema": "kat.nativelong.masking-operation.v1",
+  "host_id": "m1-max",
+  "status": "completed",
+  "argv": [
+    "/usr/bin/python3",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-prep-r1/blind_documents.py",
+    "--execute-after-completion",
+    "--candidate-operation-receipt",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-screen-operation-r2/receipt.json",
+    "--output",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blind-r1"
+  ],
+  "cwd": "<REPO>",
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-prep-r1/blind_documents.py",
+    "bytes": 25512,
+    "sha256": "6381a3c1831f63dd0259393bd2fa2f9453758395f28badd9f920810e4934c40c"
+  },
+  "source_freeze": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-prep-r1/source-manifest.json",
+    "bytes": 2016,
+    "sha256": "bea8d59174f44463ccb2ec049d3b408ef81584a0edddb6e32b9155d7fd140ef7"
+  },
+  "peer_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-source-review-r1/review.json",
+    "bytes": 4559,
+    "sha256": "b97286e86bc4d1e7ebf77d84823a578762b1755053b64979d44591664ce690c9"
+  },
+  "started": "2026-12-02T03:40:18.611617-08:00",
+  "scope": "Data-only extraction after root completion/GO and independent frozen source review",
+  "model_or_runtime_execution": false,
+  "exit_code": 0,
+  "public_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/packet-manifest.json",
+    "bytes": 676,
+    "sha256": "579c99d93bc22c9d56d0f7855d06471847399e4deb8caa396303010711e65e83"
+  },
+  "finished": "2026-12-02T03:40:18.874626-08:00",
+  "driver": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-execution-r1/run_extract.py",
+    "bytes": 3372,
+    "sha256": "73184860ce59e41b458025f7414b21b9b1eb52e0afff5a3010eb7be2071fef13"
+  },
+  "stdout": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-execution-r1/stdout.log",
+    "bytes": 589,
+    "sha256": "d59e00ad1714ed02168abd0ee5e208b5912585d1bdbb9aae5a88db0972b44b30"
+  },
+  "stderr": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-execution-r1/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

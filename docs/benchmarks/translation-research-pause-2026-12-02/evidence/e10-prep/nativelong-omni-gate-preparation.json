@@ -1,0 +1,138 @@
+{
+  "status": "prepared_not_run",
+  "created": "2026-12-01T19:03:56.697469-08:00",
+  "host": "m1-max",
+  "nativelong": {
+    "direction_gate": "met_at_official_client_level",
+    "use_case": "Real current small-chunk Text and OCR-block translation; prior material document errors need fresh M1 confirmation",
+    "fresh_bn_gate": "../e10-nativelong-bn-gate-prepared/plan.json",
+    "candidate_decision": "Root decides after fresh Bn output review; no weight download",
+    "artifact": {
+      "repository": "IndexTeam/Index-Nailong-9B-GGUF",
+      "revision": "6a495efa273b70f41ac94ce649b1bdb2465dc520",
+      "file": "Index-Nailong-9B.Q4_K_M.gguf",
+      "bytes": 5629108800,
+      "sha256": "8ae7b1b66f52a854a3bfb65fff30ffc6bbda6db071b3c4d98972c2a3e61525f7"
+    },
+    "base_revision": "b1eb976718173316d254756d73d5eb1a7d87ab61",
+    "templates": [
+      {
+        "direction": "ru-en",
+        "file": "nailong_ru-en.txt",
+        "bytes": 534,
+        "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60",
+        "git_blob_sha1": "2e0d5b19734afa76a39a206944c49f37008c6e22"
+      },
+      {
+        "direction": "en-ru",
+        "file": "nailong_en-ru.txt",
+        "bytes": 534,
+        "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1",
+        "git_blob_sha1": "ac04fc92df6818c0498bc810801c4e6c947f4f04"
+      }
+    ],
+    "new_corpus": {
+      "path": "nativelong-fresh-documents.json",
+      "sha256": "6f756ef814404707c45c9c0914d96944e5d238c59bfececf04a221d8522ebb6a",
+      "cases": 4,
+      "ru_en": 2,
+      "en_ru": 2,
+      "known_corpus_distinct": true
+    }
+  },
+  "omni": {
+    "scenario_relevance": "EN/ZH audio translation is an existing Kat use case, not automatically a new feature",
+    "api_tasks": [
+      "zh_asr",
+      "en_asr",
+      "en_to_zh",
+      "zh_to_en"
+    ],
+    "readiness": "conditional; strict environment mismatch and unverified M1 runtime/package licensing",
+    "existing_transformers": {
+      "opus": "4.57.6",
+      "index": "5.17.0"
+    },
+    "required_transformers": "5.6.0",
+    "cuda_image_path": true,
+    "audio_device_override_and_load_visual_false": true,
+    "no_runtime_smoke": true
+  },
+  "files": [
+    {
+      "path": "apps/macos/MLXTranslationBackend.swift",
+      "sha256": "5132af61ee5880fe4f02f760d35efa2928d103f2c04d4b7155c7e00657abb103"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationChunks.swift",
+      "sha256": "5250faafa7975d836b501536085adfcb72a2a6ae690f2b9ef9fd6bfa99b455c0"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+      "sha256": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TextSegments.swift",
+      "sha256": "191ab4983d301fc06594af315cf87d9c80113077590e81bbff49fd77e459ef6a"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "sha256": "75789240d204646eae21343bc0aa46e38cb3c723e0bdf1563090473cd79de34f"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/LanguageSelection.swift",
+      "sha256": "28154f5351d38642bbc5cbcb92f43c1f1e858be31decd9a32ae362b6a319b4cf"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "sha256": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f"
+    },
+    {
+      "path": "shared/apple/ASR/WhisperBackend.swift",
+      "sha256": "954c141b49c0b22ae8913111241c4f071654f067ba03db92d76e7bf4aea0ac2f"
+    },
+    {
+      "path": "shared/apple/Camera/HybridOCR.swift",
+      "sha256": "8180f6da979db061cfac80856aed32f486b1e33820015d7e2ef6fce2ea37933c"
+    },
+    {
+      "path": "assets/catalogs/models.json",
+      "sha256": "9cfe43eb6af894fbe84236fc7fbccd5caecfc9b9972c29880dcb630c3eb73126"
+    },
+    {
+      "path": "docs/benchmarks/mac-glossary-corpus-2026-10-20/README.md",
+      "sha256": "611aa431c66b1e08d49a436818431aba10403df75e1955ef8bab7f9ba7da67f3"
+    },
+    {
+      "path": "docs/benchmarks/mac-production-residency-2026-10-20/default-chunks.md",
+      "sha256": "4772483f5d2cb6da870ab8a0f2a84bcf976357817904a1c0469fe91a5996d195"
+    },
+    {
+      "path": "docs/benchmarks/mac-production-glossary-2026-10-20/README.md",
+      "sha256": "aab87c5ebef737c7440019ddf4111417b43d301167ddd330848c89645b61f86f"
+    },
+    {
+      "path": "docs/benchmarks/mac-chunk-context-2026-10-20/README.md",
+      "sha256": "49de03a2b6fcdb6fc98f91d9b3932f58c486134c7b934f32a866524834d31933"
+    },
+    {
+      "path": "scripts/research/mac-context-terms/corpus.json",
+      "sha256": "b222587a186002cf562e359755561f8a223e859a29fa4a79422b0f9c59550e69"
+    },
+    {
+      "path": "scripts/research/mac-context-terms/document_gate.py",
+      "sha256": "6797a453791d63777452da5b140e73ca422b075679a6a276fe7cd65246c1254b"
+    },
+    {
+      "path": "scripts/research/mac-context-terms/DocumentGatePlanner.swift",
+      "sha256": "c1bf366a04b7333fd1de2eaf41d4455eba953dab58eb3f6d01ac9824290f6e01"
+    }
+  ],
+  "preparation_only": {
+    "no_build": true,
+    "no_inference": true,
+    "no_weight_download": true,
+    "no_app_install": true,
+    "no_signing_change": true
+  }
+}

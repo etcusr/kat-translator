@@ -1,0 +1,78 @@
+{
+  "schema": "kat.omni.ops-source-review.v1",
+  "host_id": "m1-max",
+  "status": "SUPPORTED_FOR_ROOT_PRIMITIVE_SMOKE_WITH_EXPLICIT_RECEIPT_GUARDS",
+  "review_scope": "Current source and small metadata only. No helper execution, Torch/Transformers import, GPU/model load, audio synthesis, downloads, builds, device or signing operation.",
+  "environment": {
+    "installed": true,
+    "exit_code": 0,
+    "receipt_sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295",
+    "packages": 58,
+    "existing_readonly": 36,
+    "new_wheels": 22,
+    "wheel_bytes": 84669370,
+    "metadata_dependency_constraints": 82,
+    "closure_errors": 0,
+    "expected_python": "3.11",
+    "expected_torch": "2.14.1",
+    "expected_transformers": "5.6.0",
+    "publisher_environment": false,
+    "runtime_compatibility": "not run; installation is not an import/MPS success"
+  },
+  "checked": [
+    "Frozen helper current SHA equals helper-manifest; reviewed installed GDN source SHA equals pinned Transformers release source",
+    "Ops branch executes before the separate model branch; no index_omni import, model load, fixtures or inference in --ops-only",
+    "GDN function positional signatures match pinned 5.6.0: chunk kwargs output_final_state/use_qk_l2norm; recurrent initial_state/state output/l2norm slots correct",
+    "65-token GDN prefill crosses chunk_size64; next one-token recurrent uses returned prefill state",
+    "Native GDN promotes all math/state to float32, returns original bfloat16 activation dtype; this does not assert native BF16 state",
+    "Direct MPS tensor creation and PYTORCH_ENABLE_MPS_FALLBACK=0; CUDA/FLA packages rejected and fast-path boolean rejected",
+    "Private site plus standalone standard library; bytecode disabled, offline HF and owned caches",
+    "Actual inspected torch symlink and dist-info targets match receipt now; Transformers is an installed owned directory",
+    "Official loader fixes BF16 and Transformers5.6.0, verifies loaded language/audio bytes and parameter signatures; image CUDA-autocast branch is not entered by audio-only"
+  ],
+  "findings": [
+    {
+      "id": "OMNI-OPS-PROVENANCE-1",
+      "severity": "bounded provenance gap",
+      "file": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "lines": "33-69",
+      "fact": "Existing helper hashes original dist-info paths and records torch_file, but does not require the imported Torch module to resolve to the receipt's torch link. It also trusts provided environment/plan self-consistency without a pinned outer receipt hash.",
+      "actual_observation": "Current inspected links and reviewed source pins agree; no wrong import was observed because runtime was not executed.",
+      "minimum_successor": "A separate tiny ops-only outer guard can pin the existing helper and receipt, compare every receipt.links target before/after, run the unchanged exact CLI, then check exit plus exact origins/report rows. Do not edit frozen helper or reinstall environment.",
+      "gate": "Enforce these checks before accepting ops PASS for weights admission; not an observed numerical/API runtime failure."
+    },
+    {
+      "id": "OMNI-MODEL-COVERAGE-2",
+      "severity": "next-stage acceptance gap",
+      "file": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "lines": "95-163",
+      "fact": "Full-model branch accepts arbitrary fixtures/repeats. With --all-cases and empty fixture cases it can reach pass with zero model calls. It rejects empty/limit but not stop=other. Download helper only checks generic ops status/host/mode and does not itself bind a particular pinned ops receipt.",
+      "minimum_successor": "Keep helpers unchanged; future root phase guard must bind model/fixture/ops hashes, exact 2 or 8 fixture IDs, repeats2, exact 8/32 case coverage, expected tasks and EOS endings, actual model/runtime source pins and process exit. Do not promote generic status=pass alone.",
+      "gate": "Required before model8/model32 acceptance, not before primitive-only compatibility."
+    }
+  ],
+  "license_scope": {
+    "decision_sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52",
+    "resolved_for": "isolated_local_research_no_redistribution",
+    "model_revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+    "product": false,
+    "redistribution": false,
+    "qualification": "Preserves root's explicit official project README/LICENSE scope decision; missing snapshot/mirror license metadata and tensor-lineage uncertainty remain. No fresh legal or product distribution conclusion."
+  },
+  "source_pins_file": "source-pins.json",
+  "launch_contract_file": "launch-contract.json",
+  "admission_template": "ops-admission.template.json",
+  "next": "Root may run minimal ops only after a new fresh serial compute admission and exact outer guards; weights/model phases remain conditional.",
+  "nonperformed": [
+    "ML imports",
+    "GPU primitives",
+    "model loading/inference",
+    "large model/runtime hashing",
+    "helper CLI/dry execution",
+    "installation/reinstallation",
+    "download",
+    "audio synthesis",
+    "build",
+    "product or frozen source mutation"
+  ]
+}

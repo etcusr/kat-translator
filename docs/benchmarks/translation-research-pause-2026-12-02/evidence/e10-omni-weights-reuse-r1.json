@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "created": "2026-12-02T02:47:32.829406-08:00",
+  "scope": "Reuse exact small official source/config snapshots before downloader; no weights or large tokenizer files yet",
+  "download_manifest_sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+  "admission_sha256": "c4908acd8a8a6c92abb0b50d27318bb4becb7c3f967244e6a1f031063209d48e",
+  "destination": "<REPO>/.build/e10-omni-prep/weights-official2b-audio",
+  "reused": [
+    {
+      "path": "NATIVE_INFERENCE.md",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/NATIVE_INFERENCE.md",
+      "bytes": 2845,
+      "sha256": "03fe5037e87348e6ca47227689a156294d2f9559187581fefb453d3761884748"
+    },
+    {
+      "path": "README.md",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/README.md",
+      "bytes": 3498,
+      "sha256": "2ad00ffc4cc222bed0c6355e92e39138e7b667a2bc6ee4c471243f3af9be27a3"
+    },
+    {
+      "path": "assets/2B/image_processor/config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/image_processor/config.json",
+      "bytes": 2910,
+      "sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71"
+    },
+    {
+      "path": "assets/2B/image_processor/generation_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/image_processor/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+    },
+    {
+      "path": "assets/2B/image_processor/preprocessor_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/image_processor/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "assets/2B/image_processor/tokenizer_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/image_processor/tokenizer_config.json",
+      "bytes": 16712,
+      "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+    },
+    {
+      "path": "assets/2B/native-omni-config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/native-omni-config.json",
+      "bytes": 13671,
+      "sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d"
+    },
+    {
+      "path": "assets/2B/runtime-config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/assets/2B/runtime-config.json",
+      "bytes": 338,
+      "sha256": "a2c5ebc22bc333e89292b546a7d9c5f59f20544d71e4adc3ee8337e898f7215f"
+    },
+    {
+      "path": "config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/config.json",
+      "bytes": 13671,
+      "sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d"
+    },
+    {
+      "path": "index_omni/__init__.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/__init__.py",
+      "bytes": 73,
+      "sha256": "62a29fc4cd34e25e447eb1e5b83a51e7cae8f4be9bb40ce6643283d47e885f11"
+    },
+    {
+      "path": "index_omni/audio_encoding_2b35b.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/audio_encoding_2b35b.py",
+      "bytes": 2232,
+      "sha256": "ce766d546a38543402432efc4a9d31b1332bd1c949c41801c210a326b6c0a99e"
+    },
+    {
+      "path": "index_omni/audio_encoding_9b.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/audio_encoding_9b.py",
+      "bytes": 1775,
+      "sha256": "8e780b01edf7fa2c2a57540d585630a63ca2470351b829a487782251287cbcac"
+    },
+    {
+      "path": "index_omni/audio_frontends.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/audio_frontends.py",
+      "bytes": 2062,
+      "sha256": "697e8609167f2c6abb82ed7a7cba24903a43576d44c604b495d9bdc7f44f8e73"
+    },
+    {
+      "path": "index_omni/audio_generation.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/audio_generation.py",
+      "bytes": 1743,
+      "sha256": "d951f6fa12e18a6852616fd5e745098675916bbdd04cbc7ceabb46a74b5783e2"
+    },
+    {
+      "path": "index_omni/audio_input_rows.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/audio_input_rows.py",
+      "bytes": 2701,
+      "sha256": "e4eabf2049a22c1f1357a04b8aa8a8417e251295a99f99e2a9efa984016a699b"
+    },
+    {
+      "path": "index_omni/image_view_2b.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/image_view_2b.py",
+      "bytes": 1097,
+      "sha256": "e98b90937bc2029b8eb4e9d877c86c7ba8a6ae650103171e20a65521855bc624"
+    },
+    {
+      "path": "index_omni/image_view_large.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/image_view_large.py",
+      "bytes": 1160,
+      "sha256": "af926466024d8c61d5516831bacb5000ad33a0ebf5e19df28918b659be662c0c"
+    },
+    {
+      "path": "index_omni/independent3_inference.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/independent3_inference.py",
+      "bytes": 5570,
+      "sha256": "7faeb277b68150ca64f35408414a82eb5e4f7b11f03471867da7e16b8ee9e1e9"
+    },
+    {
+      "path": "index_omni/language_serialization.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/language_serialization.py",
+      "bytes": 1133,
+      "sha256": "adbad2bbcae59859b33ca4d52b648b31f161045cc7d8e3d4933aa35361bb9811"
+    },
+    {
+      "path": "index_omni/loader.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/loader.py",
+      "bytes": 19905,
+      "sha256": "9efa9f789c5e49f70c280e6a047d45530b58abfa76224279bc8ba21846d10beb"
+    },
+    {
+      "path": "index_omni/processor_prompt_adapter.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/processor_prompt_adapter.py",
+      "bytes": 2479,
+      "sha256": "cdf3ae84ad6df41b6a7af5199346be44b07c7ad01611489850588a5c1a4b14bc"
+    },
+    {
+      "path": "index_omni/zh_conditional_guard.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/index_omni/zh_conditional_guard.py",
+      "bytes": 2745,
+      "sha256": "28afcb571664959631d52c61d48f7066e98c8d20544bd3d44df51265197270eb"
+    },
+    {
+      "path": "inference.py",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/inference.py",
+      "bytes": 1843,
+      "sha256": "4144e5497207601fc515f5b5f05bb8a88bcf252e184ea723f08fd1f39bbe8808"
+    },
+    {
+      "path": "language/config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/language/config.json",
+      "bytes": 2910,
+      "sha256": "0d4fdfea129072fcec49399e3fc9573dc5e4150fee106e3db0ef592972ca0b71"
+    },
+    {
+      "path": "language/generation_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/language/generation_config.json",
+      "bytes": 100,
+      "sha256": "5b2e05bd687ce6eb52f8beff6d9dc98a0fb1e02ce8898062869218d17264220f"
+    },
+    {
+      "path": "language/preprocessor_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/language/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "language/tokenizer_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/language/tokenizer_config.json",
+      "bytes": 16712,
+      "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+    },
+    {
+      "path": "language/video_preprocessor_config.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/language/video_preprocessor_config.json",
+      "bytes": 386,
+      "sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085"
+    },
+    {
+      "path": "raw-weights-manifest.original.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/raw-weights-manifest.original.json",
+      "bytes": 2264,
+      "sha256": "f2839464b528d7385b1b3fa002ae8e15c130096f8b52dc7482f7570b5ff9a512"
+    },
+    {
+      "path": "release.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/release.json",
+      "bytes": 452,
+      "sha256": "874d61cc156798d51ae4c2a906c51d3910cc178e353850c701b8e647bd02ce39"
+    },
+    {
+      "path": "requirements.txt",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/requirements.txt",
+      "bytes": 79,
+      "sha256": "6c2f43f6ea171931e999c9e2dfa6c75c807745192d7f86c312df5bf9e6181990"
+    },
+    {
+      "path": "weights-manifest.json",
+      "source": "<REPO>/.build/e10-omni-prep/official-2b/weights-manifest.json",
+      "bytes": 6370,
+      "sha256": "b701a22b1879933a876cca4500217ca76ae547a3df62bcaa6bb4b7206471d141"
+    }
+  ],
+  "remaining": [
+    {
+      "path": "language/merges.txt",
+      "bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    {
+      "path": "language/model.safetensors",
+      "bytes": 4780810864,
+      "sha256": "be79b148b97c00990a973eaa536671c002958e642070e4abb3f137e75666c474"
+    },
+    {
+      "path": "language/tokenizer.json",
+      "bytes": 12807196,
+      "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"
+    },
+    {
+      "path": "language/vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    {
+      "path": "modules/audio529.safetensors",
+      "bytes": 1312692284,
+      "sha256": "1241e5e8710579ad79a3a4cef3a627fe4993ed5f4fffe01a99f9fbe0be6e9d05"
+    }
+  ]
+}

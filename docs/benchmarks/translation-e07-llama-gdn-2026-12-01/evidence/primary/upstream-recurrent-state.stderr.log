@@ -1,0 +1,8 @@
+rollback        [1;32mOK[0m
+rollback_bound  [1;32mOK[0m
+replay          [1;32mOK[0m
+
+cases    : 3
+passed   : 3
+skipped  : 0
+failed   : 0

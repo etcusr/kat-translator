@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "stage": "E09 preparation from completed E05 evidence",
+  "status": "single_factor_beam_screen_justified_not_a_speed_or_quality_result",
+  "selection": "Paired runs01/02/03/04/05/06 only; exclude07 drift, all warmups, conditioning and validation rows",
+  "measurement_boundary": "run_seconds wraps the whole batch run loop: input tokenization inside the adapter/worker, encoder+autoregressive generation/beam search, MPS synchronization, output token transfer/decoding and loop overhead. It is not decode-alone time. Initial preflight count and warm prepare are separately timed.",
+  "gate_reason": "Warm run/generation aggregate dominates selected PyTorch MPS Big. Testing beam5 vs3/1 at fixed batch1 is an isolated profile question admitted by E09; improvement and quality remain unknown.",
+  "groups": [
+    {
+      "suite": "e05-big-pytorch/e05-batch1-vs4",
+      "variant": "baseline",
+      "batch": 1,
+      "beam": 5,
+      "measured_document_requests": 24,
+      "sums_seconds": {
+        "request_seconds": 13.72976654523518,
+        "count_seconds": 0.007654958055354655,
+        "prepare_seconds": 0.00010095606558024883,
+        "run_seconds": 13.721621707780287
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.05575446625500894,
+        "prepare_seconds": 0.0007353079547829962,
+        "run_seconds": 99.9406775240638
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-01-baseline.jsonl",
+          "sha256": "a719a7c9f119ac6f599d6f3eafe097d5ea90f2e130718f0b15c1191f05291dc5",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 4.567091753007844,
+            "count_seconds": 0.0025591671001166105,
+            "prepare_seconds": 3.3251126296818256e-05,
+            "run_seconds": 4.564365832833573
+          },
+          "run_share_percent": 99.94031387321098
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-04-baseline.jsonl",
+          "sha256": "cdac0ea431218649eb3ed55daab49747cef05ec7b3233547b4d07fddec8c084d",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 4.602885833126493,
+            "count_seconds": 0.0025702918646857142,
+            "prepare_seconds": 3.591598942875862e-05,
+            "run_seconds": 4.600148459081538
+          },
+          "run_share_percent": 99.94052917790717
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-05-baseline.jsonl",
+          "sha256": "d563dba7cb25e2b557f30fc9f06725b585b7b50639ff319b4bc675cdbd731c32",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 4.5597889591008425,
+            "count_seconds": 0.00252549909055233,
+            "prepare_seconds": 3.1788949854671955e-05,
+            "run_seconds": 4.557107415865175
+          },
+          "run_share_percent": 99.94119150557802
+        }
+      ]
+    },
+    {
+      "suite": "e05-big-pytorch/e05-batch1-vs4",
+      "variant": "candidate",
+      "batch": 4,
+      "beam": 5,
+      "measured_document_requests": 24,
+      "sums_seconds": {
+        "request_seconds": 6.682326836162247,
+        "count_seconds": 0.007795790210366249,
+        "prepare_seconds": 0.00010995927732437849,
+        "run_seconds": 6.674045667634346
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.11666280925048976,
+        "prepare_seconds": 0.0016455237826638487,
+        "run_seconds": 99.87607357839657
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-02-candidate.jsonl",
+          "sha256": "987a7449b9a50a7198649a9a17cc4d0bbd193669f1587b58482449d088ae87a4",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 2.2233100852463394,
+            "count_seconds": 0.002679749159142375,
+            "prepare_seconds": 3.64172738045454e-05,
+            "run_seconds": 2.220466415747069
+          },
+          "run_share_percent": 99.87209748572
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-03-candidate.jsonl",
+          "sha256": "104cab6235e04697126d8d580c5898d7aaabb328d62d402a8bbf3b442f67edd6",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 2.166031417902559,
+            "count_seconds": 0.0025631649186834693,
+            "prepare_seconds": 3.3749849535524845e-05,
+            "run_seconds": 2.163315083947964
+          },
+          "run_share_percent": 99.8745939725461
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs4-06-candidate.jsonl",
+          "sha256": "cbfc5ee445329c79507f8a8656bcf5a56a48dd0192988f134330795949d8e8ad",
+          "requests": 8,
+          "sums_seconds": {
+            "request_seconds": 2.2929853330133483,
+            "count_seconds": 0.002552876132540405,
+            "prepare_seconds": 3.979215398430824e-05,
+            "run_seconds": 2.2902641679393128
+          },
+          "run_share_percent": 99.88132653816588
+        }
+      ]
+    },
+    {
+      "suite": "e05-big-pytorch/e05-batch4-vs8",
+      "variant": "baseline",
+      "batch": 4,
+      "beam": 5,
+      "measured_document_requests": 12,
+      "sums_seconds": {
+        "request_seconds": 6.669512164895423,
+        "count_seconds": 0.006839417037554085,
+        "prepare_seconds": 6.549805402755737e-05,
+        "run_seconds": 6.662376667140052
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.10254748575994728,
+        "prepare_seconds": 0.0009820516464802696,
+        "run_seconds": 99.89301319828266
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-01-baseline.jsonl",
+          "sha256": "6eec8c10a59c68c61fe45cd78aabc7d0b4e65aea43a89ba2f6cb8284f9b21551",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 2.2563192489324138,
+            "count_seconds": 0.0021914170356467366,
+            "prepare_seconds": 2.10409052670002e-05,
+            "run_seconds": 2.254034375073388
+          },
+          "run_share_percent": 99.89873446055532
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-04-baseline.jsonl",
+          "sha256": "d0beee2880497cdc38e0b1bba02122de4cca6600896f9a508de781e30b35694d",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 2.1694858748232946,
+            "count_seconds": 0.0022174580954015255,
+            "prepare_seconds": 2.174917608499527e-05,
+            "run_seconds": 2.167172292014584
+          },
+          "run_share_percent": 99.8933580146541
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-05-baseline.jsonl",
+          "sha256": "eee954d629b694ab106eeb7c9a3b777fdc3234744784c8b8b8001388e08d03d9",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 2.2437070411397144,
+            "count_seconds": 0.002430541906505823,
+            "prepare_seconds": 2.2707972675561905e-05,
+            "run_seconds": 2.2411700000520796
+          },
+          "run_share_percent": 99.88692636600426
+        }
+      ]
+    },
+    {
+      "suite": "e05-big-pytorch/e05-batch4-vs8",
+      "variant": "candidate",
+      "batch": 8,
+      "beam": 5,
+      "measured_document_requests": 12,
+      "sums_seconds": {
+        "request_seconds": 4.213590916944668,
+        "count_seconds": 0.006602249923162162,
+        "prepare_seconds": 6.30401773378253e-05,
+        "run_seconds": 4.206714457948692
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.15668939043445498,
+        "prepare_seconds": 0.0014961152750807758,
+        "run_seconds": 99.83680288068966
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-02-candidate.jsonl",
+          "sha256": "f8f5a6d21369589dbe6a7f063d1a7cf4a1e7d7ad2180fef3d016c325d2da2144",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 1.3881660839542747,
+            "count_seconds": 0.0021615400910377502,
+            "prepare_seconds": 2.0041130483150482e-05,
+            "run_seconds": 1.3859171669464558
+          },
+          "run_share_percent": 99.83799366417219
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-03-candidate.jsonl",
+          "sha256": "24af826a4773d8772d4c74f0eebb293cc4d9dec66a0448e3570327c3c5d464dc",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 1.4308603329118341,
+            "count_seconds": 0.002262917929328978,
+            "prepare_seconds": 2.3166066966950893e-05,
+            "run_seconds": 1.4284990000305697
+          },
+          "run_share_percent": 99.83497111304644
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch4-vs8-06-candidate.jsonl",
+          "sha256": "6e138fa2b5e5543f1a725a412fc4cfd543a8323ff197cbe1faba386f782d0d54",
+          "requests": 4,
+          "sums_seconds": {
+            "request_seconds": 1.394564500078559,
+            "count_seconds": 0.002177791902795434,
+            "prepare_seconds": 1.9832979887723923e-05,
+            "run_seconds": 1.3922982909716666
+          },
+          "run_share_percent": 99.83749700305975
+        }
+      ]
+    },
+    {
+      "suite": "e05-big-production-confirmation/e05-production-batch1-vs8",
+      "variant": "baseline",
+      "batch": 1,
+      "beam": 5,
+      "measured_document_requests": 108,
+      "sums_seconds": {
+        "request_seconds": 82.99927246465813,
+        "count_seconds": 0.043210539617575705,
+        "prepare_seconds": 0.00047841330524533987,
+        "run_seconds": 82.95368766959291
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.05206134744852752,
+        "prepare_seconds": 0.0005764066250689761,
+        "run_seconds": 99.94507807874504
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-01-baseline.jsonl",
+          "sha256": "f5d91a333cf3a61c89c0d741cb7ce23e2cb5db8b16108a7cb40bc3fee2930dca",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 27.63660887698643,
+            "count_seconds": 0.014600209426134825,
+            "prepare_seconds": 0.00015437405090779066,
+            "run_seconds": 27.621222085901536
+          },
+          "run_share_percent": 99.94432460526043
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-04-baseline.jsonl",
+          "sha256": "0a3348cf0f96ddd1dd8ce3193eb54578eddee433ccaa8ec54a01c47a266ccc45",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 27.679162085871212,
+            "count_seconds": 0.014290956663899124,
+            "prepare_seconds": 0.00016191706527024508,
+            "run_seconds": 27.664077832945623
+          },
+          "run_share_percent": 99.94550321690089
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-05-baseline.jsonl",
+          "sha256": "ff285c01b7014e44fb80c6f615bbac6bdca550d069d61d25976ff160467f204e",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 27.683501501800492,
+            "count_seconds": 0.014319373527541757,
+            "prepare_seconds": 0.00016212218906730413,
+            "run_seconds": 27.66838775074575
+          },
+          "run_share_percent": 99.94540520441838
+        }
+      ]
+    },
+    {
+      "suite": "e05-big-production-confirmation/e05-production-batch1-vs8",
+      "variant": "candidate",
+      "batch": 8,
+      "beam": 5,
+      "measured_document_requests": 108,
+      "sums_seconds": {
+        "request_seconds": 32.345942756859586,
+        "count_seconds": 0.043753954116255045,
+        "prepare_seconds": 0.0004668676992878318,
+        "run_seconds": 32.29997029725928
+      },
+      "shares_percent": {
+        "request_seconds": 100.0,
+        "count_seconds": 0.1352687551732471,
+        "prepare_seconds": 0.0014433578356247583,
+        "run_seconds": 99.85787256242344
+      },
+      "runs": [
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-02-candidate.jsonl",
+          "sha256": "23cfed37e06819d5bb3577a213f93977f2d04f38dc40da504ac28fe755240f50",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 10.791705915005878,
+            "count_seconds": 0.01434183376841247,
+            "prepare_seconds": 0.00014820287469774485,
+            "run_seconds": 10.77662679424975
+          },
+          "run_share_percent": 99.86027120387742
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-03-candidate.jsonl",
+          "sha256": "ee766f376296ed8358dcdd1bc3ed90d6b73f0dd6623b61b5b3473a43f4bbaa1f",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 10.76786196581088,
+            "count_seconds": 0.015202042181044817,
+            "prepare_seconds": 0.0001584992278367281,
+            "run_seconds": 10.751916084089316
+          },
+          "run_share_percent": 99.8519122758799
+        },
+        {
+          "path": ".build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-06-candidate.jsonl",
+          "sha256": "796a228c8eb6f1fe15934977fb2698198ee772486cc0f2a8ed9f4309038a266b",
+          "requests": 36,
+          "sums_seconds": {
+            "request_seconds": 10.786374876042828,
+            "count_seconds": 0.014210078166797757,
+            "prepare_seconds": 0.00016016559675335884,
+            "run_seconds": 10.771427418920211
+          },
+          "run_share_percent": 99.86142279223193
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "E05 document requests are not microphone/ASR/TTS latency.",
+    "Batch8 E05 results do not prove a beam change is safe or faster at batch8.",
+    "No new execution, tokenizer/model loading, runtime import, or large artifact hashing was performed for this derivation."
+  ]
+}

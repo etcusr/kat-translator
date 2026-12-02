@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source_sha256": "2c986ef2c481e31d46ecf7f171ed3ea5b4f820c89794704fa8261fad2407d0d9",
+  "time": 1796185678.743098,
+  "machine": "Apple M1 Max",
+  "memory_bytes": 68719476736,
+  "ac_power": true,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+  "heavy_process_candidate_count": 0,
+  "redaction": "Battery identifier omitted; original record retained."
+}

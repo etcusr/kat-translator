@@ -1,0 +1,96 @@
+{
+  "bundle_id": "app.kattranslator.mlxacceptance.e0120261202.r3",
+  "claims": [
+    "Source preflight only; parent file exception covers descendant path syntactically",
+    "Actual sandbox child read/write still requires real app execution",
+    "No model copy; no project regeneration; no signing-setting edits; no build/test invocation"
+  ],
+  "entitlements": {
+    "com.apple.security.app-sandbox": true,
+    "com.apple.security.temporary-exception.files.absolute-path.read-write": [
+      "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/"
+    ]
+  },
+  "existing_temp_root": "<HOME>/Library/Containers/app.kattranslator.mlxacceptance.e0120261202.r3/Data/tmp",
+  "old_resource_receipt": {
+    "bytes": 2240,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/resource-freeze.json",
+    "sha256": "08fd687c8ea41ce8bd90298ad939f960549369e69523cf20120fb7559ad73aa9"
+  },
+  "overlay_paths": [
+    "shared/packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift",
+    "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+    "shared/packages/OfflineCore/Sources/OfflineCore/OpusTextSegments.swift",
+    "shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift",
+    "shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift",
+    "shared/packages/OfflineCore/Sources/OfflineCore/RetainedTranslationBackend.swift",
+    "shared/apple/Translation/RoutedTranslationBackend.swift",
+    "shared/apple/Translation/OpusTranslationBackend.swift",
+    "apps/macos/OpusGPUTranslationBackend.swift",
+    "shared/native/OpusGPU/opus_gpu.py",
+    "shared/native/OpusRuntime/OpusRuntime.cpp",
+    "shared/native/OpusRuntime/OpusRuntime.h",
+    "shared/native/OpusRuntime/exports.txt",
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/OpusModelTests.swift",
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift",
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/ImageTranslationTests.swift",
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/RetainedTranslationTests.swift",
+    "apps/macos/tests/runtime/MacIntegrationTests.swift",
+    "apps/macos/tests/runtime/OpusRoutingTests.swift",
+    "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift"
+  ],
+  "parent_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3",
+  "parent_receipt": {
+    "bytes": 378719,
+    "path": "<REPO>/.build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/acceptance.json",
+    "sha256": "eb119154b300ae6351a6066f894fb0f146f2bd54d083d044d45f4d6c41c91b8e"
+  },
+  "parent_source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source",
+  "pending": [
+    "Final Apple/Python source freeze",
+    "Complete isolated E05 OpusRuntime.xcframework",
+    "Big and optional direction public fixture clones under parent host",
+    "Future build, signed-entitlements evidence, resource seal and test run"
+  ],
+  "proposed_host": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-app-r1",
+  "schema": "kat.e05.app-host-template.v1",
+  "settings": {
+    ".build/acceptance-host.entitlements": {
+      "bytes": 436,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/.build/acceptance-host.entitlements",
+      "sha256": "86c7a335ba9c5fdc89cfea50a996a75338628a95b6fecfe6eb738ee7f206ffb1"
+    },
+    ".build/macos-signing.xcconfig": {
+      "bytes": 99,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/.build/macos-signing.xcconfig",
+      "sha256": "23644316904e80948082e080760dac958ba7588ff84bff1cf09e3d09af016df9"
+    },
+    "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": {
+      "bytes": 115481,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj",
+      "sha256": "9b4bd1af0e517fc6dbb28928e72292c97008b12c08c487512fee1aa248a818f0"
+    },
+    "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": {
+      "bytes": 4771,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/source/apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme",
+      "sha256": "601217a8ec139b103bc17c323c71862490d12e433b206b9966ffec216940aa03"
+    }
+  },
+  "signed_parent_entitlements": {
+    "bytes": 803,
+    "path": "<REPO>/.build/apple-mlx-integration-2026-12-02/mac-acceptance-r3/signed-fixture-entitlements.plist",
+    "sha256": "49da580df01781202197b2a3315aa84ca823dd80f5a800c5fd2265b28acb8acf"
+  },
+  "source_guards_to_retarget_only": [
+    "shared/apple/Models/ModelDownloader.swift",
+    "apps/macos/KatMacApp.swift"
+  ],
+  "status": "template_current_sources_not_frozen",
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealReadyBatchesTextOCRAndScalarVoiceParity",
+    "MacRuntimeTests/MacIntegrationTests/testOpusReadyBatchWireRetryCancellationAndReuse",
+    "MacRuntimeTests/MacIntegrationTests/testOpusDirectionRoutingOnQueue",
+    "MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine",
+    "MacRuntimeTests/MacIntegrationTests/testHostedTestsDisableAutomaticModelLoad"
+  ]
+}

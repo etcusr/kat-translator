@@ -1,0 +1,113 @@
+--- before/packaged_runtime_probe.py
++++ packaged_runtime_probe.py
+@@ -8,6 +8,8 @@
+ """
+ import argparse, hashlib, importlib, importlib.metadata, importlib.util, json, os, pathlib, platform, subprocess, sys
+ P=pathlib.Path
++OPUS_ORACLES=P(__file__).resolve().with_name("opus_selected_oracles.json")
++OPUS_ORACLES_SHA="9bb2fcf15813138932a870bf17b0ca7b523057cceed9ef1148d6c66c86b76306"
+ PARENT=P("<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3")
+ PROFILES={
+  "direct":dict(mlx="0.32.5",minimum="27.0",bundle="org.openoffline.translator.mac",tls=True),
+@@ -24,6 +26,11 @@
+   while b:=f.read(8*1024*1024):h.update(b)
+  return h.hexdigest()
+ def read(path):return json.loads(P(path).read_text())
++def selected_oracles():
++ value=read(OPUS_ORACLES)
++ require(sha(OPUS_ORACLES)==OPUS_ORACLES_SHA and value["schema"]=="kat.e11.opus-selected-oracles.v1",
++         "Exact selected scalar/batch oracle required")
++ return value
+ def owned(path):
+  p=P(path).resolve()
+  require(p.is_relative_to(PARENT),"Path outside the accepted research parent")
+@@ -41,6 +48,7 @@
+  import plistlib
+  require(subprocess.check_output(["sysctl","-n","machdep.cpu.brand_string"],text=True).strip()=="Apple M1 Max","M1 Max only")
+  snapshot=verify_json(a.snapshot,a.snapshot_sha256)
++ oracle=selected_oracles()
+  require(snapshot["schema"]=="kat.e11.product-profile-inputs.v1" and snapshot.get("comparison")=="unchanged",
+          "Use the successful postbuild unchanged-input snapshot")
+  app=owned(a.app);contents=app/"Contents";info=plistlib.loads((contents/"Info.plist").read_bytes());spec=PROFILES[a.profile]
+@@ -48,6 +56,8 @@
+  for worker in ["IndexMLX/index_mlx.py","IndexMLX/index_glossary.py","OpusGPU/opus_gpu.py"]:
+   relative="Resources/"+("IndexPython/" if worker.startswith("IndexMLX/") else "OpusPython/")+P(worker).name
+   require(sha(contents/relative)==snapshot["sources"]["shared/native/"+worker]["sha256"],"Worker differs from selected shipping source")
++ require(snapshot["sources"]["shared/native/OpusGPU/opus_gpu.py"]["sha256"]==oracle["policy"]["workerSHA256"],
++         "Selected shipping source does not match the admitted E09 worker")
+  resources={}
+  for p in sorted(contents.rglob("*")):
+   if p.is_file():
+@@ -59,7 +69,7 @@
+  out=owned(a.output);require(not out.exists(),"Refusing to overwrite product seal");out.parent.mkdir(parents=True,exist_ok=True)
+  value=dict(schema="kat.e11.product-resource-seal.v1",host_id="m1-max",profile=a.profile,app=str(app),
+   selected_commit=snapshot["selected_commit"],source_snapshot=dict(path=str(P(a.snapshot).resolve()),sha256=a.snapshot_sha256),
+-  resources=resources,helper_sha256=sha(P(__file__)),scope="Actual built product bytes; signature/dependency/OS audits remain separate gates")
++  resources=resources,opus_oracles=oracle,helper_sha256=sha(P(__file__)),scope="Actual built product bytes; signature/dependency/OS audits remain separate gates")
+  with out.open("x") as f:json.dump(value,f,ensure_ascii=False,indent=2,sort_keys=True);f.write("\n")
+  print(json.dumps({"seal":str(out),"sha256":sha(out),"files":len(resources),"status":"sealed_not_executed"}))
+ def models(stage,worker):
+@@ -82,6 +92,10 @@
+  receipt=verify_json(a.seal,a.seal_sha256)
+  require(receipt["schema"]=="kat.e11.product-resource-seal.v1" and receipt["host_id"]=="m1-max","Wrong product seal")
+  require(sha(P(__file__))==receipt["helper_sha256"],"Use the exact source helper that sealed the product")
++ oracle=selected_oracles()
++ require(receipt["opus_oracles"]==oracle and
++         receipt["resources"]["Resources/OpusPython/opus_gpu.py"]["sha256"]==oracle["policy"]["workerSHA256"],
++         "Actual packaged worker/oracle policy changed")
+  app=owned(receipt["app"]);contents=app/"Contents";resources=contents/"Resources";spec=PROFILES[receipt["profile"]]
+  require(P(sys.executable).resolve()==(contents/"MacOS/OpusPython").resolve(),"Run the actual packaged executable")
+  require(sys.flags.no_site and sys.flags.dont_write_bytecode,"Use -S -B")
+@@ -101,6 +115,7 @@
+   executable=sys.executable,app=str(app),
+   selected_commit=receipt["selected_commit"],resource_seal_sha256=a.seal_sha256,
+   mode="functional_component_smoke" if a.models else "model_free_imports",
++  opus_policy=oracle["policy"],opus_generation_observation="source/byte pin plus exact outputs; generate is not instrumented here",
+   scope="Packaged component process on current M1 OS; not the product main app, Store submission, macOS15 execution, live audio or timing comparison")
+  if not spec["tls"]:
+   require(platform.python_version()=="3.11.17","Unexpected Store interpreter")
+@@ -145,18 +160,33 @@
+    finally:e.close()
+    result["production_mtp2_engine_loaded"]=True
+   else:
++   relative=safe_relative(stage["paths"]["big"])
++   stage_big={str(P(k).relative_to(relative)):v for k,v in stage["files"].items() if P(k).is_relative_to(relative)}
++   require(stage_big==oracle["modelFiles"] and len(stage_big)==18,"Selected scalar/batch oracle model pins differ")
+    e=opus_gpu.Engine(str(model))
+-   for case in CASES:
+-    request=dict(source=case["source"],target=case["target"])
+-    scalar=[e.run(dict(request,text=text)) for text in case["texts"]]
+-    require(all(x.get("code")==0 and x.get("device")=="mps:0" and x.get("precision")=="float16" and x.get("text") for x in scalar),"Packaged scalar OPUS failed")
+-    batch=e.run_batch(dict(request,command="run_batch",id=1,texts=case["texts"]))
+-    require(batch.get("code")==0 and len(batch.get("items",[]))==2,"Packaged ready batch failed")
+-    require(all(x.get("code")==0 and x.get("text")==y["text"] for x,y in zip(batch["items"],scalar)),"Ready/scalar output differs")
+-    reuse=e.run(dict(request,text=case["texts"][0]))
+-    require(reuse.get("code")==0 and reuse.get("text")==scalar[0]["text"],"Scalar worker reuse failed")
+-    rows.append(dict(id=case["id"],inputs=case["texts"],scalar=scalar,batch=batch,reuse=reuse))
+-   e.models.clear();torch.mps.synchronize();torch.mps.empty_cache()
++   try:
++    for case in oracle["scalar"]:
++     response=e.run(dict(source=case["source"],target=case["target"],text=case["text"]))
++     row=dict(kind="known-scalar-bridge",id=case["id"],input=case["text"],source=case["source"],
++              target=case["target"],expected_beam=case["beam"],response=response,expected=case["expected"])
++     rows.append(row);print("E11_PROFILE_OUTPUT "+json.dumps(row,ensure_ascii=False),file=sys.stderr)
++     require(response.get("code")==0 and response.get("device")=="mps:0" and
++             response.get("precision")=="float16" and response.get("text")==case["expected"],
++             "Packaged selected scalar differs from its independent bridge oracle")
++    ready=oracle["ready"]
++    batch=e.run_batch(dict(source=ready["source"],target=ready["target"],command="run_batch",id=1,texts=ready["inputs"]))
++    row=dict(kind="known-E05-batch8-beam5",inputs=ready["inputs"],response=batch,expected=ready["outputs"])
++    rows.append(row);print("E11_PROFILE_OUTPUT "+json.dumps(row,ensure_ascii=False),file=sys.stderr)
++    require(batch.get("code")==0 and len(batch.get("items",[]))==8 and
++            all(x.get("code")==0 and x.get("text")==expected for x,expected in zip(batch["items"],ready["outputs"])),
++            "Packaged ready batch differs from the retained actual batch8/beam5 oracle")
++    case=oracle["scalar"][0]
++    reuse=e.run(dict(source=case["source"],target=case["target"],text=case["text"]))
++    row=dict(kind="scalar-reuse-after-ready",id=case["id"],response=reuse,expected=case["expected"])
++    rows.append(row);print("E11_PROFILE_OUTPUT "+json.dumps(row,ensure_ascii=False),file=sys.stderr)
++    require(reuse.get("code")==0 and reuse.get("text")==case["expected"],"Scalar reuse differs from its independent oracle")
++   finally:
++    e.models.clear();torch.mps.synchronize();torch.mps.empty_cache()
+   result["outputs"]=rows
+  origins={}
+  for name,module in list(sys.modules.items()):

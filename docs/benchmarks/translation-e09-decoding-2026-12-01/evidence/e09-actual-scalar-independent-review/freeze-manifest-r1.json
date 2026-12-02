@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "created_unix": 1796204192.1497412,
+  "status": "FROZEN",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4564,
+      "sha256": "87baef0e9d404a1c322bcf9194714723d50b32fcbba11213b864bf773ac20d4c"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 5849,
+      "sha256": "8a7d406d6131dbbfb6e2afc5d3c5f7332a9545e92a5973a7c9ea5207358ea6ef"
+    },
+    {
+      "path": "audit-r1.json",
+      "bytes": 65181,
+      "sha256": "3356d6c16b45bf4c678b28e892a2e1391216db1a38b555bd0cc94b00624922d7"
+    },
+    {
+      "path": "audit_actual_scalar.py",
+      "bytes": 22889,
+      "sha256": "01dfb32405f77fd0241b4630092c737376f2bb4b54c02380964cda5c0b203abf"
+    },
+    {
+      "path": "full-responses.jsonl",
+      "bytes": 1115337,
+      "sha256": "f11b8444450840fe023338d818e8720678321bd01ca8eac150ef86621ccaa0b7"
+    },
+    {
+      "path": "revisions/audit-before-summary-keyfix.py",
+      "bytes": 22881,
+      "sha256": "a5250f3313302405279e1e77d5178e8b4d88bf9fb1ffe07f5aef8fa7c46ca1f5"
+    },
+    {
+      "path": "revisions/first-audit-attempt.json",
+      "bytes": 441,
+      "sha256": "c83d1574f12c38ed922fabc68fb86f2e5023feadf1bc2b1b5d7bdcf2c14efbdd"
+    }
+  ]
+}

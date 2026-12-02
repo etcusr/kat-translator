@@ -1,0 +1,16 @@
+{
+  "source_commit": "d6ea2b654618b6e5cadf3e1069842a516d1a14fc",
+  "test_plan": {
+    "path": "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+    "bytes": 60714,
+    "sha256": "45344322aaa22ac2254ccb15aec832297514ed906204205a3c69bd421e15fce9"
+  },
+  "new_model_criterion_exact": "| Новая модель | Для профиля качества — меньше существенных ошибок в обязательных направлениях. Для замены ради скорости/RAM — качество не хуже по заранее заданному критерию, без новых критических регрессий, при подтверждённом преимуществе ресурсов. Решение сохраняется на отложенных случаях и seed; область применения и затраты явно указаны. Более медленный качественный профиль не становится автоматически голосовым default |",
+  "resume_plan": {
+    "path": "docs/research/TRANSLATION_RESUME_PLAN.ru.md",
+    "bytes": 23244,
+    "sha256": "9781b5204cf5c9180b014b7ff4e32f0d9604f3119dcf0de0cf2df49c3cda7ad4"
+  },
+  "resume_no_universal_zero_major_rule": "Сравнить полученное качество и ресурсы с исходным планом. Для отдельного профиля качества нужны меньшие существенные ошибки в обязательных направлениях, обоснованная цена памяти/задержки и отсутствие неразрешённой критической регрессии. Не придумывать вместо плана универсальное требование «ноль новых major» для каждой новой модели. Сохранять отдельный stress и ограничения интерактивности; качество не делает модель автоматически Voice/Auto default.",
+  "decision_interpretation": "Evidence-based adoption judgement; no preregistered numeric heldout error budget, p-value or universal zero-new-major criterion is invented."
+}

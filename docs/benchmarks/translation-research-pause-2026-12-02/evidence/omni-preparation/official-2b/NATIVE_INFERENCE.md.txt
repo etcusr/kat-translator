@@ -1,0 +1,39 @@
+# 原生格式推理
+
+下载完整仓库，保留 `language/`、`modules/`、`assets/`、`profiles/`（35B）、`index_omni/` 和清单文件的相对位置。在具有相应 GPU 内存的环境安装 `requirements.txt`；原验收环境为 PyTorch 2.11.0+cu129、Transformers 5.6.0、Safetensors 0.7.0。
+
+2B、9B 默认使用第一个可见 GPU。35B 默认沿用原生的四卡语言分布；Python 接口可传入 `device_map`。代码只读取本地仓库，不下载其他模型。默认核验清单内加载文件的 SHA256，首次加载会增加一次磁盘读取。
+
+```bash
+python inference.py --model-dir /path/to/model --task zh_asr \
+  --audio example.wav --prompt '请将这段音频转写为中文：<audio>'
+
+python inference.py --model-dir /path/to/model --task en_asr \
+  --audio example.wav --prompt 'Transcribe the following audio in English: <audio>'
+
+python inference.py --model-dir /path/to/model --task en_to_zh \
+  --audio example.wav --prompt '请将这段英语音频翻译成中文：<audio>'
+
+python inference.py --model-dir /path/to/model --task zh_to_en \
+  --audio example.wav --prompt 'Translate the following Chinese audio into English: <audio>'
+
+python inference.py --model-dir /path/to/model --task image \
+  --image example.png --prompt '将图片中的文字翻译成英文。'
+```
+
+上面是交互示例；评测结果的样本、提示及口径以 model card 为准。音频保持原生的 256 新 token、贪心解码及原 EOS 设置。图片和文本可使用 `--max-new-tokens` 调整长度。
+
+Python 接口：
+
+```python
+from index_omni import IndexTranslateOmni
+
+model = IndexTranslateOmni.from_pretrained('/path/to/model')
+text = model.audio_generate('请将音频转写为中文：<audio>', ['example.wav'], task='zh_asr')
+```
+
+一个加载实例只建立一份冻结 LLM，图片使用共享语言图和原 FP32 视觉模块。调用在实例内串行执行，音频专用输入缓冲仅在对应音频调用中启用；加载器不向 embedding 或 lm_head 写入行值。
+
+35B 的 `zh_asr` 使用独立中文音频前端、三个独立输入缓冲和原条件重复惩罚解码。英文 ASR 与双向翻译使用原 native 音频前端。两条配置共享冻结的 693 个语言参数键；这些前端文件分别保留，不能将它们描述为合并后的单一新 checkpoint。9B 保留原始五个语言分片、427 个活动语言参数键及 15 个原始 inactive 键，音频使用独立三行输入缓冲。2B 保留 321 个语言参数键，其音频没有三缓冲适配器。
+
+本发布包整理了已验收原权重和原生推理代码。新增便携路径入口的校验记录与原模型运行验收分开保存；本次发布整理未新增训练或模型质量评测。完整评测未完成的部分、历史图片结果的归属和各项回退保留在 model card 中。

@@ -1,0 +1,93 @@
+{
+  "schema": "kat.e11.source-checks.v4",
+  "created": "2026-12-01T22:57:46.331429-08:00",
+  "scope": "source checks and tiny synthetic filesystem/mock clone only; no actual runtime tree, model, build, inference or APFS clone execution",
+  "checks": [
+    {
+      "name": "python_ast:scripts/research/mac-index-runtime/e11_compare_app.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "python_ast:scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "python_ast:scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen_Bn_lock_profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen_Bn_shader_metadata",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "unchanged_historical_validator",
+      "passed": true,
+      "detail": "e7feabf2f35ab347415e4da0bdf466e46b2a1170e40bebb2f2100a0ba552af9f"
+    },
+    {
+      "name": "regular_toy_inventory_passes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "runtime_root_symlink_rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "nested_symlink_rejected_before_hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mock_clone_outputs_real_tree_and_metadata",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen_validator_called_with_explicit_root",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full_inventory_receipt_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_inventory_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "changed_cloned_file_rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "registered_prefix_unchanged",
+      "passed": true,
+      "detail": 31137
+    },
+    {
+      "name": "r3_registered_and_common_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "git_diff_check",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "kat.hy30.final100.decision-review-freeze.v1",
+  "status": "FROZEN_POST_DISCLOSURE_SOURCE_AUDIT",
+  "created_utc": "2026-12-02T16:35:29.764663+00:00",
+  "host_id": "m1-max",
+  "recommended_decision": "not_promoted_after_final100",
+  "disclosure_authorized_after_both_semantic_freezes": true,
+  "semantic_reviews_changed": false,
+  "files": {
+    "decision-review.json": {
+      "sha256": "e506da4bcde2b4c3eac6f81ec417997f9fe07c7bcf7fe90e66c0cfd7c8013c75",
+      "bytes": 14635
+    },
+    "source-verification.json": {
+      "sha256": "245768169a69ce32023032d207807e3d8d61a6e3e68c529e3da530014d5d9e31",
+      "bytes": 42548
+    }
+  },
+  "input_disclosure_freeze_sha256": "e81118747842b99725b50c46ea7d1ec95e61158b69b4ad5924f8e3fdfacb64ed",
+  "prior_semantic_freeze_sha256": {
+    "independent_final100": "584ce0b5d837c02636c2b92b77195ca4614d0acc9844c4c658e42acf59f776a1",
+    "independent_working80": "437d4e938b5ad24830e5d5284e1b06b74e3e0ea213f9403133d2cc389bb77e3b",
+    "root_final100": "6d870cbc41cf12059d8d68935608ed409cc52b2aa61ea1b4746d0b97d3b3b3bf"
+  },
+  "coverage": {
+    "cases": 102,
+    "unique_answers": 195,
+    "measured_occurrence_lines": 700,
+    "warm_occurrence_lines": 14
+  },
+  "no_inference_no_build_no_analyzer_rerun_no_large_binary_hash": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "baseline_head": "68d1444b1bdad82b268d79bc53d5637223d59910",
+  "status": "source_frozen_pending_root_build_and_acceptance",
+  "scope": "Mac direction LRU; shared Apple cancellation epoch; no native/framework/signing/project edits",
+  "prepatch_manifest_sha256": "9310f170d2f30ea5609fa256f62660831bd7f366256a31c1b63f0e9d747768f4",
+  "files": [
+    {
+      "path": "shared/apple/Translation/OpusTranslationBackend.swift",
+      "sha256": "047d806f0c26964f94a4e59ffa1a3f58d6be3dd84d6ee2f744d2f0f3881149a0",
+      "bytes": 28837
+    },
+    {
+      "path": "shared/apple/Translation/RoutedTranslationBackend.swift",
+      "sha256": "34a80f4336c6befa04c367f34b9c2144b28ec696c5bd9e656e84e8fa5dcaedff",
+      "bytes": 5530
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusRoutingTests.swift",
+      "sha256": "0b861f07e89db003917b3283cf634675bc722a228d5d7b435b914e9bff36eaff",
+      "bytes": 18605
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4",
+      "bytes": 34166
+    }
+  ],
+  "review_note_sha256": "db7561d57f6df088dd44edbe681e7bdbdb346c83df631e097f6b729259eefdc0",
+  "selected_tests": [
+    "MacRuntimeTests/OpusRoutingTests",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery"
+  ],
+  "verification": {
+    "git_diff_check_exit": 0,
+    "build_or_inference_run_by_this_editor": false
+  }
+}

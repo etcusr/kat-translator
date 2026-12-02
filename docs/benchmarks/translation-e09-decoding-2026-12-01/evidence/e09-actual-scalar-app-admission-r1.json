@@ -1,0 +1,66 @@
+{
+  "schema": "kat.e09.actual-scalar-app-admission.v1",
+  "created": "2026-12-02T01:33:32.264773-08:00",
+  "host_id": "m1-max",
+  "decision": "admitted_to_short_actual_app_gate_not_final_acceptance",
+  "summary": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-summary.json",
+    "bytes": 617238,
+    "sha256": "72378c1c9e0b45d4d0955084d084c5cb32c60823df55551076baac04cfa4b93b"
+  },
+  "quality_decision": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-decision.json",
+    "bytes": 6248,
+    "sha256": "245efb5a7672146d8f5342a4258624b06ed2eb3bbecf39657b4aa60999e0ab9f"
+  },
+  "functional_decision": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+    "bytes": 2367,
+    "sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+  },
+  "source_reviews": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-review/source-review-final-r3.json",
+      "bytes": 9253,
+      "sha256": "5ab701e0bc0b2bc4a89dfb6e1fa16293f229e707bad68ba349457ba3401fd3a8"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-oracle-review/source-review-final-r2.json",
+      "bytes": 5714,
+      "sha256": "2fd958db44c4d2506bc4e38843fbdedb66a8017613f3b6f10d9c66ed6011d1d9"
+    }
+  ],
+  "pair_delta_percent": [
+    -9.507736197389994,
+    -8.942957632530701,
+    -12.517257201932653
+  ],
+  "control_drift_percent": -0.3952362854151792,
+  "pooled_delta_percent": -10.3476102826488,
+  "statistics": {
+    "baseline": {
+      "n": 300,
+      "sum_seconds": 92.22182263142895,
+      "mean_seconds": 0.3074060754380965,
+      "p50_seconds": 0.22233970800880343,
+      "p95_seconds": 0.817947292001918
+    },
+    "candidate": {
+      "n": 300,
+      "sum_seconds": 82.67906782997306,
+      "mean_seconds": 0.2755968927665769,
+      "p50_seconds": 0.20392404100857675,
+      "p95_seconds": 0.646188999991864
+    }
+  },
+  "criteria": "Approximately 10% stable primary-latency improvement, all three pairs faster, stable control, improved p50/p95. The plan does not require each pair to exceed exactly10%.",
+  "quality": "100 unique50/50; matching frozen per-profile text. Two prior semantic reviews found24 shared major/profile and no new confirmed major/critical; minor tradeoffs retained, no quality-gain claim.",
+  "change_scope": "Only actual Engine.run EN<->RU beams3; other scalar routes5 and ready run_batch5. Shared worker affects Direct/Store/Compatible packaging; profile gates remainE11.",
+  "remaining": [
+    "Independent actual-timing arithmetic review",
+    "4 actual app gates with exact outputs/profiles/cancel/recovery",
+    "E11 selected fullchain/profile/target-device gates"
+  ],
+  "production_adoption": false,
+  "repeated_for_favorable_drift": false
+}

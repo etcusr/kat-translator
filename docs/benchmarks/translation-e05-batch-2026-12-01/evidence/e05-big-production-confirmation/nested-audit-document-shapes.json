@@ -1,0 +1,430 @@
+{
+  "kind": "batch",
+  "strict_series_status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+    "bytes": 21376,
+    "sha256": "cfa5c904ae0376307fccfe7afebcffe95a1720230812f72669adc50982a419dc"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-receipts/state.json",
+    "bytes": 4666,
+    "sha256": "051593b788945c892a3b8a0c98ce7ce35ac010a1a6eb180bde9bfcc856540100"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/corpus.json",
+    "bytes": 11924,
+    "sha256": "c078fb4075ab58993193f94be5029d1dad30cdd95a36f70966ac0506a50f7388"
+  },
+  "auditor": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+    "bytes": 7215,
+    "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+  },
+  "independent_quality_cases": 12,
+  "unique_nested_segments": 64,
+  "interpretation": "Document/turn is the independent quality unit. Nested segments and repeated passes are not independent samples.",
+  "changed_unique_documents": [],
+  "changed_unique_segments": [],
+  "all_segment_outputs_byte_equal": true,
+  "runs": {
+    "e05-production-batch1-vs8-01-baseline": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00015437405090779066,
+      "prepare_fraction_percent": 0.0005585853589886026,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 5.023623956483789,
+        "mean": 0.13954510990232746,
+        "p50": 0.1340259580174461,
+        "p95": 0.1667017498984933,
+        "min": 0.10787879198323935,
+        "max": 0.18385054194368422
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1494975880,
+      "process_peak_resident_bytes": 580370432,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-production-batch1-vs8-02-candidate": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00014820287469774485,
+      "prepare_fraction_percent": 0.001373303496824062,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 10.791452624718659,
+        "mean": 0.2997625729088516,
+        "p50": 0.2851219169097021,
+        "p95": 0.38874558405950665,
+        "min": 0.24228370806667954,
+        "max": 0.3911182079464197
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1662010736,
+      "process_peak_resident_bytes": 582467584,
+      "metal_allocated_peak_bytes": 1260306432
+    },
+    "e05-production-batch1-vs8-03-candidate": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.0001584992278367281,
+      "prepare_fraction_percent": 0.0014719656357035425,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 10.76760513021145,
+        "mean": 0.29910014250587363,
+        "p50": 0.28641195804812014,
+        "p95": 0.38501095899846405,
+        "min": 0.2411937500583008,
+        "max": 0.38702708308119327
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1657488776,
+      "process_peak_resident_bytes": 586268672,
+      "metal_allocated_peak_bytes": 1251917824
+    },
+    "e05-production-batch1-vs8-04-baseline": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00016191706527024508,
+      "prepare_fraction_percent": 0.0005849782040652719,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 4.989734084811062,
+        "mean": 0.13860372457808504,
+        "p50": 0.13378079095855355,
+        "p95": 0.16698070906568319,
+        "min": 0.10865599999669939,
+        "max": 0.167366832960397
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1496368472,
+      "process_peak_resident_bytes": 581795840,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-production-batch1-vs8-05-baseline": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00016212218906730413,
+      "prepare_fraction_percent": 0.0005856274686089111,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 4.93837775324937,
+        "mean": 0.1371771598124825,
+        "p50": 0.13298483297694474,
+        "p95": 0.16657791705802083,
+        "min": 0.10837233404163271,
+        "max": 0.16772970801685005
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1499710832,
+      "process_peak_resident_bytes": 585138176,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-production-batch1-vs8-06-candidate": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00016016559675335884,
+      "prepare_fraction_percent": 0.0014848880981236433,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 10.786116794450209,
+        "mean": 0.2996143554013947,
+        "p50": 0.2856437920127064,
+        "p95": 0.38778450002428144,
+        "min": 0.24121779098641127,
+        "max": 0.3895969169680029
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1620411736,
+      "process_peak_resident_bytes": 582828032,
+      "metal_allocated_peak_bytes": 1218363392
+    },
+    "e05-production-batch1-vs8-07-baseline": {
+      "unique_documents_or_turns": 12,
+      "measured_requests": 36,
+      "actual_model_loads": 0,
+      "cache_hits": 36,
+      "total_prepare_seconds": 0.00015295518096536398,
+      "prepare_fraction_percent": 0.0005528877670705657,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 36,
+        "sum": 4.956872294889763,
+        "mean": 0.13769089708027119,
+        "p50": 0.13244349998421967,
+        "p95": 0.16568312502931803,
+        "min": 0.10716591600794345,
+        "max": 0.17043249995913357
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1500792200,
+      "process_peak_resident_bytes": 586268672,
+      "metal_allocated_peak_bytes": 1094467584
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "e05-production-batch1-vs8-01-baseline",
+      "candidate": "e05-production-batch1-vs8-02-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 5.023623956483789,
+      "first_complete_batch_sum_candidate": 10.791452624718659,
+      "first_complete_batch_delta_percent": 114.81410070096044
+    },
+    {
+      "baseline": "e05-production-batch1-vs8-04-baseline",
+      "candidate": "e05-production-batch1-vs8-03-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 4.989734084811062,
+      "first_complete_batch_sum_candidate": 10.76760513021145,
+      "first_complete_batch_delta_percent": 115.7951695860596
+    },
+    {
+      "baseline": "e05-production-batch1-vs8-05-baseline",
+      "candidate": "e05-production-batch1-vs8-06-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 4.93837775324937,
+      "first_complete_batch_sum_candidate": 10.786116794450209,
+      "first_complete_batch_delta_percent": 118.41417026781973
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e05-production-batch1-vs8-01-baseline",
+    "candidate": "e05-production-batch1-vs8-07-baseline",
+    "baseline_variant": "production-scalar",
+    "candidate_variant": "production-scalar",
+    "time_key": "request_seconds",
+    "corpus_sha256": "c078fb4075ab58993193f94be5029d1dad30cdd95a36f70966ac0506a50f7388",
+    "expected_ids": [
+      "ru-receipt",
+      "en-maintenance",
+      "ru-ocr-notice",
+      "en-travel",
+      "ru-workflow",
+      "en-ocr-invoice",
+      "ru-lab",
+      "en-contract",
+      "joined-ru-receipt-ru-ocr-notice",
+      "joined-ru-workflow-ru-lab",
+      "joined-en-maintenance-en-travel",
+      "joined-en-ocr-invoice-en-contract"
+    ],
+    "expected_passes": 3,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 36,
+      "baseline_sum_seconds": 27.63660887698643,
+      "candidate_sum_seconds": 27.664779377519153,
+      "delta_seconds": 0.028170500532723963,
+      "delta_percent": 0.1019318276642256,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 36,
+      "baseline_sum_seconds": 27.63660887698643,
+      "candidate_sum_seconds": 27.664779377519153,
+      "delta_seconds": 0.028170500532723963,
+      "delta_percent": 0.1019318276642256,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 36,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 36,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "en-contract"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-maintenance"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-ocr-invoice"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "joined-en-maintenance-en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "joined-en-ocr-invoice-en-contract"
+        },
+        {
+          "pass_number": 1,
+          "id": "joined-ru-receipt-ru-ocr-notice"
+        },
+        {
+          "pass_number": 1,
+          "id": "joined-ru-workflow-ru-lab"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-lab"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-ocr-notice"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-receipt"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-workflow"
+        },
+        {
+          "pass_number": 2,
+          "id": "en-contract"
+        },
+        {
+          "pass_number": 2,
+          "id": "en-maintenance"
+        },
+        {
+          "pass_number": 2,
+          "id": "en-ocr-invoice"
+        },
+        {
+          "pass_number": 2,
+          "id": "en-travel"
+        },
+        {
+          "pass_number": 2,
+          "id": "joined-en-maintenance-en-travel"
+        },
+        {
+          "pass_number": 2,
+          "id": "joined-en-ocr-invoice-en-contract"
+        },
+        {
+          "pass_number": 2,
+          "id": "joined-ru-receipt-ru-ocr-notice"
+        },
+        {
+          "pass_number": 2,
+          "id": "joined-ru-workflow-ru-lab"
+        },
+        {
+          "pass_number": 2,
+          "id": "ru-lab"
+        },
+        {
+          "pass_number": 2,
+          "id": "ru-ocr-notice"
+        },
+        {
+          "pass_number": 2,
+          "id": "ru-receipt"
+        },
+        {
+          "pass_number": 2,
+          "id": "ru-workflow"
+        },
+        {
+          "pass_number": 3,
+          "id": "en-contract"
+        },
+        {
+          "pass_number": 3,
+          "id": "en-maintenance"
+        },
+        {
+          "pass_number": 3,
+          "id": "en-ocr-invoice"
+        },
+        {
+          "pass_number": 3,
+          "id": "en-travel"
+        },
+        {
+          "pass_number": 3,
+          "id": "joined-en-maintenance-en-travel"
+        },
+        {
+          "pass_number": 3,
+          "id": "joined-en-ocr-invoice-en-contract"
+        },
+        {
+          "pass_number": 3,
+          "id": "joined-ru-receipt-ru-ocr-notice"
+        },
+        {
+          "pass_number": 3,
+          "id": "joined-ru-workflow-ru-lab"
+        },
+        {
+          "pass_number": 3,
+          "id": "ru-lab"
+        },
+        {
+          "pass_number": 3,
+          "id": "ru-ocr-notice"
+        },
+        {
+          "pass_number": 3,
+          "id": "ru-receipt"
+        },
+        {
+          "pass_number": 3,
+          "id": "ru-workflow"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  },
+  "limits": "First complete batch is not first token/TTS. Explicit runtime unload does not establish OS memory-pressure or app lifecycle acceptance. Process metrics are separate and non-additive."
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "kat.nativelong.masking-source-checks.v1",
+  "host_id": "m1-max",
+  "status": "SYNTHETIC_ONLY_PASS",
+  "argv": [
+    "/usr/bin/python3",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-prep-r1/blind_documents.py",
+    "--self-check"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\": \"SYNTHETIC_ONLY_PASS\", \"checks\": 12, \"actual_candidate_outputs_read\": false, \"helper_sha256\": \"1e480f2204c55a64c3da72b938a5b5c23b92a1c1b0adff9a9b717a80a8ea3db8\"}\n",
+  "result": {
+    "status": "SYNTHETIC_ONLY_PASS",
+    "checks": 12,
+    "actual_candidate_outputs_read": false,
+    "helper_sha256": "1e480f2204c55a64c3da72b938a5b5c23b92a1c1b0adff9a9b717a80a8ea3db8"
+  },
+  "candidate_outputs_read": false,
+  "model_runtime_imported": false,
+  "checks": [
+    "cohorts3+4",
+    "dedup preserves28 origins",
+    "whitespace and empty outputs untouched",
+    "label ordering independent of input order",
+    "public answer allowlist excludes private origin/status/timing",
+    "duplicate JSON keys rejected",
+    "non-finite JSON rejected",
+    "valid synthetic completion accepted",
+    "missing final completion rejected",
+    "missing document rejected",
+    "failed tail rejected",
+    "duplicate scheduled document rejected"
+  ],
+  "r2_unchanged_fields": [
+    {
+      "key": "corpus",
+      "equal": true
+    },
+    {
+      "key": "schedule",
+      "equal": true
+    },
+    {
+      "key": "controls",
+      "equal": true
+    },
+    {
+      "key": "model",
+      "equal": true
+    },
+    {
+      "key": "model_expected",
+      "equal": true
+    },
+    {
+      "key": "budget",
+      "equal": true
+    },
+    {
+      "key": "profile_inputs",
+      "equal": true
+    },
+    {
+      "key": "helpers",
+      "equal": true
+    },
+    {
+      "key": "metrics_helper",
+      "equal": true
+    },
+    {
+      "key": "python",
+      "equal": true
+    },
+    {
+      "key": "runtime_packages",
+      "equal": true
+    }
+  ],
+  "scope": "Synthetic structures only; no actual helper execution mode, no native/model imports. The source-only masker still requires independent read and root PACKETS GO."
+}

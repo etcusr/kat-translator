@@ -1,0 +1,314 @@
+{
+  "kind": "batch",
+  "strict_series_status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-schedule.json",
+    "bytes": 20056,
+    "sha256": "40c1d93b6b1d932b7990745dcd6b8dfe7968bd5023edf078ffbfbf72b73ca8af"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/e05-batch1-vs2-receipts/state.json",
+    "bytes": 4596,
+    "sha256": "d71fc12efe0cdff77c074400af63f5fe00b4916dc6102e1b132c1810a3e248e1"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/corpus.json",
+    "bytes": 6181,
+    "sha256": "e8e0fe8357b80c625d0270cf2ef69434bc7a9997a93de31603c1a6475b36de01"
+  },
+  "auditor": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+    "bytes": 7215,
+    "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+  },
+  "independent_quality_cases": 8,
+  "unique_nested_segments": 32,
+  "interpretation": "Document/turn is the independent quality unit. Nested segments and repeated passes are not independent samples.",
+  "changed_unique_documents": [],
+  "changed_unique_segments": [],
+  "all_segment_outputs_byte_equal": true,
+  "runs": {
+    "e05-batch1-vs2-01-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 4.2874948121607304e-05,
+      "prepare_fraction_percent": 0.0008730647244440608,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.1413390000816435,
+        "mean": 0.14266737501020543,
+        "p50": 0.13730737508740276,
+        "p95": 0.17660833394620568,
+        "min": 0.10954637499526143,
+        "max": 0.17660833394620568
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1493042472,
+      "process_peak_resident_bytes": 578502656,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-batch1-vs2-02-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.1458097510039806e-05,
+      "prepare_fraction_percent": 0.0009252520862753518,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.6486768750473857,
+        "mean": 0.2060846093809232,
+        "p50": 0.1933997500455007,
+        "p95": 0.256493708002381,
+        "min": 0.14981054107192904,
+        "max": 0.256493708002381
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1524925832,
+      "process_peak_resident_bytes": 581337088,
+      "metal_allocated_peak_bytes": 1123909632
+    },
+    "e05-batch1-vs2-03-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.450002986937761e-05,
+      "prepare_fraction_percent": 0.0010352707782113584,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.591440915944986,
+        "mean": 0.19893011449312326,
+        "p50": 0.19537083304021508,
+        "p95": 0.23558854195289314,
+        "min": 0.1510515830013901,
+        "max": 0.23558854195289314
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1525531992,
+      "process_peak_resident_bytes": 581976064,
+      "metal_allocated_peak_bytes": 1123909632
+    },
+    "e05-batch1-vs2-04-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.574998117983341e-05,
+      "prepare_fraction_percent": 0.0007717496903402305,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.0852108338149264,
+        "mean": 0.1356513542268658,
+        "p50": 0.12840262497775257,
+        "p95": 0.16565204202197492,
+        "min": 0.10806124994996935,
+        "max": 0.16565204202197492
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1490421104,
+      "process_peak_resident_bytes": 575832064,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-batch1-vs2-05-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.266811836510897e-05,
+      "prepare_fraction_percent": 0.0007087293816162313,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.085272750700824,
+        "mean": 0.135659093837603,
+        "p50": 0.12610274995677173,
+        "p95": 0.1668345839716494,
+        "min": 0.11019895889330655,
+        "max": 0.1668345839716494
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1493353816,
+      "process_peak_resident_bytes": 578781184,
+      "metal_allocated_peak_bytes": 1094467584
+    },
+    "e05-batch1-vs2-06-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.249896690249443e-05,
+      "prepare_fraction_percent": 0.0009872660480467266,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.5752752479165792,
+        "mean": 0.1969094059895724,
+        "p50": 0.19085020804777741,
+        "p95": 0.23317904095165431,
+        "min": 0.14911216590553522,
+        "max": 0.23317904095165431
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1524434288,
+      "process_peak_resident_bytes": 580861952,
+      "metal_allocated_peak_bytes": 1123909632
+    },
+    "e05-batch1-vs2-07-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 0,
+      "cache_hits": 8,
+      "total_prepare_seconds": 3.925105556845665e-05,
+      "prepare_fraction_percent": 0.0008558280834769358,
+      "loading_request_prepare_seconds": 0,
+      "loading_prepare_fraction_percent": 0.0,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.083999374997802,
+        "mean": 0.13549992187472526,
+        "p50": 0.12625433295033872,
+        "p95": 0.16577437496744096,
+        "min": 0.10785683302674443,
+        "max": 0.16577437496744096
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 1490388312,
+      "process_peak_resident_bytes": 575815680,
+      "metal_allocated_peak_bytes": 1094467584
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "e05-batch1-vs2-01-baseline",
+      "candidate": "e05-batch1-vs2-02-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 1.1413390000816435,
+      "first_complete_batch_sum_candidate": 1.6486768750473857,
+      "first_complete_batch_delta_percent": 44.45111180196688
+    },
+    {
+      "baseline": "e05-batch1-vs2-04-baseline",
+      "candidate": "e05-batch1-vs2-03-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 1.0852108338149264,
+      "first_complete_batch_sum_candidate": 1.591440915944986,
+      "first_complete_batch_delta_percent": 46.64808591621497
+    },
+    {
+      "baseline": "e05-batch1-vs2-05-baseline",
+      "candidate": "e05-batch1-vs2-06-candidate",
+      "nested_differences": [],
+      "first_complete_batch_sum_baseline": 1.085272750700824,
+      "first_complete_batch_sum_candidate": 1.5752752479165792,
+      "first_complete_batch_delta_percent": 45.15017048933847
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e05-batch1-vs2-01-baseline",
+    "candidate": "e05-batch1-vs2-07-baseline",
+    "baseline_variant": "current-pytorch-mps-float16-residency2-batch1",
+    "candidate_variant": "current-pytorch-mps-float16-residency2-batch1",
+    "time_key": "request_seconds",
+    "corpus_sha256": "e8e0fe8357b80c625d0270cf2ef69434bc7a9997a93de31603c1a6475b36de01",
+    "expected_ids": [
+      "ru-receipt",
+      "en-maintenance",
+      "ru-ocr-notice",
+      "en-travel",
+      "ru-workflow",
+      "en-ocr-invoice",
+      "ru-lab",
+      "en-contract"
+    ],
+    "expected_passes": 1,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 4.910855624009855,
+      "candidate_sum_seconds": 4.586324791889638,
+      "delta_seconds": -0.3245308321202174,
+      "delta_percent": -6.608437652565902,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 4.910855624009855,
+      "candidate_sum_seconds": 4.586324791889638,
+      "delta_seconds": -0.3245308321202174,
+      "delta_percent": -6.608437652565902,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 8,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 8,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "en-contract"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-maintenance"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-ocr-invoice"
+        },
+        {
+          "pass_number": 1,
+          "id": "en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-lab"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-ocr-notice"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-receipt"
+        },
+        {
+          "pass_number": 1,
+          "id": "ru-workflow"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  },
+  "limits": "First complete batch is not first token/TTS. Explicit runtime unload does not establish OS memory-pressure or app lifecycle acceptance. Process metrics are separate and non-additive."
+}

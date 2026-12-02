@@ -1,0 +1,527 @@
+Building for debugging...
+[Pre-planning 1 / 214]
+[Planning deferred tasks]
+[66 / 114] OfflineCore_OfflineCoreTests
+[70 / 114]
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/vector.cc:58:27: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   58 |   A.addRowToVector(*[0;34mthis[0m, i, a);[0m
+      | [0;1;32m    ~~~~~~~~~~~~~~        ^
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/vector.cc:65:27: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   65 |   A.addRowToVector(*[0;34mthis[0m, i);[0m
+      | [0;1;32m    ~~~~~~~~~~~~~~        ^
+[0m2 warnings generated.
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:22:29: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   22 |       codesize_(mat.size([0;32m0[0m) * ((mat.size([0;32m1[0m) + dsub - [0;32m1[0m) / dsub)) {[0m
+      | [0;1;32m               ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:24:64: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   24 |   pq_ = std::unique_ptr<ProductQuantizer>([0;34mnew[0m ProductQuantizer(n_, dsub));[0m
+      | [0;1;32m                                              ~~~~~~~~~~~~~~~~ ^~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:36:15: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int' [-Wshorten-64-to-32][0m
+   36 |   npq_->train(m_, dataptr);[0m
+      | [0;1;32m        ~~~~~ ^~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:37:52: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   37 |   npq_->compute_codes(dataptr, norm_codes_.data(), m_);[0m
+      | [0;1;32m        ~~~~~~~~~~~~~                              ^~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:48:14: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int' [-Wshorten-64-to-32][0m
+   48 |   pq_->train(m_, dataptr);[0m
+      | [0;1;32m       ~~~~~ ^~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:49:46: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   49 |   pq_->compute_codes(dataptr, codes_.data(), m_);[0m
+      | [0;1;32m       ~~~~~~~~~~~~~                         ^~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/quantmatrix.cc:60:43: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   60 |   [0;34mreturn[0m pq_->mulcode(vec, codes_.data(), i, norm);[0m
+      | [0;1;32m              ~~~~~~~                     ^
+[0m7 warnings generated.
+[74 / 115] LanguageIdentificationRuntime
+[79 / 115] LanguageIdentificationRuntime
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/model.cc:59:14: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   59 |     k = wo_->size([0;32m0[0m); [0;33m// output size[0m
+      | [0;1;32m      ~ ~~~~~^~~~~~~
+[0m1 warning generated.
+[80 / 115] LanguageIdentificationRuntime
+[81 / 115] LanguageIdentificationRuntime
+[82 / 115] LanguageIdentificationRuntime
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:120:24: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  120 |   int32_t osz = output.size();[0m
+      | [0;1;32m          ~~~   ~~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:136:30: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  136 |   int32_t osz = state.output.size();[0m
+      | [0;1;32m          ~~~   ~~~~~~~~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:158:28: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'value_type' (aka 'int') [-Wshorten-64-to-32][0m
+  158 |       negatives_.push_back(i);[0m
+      | [0;1;32m                 ~~~~~~~~~ ^
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:199:25: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_type' (aka 'unsigned long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  199 |       osz_(targetCounts.size()) {[0m
+      | [0;1;32m          ~~~~~~~~~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:309:24: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  309 |   int32_t osz = output.size();[0m
+      | [0;1;32m          ~~~   ~~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/loss.cc:335:24: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  335 |     int32_t osz = wo_->size([0;32m0[0m);[0m
+      | [0;1;32m            ~~~   ~~~~~^~~~~~~
+[0m6 warnings generated.
+[83 / 192]
+[85 / 192]
+[87 / 192]
+[89 / 192]
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/dictionary.cc:50:36: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_type' (aka 'unsigned long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+   50 |   int32_t word2intsize = word2int_.size();[0m
+      | [0;1;32m          ~~~~~~~~~~~~   ~~~~~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/dictionary.cc:201:34: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'value_type' (aka 'int') [-Wshorten-64-to-32][0m
+  201 |     words_[i].subwords.push_back(i);[0m
+      | [0;1;32m                       ~~~~~~~~~ ^
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/dictionary.cc:523:19: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_type' (aka 'unsigned long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  523 |   nwords_ = words.size();[0m
+      | [0;1;32m          ~ ~~~~~~^~~~~~
+[0m3 warnings generated.
+[92 / 192]
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/fasttext.cc:81:24: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int' [-Wshorten-64-to-32][0m
+   81 |   args_->dim = input_->size([0;32m1[0m);[0m
+      | [0;1;32m             ~ ~~~~~~~~^~~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/fasttext.cc:301:47: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  301 |   log_stream << [0;32m" ETA: "[0m << utils::ClockPrint(eta);[0m
+      | [0;1;32m                            ~~~~~             ^~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/fasttext.cc:338:39: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'const size_t' (aka 'const unsigned long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  338 |     [0;34mauto[0m idx = selectEmbeddings(qargs.cutoff);[0m
+      | [0;1;32m               ~~~~~~~~~~~~~~~~ ~~~~~~^~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/fasttext.cc:381:62: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_type' (aka 'unsigned long') to 'result_type' (aka 'int') [-Wshorten-64-to-32][0m
+  381 |     std::uniform_int_distribution<> uniform([0;32m0[0m, labels.size() - [0;32m1[0m);[0m
+      | [0;1;32m                                    ~~~~~~~    ~~~~~~~~~~~~~~^~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/fasttext.cc:636:43: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int32_t' (aka 'int') [-Wshorten-64-to-32][0m
+  636 |   Model::State state(args_->dim, output_->size([0;32m0[0m), threadId + args_->seed);[0m
+      | [0;1;32m               ~~~~~             ~~~~~~~~~^~~~~~~
+[0m5 warnings generated.
+[97 / 192]
+[100 / 201]
+[102 / 201]
+[104 / 201]
+[107 / 201]
+[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/autotune.cc:194:11: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'typename iterator_traits<std::__wrap_iter<const int *>>::difference_type' (aka 'long') to 'int' [-Wshorten-64-to-32][0m
+  194 |     ind = std::distance(choices.begin(), found);[0m
+      | [0;1;32m        ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/autotune.cc:338:55: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'int64_t' (aka 'long long') to 'int' [-Wshorten-64-to-32][0m
+  338 |   [0;34mint[0m target = (fileSize - ([0;32m107[0m) - [0;32m4[0m * ([0;32m1[0m << [0;32m8[0m) * dim - outModelSize);[0m
+      | [0;1;32m      ~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+[0m[1m<REPO>/shared/packages/OfflineCore/Sources/LanguageIdentificationRuntime/vendor/autotune.cc:354:35: [0m[0;1;35mwarning: [0m[1mimplicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32][0m
+  353 |   args.cutoff = getCutoffForFileSize([0m
+      | [0;1;32m                ~~~~~~~~~~~~~~~~~~~~
+[0m  354 |       args.qout, args.qnorm, args.dsub, autotuneArgs.getAutotuneModelSize());[0m
+      | [0;1;32m                             ~~~~~^~~~
+[0m3 warnings generated.
+[114 / 201] LanguageIdentificationRuntime
+[120 / 201]
+[123 / 201]
+[128 / 201]
+[129 / 201]
+[131 / 201]
+[134 / 201]
+[139 / 201]
+[142 / 201]
+[144 / 201]
+[145 / 201]
+[154 / 201]
+[155 / 201]
+[160 / 201]
+[163 / 201]
+[164 / 201]
+[169 / 201] OfflineCore
+<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift:122:91: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m107 |[0;0m         guard job == nil, ready, !complete, !blocks.isEmpty else { return }
+[0;36m108 |[0;0m         let id = generation; working = true
+[0;36m109 |[0;0m         job = Task {
+    [0;36m|[0;0m                    |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                    `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m110 |[0;0m             defer { partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll(); working = false; job = nil }
+[0;36m111 |[0;0m             do {
+    [0;36m:[0;0m
+[0;36m120 |[0;0m                     partialRequest = request
+[0;36m121 |[0;0m                     let document = self.document
+[0;36m122 |[0;0m                     let reportProgress: @Sendable (TranslationProgress) -> Void = { [weak self] value in
+    [0;36m|[0;0m                                                                                           |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                                           `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m123 |[0;0m                         Task { @MainActor [weak self] in
+[0;36m124 |[0;0m                             guard let self, self.generation == id, self.scene == requestScene, self.partialRequest == request else { return }
+
+<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift:128:77: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m107 |[0;0m         guard job == nil, ready, !complete, !blocks.isEmpty else { return }
+[0;36m108 |[0;0m         let id = generation; working = true
+[0;36m109 |[0;0m         job = Task {
+    [0;36m|[0;0m                    |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                    `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m110 |[0;0m             defer { partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll(); working = false; job = nil }
+[0;36m111 |[0;0m             do {
+    [0;36m:[0;0m
+[0;36m126 |[0;0m                         }
+[0;36m127 |[0;0m                     }
+[0;36m128 |[0;0m                     let reportPartial: @Sendable (String) -> Void = { [weak self] text in
+    [0;36m|[0;0m                                                                             |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                             `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m129 |[0;0m                         Task { @MainActor [weak self] in
+[0;36m130 |[0;0m                             guard display, let self, self.generation == id, self.scene == requestScene, self.partialRequest == request else { return }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[177 / 201] OfflineCore
+<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift:460:87: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m345 |[0;0m         currentFields.timing = nil; currentFields.partialTranslation = nil
+[0;36m346 |[0;0m         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
+[0;36m347 |[0;0m         let job = Task {
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m348 |[0;0m             var files = files
+[0;36m349 |[0;0m             var source = verifyPreview ? requestedSource : (preview?.source ?? requestedSource)
+    [0;36m:[0;0m
+[0;36m458 |[0;0m                 let previousTranslation = translatedText, requestID = UUID()
+[0;36m459 |[0;0m                 partialRequest = requestID
+[0;36m460 |[0;0m                 let reportProgress: @Sendable (TranslationProgress) -> Void = { [weak self] update in
+    [0;36m|[0;0m                                                                                       |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                                       `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m461 |[0;0m                     Task { @MainActor [weak self] in
+[0;36m462 |[0;0m                         guard let self, self.generation == id, let current = self.translationProgress,
+
+<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift:469:73: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m345 |[0;0m         currentFields.timing = nil; currentFields.partialTranslation = nil
+[0;36m346 |[0;0m         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
+[0;36m347 |[0;0m         let job = Task {
+    [0;36m|[0;0m                        |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                        `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m348 |[0;0m             var files = files
+[0;36m349 |[0;0m             var source = verifyPreview ? requestedSource : (preview?.source ?? requestedSource)
+    [0;36m:[0;0m
+[0;36m467 |[0;0m                     }
+[0;36m468 |[0;0m                 }
+[0;36m469 |[0;0m                 let reportPartial: @Sendable (String) -> Void = { [weak self] text in
+    [0;36m|[0;0m                                                                         |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                         `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m470 |[0;0m                     Task { @MainActor [weak self] in
+[0;36m471 |[0;0m                         guard let self, self.generation == id else { return }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[181 / 201] OfflineCore
+[181 / 201]
+[183 / 201] OfflineCore
+[191 / 202] OfflineCoreTests-product
+[199 / 228]
+[202 / 228]
+[205 / 228]
+[206 / 228]
+[211 / 228] OfflineCoreTests-product
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/VerificationNoticeTests.swift:17:75: [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (Bool) -> Void' may introduce data races[0;0m
+[0;36m15 |[0;0m         let model = ModelDescriptor(id: "fixture", title: "Fixture", remoteURL: URL(string: "https://example.com/model")!, byteCount: 3, sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+[0;36m16 |[0;0m         let events = VerificationEvents()
+[0;36m17 |[0;0m         let store = ModelStore(root: root, onUncachedVerification: events.add)
+   [0;36m|[0;0m                                                                           `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (Bool) -> Void' may introduce data races[0;0m
+[0;36m18 |[0;0m         _ = try await store.installedURL(for: model)
+[0;36m19 |[0;0m         XCTAssertEqual(events.events, []) // Nothing downloaded: no slow first check.
+
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/VerificationNoticeTests.swift:37:77: [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (Bool) -> Void' may introduce data races[0;0m
+[0;36m35 |[0;0m             PackageFile(path: "b", byteCount: 3, sha256: "cb8379ac2098aa165029e3938a51da0bcecfc008fd6795f401178647f96c5b34")])
+[0;36m36 |[0;0m         let events = VerificationEvents()
+[0;36m37 |[0;0m         let store = PackageStore(root: root, onUncachedVerification: events.add)
+   [0;36m|[0;0m                                                                             `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable (Bool) -> Void' may introduce data races[0;0m
+[0;36m38 |[0;0m         _ = try await store.readyDirectory(for: package)
+[0;36m39 |[0;0m         XCTAssertEqual(events.events, [])
+[221 / 228] OfflineCoreTests-product
+[222 / 228] OfflineCoreTests-product
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift:1029:33: [1;33mwarning: [1;39m'preview' mutated after capture by sendable closure[0;0m
+[0;36m1023 |[0;0m             await pipeline.prepare(files, memorySaving: false)
+[0;36m1024 |[0;0m             await asr.setText("Не добавляйте сахар."); await asr.delay()
+[0;36m1025 |[0;0m             var preview = RecordingPreviewResult()
+     [0;36m|[0;0m                 `- [1;39mnote: [1;39mvariable defined here[0;0m
+[0;36m1026 |[0;0m             preview.source = .russian; preview.target = .english
+[0;36m1027 |[0;0m             preview.sourceText = "Добавляйте сахар."; preview.translatedText = "Add sugar."
+[0;36m1028 |[0;0m             preview.translations = [RecordingPreviewBlock(source: preview.sourceText, translation: preview.translatedText)]
+[0;36m1029 |[0;0m             preview.firstSpeech = RecordingPreviewSpeech(text: "Add sugar.", pcm: SpeechPCM(samples: [0.1], sampleRate: 22050), seconds: 0.1)
+     [0;36m|[0;0m                                 `- [1;33mwarning: [1;39m'preview' mutated after capture by sendable closure[0;0m
+[0;36m1030 |[0;0m             let task = Task { await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+     [0;36m|[0;0m                             `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+[0;36m1031 |[0;0m                 inputMode: "fixture", thermal: "nominal", preview: preview, verifyPreview: true) }
+     [0;36m|[0;0m                                                                    `- [1;39mnote: [1;39mcapturing use[0;0m
+[0;36m1032 |[0;0m             while !(await asr.waiting) { await Task.yield() }
+[0;36m1033 |[0;0m             if cancel { pipeline.cancel() }
+[224 / 228] OfflineCoreTests-product
+[227 / 228] OfflineCoreTests-product
+Build complete! (17,24 sec)
+Test Suite 'Selected tests' started at 2026-12-01 19:54:29.271.
+Test Suite 'OfflineCoreTests.xctest' started at 2026-12-01 19:54:29.279.
+Test Suite 'ConversationPipelineTests' started at 2026-12-01 19:54:29.279.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAllLanguagesLoadTheirVoiceAndSharedPackageStillSwitchesLanguage]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAllLanguagesLoadTheirVoiceAndSharedPackageStillSwitchesLanguage]' passed (0.190 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testArchivedReplayPauseSpeedCancellationAndCleanup]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testArchivedReplayPauseSpeedCancellationAndCleanup]' passed (0.006 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testArchivedReplayVoiceChangesAndMissingFilesRegenerateOnlySpeech]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testArchivedReplayVoiceChangesAndMissingFilesRegenerateOnlySpeech]' passed (0.015 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAudioProcessedWhileTextSelectedReleasesRecognitionAtCompletion]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAudioProcessedWhileTextSelectedReleasesRecognitionAtCompletion]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAudioRunsFullPipelineInOrder]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAudioRunsFullPipelineInOrder]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAuditEmptySpeechDoesNotUnloadWarmModelInAuto]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAuditEmptySpeechDoesNotUnloadWarmModelInAuto]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticClassicRoutingSurvivesVoiceRefresh]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticClassicRoutingSurvivesVoiceRefresh]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticModelResolvesAfterSpeechDetectionAndPreservesResolverAcrossVoiceUpdates]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticModelResolvesAfterSpeechDetectionAndPreservesResolverAcrossVoiceUpdates]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack]' passed (0.053 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticPreviewResolvesTheDetectedPairAndKeepsItsModelForFinalization]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticPreviewResolvesTheDetectedPairAndKeepsItsModelForFinalization]' passed (0.022 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticRejectsLanguageOutsideRussianEnglishPair]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticRejectsLanguageOutsideRussianEnglishPair]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticSameLanguageKeepsTextWithoutTranslationInference]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticSameLanguageKeepsTextWithoutTranslationInference]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticSpeechRoutesEachReplyAndArchivesActualDirection]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticSpeechRoutesEachReplyAndArchivesActualDirection]' passed (0.008 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticTextSpeechSavesAudioInSameHistoryEntry]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticTextSpeechSavesAudioInSameHistoryEntry]' passed (0.007 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticTextUsesOppositeLanguageInBothDirectionsWithoutASR]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticTextUsesOppositeLanguageInBothDirectionsWithoutASR]' passed (0.004 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticUnsupportedModelPairStopsBeforeTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticUnsupportedModelPairStopsBeforeTranslation]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticUsesSelectedTargetForSpeechAndTextAndHistory]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticUsesSelectedTargetForSpeechAndTextAndHistory]' passed (0.004 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticVoiceResultIsAvailableDuringSynthesisPlaybackAndPause]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testAutomaticVoiceResultIsAvailableDuringSynthesisPlaybackAndPause]' passed (0.005 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelJoinsPrefetchAndDiscardsIncompleteAudio]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelJoinsPrefetchAndDiscardsIncompleteAudio]' passed (0.005 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledRecognitionPreparationCannotExposeLateLoadedMicrophone]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledRecognitionPreparationCannotExposeLateLoadedMicrophone]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledTextSpeechDoesNotExposePartialAudio]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledTextSpeechDoesNotExposePartialAudio]' passed (0.008 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledTranslationNeverReachesSpeakerAndUnloadJoins]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledTranslationNeverReachesSpeakerAndUnloadJoins]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledVoiceTranslationCannotSharePartialAudio]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelledVoiceTranslationCannotSharePartialAudio]' passed (0.012 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelPreviewDrainsBeforeNextRequest]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testCancelPreviewDrainsBeforeNextRequest]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testChangingTranslationFileReleasesOldContextBeforeLoadingNewOne]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testChangingTranslationFileReleasesOldContextBeforeLoadingNewOne]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClassicWhisperPersistsThroughPackageAndVoiceRefresh]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClassicWhisperPersistsThroughPackageAndVoiceRefresh]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingBothFieldsPreservesHistoryAndWarmModels]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingBothFieldsPreservesHistoryAndWarmModels]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingDuringEarlyAudioArchiveAbortsDraftAfterFieldsAreReset]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingDuringEarlyAudioArchiveAbortsDraftAfterFieldsAreReset]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingSourceCancelsPendingTranslationWithoutRefillingFields]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testClearingSourceCancelsPendingTranslationWithoutRefillingFields]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testDisabledHistoryStillTranslatesAndPlaysWithoutArchiveWarnings]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testDisabledHistoryStillTranslatesAndPlaysWithoutArchiveWarnings]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testDisablingAutoKeepsThePreparedManualModel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testDisablingAutoKeepsThePreparedManualModel]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testEmptyRegeneratedPartCannotPlayOnlyTheCachedPrefix]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testEmptyRegeneratedPartCannotPlayOnlyTheCachedPrefix]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitSourceBypassesDetectionForTextAndSpeech]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitSourceBypassesDetectionForTextAndSpeech]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitThirdLanguageTargetIsArchivedAndNotSpokenWithWrongVoice]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitThirdLanguageTargetIsArchivedAndNotSpokenWithWrongVoice]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitVoicePreparationUsesSelectedRecognizerForEveryRoute]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testExplicitVoicePreparationUsesSelectedRecognizerForEveryRoute]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedDetectionDoesNotTranslateOrCreateHistory]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedDetectionDoesNotTranslateOrCreateHistory]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedInitialVoicePreparationDoesNotExposeMicrophone]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedInitialVoicePreparationDoesNotExposeMicrophone]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedVoiceSwitchReloadsOriginalVoice]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFailedVoiceSwitchReloadsOriginalVoice]' passed (0.004 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFinishedSentencesAreSpokenInOrderDuringTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFinishedSentencesAreSpokenInOrderDuringTranslation]' passed (0.010 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstManualSpeechSavesAudioForNextReplay]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstManualSpeechSavesAudioForNextReplay]' passed (0.006 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstSentenceNeedsFollowingText]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstSentenceNeedsFollowingText]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstTranslatedSentenceIsSpokenBeforeTranslationFinishes]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testFirstTranslatedSentenceIsSpokenBeforeTranslationFinishes]' passed (0.010 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeModelTextDoesNotLoadASRAndKeepsTranslationWarm]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeModelTextDoesNotLoadASRAndKeepsTranslationWarm]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeModelVoiceReusesASRTranslationAndTTSAcrossTurns]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeModelVoiceReusesASRTranslationAndTTSAcrossTurns]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeTextProgressRejectsLateEventsAndClearsOnCancel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLargeTextProgressRejectsLateEventsAndClearsOnCancel]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLatestTabSelectionWaitsForLoadingBeforeReleaseAndReturn]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLatestTabSelectionWaitsForLoadingBeforeReleaseAndReturn]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLeavingVoiceDuringInitialTranslationLoadDoesNotAllocateRecognition]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLeavingVoiceDuringInitialTranslationLoadDoesNotAllocateRecognition]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLeavingVoiceWaitsForActiveRecognitionAndPreservesResult]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testLeavingVoiceWaitsForActiveRecognitionAndPreservesResult]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testManualRecognizerSurvivesVoiceAndPackageRefreshAndSwitchesBack]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testManualRecognizerSurvivesVoiceAndPackageRefreshAndSwitchesBack]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureDuringTranslationPreservesResultAndPlayback]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureDuringTranslationPreservesResultAndPlayback]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureInvalidatesMicrophoneWithoutReloadingRecognition]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureInvalidatesMicrophoneWithoutReloadingRecognition]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureReleasesIdleRecognizerWithoutUnpreparingTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureReleasesIdleRecognizerWithoutUnpreparingTranslation]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureWaitsForActiveRecognitionAndCoalescesWarnings]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemoryPressureWaitsForActiveRecognitionAndCoalescesWarnings]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemorySavingUnloadsBeforeLoadingNextHeavyModel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemorySavingUnloadsBeforeLoadingNextHeavyModel]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemorySavingVoicePreparesRecognitionAgainAfterTurn]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testMemorySavingVoicePreparesRecognitionAgainAfterTurn]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewOrCancelledTranslationCannotShowPreviousTiming]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewOrCancelledTranslationCannotShowPreviousTiming]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewTextLanguageCompletesWithoutAttemptingMissingVoice]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewTextLanguageCompletesWithoutAttemptingMissingVoice]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewVoicesDoNotEnableImplicitTargetOutsideRussianEnglish]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNewVoicesDoNotEnableImplicitTargetOutsideRussianEnglish]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNextSpeechIsPreparedDuringPlaybackAndQueueIsBounded]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testNextSpeechIsPreparedDuringPlaybackAndQueueIsBounded]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOptionalPartialsAreNotFinalResultsAndLateCallbacksAreIgnored]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOptionalPartialsAreNotFinalResultsAndLateCallbacksAreIgnored]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar]' started.
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift:1583: error: -[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar] : XCTAssertEqual failed: ("[]") is not equal to ("[["Первое предложение. Второе предложение."]]")
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift:1584: error: -[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar] : XCTAssertEqual failed: ("") is not equal to ("Do not add sugar")
+<REPO>/shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift:1592: error: -[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar] : XCTAssertEqual failed: ("0") is not equal to ("3")
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar]' failed (0.174 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalCanBeReadBeforeAnyTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalCanBeReadBeforeAnyTranslation]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalRecordingPlaysAndSharesWithAudioHistoryDisabled]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalRecordingPlaysAndSharesWithAudioHistoryDisabled]' passed (0.016 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalRecordingRemainsAvailableAfterRecognitionErrorAndClearsWithVoice]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalRecordingRemainsAvailableAfterRecognitionErrorAndClearsWithVoice]' passed (0.006 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalSpeechArchivesWithoutTranslationAndReusesItsOwnFile]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalSpeechArchivesWithoutTranslationAndReusesItsOwnFile]' passed (0.010 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalSpeechUsesCurrentInputAndDoesNotReplaceTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testOriginalSpeechUsesCurrentInputAndDoesNotReplaceTranslation]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPartialPresentationDrainsCancellationAndDoesNotLeakIntoNextRequest]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPartialPresentationDrainsCancellationAndDoesNotLeakIntoNextRequest]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPartialsAreDisplayedInVoiceModeWithoutWritingTextMode]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPartialsAreDisplayedInVoiceModeWithoutWritingTextMode]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPauseResumeAndRateDoNotRegenerateSpeechAndCancelClearsPause]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPauseResumeAndRateDoNotRegenerateSpeechAndCancelClearsPause]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreparedPrefixPlaysWhileFinalTranslationIsStillPending]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreparedPrefixPlaysWhileFinalTranslationIsStillPending]' passed (0.004 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreviewFinalizationReusesPrefixAndPreparedAudioWithoutDuplicateHistory]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreviewFinalizationReusesPrefixAndPreparedAudioWithoutDuplicateHistory]' passed (0.026 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreviewUnavailableWithMemorySavingOrOtherRecognizer]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testPreviewUnavailableWithMemorySavingOrOtherRecognizer]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testProgressThresholdAndCompletionCleanup]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testProgressThresholdAndCompletionCleanup]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testQuickTranslationKeepsMainFieldsAndReusesModel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testQuickTranslationKeepsMainFieldsAndReusesModel]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRapidVoiceTextVoiceKeepsOnlyLatestRecognitionSelection]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRapidVoiceTextVoiceKeepsOnlyLatestRecognitionSelection]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionDownloadCanBeAttachedAfterPreparation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionDownloadCanBeAttachedAfterPreparation]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionEngineSwitchKeepsTranslatorWarmAndReusesCurrentRecognizer]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionEngineSwitchKeepsTranslatorWarmAndReusesCurrentRecognizer]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionLoadFailureLeavesTextReadyAndCanRetry]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecognitionLoadFailureLeavesTextReadyAndCanRetry]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecordingEntrypointKeepsAutomaticLanguage]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRecordingEntrypointKeepsAutomaticLanguage]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRepeatTranslationPlaysArchivedAudioWithoutInference]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testRepeatTranslationPlaysArchivedAudioWithoutInference]' passed (0.006 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testResultTimingSurvivesReplayAndOtherTabButClearsWithItsResult]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testResultTimingSurvivesReplayAndOtherTabButClearsWithItsResult]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechCanTranslateSilentlyThenPlayOnRequest]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechCanTranslateSilentlyThenPlayOnRequest]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechStateRemainsStoppableDuringPlaybackAndClearsAfterCancel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechStateRemainsStoppableDuringPlaybackAndClearsAfterCancel]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechWaitingIndicatorEndsAtPlaybackAndResetsOnCancellation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testSpeechWaitingIndicatorEndsAtPlaybackAndResetsOnCancellation]' passed (0.008 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testStreamingNewlinesDoNotRepeatSentences]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testStreamingNewlinesDoNotRepeatSentences]' passed (0.010 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testStreamingRetainsWholeLongSentence]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testStreamingRetainsWholeLongSentence]' passed (0.010 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextOnlySavesTextAndSpeaksOnlyWhenRequested]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextOnlySavesTextAndSpeaksOnlyWhenRequested]' passed (0.005 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextPreparationNeverLoadsRecognitionEvenWithSmallModel]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextPreparationNeverLoadsRecognitionEvenWithSmallModel]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextSharingKeepsOriginalAndTranslationAudioWithoutHistory]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextSharingKeepsOriginalAndTranslationAudioWithoutHistory]' passed (0.005 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextTranslationWithoutAnyRecognitionPackage]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTextTranslationWithoutAnyRecognitionPackage]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTranslationWithoutVoiceThenInstallingVoiceEnablesReadback]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTranslationWithoutVoiceThenInstallingVoiceEnablesReadback]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTypedTextSkipsRecognition]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testTypedTextSkipsRecognition]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testUltraOnlyPackageRunsRecognitionTranslationAndSpeech]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testUltraOnlyPackageRunsRecognitionTranslationAndSpeech]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVerifiedPreviewDiscardsWrongPrefixAndCancellationNeverPlaysIt]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVerifiedPreviewDiscardsWrongPrefixAndCancellationNeverPlaysIt]' passed (0.003 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVerifiedPreviewWaitsForFullRecognitionThenReusesTranslationAndAudio]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVerifiedPreviewWaitsForFullRecognitionThenReusesTranslationAndAudio]' passed (0.021 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceAndTextFieldsStayIndependentAndReplayUsesChosenTab]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceAndTextFieldsStayIndependentAndReplayUsesChosenTab]' passed (0.002 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoicePreparationLoadsLargeTranslationBeforeRecognition]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoicePreparationLoadsLargeTranslationBeforeRecognition]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoicePreparationLoadsRecognitionBeforeReadyAndTextKeepsTranslation]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoicePreparationLoadsRecognitionBeforeReadyAndTextKeepsTranslation]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceRecordingIsArchivedWithoutSynthesizingOriginal]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceRecordingIsArchivedWithoutSynthesizingOriginal]' passed (0.019 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceShareIncludesAlreadyPlayedPreviewPrefix]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceShareIncludesAlreadyPlayedPreviewPrefix]' passed (0.008 seconds).
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceTranslationSharingWithoutHistoryAndAcrossTabs]' started.
+Test Case '-[OfflineCoreTests.ConversationPipelineTests testVoiceTranslationSharingWithoutHistoryAndAcrossTabs]' passed (0.006 seconds).
+Test Suite 'ConversationPipelineTests' failed at 2026-12-01 19:54:30.076.
+	 Executed 101 tests, with 3 failures (0 unexpected) in 0.792 (0.797) seconds
+Test Suite 'ImageTranslationTests' started at 2026-12-01 19:54:30.076.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testAlreadyInTargetLanguageDoesNotRunTranslation]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testAlreadyInTargetLanguageDoesNotRunTranslation]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testBoxesClipToImageWithoutNegativeArea]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testBoxesClipToImageWithoutNegativeArea]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testCameraPassesSelectedModelAndCanSwitchAfterClosing]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testCameraPassesSelectedModelAndCanSwitchAfterClosing]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testCloseWaitsForNativeWorkAndDoesNotPublishItsResult]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testCloseWaitsForNativeWorkAndDoesNotPublishItsResult]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testDocumentContextAcrossBlocksAndNoCacheFromDifferentScene]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testDocumentContextAcrossBlocksAndNoCacheFromDifferentScene]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImagePartialsNeverBecomeCompletedOrCachedAndIgnoreLateCallbacks]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImagePartialsNeverBecomeCompletedOrCachedAndIgnoreLateCallbacks]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImageTimingIgnoresWorkFromSupersededScene]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImageTimingIgnoresWorkFromSupersededScene]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImageTimingSumsCurrentTranslationWorkAndClearsForNewScene]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testImageTimingSumsCurrentTranslationWorkAndClearsForNewScene]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testLanguageChangeDoesNotReuseOppositeTranslation]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testLanguageChangeDoesNotReuseOppositeTranslation]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testLatestSceneNeverGetsOldLabelsAndRepeatedTextUsesCache]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testLatestSceneNeverGetsOldLabelsAndRepeatedTextUsesCache]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testOpusReadyBlocksPreserveBoxesAndChargeBatchTimeOnce]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testOpusReadyBlocksPreserveBoxesAndChargeBatchTimeOnce]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testReconstructedParagraphReachesTranslatorAsOneRequest]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testReconstructedParagraphReachesTranslatorAsOneRequest]' passed (0.001 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testResultSurvivesModelUnloadUntilExplicitClear]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testResultSurvivesModelUnloadUntilExplicitClear]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testTargetChangeInvalidatesCameraCache]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testTargetChangeInvalidatesCameraCache]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.ImageTranslationTests testWholeImageProgressSurvivesLocalChunkResetsAndCachedBlocks]' started.
+Test Case '-[OfflineCoreTests.ImageTranslationTests testWholeImageProgressSurvivesLocalChunkResetsAndCachedBlocks]' passed (0.005 seconds).
+Test Suite 'ImageTranslationTests' passed at 2026-12-01 19:54:30.089.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Suite 'OpusModelTests' started at 2026-12-01 19:54:30.089.
+Test Case '-[OfflineCoreTests.OpusModelTests testFourLanguagesAndSixDirectDirections]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testFourLanguagesAndSixDirectDirections]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.OpusModelTests testLargeUnbrokenTextIsNeverTruncated]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testLargeUnbrokenTextIsNeverTruncated]' passed (0.005 seconds).
+Test Case '-[OfflineCoreTests.OpusModelTests testReadyBatchHonorsTokenBudgetAndCancellation]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testReadyBatchHonorsTokenBudgetAndCancellation]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.OpusModelTests testReadyBatchRetriesOnlyLimitedPieceAndPreservesOrder]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testReadyBatchRetriesOnlyLimitedPieceAndPreservesOrder]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.OpusModelTests testSelectionRestoresWithoutChangingDefault]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testSelectionRestoresWithoutChangingDefault]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.OpusModelTests testSentenceAndBudgetSplittingPreservesAllSourceText]' started.
+Test Case '-[OfflineCoreTests.OpusModelTests testSentenceAndBudgetSplittingPreservesAllSourceText]' passed (0.000 seconds).
+Test Suite 'OpusModelTests' passed at 2026-12-01 19:54:30.095.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'RetainedTranslationTests' started at 2026-12-01 19:54:30.095.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testChangingModelReleasesPreviousAndSameSelectionReuses]' started.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testChangingModelReleasesPreviousAndSameSelectionReuses]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testChunkPlanPreservesEveryCharacterAndBudget]' started.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testChunkPlanPreservesEveryCharacterAndBudget]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testConfigureAndConcurrentRequestsDoNotUnloadActiveModel]' started.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testConfigureAndConcurrentRequestsDoNotUnloadActiveModel]' passed (0.372 seconds).
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testFailedReloadCanRecoverAndCancelledWaiterDoesNotRun]' started.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testFailedReloadCanRecoverAndCancelledWaiterDoesNotRun]' passed (0.172 seconds).
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testReuseExpiryReloadAndExplicitUnload]' started.
+Test Case '-[OfflineCoreTests.RetainedTranslationTests testReuseExpiryReloadAndExplicitUnload]' passed (0.382 seconds).
+Test Suite 'RetainedTranslationTests' passed at 2026-12-01 19:54:31.023.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.926 (0.927) seconds
+Test Suite 'TranslationProgressTests' started at 2026-12-01 19:54:31.023.
+Test Case '-[OfflineCoreTests.TranslationProgressTests testProgressCountsSourceCharactersIncludingEmojiAndEmptyPieces]' started.
+Test Case '-[OfflineCoreTests.TranslationProgressTests testProgressCountsSourceCharactersIncludingEmojiAndEmptyPieces]' passed (0.000 seconds).
+Test Case '-[OfflineCoreTests.TranslationProgressTests testRetrySplitsWorkWithoutLosingTextOrRewindingCompletedCharacters]' started.
+Test Case '-[OfflineCoreTests.TranslationProgressTests testRetrySplitsWorkWithoutLosingTextOrRewindingCompletedCharacters]' passed (0.000 seconds).
+Test Suite 'TranslationProgressTests' passed at 2026-12-01 19:54:31.023.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'OfflineCoreTests.xctest' failed at 2026-12-01 19:54:31.024.
+	 Executed 129 tests, with 3 failures (0 unexpected) in 1.737 (1.744) seconds
+Test Suite 'Selected tests' failed at 2026-12-01 19:54:31.024.
+	 Executed 129 tests, with 3 failures (0 unexpected) in 1.737 (1.752) seconds
+Note: Some test targets reported failures:
+  - OfflineCoreTests (XCTest)

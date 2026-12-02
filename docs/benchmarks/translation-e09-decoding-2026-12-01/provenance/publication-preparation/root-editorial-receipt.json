@@ -1,0 +1,21 @@
+{
+  "status": "clarified_blinding_scope",
+  "parent_spec_sha256": "2aa2ef9497d32ad330d84b0b954d8e6caf02603ab5c4e79b50803246eb4c6d8e",
+  "changes": [
+    {
+      "source": ".build/translation-continuation-2026-12-01/e09-report-prep/README.draft.md",
+      "source_sha256": "0b7874761294979b85792108f600f9ea5364ed384c54179cb26e09899bd65ad3",
+      "destination": ".build/translation-continuation-2026-12-01/e09-publication-root-r1/README.md",
+      "destination_sha256": "e576c6695c2fde7a257d3e345006c8c264830d0ea2e5135e258c1ea560c76d82",
+      "reason": "Explicit prior-label context and exact reuse limits; no result/count/admission change"
+    },
+    {
+      "source": ".build/translation-continuation-2026-12-01/e09-report-prep/README.draft.ru.md",
+      "source_sha256": "e9abb349a099a3ad95cc7eeba8746f2c98fda3b96bc20ae0bcef11136d0a518d",
+      "destination": ".build/translation-continuation-2026-12-01/e09-publication-root-r1/README.ru.md",
+      "destination_sha256": "5001a4d7c7461e985311b8bc1bf4a9e3e1ae04d9f62bd9c2c880ca8206138929",
+      "reason": "Explicit prior-label context and exact reuse limits; no result/count/admission change"
+    }
+  ],
+  "raw_results_modified": false
+}

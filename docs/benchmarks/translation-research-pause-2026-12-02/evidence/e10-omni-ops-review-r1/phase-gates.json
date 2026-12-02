@@ -1,0 +1,152 @@
+{
+  "schema": "kat.omni.phase-gates.v1",
+  "status": "PROPOSED_SOURCE_ONLY_NOT_EXECUTED",
+  "host_id": "m1-max",
+  "phases": [
+    {
+      "id": "ops",
+      "new_admission": "e10-omni-ops-admission-r1.json",
+      "flags": {
+        "allow_environment_setup": false,
+        "allow_compatibility_smoke": true,
+        "allow_weight_download": false,
+        "allow_inference": false,
+        "allow_product_integration": false,
+        "allow_redistribution": false,
+        "compute_reserved": "true only in fresh root-issued reservation"
+      },
+      "output": "e10-omni-ops-r1",
+      "required_result": "launch-contract.json exact process/receipt/3 primitive rows/origins/pins",
+      "completion_does_not_prove": [
+        "complete model portability",
+        "translation quality",
+        "speed",
+        "product cancellation",
+        "distribution license"
+      ]
+    },
+    {
+      "id": "weights",
+      "condition": "Prior exact ops contract PASS, successful process exit, bound ops report SHA; root issues separate local-research download admission",
+      "flags": {
+        "allow_environment_setup": false,
+        "allow_compatibility_smoke": false,
+        "allow_weight_download": true,
+        "allow_inference": false,
+        "allow_product_integration": false,
+        "allow_redistribution": false
+      },
+      "manifest": {
+        "path": ".build/e10-omni-prep/audio-download-manifest.json",
+        "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb",
+        "repo_id": "IndexTeam/Index-Translate-omni-2B",
+        "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+        "files": 37,
+        "bytes": 6116516678,
+        "weight_files": 2,
+        "weight_bytes": 6093503148,
+        "visual_weights": false
+      },
+      "fresh_output": ".build/e10-omni-prep/weights-official2b-audio",
+      "required_result": "Complete 37-file receipt and exact bytes/SHA validation; no automatic continuation on generic or unrelated ops status",
+      "not_done": true
+    },
+    {
+      "id": "fixtures",
+      "condition": "Root explicitly schedules local file synthesis with already installed Samantha (English (US)) and Tingting; no voice downloads, microphone or playback",
+      "helper": "scripts/research/mac-index-runtime/omni_fixtures.py",
+      "fresh_output": ".build/e10-omni-prep/fresh-audio-v1",
+      "required_result": "8 unique frozen source IDs, 4EN+4ZH, exact source text pins; synthesized=true; PCM16 mono16k, WAV SHA, duration/peak and <=8s/>8s recorded",
+      "scope": "Local system-voice synthetic speech, not human or live speech; no redistribution permission inferred",
+      "not_done": true
+    },
+    {
+      "id": "model8",
+      "condition": "Same installed env; exact completed model37 manifest/receipt, actual audio fixture receipt and official source/profile pinned; new fresh inference admission and compute window",
+      "flags": {
+        "allow_environment_setup": false,
+        "allow_compatibility_smoke": true,
+        "allow_weight_download": false,
+        "allow_inference": true,
+        "allow_product_integration": false,
+        "allow_redistribution": false
+      },
+      "selection": [
+        "omni-fresh-en-01",
+        "omni-fresh-zh-01"
+      ],
+      "repeats": 2,
+      "all_cases": false,
+      "counts": {
+        "total_audio_generate_calls": 8,
+        "asr_calls": 4,
+        "translation_calls": 4,
+        "unique_audio_inputs": 2,
+        "unique_translation_quality_inputs": 2
+      },
+      "native_profile": {
+        "load_visual": false,
+        "load_zh_asr": false,
+        "device_map": {
+          "": "mps"
+        },
+        "language_dtype": "bfloat16",
+        "audio_dtype": "checkpoint dtype preserved and observed",
+        "autocast": "none",
+        "mps_fallback": false,
+        "do_sample": false,
+        "max_new_tokens": 256,
+        "eos": [
+          248044,
+          248046
+        ],
+        "audio_pad_id": 248076
+      },
+      "required_result": [
+        "Process exit0 and report pass with exactly all 8 (fixture,task,repeat) tuples",
+        "Full text and generated token IDs retained; nonempty, no limit, terminal EOS in [248044,248046]; unchanged generation kwargs",
+        "Language/audio/connector actual placement and dtype checked from observation/source; no silent dtype replacement",
+        "Actual encoder/generation stages present, expected source and input waveform hashes",
+        "Each of two repeats retained and compared; unexpected variability is recorded rather than discarded",
+        "Read both ASR and translation for correct language, key numbers/negation, obvious hallucination/omission before admitting expansion"
+      ],
+      "limitations": [
+        "Functional transfer only; no paired speedup claim",
+        "Helper currently records audio tower but not connector placement separately; pinned loader explicitly moves both to language device, full-state placement requires targeted observation if needed",
+        "Synchronous public API has no Kat cancellation/streaming contract"
+      ]
+    },
+    {
+      "id": "screen32",
+      "condition": "Minimal 8-call smoke supports audio compatibility and no unresolved gross quality failure; root records decision and freezes all 8 fixtures, then fresh output (do not overwrite smoke)",
+      "repeats": 2,
+      "all_cases": true,
+      "counts": {
+        "total_audio_generate_calls": 32,
+        "asr_calls": 16,
+        "translation_calls": 16,
+        "unique_audio_inputs": 8,
+        "unique_translation_quality_inputs": 8
+      },
+      "required_result": [
+        "All 32 tuples exactly once; complete outputs/token IDs/stop/kwargs/actual env provenance",
+        "ASR transcript error attribution separately from translation adequacy against frozen original source text",
+        "Keep <=8s and >8s separate; current native window attention implementation limitation is not erased by short clips",
+        "Full candidate semantics reviewed; output completion alone is not quality pass"
+      ],
+      "further_performance_gate": "Only if promising: actual Kat ASR->Bn Index9B MLX0.32.5/MTP2->same target TTS on same frozen WAV, plus candidate translation->same TTS; fresh paired controls and fixed cold/warm schedule, complete timings/thermal/process footprint. Three pairs+drift; >5% control drift forbids precise speed claims. Finalist requires independently fixed confirmation and >=100 requests/variant for final p95.",
+      "not_proven": [
+        "first playable phrase",
+        "live endpointing/microphone",
+        "streaming TTS",
+        "background/foreground",
+        "whole app combined memory",
+        "target physical device",
+        "production cancellation",
+        "App Store/product redistribution"
+      ]
+    }
+  ],
+  "no_automatic_escalation": true,
+  "reference_helpers": "Frozen existing helpers are reused; outer root phase gates enforce receipt binding and exact counts. No helper/environment changes performed by this review."
+}

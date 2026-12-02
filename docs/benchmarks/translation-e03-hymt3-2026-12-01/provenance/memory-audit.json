@@ -1,0 +1,77 @@
+{
+  "status": "read-only-audit",
+  "new_inference": false,
+  "summary_path": "<REPO>/.build/translation-continuation-2026-12-01/e03/greedy-summary.json",
+  "summary_sha256": "7dd324897b77ec1788a1f070b37b55ec0228564a6a4cfa7658ab600e95cb3b25",
+  "ranges": {
+    "index9b-mlx0325-mtp2": {
+      "footprint": {
+        "min_bytes": 6521361112,
+        "max_bytes": 6617600752,
+        "min_mib": 6219.254600524902,
+        "max_mib": 6311.035873413086
+      },
+      "resident": {
+        "min_bytes": 5584011264,
+        "max_bytes": 5587140608,
+        "min_mib": 5325.328125,
+        "max_mib": 5328.3125
+      },
+      "resident_process_peak": {
+        "min_bytes": 5892472832,
+        "max_bytes": 5894340608,
+        "min_mib": 5619.5,
+        "max_mib": 5621.28125
+      },
+      "metal_allocated": {
+        "min_bytes": 6213451776,
+        "max_bytes": 6310264832,
+        "min_mib": 5925.609375,
+        "max_mib": 6017.9375
+      }
+    },
+    "hy7b-q4km-nativegreedy": {
+      "footprint": {
+        "min_bytes": 418190040,
+        "max_bytes": 421368536,
+        "min_mib": 398.81710052490234,
+        "max_mib": 401.84835052490234
+      },
+      "resident": {
+        "min_bytes": 5603737600,
+        "max_bytes": 5606932480,
+        "min_mib": 5344.140625,
+        "max_mib": 5347.1875
+      },
+      "resident_process_peak": {
+        "min_bytes": 5603770368,
+        "max_bytes": 5606948864,
+        "min_mib": 5344.171875,
+        "max_mib": 5347.203125
+      },
+      "metal_allocated": {
+        "min_bytes": 5482201088,
+        "max_bytes": 5482201088,
+        "min_mib": 5228.234375,
+        "max_mib": 5228.234375
+      }
+    }
+  },
+  "artifacts": {
+    "scripts/research/index-quantization/Memory.mm": "96e9a67219158e2143675c4dbd5cccf334ace3184a46d0d7ca3be5d7bcb9ccba",
+    "scripts/research/mac-index-runtime/bench.py": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017",
+    "shared/native/TranslationRuntime/TranslationRuntime.cpp": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+    "Dependencies/vendor/llama.cpp/src/llama-mmap.cpp": "ed859abec87282d5dd13a08b03b93b4ff3efb3f852f289d5347904b0c1cc017d",
+    "Dependencies/vendor/llama.cpp/src/llama-model.cpp": "c29d7f29c3e760f90855755748edc56fcdf62f0628b0c572f06ffb4c377db5f5",
+    "Dependencies/vendor/llama.cpp/ggml/src/ggml-metal/ggml-metal-device.m": "3f520d505e99ece2eac65607dd7e9e670c93ca77e32b5d31c766359f57204cdd",
+    "shared/native/IndexMLX/index_mlx.py": "df570e92c066b84de239e2079f28c56957195e1cbb610bc84b593b10c596fe3c",
+    "Dependencies/build/index-mlx/IndexPython/mlx_lm/utils.py": "d442babbfd891bfa61ec9c6feead9024e206a333a357c5e4a07554c4ea138965"
+  },
+  "finished": 1796176315.127532,
+  "primary_sources": [
+    "https://developer.apple.com/documentation/xcode/analyzing-the-memory-usage-of-your-metal-app",
+    "https://developer.apple.com/videos/play/wwdc2021/10180/",
+    "https://developer.apple.com/videos/play/wwdc2022/10106/",
+    "https://developer.apple.com/documentation/metal/mtldevice/currentallocatedsize"
+  ]
+}

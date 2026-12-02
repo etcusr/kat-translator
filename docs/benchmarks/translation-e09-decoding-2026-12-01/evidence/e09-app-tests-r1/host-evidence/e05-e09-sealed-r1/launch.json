@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/E05.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "-resultBundlePath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/E09AppAcceptance-r1.xcresult"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "functional_success_requires": [
+    "selected cases passed",
+    "zero skipped",
+    "real OPUS marker",
+    "new source/resource hashes",
+    "sandbox guards passed",
+    "retain xcresult and before/after source/fixture receipts"
+  ],
+  "prepared": {
+    "bytes": 188852,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/preparation.json",
+    "sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd"
+  },
+  "resource_receipt": {
+    "bytes": 1865,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/e05-resources.json",
+    "sha256": "90ebf35ec55e937c8c323502fc49f49ba44e8464def764d17876f0e4491d317e"
+  },
+  "schema": "kat.e05.app-host-launch.v1",
+  "status": "sealed_not_run",
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09DefaultScalarProfilesAndRecovery",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ObservedGenerateProfilesAndTextParity",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ReadyBigTextOCRCancellationAndReuse",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity"
+  ],
+  "xctestrun": {
+    "bytes": 10874,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/E05.xctestrun",
+    "sha256": "6b36be76437f2bac6c41379342f203b5e96628125d8ce8155041efc1d998c068"
+  }
+}

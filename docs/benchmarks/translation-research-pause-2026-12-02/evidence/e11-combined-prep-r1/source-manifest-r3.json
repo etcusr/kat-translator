@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "source_frozen_pending_root_build",
+  "created": "2026-12-01T22:42:29.920112-08:00",
+  "files": [
+    {
+      "path": "apps/macos/tests/runtime/MacMLXIntegrationTests.swift",
+      "bytes": 89429,
+      "sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_baseline_factory.swift",
+      "bytes": 644,
+      "sha256": "3d9ce3b8e48aba66dd23cf164172299f20ebf862f1734ad1b15b3c3a494b6cf3"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_candidate_checks.swift",
+      "bytes": 22699,
+      "sha256": "25e26e0b6ea65892b284d73ac8ce8ba6bd4c4b27a51dc8e033afad6c12b50be1"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_closed_audio_cases.json",
+      "bytes": 2606,
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_compare_app.py",
+      "bytes": 16603,
+      "sha256": "42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "bytes": 35476,
+      "sha256": "5000caef652ee829f420d70ace5a4e72c9d5d05c84e4bfa24fec4c7bd34fc49c"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_guard_support.swift",
+      "bytes": 5435,
+      "sha256": "561226deb889987d38e5ba2b9868b60a5de96b02a3fe2cd06d6a664cdadd9ffb"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "bytes": 28965,
+      "sha256": "c561cbccd548cc0fe9499b0f68aa260f7717e14c1b2ffd1b50daf07fe14c2855"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "bytes": 11646,
+      "sha256": "55dd24548e3106d787abea6d074e5f0582b3e637330fa331acd096858d39eafd"
+    }
+  ],
+  "checks": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-checks-r3.json",
+  "supersedes": ".build/translation-continuation-2026-12-01/e11-combined-prep-r1/source-manifest-r2.json",
+  "correction": "B0 r1 compiler found two async calls inside XCTest autoclosures; evaluate diagnostics into local Data before XCTUnwrap. Mirror exact in registered source, original 31137-byte prefix preserved. Frozen r1 hosts/build evidence untouched.",
+  "build_status": "Root B0 r1 historical-source build failed before tests; new r3 source requires a fresh root build. Syntax parse is not typecheck."
+}

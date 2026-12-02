@@ -1,0 +1,79 @@
+{
+  "schema": "kat.hy30.finalist-preparation-freeze.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:10:20.844437-08:00",
+  "status": "FROZEN_SOURCE_ONLY_WORKING_ADMISSION_SEPARATE",
+  "files": {
+    "README.ru.md": {
+      "bytes": 13532,
+      "sha256": "ac1f45f5d0193c1930eb610378bf4e647736ffb909d7b790c8f50337ccc4cee1"
+    },
+    "decision-final100.template.json": {
+      "bytes": 722,
+      "sha256": "66a13b9e2da93358165b710fecc0434f02722638338a77984327d195bdc2cdda"
+    },
+    "decision-working80.template.json": {
+      "bytes": 708,
+      "sha256": "aa73b89fa3be867aad36e260d045cfab2e51ecb30ef98b6e1e6eae091da53afb"
+    },
+    "finalist_schedule.py": {
+      "bytes": 20178,
+      "sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253"
+    },
+    "parent-inputs/bn-reference-verification.json": {
+      "bytes": 4380,
+      "sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464"
+    },
+    "parent-inputs/corpus-manifest.json": {
+      "bytes": 4239,
+      "sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f"
+    },
+    "parent-inputs/model-manifest.json": {
+      "bytes": 2909,
+      "sha256": "3bbae1f98b061f9c252468e394a9c24ba934d55ac63434227631b081930a276e"
+    },
+    "parent-inputs/research-build-receipt.json": {
+      "bytes": 306,
+      "sha256": "5f1d77b03d90efbf25422a85afeba78a28a39b3b4605a3a420b3e93a8ee5e825"
+    },
+    "parent-inputs/research-native-manifest.json": {
+      "bytes": 17818,
+      "sha256": "3ab62b83f29ec89e4cc89adbd3f52c682977f03ebc892ddfc1aeac9196d25ef5"
+    },
+    "parent-inputs/screen-greedy-schedule.json": {
+      "bytes": 18858,
+      "sha256": "f6986137880848db92110b0ce767db8d4b7c0d665b9293038344ce55b84ddd5f"
+    },
+    "parent-inputs/screen-plan.json": {
+      "bytes": 9155,
+      "sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40"
+    },
+    "parent-inputs/screen-profiles-schedule.json": {
+      "bytes": 21328,
+      "sha256": "e464a859e272ad450df1a79a7669119377670a2b0f21532c6a2c48d1560aafac"
+    },
+    "parent-inputs.json": {
+      "bytes": 7216,
+      "sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783"
+    },
+    "profile-descriptions.json": {
+      "bytes": 13518,
+      "sha256": "5002359763f7cbd8428defb9a568b0d02e20280acfaa6b28d81ef6b700939c46"
+    },
+    "root-decision-link.json": {
+      "bytes": 481,
+      "sha256": "246afe2eb6d48b297f0bbb960808406d7fcbdb3e90951c3ccd23362dbaf36248"
+    },
+    "source-checks.json": {
+      "bytes": 1157,
+      "sha256": "2bf3d915df4bb170dc6e8f647521a6faba9c14462e7b0b27707879c4d65bb959"
+    },
+    "working-review.template.json": {
+      "bytes": 513,
+      "sha256": "84b4c5b43ff3d41b882a1ed0df7675d37d95890dde17fcf17630a6dfcc57b0dc"
+    }
+  },
+  "actual_prepare_run_or_final_acceptance": false,
+  "root_scientific_working_decision": "e10-hy30-screen-decision-r1.json,47188ea5…; not an execution receipt",
+  "existing_harness_runtime_corpus_modified": false
+}

@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "scope": "E10 admission preparation; public metadata and static source only",
+  "client_date": "2026-12-01",
+  "host_id": "m1-max",
+  "performed": {
+    "public_metadata_snapshots": true,
+    "source_reading": true,
+    "source_hashes": true,
+    "weight_download": false,
+    "model_load": false,
+    "inference": false,
+    "compilation": false,
+    "benchmark": false,
+    "model_quality_review": false
+  },
+  "evidence": {
+    "http_sources": "manifest.json",
+    "local_sources": "local-source-facts.json",
+    "plan": "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+    "original_research": "docs/research/translation-models-2026-12-01.md"
+  },
+  "gates": [
+    {
+      "id": "hy30",
+      "candidate": "Hy-MT3-30B-A3B Q4_K_M",
+      "status": "conditional_pending_E03_and_Mac_profile_need",
+      "condition": "After Hy-MT3 7B, important quality errors remain and a distinct Mac quality profile is needed.",
+      "decision": "No launch decision from metadata alone. Parent must use E03 quality results and actual product requirements.",
+      "artifact": {
+        "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+        "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+        "file": "Hy-MT3-30B-A3B-Q4_K_M.gguf",
+        "bytes": 19502694048,
+        "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+      },
+      "base_repository": "tencent/Hy-MT3-30B-A3B",
+      "base_revision": "e49cfa2853de9219845c81d3e96cb1010cacf133",
+      "license": {
+        "id": "Apache-2.0",
+        "source": "hy30-LICENSE.txt",
+        "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+        "additional_restrictions_in_publisher_license": false
+      },
+      "architecture": {
+        "gguf": "hy_v3",
+        "hf": "HYV3ForCausalLM",
+        "parameters": 30064725888,
+        "context": 262144,
+        "layers": 48,
+        "hidden_size": 2048,
+        "num_experts": 128,
+        "num_experts_per_token": 8,
+        "num_shared_experts": 1
+      },
+      "runtime": {
+        "vendor_revision": "d81235049384534c167caea52b85a694f6103d14",
+        "static_architecture_support": true,
+        "evidence": [
+          "src/llama-arch.cpp",
+          "src/llama-model.cpp",
+          "src/models/hy-v3.cpp",
+          "conversion/hunyuan.py"
+        ],
+        "actual_GGUF_load_verified": false,
+        "Metal_execution_verified": false,
+        "MTP2_transfer_verified": false
+      },
+      "prompt": {
+        "requires_separate_profile": true,
+        "do_not_reuse": [
+          "hymt3",
+          "hymt3-7b"
+        ],
+        "bos_token_id": 120000,
+        "user_token_id": 120006,
+        "assistant_token_id": 120007,
+        "eos_token_id": 120025,
+        "eod_token_id": 120026,
+        "pad_token_id": 120002,
+        "no_think_template": true,
+        "reasoning_mode_token_is_special": false,
+        "think_tags_special": false,
+        "requires_rendered_prompt_and_GGUF_tokenizer_EOG_check_before_inference": true
+      },
+      "readme_generation": {
+        "temperature": 0.7,
+        "top_p": 1,
+        "top_k": -1,
+        "repetition_penalty": 1,
+        "max_tokens": 4096
+      },
+      "limitations": [
+        "File bytes are not peak RAM; 3B active parameters are not a 3B weight footprint.",
+        "HF max_tokens4096 and 262144 context are not the current Kat context2048/prompt1536 contract.",
+        "Static architecture support is not successful runtime or Metal acceptance.",
+        "Greedy control, README sampling, stop policy and backend changes must be separate factors."
+      ]
+    },
+    {
+      "id": "nativelong",
+      "candidate": "Index-NativeLong 9B v1.1",
+      "status": "direction_gate_met_for_RU_EN_at_client_level; document_need_pending",
+      "condition": "A long document use case is needed and the concrete direction is supported.",
+      "decision": "Do not close the gate as unsupported RU_EN. Determine need from actual Kat document/chunking behavior; then test completeness, consistency, terminology and resources against current segmentation.",
+      "artifact": {
+        "repository": "IndexTeam/Index-Nailong-9B-GGUF",
+        "revision": "6a495efa273b70f41ac94ce649b1bdb2465dc520",
+        "file": "Index-Nailong-9B.Q4_K_M.gguf",
+        "bytes": 5629108800,
+        "sha256": "8ae7b1b66f52a854a3bfb65fff30ffc6bbda6db071b3c4d98972c2a3e61525f7"
+      },
+      "base_repository": "IndexTeam/Index-Nailong-9B",
+      "base_revision": "b1eb976718173316d254756d73d5eb1a7d87ab61",
+      "license": "Apache-2.0",
+      "architecture": "qwen35",
+      "context": 262144,
+      "mtp": "MTP0; publisher states prediction head disabled",
+      "client_commit": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+      "doc_client_directions": [
+        "zh-en",
+        "en-zh",
+        "zh-ja",
+        "ja-zh",
+        "en-ja",
+        "ja-en",
+        "en-ru",
+        "ja-ru",
+        "zh-ru",
+        "ru-en",
+        "ru-ja",
+        "ru-zh"
+      ],
+      "ru_en_templates": [
+        {
+          "direction": "ru-en",
+          "file": "nailong_ru-en.txt",
+          "bytes": 534,
+          "sha256": "1f9c89bc87ae0d3fb7dbf8fbf8ac47a16ab66a5597128966ea46c80513413f60",
+          "git_blob_sha1": "2e0d5b19734afa76a39a206944c49f37008c6e22"
+        },
+        {
+          "direction": "en-ru",
+          "file": "nailong_en-ru.txt",
+          "bytes": 534,
+          "sha256": "017a8d8238d8d768fa6a9c6fadb70829d43904fc4de490f78aeebb7844e4fda1",
+          "git_blob_sha1": "ac04fc92df6818c0498bc810801c4e6c947f4f04"
+        }
+      ],
+      "uk_be_document_directions_in_client": [],
+      "published_long_benchmark_directions": [
+        "zh-en",
+        "en-zh"
+      ],
+      "published_RU_EN_UK_BE_long_results_found": false,
+      "documentation_mismatch": "Current pinned source and template files support 12 directions including RU_EN; model card, guide and docstring still describe the earlier four zh/en/ja directions.",
+      "multilingual_text": {
+        "claim": "v1.1 inherits Index Translate multilingual text and instruction following",
+        "client_uk_alias": "ukr_cyrl",
+        "client_be_alias": null,
+        "interpretation": "General text capability does not establish long-document quality for UK/BE or RU_EN."
+      },
+      "limitations": [
+        "Existing Kat 2048 context and segmentation are a different product mode from whole-document NativeLong.",
+        "Published four-example GGUF checks cover zh/en/ja only and are publisher checks, not local acceptance.",
+        "No RU_EN long-document output or local inference has been inspected here."
+      ]
+    },
+    {
+      "id": "omni",
+      "candidate": "Index-Translate-Omni",
+      "status": "use_case_gate_pending; RU_UK_BE_audio_not_declared",
+      "condition": "A useful Kat image or speech scenario exists on supported directions; compare the complete chain against current OCR/ASR then MT.",
+      "decision": "No admission solely for ordinary text scores. Confirm a relevant image/speech scenario and platform compatibility before any model download.",
+      "repositories": [
+        {
+          "repository": "IndexTeam/Index-Translate-omni-2B",
+          "revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72"
+        },
+        {
+          "repository": "IndexTeam/Index-Translate-omni-9B",
+          "revision": "9815a970b71f961064a4605fe4a6f6dd927f7769"
+        }
+      ],
+      "audio_api_tasks": [
+        "zh_asr",
+        "en_asr",
+        "en_to_zh",
+        "zh_to_en"
+      ],
+      "RU_UK_BE_audio_tasks": [],
+      "text_and_image_scope": "Broad multilingual family claim; no concrete RU/UK/BE image acceptance evidence found in inspected package cards. Do not equate frontmatter zh/en audio tags with text/image incapability.",
+      "runtime": {
+        "publisher_acceptance": "PyTorch 2.11.0+cu129; Transformers 5.6.0; Safetensors 0.7.0",
+        "default_device": "CUDA GPU0 for2B/9B",
+        "device_map_override": true,
+        "image_autocast_device": "cuda",
+        "current_Kat_Metal_port_verified": false,
+        "source": "omni2-loader.py.txt"
+      },
+      "license": {
+        "root_Index_repository": "Apache-2.0",
+        "Omni_package_card_license_field": null,
+        "Omni_package_LICENSE_file_in_API": false,
+        "interpretation": "Verify package/component licensing before actual adoption; root repository license alone is not a completed package audit."
+      },
+      "text_scores": "Official 2B/9B text table matches base Index table; this is not proof of byte-identical language weights or a new ordinary-text improvement.",
+      "limitations": [
+        "Native source support for CUDA is not M1/MPS or iOS compatibility.",
+        "No runtime port or chain-level performance/quality test performed.",
+        "Russian speech must not be inferred from multilingual text capability."
+      ]
+    },
+    {
+      "id": "new_base_artifacts",
+      "candidate": "New Index base weights or new Hy artifacts",
+      "status": "not_met_for_checked_Index_2B_9B_Q4_and_9B_MLX",
+      "condition": "Actual weights changed or a usable official runtime/artifact appeared.",
+      "decision": "The checked production-size Index artifacts match original research pins; do not rerun merely for README or family additions.",
+      "checked": [
+        "index2-gguf-api.json",
+        "index9-gguf-api.json",
+        "index9-mlx-api.json"
+      ],
+      "verification": "base-artifact-comparison.json",
+      "Hy_scope": "Current Hy30 artifact is separately pinned above; no claim that all quantizations or repositories have been exhaustively inventoried."
+    }
+  ],
+  "next_steps": [
+    "Parent resolves E03-dependent 30B gate after masked quality review.",
+    "Parent resolves NativeLong use-case gate from actual app document/chunking behavior; source direction support is now confirmed for RU_EN.",
+    "Omni remains conditional on a supported useful image/audio scenario and separate M1 compatibility work.",
+    "Any admitted candidate needs its own pinned inputs, smoke, paired controls, complete outputs, quality review and drift-qualified timing."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "started": 1796192738.944175,
+  "admission": {
+    "schema": "kat.hy30.admission.v1",
+    "eligible": true,
+    "host_id": "m1-max",
+    "created": "2026-12-01T22:25:24.103822-08:00",
+    "reason": "E03 is completed: accepted Index9B Bn still has material nucleobases/nucleosides and participant-role errors on the frozen ordinary inputs, while Hy7B retains three material errors and is not accepted. The agreed E10 plan permits investigation of a separate Mac quality profile; M1 Max64GiB can screen the official19.5GB Q4 artifact. This authorizes isolated preparation and evaluation, not automatic default or catalogue integration.",
+    "scope": "isolated_research_separate_mac_quality_profile",
+    "evidence": {
+      "e03_report": "docs/benchmarks/translation-e03-hymt3-2026-12-01/README.ru.md",
+      "e03_report_sha256": "0a7cd5a1a71e89e9402d81c4d509da1bbcb2d77a622b7a080c9747cb0ccb530b",
+      "e03_commit": "c2eef2698df254e0d87f700e09c1d61c8141b245"
+    },
+    "model": {
+      "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+      "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+      "file": "Hy-MT3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 19502694048,
+      "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "source": ".build/translation-continuation-2026-12-01/e10-prep/hy30-LICENSE.txt",
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    "schedule_note": "Preparation only in an idle M1 window while E08 prototype is developed. No download/build may overlap measurements. E10 inference follows E08/E09 decisions.",
+    "constraints": [
+      "No production catalogue/Auto changes by admission",
+      "No other Mac inference/build/download",
+      "Greedy/native versus HF stopping versus sampling are separate factors",
+      "Fresh paired Bn controls required",
+      "Finalist requires working/heldout confirmation and target-app acceptance"
+    ]
+  },
+  "admission_sha256": "48a74859ea94e2ced424a57b06158c41af398851e4b937c13fea19ff5783a8b5",
+  "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+  "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+  "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B-GGUF/resolve/f42e8581c94e4d1b2259d6171fa199a7fae56edd/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+  "model": "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+  "expected_bytes": 19502694048,
+  "expected_sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea",
+  "preexisting_final": false,
+  "preexisting_partial": false,
+  "script_sha256": "20639f996656c878480f6240609400b8c0c28476b2184c8ef7efe16ed1c2916e",
+  "profile_sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582",
+  "argv": [
+    "/usr/bin/curl",
+    "--fail",
+    "--location",
+    "--retry",
+    "2",
+    "--retry-delay",
+    "2",
+    "--connect-timeout",
+    "30",
+    "--max-time",
+    "3600",
+    "--continue-at",
+    "-",
+    "--output",
+    "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf.part",
+    "https://huggingface.co/tencent/Hy-MT3-30B-A3B-GGUF/resolve/f42e8581c94e4d1b2259d6171fa199a7fae56edd/Hy-MT3-30B-A3B-Q4_K_M.gguf"
+  ],
+  "curl_exit_code": 0,
+  "reused_existing": false,
+  "model_pin": {
+    "path": "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+    "bytes": 19502694048,
+    "sha256_expected": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea",
+    "full_sha_verified": true,
+    "sha256_actual": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea"
+  },
+  "manifest": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+  "finished": 1796194642.7021801
+}

@@ -1,0 +1,9 @@
+{
+  "status": "harness_failure_before_result_file",
+  "source_sha256": "2f05f3a993d3c34c38f97281f8d52c50df4e3be7456f8dc3564dfd3a0eff8da6",
+  "python": "system Python3.9",
+  "error": "TypeError: 'dict' object is not callable",
+  "cause": "SavedReportTests.setUpClass assigned cls.run dictionary and shadowed unittest.TestCase.run method",
+  "correction": "rename saved historical run dict to saved_run; no validation criterion changes",
+  "model_inference_calls": 0
+}

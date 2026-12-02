@@ -1,0 +1,74 @@
+{
+  "schema": "kat.e11.source-checks.v1",
+  "created": "2026-12-01T22:27:14.504343-08:00",
+  "status": "PASS_source_only",
+  "checks": [
+    {
+      "check": "python_ast",
+      "path": "scripts/research/mac-index-runtime/e11_compare_app.py",
+      "status": "PASS"
+    },
+    {
+      "check": "python_ast",
+      "path": "scripts/research/mac-index-runtime/e11_prepare_app_host.py",
+      "status": "PASS"
+    },
+    {
+      "check": "python_ast",
+      "path": "scripts/research/mac-index-runtime/e11_prepare_fixtures.py",
+      "status": "PASS"
+    },
+    {
+      "check": "fresh_corpus_shape",
+      "status": "PASS",
+      "audio_cases": 4,
+      "text_segments": 8,
+      "ocr_blocks": 2
+    },
+    {
+      "check": "common_uses_historical_protocol_only",
+      "status": "PASS"
+    },
+    {
+      "check": "historical_real_mlx_profile_initializer",
+      "revision": "50c22c5",
+      "status": "PASS"
+    },
+    {
+      "check": "historical_real_mlx_profile_initializer",
+      "revision": "7539b10",
+      "status": "PASS"
+    },
+    {
+      "check": "saved_inventory_metadata_only",
+      "path": ".build/translation-experiments-2026-12-01/baseline/runtime-files.json",
+      "status": "PASS",
+      "file_count": 6587,
+      "app_workers_in_inventory": [
+        "index_mlx.py"
+      ],
+      "actual_runtime_tree_read": false
+    },
+    {
+      "check": "saved_inventory_metadata_only",
+      "path": "Dependencies/build/index-mlx/runtime-files.json",
+      "status": "PASS",
+      "file_count": 6574,
+      "app_workers_in_inventory": [
+        "index_mlx.py"
+      ],
+      "actual_runtime_tree_read": false
+    },
+    {
+      "check": "original_registered_source_prefix_preserved",
+      "status": "PASS",
+      "bytes": 31137,
+      "sha256": "187a4ee926f5dac3d99d533d08071142bb531a1579270d6e1913f36e9e80b791"
+    }
+  ],
+  "build": false,
+  "typecheck": false,
+  "inference": false,
+  "model_reads": false,
+  "note": "Swift frontend parse performed separately; no test execution or generated audio. Initial symbol matcher was narrowed: a receipt field named directionCapacity is data, not a new protocol API."
+}

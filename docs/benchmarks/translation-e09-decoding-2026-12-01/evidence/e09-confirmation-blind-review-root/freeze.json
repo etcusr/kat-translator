@@ -1,0 +1,24 @@
+{
+  "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-root/semantic-review.json",
+  "sha256": "665d51247c903a70470763829628fccd0046f032df12328437979406350d16af",
+  "counts_by_blind_side": {
+    "fresh-screen": {
+      "A": 3,
+      "B": 3
+    },
+    "heldout": {
+      "A": 4,
+      "B": 4
+    },
+    "known": {
+      "A": 8,
+      "B": 8
+    },
+    "new-working": {
+      "A": 9,
+      "B": 9
+    }
+  },
+  "mapping_opened": false,
+  "timings_opened": false
+}

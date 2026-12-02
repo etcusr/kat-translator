@@ -1,0 +1,20 @@
+{
+  "admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-app-admission-r1.json",
+    "bytes": 3096,
+    "sha256": "dc0d1d4bc44035b57889d580c100e5e65f6f2cc6c1a429d78d390b183c89da82"
+  },
+  "worker_before_sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1",
+  "worker_after": {
+    "path": "<REPO>/shared/native/OpusGPU/opus_gpu.py",
+    "bytes": 9561,
+    "sha256": "db439c4bcb33ad700670bf4f967539cf7bc35cef46f1bb4e5de6ccd8640871a8"
+  },
+  "swift_after": {
+    "path": "<REPO>/apps/macos/OpusGPUTranslationBackend.swift",
+    "bytes": 16165,
+    "sha256": "e309dfa484a8b28963d8fd1b0dd42e60e21aaccff5862c1b4a62ae5e41d8b7d6"
+  },
+  "status": "exact_candidate_trial_pending_app_gate",
+  "settings_changed": false
+}

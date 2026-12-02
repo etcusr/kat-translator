@@ -1,0 +1,1095 @@
+{
+  "schema": "kat.publication.redactions.v1",
+  "source_revision": "26555d08ceba2576bb0b549c0cff43b84dbbb084",
+  "base_public_revision": "be6df8f20c1b86e011d9ca160414a17e7e1f3b6f",
+  "scope": "Reviewed aggregate source snapshot with candidate versions and release preparation documentation. Successful builds, upload, App Review submission and public release remain separate states.",
+  "original_preservation": "Original committed files remain in the private source repository. Historical evidence indexes retain original expected hashes. Public derivatives below are explicitly different bytes; omitted session documents are not public evidence payloads.",
+  "omitted": [
+    {
+      "path": "docs/research/TRANSLATION_CONTINUATION_PROMPT.md",
+      "bytes": 6645,
+      "sha256": "f657dd09bddf45e0d43e7920efb4f23b5cf1b8dec2eed604919bebab2aef7a7b",
+      "reason": "internal session instructions/ownership or their document-generation template"
+    },
+    {
+      "path": "docs/research/TRANSLATION_CONTINUATION_PROMPT.ru.md",
+      "bytes": 9766,
+      "sha256": "ce560c860d131bb7e481e8404558b19db2f6f80dd947bcc5784111f64ac96ba2",
+      "reason": "internal session instructions/ownership or their document-generation template"
+    },
+    {
+      "path": "docs/research/TRANSLATION_RESUME_PLAN.md",
+      "bytes": 11133,
+      "sha256": "1d4f5354970b79330955e659e69de44dea61a00231b2b25ad4c140cebeddd58f",
+      "reason": "internal session instructions/ownership or their document-generation template"
+    },
+    {
+      "path": "docs/research/TRANSLATION_RESUME_PLAN.ru.md",
+      "bytes": 16313,
+      "sha256": "3199a760b552e3efa3607d3d7d59232fcb342e406e0f199879b1ceee7a077891",
+      "reason": "internal session instructions/ownership or their document-generation template"
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/checkpoint/update_live_docs.py",
+      "bytes": 9875,
+      "sha256": "e64794485c408643c7b623b6697fb6920621795805d766d3d776af7c6b0317a5",
+      "reason": "internal session instructions/ownership or their document-generation template"
+    }
+  ],
+  "derivatives": [
+    {
+      "path": "docs/README.md",
+      "reason": "Remove navigation to local-only session documents",
+      "original": {
+        "bytes": 5722,
+        "sha256": "eb50391eb837c2f9b18e5a6b328a1651aa77513b189ec1fab1f8407bb395c51f"
+      },
+      "public": {
+        "bytes": 5416,
+        "sha256": "c955daac278eb8aee38b4468253f86684877d4e0b116e0a1b39eeff78e19e492"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/README.md",
+      "reason": "Remove navigation only; preserve historical results",
+      "original": {
+        "bytes": 15073,
+        "sha256": "00a138eca8b51186fa493f891f847f14f51c6508946b9199d483643dd5b96e72"
+      },
+      "public": {
+        "bytes": 14942,
+        "sha256": "f0fd1b44f1ecdc8121f464e8d52cbe3cc2e03b13e9b2c640965637ae9c96abed"
+      }
+    },
+    {
+      "path": "docs/research/TRANSLATION_CHECKPOINT.md",
+      "reason": "Retain technical decisions; remove session orchestration and ownership instructions",
+      "original": {
+        "bytes": 8027,
+        "sha256": "b1cac2a8f97a57fb1a41a1ee2edec7d05d90f28f1f6f2ad8feab2f3ea54d4861"
+      },
+      "public": {
+        "bytes": 2495,
+        "sha256": "629b307bda707de12c73d5432d37b4064606dc7fa26423462b66d22b03c7ed9a"
+      }
+    },
+    {
+      "path": "docs/README.ru.md",
+      "reason": "Remove navigation to local-only session documents",
+      "original": {
+        "bytes": 8520,
+        "sha256": "6e546803a1dfeb7885977880c3d1846d7e4802358a12b891b99469dedc683cd7"
+      },
+      "public": {
+        "bytes": 8019,
+        "sha256": "dced8a750edfafbd4fc2a2a423c5a68a329c9e3c4e45755df19854de8d8b3bf7"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/README.ru.md",
+      "reason": "Remove navigation only; preserve historical results",
+      "original": {
+        "bytes": 23653,
+        "sha256": "ed1f6d20a91a699aa96c02396d6a6a317970c74aa2846fdd0e0a41a893f1c7b7"
+      },
+      "public": {
+        "bytes": 23463,
+        "sha256": "1b33e7a80cc1a1ca222e13ac82e4b0def1ca52f68b67d5dbd593cc68e0e46e73"
+      }
+    },
+    {
+      "path": "docs/research/TRANSLATION_CHECKPOINT.ru.md",
+      "reason": "Retain technical decisions; remove session orchestration and ownership instructions",
+      "original": {
+        "bytes": 12201,
+        "sha256": "f7ec7f10b61bbfa7a72924e90790f4832f6e972b2f60031d05c84b2e538a07c4"
+      },
+      "public": {
+        "bytes": 3622,
+        "sha256": "ca8b999faa33285e588e79ce25ef50033f1a031528f1a15a390299714fc646ea"
+      }
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "reason": "Use the current home directory in opt-in test helper",
+      "original": {
+        "bytes": 54958,
+        "sha256": "964197b44f554468497e5c54c9c349a5028e6d7775b52bbe8fd911868df09b57"
+      },
+      "public": {
+        "bytes": 54998,
+        "sha256": "7deff48b97c66e32a262994c817c49250e1313a6618d9493acedb4cdf467732c"
+      }
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e06_app_confirmation.py",
+      "reason": "Use Path.home in opt-in research helper",
+      "original": {
+        "bytes": 21826,
+        "sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa"
+      },
+      "public": {
+        "bytes": 21822,
+        "sha256": "cc6718dd92006990ebddb57e5f6b9afc88143442a9927fa50e4069803ec9fed4"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e03-hymt3-2026-12-01/provenance/frozen-llama-inputs.json",
+      "reason": "Explicit public provenance derivative: origin prefix only",
+      "original": {
+        "bytes": 15099,
+        "sha256": "0cee9082232871a4b2342c26594e07ca21f1ff4c33c22465fc0f3d2ed2abca33"
+      },
+      "public": {
+        "bytes": 13656,
+        "sha256": "fb8033c67b421ee4752495538716396a6ae63e68442462c26933a4bda060e897"
+      }
+    },
+    {
+      "path": "apps/ios/Info.plist",
+      "reason": "Candidate version only: iOS 1.2.1 (76); unchanged bundle identity and other plist values",
+      "original": {
+        "bytes": 2439,
+        "sha256": "3df9dd0b3908f2398dafe01fe723423494ebe86bdd72a81ba287c17ac9c34c10"
+      },
+      "public": {
+        "bytes": 2439,
+        "sha256": "1c66d6902cddc3ce4dd71985f8c725fb9a30ac8a8add512402daccb2f66209cf"
+      }
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "reason": "Candidate release status with explicitly incomplete E11 gates; English",
+      "original": {
+        "bytes": 97722,
+        "sha256": "dda03c63d81c99bc18a10a5f59384fc86a572483494441d682847017499a0b31"
+      },
+      "public": {
+        "bytes": 99079,
+        "sha256": "1f66cc66788c522356a8c9715301ac05ecd8db5da99d1ab2742e05b59e195e6f"
+      }
+    },
+    {
+      "path": "docs/CURRENT_STATE.ru.md",
+      "reason": "Candidate release status with explicitly incomplete E11 gates; Russian",
+      "original": {
+        "bytes": 155949,
+        "sha256": "69df21825b6eb57042934627ff035cea91e693748ebaa97f5c8d2c94a0ae7f99"
+      },
+      "public": {
+        "bytes": 158195,
+        "sha256": "f11d16df9bb4e4efd7a040d9e1e6b313986e32a4125de0d9404ec17fdbcefa8c"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e04b-mps-2026-12-01/provenance/SHIPPING_MPS_PREPARED.ru.md",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 8998,
+        "sha256": "1a8a6b64daab7531e4d0b7bca344c4e753c65a83ab709f706dc2dce61a8160d0"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 8998,
+        "sha256": "1a8a6b64daab7531e4d0b7bca344c4e753c65a83ab709f706dc2dce61a8160d0"
+      },
+      "public": {
+        "bytes": 9005,
+        "sha256": "5baaa5b0d57cd03ab79fe629213768348df6ea8046a92530a6e49197a5692113"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          3
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-closure-prep-r1/pack_evidence.py.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 9595,
+        "sha256": "4ba4f4491127dbd75cccea04a1cc7ceb86762ee90df7bd5e8f31d2c9c52d9b43"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 9595,
+        "sha256": "4ba4f4491127dbd75cccea04a1cc7ceb86762ee90df7bd5e8f31d2c9c52d9b43"
+      },
+      "public": {
+        "bytes": 9602,
+        "sha256": "3c86105672ef41b76066dc8006617aede4c5be5f1d088d7b51c7670008319dc8"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          112
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-closure-prep-r1/pack_evidence_r2.py.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 11880,
+        "sha256": "08486f6b8c5b8b3a384aa5fbfe60fe4bde869dbe8026c093fdacd13d5ba7fec9"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 11880,
+        "sha256": "08486f6b8c5b8b3a384aa5fbfe60fe4bde869dbe8026c093fdacd13d5ba7fec9"
+      },
+      "public": {
+        "bytes": 11887,
+        "sha256": "340118925ed48982ade29a420d572d42453dc6e5827de0fa57bef238b6eaa2cd"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          132
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-final100-independent-review-prep-r1/PREPARATION.md.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 7323,
+        "sha256": "cf164c764256134a18aed3f0fd2187e282623fac342f13553e7364023bc25487"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 7323,
+        "sha256": "cf164c764256134a18aed3f0fd2187e282623fac342f13553e7364023bc25487"
+      },
+      "public": {
+        "bytes": 7330,
+        "sha256": "e3909925d5dad1226d7acd36631355891d97f2ee8bb4ad08a7192997dc2b4250"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          63
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-final100-independent-review-r1/freeze.json",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 5163,
+        "sha256": "7ecf38ee3eaa0e1a5258f45fa5af109720e0aae02dc743b2cad6a93ad19ecea5"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 5163,
+        "sha256": "7ecf38ee3eaa0e1a5258f45fa5af109720e0aae02dc743b2cad6a93ad19ecea5"
+      },
+      "public": {
+        "bytes": 5170,
+        "sha256": "f71466646a60ef23b6a4da91f60fbf73859196e720d01600aa97ec1024e07d10"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          8
+        ],
+        "replacement_count": 1,
+        "json_pointers": [
+          "/hostname"
+        ]
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-final100-independent-review-r1/review.json",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 594693,
+        "sha256": "29daf09566bff1dd31076f16d62aa22ae219c02177b390caf3d23ffaf6ac5c22"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 594693,
+        "sha256": "29daf09566bff1dd31076f16d62aa22ae219c02177b390caf3d23ffaf6ac5c22"
+      },
+      "public": {
+        "bytes": 594700,
+        "sha256": "edaabf04c507977e07815a1abb63ab30203fcc61e82620801c62d9ac7bd33ed7"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          8
+        ],
+        "replacement_count": 1,
+        "json_pointers": [
+          "/host_verified/hostname"
+        ]
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-working80-independent-review-r1/freeze.json",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 4359,
+        "sha256": "49ae6eb953fff10deddd9f9c8a7fc365f4b2d8ac25134387a4ad5ad57f7f4b25"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 4359,
+        "sha256": "49ae6eb953fff10deddd9f9c8a7fc365f4b2d8ac25134387a4ad5ad57f7f4b25"
+      },
+      "public": {
+        "bytes": 4366,
+        "sha256": "059775058108d396c61041f9b1c6dba7a57cc8861592914136bd6b2579720445"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          7
+        ],
+        "replacement_count": 1,
+        "json_pointers": [
+          "/hostname"
+        ]
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-working80-independent-review-r1/review.json",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 273767,
+        "sha256": "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 273767,
+        "sha256": "077c73bdab5a8d5462bc08119f1c9454a28a55e6a19018b7f17af4e658eddd32"
+      },
+      "public": {
+        "bytes": 273774,
+        "sha256": "75d790a9928a794188520a6413a4e807769d0589fdecf86c138a353a48a41dd5"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          8
+        ],
+        "replacement_count": 1,
+        "json_pointers": [
+          "/host_verified/hostname"
+        ]
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-omni-model-revalidation-r3/validate_saved.py.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 16641,
+        "sha256": "dfd3367cece5380c19c0602a854d1c8dfc9580d79940be37372a18c75e9c5f57"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 16641,
+        "sha256": "dfd3367cece5380c19c0602a854d1c8dfc9580d79940be37372a18c75e9c5f57"
+      },
+      "public": {
+        "bytes": 16648,
+        "sha256": "180e825ff238690b16a501ebb2732234d3dbd7f4cb166f0ec07c4f4f2c2a054b"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          207
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/e10-omni-model-runner-r1/run_model.py",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 37741,
+        "sha256": "6bc0e22a915d64b0dc8ea5ebe3bd2a4c9ae929863696714976fb5d48427d5d4c"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 37741,
+        "sha256": "6bc0e22a915d64b0dc8ea5ebe3bd2a4c9ae929863696714976fb5d48427d5d4c"
+      },
+      "public": {
+        "bytes": 37755,
+        "sha256": "776da1ee1214473dc85812a71404b5a5319dae1d7ba8f7f5f5169d70ee37de6b"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          516
+        ],
+        "replacement_count": 2
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/e10-omni-model-runner-r2/run_model.py",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 37741,
+        "sha256": "6aea88008671541f4e3a167c1953195459566e3598c904f663e8c330fd222864"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 37741,
+        "sha256": "6aea88008671541f4e3a167c1953195459566e3598c904f663e8c330fd222864"
+      },
+      "public": {
+        "bytes": 37755,
+        "sha256": "0aaf8a85fd0ee9ab721d96f8517e606485816351eb60da8b155c546d9189bbf7"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          516
+        ],
+        "replacement_count": 2
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/e10-omni-ops-review-r1/README.ru.md.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 12379,
+        "sha256": "8d72ceb60b22b81f7a7d17f7be1398a9165905ca688b2a3e055e62092279c0c1"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 12379,
+        "sha256": "8d72ceb60b22b81f7a7d17f7be1398a9165905ca688b2a3e055e62092279c0c1"
+      },
+      "public": {
+        "bytes": 12386,
+        "sha256": "ac179499782d31bea10675c2721df3a678336eec6b96f0224186604327f6cd87"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          3
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/e10-omni-ops-runner-r1/README.ru.md.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 6397,
+        "sha256": "cdec84d13e7367cc0efdfeec20ef2803d61cd6b50b558837746d7bf073924fad"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 6397,
+        "sha256": "cdec84d13e7367cc0efdfeec20ef2803d61cd6b50b558837746d7bf073924fad"
+      },
+      "public": {
+        "bytes": 6404,
+        "sha256": "f0c4d6127d0c7b35a68b9ed9f29c3b92286e86e678c1c23a58add147a4d569e1"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          32
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/e10-omni-ops-runner-r1/run_ops.py",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 19540,
+        "sha256": "e5a29afc2a4eb27f11c481e5fd30f4f23b9f6722046c7165964b2c50fb387a06"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 19540,
+        "sha256": "e5a29afc2a4eb27f11c481e5fd30f4f23b9f6722046c7165964b2c50fb387a06"
+      },
+      "public": {
+        "bytes": 19554,
+        "sha256": "5928f6e29a4ba43f5e47af83c6a0b53ecd707b728a3e9327395dcf2dc3e7421f"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          267
+        ],
+        "replacement_count": 2
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence/omni-preparation/README.ru.md.txt",
+      "reason": "Privacy derivative: verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+      "original": {
+        "bytes": 27084,
+        "sha256": "1ee25e842f7fc57830bbb2f078b7cd335c73ad7310d813216580515f310e8602"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 27084,
+        "sha256": "1ee25e842f7fc57830bbb2f078b7cd335c73ad7310d813216580515f310e8602"
+      },
+      "public": {
+        "bytes": 27091,
+        "sha256": "e3e4efd00e3097a6fcad1220217bc5ec79407842a694228936aecc817a260a61"
+      },
+      "redaction": {
+        "kind": "verified local hostname replaced by <HOSTNAME>; guard comparison retained",
+        "original_line_numbers": [
+          3
+        ],
+        "replacement_count": 1
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e05-batch-2026-12-01/evidence/e05-app-build-r1/build.log",
+      "reason": "Privacy derivative: verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+      "original": {
+        "bytes": 1123246,
+        "sha256": "617c6f51e08f04bde8bdd6413fe420baf2550992f3539f8670d6958c59ba7b48"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 1123246,
+        "sha256": "617c6f51e08f04bde8bdd6413fe420baf2550992f3539f8670d6958c59ba7b48"
+      },
+      "public": {
+        "bytes": 1123102,
+        "sha256": "e59a2232d7447a93d4752d92abb3cbe2ba7e6e0c8a660619b3babc466e217b7f"
+      },
+      "redaction": {
+        "kind": "verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+        "original_line_numbers": [
+          3572,
+          3573,
+          4166,
+          4167
+        ],
+        "replacement_count": 4
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-build-r1/build.log",
+      "reason": "Privacy derivative: verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+      "original": {
+        "bytes": 1141047,
+        "sha256": "6f0d5e2a10f1b9d3a84790a3aa45aaff9f461f060118f1d75550d951f56e9479"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 1141047,
+        "sha256": "6f0d5e2a10f1b9d3a84790a3aa45aaff9f461f060118f1d75550d951f56e9479"
+      },
+      "public": {
+        "bytes": 1140903,
+        "sha256": "cb7e0952254fff1b78a53cf207092a1e28c4de124591be5609954bdb3f1d1916"
+      },
+      "redaction": {
+        "kind": "verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+        "original_line_numbers": [
+          3572,
+          3573,
+          4166,
+          4167
+        ],
+        "replacement_count": 4
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e09-decoding-2026-12-01/evidence/e09-app-tests-r1/host-evidence/root-build-r1/build.log",
+      "reason": "Privacy derivative: verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+      "original": {
+        "bytes": 1140144,
+        "sha256": "eed67f08984681284012f49ca92d71d0509826cc1af0845045164207821fa8a7"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 1140144,
+        "sha256": "eed67f08984681284012f49ca92d71d0509826cc1af0845045164207821fa8a7"
+      },
+      "public": {
+        "bytes": 1140000,
+        "sha256": "90d67a2b8e79be98bad14f9c66f40e97d13eec4d3ebc92991aac74fb16e57b38"
+      },
+      "redaction": {
+        "kind": "verified per-user machine cache prefix replaced by <HOST_CACHE>; generic /tmp product paths retained",
+        "original_line_numbers": [
+          3572,
+          3573,
+          4166,
+          4167
+        ],
+        "replacement_count": 4
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e09-decoding-2026-12-01/evidence/e09-app-tests-r1/host-evidence/observer/observe.config.json",
+      "reason": "Privacy derivative: four decoded home-based observer paths redacted; all other parsed values retained",
+      "original": {
+        "bytes": 892,
+        "sha256": "5f6047f0e821fa990369daa95b3861fceb6e3d5e7741de3d75c467038d5d6f53"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 892,
+        "sha256": "5f6047f0e821fa990369daa95b3861fceb6e3d5e7741de3d75c467038d5d6f53"
+      },
+      "public": {
+        "bytes": 723,
+        "sha256": "955c563df150fe1287798b560cdce290e8797aebf52667ee0255888cba3e33f8"
+      },
+      "redaction": {
+        "kind": "four decoded home-based observer paths redacted; all other parsed values retained",
+        "original_line_numbers": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "replacement_count": 4,
+        "json_pointers": [
+          "/host_root",
+          "/model_root",
+          "/trace_path",
+          "/worker_path"
+        ]
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-01.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 550338,
+        "sha256": "31fc29554acc291881ff11765baec5bda9c1050ee3503b0c22b0fdd951a07412"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 550338,
+        "sha256": "31fc29554acc291881ff11765baec5bda9c1050ee3503b0c22b0fdd951a07412"
+      },
+      "public": {
+        "bytes": 550332,
+        "sha256": "45ff8977371c637ace6921912bafcca78fdcd0c22593f9a4900dc96ff465309f"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-02.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 531497,
+        "sha256": "e0f30c5f22ca563d1d0b997deed924084931de18d017966e8b2d8bf80cb4205f"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 531497,
+        "sha256": "e0f30c5f22ca563d1d0b997deed924084931de18d017966e8b2d8bf80cb4205f"
+      },
+      "public": {
+        "bytes": 531491,
+        "sha256": "5b3ce4f7bcee326c7a4faa43a1385738c72c3fd40382211b6f7b09aab382855f"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-03.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 531855,
+        "sha256": "477b12e702f6bd54152e562ff63662695293bd60158a3a75fc8fb25e84751665"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 531855,
+        "sha256": "477b12e702f6bd54152e562ff63662695293bd60158a3a75fc8fb25e84751665"
+      },
+      "public": {
+        "bytes": 531849,
+        "sha256": "84996a5e12bc020aac75ec38381e6126bd5d074668523c884e332cebc90800c1"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-04.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 551416,
+        "sha256": "41c0af340b01ac919025776adef92cd46a746de7a8dd7d4377bf3e47f5000eb7"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 551416,
+        "sha256": "41c0af340b01ac919025776adef92cd46a746de7a8dd7d4377bf3e47f5000eb7"
+      },
+      "public": {
+        "bytes": 551410,
+        "sha256": "09fc991921fa3dcbd8057a3367c23338ac6042fa74f829d70dfbcbc6228a377c"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-05.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 550585,
+        "sha256": "e70eafd31301c5be69e09dd093e2d4745a091c1653527bacc30a9220ab64a519"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 550585,
+        "sha256": "e70eafd31301c5be69e09dd093e2d4745a091c1653527bacc30a9220ab64a519"
+      },
+      "public": {
+        "bytes": 550579,
+        "sha256": "47fce2f6c56e825cdd0c299939b590fee1e5ec04edeaa7f81fd7c1c1c4954564"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-06.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 530760,
+        "sha256": "125fc780315dde51fa676565148f79d7ed8a0d29b82a3979af8d36c52177efdd"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 530760,
+        "sha256": "125fc780315dde51fa676565148f79d7ed8a0d29b82a3979af8d36c52177efdd"
+      },
+      "public": {
+        "bytes": 530754,
+        "sha256": "8fedde0cd081df341851fea95863f34ada6d12079baef4670202c20d64ee0bda"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/block-07.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 549989,
+        "sha256": "60182186fc5cb458834d878e20aa46a434e4925e156817802993a7354d784818"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 549989,
+        "sha256": "60182186fc5cb458834d878e20aa46a434e4925e156817802993a7354d784818"
+      },
+      "public": {
+        "bytes": 549983,
+        "sha256": "c226ee50099fe88aff633a5dd486e3e12a1a4c69609f244bee2c594597deeaf6"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1749,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e06-residency-2026-12-01/evidence/e06-app-host/series-r2/functional.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 543446,
+        "sha256": "b17a57faf9bf22daa4876376fce9d3abebba2d1fb1327728d62dd521a42b52e1"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 543446,
+        "sha256": "b17a57faf9bf22daa4876376fce9d3abebba2d1fb1327728d62dd521a42b52e1"
+      },
+      "public": {
+        "bytes": 541790,
+        "sha256": "60b5729f3b2c0b634a31dc094f5b8ccc9c6e8964decc4c96df2d1c396ef43143"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1750,
+            "occurrences": 5
+          },
+          {
+            "line": 1753,
+            "occurrences": 10
+          },
+          {
+            "line": 1754,
+            "occurrences": 13
+          },
+          {
+            "line": 1755,
+            "occurrences": 20
+          },
+          {
+            "line": 1756,
+            "occurrences": 27
+          },
+          {
+            "line": 1759,
+            "occurrences": 190
+          },
+          {
+            "line": 1763,
+            "occurrences": 11
+          }
+        ],
+        "replacement_count": 276,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    },
+    {
+      "path": "docs/benchmarks/translation-e09-decoding-2026-12-01/evidence/e09-app-tests-r1/tests.log",
+      "reason": "Privacy derivative: encoded owner home prefix replaced by <HOME> in embedded JSON/log paths; remaining bytes retained",
+      "original": {
+        "bytes": 428049,
+        "sha256": "9776962e400c4dd1062791a7efa29972a3b8235a1e117c2f273246a3fd27900c"
+      },
+      "previous_public": {
+        "revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+        "bytes": 428049,
+        "sha256": "9776962e400c4dd1062791a7efa29972a3b8235a1e117c2f273246a3fd27900c"
+      },
+      "public": {
+        "bytes": 428043,
+        "sha256": "8cf1127d962702aac90a6021c8764d5555a3899a55e14e3f2c6a16a78c7d3f8a"
+      },
+      "redaction": {
+        "kind": "encoded owner home paths",
+        "original_lines": [
+          {
+            "line": 1777,
+            "occurrences": 1
+          }
+        ],
+        "replacement_count": 1,
+        "decoder": "bounded repeated JSON slash/backslash/unicode/hex and percent decoding with original-span mapping"
+      }
+    }
+  ],
+  "provenance_origin_pointers": [
+    "/records/0/origin",
+    "/records/1/origin",
+    "/records/2/origin",
+    "/records/3/origin",
+    "/records/4/origin",
+    "/records/5/origin",
+    "/records/6/origin",
+    "/records/7/origin",
+    "/records/8/origin",
+    "/records/9/origin",
+    "/records/10/origin",
+    "/records/11/origin",
+    "/records/12/origin",
+    "/records/13/origin",
+    "/records/14/origin",
+    "/records/15/origin",
+    "/records/16/origin",
+    "/records/17/origin",
+    "/records/18/origin",
+    "/records/19/origin",
+    "/records/20/origin",
+    "/records/21/origin",
+    "/records/22/origin",
+    "/records/23/origin",
+    "/records/24/origin",
+    "/records/25/origin",
+    "/records/26/origin",
+    "/records/27/origin",
+    "/records/28/origin",
+    "/records/29/origin",
+    "/records/30/origin",
+    "/records/31/origin",
+    "/records/32/origin",
+    "/records/33/origin",
+    "/records/34/origin",
+    "/records/35/origin",
+    "/records/36/origin"
+  ],
+  "historical_references_retained": [
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-final-decisions-r1/original-criteria.json",
+      "line": 10,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-app-feasibility-r1/ERRATUM-quality-gate.ru.md.txt",
+      "line": 7,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-app-feasibility-r1/erratum-freeze.json",
+      "line": 22,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-final100-decision-review-r1/decision-review.json",
+      "line": 18,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/e10-hy30-final100-decision-review-r1/source-verification.json",
+      "line": 67,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-e10-conditional-2026-12-02/evidence/resume-2026-12-02-r1/freeze_e10_decision.py.txt",
+      "line": 38,
+      "targets": [
+        "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence-index.json",
+      "line": 7815,
+      "targets": [
+        "docs/benchmarks/translation-research-pause-2026-12-02/checkpoint/update_live_docs.py"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    },
+    {
+      "path": "docs/benchmarks/translation-research-pause-2026-12-02/evidence-index.json",
+      "line": 7816,
+      "targets": [
+        "docs/benchmarks/translation-research-pause-2026-12-02/checkpoint/update_live_docs.py"
+      ],
+      "action": "preserve_historical_reference_and_document_omission"
+    }
+  ],
+  "added_public_files": [
+    {
+      "path": "docs/publication/apple-optimization-update-2026-12-02.md",
+      "reason": "Dated candidate release scope, observed status and explicit remaining gates",
+      "original": null,
+      "public": {
+        "bytes": 6085,
+        "sha256": "e838eb0a7f0ad76c17c3d90eb10c1eac175874860f53b7f2c70596b502bcef8f"
+      }
+    },
+    {
+      "path": "docs/publication/apple-optimization-update-2026-12-02.release-notes.json",
+      "reason": "Eight locale texts saved in the two Prepare for Submission drafts",
+      "original": null,
+      "public": {
+        "bytes": 2290,
+        "sha256": "d2b38e059f8869af5bd28b8f96bc01f1fbacfa878f5117674f46efd53723226e"
+      }
+    }
+  ],
+  "candidate_versions": {
+    "ios": {
+      "version": "1.2.1",
+      "build": "76"
+    },
+    "mac_app_store": {
+      "version": "1.2.0",
+      "build": "80",
+      "version_source": "separate generated Store Info.plist overlay"
+    },
+    "direct_mac_unchanged": {
+      "version": "0.7.0",
+      "build": "69"
+    }
+  },
+  "additional_machine_metadata_redaction": {
+    "reviewed_public_revision": "ad4330a4ae4f36db8105d0bb295e770e4b5167fc",
+    "scope": "Twenty-eight explicit public derivatives: 18 hostname occurrences in 15 files, 12 per-user cache prefixes in three build logs, and 288 escaped home paths in one observer config plus nine logs.",
+    "original_preservation": "Original frozen source blobs remain unchanged in the private source repository. Historical evidence indexes and their hashes are not rewritten; the public derivative hashes are listed separately.",
+    "source_snapshot_guards": "Only the private hostname literal and corresponding diagnostic string are replaced by <HOSTNAME>. Frozen reproduction guards remain comparisons; no host restriction is removed or bypassed. These redacted source snapshots require explicit local configuration before reproduction.",
+    "generic_examples_retained": "Generic /tmp product staging paths and public upstream examples are not machine-identity findings and remain unchanged.",
+    "escape_coverage": "Byte scans plus bounded repeated JSON slash/backslash, Unicode/hex and URL-percent decoding, including nested encodings; structured JSON values and embedded log text are checked separately."
+  }
+}

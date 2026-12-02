@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "created_unix": 1796198844.932908,
+  "status": "SOURCE_MAPPING_ONLY_NO_ADOPTION",
+  "source_pins": [
+    {
+      "path": "shared/native/OpusGPU/opus_gpu.py",
+      "bytes": 9480,
+      "sha256": "aa7b10c4fd98542e55c2e83f8bba6520f4711613364cbbfdbd55df61120b23d1"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_torch_batch.py",
+      "bytes": 4685,
+      "sha256": "208efc6174136810936f37e80c04813fa7804ebd108e82b9d6fc94fe3c5af4e5"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "apps/macos/OpusGPUTranslationBackend.swift",
+      "bytes": 16171,
+      "sha256": "710bac30c3b3bd6a67cc51498b4dc1cbf7f763635b2b519e1fb1a61b623568cc"
+    },
+    {
+      "path": "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+      "bytes": 34166,
+      "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/e11_fullchain_common.swift",
+      "bytes": 35476,
+      "sha256": "5000caef652ee829f420d70ace5a4e72c9d5d05c84e4bfa24fec4c7bd34fc49c"
+    }
+  ],
+  "ast_generate_facts": {
+    "shared/native/OpusGPU/opus_gpu.py:Engine.count": {
+      "lines": [
+        79,
+        81
+      ],
+      "generate_calls": []
+    },
+    "shared/native/OpusGPU/opus_gpu.py:Engine.run": {
+      "lines": [
+        83,
+        102
+      ],
+      "generate_calls": [
+        "model.generate(**inputs.to('mps'), num_beams=5, max_new_tokens=512, do_sample=False, stopping_criteria=self.stopping)"
+      ]
+    },
+    "shared/native/OpusGPU/opus_gpu.py:Engine.run_batch": {
+      "lines": [
+        104,
+        159
+      ],
+      "generate_calls": [
+        "model.generate(**inputs.to('mps'), num_beams=5, max_new_tokens=512, do_sample=False, stopping_criteria=self.stopping)"
+      ]
+    },
+    "scripts/research/mac-index-runtime/ct2_torch_batch.py:TorchBatch.batch": {
+      "lines": [
+        31,
+        61
+      ],
+      "generate_calls": [
+        "model.generate(**inputs.to('mps'), num_beams=beam, max_new_tokens=512, do_sample=False, stopping_criteria=engine.stopping)"
+      ]
+    }
+  },
+  "note": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-review/scalar-production-bridge-plan.ru.md",
+    "bytes": 9980,
+    "sha256": "fdbe00c9154221efb40afdb8420d3d50384410d1542de1f495ecea7152d6df78"
+  },
+  "actual_execution": "NONE; no project modules imported; no Torch/MLX/native/build/fixture/model reads",
+  "conclusion": "Same successful singleton generation profile is supported by source. Full API/error/timing equivalence is not proven. Scalar production confirmation remains conditional after quality and confirmation100; ready batch8 beam3 has no admission."
+}

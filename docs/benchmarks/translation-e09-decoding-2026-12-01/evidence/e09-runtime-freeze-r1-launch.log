@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "started": 1796192348.49776,
+  "finished": 1796192352.1720479,
+  "receipt": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-runtime-freeze-r1/runtime-input-receipt.json",
+    "bytes": 6350480,
+    "sha256": "03621ed8e32b67be5edc578ef962d37664f06401cf2515f89c6967042e4b2b85"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "FROZEN_BEFORE_CONFIRMATION_UNMASK",
+  "created_utc": "2026-12-02T08:41:31.633626+00:00",
+  "host_id": "m1-max",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-independent/root-independent-review.json",
+      "bytes": 609675,
+      "sha256": "466550a0ac232d043110f733af6c2e847c7fd978cfbe29ee6da9e4831e5a821d"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-independent/assessment-notes.json",
+      "bytes": 18514,
+      "sha256": "7166d37a29065f02e0d4efea8d1dcc53ae313edf2ce723f180ace42f6f7917b7"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-independent/assemble-review.py",
+      "bytes": 11844,
+      "sha256": "df09dbe61a6ffbb26a1c181beec5f13bc768e8255fd87de778343760f716248f"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-independent/README.md",
+      "bytes": 2910,
+      "sha256": "9378aac95132698d8a525a074161bf13da9db3e5b821bba5f0cd16cc33832db6"
+    }
+  ],
+  "input_packet": {
+    "path": ".build/translation-continuation-2026-12-01/e09-blind-confirmation-r1/bundle-1.json",
+    "bytes": 89625,
+    "sha256": "e2fc1c7f2f7e9bc88c80888f8e544e0b5edc5e35c517192b3aaad5d26537347e"
+  },
+  "prior_frozen_review": {
+    "path": ".build/translation-continuation-2026-12-01/e09-working-blind-review-independent/root-independent-review.json",
+    "bytes": 381828,
+    "sha256": "9b28ebd7457a83fbe4a4dcfcc85b519a87edc429ea4233fd2c488f49add96fe2"
+  },
+  "current_mapping_read": false,
+  "current_labelled_or_timing_outputs_read": false,
+  "other_current_reviewer_read": false,
+  "full_source_output_hash_validation": "PASS",
+  "reviewed_pairs": 100,
+  "reviewed_sides": 200,
+  "exact_prior_sides_reused": 160,
+  "new_sides_fully_read": 40,
+  "raw_inputs_unmodified": true,
+  "freeze_policy": "Read-only own artifacts. Post-unmask adjudication uses a new file."
+}

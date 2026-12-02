@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "scope": "All paired measured outputs, complete source texts, both sides blinded independently by case. No profile labels, timings, file paths or output counts exposed to reviewers.",
+  "phase_state_sha256": "4dec968c09c7cd49eb1f344fa8e541192bfe41e22249170ba204dbd00635b143",
+  "corpus_sha256": "a0e272da3752b5005bf1f8e3d00b7e96e08d22a8ced0ddd157289e246f463dc7",
+  "packets": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-blind-working-r1/bundle-1.json",
+      "sha256": "bb25651c341bfc544aab45b2e5035370b828fc7980aec537dcce7b56efd7a359",
+      "cases": 80
+    }
+  ]
+}

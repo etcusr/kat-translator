@@ -1,0 +1,36 @@
+{
+  "python": "3.11.17 (main, Oct  9 2026, 15:10:32) [Clang 22.1.3 ]",
+  "sys_path": [
+    "",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python311.zip",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.11/lib-dynload"
+  ],
+  "runtime": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython",
+  "kernels": {
+    "qwen35_prefill": {
+      "module": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/fast.py",
+      "native": false,
+      "error": "dlopen(<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so, 0x0002): Symbol not found: __ZN3mlx4core5arrayD1Ev\n  Referenced from: <E6D79DF1-FAD9-3620-BDCD-AD7E52DAE31B> <REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/qwen35_prefill/_ext.cpython-311-darwin.so\n  Expected in:     <681321B4-863E-33FB-8F12-9BFA0615EA28> <REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libmlx.dylib"
+    },
+    "decode_fast": {
+      "module": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/fast.py",
+      "native": false,
+      "error": "dlopen(<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so, 0x0002): Symbol not found: __ZN3mlx4core5arrayD1Ev\n  Referenced from: <A062E4C6-A2D8-3E37-8262-5B69E17A19F0> <REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/omlx/custom_kernels/decode_fast/_ext.cpython-311-darwin.so\n  Expected in:     <681321B4-863E-33FB-8F12-9BFA0615EA28> <REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libmlx.dylib"
+    }
+  },
+  "mlx_version": "0.32.5",
+  "core_file": "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/core.cpython-311-darwin.so",
+  "mlx_distribution": "0.32.5",
+  "metal_distribution": "0.32.5",
+  "loaded_images": [
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/core.cpython-311-darwin.so",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libmlx.dylib",
+    "<REPO>/.build/translation-experiments-2026-12-01/candidate/IndexPython/mlx/lib/libjaccl.dylib"
+  ],
+  "status": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 32, in <module>\nAssertionError\n"
+}

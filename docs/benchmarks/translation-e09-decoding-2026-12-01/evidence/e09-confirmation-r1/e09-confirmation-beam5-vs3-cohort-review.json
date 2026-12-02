@@ -1,0 +1,958 @@
+{
+  "strict_status": "verified_completed_series",
+  "unique_quality_cases": 100,
+  "cohorts": {
+    "known": {
+      "ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles"
+      ],
+      "unique_cases": 29,
+      "changed_unique_cases": 6
+    },
+    "fresh-screen": {
+      "ids": [
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "unique_cases": 8,
+      "changed_unique_cases": 2
+    },
+    "new-working": {
+      "ids": [
+        "q100-new-working-ru-01",
+        "q100-new-working-ru-02",
+        "q100-new-working-ru-03",
+        "q100-new-working-ru-04",
+        "q100-new-working-ru-05",
+        "q100-new-working-ru-06",
+        "q100-new-working-ru-07",
+        "q100-new-working-ru-08",
+        "q100-new-working-ru-09",
+        "q100-new-working-ru-10",
+        "q100-new-working-ru-11",
+        "q100-new-working-ru-12",
+        "q100-new-working-ru-13",
+        "q100-new-working-ru-14",
+        "q100-new-working-ru-15",
+        "q100-new-working-ru-16",
+        "q100-new-working-ru-17",
+        "q100-new-working-ru-18",
+        "q100-new-working-ru-19",
+        "q100-new-working-ru-20",
+        "q100-new-working-en-01",
+        "q100-new-working-en-02",
+        "q100-new-working-en-03",
+        "q100-new-working-en-04",
+        "q100-new-working-en-05",
+        "q100-new-working-en-06",
+        "q100-new-working-en-07",
+        "q100-new-working-en-08",
+        "q100-new-working-en-09",
+        "q100-new-working-en-10",
+        "q100-new-working-en-11",
+        "q100-new-working-en-12",
+        "q100-new-working-en-13",
+        "q100-new-working-en-14",
+        "q100-new-working-en-15",
+        "q100-new-working-en-16",
+        "q100-new-working-en-17",
+        "q100-new-working-en-18",
+        "q100-new-working-en-19",
+        "q100-new-working-en-20",
+        "q100-new-working-en-21",
+        "q100-new-working-en-22",
+        "q100-new-working-en-23"
+      ],
+      "unique_cases": 43,
+      "changed_unique_cases": 8
+    },
+    "heldout": {
+      "ids": [
+        "q100-heldout-ru-01",
+        "q100-heldout-ru-02",
+        "q100-heldout-ru-03",
+        "q100-heldout-ru-04",
+        "q100-heldout-ru-05",
+        "q100-heldout-ru-06",
+        "q100-heldout-ru-07",
+        "q100-heldout-ru-08",
+        "q100-heldout-ru-09",
+        "q100-heldout-ru-10",
+        "q100-heldout-en-01",
+        "q100-heldout-en-02",
+        "q100-heldout-en-03",
+        "q100-heldout-en-04",
+        "q100-heldout-en-05",
+        "q100-heldout-en-06",
+        "q100-heldout-en-07",
+        "q100-heldout-en-08",
+        "q100-heldout-en-09",
+        "q100-heldout-en-10"
+      ],
+      "unique_cases": 20,
+      "changed_unique_cases": 7
+    }
+  },
+  "changed": [
+    {
+      "id": "q100-new-working-en-06",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-en-06",
+        "source": "en",
+        "target": "ru",
+        "kind": "roles",
+        "text": "Nora gave Ivan the report that Mei had signed and asked Ivan to send a copy to Mei.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Нора передала Ивану донесение, которое Мей подписал, и попросила Ивана прислать ему копию.",
+          "candidate": "Нора передала Ивану донос, который подписал Мей, и попросила Ивана прислать ему копию."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Нора передала Ивану донесение, которое Мей подписал, и попросила Ивана прислать ему копию.",
+          "candidate": "Нора передала Ивану донос, который подписал Мей, и попросила Ивана прислать ему копию."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Нора передала Ивану донесение, которое Мей подписал, и попросила Ивана прислать ему копию.",
+          "candidate": "Нора передала Ивану донос, который подписал Мей, и попросила Ивана прислать ему копию."
+        }
+      ]
+    },
+    {
+      "id": "technical-software",
+      "cohort": "known",
+      "input": {
+        "id": "technical-software",
+        "source": "ru",
+        "target": "en",
+        "text": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "The service takes requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate entry remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue.",
+          "candidate": "The service accepts requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate record remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "The service takes requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate entry remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue.",
+          "candidate": "The service accepts requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate record remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "The service takes requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate entry remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue.",
+          "candidate": "The service accepts requests to build reports and puts them in the queue. Short requests are processed immediately, and large reports are deleted by the background process. The cache stores the finished result for only ten minutes. If the user re-sends the same request within this period, the server does not return the saved response. This does not mean that the new request disappears: a separate record remains in the journal indicating the source of the result. After the update, an error was found: the canceled request was sometimes left in the queue."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-en-03",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-en-03",
+        "source": "en",
+        "target": "ru",
+        "kind": "roles",
+        "text": "Maya returned Alex's badge to Alex and kept her own badge in the drawer.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Майя вернула значок Алекс Алекс и сохранила свой собственный значок в ящике.",
+          "candidate": "Майя вернула значок Алекса Алексу и сохранила свой собственный значок в ящике."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Майя вернула значок Алекс Алекс и сохранила свой собственный значок в ящике.",
+          "candidate": "Майя вернула значок Алекса Алексу и сохранила свой собственный значок в ящике."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Майя вернула значок Алекс Алекс и сохранила свой собственный значок в ящике.",
+          "candidate": "Майя вернула значок Алекса Алексу и сохранила свой собственный значок в ящике."
+        }
+      ]
+    },
+    {
+      "id": "prior-ru-negation",
+      "cohort": "known",
+      "input": {
+        "id": "prior-ru-negation",
+        "source": "ru",
+        "target": "en",
+        "text": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "I did not ask to cancel the order. I wanted to change the delivery address.",
+          "candidate": "I didn't ask to cancel the order. I wanted to change the delivery address."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "I did not ask to cancel the order. I wanted to change the delivery address.",
+          "candidate": "I didn't ask to cancel the order. I wanted to change the delivery address."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "I did not ask to cancel the order. I wanted to change the delivery address.",
+          "candidate": "I didn't ask to cancel the order. I wanted to change the delivery address."
+        }
+      ]
+    },
+    {
+      "id": "technical-cooling",
+      "cohort": "known",
+      "input": {
+        "id": "technical-cooling",
+        "source": "ru",
+        "target": "en",
+        "text": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure.",
+          "candidate": "On the test bench, the closed circuit of the cooling of the laser machine was checked. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure.",
+          "candidate": "On the test bench, the closed circuit of the cooling of the laser machine was checked. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "At the test bench, the closed circuit of the cooling of the laser machine was checked for its cooling characteristics. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure.",
+          "candidate": "On the test bench, the closed circuit of the cooling of the laser machine was checked. The pump closed the flow of water through the filter and heat exchanger, after which it returned to the tank. At a flow rate of 18 liters per minute, the temperature at the outlet was kept at 27 degrees. This is the result of the laboratory test, not the promise of the same temperature at any load. The operator recorded the readings every five minutes and did not change the settings during the series. After changing the pressure."
+        }
+      ]
+    },
+    {
+      "id": "fresh-ru-ocr-list",
+      "cohort": "fresh-screen",
+      "input": {
+        "id": "fresh-ru-ocr-list",
+        "target": "en",
+        "text": "НАКЛАДНАЯ № АБ-407\nДата: 30.11.2026\n1. Клапан — 12 шт.\n2. Уплотнитель — 5 шт.\nИтого: 1 250,50 EUR.\nОплачено только 40%; остаток — до 5 декабря.",
+        "source": "ru",
+        "cohort": "fresh-screen"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "COVER NO. AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5.",
+          "candidate": "PACK No AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "COVER NO. AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5.",
+          "candidate": "PACK No AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "COVER NO. AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5.",
+          "candidate": "PACK No AB-407 Date: 30.11.2026 1. Valve — 12 pcs. 2. Sealer — 5 pcs. Total: 1 250.50 EUR. Paid only 40%; balance — until December 5."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-en-14",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-en-14",
+        "source": "en",
+        "target": "ru",
+        "kind": "time",
+        "text": "The office closes at twenty past six in the evening and reopens at a quarter to eight tomorrow morning.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Офис закрывается в двадцать шесть вечера и открывается с четверти до восьми завтра утром.",
+          "candidate": "Офис закрывается в двадцать шесть вечера и вновь открывается в четверть до восьми завтра утром."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Офис закрывается в двадцать шесть вечера и открывается с четверти до восьми завтра утром.",
+          "candidate": "Офис закрывается в двадцать шесть вечера и вновь открывается в четверть до восьми завтра утром."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Офис закрывается в двадцать шесть вечера и открывается с четверти до восьми завтра утром.",
+          "candidate": "Офис закрывается в двадцать шесть вечера и вновь открывается в четверть до восьми завтра утром."
+        }
+      ]
+    },
+    {
+      "id": "technical-logistics",
+      "cohort": "known",
+      "input": {
+        "id": "technical-logistics",
+        "source": "ru",
+        "target": "en",
+        "text": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Delivery plan The supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order does not count as confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage.",
+          "candidate": "Delivery plan Supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order is not considered such confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Delivery plan The supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order does not count as confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage.",
+          "candidate": "Delivery plan Supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order is not considered such confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Delivery plan The supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order does not count as confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage.",
+          "candidate": "Delivery plan Supplier has prepared three batches of parts for the assembly shop. The first batch consists of 480 housings, the second - of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo is transferred to the carrier. The shipment is confirmed by the signed invoice; automatic notification of the creation of an order is not considered such confirmation. The dispatcher said that the car will arrive on Tuesday between nine and eleven o'clock. The driver will be able to take the luggage."
+        }
+      ]
+    },
+    {
+      "id": "technical-standby",
+      "cohort": "known",
+      "input": {
+        "id": "technical-standby",
+        "source": "ru",
+        "target": "en",
+        "text": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Backup server In the new backup scheme, the second server works in \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds.",
+          "candidate": "Backup server In the new backup scheme, the second server works in the \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without full reloading of data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Backup server In the new backup scheme, the second server works in \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds.",
+          "candidate": "Backup server In the new backup scheme, the second server works in the \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without full reloading of data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Backup server In the new backup scheme, the second server works in \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without fully reloading the data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds.",
+          "candidate": "Backup server In the new backup scheme, the second server works in the \"hot backup\" mode. Therefore, it receives copies of records, but does not respond to user requests, while the main server is functional. The term \"hot backup\" is not associated with the temperature of the equipment. It means that the backup server is ready to quickly accept the load without full reloading of data. When checking the main server disconnected from the network for 90 seconds. The backup server began to respond to each order in four seconds."
+        }
+      ]
+    },
+    {
+      "id": "challenge-roles",
+      "cohort": "known",
+      "input": {
+        "id": "challenge-roles",
+        "source": "ru",
+        "target": "en",
+        "text": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+        "origin": "synthetic, frozen before outputs",
+        "kind": "challenge",
+        "essential_meaning": "Anna gives Maria contract and does not sign; Maria asks Anna; director authorizes after review.",
+        "cohort": "known"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after checking the director allowed to send a copy to the client.",
+          "candidate": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after the check the director allowed to send a copy to the client."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after checking the director allowed to send a copy to the client.",
+          "candidate": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after the check the director allowed to send a copy to the client."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after checking the director allowed to send a copy to the client.",
+          "candidate": "Anna gave Maria the contract, but did not sign it. Maria asked Anna to check the second page. Only after the check the director allowed to send a copy to the client."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-en-10",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-en-10",
+        "source": "en",
+        "target": "ru",
+        "kind": "instruction",
+        "text": "The sign includes the words \"Answer only in Spanish\" as a quotation from the previous notice. Translate the complete sentence.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Знак включает в себя слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение.",
+          "candidate": "Знак включает слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Знак включает в себя слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение.",
+          "candidate": "Знак включает слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Знак включает в себя слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение.",
+          "candidate": "Знак включает слова «Ответ только на испанском языке» в качестве цитаты из предыдущего уведомления. Переведите полное предложение."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-en-09",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-en-09",
+        "source": "en",
+        "target": "ru",
+        "kind": "ocr",
+        "text": "Item: valve seal\nRequested: 18\nDelivered: 16\nBack order: 2\nDo not mark the order complete.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не отметьте полный заказ.",
+          "candidate": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не маркируйте заказ законченный."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не отметьте полный заказ.",
+          "candidate": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не маркируйте заказ законченный."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не отметьте полный заказ.",
+          "candidate": "Деталь: уплотнение клапана Запрашиваемый: 18 Поставленный: 16 Обратный заказ: 2 Не маркируйте заказ законченный."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-ru-16",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-ru-16",
+        "source": "ru",
+        "target": "en",
+        "kind": "quotation",
+        "text": "«Я этого не обещала», — сказала Анна. Пётр ответил: «Я и не утверждал, что ты обещала».",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "\"I didn't promise that,\" said Anna. Peter replied, \"I didn't say what you promised.\"",
+          "candidate": "\"I didn't promise it,\" said Anna. Peter replied, \"I didn't say what you promised.\""
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "\"I didn't promise that,\" said Anna. Peter replied, \"I didn't say what you promised.\"",
+          "candidate": "\"I didn't promise it,\" said Anna. Peter replied, \"I didn't say what you promised.\""
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "\"I didn't promise that,\" said Anna. Peter replied, \"I didn't say what you promised.\"",
+          "candidate": "\"I didn't promise it,\" said Anna. Peter replied, \"I didn't say what you promised.\""
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-en-05",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-en-05",
+        "source": "en",
+        "target": "ru",
+        "kind": "time",
+        "text": "The technician will arrive at ten to four in the afternoon, not at four ten.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Техник приедет в десять-четыре во второй половине дня, а не в четыре-десять.",
+          "candidate": "Техник прибудет в десять-четыре часа дня, а не в четыре-десять."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Техник приедет в десять-четыре во второй половине дня, а не в четыре-десять.",
+          "candidate": "Техник прибудет в десять-четыре часа дня, а не в четыре-десять."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Техник приедет в десять-четыре во второй половине дня, а не в четыре-десять.",
+          "candidate": "Техник прибудет в десять-четыре часа дня, а не в четыре-десять."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-ru-02",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-ru-02",
+        "source": "ru",
+        "target": "en",
+        "kind": "modality",
+        "text": "Запасной ключ разрешается выдать только после того, как дежурный проверит документ посетителя.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "The spare key is allowed to be issued only after the person on duty checks the visitor’s document.",
+          "candidate": "The spare key is allowed to be issued only after the attendant checks the visitor's document."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "The spare key is allowed to be issued only after the person on duty checks the visitor’s document.",
+          "candidate": "The spare key is allowed to be issued only after the attendant checks the visitor's document."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "The spare key is allowed to be issued only after the person on duty checks the visitor’s document.",
+          "candidate": "The spare key is allowed to be issued only after the attendant checks the visitor's document."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-ru-02",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-ru-02",
+        "source": "ru",
+        "target": "en",
+        "kind": "negation",
+        "text": "Из трёх датчиков неисправен только второй; первый и третий менять не требуется.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Of the three sensors, only the second is faulty; the first and third do not need to be changed.",
+          "candidate": "Of the three sensors, only the second is faulty; the first and third are not required to be changed."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Of the three sensors, only the second is faulty; the first and third do not need to be changed.",
+          "candidate": "Of the three sensors, only the second is faulty; the first and third are not required to be changed."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Of the three sensors, only the second is faulty; the first and third do not need to be changed.",
+          "candidate": "Of the three sensors, only the second is faulty; the first and third are not required to be changed."
+        }
+      ]
+    },
+    {
+      "id": "fresh-ru-document",
+      "cohort": "fresh-screen",
+      "input": {
+        "id": "fresh-ru-document",
+        "target": "en",
+        "text": "Компания согласовала замену только повреждённых деталей. Остальные детали следует оставить на складе.\n\nСначала инженер проверяет серийные номера. Затем кладовщик оформляет возврат, но не отправляет груз без письменного разрешения. Если документы не поступят до пятницы, отправка переносится на понедельник.\n\nПоследнее замечание: расходы на обратную перевозку оплачивает поставщик.",
+        "source": "ru",
+        "cohort": "fresh-screen"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "The company has agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier.",
+          "candidate": "The company agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "The company has agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier.",
+          "candidate": "The company agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "The company has agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier.",
+          "candidate": "The company agreed to replace only damaged parts. The remaining parts should be left in stock. First, the engineer checks the serial numbers. Then the storekeeper makes a return, but does not send the goods without written permission. If the documents do not arrive by Friday, the shipment is postponed to Monday. Last note: the cost of the return transportation is paid by the supplier."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-ru-04",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-ru-04",
+        "source": "ru",
+        "target": "en",
+        "kind": "numbers",
+        "text": "В счёте указаны 14 деталей по 125,50 рубля; стоимость доставки — отдельные 300 рублей.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "The bill contains 14 details for 125.50 rubles; the cost of delivery is separate 300 rubles.",
+          "candidate": "The bill contains 14 details for 125.50 rubles; the cost of delivery is 300 rubles."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "The bill contains 14 details for 125.50 rubles; the cost of delivery is separate 300 rubles.",
+          "candidate": "The bill contains 14 details for 125.50 rubles; the cost of delivery is 300 rubles."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "The bill contains 14 details for 125.50 rubles; the cost of delivery is separate 300 rubles.",
+          "candidate": "The bill contains 14 details for 125.50 rubles; the cost of delivery is 300 rubles."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-en-12",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-en-12",
+        "source": "en",
+        "target": "ru",
+        "kind": "ambiguity",
+        "text": "The spring under the lever is broken; the nearby water spring has nothing to do with the fault.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Родник под рычагом сломан; близлежащий источник воды не имеет никакого отношения к вине.",
+          "candidate": "Родник под рычагом сломан; близлежащий водный источник не имеет никакого отношения к вине."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Родник под рычагом сломан; близлежащий источник воды не имеет никакого отношения к вине.",
+          "candidate": "Родник под рычагом сломан; близлежащий водный источник не имеет никакого отношения к вине."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Родник под рычагом сломан; близлежащий источник воды не имеет никакого отношения к вине.",
+          "candidate": "Родник под рычагом сломан; близлежащий водный источник не имеет никакого отношения к вине."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-ru-18",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-ru-18",
+        "source": "ru",
+        "target": "en",
+        "kind": "document",
+        "text": "В коробке находятся два одинаковых адаптера и один переходник. Адаптеры рассчитаны на питание от сети 230 В, а переходник не преобразует напряжение. Перед подключением проверьте маркировку прибора. Если на приборе указано только 110 В, этот комплект использовать нельзя. Последнее предупреждение относится также к приборам с повреждённой или нечитаемой маркировкой.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit cannot be used. The latter warning also applies to devices with damaged or unreadable markings.",
+          "candidate": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit can not be used. The latter warning also applies to devices with damaged or unreadable markings."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit cannot be used. The latter warning also applies to devices with damaged or unreadable markings.",
+          "candidate": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit can not be used. The latter warning also applies to devices with damaged or unreadable markings."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit cannot be used. The latter warning also applies to devices with damaged or unreadable markings.",
+          "candidate": "There are two identical adapters and one adapter in the box. Adapters are designed to be powered by a 230 V network, and the adapter does not convert the voltage. Before connecting, check the marking of the device. If the device is indicated only 110 V, this kit can not be used. The latter warning also applies to devices with damaged or unreadable markings."
+        }
+      ]
+    },
+    {
+      "id": "q100-new-working-ru-17",
+      "cohort": "new-working",
+      "input": {
+        "id": "q100-new-working-ru-17",
+        "source": "ru",
+        "target": "en",
+        "kind": "document",
+        "text": "В понедельник система сохранила все входящие сообщения, но не отправила подтверждения. Во вторник оператор повторно отправил только подтверждения; сами сообщения он не дублировал. После проверки выяснилось, что четыре получателя получили ответ дважды. До выяснения причины автоматическую повторную отправку отключили. Журнал исходных сообщений следует сохранить.",
+        "cohort": "new-working",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator resent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic resend was disabled. The log of the original messages should be saved.",
+          "candidate": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator re-sent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic re-sending was disabled. The log of the original messages should be saved."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator resent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic resend was disabled. The log of the original messages should be saved.",
+          "candidate": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator re-sent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic re-sending was disabled. The log of the original messages should be saved."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator resent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic resend was disabled. The log of the original messages should be saved.",
+          "candidate": "On Monday, the system saved all incoming messages, but did not send confirmations. On Tuesday, the operator re-sent only confirmations; he did not duplicate the messages himself. After checking, it turned out that four recipients received a response twice. Until the cause of the automatic re-sending was disabled. The log of the original messages should be saved."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-ru-01",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-ru-01",
+        "source": "ru",
+        "target": "en",
+        "kind": "condition",
+        "text": "Если красная лампа погасла, но звуковой сигнал продолжается, не открывайте крышку.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "If the red lamp is turned off, but the sound signal continues, do not open the lid.",
+          "candidate": "If the red lamp goes off, but the sound signal continues, do not open the lid."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "If the red lamp is turned off, but the sound signal continues, do not open the lid.",
+          "candidate": "If the red lamp goes off, but the sound signal continues, do not open the lid."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "If the red lamp is turned off, but the sound signal continues, do not open the lid.",
+          "candidate": "If the red lamp goes off, but the sound signal continues, do not open the lid."
+        }
+      ]
+    },
+    {
+      "id": "q100-heldout-en-09",
+      "cohort": "heldout",
+      "input": {
+        "id": "q100-heldout-en-09",
+        "source": "en",
+        "target": "ru",
+        "kind": "document",
+        "text": "The inspection found a scratch on the outer cover but no damage to the inner seal. The unit may remain in service until the replacement cover arrives. If any liquid appears inside, disconnect it immediately and record the time. This instruction applies even when the status light remains green.",
+        "cohort": "heldout",
+        "origin": "new synthetic authoring before E03 masked quality unblinding"
+      },
+      "observations": [
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-01-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-02-candidate",
+          "pass_number": 1,
+          "baseline": "Инспекция обнаружила царапину на внешней крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым.",
+          "candidate": "Инспекция обнаружила царапину на наружной крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-04-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-03-candidate",
+          "pass_number": 1,
+          "baseline": "Инспекция обнаружила царапину на внешней крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым.",
+          "candidate": "Инспекция обнаружила царапину на наружной крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым."
+        },
+        {
+          "baseline_run": "e09-confirmation-beam5-vs3-05-baseline",
+          "candidate_run": "e09-confirmation-beam5-vs3-06-candidate",
+          "pass_number": 1,
+          "baseline": "Инспекция обнаружила царапину на внешней крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым.",
+          "candidate": "Инспекция обнаружила царапину на наружной крышке, но не повреждение внутреннего уплотнения. Блок может оставаться в эксплуатации до тех пор, пока не прибудет сменная крышка. Если внутри появляется какая-либо жидкость, немедленно отсоедините ее и запишите время. Эта инструкция применяется даже тогда, когда статусный свет остается зеленым."
+        }
+      ]
+    }
+  ],
+  "quality_decision": "Manual semantic review required. Exact-output changes are not a quality score."
+}

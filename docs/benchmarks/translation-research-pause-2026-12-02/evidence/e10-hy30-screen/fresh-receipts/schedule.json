@@ -1,0 +1,115 @@
+{
+  "cwd": "<REPO>",
+  "environment": {
+    "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "runs": [
+    {
+      "id": "e10-hy30-fresh-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/bench.py",
+        "--engine",
+        "mlx",
+        "--model",
+        "<REPO>/model-store/research/index9b-mlx-60fdfb",
+        "--python-path",
+        "<REPO>/Dependencies/build/index-mlx/IndexPython",
+        "--manifest",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-bn-verification-r2.json",
+        "--label",
+        "e10-hy30-fresh-bn",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-bn.jsonl",
+        "--metrics",
+        "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/fresh-corpus.json",
+        "--repeats",
+        "1",
+        "--order-seed",
+        "10021"
+      ],
+      "environment": {
+        "PYTHONPATH": ""
+      },
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-bn.jsonl",
+      "expected_ids": [
+        "fresh-e10-ru-negation",
+        "fresh-e10-en-roles",
+        "fresh-e10-ru-precision",
+        "fresh-e10-en-modal-time",
+        "fresh-e10-ru-ocr",
+        "fresh-e10-en-literal",
+        "fresh-e10-ru-technical",
+        "fresh-e10-en-document"
+      ],
+      "expected_passes": 1,
+      "time_key": "total_seconds",
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "e10-hy30-fresh-production",
+      "variant": "hy30-production",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/hy30_bench.py",
+        "--model",
+        "<REPO>/model-store/research/hy-mt3-30b-a3b/Hy-MT3-30B-A3B-Q4_K_M.gguf",
+        "--library",
+        "<REPO>/.build/translation-continuation-2026-12-01/e03-frozen-inputs/libTranslationRuntime.dylib",
+        "--manifest",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+        "--sampler-mode",
+        "greedy",
+        "--sampling-seed",
+        "2301",
+        "--stop-profile",
+        "native",
+        "--budget-profile",
+        "product2048",
+        "--label",
+        "e10-hy30-fresh-production",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-production.jsonl",
+        "--metrics",
+        "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/fresh-corpus.json",
+        "--repeats",
+        "1",
+        "--order-seed",
+        "10021",
+        "--native-control"
+      ],
+      "environment": {
+        "PYTHONPATH": ""
+      },
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-production.jsonl",
+      "expected_ids": [
+        "fresh-e10-ru-negation",
+        "fresh-e10-en-roles",
+        "fresh-e10-ru-precision",
+        "fresh-e10-en-modal-time",
+        "fresh-e10-ru-ocr",
+        "fresh-e10-en-literal",
+        "fresh-e10-ru-technical",
+        "fresh-e10-en-document"
+      ],
+      "expected_passes": 1,
+      "time_key": "total_seconds",
+      "timeout_seconds": 1800
+    }
+  ]
+}

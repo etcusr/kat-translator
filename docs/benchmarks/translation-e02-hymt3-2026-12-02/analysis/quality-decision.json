@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "created_unix": 1796169696.418672,
+  "blind_review_sha256": {
+    "e02-quality-review-primary.json": "a2d1c1b559356cfdef1cb8963121c003223cb087d94855a61af75c9684531695",
+    "e02-quality-review-independent.json": "d7dc21bf3bb70694d7da887e19e2707d7fee80a1e343820a45b3200277a5150b"
+  },
+  "mapping_opened_after_both_reviews": true,
+  "model_assisted_not_human_MQM": true,
+  "ordinary_unique_cases": 29,
+  "major_case_sets": {
+    "hymt3-1.8b-q4km-greedy": {
+      "primary": [
+        "case-10",
+        "case-11",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-19",
+        "case-21"
+      ],
+      "independent": [
+        "case-10",
+        "case-11",
+        "case-14",
+        "case-15",
+        "case-19",
+        "case-21"
+      ],
+      "unanimous": [
+        "case-10",
+        "case-11",
+        "case-14",
+        "case-15",
+        "case-19",
+        "case-21"
+      ],
+      "either": [
+        "case-10",
+        "case-11",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-19",
+        "case-21"
+      ]
+    },
+    "index2b-gguf": {
+      "primary": [
+        "case-03",
+        "case-06",
+        "case-11",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-16"
+      ],
+      "independent": [
+        "case-03",
+        "case-06",
+        "case-11",
+        "case-14",
+        "case-15",
+        "case-16"
+      ],
+      "unanimous": [
+        "case-03",
+        "case-06",
+        "case-11",
+        "case-14",
+        "case-15",
+        "case-16"
+      ],
+      "either": [
+        "case-03",
+        "case-06",
+        "case-11",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-16"
+      ]
+    }
+  },
+  "new_major_cases_in_hy_vs_index": [
+    "case-10",
+    "case-19",
+    "case-21"
+  ],
+  "major_cases_corrected_by_hy": [
+    "case-03",
+    "case-06",
+    "case-16"
+  ],
+  "shared_major_cases_unanimous": [
+    "case-11",
+    "case-14",
+    "case-15"
+  ],
+  "relative_preferences": {
+    "primary": {
+      "hymt3-1.8b-q4km-greedy": 8,
+      "index2b-gguf": 5,
+      "tie": 16
+    },
+    "independent": {
+      "hymt3-1.8b-q4km-greedy": 8,
+      "index2b-gguf": 6,
+      "tie": 15
+    }
+  },
+  "preference_agreement_cases": 26,
+  "preference_disagreements": [
+    {
+      "id": "case-11",
+      "primary": "tie",
+      "independent": "B",
+      "independent_reason": "Оба имеют существенную ошибку ориентира. B хотя бы остаётся в географическом контексте; предпочтение означает менее далёкое искажение, не правильный перевод."
+    },
+    {
+      "id": "case-15",
+      "primary": "tie",
+      "independent": "B",
+      "independent_reason": "Оба существенно путают nucleobases с нуклеотидами. B избегает дополнительной грамматической ошибки A; это ограниченное преимущество, оба требуют исправления термина."
+    },
+    {
+      "id": "case-23",
+      "primary": "A",
+      "independent": "tie",
+      "independent_reason": "Смысловой разницы нет: Friday→Monday и 08:30 сохранены. Для текста интерфейса редакционно предпочтительнее A, но B не помечен ошибкой времени."
+    }
+  ],
+  "severity_disagreement": {
+    "case": "case-13",
+    "primary": "major for both variants",
+    "independent": "minor for both variants",
+    "reason": "Source/reference specify Kokoshkino and Kiyevsky railway terminal; both outputs use Kyiv railway station. Primary grades entity identity as material; independent grades ambiguity rather than proven geographic relocation. Original ratings remain unchanged."
+  },
+  "stress": {
+    "source_blocks": 12,
+    "hymt3_blocks": 11,
+    "index_blocks": 8,
+    "complete": false,
+    "included_in_primary_speed": false
+  },
+  "quote_clarification": {
+    "case": "case-29",
+    "review": "primary",
+    "note": "The recorded quote uses an explicit ellipsis to join two excerpts, rather than one contiguous substring. Exact excerpts are provided here; no grade changed.",
+    "exact_excerpts": [
+      "The airport staff told me to go to counter number twelve.",
+      "who can help me reschedule my tickets?"
+    ]
+  },
+  "case_results": [
+    {
+      "id": "case-01",
+      "source_id": "challenge-roles",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-02",
+      "source_id": "challenge-condition",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "index2b-gguf",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-03",
+      "source_id": "technical-standby",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-04",
+      "source_id": "technical-logistics",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-05",
+      "source_id": "prior-ru-negation",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-06",
+      "source_id": "mtp-travel_ru",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": true
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-07",
+      "source_id": "prior-ru-airport",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-09",
+      "source_id": "prior-en-gender-context",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-10",
+      "source_id": "prior-ru-time",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": true
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "index2b-gguf",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-11",
+      "source_id": "prior-ru-bank-context",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": true
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-12",
+      "source_id": "prior-en-bank-alone",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-13",
+      "source_id": "mtp-ru02",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-14",
+      "source_id": "challenge-dates",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": true
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-15",
+      "source_id": "mtp-en02",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": true,
+          "independent_major": true
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-16",
+      "source_id": "technical-cooling",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-17",
+      "source_id": "technical-software",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-18",
+      "source_id": "mtp-en01",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-19",
+      "source_id": "prior-en-paragraph",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "index2b-gguf",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-20",
+      "source_id": "prior-en-airport",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-21",
+      "source_id": "prior-ru-bank-alone",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": true,
+          "independent_major": true
+        }
+      },
+      "primary_preference": "index2b-gguf",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-22",
+      "source_id": "mtp-ru01",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-23",
+      "source_id": "prior-en-time",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-24",
+      "source_id": "prior-ru-booking",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-25",
+      "source_id": "prior-en-bank-river",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "index2b-gguf",
+      "independent_preference": "index2b-gguf"
+    },
+    {
+      "id": "case-26",
+      "source_id": "challenge-numbers",
+      "variants": {
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "index2b-gguf": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-27",
+      "source_id": "prior-en-negation",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    },
+    {
+      "id": "case-28",
+      "source_id": "prior-en-bank-money",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-29",
+      "source_id": "prior-ru-paragraph",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "hymt3-1.8b-q4km-greedy",
+      "independent_preference": "hymt3-1.8b-q4km-greedy"
+    },
+    {
+      "id": "case-30",
+      "source_id": "prior-en-booking",
+      "variants": {
+        "index2b-gguf": {
+          "blind_label": "A",
+          "primary_major": false,
+          "independent_major": false
+        },
+        "hymt3-1.8b-q4km-greedy": {
+          "blind_label": "B",
+          "primary_major": false,
+          "independent_major": false
+        }
+      },
+      "primary_preference": "tie",
+      "independent_preference": "tie"
+    }
+  ],
+  "decision": {
+    "current_profile": "defer_product_integration",
+    "reason": "No fewer major cases; three unanimous baseline major errors are corrected but three different major regressions appear. Resource benefit not demonstrated. This is a gate on the tested greedy RU/EN configuration, not a universal model ranking.",
+    "speed_inference": "inconclusive_by_preselected_control_drift_gate",
+    "secondary_opus_comparison": "not_run_after_primary_screen_failed_to_establish_candidate_advantage",
+    "finalist_100_case_and_physical_phone_checks": "not_run; candidate not promoted",
+    "official_sampled_profile": "not_run; different sampler remains a separate experiment",
+    "next_queue_step": "E03 Hy-MT3 7B against accepted Index9B MLX0.32.5+MTP2 on M1 Max"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "kat.e11.update-source-checks.v1",
+  "created": "2026-12-01T23:24:15.845962-08:00",
+  "python_ast": "passed",
+  "preview_source": ".build/translation-continuation-2026-12-01/e11-bn-freeze-r3/freeze.json",
+  "commands": [
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview/MacMLXIntegrationTests.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "<REPO>/.build/translation-continuation-2026-12-01/e11-update-prep-r1/source-preview/KatMacApp.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "async_in_autoclosure": [],
+  "api_catalog_Bn_comparison": [
+    {
+      "path": "shared/apple/Models/PackageDownloadCoordinator.swift",
+      "bn_sha256": "287dde0b40ac74a098425973738cceb49bc504265a6d98388ee2453f73af9255",
+      "current_sha256": "287dde0b40ac74a098425973738cceb49bc504265a6d98388ee2453f73af9255",
+      "equal": true
+    },
+    {
+      "path": "shared/apple/Models/ModelDownloader.swift",
+      "bn_sha256": "e2dc62521dca4e4cc9c2c79a9365af1e905d135aead6b075cbf8c626e86d4b79",
+      "current_sha256": "e2dc62521dca4e4cc9c2c79a9365af1e905d135aead6b075cbf8c626e86d4b79",
+      "equal": true
+    },
+    {
+      "path": "shared/apple/Conversation/AppModel.swift",
+      "bn_sha256": "861fd0505c228ed442ee35bcef2bfce18631f1fce79b8db6a60926c5b0c4ea12",
+      "current_sha256": "861fd0505c228ed442ee35bcef2bfce18631f1fce79b8db6a60926c5b0c4ea12",
+      "equal": true
+    },
+    {
+      "path": "shared/apple/History/HistoryModel.swift",
+      "bn_sha256": "60a6dcaa5d064c0252f587010c63d3797d0d2ed625b273f0b79907d7a2afa10e",
+      "current_sha256": "60a6dcaa5d064c0252f587010c63d3797d0d2ed625b273f0b79907d7a2afa10e",
+      "equal": true
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationHistory.swift",
+      "bn_sha256": "8f35af1c077bbd2b087bc8587c84637a6b2fb6eae4e8c27266174a180cabdd42",
+      "current_sha256": "8f35af1c077bbd2b087bc8587c84637a6b2fb6eae4e8c27266174a180cabdd42",
+      "equal": true
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/PackageStore.swift",
+      "bn_sha256": "cb351ba3e7d68ba1ff496fab650217a14af46ea06fe9bd5cd6f93581cc9e59a5",
+      "current_sha256": "cb351ba3e7d68ba1ff496fab650217a14af46ea06fe9bd5cd6f93581cc9e59a5",
+      "equal": true
+    },
+    {
+      "path": "apps/macos/MacIndexPackage.swift",
+      "bn_sha256": "46411d9b5026fa3ce50829d1a1eb64ee994d4200d403c60af796a626cade9d11",
+      "current_sha256": "46411d9b5026fa3ce50829d1a1eb64ee994d4200d403c60af796a626cade9d11",
+      "equal": true
+    },
+    {
+      "path": "shared/apple/Models/OpusPackage.swift",
+      "bn_sha256": "fba562cfbaafedd34a19b48a63aed53a55a796916216a6a2b65e808dbda50f6f",
+      "current_sha256": "fba562cfbaafedd34a19b48a63aed53a55a796916216a6a2b65e808dbda50f6f",
+      "equal": true
+    },
+    {
+      "path": "shared/apple/Models/OpusDirectionPackages.swift",
+      "bn_sha256": "b8aa0d93da9e0790145d62b796294e694432a95ba2b44b7d2413ae2ad8343cfb",
+      "current_sha256": "b8aa0d93da9e0790145d62b796294e694432a95ba2b44b7d2413ae2ad8343cfb",
+      "equal": true
+    },
+    {
+      "path": "assets/catalogs/index-mlx-package.json",
+      "bn_sha256": "878af2cca304ed45abef47fb1b1c5f07146dfdefbe749e72332fb891e6ecad19",
+      "current_sha256": "878af2cca304ed45abef47fb1b1c5f07146dfdefbe749e72332fb891e6ecad19",
+      "equal": true
+    },
+    {
+      "path": "assets/catalogs/opus-gpu-package.json",
+      "bn_sha256": "9e3935df155edf21a947078ce7fc266db3ed419dbfbbc479f6dfdf0630a62e78",
+      "current_sha256": "9e3935df155edf21a947078ce7fc266db3ed419dbfbbc479f6dfdf0630a62e78",
+      "equal": true
+    },
+    {
+      "path": "assets/catalogs/opus-direction-packages.json",
+      "bn_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214",
+      "current_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214",
+      "equal": true
+    }
+  ],
+  "r4_files_unchanged": true,
+  "scope": "New source/helper only. No actual prepare/stage/seal/activation, runtime copies, fixture reads, build, typecheck or inference. Syntax checks do not prove a successful app build.",
+  "passed": true
+}

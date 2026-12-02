@@ -1,0 +1,2274 @@
+{
+  "schema": "kat.e07.profile-raw-audit.v1",
+  "profile": "baseline-nomtp-trace",
+  "terminal": {
+    "type": "completed",
+    "passed": true,
+    "failures": [],
+    "coverage": {
+      "observed_prefill": "passed",
+      "output_budget_guard": "passed",
+      "natural_context_boundary": "observed_native_context_budget"
+    },
+    "finished": 1796189639.220821,
+    "metrics": {
+      "footprint": 102548488,
+      "resident": 200081408,
+      "resident_process_peak": 5971738624,
+      "thermal": 0,
+      "metal_allocated": 655360
+    }
+  },
+  "status": "PASS",
+  "errors": [],
+  "source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-nomtp-trace.jsonl",
+    "bytes": 111918,
+    "sha256": "52d7f811cd84122f194b1df4b87bc299ca3ce832f4ce8946628d395a869531e7"
+  },
+  "auditor_sha256": "80aacde21acbd307dcb9ee5a51b821d38775c93dbe87a9f31cc5bc24a0db4a63",
+  "command": {
+    "name": "smoke-baseline-nomtp-trace",
+    "argv": [
+      "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+      "-S",
+      "-B",
+      "<REPO>/scripts/research/mac-index-runtime/llama_state_smoke.py",
+      "--library",
+      "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/libTranslationRuntime-nomtp-trace.dylib",
+      "--model",
+      "<REPO>/model-store/blobs/sha256/9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "--metrics",
+      "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+      "--output",
+      "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-nomtp-trace.jsonl",
+      "--label",
+      "e07-baseline-nomtp-trace",
+      "--suite",
+      "full",
+      "--request-timeout",
+      "180",
+      "--context-exhaustion"
+    ],
+    "cwd": "<REPO>",
+    "started": 1796189540.746458,
+    "stdout": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-nomtp-trace.stdout.log",
+    "stderr": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-nomtp-trace.stderr.log",
+    "pid": 11478,
+    "exit_code": 0,
+    "finished": 1796189639.289093
+  },
+  "metadata": {
+    "type": "metadata",
+    "label": "e07-baseline-nomtp-trace",
+    "started": 1796189540.780469,
+    "host_cpu": "Apple M1 Max",
+    "os": "27.2.1",
+    "library": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/libTranslationRuntime-nomtp-trace.dylib",
+    "library_sha256": "dac0d67058ce18f14b2a0a18985d32e2b66acda2b0d9edeef40f80284c74153d",
+    "model": "<REPO>/model-store/blobs/sha256/9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+    "model_bytes": 5780090304,
+    "model_sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+    "script_sha256": "929cf214a52046a13e6b440a2cee26f40cd35851ee1d2169c4836c4ae7328394",
+    "metrics_sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4",
+    "comparison": null,
+    "request_timeout_seconds": 180.0,
+    "suite": "full",
+    "corpus": [
+      {
+        "id": "en-negation",
+        "target": "ru",
+        "text": "Do not switch off the router until the update has finished."
+      },
+      {
+        "id": "ru-condition",
+        "target": "en",
+        "text": "Если поезд задержится, позвоните Анне, а не Борису."
+      },
+      {
+        "id": "en-number",
+        "target": "ru",
+        "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles."
+      },
+      {
+        "id": "ru-time",
+        "target": "en",
+        "text": "Встреча начнётся завтра в половине восьмого утра."
+      },
+      {
+        "id": "en-roles",
+        "target": "ru",
+        "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday."
+      },
+      {
+        "id": "ru-list",
+        "target": "en",
+        "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон."
+      },
+      {
+        "id": "en-unicode",
+        "target": "ru",
+        "text": "The sign says “Café № 7” — it is open until 18:30."
+      },
+      {
+        "id": "ru-last-sentence",
+        "target": "en",
+        "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку."
+      }
+    ],
+    "corpus_sha256": "8c2318fb4165c18965b4efbdb41e9891c43b2bffb429a44b87fd393400835d7d",
+    "lifecycle_fixtures": {
+      "long_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "long_target": "en",
+      "input_overflow": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+      "numeric_context_attempt": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300",
+      "explicit_trace_output_budget": 4
+    },
+    "scope": "C ABI functional smoke; timing is diagnostic, not A/B evidence",
+    "prefill_scope": "Cancellation after an observed successful prefill batch API return, between batches; no in-kernel interruption claim"
+  },
+  "named_checks": 28,
+  "ordinary_cases": 8,
+  "native_call_records": 30,
+  "native_return_codes": {
+    "0": 21,
+    "2": 4,
+    "1": 5
+  },
+  "duplicate_guard_result_records_excluded_from_call_count": 1,
+  "full_output_records": [
+    {
+      "type": "reference",
+      "id": "fresh-long",
+      "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "target": "en",
+      "code": 0,
+      "output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "output_sha256": "969bd707c2f16dd1c8e4642cfb5da27fa6db5ffd3303ab0a516beff5827cc8ee",
+      "seconds": 16.136830499977805,
+      "first_token_seconds": 1.401860916,
+      "first_polled_partial_seconds": 1.412509624962695,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "456e74727920312e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920322e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920332e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920342e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920352e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920362e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920372e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920382e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e",
+      "trace": {
+        "prefill_batches": 2,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 261395400,
+        "resident": 5926813696,
+        "resident_process_peak": 5967216640,
+        "thermal": 0,
+        "metal_allocated": 5874417664
+      },
+      "metrics_after": {
+        "footprint": 293508160,
+        "resident": 5959155712,
+        "resident_process_peak": 5967216640,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 293999680,
+        "resident": 5959548928,
+        "resident_process_peak": 5967216640,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 156
+    },
+    {
+      "type": "case",
+      "id": "en-negation",
+      "target": "ru",
+      "text": "Do not switch off the router until the update has finished.",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.4224123749881983,
+      "first_token_seconds": 0.163623042,
+      "first_polled_partial_seconds": 0.1663780000526458,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 234689528,
+        "resident": 5929533440,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 247714856,
+        "resident": 5942542336,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 247714856,
+        "resident": 5942542336,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 6
+    },
+    {
+      "type": "case",
+      "id": "ru-condition",
+      "target": "en",
+      "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+      "code": 0,
+      "output": "If the train is delayed, call Anna, not Boris.",
+      "output_sha256": "25d5e42d8eddc2f83ef057c495a0823710b22f64ea4bba92758fe36b5d8918f0",
+      "seconds": 0.5061470409855247,
+      "first_token_seconds": 0.163355709,
+      "first_polled_partial_seconds": 0.17193379090167582,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "49662074686520747261696e2069732064656c617965642c2063616c6c20416e6e612c206e6f7420426f7269732e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2000,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 247682088,
+        "resident": 5942509568,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248337472,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "case",
+      "id": "en-number",
+      "target": "ru",
+      "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+      "code": 0,
+      "output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "output_sha256": "5cf4828e1989a8a3724b5ac6eb483a1aee8f5cefcd986b6326dfe5cf0eecd24d",
+      "seconds": 0.8035705409711227,
+      "first_token_seconds": 0.174915375,
+      "first_polled_partial_seconds": 0.18563616601750255,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09fd0b0d0bad0b5d18220d0b2d0b5d181d0b8d1822031322c3520d0bad0b8d0bbd0bed0b3d180d0b0d0bcd0bcd0b020d0b820d181d0bed0b4d0b5d180d0b6d0b8d18220323420d0b7d0b0d0bfd0b5d187d0b0d182d0b0d0bdd0bdd18bd0b520d0b1d183d182d18bd0bbd0bad0b82e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2001,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943132160,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "ru-time",
+      "target": "en",
+      "text": "Встреча начнётся завтра в половине восьмого утра.",
+      "code": 0,
+      "output": "The meeting will start tomorrow at half past seven in the morning.",
+      "output_sha256": "fa2bf1f2db45a9e78e30bcec561b893234ae18b83558f932f8c71fdf137cadf9",
+      "seconds": 0.567359667038545,
+      "first_token_seconds": 0.180009375,
+      "first_polled_partial_seconds": 0.18394025007728487,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "546865206d656574696e672077696c6c20737461727420746f6d6f72726f772061742068616c66207061737420736576656e20696e20746865206d6f726e696e672e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2005,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 8
+    },
+    {
+      "type": "case",
+      "id": "en-roles",
+      "target": "ru",
+      "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+      "code": 0,
+      "output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "output_sha256": "e7d6c092bf385adc23a897c588a90ada530b2d75598f5732a0878402811a23a5",
+      "seconds": 0.9044181250501424,
+      "first_token_seconds": 0.175230625,
+      "first_polled_partial_seconds": 0.1855665830662474,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d090d0bbd0b8d181d0b020d0bed0b4d0bed0bbd0b6d0b8d0bbd0b020d181d0b2d0bed0b920d0b2d0b5d0bbd0bed181d0b8d0bfd0b5d0b420d091d0bed0b1d1832c20d0bad0bed182d0bed180d18bd0b920d0b2d0b5d180d0bdd183d0bb20d0b5d0b3d0be20d0b5d0b920d0b2d0be20d0b2d182d0bed180d0bdd0b8d0ba2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2003,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248370240,
+        "resident": 5943230464,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 11
+    },
+    {
+      "type": "case",
+      "id": "ru-list",
+      "target": "en",
+      "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+      "code": 0,
+      "output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "output_sha256": "8e7c2e62ac7065ae3be2d9abbab46b1c7c956e36b49de4b8e254bb59766e97f8",
+      "seconds": 0.814969833008945,
+      "first_token_seconds": 0.180769584,
+      "first_polled_partial_seconds": 0.19333200005348772,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "53686f7070696e67206c6973743a0a312e2054776f206170706c65732e0a322e2054687265652070656172732e0a332e204f6e65206c656d6f6e2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1991,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "en-unicode",
+      "target": "ru",
+      "text": "The sign says “Café № 7” — it is open until 18:30.",
+      "code": 0,
+      "output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "output_sha256": "13de9db4d037cf0777d0f04633c002077d8b7019b448e788043cb6e41bff9ddd",
+      "seconds": 0.83497620804701,
+      "first_token_seconds": 0.170879166,
+      "first_polled_partial_seconds": 0.18130687496159226,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b020d0b2d18bd0b2d0b5d181d0bad0b520d0bdd0b0d0bfd0b8d181d0b0d0bdd0be20c2abd09ad0b0d184d0b520e284962037c2bb20e2809420d0bed0bdd0be20d0bed182d0bad180d18bd182d0be20d0b4d0be2031383a33302e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1995,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "ru-last-sentence",
+      "target": "en",
+      "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+      "code": 0,
+      "output": "The first box is blue. The second box is red. Do not open the second box.",
+      "output_sha256": "e074e359273060b911d91d5465fd5d5fbe5cb6e931bfdd6d93f0a1d5720e5928",
+      "seconds": 0.698169625014998,
+      "first_token_seconds": 0.168007875,
+      "first_polled_partial_seconds": 0.18653449998237193,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "54686520666972737420626f7820697320626c75652e20546865207365636f6e6420626f78206973207265642e20446f206e6f74206f70656e20746865207365636f6e6420626f782e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1998,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 9
+    },
+    {
+      "type": "check",
+      "name": "cancel-before",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "code": 2,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.00016158400103449821,
+      "first_token_seconds": -1.0,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": "before",
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": 0.0,
+      "cancel_return_seconds": 0.00016158400103449821,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "54686520666972737420626f7820697320626c75652e20546865207365636f6e6420626f78206973207265642e20446f206e6f74206f70656e20746865207365636f6e6420626f782e",
+      "trace": {
+        "prefill_batches": 0,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 0,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "sample_count": 2
+    },
+    {
+      "type": "check",
+      "name": "same-input-recovery-before",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.44660575001034886,
+      "first_token_seconds": 0.174275208,
+      "first_polled_partial_seconds": 0.1843155421083793,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "cancel-after-observed-prefill-batch",
+      "passed": true,
+      "input_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "input_target": "en",
+      "code": 2,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.9360298750689253,
+      "first_token_seconds": -1.0,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": "observed_prefill_batch",
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 1,
+        "cancel_seconds": 0.93582675,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262181952,
+        "resident": 5956943872,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "memory_peak": {
+        "footprint": 262181952,
+        "resident": 5956943872,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 11
+    },
+    {
+      "type": "check",
+      "name": "same-input-recovery-prefill",
+      "passed": true,
+      "input_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "input_target": "en",
+      "reference_id": "fresh-long",
+      "code": 0,
+      "output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "output_sha256": "969bd707c2f16dd1c8e4642cfb5da27fa6db5ffd3303ab0a516beff5827cc8ee",
+      "seconds": 18.200640041963197,
+      "first_token_seconds": 1.754256,
+      "first_polled_partial_seconds": 2.0186563750030473,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "456e74727920312e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920322e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920332e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920342e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920352e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920362e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920372e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920382e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e",
+      "trace": {
+        "prefill_batches": 2,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262165568,
+        "resident": 5956927488,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "metrics_after": {
+        "footprint": 262116416,
+        "resident": 5957009408,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262247488,
+        "resident": 5957074944,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 175
+    },
+    {
+      "type": "check",
+      "name": "short-reuse-after-prefill",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.4661040829960257,
+      "first_token_seconds": 0.167832042,
+      "first_polled_partial_seconds": 0.17964200000278652,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262116416,
+        "resident": 5957009408,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262116416,
+        "resident": 5957009408,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262149184,
+        "resident": 5957042176,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "cancel-partial",
+      "passed": true,
+      "input_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "input_target": "en",
+      "code": 2,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.6723349579842761,
+      "first_token_seconds": 1.640739167,
+      "first_polled_partial_seconds": 1.6486162079963833,
+      "cancel_reason": "partial",
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": 1.6486162079963833,
+      "cancel_return_seconds": 0.023718749987892807,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "456e74727920",
+      "trace": {
+        "prefill_batches": 2,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262116416,
+        "resident": 5957009408,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262247488,
+        "resident": 5957042176,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262280256,
+        "resident": 5957074944,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 18
+    },
+    {
+      "type": "check",
+      "name": "same-input-recovery-partial",
+      "passed": true,
+      "input_text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+      "input_target": "en",
+      "reference_id": "fresh-long",
+      "code": 0,
+      "output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+      "output_sha256": "969bd707c2f16dd1c8e4642cfb5da27fa6db5ffd3303ab0a516beff5827cc8ee",
+      "seconds": 17.834188999957405,
+      "first_token_seconds": 1.591706791,
+      "first_polled_partial_seconds": 1.6034664999460801,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "456e74727920312e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920322e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920332e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920342e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920352e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920362e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920372e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920382e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e",
+      "trace": {
+        "prefill_batches": 2,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262247488,
+        "resident": 5957042176,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262198336,
+        "resident": 5957091328,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262280256,
+        "resident": 5957091328,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 172
+    },
+    {
+      "type": "check",
+      "name": "short-reuse-after-partial",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.4760944170411676,
+      "first_token_seconds": 0.172463542,
+      "first_polled_partial_seconds": 0.17872691701631993,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262165568,
+        "resident": 5957058560,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262198336,
+        "resident": 5957091328,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262198336,
+        "resident": 5957091328,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "pre-cancel-before-input-validation",
+      "passed": true,
+      "code": 2,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.0001522080274298787,
+      "first_token_seconds": -1.0,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": "before",
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": 0.0,
+      "cancel_return_seconds": 0.0001522080274298787,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 0,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 0,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262165568,
+        "resident": 5957058560,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262165568,
+        "resident": 5957058560,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262165568,
+        "resident": 5957058560,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "sample_count": 2
+    },
+    {
+      "type": "check",
+      "name": "recovery-pre-cancel-overflow",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.4987928750924766,
+      "first_token_seconds": 0.171255542,
+      "first_polled_partial_seconds": 0.1809212500229478,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262165568,
+        "resident": 5957058560,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262231104,
+        "resident": 5957124096,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262263872,
+        "resident": 5957156864,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "small-output-buffer",
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.18048904195893556,
+      "first_token_seconds": 0.175344125,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262231104,
+        "resident": 5957124096,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262263872,
+        "resident": 5957156864,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262263872,
+        "resident": 5957156864,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 4
+    },
+    {
+      "type": "check",
+      "name": "recovery-small-output-buffer",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.43595279089640826,
+      "first_token_seconds": 0.165619875,
+      "first_polled_partial_seconds": 0.1841706249397248,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262231104,
+        "resident": 5957124096,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262231104,
+        "resident": 5957124096,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262263872,
+        "resident": 5957156864,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 6
+    },
+    {
+      "type": "check",
+      "name": "input-overflow",
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.008406457956880331,
+      "first_token_seconds": -1.0,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 0,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 0,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262231104,
+        "resident": 5957124096,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262247488,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262247488,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "sample_count": 2
+    },
+    {
+      "type": "check",
+      "name": "recovery-input-overflow",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.44572612503543496,
+      "first_token_seconds": 0.176027,
+      "first_polled_partial_seconds": 0.18310100003145635,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262247488,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262280256,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262280256,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "long-prefill-output-buffer-limit",
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.421515499940142,
+      "first_token_seconds": 1.4135345,
+      "first_polled_partial_seconds": null,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "",
+      "trace": {
+        "prefill_batches": 2,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1443,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262247488,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 16
+    },
+    {
+      "type": "check",
+      "name": "recovery-long-prefill-buffer-limit",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.46928095899056643,
+      "first_token_seconds": 0.1757195,
+      "first_polled_partial_seconds": 0.18148662499152124,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "guard_result",
+      "name": "explicit_output_budget",
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.2702378339599818,
+      "first_token_seconds": 0.165338292,
+      "first_polled_partial_seconds": 0.16891383402980864,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b5",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 4,
+        "budget_hits": 1,
+        "protocol": 2,
+        "configured_output_budget": 4,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 5
+    },
+    {
+      "type": "check",
+      "name": "explicit-output-budget-guard",
+      "passed": true,
+      "scope": "Research output-budget override; not physical context exhaustion",
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.2702378339599818,
+      "first_token_seconds": 0.165338292,
+      "first_polled_partial_seconds": 0.16891383402980864,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b5",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 4,
+        "budget_hits": 1,
+        "protocol": 2,
+        "configured_output_budget": 4,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 5
+    },
+    {
+      "type": "check",
+      "name": "recovery-explicit-output-budget",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.442345125018619,
+      "first_token_seconds": 0.165563792,
+      "first_polled_partial_seconds": 0.17237283301074058,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262345792,
+        "resident": 5957140480,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 262280256,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 262378560,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "coverage",
+      "name": "natural_context_boundary",
+      "status": "observed_native_context_budget",
+      "reason": "Native output-budget guard reached without a research override",
+      "prompt_tokens": 1420,
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 23.958938875002787,
+      "first_token_seconds": 4.262552625,
+      "first_polled_partial_seconds": 4.277632958022878,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+      "trace": {
+        "prefill_batches": 3,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 628,
+        "budget_hits": 1,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262280256,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 263181376,
+        "resident": 5958369280,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 263246912,
+        "resident": 5958402048,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 231
+    },
+    {
+      "type": "check",
+      "name": "recovery-natural-context-attempt",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.47487712500151247,
+      "first_token_seconds": 0.175262542,
+      "first_polled_partial_seconds": 0.18380399991292506,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 263148608,
+        "resident": 5958336512,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 263181376,
+        "resident": 5958369280,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 263181376,
+        "resident": 5958369280,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "check",
+      "name": "recovery-after-unload-reload",
+      "passed": true,
+      "input_text": "Do not switch off the router until the update has finished.",
+      "input_target": "ru",
+      "reference_id": "first_case_on_main_fresh_handle",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.43068533402401954,
+      "first_token_seconds": 0.166256875,
+      "first_polled_partial_seconds": 0.1766155839432031,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 217748496,
+        "resident": 5930647552,
+        "resident_process_peak": 5971738624,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 230708288,
+        "resident": 5943607296,
+        "resident_process_peak": 5971738624,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 230741056,
+        "resident": 5943607296,
+        "resident_process_peak": 5971738624,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 6
+    }
+  ],
+  "ordinary": [
+    {
+      "type": "case",
+      "id": "en-negation",
+      "target": "ru",
+      "text": "Do not switch off the router until the update has finished.",
+      "code": 0,
+      "output": "Не выключайте маршрутизатор до завершения обновления.",
+      "output_sha256": "b8c2a03f3504961ce5366b15ce4aef005e04d566bea6a56d5f6e5da0c3c1aa67",
+      "seconds": 0.4224123749881983,
+      "first_token_seconds": 0.163623042,
+      "first_polled_partial_seconds": 0.1663780000526458,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b520d0b2d18bd0bad0bbd18ed187d0b0d0b9d182d0b520d0bcd0b0d180d188d180d183d182d0b8d0b7d0b0d182d0bed18020d0b4d0be20d0b7d0b0d0b2d0b5d180d188d0b5d0bdd0b8d18f20d0bed0b1d0bdd0bed0b2d0bbd0b5d0bdd0b8d18f2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2006,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 234689528,
+        "resident": 5929533440,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 247714856,
+        "resident": 5942542336,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 247714856,
+        "resident": 5942542336,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 6
+    },
+    {
+      "type": "case",
+      "id": "ru-condition",
+      "target": "en",
+      "text": "Если поезд задержится, позвоните Анне, а не Борису.",
+      "code": 0,
+      "output": "If the train is delayed, call Anna, not Boris.",
+      "output_sha256": "25d5e42d8eddc2f83ef057c495a0823710b22f64ea4bba92758fe36b5d8918f0",
+      "seconds": 0.5061470409855247,
+      "first_token_seconds": 0.163355709,
+      "first_polled_partial_seconds": 0.17193379090167582,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "49662074686520747261696e2069732064656c617965642c2063616c6c20416e6e612c206e6f7420426f7269732e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2000,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 247682088,
+        "resident": 5942509568,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248337472,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 7
+    },
+    {
+      "type": "case",
+      "id": "en-number",
+      "target": "ru",
+      "text": "The package weighs 12.5 kilograms and contains 24 sealed bottles.",
+      "code": 0,
+      "output": "Пакет весит 12,5 килограмма и содержит 24 запечатанные бутылки.",
+      "output_sha256": "5cf4828e1989a8a3724b5ac6eb483a1aee8f5cefcd986b6326dfe5cf0eecd24d",
+      "seconds": 0.8035705409711227,
+      "first_token_seconds": 0.174915375,
+      "first_polled_partial_seconds": 0.18563616601750255,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09fd0b0d0bad0b5d18220d0b2d0b5d181d0b8d1822031322c3520d0bad0b8d0bbd0bed0b3d180d0b0d0bcd0bcd0b020d0b820d181d0bed0b4d0b5d180d0b6d0b8d18220323420d0b7d0b0d0bfd0b5d187d0b0d182d0b0d0bdd0bdd18bd0b520d0b1d183d182d18bd0bbd0bad0b82e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2001,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943132160,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "ru-time",
+      "target": "en",
+      "text": "Встреча начнётся завтра в половине восьмого утра.",
+      "code": 0,
+      "output": "The meeting will start tomorrow at half past seven in the morning.",
+      "output_sha256": "fa2bf1f2db45a9e78e30bcec561b893234ae18b83558f932f8c71fdf137cadf9",
+      "seconds": 0.567359667038545,
+      "first_token_seconds": 0.180009375,
+      "first_polled_partial_seconds": 0.18394025007728487,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "546865206d656574696e672077696c6c20737461727420746f6d6f72726f772061742068616c66207061737420736576656e20696e20746865206d6f726e696e672e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2005,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 8
+    },
+    {
+      "type": "case",
+      "id": "en-roles",
+      "target": "ru",
+      "text": "Alice lent her bicycle to Bob, who returned it to her on Tuesday.",
+      "code": 0,
+      "output": "Алиса одолжила свой велосипед Бобу, который вернул его ей во вторник.",
+      "output_sha256": "e7d6c092bf385adc23a897c588a90ada530b2d75598f5732a0878402811a23a5",
+      "seconds": 0.9044181250501424,
+      "first_token_seconds": 0.175230625,
+      "first_polled_partial_seconds": 0.1855665830662474,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d090d0bbd0b8d181d0b020d0bed0b4d0bed0bbd0b6d0b8d0bbd0b020d181d0b2d0bed0b920d0b2d0b5d0bbd0bed181d0b8d0bfd0b5d0b420d091d0bed0b1d1832c20d0bad0bed182d0bed180d18bd0b920d0b2d0b5d180d0bdd183d0bb20d0b5d0b3d0be20d0b5d0b920d0b2d0be20d0b2d182d0bed180d0bdd0b8d0ba2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 2003,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248304704,
+        "resident": 5943164928,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 248370240,
+        "resident": 5943230464,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 11
+    },
+    {
+      "type": "case",
+      "id": "ru-list",
+      "target": "en",
+      "text": "Список покупок:\n1. Два яблока.\n2. Три груши.\n3. Один лимон.",
+      "code": 0,
+      "output": "Shopping list:\n1. Two apples.\n2. Three pears.\n3. One lemon.",
+      "output_sha256": "8e7c2e62ac7065ae3be2d9abbab46b1c7c956e36b49de4b8e254bb59766e97f8",
+      "seconds": 0.814969833008945,
+      "first_token_seconds": 0.180769584,
+      "first_polled_partial_seconds": 0.19333200005348772,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "53686f7070696e67206c6973743a0a312e2054776f206170706c65732e0a322e2054687265652070656172732e0a332e204f6e65206c656d6f6e2e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1991,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 248337472,
+        "resident": 5943197696,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "en-unicode",
+      "target": "ru",
+      "text": "The sign says “Café № 7” — it is open until 18:30.",
+      "code": 0,
+      "output": "На вывеске написано «Кафе № 7» — оно открыто до 18:30.",
+      "output_sha256": "13de9db4d037cf0777d0f04633c002077d8b7019b448e788043cb6e41bff9ddd",
+      "seconds": 0.83497620804701,
+      "first_token_seconds": 0.170879166,
+      "first_polled_partial_seconds": 0.18130687496159226,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "d09dd0b020d0b2d18bd0b2d0b5d181d0bad0b520d0bdd0b0d0bfd0b8d181d0b0d0bdd0be20c2abd09ad0b0d184d0b520e284962037c2bb20e2809420d0bed0bdd0be20d0bed182d0bad180d18bd182d0be20d0b4d0be2031383a33302e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1995,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 10
+    },
+    {
+      "type": "case",
+      "id": "ru-last-sentence",
+      "target": "en",
+      "text": "Первая коробка синяя. Вторая коробка красная. Не открывайте вторую коробку.",
+      "code": 0,
+      "output": "The first box is blue. The second box is red. Do not open the second box.",
+      "output_sha256": "e074e359273060b911d91d5465fd5d5fbe5cb6e931bfdd6d93f0a1d5720e5928",
+      "seconds": 0.698169625014998,
+      "first_token_seconds": 0.168007875,
+      "first_polled_partial_seconds": 0.18653449998237193,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "54686520666972737420626f7820697320626c75652e20546865207365636f6e6420626f78206973207265642e20446f206e6f74206f70656e20746865207365636f6e6420626f782e",
+      "trace": {
+        "prefill_batches": 1,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 1998,
+        "budget_hits": 0,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 249254976,
+        "resident": 5944115200,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 249287744,
+        "resident": 5944147968,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 9
+    }
+  ],
+  "fresh_long": {
+    "type": "reference",
+    "id": "fresh-long",
+    "text": "Запись 1. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 2. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 3. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 4. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 5. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 6. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 7. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.\n\nЗапись 8. В понедельник курьер привёз двенадцать коробок. Четыре коробки оставили у входа, а остальные перенесли на склад. Не вскрывайте синюю коробку до проверки. Сотрудник записал массу каждого пакета и сообщил результат Анне. Отчёт нужно отправить завтра утром.",
+    "target": "en",
+    "code": 0,
+    "output": "Entry 1. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 2. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 3. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 4. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 5. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 6. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 7. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.\n\nEntry 8. On Monday, the courier delivered twelve boxes. Four boxes were left at the entrance, while the rest were moved to the warehouse. Do not open the blue box until after inspection. The employee recorded the weight of each package and reported the results to Anna. The report must be sent tomorrow morning.",
+    "output_sha256": "969bd707c2f16dd1c8e4642cfb5da27fa6db5ffd3303ab0a516beff5827cc8ee",
+    "seconds": 16.136830499977805,
+    "first_token_seconds": 1.401860916,
+    "first_polled_partial_seconds": 1.412509624962695,
+    "cancel_reason": null,
+    "watchdog_triggered": false,
+    "cancel_requested_seconds": null,
+    "cancel_return_seconds": null,
+    "partial_changed_after_return": false,
+    "partial_after_return_hex": "456e74727920312e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920322e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920332e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920342e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920352e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920362e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920372e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e0a0a456e74727920382e204f6e204d6f6e6461792c2074686520636f75726965722064656c697665726564207477656c766520626f7865732e20466f757220626f7865732077657265206c6566742061742074686520656e7472616e63652c207768696c652074686520726573742077657265206d6f76656420746f207468652077617265686f7573652e20446f206e6f74206f70656e2074686520626c756520626f7820756e74696c20616674657220696e7370656374696f6e2e2054686520656d706c6f796565207265636f726465642074686520776569676874206f662065616368207061636b61676520616e64207265706f727465642074686520726573756c747320746f20416e6e612e20546865207265706f7274206d7573742062652073656e7420746f6d6f72726f77206d6f726e696e672e",
+    "trace": {
+      "prefill_batches": 2,
+      "prefill_cancelled": 0,
+      "cancel_seconds": -1.0,
+      "effective_budget": 1443,
+      "budget_hits": 0,
+      "protocol": 2,
+      "configured_output_budget": 0,
+      "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+      "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+    },
+    "metrics_before": {
+      "footprint": 261395400,
+      "resident": 5926813696,
+      "resident_process_peak": 5967216640,
+      "thermal": 0,
+      "metal_allocated": 5874417664
+    },
+    "metrics_after": {
+      "footprint": 293508160,
+      "resident": 5959155712,
+      "resident_process_peak": 5967216640,
+      "thermal": 0,
+      "metal_allocated": 5874679808
+    },
+    "memory_peak": {
+      "footprint": 293999680,
+      "resident": 5959548928,
+      "resident_process_peak": 5967216640,
+      "thermal": 0,
+      "metal_allocated": 5875679232
+    },
+    "sample_count": 156
+  },
+  "natural_context": {
+    "status": "observed_native_context_budget",
+    "covered": true,
+    "prompt_tokens": 1420,
+    "effective_budget": 628,
+    "configured_output_budget": 0,
+    "budget_hits": 1,
+    "full_observation": {
+      "type": "coverage",
+      "name": "natural_context_boundary",
+      "status": "observed_native_context_budget",
+      "reason": "Native output-budget guard reached without a research override",
+      "prompt_tokens": 1420,
+      "code": 1,
+      "output": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 23.958938875002787,
+      "first_token_seconds": 4.262552625,
+      "first_polled_partial_seconds": 4.277632958022878,
+      "cancel_reason": null,
+      "watchdog_triggered": false,
+      "cancel_requested_seconds": null,
+      "cancel_return_seconds": null,
+      "partial_changed_after_return": false,
+      "partial_after_return_hex": "312c20322c20332c20342c20352c20362c20372c20382c20392c2031302c2031312c2031322c2031332c2031342c2031352c2031362c2031372c2031382c2031392c2032302c2032312c2032322c2032332c2032342c2032352c2032362c2032372c2032382c2032392c2033302c2033312c2033322c2033332c2033342c2033352c2033362c2033372c2033382c2033392c2034302c2034312c2034322c2034332c2034342c2034352c2034362c2034372c2034382c2034392c2035302c2035312c2035322c2035332c2035342c2035352c2035362c2035372c2035382c2035392c2036302c2036312c2036322c2036332c2036342c2036352c2036362c2036372c2036382c2036392c2037302c2037312c2037322c2037332c2037342c2037352c2037362c2037372c2037382c2037392c2038302c2038312c2038322c2038332c2038342c2038352c2038362c2038372c2038382c2038392c2039302c2039312c2039322c2039332c2039342c2039352c2039362c2039372c2039382c2039392c203130302c203130312c203130322c203130332c203130342c203130352c203130362c203130372c203130382c203130392c203131302c203131312c203131322c203131332c203131342c203131352c203131362c203131372c203131382c203131392c203132302c203132312c203132322c203132332c203132342c203132352c203132362c203132372c203132382c203132392c203133302c203133312c203133322c203133332c203133342c203133352c203133362c203133372c203133382c203133392c203134302c203134312c203134322c203134332c203134342c203134352c203134362c203134372c2031",
+      "trace": {
+        "prefill_batches": 3,
+        "prefill_cancelled": 0,
+        "cancel_seconds": -1.0,
+        "effective_budget": 628,
+        "budget_hits": 1,
+        "protocol": 2,
+        "configured_output_budget": 0,
+        "cancel_timing_origin": "native ot_mt_run entry; separate from Python request clock",
+        "prefill_hook": "after successful prefill batch API return; between batches, not inside a kernel"
+      },
+      "metrics_before": {
+        "footprint": 262280256,
+        "resident": 5957173248,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "metrics_after": {
+        "footprint": 263181376,
+        "resident": 5958369280,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5874679808
+      },
+      "memory_peak": {
+        "footprint": 263246912,
+        "resident": 5958402048,
+        "resident_process_peak": 5970542592,
+        "thermal": 0,
+        "metal_allocated": 5875679232
+      },
+      "sample_count": 231
+    }
+  },
+  "limits": [
+    "Functional seconds are diagnostics, not paired speed evidence.",
+    "Prefill cancellation is observed between successful prefill batches, not inside a GPU kernel.",
+    "Cancellation/limit final C output is empty; a stable separate partial snapshot can remain. No late change was observed during the two post-return checks.",
+    "Natural context attribution uses the unchanged 2048-token guard; the separate four-token diagnostic override is not that coverage.",
+    "Memory values are sampled harness-process diagnostics; footprint/RSS/Metal/process-lifetime peaks are separate.",
+    "Weights and runtime binaries are not read or rehashed by this reviewer. Existing run metadata pins are retained.",
+    "This review is not blinded; it preserves evidence and compares full responses."
+  ]
+}

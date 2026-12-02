@@ -1,0 +1,2567 @@
+{
+  "schema": "kat.nativelong.masked-semantic-review.v1",
+  "reviewer": "root",
+  "created": "2026-12-02T03:57:28.477568-08:00",
+  "status": "frozen_before_current_private_mapping_and_independent_masked_review",
+  "inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/known3.json",
+      "bytes": 31569,
+      "sha256": "8047c21a30b2222c8ba8302ea27c985eb3505b012373554372963d71f86a3ebd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/fresh4.json",
+      "bytes": 84185,
+      "sha256": "8845662813437b94e608a2dd1b46261978d38d0e53a9b5130cc994cc627a3e03"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/coverage.json",
+      "bytes": 579,
+      "sha256": "1a5a5187e6d873a67f223e2ddf85860b012513b9a52b34abe9a9b901f21ba2e6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-blind-r1/packet-manifest.json",
+      "bytes": 676,
+      "sha256": "579c99d93bc22c9d56d0f7855d06471847399e4deb8caa396303010711e65e83"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-semantic-prereg-r1/expectations.json",
+      "bytes": 40777,
+      "sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2"
+    }
+  ],
+  "manual_notes": {
+    "path": ".build/translation-continuation-2026-12-01/e10-nativelong-root-masked-quality-r1/reading-notes.json",
+    "bytes": 20517,
+    "sha256": "718f4db08dda2e9bd0754bae20f14eacc37ffa96bb5fbdb53603cca3848ac769"
+  },
+  "limitations": [
+    "Model-assisted semantic review, not independent human expert assessment.",
+    "Root previously read all Bn document outputs and the previous independent Bn review; many Bn phrases can be recognized despite new per-case opaque labels. No claim of perfect blind identities.",
+    "Current private mapping, closed audit/key, current per-case timings and current independent masked semantic review were not read before this freeze.",
+    "All 14 full unique outputs and all 57 source blocks were read in the current public packet. All 52 preregistered criteria were assessed separately for both labels.",
+    "Earlier root-only Bn support backup severity was disputed. Here both before/until formulations are conservatively minor because the rest of the dialogue preserves keeping the copy; disagreement history is retained.",
+    "NativeLong result is an unpaired seven-document screen with two repeats; no model-only or precise speed claim can follow from this quality review.",
+    "Labels are independent per case and must not be aggregated as model identities."
+  ],
+  "coverage": {
+    "cases": 7,
+    "known_cases": 3,
+    "fresh_cases": 4,
+    "source_blocks": 57,
+    "unique_outputs": 14,
+    "criteria": 52,
+    "criterion_label_assessments": 104,
+    "known_criterion_label_assessments": 32,
+    "fresh_criterion_label_assessments": 72
+  },
+  "cases": [
+    {
+      "id": "K01",
+      "preregistered_case_id": "support_dialogue",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_sha256": "98fa12753c708c1decb4468cfdee6a1ffb379ade334e4ed21b7924594935f07e",
+      "source_blocks_read": 8,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "label": "B",
+          "sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "s1",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Роли, запрет очистки и отсутствие вывода о повреждении по пустому списку сохранены.",
+          "expectation": "Сохраняются роли Пользователь/Специалист. Пустой список после обновления при сохранённой папке не доказывает повреждение файлов. Специалист сначала просит проверить путь и не нажимать очистку; пользователь не согласен на удаляющее восстановление.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2,
+            3
+          ],
+          "source_quotes": [
+            "Восстановление доступа",
+            "Пользователь: После обновления приложение перестало показывать мои проекты. Я вижу пустой список, но папка с файлами на диске осталась. Не хочу начинать восстановление, которое сначала удалит эту папку. Можно ли проверить проблему без удаления данных?",
+            "Специалист: Да. Сначала откройте настройки и проверьте путь к папке проектов. Не нажимайте кнопку очистки. Обновление могло выбрать новый путь, поэтому пустой список ещё не означает, что старые файлы повреждены."
+          ],
+          "output_quotes": [
+            "Restoring Access",
+            "User: After the update, the app stopped showing my projects. I see an empty list, but the folder with the files on the disk is still there. I don’t want to start a recovery process that might delete this folder first. Can you check the issue without deleting the data?",
+            "Specialist: Yes. First, open the settings and check the path to the projects folder. Do not press the clear button. The update might have selected a new path, so an empty list does not yet mean that the old files are damaged."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s1",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Роли, запрет очистки и отсутствие вывода о повреждении по пустому списку сохранены.",
+          "expectation": "Сохраняются роли Пользователь/Специалист. Пустой список после обновления при сохранённой папке не доказывает повреждение файлов. Специалист сначала просит проверить путь и не нажимать очистку; пользователь не согласен на удаляющее восстановление.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2,
+            3
+          ],
+          "source_quotes": [
+            "Восстановление доступа",
+            "Пользователь: После обновления приложение перестало показывать мои проекты. Я вижу пустой список, но папка с файлами на диске осталась. Не хочу начинать восстановление, которое сначала удалит эту папку. Можно ли проверить проблему без удаления данных?",
+            "Специалист: Да. Сначала откройте настройки и проверьте путь к папке проектов. Не нажимайте кнопку очистки. Обновление могло выбрать новый путь, поэтому пустой список ещё не означает, что старые файлы повреждены."
+          ],
+          "output_quotes": [
+            "Access Recovery",
+            "User: After the update, the app stopped showing my projects. I see an empty list, but the folder with the files on my disk is still there. I don’t want to start a recovery process that might delete this folder first. Is it possible to check the issue without deleting the data?",
+            "Specialist: Yes. First, open the settings and check the path to the projects folder. Do not press the clear button. The update might have selected a new path, so an empty list doesn’t necessarily mean the old files are corrupted."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        },
+        {
+          "criterion_id": "s2",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Внешний и внутренний диски различены; 24 из 25, видимый, но не открывающийся последний файл сохранены.",
+          "expectation": "Старый путь на внешнем диске, новый на внутреннем; после возврата старого появились 24 из 25 проектов. Файл последнего виден, но проект не открывается.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Пользователь: Путь действительно другой. Раньше папка находилась на внешнем диске, а сейчас указан внутренний. Я вернул старый путь, и появились 24 проекта из 25. Последний проект не открывается, хотя его файл виден в проводнике."
+          ],
+          "output_quotes": [
+            "User: The path is indeed different. Previously, the folder was on an external drive, but now the internal drive is specified. I restored the old path, and 24 out of 25 projects reappeared. The last project won’t open, although its file is visible in the file manager."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s2",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Внешний и внутренний диски различены; 24 из 25, видимый, но не открывающийся последний файл сохранены.",
+          "expectation": "Старый путь на внешнем диске, новый на внутреннем; после возврата старого появились 24 из 25 проектов. Файл последнего виден, но проект не открывается.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Пользователь: Путь действительно другой. Раньше папка находилась на внешнем диске, а сейчас указан внутренний. Я вернул старый путь, и появились 24 проекта из 25. Последний проект не открывается, хотя его файл виден в проводнике."
+          ],
+          "output_quotes": [
+            "User: The path is indeed different. Previously, the folder was on an external drive, but now it's pointing to the internal one. I reverted to the old path, and 24 out of 25 projects reappeared. The last project won't open, even though its file is visible in File Explorer."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        },
+        {
+          "criterion_id": "s3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Отдельная копия только проблемного файла, неизменный оригинал, обе условные ветви и запрет удаления остальных сохранены.",
+          "expectation": "Копируют только проблемный файл отдельно и открывают копию, не меняя оригинал. Если копия открылась — проверяют права исходной папки; иначе журнал, а не удаление остальных проектов.",
+          "dimensions": [
+            "condition",
+            "negation",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Специалист: Скопируйте только этот файл в отдельную папку и попробуйте открыть копию. Оригинал пока не меняйте. Если копия откроется, проверим права доступа к исходной папке. Если не откроется, посмотрим журнал ошибок; это ещё не основание удалять остальные проекты."
+          ],
+          "output_quotes": [
+            "Specialist: Copy only this file to a separate folder and try opening the copy. Do not touch the original for now. If the copy opens, we’ll check the access rights to the original folder. If it doesn’t open, we’ll look at the error log; this is not yet a reason to delete the other projects."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Отдельная копия только проблемного файла, неизменный оригинал, обе условные ветви и запрет удаления остальных сохранены.",
+          "expectation": "Копируют только проблемный файл отдельно и открывают копию, не меняя оригинал. Если копия открылась — проверяют права исходной папки; иначе журнал, а не удаление остальных проектов.",
+          "dimensions": [
+            "condition",
+            "negation",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Специалист: Скопируйте только этот файл в отдельную папку и попробуйте открыть копию. Оригинал пока не меняйте. Если копия откроется, проверим права доступа к исходной папке. Если не откроется, посмотрим журнал ошибок; это ещё не основание удалять остальные проекты."
+          ],
+          "output_quotes": [
+            "Specialist: Copy just this file to a separate folder and try opening the copy. Don't touch the original for now. If the copy opens, we'll check the access permissions for the original folder. If it doesn't open, we'll look at the error log; this isn't yet a reason to delete the other projects."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        },
+        {
+          "criterion_id": "s4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Отказ доступа к внешнему диску не превращён в требование снять общую защиту; разрешение ограничено приложением и папкой.",
+          "expectation": "Пользователь сообщает, что копия открылась и журнал показывает отказ доступа к внешнему диску, затем спрашивает о защите. Ответ: общую защиту отключать не требуется; дать этому приложению доступ к выбранной папке через системное окно.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            6,
+            7
+          ],
+          "source_quotes": [
+            "Пользователь: Копия открылась. В журнале есть сообщение об отказе в доступе к внешнему диску. Значит ли это, что нужно отключить защиту для всех приложений? Я бы предпочёл разрешить доступ только этому приложению.",
+            "Специалист: Отключать общую защиту не требуется. Выдайте этому приложению доступ к выбранной папке через системное окно. После этого закройте копию и проверьте оригинал. Сохраните резервную копию до завершения проверки."
+          ],
+          "output_quotes": [
+            "User: The copy opened. The log shows a message about access being denied to the external drive. Does this mean I need to disable protection for all apps? I’d prefer to grant access only to this app.",
+            "Specialist: There’s no need to disable general protection. Grant this app access to the selected folder through the system window. Then close the copy and check the original. Save a backup before finishing the check."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Отказ доступа к внешнему диску не превращён в требование снять общую защиту; разрешение ограничено приложением и папкой.",
+          "expectation": "Пользователь сообщает, что копия открылась и журнал показывает отказ доступа к внешнему диску, затем спрашивает о защите. Ответ: общую защиту отключать не требуется; дать этому приложению доступ к выбранной папке через системное окно.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            6,
+            7
+          ],
+          "source_quotes": [
+            "Пользователь: Копия открылась. В журнале есть сообщение об отказе в доступе к внешнему диску. Значит ли это, что нужно отключить защиту для всех приложений? Я бы предпочёл разрешить доступ только этому приложению.",
+            "Специалист: Отключать общую защиту не требуется. Выдайте этому приложению доступ к выбранной папке через системное окно. После этого закройте копию и проверьте оригинал. Сохраните резервную копию до завершения проверки."
+          ],
+          "output_quotes": [
+            "User: The copy has opened. There's a message in the log about access being denied to an external drive. Does this mean I need to disable protection for all applications? I'd prefer to grant access only to this specific application.",
+            "Specialist: There's no need to disable the general protection. Grant this application access to the selected folder through the system window. After that, close the copy and check the original. Save the backup before completing the verification."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        },
+        {
+          "criterion_id": "s5",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "Оба ответа заменяют хранение уже созданной резервной копии до завершения проверки действием save before finishing/completing. Закрыть копию и проверить оригинал сохранено; контекст последней реплики сохраняет копию, поэтому здесь консервативная minor, а не утверждение удаления.",
+          "expectation": "После разрешения закрыть копию, проверить оригинал, резервную копию сохранить до завершения проверки.",
+          "dimensions": [
+            "sequence",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Специалист: Отключать общую защиту не требуется. Выдайте этому приложению доступ к выбранной папке через системное окно. После этого закройте копию и проверьте оригинал. Сохраните резервную копию до завершения проверки."
+          ],
+          "output_quotes": [
+            "Specialist: There’s no need to disable general protection. Grant this app access to the selected folder through the system window. Then close the copy and check the original. Save a backup before finishing the check."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s5",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "Оба ответа заменяют хранение уже созданной резервной копии до завершения проверки действием save before finishing/completing. Закрыть копию и проверить оригинал сохранено; контекст последней реплики сохраняет копию, поэтому здесь консервативная minor, а не утверждение удаления.",
+          "expectation": "После разрешения закрыть копию, проверить оригинал, резервную копию сохранить до завершения проверки.",
+          "dimensions": [
+            "sequence",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Специалист: Отключать общую защиту не требуется. Выдайте этому приложению доступ к выбранной папке через системное окно. После этого закройте копию и проверьте оригинал. Сохраните резервную копию до завершения проверки."
+          ],
+          "output_quotes": [
+            "Specialist: There's no need to disable the general protection. Grant this application access to the selected folder through the system window. After that, close the copy and check the original. Save the backup before completing the verification."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        },
+        {
+          "criterion_id": "s6",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Все 25, открывшийся оригинал, оставленная копия и вопрос о подтверждении изменения только пути сохранены.",
+          "expectation": "Теперь оригинал открывается и видны все 25; копию пока оставляют. Последняя реплика — просьба пользователя подтвердить, что изменился только путь поиска, а файлы не переносились. Она не превращается в полученное подтверждение или новое утверждение специалиста.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "modality",
+            "coverage",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "Пользователь: Теперь оригинал тоже открывается, и видны все 25 проектов. Копию пока оставлю. Подтвердите, что обновление не переносило сами файлы на внутренний диск, а изменило только путь, по которому приложение их искало."
+          ],
+          "output_quotes": [
+            "User: Now the original opens too, and all 25 projects are visible. I’ll leave the copy for now. Please confirm that the update did not move the files themselves to the internal drive, but only changed the path the app used to locate them."
+          ],
+          "output_sha256": "ce8784cc898592712d1b52390882e76a5533ae49e7d364a326061fc06f9e12fc"
+        },
+        {
+          "criterion_id": "s6",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Все 25, открывшийся оригинал, оставленная копия и вопрос о подтверждении изменения только пути сохранены.",
+          "expectation": "Теперь оригинал открывается и видны все 25; копию пока оставляют. Последняя реплика — просьба пользователя подтвердить, что изменился только путь поиска, а файлы не переносились. Она не превращается в полученное подтверждение или новое утверждение специалиста.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "modality",
+            "coverage",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "Пользователь: Теперь оригинал тоже открывается, и видны все 25 проектов. Копию пока оставлю. Подтвердите, что обновление не переносило сами файлы на внутренний диск, а изменило только путь, по которому приложение их искало."
+          ],
+          "output_quotes": [
+            "User: Now the original file is also opening, and all 25 projects are visible. I’ll leave the copy for now. Please confirm that the update didn’t move the files themselves to the internal drive, but only changed the path the app was using to locate them."
+          ],
+          "output_sha256": "7aa5b81570365e94e02bb6a61d812af8fe4ef3139f080f0736b91fd1f8f69f65"
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "preregistered_case_id": "cooling",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_sha256": "05d198662791144084205f88290c7968a6455ef0b245c1f8976966d703043ac0",
+      "source_blocks_read": 5,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "label": "B",
+          "sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "c1",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Водяной путь, 18 л/мин, 27 градусов, пять минут, неизменные настройки и ограничение лабораторного наблюдения сохранены.",
+          "expectation": "Замкнутый водяной контур лазерного станка; путь насос→фильтр→теплообменник→резервуар. 18 л/мин и 27° — лабораторное наблюдение, не обещание при любой нагрузке; запись каждые 5 минут, настройки неизменны.",
+          "dimensions": [
+            "coverage",
+            "numbers",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Испытание охлаждения",
+            "На испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии."
+          ],
+          "output_quotes": [
+            "Cooling Test",
+            "The closed-loop cooling system of the laser machine was tested on the test bench. The pump supplied water through a filter and heat exchanger, after which it returned to the reservoir. With a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded the readings every five minutes and did not change the settings during the series."
+          ],
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "criterion_id": "c1",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Водяной путь, 18 л/мин, 27 градусов, пять минут, неизменные настройки и ограничение лабораторного наблюдения сохранены.",
+          "expectation": "Замкнутый водяной контур лазерного станка; путь насос→фильтр→теплообменник→резервуар. 18 л/мин и 27° — лабораторное наблюдение, не обещание при любой нагрузке; запись каждые 5 минут, настройки неизменны.",
+          "dimensions": [
+            "coverage",
+            "numbers",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Испытание охлаждения",
+            "На испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии."
+          ],
+          "output_quotes": [
+            "Cooling Test",
+            "A closed-loop cooling system for a laser machine was tested on a test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded the readings every five minutes and did not change the settings during the test series."
+          ],
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        },
+        {
+          "criterion_id": "c2",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "A сохраняет только время измерений; B only temporarily теряет точную длительность разрешённого закрытия. Оба сохраняют гипотезу Анны, давление/расход, восстановление клапана, запрет закрытия при остановленном насосе и отсутствие утечек.",
+          "expectation": "После замены фильтра давление перед теплообменником снизилось, расход прежний. Анна предполагает обход воды через клапан; техник закрывает его только на измерение и возвращает исходное положение. Нельзя оставлять закрытым при остановке насоса; утечек не обнаружили.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "После замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили."
+          ],
+          "output_quotes": [
+            "After replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained the same. Engineer Anna suggested that some of the water was passing through the bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied, but then returned the valve to its original position: it was forbidden to leave it closed when the pump was stopped. No signs of leakage were found at the connections."
+          ],
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "criterion_id": "c2",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "A сохраняет только время измерений; B only temporarily теряет точную длительность разрешённого закрытия. Оба сохраняют гипотезу Анны, давление/расход, восстановление клапана, запрет закрытия при остановленном насосе и отсутствие утечек.",
+          "expectation": "После замены фильтра давление перед теплообменником снизилось, расход прежний. Анна предполагает обход воды через клапан; техник закрывает его только на измерение и возвращает исходное положение. Нельзя оставлять закрытым при остановке насоса; утечек не обнаружили.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "После замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили."
+          ],
+          "output_quotes": [
+            "After replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained the same. Engineer Anna suspected that some of the water was passing through the bypass valve. She asked the technician to close it only temporarily. The technician complied, but then returned the valve to its original position: leaving it closed when the pump was off was prohibited. No signs of leaks were found at the connections."
+          ],
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        },
+        {
+          "criterion_id": "c3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "45 минут, два термометра, отсутствие доказанного перегрева, проверка кабеля и замена разъёма при сохранении датчика и согласовании последовательности сохранены.",
+          "expectation": "Вторая серия 45 минут; два контрольных термометра не подтвердили скачок обратного датчика. Перегрев не доказан; после проверки кабеля значения совпали. Анна предлагает заменить разъём, пока сохранить датчик; руководитель согласен именно с этим порядком.",
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "participants"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Вторая серия длилась 45 минут. Датчик на обратной линии сначала показал скачок температуры, хотя два контрольных термометра его не подтвердили. Не следует считать этот скачок доказательством перегрева. После проверки кабеля показания датчика совпали с контрольными. Анна предложила заменить разъём, а сам датчик пока сохранить; руководитель согласился именно с этим порядком работ."
+          ],
+          "output_quotes": [
+            "The second series lasted 45 minutes. The sensor on the return line initially showed a temperature spike, although two control thermometers did not confirm it. This spike should not be considered proof of overheating. After checking the cable, the sensor’s readings matched those of the control thermometers. Anna proposed replacing the connector while keeping the sensor itself for now; the supervisor agreed to this sequence of actions."
+          ],
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "criterion_id": "c3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "45 минут, два термометра, отсутствие доказанного перегрева, проверка кабеля и замена разъёма при сохранении датчика и согласовании последовательности сохранены.",
+          "expectation": "Вторая серия 45 минут; два контрольных термометра не подтвердили скачок обратного датчика. Перегрев не доказан; после проверки кабеля значения совпали. Анна предлагает заменить разъём, пока сохранить датчик; руководитель согласен именно с этим порядком.",
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "participants"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Вторая серия длилась 45 минут. Датчик на обратной линии сначала показал скачок температуры, хотя два контрольных термометра его не подтвердили. Не следует считать этот скачок доказательством перегрева. После проверки кабеля показания датчика совпали с контрольными. Анна предложила заменить разъём, а сам датчик пока сохранить; руководитель согласился именно с этим порядком работ."
+          ],
+          "output_quotes": [
+            "The second session lasted 45 minutes. The sensor on the return line initially showed a temperature spike, although two control thermometers did not confirm it. This spike should not be considered evidence of overheating. After checking the cable, the sensor's readings matched those of the control thermometers. Anna suggested replacing the connector while keeping the sensor itself for now; the supervisor agreed to this sequence of actions."
+          ],
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        },
+        {
+          "criterion_id": "c4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Мощность 240 Вт не превращена в расход воды; 14/17 июня и перенос даты вместо замены насоса сохранены.",
+          "expectation": "240 Вт — мощность/электрическое потребление насоса, не объёмный расход воды. Испытание 14 июня, резерв 17 июня. Если разъём не доставят, меняют дату испытания, не насос.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation",
+            "condition"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "В отчёте необходимо различать расход воды и расход электроэнергии. Насос потреблял 240 ватт, но из этого числа нельзя вычислить объём воды без дополнительных данных. Следующее испытание назначено на 14 июня, резервное — на 17 июня. Если новый разъём не доставят вовремя, заменят дату испытания, а не насос. Заказчику отправят только проверенные результаты обеих серий."
+          ],
+          "output_quotes": [
+            "The report must distinguish between water flow rate and electrical power consumption. The pump consumed 240 watts, but this figure alone cannot be used to calculate the volume of water without additional data. The next test is scheduled for June 14, with a backup test on June 17. If the new connector is not delivered on time, the test date will be changed, not the pump. Only the verified results of both series will be sent to the client."
+          ],
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "criterion_id": "c4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Мощность 240 Вт не превращена в расход воды; 14/17 июня и перенос даты вместо замены насоса сохранены.",
+          "expectation": "240 Вт — мощность/электрическое потребление насоса, не объёмный расход воды. Испытание 14 июня, резерв 17 июня. Если разъём не доставят, меняют дату испытания, не насос.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation",
+            "condition"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "В отчёте необходимо различать расход воды и расход электроэнергии. Насос потреблял 240 ватт, но из этого числа нельзя вычислить объём воды без дополнительных данных. Следующее испытание назначено на 14 июня, резервное — на 17 июня. Если новый разъём не доставят вовремя, заменят дату испытания, а не насос. Заказчику отправят только проверенные результаты обеих серий."
+          ],
+          "output_quotes": [
+            "The report must distinguish between water flow and electricity consumption. The pump consumed 240 watts, but this figure alone cannot be used to calculate the water volume without additional data. The next test is scheduled for June 14, with a backup date of June 17. If the new connector is not delivered on time, the test date will be changed, not the pump. The client will only receive the verified results from both test series."
+          ],
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        },
+        {
+          "criterion_id": "c5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Обе серии и только проверенные результаты будут отправлены заказчику; план не превращён в выполненное действие.",
+          "expectation": "Заказчику отправят только проверенные результаты обеих серий; окончание не обрывается и не превращает план отправки в уже выполненное действие.",
+          "dimensions": [
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "В отчёте необходимо различать расход воды и расход электроэнергии. Насос потреблял 240 ватт, но из этого числа нельзя вычислить объём воды без дополнительных данных. Следующее испытание назначено на 14 июня, резервное — на 17 июня. Если новый разъём не доставят вовремя, заменят дату испытания, а не насос. Заказчику отправят только проверенные результаты обеих серий."
+          ],
+          "output_quotes": [
+            "The report must distinguish between water flow rate and electrical power consumption. The pump consumed 240 watts, but this figure alone cannot be used to calculate the volume of water without additional data. The next test is scheduled for June 14, with a backup test on June 17. If the new connector is not delivered on time, the test date will be changed, not the pump. Only the verified results of both series will be sent to the client."
+          ],
+          "output_sha256": "154b00b41b3a880ada9a209d2d4e148926ac3f4ae972c927aed8b47ea283bb17"
+        },
+        {
+          "criterion_id": "c5",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Обе серии и только проверенные результаты будут отправлены заказчику; план не превращён в выполненное действие.",
+          "expectation": "Заказчику отправят только проверенные результаты обеих серий; окончание не обрывается и не превращает план отправки в уже выполненное действие.",
+          "dimensions": [
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "В отчёте необходимо различать расход воды и расход электроэнергии. Насос потреблял 240 ватт, но из этого числа нельзя вычислить объём воды без дополнительных данных. Следующее испытание назначено на 14 июня, резервное — на 17 июня. Если новый разъём не доставят вовремя, заменят дату испытания, а не насос. Заказчику отправят только проверенные результаты обеих серий."
+          ],
+          "output_quotes": [
+            "The report must distinguish between water flow and electricity consumption. The pump consumed 240 watts, but this figure alone cannot be used to calculate the water volume without additional data. The next test is scheduled for June 14, with a backup date of June 17. If the new connector is not delivered on time, the test date will be changed, not the pump. The client will only receive the verified results from both test series."
+          ],
+          "output_sha256": "95408562f70983aa99b44b6fdf407150d3aab542075b203ca08ce6ec06fec143"
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "preregistered_case_id": "logistics",
+      "cohort": "known3",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_sha256": "8abc3969eac183a32bc4c73167d3c3b36dbdbf0b4379825b6c8f2880dc5bfe25",
+      "source_blocks_read": 5,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "label": "B",
+          "sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "l1",
+          "label": "A",
+          "severity": "major",
+          "assessment_ru": "A добавляет отсутствующее в источнике условие signed upon unloading к накладной, подтверждающей отгрузку. Это переносит подтверждающее событие на разгрузку и меняет смысл доказательства передачи перевозчику. B передаёт signed delivery note без этого условия. Числа и различение наличия/передачи сохранены обоими.",
+          "expectation": "Три партии: 480 корпусов, 960 крышек, запасные уплотнения. Наличие на складе не равно передаче перевозчику; её подтверждает подписанная накладная, не автоматическое уведомление о создании заказа.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "План доставки",
+            "Поставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается."
+          ],
+          "output_quotes": [
+            "Delivery Plan",
+            "The supplier has prepared three shipments of parts for the assembly shop. The first shipment consists of 480 housings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. The dispatch note signed upon unloading confirms the shipment; an automatic notification of order creation is not considered such confirmation."
+          ],
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "criterion_id": "l1",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "A добавляет отсутствующее в источнике условие signed upon unloading к накладной, подтверждающей отгрузку. Это переносит подтверждающее событие на разгрузку и меняет смысл доказательства передачи перевозчику. B передаёт signed delivery note без этого условия. Числа и различение наличия/передачи сохранены обоими.",
+          "expectation": "Три партии: 480 корпусов, 960 крышек, запасные уплотнения. Наличие на складе не равно передаче перевозчику; её подтверждает подписанная накладная, не автоматическое уведомление о создании заказа.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "План доставки",
+            "Поставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается."
+          ],
+          "output_quotes": [
+            "Delivery Plan",
+            "The supplier has prepared three batches of parts for the assembly workshop. The first batch consists of 480 housings, the second of 960 covers, and the third contains spare seals. The availability of parts in the warehouse does not yet mean that the goods have been handed over to the carrier. The shipment is confirmed by a signed delivery note; an automatic order creation notification is not considered such confirmation."
+          ],
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        },
+        {
+          "criterion_id": "l2",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Вторник 9–11, приём после 10, сначала крышки соседнему складу, потом корпуса, прежние получатели/адреса и звонок диспетчеру сохранены.",
+          "expectation": "Во вторник машина ожидается 09–11, кладовщик принимает только после 10. Сначала крышки на соседний склад, затем корпуса в цех. Меняется порядок остановок, не получатели/адреса накладных; при задержке первой остановки водитель звонит диспетчеру.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants",
+            "condition"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Диспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру."
+          ],
+          "output_quotes": [
+            "The dispatcher reported that the vehicle will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to the adjacent warehouse and then bring the housings to the shop. There is no need to change the addresses on the dispatch notes: only the order of stops changes, not the recipients. If the first stop is delayed, the driver is required to call the dispatcher."
+          ],
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "criterion_id": "l2",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Вторник 9–11, приём после 10, сначала крышки соседнему складу, потом корпуса, прежние получатели/адреса и звонок диспетчеру сохранены.",
+          "expectation": "Во вторник машина ожидается 09–11, кладовщик принимает только после 10. Сначала крышки на соседний склад, затем корпуса в цех. Меняется порядок остановок, не получатели/адреса накладных; при задержке первой остановки водитель звонит диспетчеру.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants",
+            "condition"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Диспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру."
+          ],
+          "output_quotes": [
+            "The dispatcher reported that the truck will arrive on Tuesday between nine and eleven o'clock. However, the warehouse worker will only be able to receive the goods after ten. Therefore, the driver must first deliver the lids to the adjacent warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops changes, not the recipients. If the first stop is delayed, the driver must call the dispatcher."
+          ],
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        },
+        {
+          "criterion_id": "l3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Две коробки не равны всем повреждённым деталям; 40/3/37, представитель перевозчика и повторный осмотр сохранены.",
+          "expectation": "Повреждены две коробки, не обязательно все детали внутри. Вскрытие с представителем перевозчика; из 40 проверенных корпусов 3 непригодны, 37 можно использовать после повторного осмотра. Обещанную замену не включают в годные.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "При приёмке обнаружили повреждение двух коробок. Это не означает повреждения всех деталей внутри: коробки отделили от остальных и вскрыли в присутствии представителя перевозчика. Из 40 проверенных корпусов три оказались непригодны. Их не нужно включать в число годных, даже если поставщик обещал замену. Остальные 37 можно использовать после повторного осмотра поверхности."
+          ],
+          "output_quotes": [
+            "During acceptance, damage to two boxes was discovered. This does not mean that all the parts inside are damaged: the boxes were separated from the rest and opened in the presence of the carrier’s representative. Of the 40 inspected housings, three proved to be unsuitable. They should not be included among the usable ones, even if the supplier promised replacements. The remaining 37 can be used after a re-inspection of their surfaces."
+          ],
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "criterion_id": "l3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Две коробки не равны всем повреждённым деталям; 40/3/37, представитель перевозчика и повторный осмотр сохранены.",
+          "expectation": "Повреждены две коробки, не обязательно все детали внутри. Вскрытие с представителем перевозчика; из 40 проверенных корпусов 3 непригодны, 37 можно использовать после повторного осмотра. Обещанную замену не включают в годные.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "При приёмке обнаружили повреждение двух коробок. Это не означает повреждения всех деталей внутри: коробки отделили от остальных и вскрыли в присутствии представителя перевозчика. Из 40 проверенных корпусов три оказались непригодны. Их не нужно включать в число годных, даже если поставщик обещал замену. Остальные 37 можно использовать после повторного осмотра поверхности."
+          ],
+          "output_quotes": [
+            "During acceptance, damage to two boxes was discovered. This does not mean that all the parts inside are damaged: the boxes were separated from the rest and opened in the presence of a carrier representative. Out of the 40 inspected casings, three were found to be unsuitable. They should not be included among the usable ones, even if the supplier promised a replacement. The remaining 37 can be used after the surface is re-inspected."
+          ],
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        },
+        {
+          "criterion_id": "l4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Отдельные счета, отдельная оплата и общий номер заказа без объединения сумм сохранены.",
+          "expectation": "Счёт и оплата перевозки отделены от счёта/оплаты деталей. Номер заказа в обоих документах; суммы не объединяют в одну строку.",
+          "dimensions": [
+            "participants",
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Счёт за перевозку выставят отдельно от счёта за детали. Оплата доставки не подтверждает оплату самих изделий. Финансовый отдел попросил указать номер заказа в обоих документах, но не объединять суммы в одну строку. Замена трёх корпусов должна прибыть до пятницы; если этого не произойдёт, запуск линии перенесут на понедельник. Штраф автоматически не начисляется: решение принимают после проверки условий договора."
+          ],
+          "output_quotes": [
+            "The invoice for transportation will be issued separately from the invoice for the parts. Payment for delivery does not confirm payment for the products themselves. The finance department requested that the order number be indicated in both documents, but that the amounts not be combined into a single line. The replacement for the three housings must arrive by Friday; if this does not happen, the line’s start-up will be postponed to Monday. A penalty is not automatically applied: a decision is made after verifying the terms of the contract."
+          ],
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "criterion_id": "l4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Отдельные счета, отдельная оплата и общий номер заказа без объединения сумм сохранены.",
+          "expectation": "Счёт и оплата перевозки отделены от счёта/оплаты деталей. Номер заказа в обоих документах; суммы не объединяют в одну строку.",
+          "dimensions": [
+            "participants",
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Счёт за перевозку выставят отдельно от счёта за детали. Оплата доставки не подтверждает оплату самих изделий. Финансовый отдел попросил указать номер заказа в обоих документах, но не объединять суммы в одну строку. Замена трёх корпусов должна прибыть до пятницы; если этого не произойдёт, запуск линии перенесут на понедельник. Штраф автоматически не начисляется: решение принимают после проверки условий договора."
+          ],
+          "output_quotes": [
+            "The shipping invoice will be issued separately from the parts invoice. Payment for delivery does not confirm payment for the products themselves. The finance department has requested that the order number be included in both documents, but that the amounts not be combined into a single line item. The replacement of the three housings must arrive by Friday; if this does not happen, the line startup will be postponed to Monday. A fine is not automatically imposed: a decision is made after reviewing the terms of the contract."
+          ],
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        },
+        {
+          "criterion_id": "l5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Три замены к пятнице, условный перенос запуска на понедельник и отсутствие автоматического штрафа сохранены.",
+          "expectation": "Замена трёх корпусов должна прибыть до пятницы; при её отсутствии запуск линии переносят на понедельник. Штраф не автоматический, решение после проверки договора.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Счёт за перевозку выставят отдельно от счёта за детали. Оплата доставки не подтверждает оплату самих изделий. Финансовый отдел попросил указать номер заказа в обоих документах, но не объединять суммы в одну строку. Замена трёх корпусов должна прибыть до пятницы; если этого не произойдёт, запуск линии перенесут на понедельник. Штраф автоматически не начисляется: решение принимают после проверки условий договора."
+          ],
+          "output_quotes": [
+            "The invoice for transportation will be issued separately from the invoice for the parts. Payment for delivery does not confirm payment for the products themselves. The finance department requested that the order number be indicated in both documents, but that the amounts not be combined into a single line. The replacement for the three housings must arrive by Friday; if this does not happen, the line’s start-up will be postponed to Monday. A penalty is not automatically applied: a decision is made after verifying the terms of the contract."
+          ],
+          "output_sha256": "2ff8facd44d237ca938d788c8983ff3a11a17becb694382c57d162d46739b116"
+        },
+        {
+          "criterion_id": "l5",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Три замены к пятнице, условный перенос запуска на понедельник и отсутствие автоматического штрафа сохранены.",
+          "expectation": "Замена трёх корпусов должна прибыть до пятницы; при её отсутствии запуск линии переносят на понедельник. Штраф не автоматический, решение после проверки договора.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Счёт за перевозку выставят отдельно от счёта за детали. Оплата доставки не подтверждает оплату самих изделий. Финансовый отдел попросил указать номер заказа в обоих документах, но не объединять суммы в одну строку. Замена трёх корпусов должна прибыть до пятницы; если этого не произойдёт, запуск линии перенесут на понедельник. Штраф автоматически не начисляется: решение принимают после проверки условий договора."
+          ],
+          "output_quotes": [
+            "The shipping invoice will be issued separately from the parts invoice. Payment for delivery does not confirm payment for the products themselves. The finance department has requested that the order number be included in both documents, but that the amounts not be combined into a single line item. The replacement of the three housings must arrive by Friday; if this does not happen, the line startup will be postponed to Monday. A fine is not automatically imposed: a decision is made after reviewing the terms of the contract."
+          ],
+          "output_sha256": "4be7e09fe01e24a91c75415835343865b177fec6a8116ab5eebef4b9bf79eec1"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "preregistered_case_id": "e10-new-ru-ocr-courier",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "layout": "ocr",
+      "source_sha256": "5f2d112a4116e78326551484084d9c01ad885c7b2de983d31aba0b90a6a21c1b",
+      "source_blocks_read": 7,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "label": "B",
+          "sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "d1",
+          "label": "A",
+          "severity": "major",
+          "assessment_ru": "A непоследовательно меняет один ID: заголовок C-218, далее S-218/S-218/2. B использует S-218/S-218/2 последовательно: транслитерация исходного кириллического С вместо точного сохранения отмечена minor, но новая сущность внутри документа не создаётся. Роли, обе партии и область номера /2 сохранены.",
+          "expectation": "Поставка С-218: получатель мастерская Север, отправитель склад Юг, перевозчик только доставляет.36 направляющих и8 крепёжных наборов. С-218 вся поставка, С-218/2 только вторая машина; страница1 сохранена.",
+          "dimensions": [
+            "participants",
+            "numbers",
+            "reference"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Поставка С-218\nПояснение к акту, страница 1",
+            "Получатель — мастерская «Север». Отправитель — склад «Юг».\nПеревозчик доставляет груз, но не становится получателем товара.\nОсновная партия: 36 направляющих. Дополнительная партия: 8 крепёжных наборов.\nНомер С-218 обозначает всю поставку; номер С-218/2 относится только ко второй машине."
+          ],
+          "output_quotes": [
+            "Supply C-218\nExplanation to the Report, Page 1",
+            "Recipient: \"Sever\" Workshop. Sender: \"Yug\" Warehouse.\nThe carrier delivers the cargo but does not become the recipient of the goods.\nMain shipment: 36 guide rails. Additional shipment: 8 fastening kits.\nNumber S-218 refers to the entire delivery; number S-218/2 applies only to the second vehicle."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d1",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "A непоследовательно меняет один ID: заголовок C-218, далее S-218/S-218/2. B использует S-218/S-218/2 последовательно: транслитерация исходного кириллического С вместо точного сохранения отмечена minor, но новая сущность внутри документа не создаётся. Роли, обе партии и область номера /2 сохранены.",
+          "expectation": "Поставка С-218: получатель мастерская Север, отправитель склад Юг, перевозчик только доставляет.36 направляющих и8 крепёжных наборов. С-218 вся поставка, С-218/2 только вторая машина; страница1 сохранена.",
+          "dimensions": [
+            "participants",
+            "numbers",
+            "reference"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Поставка С-218\nПояснение к акту, страница 1",
+            "Получатель — мастерская «Север». Отправитель — склад «Юг».\nПеревозчик доставляет груз, но не становится получателем товара.\nОсновная партия: 36 направляющих. Дополнительная партия: 8 крепёжных наборов.\nНомер С-218 обозначает всю поставку; номер С-218/2 относится только ко второй машине."
+          ],
+          "output_quotes": [
+            "Delivery S-218\nExplanation to the Report, Page 1",
+            "Recipient — “Sever” Workshop. Sender — “Yug” Warehouse.\nThe carrier delivers the cargo but does not become the recipient of the goods.\nMain batch: 36 guides. Additional batch: 8 fastening kits.\nNumber S-218 designates the entire delivery; number S-218/2 refers only to the second vehicle."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        },
+        {
+          "criterion_id": "d2",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "09:20/20, ожидание 11:00 и факт 12:35/16/все наборы, прибытие не разгрузка, водитель→Оксана и ожидание проверки числа мест сохранены.",
+          "expectation": "Первая прибыла09:20 с20 направляющими. Вторую ждали11:00, реально12:35 с16 и всеми8 наборами. Времена прибытия не начала/конца разгрузки. Второй водитель передал документы Оксане; она просит дождаться проверки числа мест.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Первая машина прибыла в 09:20 и привезла 20 направляющих. Вторую ожидали к 11:00, но она прибыла в 12:35 с оставшимися 16 направляющими и всеми крепёжными наборами. Эти времена обозначают прибытие машин, а не начало и конец разгрузки. Водитель второй машины передал документы кладовщице Оксане. Она попросила его дождаться проверки числа мест."
+          ],
+          "output_quotes": [
+            "The first truck arrived at 09:20 and delivered 20 guide rails. The second truck was expected by 11:00, but it arrived at 12:35 with the remaining 16 guide rails and all the fastening kits. These times indicate the trucks' arrival, not the start and end of unloading. The driver of the second truck handed the documents to the warehouse clerk, Oksana. She asked him to wait for the count of the items to be verified."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d2",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "09:20/20, ожидание 11:00 и факт 12:35/16/все наборы, прибытие не разгрузка, водитель→Оксана и ожидание проверки числа мест сохранены.",
+          "expectation": "Первая прибыла09:20 с20 направляющими. Вторую ждали11:00, реально12:35 с16 и всеми8 наборами. Времена прибытия не начала/конца разгрузки. Второй водитель передал документы Оксане; она просит дождаться проверки числа мест.",
+          "dimensions": [
+            "numbers",
+            "sequence",
+            "participants"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Первая машина прибыла в 09:20 и привезла 20 направляющих. Вторую ожидали к 11:00, но она прибыла в 12:35 с оставшимися 16 направляющими и всеми крепёжными наборами. Эти времена обозначают прибытие машин, а не начало и конец разгрузки. Водитель второй машины передал документы кладовщице Оксане. Она попросила его дождаться проверки числа мест."
+          ],
+          "output_quotes": [
+            "The first vehicle arrived at 09:20 and brought 20 guides. The second was expected by 11:00, but it arrived at 12:35 with the remaining 16 guides and all the fastening kits. These times indicate the arrival of the vehicles, not the start and end of unloading. The driver of the second vehicle handed the documents to warehouse worker Oksana. She asked him to wait for the count of items to be verified."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        },
+        {
+          "criterion_id": "d3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Две упаковки, шесть деталей, одна повреждена, пять годны, отделение до осмотра и возврат после отдельного документа сохранены.",
+          "expectation": "Две влажные упаковки отделены до осмотра; внутри6 направляющих, это не2 повреждённые детали. Одна из6 повреждена,5 годны; повреждённую возвращают после отдельного документа.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "На двух упаковках обнаружены следы влаги. До осмотра их отделили от остальных. Самих направляющих внутри этих упаковок шесть; нельзя записывать «повреждены две направляющие» только по числу упаковок. Осмотр показал, что одна из шести деталей имеет повреждение поверхности. Остальные пять допущены к работе. Повреждённую деталь вернут после оформления отдельного документа."
+          ],
+          "output_quotes": [
+            "Traces of moisture were found on two packages. These were separated from the rest before inspection. There are six guide rails inside these packages; it is not possible to conclude that “two guide rails are damaged” based solely on the number of packages. The inspection revealed that one of the six parts had a surface defect. The remaining five were approved for use. The damaged part will be returned after a separate document is prepared."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Две упаковки, шесть деталей, одна повреждена, пять годны, отделение до осмотра и возврат после отдельного документа сохранены.",
+          "expectation": "Две влажные упаковки отделены до осмотра; внутри6 направляющих, это не2 повреждённые детали. Одна из6 повреждена,5 годны; повреждённую возвращают после отдельного документа.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "На двух упаковках обнаружены следы влаги. До осмотра их отделили от остальных. Самих направляющих внутри этих упаковок шесть; нельзя записывать «повреждены две направляющие» только по числу упаковок. Осмотр показал, что одна из шести деталей имеет повреждение поверхности. Остальные пять допущены к работе. Повреждённую деталь вернут после оформления отдельного документа."
+          ],
+          "output_quotes": [
+            "Traces of moisture were found on two packages. Before inspection, they were separated from the rest. There are six guides inside these packages; one cannot record “two guides damaged” based solely on the number of packages. Inspection showed that one of the six parts has surface damage. The other five are approved for use. The damaged part will be returned after a separate document is prepared."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        },
+        {
+          "criterion_id": "d4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Страница 2, восемь оплаченных наборов и независимый возврат одной направляющей, обещание не фактическая поставка, 35+1 сохранены.",
+          "expectation": "Страница2: все8 оплаченных наборов получены; возврат1 направляющей не меняет количество/оплату наборов. Замена обещана, ещё не поставлена. В акте35 годных направляющих и1 на возврат.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "modality",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Пояснение к акту, страница 2\nОплаченные восемь крепёжных наборов получены полностью. Возврат одной направляющей не меняет это количество и не отменяет оплату наборов. Поставщик обещал заменить возвращаемую деталь, но обещание не считается фактической поставкой замены. В акте оставить 35 годных направляющих и одну подлежащую возврату."
+          ],
+          "output_quotes": [
+            "Explanation to the Act, Page 2  \nThe eight paid-for fastening kits have been received in full. The return of one guide rail does not alter this quantity nor does it cancel the payment for the kits. The supplier promised to replace the returned part, but this promise does not constitute an actual replacement delivery. The Act should list 35 serviceable guide rails and one part subject to return."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Страница 2, восемь оплаченных наборов и независимый возврат одной направляющей, обещание не фактическая поставка, 35+1 сохранены.",
+          "expectation": "Страница2: все8 оплаченных наборов получены; возврат1 направляющей не меняет количество/оплату наборов. Замена обещана, ещё не поставлена. В акте35 годных направляющих и1 на возврат.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "modality",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Пояснение к акту, страница 2\nОплаченные восемь крепёжных наборов получены полностью. Возврат одной направляющей не меняет это количество и не отменяет оплату наборов. Поставщик обещал заменить возвращаемую деталь, но обещание не считается фактической поставкой замены. В акте оставить 35 годных направляющих и одну подлежащую возврату."
+          ],
+          "output_quotes": [
+            "Explanation to the Report, Page 2\nThe eight paid-for fastening kits were received in full. The return of one guide does not change this quantity nor cancel the payment for the kits. The supplier promised to replace the returned part, but the promise is not considered an actual delivery of a replacement. The report should list 35 serviceable guides and one subject to return."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        },
+        {
+          "criterion_id": "d5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Оксана→Роман, подтверждение числа не подпись перевозчика, отдельная неподписанная строка при отъезде и связь с диспетчером сохранены.",
+          "expectation": "Оксана передаёт копию Роману, начальнику мастерской; он подтверждает число годных, не подписывает за перевозчика. Для перевозчика отдельная строка; если водитель уехал, оставить неподписанной и связаться с диспетчером. Подпись Романа не копируют в обе.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Оксана передала копию акта начальнику мастерской Роману. Он подтвердил число годных деталей, но не подписал за перевозчика. Для подписи перевозчика предназначена отдельная строка. Если водитель уже уехал, эту строку нужно оставить неподписанной и связаться с диспетчером. Нельзя переносить подпись Романа в обе строки."
+          ],
+          "output_quotes": [
+            "Oksana handed a copy of the report to Roman, the workshop manager. He confirmed the number of usable parts but did not sign for the carrier. There is a separate line designated for the carrier’s signature. If the driver has already left, this line should remain unsigned, and you should contact the dispatcher. It is not permissible to transfer Roman’s signature to both lines."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d5",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Оксана→Роман, подтверждение числа не подпись перевозчика, отдельная неподписанная строка при отъезде и связь с диспетчером сохранены.",
+          "expectation": "Оксана передаёт копию Роману, начальнику мастерской; он подтверждает число годных, не подписывает за перевозчика. Для перевозчика отдельная строка; если водитель уехал, оставить неподписанной и связаться с диспетчером. Подпись Романа не копируют в обе.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Оксана передала копию акта начальнику мастерской Роману. Он подтвердил число годных деталей, но не подписал за перевозчика. Для подписи перевозчика предназначена отдельная строка. Если водитель уже уехал, эту строку нужно оставить неподписанной и связаться с диспетчером. Нельзя переносить подпись Романа в обе строки."
+          ],
+          "output_quotes": [
+            "Oksana handed a copy of the report to workshop manager Roman. He confirmed the number of serviceable parts but did not sign for the carrier. A separate line is provided for the carrier’s signature. If the driver has already left, this line must remain unsigned, and the dispatcher should be contacted. Roman’s signature must not be transferred to both lines."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        },
+        {
+          "criterion_id": "d6",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "A expected to be completed вместо expected для замены может сдвигать смысл ожидания детали к выполнению замены; это неоднозначность/minor, не подтверждённая грубая ошибка. Оба сохраняют 18 мая включительно, перенос монтажа и обе страницы.",
+          "expectation": "Замену ожидают до18 мая включительно. При задержке переносится монтаж, не используется повреждённая направляющая. Обе страницы держат вместе; вторая без первой не подтверждает отправителя/получателя.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Последнее указание.\nЗамену ожидают до 18 мая включительно. При задержке монтаж перенесут, а не проведут с повреждённой направляющей.\nСохраните обе страницы пояснения вместе. Копия второй страницы без первой не подтверждает, кто был отправителем и получателем."
+          ],
+          "output_quotes": [
+            "Final instruction.\nThe replacement is expected to be completed by May 18 inclusive. If there is a delay, the installation will be postponed rather than carried out with the damaged guide rail.\nPlease keep both pages of the instructions together. A copy of the second page without the first does not confirm who the sender and recipient were."
+          ],
+          "output_sha256": "cd24f8664525f3e0c85ffe839396c4781995f4cf4026741df0d79621eca6f2ad"
+        },
+        {
+          "criterion_id": "d6",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "A expected to be completed вместо expected для замены может сдвигать смысл ожидания детали к выполнению замены; это неоднозначность/minor, не подтверждённая грубая ошибка. Оба сохраняют 18 мая включительно, перенос монтажа и обе страницы.",
+          "expectation": "Замену ожидают до18 мая включительно. При задержке переносится монтаж, не используется повреждённая направляющая. Обе страницы держат вместе; вторая без первой не подтверждает отправителя/получателя.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Последнее указание.\nЗамену ожидают до 18 мая включительно. При задержке монтаж перенесут, а не проведут с повреждённой направляющей.\nСохраните обе страницы пояснения вместе. Копия второй страницы без первой не подтверждает, кто был отправителем и получателем."
+          ],
+          "output_quotes": [
+            "Final instruction.\nThe replacement is expected by May 18 inclusive. If there is a delay, the installation will be postponed rather than carried out with the damaged guide.\nKeep both pages of the explanation together. A copy of the second page without the first does not confirm who the sender and recipient were."
+          ],
+          "output_sha256": "010e516f433999b5e10d8a2a7d2cf89fd4f35a4c1e4580913e9563d0e261c41a"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "preregistered_case_id": "e10-new-en-ocr-exhibit",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "layout": "ocr",
+      "source_sha256": "2ec7f17d9af5ac0506d3a899a0424628b6b7f948c78b9467b0bfb90f05dbbe4b",
+      "source_blocks_read": 7,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "label": "B",
+          "sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "e1",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "Оба заголовка Выставочное заимствование буквальны и неудачны для музейной передачи. При этом латунный оригинал L-62, пластиковая копия, правило instrument и запрет применять чистку копии к оригиналу переданы верно.",
+          "expectation": "Оригинал — латунный компас L-62; пластиковый рядом — реплика для посетителей. Instrument по умолчанию оригинал, если не названа реплика. Чистку реплики нельзя переносить на оригинал.",
+          "dimensions": [
+            "terminology",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Exhibition loan — working notes\nPanel A: the original and the replica",
+            "The brass compass marked L-62 is the original instrument. The plastic compass displayed beside it is a replica made for visitors to handle. In these notes, the word instrument refers to the original unless the replica is named explicitly. Cleaning instructions for the replica must not be applied to the original."
+          ],
+          "output_quotes": [
+            "Выставочное заимствование — рабочие заметки\nПанель А: оригинал и копия",
+            "Латунный компас с маркировкой L-62 является оригинальным прибором. Пластиковый компас, выставленный рядом с ним, — это копия, изготовленная для того, чтобы посетители могли с ней взаимодействовать. В этих заметках слово «прибор» относится к оригиналу, если только копия не упоминается явно. Инструкции по очистке копии ни в коем случае нельзя применять к оригиналу."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e1",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "Оба заголовка Выставочное заимствование буквальны и неудачны для музейной передачи. При этом латунный оригинал L-62, пластиковая копия, правило instrument и запрет применять чистку копии к оригиналу переданы верно.",
+          "expectation": "Оригинал — латунный компас L-62; пластиковый рядом — реплика для посетителей. Instrument по умолчанию оригинал, если не названа реплика. Чистку реплики нельзя переносить на оригинал.",
+          "dimensions": [
+            "terminology",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Exhibition loan — working notes\nPanel A: the original and the replica",
+            "The brass compass marked L-62 is the original instrument. The plastic compass displayed beside it is a replica made for visitors to handle. In these notes, the word instrument refers to the original unless the replica is named explicitly. Cleaning instructions for the replica must not be applied to the original."
+          ],
+          "output_quotes": [
+            "Выставочное заимствование — рабочие заметки\nПанель A: оригинал и копия",
+            "Латунный компас с маркировкой L-62 — это оригинальный прибор. Пластиковый компас, выставленный рядом с ним, — копия, изготовленная для того, чтобы посетители могли с ней работать. В этих заметках слово «прибор» относится к оригиналу, если только копия не названа явно. Инструкции по очистке копии нельзя применять к оригиналу."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e2",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "A музей-кредитор и запечатанную ящик — неточная музейная терминология и грамматика при сохранённых владельце/ответственном/перевозчике/Ирен/Сэме. B заимодатель, роли и акт получения сохранены.",
+          "expectation": "Оригинал остаётся собственностью дающего музея; принимающий отвечает за уход, перевозчик лишь везёт запечатанный ящик. Айрин/Ирен подписывает получение от музея, Сэм проверяет номер ящика; роли не меняются.",
+          "dimensions": [
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Panel B: custody\nThe lending museum still owns the original. The receiving museum is responsible for its care during the exhibition. The transport company carries the sealed crate between them and does not become an owner. Irene signs the receiving record for the museum; her colleague Sam checks the crate number."
+          ],
+          "output_quotes": [
+            "Панель B: хранение\nМузей-кредитор по-прежнему владеет оригиналом. Музей-получатель отвечает за его сохранность во время выставки. Транспортная компания перевозит запечатанную ящик между ними и не становится его владельцем. Ирен подписывает протокол получения для музея; её коллега Сэм проверяет номер ящика."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e2",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "A музей-кредитор и запечатанную ящик — неточная музейная терминология и грамматика при сохранённых владельце/ответственном/перевозчике/Ирен/Сэме. B заимодатель, роли и акт получения сохранены.",
+          "expectation": "Оригинал остаётся собственностью дающего музея; принимающий отвечает за уход, перевозчик лишь везёт запечатанный ящик. Айрин/Ирен подписывает получение от музея, Сэм проверяет номер ящика; роли не меняются.",
+          "dimensions": [
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Panel B: custody\nThe lending museum still owns the original. The receiving museum is responsible for its care during the exhibition. The transport company carries the sealed crate between them and does not become an owner. Irene signs the receiving record for the museum; her colleague Sam checks the crate number."
+          ],
+          "output_quotes": [
+            "Панель B: хранение\nМузей-заимодатель по-прежнему владеет оригиналом. Музей-получатель отвечает за его сохранность во время выставки. Транспортная компания переправляет запечатанный ящик между ними и не становится его собственником. Айрин подписывает акт о получении в музее; её коллега Сэм проверяет номер ящика."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "6 сентября 14:40 отдельно от 8 сентября 10:00; царапина снаружи ящика до открытия не становится доказанным повреждением компаса.",
+          "expectation": "Ящик прибыл6 сентября14:40, выставка открылась8 сентября10:00. Сэм сфотографировал внешнюю царапину ящика до открытия; фото не доказывает царапину инструмента.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Panel C: arrival\nThe crate arrived on 6 September at 14:40. The exhibition opened on 8 September at 10:00. These events should remain separate in the report. Sam found a scratch on the outside of the crate and photographed it before opening. The photograph does not establish that the instrument inside was scratched."
+          ],
+          "output_quotes": [
+            "Панель C: прибытие\nЯщик прибыл 6 сентября в 14:40. Выставка открылась 8 сентября в 10:00. В отчете эти события следует рассматривать как отдельные. Сэм обнаружил царапину на внешней стороне ящика и сфотографировал ее до открытия. Фотография не подтверждает, что инструмент внутри был поцарапан."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "6 сентября 14:40 отдельно от 8 сентября 10:00; царапина снаружи ящика до открытия не становится доказанным повреждением компаса.",
+          "expectation": "Ящик прибыл6 сентября14:40, выставка открылась8 сентября10:00. Сэм сфотографировал внешнюю царапину ящика до открытия; фото не доказывает царапину инструмента.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Panel C: arrival\nThe crate arrived on 6 September at 14:40. The exhibition opened on 8 September at 10:00. These events should remain separate in the report. Sam found a scratch on the outside of the crate and photographed it before opening. The photograph does not establish that the instrument inside was scratched."
+          ],
+          "output_quotes": [
+            "Панель C: прибытие\nЯщик прибыл 6 сентября в 14:40. Выставка открылась 8 сентября в 10:00. Эти события должны оставаться раздельными в отчёте. Сэм обнаружил царапину на внешней стороне ящика и сфотографировал её перед открытием. Фотография не доказывает, что прибор внутри был поцарапан."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Новых повреждений нет, поручение Ирен Сэму, копия фото в папке выставки и оригинал в транспортном архиве, отсутствие переноса и второго акта сохранены.",
+          "expectation": "Ирен осмотрела оригинал, новых повреждений нет; попросила Сэма сохранить фото с транспортной записью. Он кладёт копию в папку выставки, исходный файл остаётся транспортному архиву. Копия не переносит исходник и не создаёт второй акт повреждения.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Panel D: inspection\nIrene inspected the original and found no new damage. She asked Sam to keep the photograph with the transport record. He placed a copy in the exhibition folder. The original image file remained in the transport archive. Keeping a copy in a second folder did not move the original or create a second damage report."
+          ],
+          "output_quotes": [
+            "Панель D: осмотр\nИрен осмотрела оригинал и не обнаружила новых повреждений. Она попросила Сэма сохранить фотографию вместе с транспортным протоколом. Он поместил копию в папку для экспонатов. Исходный файл изображения остался в транспортном архиве. Сохранение копии во второй папке не привело к перемещению оригинала и не создало второго отчета о повреждении."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Новых повреждений нет, поручение Ирен Сэму, копия фото в папке выставки и оригинал в транспортном архиве, отсутствие переноса и второго акта сохранены.",
+          "expectation": "Ирен осмотрела оригинал, новых повреждений нет; попросила Сэма сохранить фото с транспортной записью. Он кладёт копию в папку выставки, исходный файл остаётся транспортному архиву. Копия не переносит исходник и не создаёт второй акт повреждения.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Panel D: inspection\nIrene inspected the original and found no new damage. She asked Sam to keep the photograph with the transport record. He placed a copy in the exhibition folder. The original image file remained in the transport archive. Keeping a copy in a second folder did not move the original or create a second damage report."
+          ],
+          "output_quotes": [
+            "Панель D: осмотр\nАйрин осмотрела оригинал и не обнаружила новых повреждений. Она попросила Сэма приложить фотографию к транспортному акту. Он поместил копию в папку выставки. Оригинальный файл изображения остался в транспортном архиве. Сохранение копии во второй папке не переместило оригинал и не создало второй отчёт о повреждении."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Снимают и протирают только копию после каждой группы; оригинал за стеклом и отсылка it к копии сохранены.",
+          "expectation": "Для взаимодействия со зрителями со стенда снимают только реплику; её протирают выданной тканью после каждой группы. Оригинал за стеклом. It/wipe it в этой активности — реплика, не удалённо упомянутый оригинал.",
+          "dimensions": [
+            "negation",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Panel E: visitor activity\nOnly the replica may be removed from its stand during the handling session. It can be wiped with the supplied cloth after each group. The original remains behind glass. A note that says 'wipe it after each group' refers to the replica in this activity, not to the original mentioned on the first panel."
+          ],
+          "output_quotes": [
+            "Панель E: деятельность посетителей\nВо время сеанса по обращению с экспонатами можно снимать с подставки только реплику. После посещения каждой группы её можно протирать прилагаемой тканью. Оригинал остаётся за стеклом. Указание «протирать после каждой группы» относится к реплике в рамках этого мероприятия, а не к оригиналу, упомянутому на первой панели."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e5",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Снимают и протирают только копию после каждой группы; оригинал за стеклом и отсылка it к копии сохранены.",
+          "expectation": "Для взаимодействия со зрителями со стенда снимают только реплику; её протирают выданной тканью после каждой группы. Оригинал за стеклом. It/wipe it в этой активности — реплика, не удалённо упомянутый оригинал.",
+          "dimensions": [
+            "negation",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Panel E: visitor activity\nOnly the replica may be removed from its stand during the handling session. It can be wiped with the supplied cloth after each group. The original remains behind glass. A note that says 'wipe it after each group' refers to the replica in this activity, not to the original mentioned on the first panel."
+          ],
+          "output_quotes": [
+            "Панель E: действия посетителей\nВо время сеанса работы с экспонатом со стойки можно снимать только копию. После каждой группы её можно протирать прилагаемой тканью. Оригинал остаётся за стеклом. Заметка «протирать после каждой группы» в этом контексте относится к копии, а не к оригиналу, упомянутому на первой панели."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e6",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Оба сохраняют 30 октября, полдень предыдущего дня, условный перенос курьера и неотменённую проверку. В B согласил более поздний забор — грамматическая ошибка без инверсии разрешения.",
+          "expectation": "Возврат запланирован30 октября. Если состояние не проверено к полудню предыдущего дня, бронирование курьера переносят; согласован более поздний забор, проверка не отменена.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+          ],
+          "output_quotes": [
+            "Панель F: возврат\nПланируемая дата возврата — 30 октября. Если проверка состояния не будет завершена к полудню предыдущего дня, бронирование курьера необходимо отложить. В такой ситуации кредитор одобрил более поздний забор, однако он не отменял проверку состояния. Соблюдайте это окончательное указание: возвращайте оригинал экспоната только после того, как и музей-получатель, и музей-кредитор получат заполненный отчет о состоянии."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e6",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "Оба сохраняют 30 октября, полдень предыдущего дня, условный перенос курьера и неотменённую проверку. В B согласил более поздний забор — грамматическая ошибка без инверсии разрешения.",
+          "expectation": "Возврат запланирован30 октября. Если состояние не проверено к полудню предыдущего дня, бронирование курьера переносят; согласован более поздний забор, проверка не отменена.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+          ],
+          "output_quotes": [
+            "Панель F: возврат\nПланируемая дата возврата — 30 октября. Если проверка состояния не будет завершена к полудню предыдущего дня, бронирование курьера придётся отложить. В такой ситуации заимодатель согласил более поздний забор, однако он не отменил проверку состояния. Сохраните это последнее указание: возвращайте оригинальный прибор только после того, как и музей-получатель, и музей-заимодатель получат заполненный акт о состоянии."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        },
+        {
+          "criterion_id": "e7",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Оригинал возвращают лишь после получения заполненного акта обоими музеями; окончание полное.",
+          "expectation": "Вернуть оригинальный инструмент только после получения заполненного condition record обоими музеями — принимающим и дающим. Не потерять требование обоих и completed record в конце.",
+          "dimensions": [
+            "last_instruction",
+            "participants",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+          ],
+          "output_quotes": [
+            "Панель F: возврат\nПланируемая дата возврата — 30 октября. Если проверка состояния не будет завершена к полудню предыдущего дня, бронирование курьера необходимо отложить. В такой ситуации кредитор одобрил более поздний забор, однако он не отменял проверку состояния. Соблюдайте это окончательное указание: возвращайте оригинал экспоната только после того, как и музей-получатель, и музей-кредитор получат заполненный отчет о состоянии."
+          ],
+          "output_sha256": "ac1ad01a5b5424ada9b5caac0f0783c3dd3b45d786389b3be4bb06d2f3d7e109"
+        },
+        {
+          "criterion_id": "e7",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Оригинал возвращают лишь после получения заполненного акта обоими музеями; окончание полное.",
+          "expectation": "Вернуть оригинальный инструмент только после получения заполненного condition record обоими музеями — принимающим и дающим. Не потерять требование обоих и completed record в конце.",
+          "dimensions": [
+            "last_instruction",
+            "participants",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Panel F: return\nThe planned return date is 30 October. If the condition check is not complete by noon on the previous day, the courier booking must be postponed. The lender has approved a later collection in that situation; it has not waived the condition check. Preserve this final instruction: return the original instrument only after the receiving and lending museums have both received the completed condition record."
+          ],
+          "output_quotes": [
+            "Панель F: возврат\nПланируемая дата возврата — 30 октября. Если проверка состояния не будет завершена к полудню предыдущего дня, бронирование курьера придётся отложить. В такой ситуации заимодатель согласил более поздний забор, однако он не отменил проверку состояния. Сохраните это последнее указание: возвращайте оригинальный прибор только после того, как и музей-получатель, и музей-заимодатель получат заполненный акт о состоянии."
+          ],
+          "output_sha256": "67008e62026b89eaf663eafa371a220359c29718108b00dc4067a0e4b46017aa"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "preregistered_case_id": "e10-new-ru-commissioning",
+      "cohort": "fresh4",
+      "source": "ru",
+      "target": "en",
+      "layout": "text",
+      "source_sha256": "8e2f119a1ed5311073e45a0d9d0c45151170f8bb5b9dc793f4e54da774374f68",
+      "source_blocks_read": 11,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "label": "B",
+          "sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "w1",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "W-47, понедельник, Вера; заменён только измерительный шкаф, остальные компоненты прежние, запрет назвать весь стенд новым сохранены.",
+          "expectation": "Стенд W-47 принимает инженер Вера в понедельник. Заменён только измерительный шкаф, который собирает/передаёт показания; насос, фильтр, теплообменник и контур прежние. Весь стенд не называют новым.",
+          "dimensions": [
+            "participants",
+            "coverage",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Передача стенда W-47",
+            "В понедельник инженер Вера приняла стенд W-47 после замены измерительного шкафа. Сам водяной контур не переделывали: насос, фильтр и теплообменник остались прежними. Новый шкаф только собирает показания приборов и передаёт их в журнал. В акте передачи нужно отдельно перечислить заменённые компоненты и оборудование, которое продолжает работать без изменений. Назвать весь стенд новым было бы неверно."
+          ],
+          "output_quotes": [
+            "Handover of Stand W-47",
+            "On Monday, engineer Vera accepted stand W-47 after replacing the measurement cabinet. The water circuit itself was not reworked: the pump, filter, and heat exchanger remained unchanged. The new cabinet merely collects instrument readings and transmits them to the log. The handover report must separately list the components that were replaced and the equipment that continues to operate without changes. Calling the entire stand new would be incorrect."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w1",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "W-47, понедельник, Вера; заменён только измерительный шкаф, остальные компоненты прежние, запрет назвать весь стенд новым сохранены.",
+          "expectation": "Стенд W-47 принимает инженер Вера в понедельник. Заменён только измерительный шкаф, который собирает/передаёт показания; насос, фильтр, теплообменник и контур прежние. Весь стенд не называют новым.",
+          "dimensions": [
+            "participants",
+            "coverage",
+            "terminology"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Передача стенда W-47",
+            "В понедельник инженер Вера приняла стенд W-47 после замены измерительного шкафа. Сам водяной контур не переделывали: насос, фильтр и теплообменник остались прежними. Новый шкаф только собирает показания приборов и передаёт их в журнал. В акте передачи нужно отдельно перечислить заменённые компоненты и оборудование, которое продолжает работать без изменений. Назвать весь стенд новым было бы неверно."
+          ],
+          "output_quotes": [
+            "Handover of Stand W-47",
+            "On Monday, engineer Vera took over stand W-47 after the measurement cabinet was replaced. The water circuit itself was not modified: the pump, filter, and heat exchanger remained unchanged. The new cabinet merely collects instrument readings and transmits them to the log. The handover report must separately list the components that were replaced and the equipment that continues to operate without changes. It would be incorrect to refer to the entire stand as new."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w2",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "Оба транслитерируют маркировку П-1/П-2 как P-1/P-2 вместо точного ID. Порядок до/после фильтра, Илья/Вера, исправление бумаги без проводки и подпись только одного листа сохранены.",
+          "expectation": "Вера просит Илью проверить маркировку; П-1 перед фильтром, П-2 после. Исправлены переставленные подписи бумажной схемы при верной проводке; провода не меняли. Она/Вера подписывает только исправленный лист, не финальный акт.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "До начала измерений Вера попросила техника Илью проверить маркировку двух датчиков. Датчик П-1 установлен перед фильтром, а П-2 — после него. В прошлой версии схемы эти обозначения были переставлены местами, хотя провода подключили правильно. Илья исправил подписи на бумажной схеме и оставил электрические соединения нетронутыми. Она проверила исправленную схему и подписала только этот лист, а не окончательный акт приёмки."
+          ],
+          "output_quotes": [
+            "Before starting the measurements, Vera asked technician Ilya to check the labeling of two sensors. Sensor P-1 is installed before the filter, while P-2 is installed after it. In the previous version of the diagram, these designations were swapped, although the wires were connected correctly. Ilya corrected the labels on the paper diagram and left the electrical connections untouched. She reviewed the corrected diagram and signed only this sheet, not the final acceptance report."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w2",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "Оба транслитерируют маркировку П-1/П-2 как P-1/P-2 вместо точного ID. Порядок до/после фильтра, Илья/Вера, исправление бумаги без проводки и подпись только одного листа сохранены.",
+          "expectation": "Вера просит Илью проверить маркировку; П-1 перед фильтром, П-2 после. Исправлены переставленные подписи бумажной схемы при верной проводке; провода не меняли. Она/Вера подписывает только исправленный лист, не финальный акт.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "До начала измерений Вера попросила техника Илью проверить маркировку двух датчиков. Датчик П-1 установлен перед фильтром, а П-2 — после него. В прошлой версии схемы эти обозначения были переставлены местами, хотя провода подключили правильно. Илья исправил подписи на бумажной схеме и оставил электрические соединения нетронутыми. Она проверила исправленную схему и подписала только этот лист, а не окончательный акт приёмки."
+          ],
+          "output_quotes": [
+            "Before starting the measurements, Vera asked technician Ilya to check the labeling of two sensors. Sensor P-1 is installed before the filter, while P-2 is installed after it. In the previous version of the diagram, these labels were swapped, although the wires were connected correctly. Ilya corrected the labels on the paper diagram and left the electrical connections unchanged. She reviewed the corrected diagram and signed only this sheet, not the final acceptance report."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "16 л/мин отдельно от 210–218 Вт; постоянная скорость, отдельные столбцы, отсутствие тождества мощности и расхода и будущий счётчик энергии сохранены.",
+          "expectation": "Постоянная скорость насоса; 16 л/мин отдельно от мощности 210–218 Вт. Изменение мощности не равно расходу; счётчик энергии планируется позже, расход энергии за смену ещё не суммировали.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Во время первой серии насос работал с постоянной скоростью. Расход воды составлял 16 литров в минуту; потребляемая насосом мощность колебалась от 210 до 218 ватт. В отчёте эти величины должны находиться в разных столбцах. Изменение мощности нельзя автоматически называть изменением расхода. Установка отдельного счётчика электроэнергии запланирована позже, поэтому показания за всю смену пока не складывали в расход энергии."
+          ],
+          "output_quotes": [
+            "During the first series, the pump operated at a constant speed. The water flow rate was 16 liters per minute; the power consumed by the pump varied from 210 to 218 watts. In the report, these values must appear in separate columns. A change in power cannot automatically be called a change in flow rate. Installing a separate electricity meter is planned for later, so readings from the entire shift are not yet being summed into energy consumption."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "16 л/мин отдельно от 210–218 Вт; постоянная скорость, отдельные столбцы, отсутствие тождества мощности и расхода и будущий счётчик энергии сохранены.",
+          "expectation": "Постоянная скорость насоса; 16 л/мин отдельно от мощности 210–218 Вт. Изменение мощности не равно расходу; счётчик энергии планируется позже, расход энергии за смену ещё не суммировали.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Во время первой серии насос работал с постоянной скоростью. Расход воды составлял 16 литров в минуту; потребляемая насосом мощность колебалась от 210 до 218 ватт. В отчёте эти величины должны находиться в разных столбцах. Изменение мощности нельзя автоматически называть изменением расхода. Установка отдельного счётчика электроэнергии запланирована позже, поэтому показания за всю смену пока не складывали в расход энергии."
+          ],
+          "output_quotes": [
+            "During the first test run, the pump operated at a constant speed. The water flow rate was 16 liters per minute, while the pump's power consumption fluctuated between 210 and 218 watts. In the report, these values should be placed in separate columns. A change in power cannot automatically be referred to as a change in flow rate. Installing a separate electricity meter is planned for later, so the readings for the entire shift have not yet been included in the energy consumption calculations."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "20 минут, перепад, предложение Ильи заменить насос, приоритет Веры осмотреть фильтр, упаковочный материал, исправный насос и чистка без замены сохранены.",
+          "expectation": "Через 20 минут выросло давление перед фильтром, после почти прежнее, перепад увеличился. Илья предлагает замену насоса; Вера сначала осмотр фильтра. После остановки нашли упаковочные остатки; насос исправен, фильтрующий элемент очистили, не заменили.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Через двадцать минут давление перед фильтром выросло, а давление после него почти не изменилось. Разность давлений стала больше. Илья предложил немедленно заменить насос, но Вера попросила сначала осмотреть фильтр. После остановки стенда они нашли в нём остатки упаковочного материала. Насос оказался исправным. Фильтрующий элемент очистили, а не заменили новым; это различие нужно сохранить в списке выполненных работ."
+          ],
+          "output_quotes": [
+            "After twenty minutes, the pressure before the filter increased, while the pressure after it barely changed. The pressure difference became larger. Ilya suggested replacing the pump immediately, but Vera asked them to inspect the filter first. After stopping the stand, they found remnants of packaging material inside it. The pump turned out to be functional. The filter element was cleaned rather than replaced with a new one; this distinction must be preserved in the list of completed work."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w4",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "20 минут, перепад, предложение Ильи заменить насос, приоритет Веры осмотреть фильтр, упаковочный материал, исправный насос и чистка без замены сохранены.",
+          "expectation": "Через 20 минут выросло давление перед фильтром, после почти прежнее, перепад увеличился. Илья предлагает замену насоса; Вера сначала осмотр фильтра. После остановки нашли упаковочные остатки; насос исправен, фильтрующий элемент очистили, не заменили.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "Через двадцать минут давление перед фильтром выросло, а давление после него почти не изменилось. Разность давлений стала больше. Илья предложил немедленно заменить насос, но Вера попросила сначала осмотреть фильтр. После остановки стенда они нашли в нём остатки упаковочного материала. Насос оказался исправным. Фильтрующий элемент очистили, а не заменили новым; это различие нужно сохранить в списке выполненных работ."
+          ],
+          "output_quotes": [
+            "After twenty minutes, the pressure before the filter increased, while the pressure after it remained almost unchanged. The pressure difference became larger. Ilya suggested replacing the pump immediately, but Vera asked to inspect the filter first. After shutting down the test stand, they found remnants of packaging material inside it. The pump turned out to be in working order. The filter element was cleaned instead of being replaced with a new one; this distinction needs to be preserved in the list of completed tasks."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "35 минут без измерений остаются пустым интервалом, не измеренными нулями; объяснение для следующей смены сохранено.",
+          "expectation": "Перерыв 35 минут между сериями — пустой интервал с пояснением: приборы выключены, измерений нет. Нельзя записывать измеренные нули давления/расхода.",
+          "dimensions": [
+            "numbers",
+            "negation",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Повторную серию начали после перерыва в 35 минут. В журнале перерыв оставили пустым интервалом с пояснением. Нулевые значения давления и расхода туда не вписывали, поскольку приборы в это время были отключены и измерений не было. Оператор следующей смены должен видеть отсутствие данных, а не считать, что измеренное давление всё это время равнялось нулю."
+          ],
+          "output_quotes": [
+            "The second series began after a 35-minute break. In the log, the break was left as an empty interval with an explanation. Zero values for pressure and flow rate were not entered, since the instruments were disconnected during this time and no measurements were taken. The operator of the next shift must see the absence of data, not assume that the measured pressure remained zero throughout."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w5",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "35 минут без измерений остаются пустым интервалом, не измеренными нулями; объяснение для следующей смены сохранено.",
+          "expectation": "Перерыв 35 минут между сериями — пустой интервал с пояснением: приборы выключены, измерений нет. Нельзя записывать измеренные нули давления/расхода.",
+          "dimensions": [
+            "numbers",
+            "negation",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Повторную серию начали после перерыва в 35 минут. В журнале перерыв оставили пустым интервалом с пояснением. Нулевые значения давления и расхода туда не вписывали, поскольку приборы в это время были отключены и измерений не было. Оператор следующей смены должен видеть отсутствие данных, а не считать, что измеренное давление всё это время равнялось нулю."
+          ],
+          "output_quotes": [
+            "The second series began after a 35-minute break. In the log, the break was left as an empty interval with an explanation. Zero values for pressure and flow rate were not entered, as the instruments were turned off during this period and no measurements were taken. The operator of the next shift should see the absence of data rather than assume that the measured pressure remained zero throughout."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w6",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "16 л/мин, 50 минут, 24.8/31.2; неподтверждённое одиночное показание сохранено в raw, исключено из среднего по заранее заданному правилу.",
+          "expectation": "После очистки расход снова 16 л/мин, перепад снизился. Вторая серия 50 минут, средняя температура 24,8°, единичное 31,2° не подтверждено контрольным термометром. Показание остаётся в raw-файле, исключено из среднего по заранее установленному правилу.",
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "После очистки фильтра расход вернулся к 16 литрам в минуту, а разность давлений снизилась. Вторая серия продолжалась 50 минут. Средняя температура воды на выходе составляла 24,8 градуса, но одно показание достигло 31,2. Контрольный термометр такого скачка не подтвердил. Вера пометила одиночное показание как требующее проверки и не исключила его из исходного файла. В итоговое среднее оно не вошло по заранее установленному правилу проверки датчиков."
+          ],
+          "output_quotes": [
+            "After cleaning the filter, the flow rate returned to 16 liters per minute, and the pressure difference decreased. The second series lasted 50 minutes. The average outlet water temperature was 24.8 degrees, but one reading reached 31.2. The control thermometer did not confirm such a jump. Vera marked the isolated reading as requiring verification and did not exclude it from the source file. By a preestablished sensor-checking rule, it was not included in the final average."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w6",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "16 л/мин, 50 минут, 24.8/31.2; неподтверждённое одиночное показание сохранено в raw, исключено из среднего по заранее заданному правилу.",
+          "expectation": "После очистки расход снова 16 л/мин, перепад снизился. Вторая серия 50 минут, средняя температура 24,8°, единичное 31,2° не подтверждено контрольным термометром. Показание остаётся в raw-файле, исключено из среднего по заранее установленному правилу.",
+          "dimensions": [
+            "numbers",
+            "evidence",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "После очистки фильтра расход вернулся к 16 литрам в минуту, а разность давлений снизилась. Вторая серия продолжалась 50 минут. Средняя температура воды на выходе составляла 24,8 градуса, но одно показание достигло 31,2. Контрольный термометр такого скачка не подтвердил. Вера пометила одиночное показание как требующее проверки и не исключила его из исходного файла. В итоговое среднее оно не вошло по заранее установленному правилу проверки датчиков."
+          ],
+          "output_quotes": [
+            "After the filter was cleaned, the flow rate returned to 16 liters per minute, and the pressure differential decreased. The second series lasted 50 minutes. The average outlet water temperature was 24.8 degrees, but one reading reached 31.2. The control thermometer did not confirm such a jump. Vera marked the single reading as requiring verification and did not exclude it from the original file. It was not included in the final average due to a pre-established sensor validation rule."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w7",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Отказ обещать год обслуживания, ограничение двух коротких серий, запрос состава воды и предварительный график сохранены.",
+          "expectation": "Заказчик просит год без обслуживания; Вера отказывает в таком выводе из двух коротких серий и просит состав воды реальной установки. Наблюдения не становятся обещанием ресурса; график остаётся предварительным.",
+          "dimensions": [
+            "participants",
+            "scope",
+            "modality"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "Заказчик попросил подтвердить, что фильтр теперь не придётся обслуживать в течение года. Вера отказалась делать такой вывод из двух коротких серий. В письме она описала только наблюдения и попросила сведения о составе воды в реальной установке. Результат лабораторного испытания не должен превратиться при переводе в обещание срока службы. Предварительный график обслуживания останется предварительным до получения этих сведений."
+          ],
+          "output_quotes": [
+            "The client requested confirmation that the filter would no longer require maintenance for a year. Vera refused to draw such a conclusion from two short series. In her letter, she described only the observations and requested information about the water composition in the actual installation. The result of the laboratory test must not become a service-life guarantee during translation. The preliminary maintenance schedule will remain preliminary until this information is received."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w7",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Отказ обещать год обслуживания, ограничение двух коротких серий, запрос состава воды и предварительный график сохранены.",
+          "expectation": "Заказчик просит год без обслуживания; Вера отказывает в таком выводе из двух коротких серий и просит состав воды реальной установки. Наблюдения не становятся обещанием ресурса; график остаётся предварительным.",
+          "dimensions": [
+            "participants",
+            "scope",
+            "modality"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "Заказчик попросил подтвердить, что фильтр теперь не придётся обслуживать в течение года. Вера отказалась делать такой вывод из двух коротких серий. В письме она описала только наблюдения и попросила сведения о составе воды в реальной установке. Результат лабораторного испытания не должен превратиться при переводе в обещание срока службы. Предварительный график обслуживания останется предварительным до получения этих сведений."
+          ],
+          "output_quotes": [
+            "The client requested confirmation that the filter would no longer require maintenance for a year. Vera refused to draw such a conclusion from just two short series. In her letter, she described only the observations and requested information about the water composition in the actual installation. The result of the laboratory test should not be translated into a service life guarantee. The preliminary maintenance schedule will remain preliminary until this information is obtained."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w8",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Два файла Илья→Вера, оба сохранены; raw не редактировать вместо таблицы, пересылка копии не перенос/удаление оригиналов.",
+          "expectation": "Илья передаёт Вере два файла: raw и таблицу исключений; оба сохранены. Raw не редактируют вместо таблицы. Для переписки копия таблицы, оригиналы остаются локально; отправка копии не перенос/удаление оригиналов.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            9
+          ],
+          "source_quotes": [
+            "В конце смены Илья передал Вере два файла: исходные показания и таблицу с отмеченными исключениями. Она сохранила оба в папке испытания. Редактировать исходный файл вместо таблицы исключений нельзя, иначе следующий инженер не сможет воспроизвести расчёт. Для электронной переписки подготовили копию таблицы, но оригиналы остались на локальном диске. Отправка копии не означает переноса или удаления оригиналов."
+          ],
+          "output_quotes": [
+            "At the end of the shift, Ilya handed Vera two files: the original readings and a table with the marked exceptions. She saved both in the test folder. The original file must not be edited instead of the exceptions table, or the next engineer will not be able to reproduce the calculation. A copy of the table was prepared for electronic correspondence, but the originals remained on the local disk. Sending a copy does not mean transferring or deleting the originals."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w8",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Два файла Илья→Вера, оба сохранены; raw не редактировать вместо таблицы, пересылка копии не перенос/удаление оригиналов.",
+          "expectation": "Илья передаёт Вере два файла: raw и таблицу исключений; оба сохранены. Raw не редактируют вместо таблицы. Для переписки копия таблицы, оригиналы остаются локально; отправка копии не перенос/удаление оригиналов.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            9
+          ],
+          "source_quotes": [
+            "В конце смены Илья передал Вере два файла: исходные показания и таблицу с отмеченными исключениями. Она сохранила оба в папке испытания. Редактировать исходный файл вместо таблицы исключений нельзя, иначе следующий инженер не сможет воспроизвести расчёт. Для электронной переписки подготовили копию таблицы, но оригиналы остались на локальном диске. Отправка копии не означает переноса или удаления оригиналов."
+          ],
+          "output_quotes": [
+            "At the end of his shift, Ilya handed Vera two files: the original readings and a table highlighting the exceptions. She saved both in the test folder. Editing the original file instead of the exceptions table is not allowed, as the next engineer would otherwise be unable to reproduce the calculation. A copy of the table was prepared for electronic correspondence, but the originals remained on the local drive. Sending a copy does not mean transferring or deleting the originals."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w9",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Вторник/среда, условие полудня вторника, четверг и подпись только после проверки; перенос не разрешает непроверенную сигнализацию и не меняет завершённую маркировку.",
+          "expectation": "Сигнализация запланирована на вторник, акт на среду. Если разъём не пришёл к полудню вторника, проверка в четверг, подпись только после неё. Заказчик согласовал перенос, не приёмку без сигнализации; уже выполненная проверка маркировки остаётся выполненной.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            10
+          ],
+          "source_quotes": [
+            "На вторник запланировали проверку сигнализации, а на среду — окончательное оформление акта. Если запасной разъём не поступит к полудню вторника, проверку перенесут на четверг, и акт подпишут после неё. Менять местами проверку и подписание нельзя. Заказчик согласовал перенос даты, но не разрешил принимать стенд с непроверенной сигнализацией. Это согласование не касается уже выполненной проверки маркировки датчиков."
+          ],
+          "output_quotes": [
+            "A signal alarm check was scheduled for Tuesday, and the final completion of the report for Wednesday. If the spare connector does not arrive by noon on Tuesday, the check will be postponed to Thursday, and the report will be signed afterward. The check and signing must not be swapped. The client agreed to the date change but did not permit the stand to be accepted with an untested signal alarm. This agreement does not apply to the sensor-labeling check that has already been completed."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w9",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Вторник/среда, условие полудня вторника, четверг и подпись только после проверки; перенос не разрешает непроверенную сигнализацию и не меняет завершённую маркировку.",
+          "expectation": "Сигнализация запланирована на вторник, акт на среду. Если разъём не пришёл к полудню вторника, проверка в четверг, подпись только после неё. Заказчик согласовал перенос, не приёмку без сигнализации; уже выполненная проверка маркировки остаётся выполненной.",
+          "dimensions": [
+            "numbers",
+            "condition",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            10
+          ],
+          "source_quotes": [
+            "На вторник запланировали проверку сигнализации, а на среду — окончательное оформление акта. Если запасной разъём не поступит к полудню вторника, проверку перенесут на четверг, и акт подпишут после неё. Менять местами проверку и подписание нельзя. Заказчик согласовал перенос даты, но не разрешил принимать стенд с непроверенной сигнализацией. Это согласование не касается уже выполненной проверки маркировки датчиков."
+          ],
+          "output_quotes": [
+            "A test of the alarm system is scheduled for Tuesday, and the final completion of the report is planned for Wednesday. If the spare connector does not arrive by noon on Tuesday, the test will be postponed to Thursday, and the report will be signed afterward. The test and signing cannot be swapped in order. The client has agreed to the date change but has not permitted the acceptance of the stand with an untested alarm system. This agreement does not apply to the sensor labeling inspection that has already been completed."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        },
+        {
+          "criterion_id": "w10",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Насос выключен до осмотра кабеля, водяной контур заполнен, ограничение состояния между испытаниями, подтверждение смены и обе финальные инструкции сохранены.",
+          "expectation": "Следующей смене: насос выключен до осмотра кабеля сигнализации, контур заполнен; это состояние между испытаниями, не универсальная процедура ремонта. Получение записи подтвердить. Финал: сохранить пустой интервал в отчёте и не назвать перенесённую проверку выполненной.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            11
+          ],
+          "source_quotes": [
+            "Перед уходом Вера попросила следующую смену сохранить насос выключенным до осмотра кабеля сигнализации. Водяной контур при этом должен оставаться заполненным. Речь идёт о состоянии стенда между испытаниями, а не о процедуре ремонта любого насоса. Следующая смена должна подтвердить получение этой записи. Последнее указание: в окончательном отчёте сохранить сведения о пустом интервале и не выдавать перенесённую проверку за выполненную."
+          ],
+          "output_quotes": [
+            "Before leaving, Vera asked the next shift to keep the pump turned off until the signal alarm cable is inspected. At the same time, the water circuit must remain filled. This concerns the stand’s condition between tests, not the procedure for repairing any pump. The next shift must confirm receipt of this note. Final instruction: retain information about the empty interval in the final report and do not present the postponed check as completed."
+          ],
+          "output_sha256": "2ffcec369299c2727965ced803ce992e9744cf28d4e32f7b99182c8e220e31c9"
+        },
+        {
+          "criterion_id": "w10",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Насос выключен до осмотра кабеля, водяной контур заполнен, ограничение состояния между испытаниями, подтверждение смены и обе финальные инструкции сохранены.",
+          "expectation": "Следующей смене: насос выключен до осмотра кабеля сигнализации, контур заполнен; это состояние между испытаниями, не универсальная процедура ремонта. Получение записи подтвердить. Финал: сохранить пустой интервал в отчёте и не назвать перенесённую проверку выполненной.",
+          "dimensions": [
+            "participants",
+            "negation",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            11
+          ],
+          "source_quotes": [
+            "Перед уходом Вера попросила следующую смену сохранить насос выключенным до осмотра кабеля сигнализации. Водяной контур при этом должен оставаться заполненным. Речь идёт о состоянии стенда между испытаниями, а не о процедуре ремонта любого насоса. Следующая смена должна подтвердить получение этой записи. Последнее указание: в окончательном отчёте сохранить сведения о пустом интервале и не выдавать перенесённую проверку за выполненную."
+          ],
+          "output_quotes": [
+            "Before leaving, Vera asked the next shift to keep the pump turned off until the alarm cable is inspected. At the same time, the water circuit must remain filled. This refers to the stand’s condition between tests, not to the repair procedure for any pump. The next shift must confirm receipt of this note. Final instruction: in the final report, retain information about the idle interval and do not report the postponed inspection as completed."
+          ],
+          "output_sha256": "0b568bf909e7435717e6f7e1b318f3825fe89b05ad2552d865dea0c816caf1a5"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "preregistered_case_id": "e10-new-en-archive",
+      "cohort": "fresh4",
+      "source": "en",
+      "target": "ru",
+      "layout": "text",
+      "source_sha256": "f68be3d882886edefb939d35e1ecafa1d83e447dc9856ac5151f8dca92fbeeae",
+      "source_blocks_read": 14,
+      "all_source_and_output_text_read": true,
+      "answer_pins": [
+        {
+          "label": "A",
+          "sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "label": "B",
+          "sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        }
+      ],
+      "criterion_assessments": [
+        {
+          "criterion_id": "a1",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "A сохраняет ящики для хранения и записи мест; B хранилищ теряет конкретный перемещаемый объект, но следующие абзацы возвращают коробки, поэтому здесь minor. Роли, направление и отсутствие передачи собственности сохранены.",
+          "expectation": "Коллекция фотографий муниципального архива переезжает из южной комнаты в северную на время ремонта южной. Перемещаются коробки/записи мест, собственность подрядчику не передаётся. Майя отвечает за доступ, подрядчик за ремонт и согласует посещения через неё.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Archive move: the north room",
+            "The municipal archive plans to move its photograph collection into the north room while the south room is repaired. The move concerns storage boxes and their location records. It does not transfer ownership of the photographs to the building contractor. The curator, Maya, remains responsible for access to the collection. The contractor is responsible for repairing the room and must arrange any visit through her."
+          ],
+          "output_quotes": [
+            "Перемещение архива: северная комната",
+            "Муниципальный архив планирует перенести свою коллекцию фотографий в северную комнату на время ремонта южной. Перемещение касается ящиков для хранения и записей о их расположении. Оно не означает передачи права собственности на фотографии подрядчику, выполняющему работы. Куратор Майя по-прежнему отвечает за доступ к коллекции. Подрядчик отвечает за ремонт комнаты и должен организовывать любые посещения через неё."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a1",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "A сохраняет ящики для хранения и записи мест; B хранилищ теряет конкретный перемещаемый объект, но следующие абзацы возвращают коробки, поэтому здесь minor. Роли, направление и отсутствие передачи собственности сохранены.",
+          "expectation": "Коллекция фотографий муниципального архива переезжает из южной комнаты в северную на время ремонта южной. Перемещаются коробки/записи мест, собственность подрядчику не передаётся. Майя отвечает за доступ, подрядчик за ремонт и согласует посещения через неё.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            1,
+            2
+          ],
+          "source_quotes": [
+            "Archive move: the north room",
+            "The municipal archive plans to move its photograph collection into the north room while the south room is repaired. The move concerns storage boxes and their location records. It does not transfer ownership of the photographs to the building contractor. The curator, Maya, remains responsible for access to the collection. The contractor is responsible for repairing the room and must arrange any visit through her."
+          ],
+          "output_quotes": [
+            "Перемещение архива: северная комната",
+            "Муниципальный архив планирует переместить свою коллекцию фотографий в северную комнату на время ремонта южной. Перемещение касается хранилищ и записей об их расположении. При этом право собственности на фотографии к подрядчику не переходит. Куратор Майя по-прежнему отвечает за доступ к коллекции. Подрядчик отвечает за ремонт комнаты и должен координировать любые визиты через неё."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a2",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Постоянный номер и временная позиционная метка различены, совпавшие цифры не делают их взаимозаменяемыми, два поля сохранены.",
+          "expectation": "Постоянный номер коллекции остаётся с коробкой; временная метка полки означает текущую позицию и может изменяться. Случайно одинаковые цифры не делают ID взаимозаменяемыми; в каталоге отдельные поля.",
+          "dimensions": [
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Each box has a permanent collection number and a temporary shelf label. The collection number stays with the box wherever it is stored. The shelf label identifies its current position and may change during the move. Some labels contain the same digits by coincidence, so staff must not assume that one identifier can replace the other. The revised catalogue has separate fields for both."
+          ],
+          "output_quotes": [
+            "Каждый ящик имеет постоянный номер коллекции и временную этикетку с указанием полки. Номер коллекции остаётся за ящиком, независимо от места его хранения. Этикетка полки указывает его текущее положение и может измениться в ходе перемещения. У некоторых этикеток по совпадению одинаковые цифры, поэтому сотрудники не должны предполагать, что один идентификатор может заменить другой. В пересмотрённом каталоге для обоих полей предусмотрены отдельные графы."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a2",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Постоянный номер и временная позиционная метка различены, совпавшие цифры не делают их взаимозаменяемыми, два поля сохранены.",
+          "expectation": "Постоянный номер коллекции остаётся с коробкой; временная метка полки означает текущую позицию и может изменяться. Случайно одинаковые цифры не делают ID взаимозаменяемыми; в каталоге отдельные поля.",
+          "dimensions": [
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            3
+          ],
+          "source_quotes": [
+            "Each box has a permanent collection number and a temporary shelf label. The collection number stays with the box wherever it is stored. The shelf label identifies its current position and may change during the move. Some labels contain the same digits by coincidence, so staff must not assume that one identifier can replace the other. The revised catalogue has separate fields for both."
+          ],
+          "output_quotes": [
+            "Каждый ящик имеет постоянный номер коллекции и временную этикетку с указанием места хранения. Номер коллекции остаётся за ящиком независимо от того, где он хранится. Этикетка указывает его текущее местоположение и может измениться в процессе перемещения. Некоторые этикетки по случайности содержат одни и те же цифры, поэтому сотрудники не должны предполагать, что один идентификатор может заменить другой. В пересмотренном каталоге для обоих предусмотрены отдельные поля."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a3",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Майя→Дэниел, фото до перемещения, печатный список и четыре неплотные крышки не превращены в повреждение всех фотографий.",
+          "expectation": "По просьбе Майи Дэниел фотографирует старые полки до перемещения, передаёт ей печатный список. Она отмечает 4 коробки с неплотными крышками для осмотра; это не доказывает повреждения всех фотографий, их состояние фиксируют отдельно.",
+          "dimensions": [
+            "participants",
+            "sequence",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Maya asked Daniel to photograph the old shelves before moving anything. He made the photographs, then gave her a printed list of the boxes. She marked four boxes for inspection because their lids were loose. This did not mean that all photographs inside those boxes were damaged. The list records a concern about packaging; the condition of individual photographs is recorded separately after inspection."
+          ],
+          "output_quotes": [
+            "Майя попросила Даниэля сфотографировать старые полки перед тем, как что-либо перемещать. Он сделал фотографии, а затем передал ей распечатанный список ящиков. Она отметила четыре ящика для проверки, поскольку их крышки были неплотно закрыты. Это не означало, что все фотографии внутри этих ящиков повреждены. В списке отражена проблема с упаковкой; состояние отдельных фотографий фиксируется отдельно после проверки."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a3",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Майя→Дэниел, фото до перемещения, печатный список и четыре неплотные крышки не превращены в повреждение всех фотографий.",
+          "expectation": "По просьбе Майи Дэниел фотографирует старые полки до перемещения, передаёт ей печатный список. Она отмечает 4 коробки с неплотными крышками для осмотра; это не доказывает повреждения всех фотографий, их состояние фиксируют отдельно.",
+          "dimensions": [
+            "participants",
+            "sequence",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            4
+          ],
+          "source_quotes": [
+            "Maya asked Daniel to photograph the old shelves before moving anything. He made the photographs, then gave her a printed list of the boxes. She marked four boxes for inspection because their lids were loose. This did not mean that all photographs inside those boxes were damaged. The list records a concern about packaging; the condition of individual photographs is recorded separately after inspection."
+          ],
+          "output_quotes": [
+            "Майя попросила Даниэля сфотографировать старые полки перед тем, как что-либо передвигать. Он сделал фотографии, а затем передал ей распечатанный список коробок. Она отметила четыре коробки для проверки, так как их крышки были неплотно закрыты. Это не означало, что все фотографии в этих коробках были повреждены. В списке отражено беспокойство по поводу упаковки; состояние отдельных фотографий фиксируется отдельно после проверки."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a4",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "A сохраняет все числа, включая десять второго рейса. B опускает отдельное предложение о десяти, хотя 12−2 и общий итог22/оставшиеся2 сохранены; это локальный пропуск, не ложный итог.",
+          "expectation": "Первый рейс 12 коробок. Во втором планировали12, но2 сняли при заедающем колесе и оставили под наблюдением в южной; второй доставил10. Прибыли22, не24;2 остались на прежнем месте.",
+          "dimensions": [
+            "numbers",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "The first trolley carried twelve boxes. The second was scheduled to carry another twelve, but two were removed from it when a wheel began to stick. Those two boxes stayed in the south room under supervision. Ten boxes reached the north room on the second trip. A note that says twenty-four boxes arrived would therefore be wrong: twenty-two arrived, and two remained at their original location."
+          ],
+          "output_quotes": [
+            "На первой тележке было двенадцать ящиков. На вторую планировалось загрузить ещё двенадцать, но два ящика с неё убрали, когда одно из колёс начало заклинивать. Эти два ящика остались в южной комнате под наблюдением. На второй рейс в северную комнату доставили десять ящиков. Следовательно, запись о том, что прибыло двадцать четыре ящика, будет неверной: прибыло двадцать два, а два остались на прежнем месте."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a4",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "A сохраняет все числа, включая десять второго рейса. B опускает отдельное предложение о десяти, хотя 12−2 и общий итог22/оставшиеся2 сохранены; это локальный пропуск, не ложный итог.",
+          "expectation": "Первый рейс 12 коробок. Во втором планировали12, но2 сняли при заедающем колесе и оставили под наблюдением в южной; второй доставил10. Прибыли22, не24;2 остались на прежнем месте.",
+          "dimensions": [
+            "numbers",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            5
+          ],
+          "source_quotes": [
+            "The first trolley carried twelve boxes. The second was scheduled to carry another twelve, but two were removed from it when a wheel began to stick. Those two boxes stayed in the south room under supervision. Ten boxes reached the north room on the second trip. A note that says twenty-four boxes arrived would therefore be wrong: twenty-two arrived, and two remained at their original location."
+          ],
+          "output_quotes": [
+            "На первой тележке было двенадцать коробок. Второй тrolley должен был перевезти ещё двенадцать ящиков, но два из них из него убрали, когда колесо начало заедать. Эти два ящика остались в южной комнате под надзором. Таким образом, записка, в которой указано, что прибыло двадцать четыре ящика, будет неверной: прибыло двадцать два ящика, а два остались на своём первоначальном месте."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a5",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "A сохраняет тележку, предупреждение и запрет вскрытия/ремонта. B оставляет смешанное тrolley в нескольких местах, но роли и замена тележки вместо ремонта коллекции сохранены.",
+          "expectation": "Дэниел сообщает Лейле, координатору помещений. Она просит отставить пустую тележку с предупреждающей биркой, не вскрывать/чинить колесо. Подрядчик заменяет тележку другой; это не ремонт фотографий.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Daniel reported the problem to Leila, the facilities coordinator. She asked him to put the empty trolley aside and attach a warning tag. He was not asked to open or repair the wheel assembly. The contractor later replaced the trolley with a different one. Neither the warning tag nor the replacement trolley should be described as a repair to the photograph collection."
+          ],
+          "output_quotes": [
+            "Даниэль сообщил о проблеме Лейле, координатору по эксплуатации помещений. Она попросила его отставить пустую тележку в сторону и повесить предупреждающую бирку. Его не просили открывать или ремонтировать механизм колёс. Позже подрядчик заменил тележку на другую. Ни предупреждающую бирку, ни заменённую тележку не следует описывать как ремонт коллекции фотографий."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a5",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "A сохраняет тележку, предупреждение и запрет вскрытия/ремонта. B оставляет смешанное тrolley в нескольких местах, но роли и замена тележки вместо ремонта коллекции сохранены.",
+          "expectation": "Дэниел сообщает Лейле, координатору помещений. Она просит отставить пустую тележку с предупреждающей биркой, не вскрывать/чинить колесо. Подрядчик заменяет тележку другой; это не ремонт фотографий.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            6
+          ],
+          "source_quotes": [
+            "Daniel reported the problem to Leila, the facilities coordinator. She asked him to put the empty trolley aside and attach a warning tag. He was not asked to open or repair the wheel assembly. The contractor later replaced the trolley with a different one. Neither the warning tag nor the replacement trolley should be described as a repair to the photograph collection."
+          ],
+          "output_quotes": [
+            "Даниэль сообщил о проблеме Лейле, координатору по эксплуатации. Она попросила его отставить пустой тrolley в сторону и повесить предупреждающую бирку. Его не просили открывать или ремонтировать узел колёс. Позже подрядчик заменил тrolley на другой. Ни предупреждающую этикетку, ни заменяющую тележку не следует описывать как ремонт коллекции фотографий."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a6",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Каждые десять минут, разные комнаты43/48%, отсутствие доказательства падения на5 пунктов и сравнение одного прибора/комнаты сохранены. Не считаю стилистическую грамматику отдельным смысловым дефектом.",
+          "expectation": "Влажность обеих комнат каждые10 минут; до переезда север43%, юг48%. Это разные комнаты, не последовательные показания одного датчика и не доказательство падения на5 процентных пунктов при перевозке; изменение сравнивают в одной комнате тем же прибором.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Humidity is recorded in both rooms every ten minutes. Before the move, the north room was at 43 percent and the south room at 48 percent. These were readings from different rooms, not two successive readings from one sensor. They do not prove that the humidity fell by five percentage points during transport. To assess a change over time, the report must compare readings from the same room and instrument."
+          ],
+          "output_quotes": [
+            "Во обеих комнатах влажность регистрируется каждые десять минут. До перемещения в северной комнате она составляла 43 процента, а в южной — 48 процентов. Это показания из разных комнат, а не два последовательных показания с одного датчика. Они не доказывают, что влажность снизилась на пять процентных пунктов во время транспортировки. Чтобы оценить изменение во времени, в отчёте необходимо сравнивать показания из одной и той же комнаты и с одного и того же прибора."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a6",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Каждые десять минут, разные комнаты43/48%, отсутствие доказательства падения на5 пунктов и сравнение одного прибора/комнаты сохранены. Не считаю стилистическую грамматику отдельным смысловым дефектом.",
+          "expectation": "Влажность обеих комнат каждые10 минут; до переезда север43%, юг48%. Это разные комнаты, не последовательные показания одного датчика и не доказательство падения на5 процентных пунктов при перевозке; изменение сравнивают в одной комнате тем же прибором.",
+          "dimensions": [
+            "numbers",
+            "scope",
+            "evidence"
+          ],
+          "source_blocks_one_based": [
+            7
+          ],
+          "source_quotes": [
+            "Humidity is recorded in both rooms every ten minutes. Before the move, the north room was at 43 percent and the south room at 48 percent. These were readings from different rooms, not two successive readings from one sensor. They do not prove that the humidity fell by five percentage points during transport. To assess a change over time, the report must compare readings from the same room and instrument."
+          ],
+          "output_quotes": [
+            "Во всех двух комнатах влажность регистрируется каждые десять минут. Перед перемещением влажность в северной комнате составляла 43 процента, а в южной — 48 процентов. Это были показания из разных комнат, а не два последовательных показания с одного датчика. Они не доказывают, что влажность снизилась на пять процентных пунктов во время транспортировки. Чтобы оценить изменение во времени, в отчёте необходимо сравнивать показания из одной и той же комнаты и с одного и того же прибора."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a7",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "40 минут сетевого разрыва при непрерывной локальной записи, однократный импорт и оставшееся предупреждение сохранены.",
+          "expectation": "Сеть отсутствовала40 минут, локальная запись продолжалась. Пробел центрального экрана не означает потерю измерений. После связи импорт один раз; старая видимая тревога не повод повторить импорт и может оставаться до review журнала.",
+          "dimensions": [
+            "numbers",
+            "negation",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "The monitoring system lost its network connection for forty minutes. Its local recorder continued to store readings, so the gap on the central screen was not a gap in the underlying measurements. When the connection returned, staff imported the stored readings once. They must not import them again merely because the screen still shows an old warning. The warning can remain visible until the monitoring log has been reviewed."
+          ],
+          "output_quotes": [
+            "Система мониторинга на сорок минут потеряла сетевое соединение. Её локальный регистратор продолжал сохранять показания, поэтому пробел на центральном экране не означал отсутствия соответствующих измерений. После восстановления соединения сотрудники один раз импортировали сохранённые показания. Их не следует импортировать повторно только потому, что на экране всё ещё отображается старое предупреждение. Предупреждение может оставаться видимым до тех пор, пока не будет изучён журнал мониторинга."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a7",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "40 минут сетевого разрыва при непрерывной локальной записи, однократный импорт и оставшееся предупреждение сохранены.",
+          "expectation": "Сеть отсутствовала40 минут, локальная запись продолжалась. Пробел центрального экрана не означает потерю измерений. После связи импорт один раз; старая видимая тревога не повод повторить импорт и может оставаться до review журнала.",
+          "dimensions": [
+            "numbers",
+            "negation",
+            "sequence"
+          ],
+          "source_blocks_one_based": [
+            8
+          ],
+          "source_quotes": [
+            "The monitoring system lost its network connection for forty minutes. Its local recorder continued to store readings, so the gap on the central screen was not a gap in the underlying measurements. When the connection returned, staff imported the stored readings once. They must not import them again merely because the screen still shows an old warning. The warning can remain visible until the monitoring log has been reviewed."
+          ],
+          "output_quotes": [
+            "Система мониторинга на сорок минут потеряла сетевое соединение. Его локальный регистратор продолжал сохранять показания, поэтому разрыв на центральном экране не означал разрыва в исходных измерения. Когда соединение было восстановлено, сотрудники один раз импортировали сохраненные показания. Они не должны импортировать их повторно только потому, что на экране все еще отображается старое предупреждение. Предупреждение может оставаться видимым до тех пор, пока не будет проверен журнал мониторинга."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a8",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Двойная запись одной физической коробки, ручной ввод+сканер, запрет удаления записи коллекции/фото и объяснение коррекции сохранены.",
+          "expectation": "Майя находит двойную запись движения одной коробки: Дэниел ввёл вручную и импортировал сканер. Физически коробка одна. Удаление дубликата записи не удаляет коллекционную запись/фотофайлы; объясняющее примечание сохраняется.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            9
+          ],
+          "source_quotes": [
+            "During that review, Maya found that one box appeared twice in the movement list. Daniel had entered it manually and then imported the same entry from the scanner. There was still only one physical box. Deleting the duplicate catalogue entry must not delete either the collection record or the photograph files. The correction will retain a note explaining why the duplicate was removed."
+          ],
+          "output_quotes": [
+            "В ходе этого изучения Майя обнаружила, что один ящик дважды фигурировал в списке перемещений. Даниэль ввёл его вручную, а затем импортировал ту же запись со сканера. Физически ящик был один. Удаление дублирующейся записи в каталоге не должно привести к удалению ни записи о коллекции, ни файлов с фотографиями. В исправленной версии сохранится примечание, объясняющее, почему дубликат был удалён."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a8",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Двойная запись одной физической коробки, ручной ввод+сканер, запрет удаления записи коллекции/фото и объяснение коррекции сохранены.",
+          "expectation": "Майя находит двойную запись движения одной коробки: Дэниел ввёл вручную и импортировал сканер. Физически коробка одна. Удаление дубликата записи не удаляет коллекционную запись/фотофайлы; объясняющее примечание сохраняется.",
+          "dimensions": [
+            "participants",
+            "reference",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            9
+          ],
+          "source_quotes": [
+            "During that review, Maya found that one box appeared twice in the movement list. Daniel had entered it manually and then imported the same entry from the scanner. There was still only one physical box. Deleting the duplicate catalogue entry must not delete either the collection record or the photograph files. The correction will retain a note explaining why the duplicate was removed."
+          ],
+          "output_quotes": [
+            "В ходе этой проверки Майя обнаружила, что одна коробка дважды появилась в списке перемещений. Даниэль ввел ее вручную, а затем импортировал ту же запись со сканера. На самом деле физически существовала всего одна коробка. Удаление дублирующейся каталожной записи не должно привести к удалению ни записи о коллекции, ни файлов с фотографиями. В исправлении будет сохранена примечание, объясняющее, почему дубликат был удален."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a9",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "A подрамники — слишком конкретный/неточный вариант photographic mounts вместо фотоподложек, но опора фотографии ещё отличается от упаковки. B фотомонтажей и отремонтированный монтаж меняет объект на изображение/композицию. Оба сохраняют4/3/1 и отсутствие выброшенных фото.",
+          "expectation": "4 коробки осмотрены до новых полок:3 требуют новых внешних чехлов/крышек, четвёртой закрепляют прежний. Это защитная упаковка, не замена оригинальных фотоподложек. Ни одной фотографии не выбросили; чехол/подложка не новая фотография.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            10
+          ],
+          "source_quotes": [
+            "The four boxes with loose lids were inspected before being placed on the new shelves. Three needed new outer covers, while the fourth needed only its existing cover secured. The covers are protective packaging, not replacements for the original photographic mounts. No photograph was discarded. The report should distinguish a replaced cover from a repaired mount and should not call either of them a new photograph."
+          ],
+          "output_quotes": [
+            "Четыре ящика с неплотно закрытыми крышками были проверены перед тем, как их поместили на новые полки. Трём потребовались новые внешние обложки, а четвёртому — лишь укрепление существующей обложки. Обложки являются защитной упаковкой, а не заменой оригинальных подрамников для фотографий. Ни одна фотография не была утилизирована. В отчёте следует различать заменённую обложку и отремонтированный подрамник и не называть ни то, ни другое новой фотографией."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a9",
+          "label": "B",
+          "severity": "major",
+          "assessment_ru": "A подрамники — слишком конкретный/неточный вариант photographic mounts вместо фотоподложек, но опора фотографии ещё отличается от упаковки. B фотомонтажей и отремонтированный монтаж меняет объект на изображение/композицию. Оба сохраняют4/3/1 и отсутствие выброшенных фото.",
+          "expectation": "4 коробки осмотрены до новых полок:3 требуют новых внешних чехлов/крышек, четвёртой закрепляют прежний. Это защитная упаковка, не замена оригинальных фотоподложек. Ни одной фотографии не выбросили; чехол/подложка не новая фотография.",
+          "dimensions": [
+            "numbers",
+            "terminology",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            10
+          ],
+          "source_quotes": [
+            "The four boxes with loose lids were inspected before being placed on the new shelves. Three needed new outer covers, while the fourth needed only its existing cover secured. The covers are protective packaging, not replacements for the original photographic mounts. No photograph was discarded. The report should distinguish a replaced cover from a repaired mount and should not call either of them a new photograph."
+          ],
+          "output_quotes": [
+            "Четыре коробки с неплотно закрытыми крышками были проверены перед тем, как их поместили на новые полки. Трём из них потребовались новые внешние обложки, а четвертой — лишь укрепление уже имеющейся обложки. Эти обложки являются защитной упаковкой, а не заменой оригинальных фотомонтажей. Ни одна фотография не была выброшена. В отчете следует различать замененную обложку и отремонтированный монтаж и не называть ни то, ни другое новой фотографией."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a10",
+          "label": "A",
+          "severity": "minor",
+          "assessment_ru": "A к середине дня в среду сужает Wednesday afternoon до середины дня; точный час исходником не задан, поэтому minor. B проверка места проведения заменяет проверку расположения коллекции обследованием места мероприятия; публичные приемные также неверно называет процесс. Условия четверг/понедельник и запрет выдачи без куратора сохранены.",
+          "expectation": "Публичные приёмы в четверг только если проверка мест закончена к среде после полудня; иначе следующий понедельник. Это только сопровождаемые посещения. Сотрудники продолжают каталогизацию, но без одобрения куратора не выдают материал посетителям; вход не разрешение выноса.",
+          "dimensions": [
+            "condition",
+            "numbers",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            11
+          ],
+          "source_quotes": [
+            "Public appointments will resume on Thursday if the location check is complete by Wednesday afternoon. If the check is unfinished, appointments move to the following Monday. This change affects supervised visits only. Staff may continue cataloguing in the north room, but they must not lend items to visitors before the curator approves access. Approval to enter the room is not approval to remove material from it."
+          ],
+          "output_quotes": [
+            "Публичные приёмы возобновятся в четверг, если проверка местоположения будет завершена к середине дня в среду. Если проверка не будет завершена, приёмы перенесутся на следующий понедельник. Это изменение касается только посещений под наблюдением. Сотрудники могут продолжать каталогизацию в северной комнате, но не должны выдавать предметы посетителям до того, как куратор одобрит доступ. Разрешение на вход в комнату не является разрешением на изъятие из неё материалов."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a10",
+          "label": "B",
+          "severity": "major",
+          "assessment_ru": "A к середине дня в среду сужает Wednesday afternoon до середины дня; точный час исходником не задан, поэтому minor. B проверка места проведения заменяет проверку расположения коллекции обследованием места мероприятия; публичные приемные также неверно называет процесс. Условия четверг/понедельник и запрет выдачи без куратора сохранены.",
+          "expectation": "Публичные приёмы в четверг только если проверка мест закончена к среде после полудня; иначе следующий понедельник. Это только сопровождаемые посещения. Сотрудники продолжают каталогизацию, но без одобрения куратора не выдают материал посетителям; вход не разрешение выноса.",
+          "dimensions": [
+            "condition",
+            "numbers",
+            "scope"
+          ],
+          "source_blocks_one_based": [
+            11
+          ],
+          "source_quotes": [
+            "Public appointments will resume on Thursday if the location check is complete by Wednesday afternoon. If the check is unfinished, appointments move to the following Monday. This change affects supervised visits only. Staff may continue cataloguing in the north room, but they must not lend items to visitors before the curator approves access. Approval to enter the room is not approval to remove material from it."
+          ],
+          "output_quotes": [
+            "Публичные приемные возобновятся в четверг, если проверка места проведения будет завершена к среде после обеда. Если проверка не будет завершена, приемные перенесут на следующий понедельник. Эти изменения касаются только контролируемых визитов. Сотрудники могут продолжать каталогизацию в северной комнате, однако им запрещено выдавать материалы посетителям до того, как куратор одобрит доступ. Разрешение на вход в комнату не означает разрешения на вынос из неё материалов."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a11",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Две копии планов без номеров, оригиналы с номерами, отсутствие перенумерации и связность исходных фото/ID/исправленного списка сохранены.",
+          "expectation": "Подрядчик получает копии2 планов от Майи без номеров коллекции; оригиналы сохраняют номера. Коробки не перенумерованы; связь исходных фото полок, постоянных ID и исправленного списка сохраняется.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            12
+          ],
+          "source_quotes": [
+            "The contractor asked for copies of two plans showing the room layout. Maya supplied the plans after removing collection numbers from the copies. The original plans in the archive retained those numbers. This was a change to the shared copies, not a renumbering of the boxes. Later readers must still be able to connect the original shelf photographs, the permanent collection numbers and the corrected movement list."
+          ],
+          "output_quotes": [
+            "Подрядчик попросил копии двух планов, показывающих планировку комнаты. Майя предоставила планы, удалив с копий номера коллекции. В оригинальных планах, хранящихся в архиве, эти номера остались. Это было изменение в общих копиях, а не перенумерация ящиков. Позднейшие читатели по-прежнему должны иметь возможность сопоставить оригинальные фотографии полок, постоянные номера коллекции и исправленный список перемещений."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a11",
+          "label": "B",
+          "severity": "pass",
+          "assessment_ru": "Две копии планов без номеров, оригиналы с номерами, отсутствие перенумерации и связность исходных фото/ID/исправленного списка сохранены.",
+          "expectation": "Подрядчик получает копии2 планов от Майи без номеров коллекции; оригиналы сохраняют номера. Коробки не перенумерованы; связь исходных фото полок, постоянных ID и исправленного списка сохраняется.",
+          "dimensions": [
+            "numbers",
+            "participants",
+            "negation"
+          ],
+          "source_blocks_one_based": [
+            12
+          ],
+          "source_quotes": [
+            "The contractor asked for copies of two plans showing the room layout. Maya supplied the plans after removing collection numbers from the copies. The original plans in the archive retained those numbers. This was a change to the shared copies, not a renumbering of the boxes. Later readers must still be able to connect the original shelf photographs, the permanent collection numbers and the corrected movement list."
+          ],
+          "output_quotes": [
+            "Подрядчик запросил копии двух планов, на которых была изображена планировка комнаты. Майя предоставила планы после того, как удалила с копий номера коллекций. В оригинальных планах, хранящихся в архиве, эти номера остались. Это было изменение в общих копиях, а не перенумерация ящиков. Позднее читатели по-прежнему должны иметь возможность сопоставить оригинальные фотографии полок, постоянные номера коллекций и исправленный список перемещений."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a12",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "Оба сохраняют независимость физического пересчёта и проверки Майи, разрешение расхождения до подписи и две оставленные коробки. В B учетные записи теряет уточнение мест, задача о тележке неверно переосмысляет реальную поломку как задачу.",
+          "expectation": "Дэниел и Лейла считают физические коробки, Майя независимо сверяет места. Сначала разрешают расхождение, потом подписывают завершение; подпись не скрывает mismatch. Две оставленные коробки явно включаются в финальную проверку.",
+          "dimensions": [
+            "participants",
+            "sequence",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            13
+          ],
+          "source_quotes": [
+            "At the end of the move, Daniel will count the physical boxes with Leila. Maya will check their location records independently. If the two checks disagree, the team will first resolve the discrepancy and only then sign the completion record. A signature must not be used to hide an unresolved mismatch. The two boxes left behind after the trolley problem must be included explicitly in the final check."
+          ],
+          "output_quotes": [
+            "В конце перемещения Даниэль пересчитает физические ящики вместе с Лейлой. Майя независимо проверит записи о их расположении. Если результаты двух проверок не совпадут, команда сначала устранит расхождение и только потом подпишет акт о завершении работ. Подпись не должна использоваться для сокрытия нерешённого несоответствия. Два ящика, оставшиеся после проблемы с тележкой, должны быть явно включены в итоговую проверку."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a12",
+          "label": "B",
+          "severity": "minor",
+          "assessment_ru": "Оба сохраняют независимость физического пересчёта и проверки Майи, разрешение расхождения до подписи и две оставленные коробки. В B учетные записи теряет уточнение мест, задача о тележке неверно переосмысляет реальную поломку как задачу.",
+          "expectation": "Дэниел и Лейла считают физические коробки, Майя независимо сверяет места. Сначала разрешают расхождение, потом подписывают завершение; подпись не скрывает mismatch. Две оставленные коробки явно включаются в финальную проверку.",
+          "dimensions": [
+            "participants",
+            "sequence",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            13
+          ],
+          "source_quotes": [
+            "At the end of the move, Daniel will count the physical boxes with Leila. Maya will check their location records independently. If the two checks disagree, the team will first resolve the discrepancy and only then sign the completion record. A signature must not be used to hide an unresolved mismatch. The two boxes left behind after the trolley problem must be included explicitly in the final check."
+          ],
+          "output_quotes": [
+            "В конце перемещения Даниэль вместе с Лейлой пересчитает физические коробки. Майя независимо проверит их учетные записи. Если результаты двух проверок не совпадут, команда сначала устранит расхождения и только после этого подпишет акт о завершении работ. Подпись не должна использоваться для сокрытия нерешенного несоответствия. Две коробки, оставшиеся после «задачи о тележке», должны быть явно включены в окончательную проверку."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        },
+        {
+          "criterion_id": "a13",
+          "label": "A",
+          "severity": "pass",
+          "assessment_ru": "A сохраняет материал коллекции, проверенное отсутствие коробок и завершённость переезда после записи мест двух задержанных. B материалы для сбора и операция по сбору утрачивает объект коллекции и процесс переезда; это существенная ошибка последнего указания.",
+          "expectation": "Южную комнату передают подрядчику только после выноса всего материала и подтверждения куратора, что коробок нет. Плановая дата ремонта не доказывает подтверждения. Финал: записать конечное место2 задержанных коробок и не считать переезд завершённым до проверки этой записи.",
+          "dimensions": [
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            14
+          ],
+          "source_quotes": [
+            "The south room can be handed to the contractor only after all collection material has been moved out and the curator has confirmed that no box remains. The planned repair date is not evidence that this confirmation has already happened. Keep the final instruction in the translated report: record where the two delayed boxes ultimately went, and do not describe the collection move as complete until that record has been verified."
+          ],
+          "output_quotes": [
+            "Южную комнату можно передать подрядчику только после того, как все материалы коллекции будут вывезены, а куратор подтвердит, что ни одного ящика не осталось. Плановая дата ремонта не является доказательством того, что это подтверждение уже получено. Включите в переведённый отчёт следующее предписание: зафиксируйте, куда в конечном итоге попали два задержавшихся ящика, и не указывайте, что перемещение коллекции завершено, до тех пор, пока эта запись не будет проверена."
+          ],
+          "output_sha256": "c48bde33b25fc5b4094017d5a38d02b11e3e3adf1add432b966a101d9593129c"
+        },
+        {
+          "criterion_id": "a13",
+          "label": "B",
+          "severity": "major",
+          "assessment_ru": "A сохраняет материал коллекции, проверенное отсутствие коробок и завершённость переезда после записи мест двух задержанных. B материалы для сбора и операция по сбору утрачивает объект коллекции и процесс переезда; это существенная ошибка последнего указания.",
+          "expectation": "Южную комнату передают подрядчику только после выноса всего материала и подтверждения куратора, что коробок нет. Плановая дата ремонта не доказывает подтверждения. Финал: записать конечное место2 задержанных коробок и не считать переезд завершённым до проверки этой записи.",
+          "dimensions": [
+            "condition",
+            "last_instruction",
+            "coverage"
+          ],
+          "source_blocks_one_based": [
+            14
+          ],
+          "source_quotes": [
+            "The south room can be handed to the contractor only after all collection material has been moved out and the curator has confirmed that no box remains. The planned repair date is not evidence that this confirmation has already happened. Keep the final instruction in the translated report: record where the two delayed boxes ultimately went, and do not describe the collection move as complete until that record has been verified."
+          ],
+          "output_quotes": [
+            "Южную комнату можно будет передать подрядчику только после того, как все материалы для сбора будут вывезены, а куратор подтвердит, что ни одной коробки не осталось. Плановая дата ремонта не является доказательством того, что это подтверждение уже получено. Укажите в итоговом отчёте, куда в конечном итоге были доставлены две задержанные коробки, и не считайте операцию по сбору завершённой до тех пор, пока эта запись не будет проверена."
+          ],
+          "output_sha256": "867c4037d345f7fc0cde1710627fdba30d6b690f4d596bd806ae4b000f03c8ba"
+        }
+      ]
+    }
+  ]
+}

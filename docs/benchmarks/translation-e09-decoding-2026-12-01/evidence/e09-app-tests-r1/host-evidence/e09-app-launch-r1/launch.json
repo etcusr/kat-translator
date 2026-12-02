@@ -1,0 +1,94 @@
+{
+  "schema": "kat.e09.app-launch.v1",
+  "status": "prepared_not_run",
+  "parent_launch": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/launch.json",
+    "bytes": 2098,
+    "sha256": "6c8eacc2cbd37185331f6f0729401e9f733c052012a75bc32a3f5c9bda87d331"
+  },
+  "prepared": {
+    "bytes": 188852,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/preparation.json",
+    "sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd"
+  },
+  "resource_receipt": {
+    "bytes": 1865,
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/e05-resources.json",
+    "sha256": "90ebf35ec55e937c8c323502fc49f49ba44e8464def764d17876f0e4491d317e"
+  },
+  "staging": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-inputs-r1/staging.json",
+    "bytes": 1460,
+    "sha256": "703044969a2ca5f4c92b61b0ee27b2e1ff43826c2564657f0431d7f70508cf36"
+  },
+  "xctestrun": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-launch-r1/E09.xctestrun",
+    "bytes": 12482,
+    "sha256": "ff2a88d7940f1e69e517da4984512617af6d1b8dba31e22275b65343b7a470b3"
+  },
+  "helpers": {
+    "adapter": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/prepare_launch.py",
+      "bytes": 5706,
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded"
+    },
+    "lookup_policy": {
+      "path": "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py",
+      "bytes": 21826,
+      "sha256": "9a2f14f0b2dfaee4c1652082903ff1732d543d85267cc368ea955380054293fa"
+    }
+  },
+  "runtime_lookup_policy": {
+    "schema": 1,
+    "reason": "r1 dyld selected a build-products symlink into Downloads and stalled before XCTest connection; use the already sealed embedded native",
+    "framework_root": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks",
+    "native": {
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3500176,
+      "sha256": "2bb1a9747b3ae596a70dfd4a3d56c419cd9886c0db26150f7a15bc66c32c98ae"
+    },
+    "resource_receipt": {
+      "bytes": 1865,
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e05-e09-sealed-r1/e05-resources.json",
+      "sha256": "90ebf35ec55e937c8c323502fc49f49ba44e8464def764d17876f0e4491d317e"
+    },
+    "first_search_path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Frameworks",
+    "dyld_print_libraries": true,
+    "changes_scope": "xctestrun runtime lookup only; no app/source/signature/TCC/permission changes"
+  },
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09DefaultScalarProfilesAndRecovery",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ObservedGenerateProfilesAndTextParity",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ReadyBigTextOCRCancellationAndReuse",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity"
+  ],
+  "expected_tests": 4,
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-launch-r1/E09.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "-resultBundlePath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/E09AppAcceptance-r1.xcresult"
+  ],
+  "requirements": [
+    "Root separately admitted actual scalar timing before this app gate",
+    "Source/settings/resource pins remain unchanged before and after",
+    "All four cases pass with zero skips",
+    "Six default scalar exact outputs, six observed generation/token profiles, actual batch8 shape",
+    "Actual retained E05 batch5 Text/OCR outputs and existing CPU batch2 lifecycle",
+    "Cancellation is request-level unless native phase was separately observed",
+    "DYLD native evidence uses E09_APP_JSON appPID and verified embedded Opus path",
+    "Retained model verification before/after; no aggregate speed claim from smoke"
+  ]
+}

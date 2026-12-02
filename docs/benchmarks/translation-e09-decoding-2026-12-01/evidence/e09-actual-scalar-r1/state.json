@@ -1,0 +1,69 @@
+{
+  "stage": "E09 actual scalar production confirmation",
+  "status": "completed",
+  "started": 1796202814.4076421,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e09-actual-scalar5-vs-ruen3-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts"
+      ],
+      "started": 1796202826.547782,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-series.log",
+      "pid": 32366,
+      "exit_code": 0,
+      "finished": 1796203290.564865
+    },
+    {
+      "name": "e09-actual-scalar5-vs-ruen3-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-summary.json",
+        "--pair",
+        "e09-actual-scalar5-vs-ruen3-01-baseline:e09-actual-scalar5-vs-ruen3-02-candidate",
+        "--pair",
+        "e09-actual-scalar5-vs-ruen3-04-baseline:e09-actual-scalar5-vs-ruen3-03-candidate",
+        "--pair",
+        "e09-actual-scalar5-vs-ruen3-05-baseline:e09-actual-scalar5-vs-ruen3-06-candidate",
+        "--drift",
+        "e09-actual-scalar5-vs-ruen3-01-baseline:e09-actual-scalar5-vs-ruen3-07-baseline"
+      ],
+      "started": 1796203290.5654871,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-analysis.log",
+      "pid": 32890,
+      "exit_code": 0,
+      "finished": 1796203290.717563
+    }
+  ],
+  "scenarios": {},
+  "config": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-schedule.json",
+  "prepared": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+  "functional": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+  "corpus": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/cases.json",
+  "pins": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/pins.json",
+  "finished": 1796203294.997948,
+  "summary": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/e09-actual-scalar5-vs-ruen3-summary.json",
+  "measured": 700,
+  "paired_per_variant": 300,
+  "output_parity": "Each corpus row required exact text for its functional profile",
+  "decision": "Root reviews fresh pairs/drift/p95/quality scope and subsequent application gates; no automatic adoption"
+}

@@ -1,0 +1,15 @@
+{
+  "scale": "2B",
+  "language_class": "Qwen3_5ForCausalLM",
+  "inactive_source_keys": [],
+  "vision_class": "Qwen3_5VisionModel",
+  "visual_file": "visual297.safetensors",
+  "visual_count": 297,
+  "image_template_kwargs": {},
+  "audio_max_new_tokens": 256,
+  "audio_EOS_ids": [
+    248044,
+    248046
+  ],
+  "LLM_weight_writes": false
+}

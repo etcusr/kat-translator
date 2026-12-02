@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "source-only-E09-app-gates-proposal",
+  "status": "not_registered_not_built_not_executed",
+  "files": {
+    "e09_app_tests_append.swift": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/e09_app_tests_append.swift",
+      "bytes": 17965,
+      "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff"
+    },
+    "observe_packaged_worker.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/observe_packaged_worker.py",
+      "bytes": 5732,
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+    },
+    "stage_oracles.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/stage_oracles.py",
+      "bytes": 13200,
+      "sha256": "07575cb68c3fbce11b75eb6693a10636acfcdf47a50a4d247d9baf5da4c97a2b"
+    },
+    "prepare_launch.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/prepare_launch.py",
+      "bytes": 5706,
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded"
+    },
+    "install_test_append.py": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/install_test_append.py",
+      "bytes": 3903,
+      "sha256": "dd9fc0d1862c0b92573a7123e4307efd852781545a13d1bdc9c5857cf1aadc14"
+    },
+    "host-template-proposed.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/host-template-proposed.json",
+      "bytes": 5643,
+      "sha256": "36a5153772052ec5c790694c1676f6e635ff90ade939d3e80a524d3ada6516eb"
+    },
+    "scalar-oracles-bridge-r2.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/scalar-oracles-bridge-r2.json",
+      "bytes": 5415,
+      "sha256": "9120c3cc46793f3720489c447e5b5a47e0e9e9abd92ef088ba6c65b69dd1f672"
+    },
+    "ready-oracles-e05.json": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/ready-oracles-e05.json",
+      "bytes": 3811,
+      "sha256": "4fe4e6c88ef2d5ea454c24db592b4a954ffdc6d42b60054b08b1f5d8c5e34252"
+    }
+  },
+  "previous": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/source-manifest-r2.json",
+    "bytes": 1525,
+    "sha256": "a3be0783302a38dc86970fdb1f8eb0550225810520cdfcc1c1336539ec85a7e7"
+  },
+  "registered_prefix": {
+    "path": "<REPO>/apps/macos/tests/runtime/OpusGPUIntegrationTests.swift",
+    "bytes": 34166,
+    "sha256": "32eb8a5d37bc9ef1221a6083a6d088aefdb231bb0c1f10c6ab6312633a8136f4"
+  },
+  "checks": {
+    "python_AST": 4,
+    "swift_frontend": "not_run_root_timing_window",
+    "swift_typecheck": "not_run",
+    "runtime_model_imports": false,
+    "model_reads_hashes": false,
+    "oracle_rows_only_six_routing": true,
+    "existing_E05_ready_outputs": 8
+  },
+  "scope": "Actual bridge/E05 oracle metadata read; all helpers remain unexecuted and sources unregistered"
+}

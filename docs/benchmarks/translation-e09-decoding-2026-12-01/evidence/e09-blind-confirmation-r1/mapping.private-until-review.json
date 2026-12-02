@@ -1,0 +1,437 @@
+{
+  "seed": 941209,
+  "bundles": {
+    "bundle-1": {
+      "schedule": ".build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-schedule.json",
+      "schedule_sha256": "af8785f5b02e3283c6132bbf9cbbc3ab66f74b240501874eb904be6618209383",
+      "source_results": [
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-01-baseline.jsonl",
+          "sha256": "7fd34d6b1cb4e4ed10874ac134d7eb2e7a1540410de837de64272ec00d1469e8"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-02-candidate.jsonl",
+          "sha256": "1e1465434f82038c4318f54bb9d3d0b0f2a2fa3171daa72ffa41d39c5eb99485"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-03-candidate.jsonl",
+          "sha256": "b0c5c2a383b6a9162387bd1f3c9973d88c26163ed586b1bff4e4b2570a6b4b7f"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-04-baseline.jsonl",
+          "sha256": "6270cd06d68ae5674729612f277a2750d7be08e6d76b95d59ec1b115a282dcb3"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-05-baseline.jsonl",
+          "sha256": "bb5d9ec4876626ab2abd62b13fd2d0ebb07062f3f7000bc49721c5099610463f"
+        },
+        {
+          "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-confirmation-r1/e09-confirmation-beam5-vs3-06-candidate.jsonl",
+          "sha256": "e973b05910c3bf285802227a0a61014f26413414cfb5825620afbfd5494fed35"
+        }
+      ],
+      "cases": {
+        "prior-ru-airport": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-booking": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-time": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-negation": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-ru-bank-alone": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-bank-context": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-ru-paragraph": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-airport": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-booking": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-time": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-negation": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-alone": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-river": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-bank-money": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "prior-en-gender-context": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "prior-en-paragraph": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-en01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-en02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-ru01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "mtp-ru02": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "mtp-travel_ru": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-cooling": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-software": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "technical-logistics": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "technical-standby": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-dates": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-condition": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "challenge-numbers": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "challenge-roles": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-conditional": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-en-roles": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-ru-ocr-list": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-en-time-modal": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-ru-embedded-instruction": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "fresh-en-units": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-ru-document": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "fresh-en-ocr-boundary": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-01": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-03": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-04": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-05": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-06": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-07": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-08": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-09": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-10": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-11": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-12": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-13": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-14": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-15": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-16": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-17": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-18": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-ru-19": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-ru-20": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-01": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-03": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-04": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-05": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-06": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-07": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-08": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-09": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-10": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-11": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-12": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-13": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-14": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-15": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-16": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-17": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-18": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-19": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-20": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-21": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-new-working-en-22": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-new-working-en-23": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-03": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-ru-04": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-ru-05": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-06": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-07": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-ru-08": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-ru-09": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-ru-10": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-en-01": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-02": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-03": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-04": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-05": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-en-06": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-07": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-en-08": {
+          "A": "baseline",
+          "B": "candidate"
+        },
+        "q100-heldout-en-09": {
+          "A": "candidate",
+          "B": "baseline"
+        },
+        "q100-heldout-en-10": {
+          "A": "baseline",
+          "B": "candidate"
+        }
+      }
+    }
+  }
+}

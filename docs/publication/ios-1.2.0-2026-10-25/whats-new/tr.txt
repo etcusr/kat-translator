@@ -1,1 +1,3 @@
 Kat artık iPad’i destekliyor ve arayüzünü kullanılabilir ekran genişliğine uyarlıyor. Geniş ekranlarda özgün metin ve çeviri yan yana gösteriliyor. iPhone Duo için de ekran düzenleri eklendi.
+
+Ses modunda kaydırırken dil etiketlerinin kesilmesi düzeltildi.

@@ -1,0 +1,37 @@
+{
+  "schema": "kat.omni.ops-runner-source-checks.v1",
+  "source_sha256": "0fa4568a8e492b253ccfae543fbd35337eb99a44dea910fc3cb1b5ec23b19d67",
+  "checks": [
+    {
+      "name": "python_ast_parse_only",
+      "exit_code": 0,
+      "result": "PASS",
+      "top_level_nodes": 50,
+      "functions": 12,
+      "command": [
+        "/usr/bin/python3",
+        "-S",
+        "-B",
+        "-c",
+        "import ast,pathlib,sys; p=pathlib.Path(sys.argv[1]); tree=ast.parse(p.read_text(encoding='utf-8'),filename=str(p)); print('AST_ONLY_PASS: '+str(len(tree.body))+' top-level nodes; source not imported or executed','functions='+str(sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) for n in ast.walk(tree))))",
+        "run_ops.py"
+      ]
+    }
+  ],
+  "wrapper_imported": false,
+  "wrapper_executed": false,
+  "helper_executed": false,
+  "ML_imports": false,
+  "model_loaded": false,
+  "runtime_binary_hashing": false,
+  "environment_mutation": false,
+  "peer_review": {
+    "path": ".build/translation-continuation-2026-12-01/e11-execution-review-r1/omni-ops-source-review.json",
+    "sha256": "d4d1c082679e6ade1d04e1022e52d822a78a3d88002650195f28531a4aa510cb",
+    "status": "SOURCE_REVIEW_SUPPORTED_PENDING_EXECUTION",
+    "concrete_blockers": [],
+    "runtime_executed": false
+  },
+  "provenance_note": "Only stdlib AST parsing and small source SHA reads were executed. New wrapper was never imported; no subprocess branch or sysctl in it was run.",
+  "tool_transport_note": "One read-only stat command for Python executable/RECORD sizes returned a connector timeout; no result or runtime assertion was inferred from it."
+}

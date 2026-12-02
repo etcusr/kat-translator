@@ -1,0 +1,26 @@
+{
+  "schema": "kat.e09.scalar-bridge-admission.v1",
+  "allow_functional_bridge": false,
+  "production_adoption": false,
+  "candidate_routes": [
+    [
+      "en",
+      "ru"
+    ],
+    [
+      "ru",
+      "en"
+    ]
+  ],
+  "candidate_beam": 3,
+  "other_scalar_beam": 5,
+  "ready_beam": 5,
+  "confirmation_plan_sha256": "ROOT_TO_BIND_AFTER_CONFIRMATION_QUALITY_FREEZE",
+  "confirmation_audit_sha256": "720ac3da5b39bb2089e02526ea6c24b90e69170ae23c939142f6157efa75b25b",
+  "quality_decision": {
+    "path": "ROOT_TO_BIND_ACTUAL_FINAL_DECISION",
+    "bytes": 0,
+    "sha256": "ROOT_TO_BIND_ACTUAL_FINAL_DECISION_SHA256"
+  },
+  "reason": "ROOT_TO_RECORD_FINAL_FUNCTIONAL_ADMISSION_OR_LEAVE_FALSE"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "config_sha256": "94b360f4479e66dc2a7cb69717967938caa8f830856be1c141a4a261ae3e78cf",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796206528.997282,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e10-hy30-fresh-bn",
+      "variant": "accepted-bn-index9b-mlx-mtp2",
+      "started": 1796206528.997494,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-bn.jsonl",
+      "pid": 37902,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "2665a6d0fdc2015ac78d813c3f3229a0a353a6a97ae4fa622dcc341fd001734c",
+      "finished": 1796206542.199021,
+      "elapsed_seconds": 13.201527118682861
+    },
+    {
+      "id": "e10-hy30-fresh-production",
+      "variant": "hy30-production",
+      "started": 1796206542.1995158,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/e10-hy30-fresh-production.jsonl",
+      "pid": 37921,
+      "exit_code": 0,
+      "measured_results": 8,
+      "skipped_results": 0,
+      "jsonl_sha256": "fa5ea592a614bc14fcdb6f02224a7306fa48d56f7e7c1008a467411472287272",
+      "finished": 1796206556.948359,
+      "elapsed_seconds": 14.7488431930542
+    }
+  ],
+  "finished": 1796206556.9488409
+}

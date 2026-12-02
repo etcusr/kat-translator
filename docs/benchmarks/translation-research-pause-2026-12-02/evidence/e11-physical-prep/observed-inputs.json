@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "kind": "source_metadata_only_not_acceptance",
+  "host_id": "m1-max",
+  "selected_head_observed": "8e6b22b2f7ef7a12529e0162b501929206d38e8a",
+  "inputs": {
+    "docs/research/TRANSLATION_TEST_PLAN.ru.md": {
+      "bytes": 56597,
+      "sha256": "b629ddcd669126fae970a907f2edd6dfea2a6bcb32e55a7cacab90912250cbdf"
+    },
+    "docs/research/TRANSLATION_CHECKPOINT.ru.md": {
+      "bytes": 9306,
+      "sha256": "67daed6d1775fa7064077d5f4dc0902346fd28ce85784c5e896e58f79da1d7ca"
+    },
+    "apps/ios/OfflineTranslatorApp.swift": {
+      "bytes": 2457,
+      "sha256": "31f1707aad40d5ee17b81409d2af3b7c3312f7016b45bd37efef253d5532f312"
+    },
+    "apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": {
+      "bytes": 182685,
+      "sha256": "34321a1092be473752e7a713ce8274ce30eac301614858d9172774f1af7d3d88"
+    },
+    "apps/ios/OfflineTranslator.xcodeproj/xcshareddata/xcschemes/OfflineTranslator.xcscheme": {
+      "bytes": 2354,
+      "sha256": "4b21d6a2e8231f3589b428fffd5eaa02e69dbd6ec61779ea55f72e1670bded94"
+    },
+    "apps/ios/Info.plist": {
+      "bytes": 2439,
+      "sha256": "3df9dd0b3908f2398dafe01fe723423494ebe86bdd72a81ba287c17ac9c34c10"
+    },
+    "apps/ios/OfflineTranslator.entitlements": {
+      "bytes": 252,
+      "sha256": "dabc1022a74cd640bb7f9289374084ebabadc8f7d62f62ea10fde65c0a6d0a82"
+    },
+    "apps/ios/tests/ui/TranslatorUITests.swift": {
+      "bytes": 179326,
+      "sha256": "845bbe816a158dda9b7af51d8f0cb458aae6161239d00ec6e20e4de4feef8b24"
+    },
+    "shared/apple/tests/OpusUITests.swift": {
+      "bytes": 9098,
+      "sha256": "cd4bad305e3b8199a9fdc5f75ba0514bcee88b781709d7f7457e99fb55b12936"
+    },
+    "shared/apple/Conversation/AppModel.swift": {
+      "bytes": 42031,
+      "sha256": "861fd0505c228ed442ee35bcef2bfce18631f1fce79b8db6a60926c5b0c4ea12"
+    },
+    "shared/apple/Translation/LlamaTranslationBackend.swift": {
+      "bytes": 8745,
+      "sha256": "ab6fd0b059752894936737ac961c8c93cb8bbe3559a30e7014adb0297275fce1"
+    },
+    "shared/apple/Translation/RoutedTranslationBackend.swift": {
+      "bytes": 5530,
+      "sha256": "34a80f4336c6befa04c367f34b9c2144b28ec696c5bd9e656e84e8fa5dcaedff"
+    },
+    "shared/apple/Translation/OpusTranslationBackend.swift": {
+      "bytes": 28837,
+      "sha256": "047d806f0c26964f94a4e59ffa1a3f58d6be3dd84d6ee2f744d2f0f3881149a0"
+    },
+    "shared/apple/Diagnostics/TranslationMemoryTrace.swift": {
+      "bytes": 2564,
+      "sha256": "98181480f424debe79af6d6cd2c011e20c5693381fd384fa7a0f6ac2cf6d7719"
+    },
+    "shared/apple/Diagnostics/SpeechMemoryTrace.swift": {
+      "bytes": 2298,
+      "sha256": "cdbc02b96d4a6b593b60a3a2b45521f2b3d95980105fb925de8b0b253faeff74"
+    },
+    "shared/apple/Diagnostics/ResourceMonitor.swift": {
+      "bytes": 3634,
+      "sha256": "40855a463c341840a70b14dcaddcefa00a0b0a2f13eb9c6e3d41082b5bd00e05"
+    },
+    "shared/apple/Diagnostics/DeviceProbe.swift": {
+      "bytes": 5486,
+      "sha256": "4361cc9bc1d93aade75ce775aa6ecbb738802bff1bc0f53d31d08e03ed28dfcf"
+    },
+    "shared/native/TranslationRuntime/TranslationRuntime.cpp": {
+      "bytes": 11838,
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39"
+    },
+    "shared/native/TranslationRuntime/IndexMTP.cpp": {
+      "bytes": 7100,
+      "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7"
+    },
+    "shared/native/TranslationRuntime/IndexMTP.h": {
+      "bytes": 673,
+      "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767"
+    },
+    "shared/native/TranslationRuntime/TranslationRuntime.h": {
+      "bytes": 1368,
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3"
+    },
+    "scripts/research/ios-audit-lab/README.ru.md": {
+      "bytes": 6942,
+      "sha256": "9408e032d51ab384789b95e16bfa7a41fac4584ef25cea64027833cc5aa025cc"
+    },
+    "scripts/research/ios-audit-lab/prepare.py": {
+      "bytes": 3761,
+      "sha256": "4354c6752dec5eb6d15ba78452d1536341a3c8cfc0a79068de929f83a3af6f24"
+    },
+    "scripts/research/ios-audit-lab/provision.py": {
+      "bytes": 3242,
+      "sha256": "341a7c10b3a318077d55983c3d550f95c11050b8eb1baa52d9fc4c07a46981d4"
+    },
+    "scripts/research/ios-audit-lab/build.sh": {
+      "bytes": 1034,
+      "sha256": "9c889f5db7fc7f70a68f1d0b02bc4caa9722c36b3b972eccc05e15a2897d1a37"
+    },
+    "scripts/research/ios-audit-lab/LabDriverUITests.swift": {
+      "bytes": 3148,
+      "sha256": "40f8ed99709462bf0ca395b832271db01f681b62ffab0e211f3f000298930faf"
+    },
+    "scripts/research/ios-audit-lab/LabAudioTrigger.swift": {
+      "bytes": 8733,
+      "sha256": "156e49a91e57e8bf31a8a6fb6ffc707ab767f84ad2d3eb1ea16f6b800320f2de"
+    },
+    "scripts/research/ios-coreml-voice-cycle/README.ru.md": {
+      "bytes": 11844,
+      "sha256": "b71d5912053e0caaf9dff402c9b3ca8626a446c35ce2a1c021763e2c3cf90f12"
+    },
+    "scripts/research/ios-coreml-voice-cycle/ResearchTrace.swift": {
+      "bytes": 5356,
+      "sha256": "01eef64bc1d7b58a25155d43fb0f5ad9b379474f493619f92d6403e843bafd6b"
+    },
+    "scripts/research/mac-index-runtime/e11_closed_audio_cases.json": {
+      "bytes": 2606,
+      "sha256": "ab59199fad11cd1160983b445f717947633e9189ed61d13b7fa35ec6711c992c"
+    },
+    "assets/catalogs/models.json": {
+      "bytes": 7608,
+      "sha256": "9cfe43eb6af894fbe84236fc7fbccd5caecfc9b9972c29880dcb630c3eb73126"
+    },
+    "Dependencies/build/translation/TranslationRuntime.xcframework/Info.plist": {
+      "bytes": 1215,
+      "sha256": "7770be4205b9ff60e0a6d8c6bd519891c8b43f675a10de8a983f4ecf22cfe198"
+    },
+    "docs/benchmarks/apple-mlx-integration-2026-12-02/ios-verification.json": {
+      "bytes": 1223,
+      "sha256": "609ab63fb2dba73f45eb6b3f27d6fad08f4165a15971e200642fbf04a932d420"
+    },
+    ".build/translation-continuation-2026-12-01/e07/ios-generic/receipt.json": {
+      "bytes": 3494,
+      "sha256": "41cdf927fd1c5deb0c393c9144ba92fd3d3ddbc9ac13e002830e9a4aea6451b8"
+    },
+    ".build/ios-coreml-voice-cycle-2026-10-20/source/apps/ios/OfflineTranslator.xcodeproj/project.pbxproj": {
+      "bytes": 97987,
+      "sha256": "6f8e0174310a82b0eb9a52ed84eb8b6dd3a65b8842d0bb51f046ee94b19d9397"
+    },
+    ".build/ios-coreml-voice-cycle-2026-10-20/source/apps/ios/Info.plist": {
+      "bytes": 2068,
+      "sha256": "2d651934a58c2545d31ba91b6ef3a19885ee3fe77fbecb92a69e5717e4e8b37b"
+    },
+    ".build/ios-coreml-voice-cycle-2026-10-20/source/apps/ios/OfflineTranslator.entitlements": {
+      "bytes": 252,
+      "sha256": "dabc1022a74cd640bb7f9289374084ebabadc8f7d62f62ea10fde65c0a6d0a82"
+    }
+  },
+  "model_catalog_metadata_not_actual_file_verification": [
+    {
+      "symbol": "indexTranslation",
+      "id": "index-translate-9b-q4km",
+      "byteCount": 5780090304,
+      "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-9B-GGUF/resolve/d01404384ba429b93f5f63d43573812d103b5bcd/Index-Translate-9B.Q4_K_M.gguf?download=true"
+    },
+    {
+      "symbol": "indexTranslation2B",
+      "id": "index-translate-2b-q4km",
+      "byteCount": 1312164352,
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/Index-Translate-2B.Q4_K_M.gguf?download=true"
+    },
+    {
+      "symbol": "irinaVoice",
+      "id": "vits-piper-ru_RU-irina-medium",
+      "byteCount": 67153308,
+      "sha256": "1fc0f54e5e084fe287c07909f2f6e0ba6d857864cf800e3ab80286a4e8233008",
+      "remoteURL": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-irina-medium.tar.bz2"
+    },
+    {
+      "symbol": "lessacVoice",
+      "id": "vits-piper-en_US-lessac-medium",
+      "byteCount": 67230653,
+      "sha256": "9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e",
+      "remoteURL": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2"
+    },
+    {
+      "symbol": "turbo",
+      "id": "whisper-large-v3-turbo-f16",
+      "byteCount": 1624555275,
+      "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+      "remoteURL": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin?download=true"
+    }
+  ],
+  "active_ios_native": {
+    "path": "<REPO>/Dependencies/build/translation/TranslationRuntime.xcframework/ios-arm64/TranslationRuntime.framework/TranslationRuntime",
+    "present": true,
+    "bytes": 14919296,
+    "sha256_measured": false
+  },
+  "device_discovery_performed": false,
+  "device_status": "unknown_not_checked_in_this_preparation",
+  "build_or_test_execution": false,
+  "accounts_keys_profiles_read": false,
+  "signing_settings_changed": false,
+  "old_audit_lab_project_present": false
+}

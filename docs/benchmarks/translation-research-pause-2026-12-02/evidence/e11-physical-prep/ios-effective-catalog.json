@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "expected_metadata_only_no_actual_file_verification",
+  "catalogSHA256": "9cfe43eb6af894fbe84236fc7fbccd5caecfc9b9972c29880dcb630c3eb73126",
+  "iosEffectiveModels": [
+    {
+      "symbol": "indexTranslation",
+      "id": "index-translate-9b-q4km",
+      "byteCount": 5780090304,
+      "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-9B-GGUF/resolve/d01404384ba429b93f5f63d43573812d103b5bcd/Index-Translate-9B.Q4_K_M.gguf?download=true"
+    },
+    {
+      "symbol": "indexTranslation2B",
+      "id": "index-translate-2b-q4km",
+      "byteCount": 1312164352,
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/Index-Translate-2B.Q4_K_M.gguf?download=true"
+    },
+    {
+      "symbol": "irinaVoice",
+      "id": "vits-piper-ru_RU-irina-medium",
+      "byteCount": 67153308,
+      "sha256": "1fc0f54e5e084fe287c07909f2f6e0ba6d857864cf800e3ab80286a4e8233008",
+      "remoteURL": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-irina-medium.tar.bz2"
+    },
+    {
+      "symbol": "lessacVoice",
+      "id": "vits-piper-en_US-lessac-medium",
+      "byteCount": 67230653,
+      "sha256": "9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e",
+      "remoteURL": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2"
+    },
+    {
+      "symbol": "turbo",
+      "id": "whisper-large-v3-turbo-q8_0",
+      "byteCount": 874188075,
+      "sha256": "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
+      "remoteURL": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q8_0.bin?download=true"
+    }
+  ]
+}

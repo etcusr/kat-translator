@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "prepared": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "bytes": 16312,
+    "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+  },
+  "comparison": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison/decision.json",
+    "bytes": 2367,
+    "sha256": "2dd6ec1659caf4e714290f17494a59f500036b7fce2b90ef0a8f1433e9f8a30c"
+  },
+  "operations": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/operations.json",
+    "bytes": 4875,
+    "sha256": "98ebf9fcdd50f3fb2ca363ec53342b5969ce8ac7c107ad4a67207d24a1c105c7"
+  },
+  "total_scalar_run_requests": 220,
+  "additional_count_calls": 220,
+  "performance_claim": false,
+  "product_adoption": false
+}

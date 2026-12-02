@@ -1,0 +1,84 @@
+{
+  "schema": "kat.review-freeze.v1",
+  "status": "FROZEN_BEFORE_FINAL_PRIVATE_DISCLOSURE",
+  "created_utc": "2026-12-02T16:08:24.619562+00:00",
+  "packet_manifest_sha256": "7c7261bc6f532e5fa91172e09e583ed4b8602c090f48cb95623ea09de055192b",
+  "public_input_files": [
+    {
+      "path": "known29.json",
+      "bytes": 51756,
+      "sha256": "6d5c528b1ad3e51e8c26b984af4920e6e159420c6a0af06e1e682c443e51679e"
+    },
+    {
+      "path": "fresh_screen8.json",
+      "bytes": 14599,
+      "sha256": "75c09b0f1f345b8deb6fe344ace4c8bab3bb9f48ad1e07a51f118345a5261fc5"
+    },
+    {
+      "path": "new_working43.json",
+      "bytes": 59304,
+      "sha256": "1d32ee6ccf102f0fd7e61934843c119de5955c99c9b735fe57a8942086b8e48c"
+    },
+    {
+      "path": "new_heldout20.json",
+      "bytes": 37566,
+      "sha256": "505582bca2d3e04923b6d51943cf8e17cd907dc719dc2c7d8812c9af8e0f2fae"
+    },
+    {
+      "path": "supplemental_warm.json",
+      "bytes": 1606,
+      "sha256": "07049f9a8fcb6b67f11cc904c406c8818bd0647d1fe1171d2c852d6d3ddd54cb"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 1784,
+      "sha256": "100b5973a0334ee7d8bb065f1438baa3c4442abd80c741a806193c6108094db9"
+    }
+  ],
+  "coverage": {
+    "measured_cases": 100,
+    "warm_cases": 2,
+    "new_heldout_cases": 20,
+    "unique_public_answers": 195,
+    "prior_fully_read_exact_answers": 156,
+    "current_full_read_answers": 39,
+    "complete_sources_and_answers_read": true
+  },
+  "prior_review_sha256": "9052a735f05a679e4974b171da888d3a2339aff59246148006492d57d15fd3bd",
+  "prior_freeze_sha256": "c95b4ea629e7804b0cec4ad1c7a22235590fefb2d38950a71cb672c4409c55c1",
+  "no_final_private_mapping_raw_timings_read": true,
+  "other_final_reviewer_results_read": false,
+  "inference_performed": false,
+  "files": [
+    {
+      "path": "review.json",
+      "sha256": "6a95a74dab042556a76c23c3da3493f5c24d0d6b0c908a3d420ec5a9a759848b",
+      "bytes": 352751
+    },
+    {
+      "path": "draft.json",
+      "sha256": "adec7f83ae7e77418932220aa779b33cb87e432473dbe8f28a71a43ac692d958",
+      "bytes": 331053
+    },
+    {
+      "path": "pending-public-cases.json",
+      "sha256": "e22372aa64e2ca8b9c626ba3ac5e0aca8c460655f9cc32df8a6e4259661d36f7",
+      "bytes": 38021
+    },
+    {
+      "path": "manual-annotations.json",
+      "sha256": "bf4f4031a272d53086396c7ac6817f3ecb4d53fc9870cf3a2baa77cc9f5bea42",
+      "bytes": 28994
+    },
+    {
+      "path": "manual-notes-draft.json",
+      "sha256": "afae8b54382dbb42f5bad3649ac557a2005108c2db036c76034b79720630e7ef",
+      "bytes": 15253
+    },
+    {
+      "path": "adapt_final_review.py",
+      "sha256": "c380bc54fc7c7d06e12c041bed56487c6574ab602a07e4b9c5c13f46428e95f3",
+      "bytes": 8681
+    }
+  ]
+}

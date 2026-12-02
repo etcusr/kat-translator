@@ -1,0 +1,154 @@
+{
+  "scope": "E08 prefix-cost conditional gate; no cache implementation",
+  "cases": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "source": "en",
+      "target": "ru",
+      "glossary": [],
+      "text": "Please keep the blue folder. Do not send it with the parcel."
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "source": "en",
+      "target": "ru",
+      "glossary": [],
+      "text": "The technician checked the valve at 09:35. If the pressure falls below 2.5 bar, stop the pump and record the time. Do not restart it until the supervisor confirms that both sensors are working."
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "source": "ru",
+      "target": "en",
+      "glossary": [],
+      "text": "Не отменяйте встречу: инженер прибудет в 18:40, а не в 18:14. Если второй датчик не отвечает, сохраните журнал и проверьте кабель. Новый отчёт отправьте только после проверки."
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "source": "ru",
+      "target": "en",
+      "text": "Не отключайте насос, пока давление не опустится ниже 2,5 бара. После проверки насоса запишите давление и время проверки в журнал.",
+      "glossary": [
+        {
+          "source": "насос",
+          "target": "pump",
+          "aliases": [
+            "насос",
+            "насоса"
+          ]
+        },
+        {
+          "source": "давление",
+          "target": "pressure",
+          "aliases": [
+            "давление"
+          ]
+        }
+      ]
+    }
+  ],
+  "corpus": "new synthetic cases, separate from the known quality corpus",
+  "variants": {
+    "full": "Unsegmented full prompt",
+    "segmented": "Exact repeated prefix then remaining identical full token IDs"
+  },
+  "warmups": "One actual Engine.run anchor and one full/segmented warmup for every case; excluded from paired estimates",
+  "schedule": [
+    {
+      "block": "control-begin",
+      "variant": "full",
+      "pair": 1,
+      "seed": 8101,
+      "ids": [
+        "prefix-new-en-ru-detail",
+        "prefix-new-en-ru-short",
+        "prefix-new-ru-en-glossary",
+        "prefix-new-ru-en-detail"
+      ]
+    },
+    {
+      "block": "pair1-prefix",
+      "variant": "segmented",
+      "pair": 1,
+      "seed": 8101,
+      "ids": [
+        "prefix-new-en-ru-detail",
+        "prefix-new-en-ru-short",
+        "prefix-new-ru-en-glossary",
+        "prefix-new-ru-en-detail"
+      ]
+    },
+    {
+      "block": "pair2-prefix",
+      "variant": "segmented",
+      "pair": 2,
+      "seed": 8102,
+      "ids": [
+        "prefix-new-ru-en-glossary",
+        "prefix-new-ru-en-detail",
+        "prefix-new-en-ru-short",
+        "prefix-new-en-ru-detail"
+      ]
+    },
+    {
+      "block": "pair2-control",
+      "variant": "full",
+      "pair": 2,
+      "seed": 8102,
+      "ids": [
+        "prefix-new-ru-en-glossary",
+        "prefix-new-ru-en-detail",
+        "prefix-new-en-ru-short",
+        "prefix-new-en-ru-detail"
+      ]
+    },
+    {
+      "block": "pair3-control",
+      "variant": "full",
+      "pair": 3,
+      "seed": 8103,
+      "ids": [
+        "prefix-new-en-ru-short",
+        "prefix-new-ru-en-detail",
+        "prefix-new-en-ru-detail",
+        "prefix-new-ru-en-glossary"
+      ]
+    },
+    {
+      "block": "pair3-prefix",
+      "variant": "segmented",
+      "pair": 3,
+      "seed": 8103,
+      "ids": [
+        "prefix-new-en-ru-short",
+        "prefix-new-ru-en-detail",
+        "prefix-new-en-ru-detail",
+        "prefix-new-ru-en-glossary"
+      ]
+    },
+    {
+      "block": "control-end",
+      "variant": "full",
+      "pair": 0,
+      "seed": 8101,
+      "ids": [
+        "prefix-new-en-ru-detail",
+        "prefix-new-en-ru-short",
+        "prefix-new-ru-en-glossary",
+        "prefix-new-ru-en-detail"
+      ]
+    }
+  ],
+  "sampler": "same greedy BatchGenerator default",
+  "mtp_depth": 2,
+  "prefill_step_size": 512,
+  "max_input_tokens": 1536,
+  "context_limit": 2048,
+  "gate_share": 0.1,
+  "drift_threshold": 0.05,
+  "reference": "Default prefix must be exactly 21 tokens; glossary prefix recorded separately",
+  "synchronization": "Both variants use one fence after first prefill step; remaining decode matches shipping synchronization",
+  "quality": "Preserve worker-text differences and paired raw-byte/generated-ID differences for independent review",
+  "required_priming": "First boundary needs positive backbone/head caches and valid pending-hidden/offset metadata; otherwise inconclusive",
+  "runtime_identity": "Full6574-file Bn inventory checked before model load, not only recorded source hashes",
+  "limitation": "Component budget only; no measured cache speedup or claim of a formal upper bound"
+}

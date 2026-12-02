@@ -1,0 +1,32 @@
+[
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/root-build-r1/receipt.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/b0/root-build-r1/receipt.json",
+    "sha256": "c8601111cba02eba4cae3917b9a009b4ccf76d1ba2f2783a172c51526d353186"
+  },
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/preparation.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/b0/preparation.json",
+    "sha256": "e335d3a3dcc98f666d00a8e788e60f3de77e069148a083eff45785d4bc0d76cd"
+  },
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/e11-inputs/stage.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/b0/e11-inputs/stage.json",
+    "sha256": "f1bf3abaf00e854d74156b3e1258ac7bc7890d7c2019d2b9a79843831aecacec"
+  },
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/root-build-r1/receipt.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/bn/root-build-r1/receipt.json",
+    "sha256": "02088acba20c41b1c92e8d63ccc1fb67fd656ca9348d602abaf12e0c4cc63dcc"
+  },
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/preparation.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/bn/preparation.json",
+    "sha256": "bf2855462baf459f7891006831e567a0737e6549739fb788666586ab9be1e8f0"
+  },
+  {
+    "source": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/e11-inputs/stage.json",
+    "snapshot": ".build/translation-continuation-2026-12-01/pause-checkpoint-2026-12-02-r1/external-host-receipts/bn/e11-inputs/stage.json",
+    "sha256": "2bd8a671c0a1298e1f0214669cd73dbff2a30285da154395d9c4edbc01b8502c"
+  }
+]

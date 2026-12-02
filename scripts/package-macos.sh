@@ -44,5 +44,4 @@ else
   cp "$ROOT/docs/macos/INSTALL.txt" "$STAGE/INSTALL.txt"
 fi
 hdiutil create -volname 'Kat translator' -srcfolder "$STAGE" -ov -format UDZO "$OUT/$NAME.dmg"
-ditto -c -k --sequesterRsrc --keepParent "$STAGE/Kat translator.app" "$OUT/$NAME.zip"
-(cd "$OUT" && shasum -a 256 "$NAME.dmg" "$NAME.zip" > "$NAME-SHA256SUMS.txt")
+(cd "$OUT" && shasum -a 256 "$NAME.dmg" > "$NAME-SHA256SUMS.txt")

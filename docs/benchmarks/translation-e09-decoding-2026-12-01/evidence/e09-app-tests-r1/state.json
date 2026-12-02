@@ -1,0 +1,140 @@
+{
+  "schema": "kat.e09.app-execution.v1",
+  "status": "completed",
+  "host_id": "m1-max",
+  "launch": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-launch-r1/launch.json",
+    "bytes": 4976,
+    "sha256": "c9bd2f73092e4ade993c686a9088b657ba5f6c8ae4e9c0a415056a45163f9f38"
+  },
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09_run_app_gate.py",
+    "bytes": 6450,
+    "sha256": "a5c134bc747f0479d1899e644b48fe7acd92dbf336217c1a9fdad73af3bc6c01"
+  },
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-app-launch-r1/E09.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "-resultBundlePath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/E09AppAcceptance-r1.xcresult"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "tests": [
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09DefaultScalarProfilesAndRecovery",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ObservedGenerateProfilesAndTextParity",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testE09ReadyBigTextOCRCancellationAndReuse",
+    "MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity"
+  ],
+  "started": "2026-12-02T01:39:55.138381-08:00",
+  "scope": "Actual app functionality, no speed claim; owned host/data only",
+  "before": {
+    "source_files": 1413,
+    "settings": 4,
+    "resource_pins": 10,
+    "retained_model_files": 28
+  },
+  "packaged_runtime_before": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/packaged-runtime-before.json",
+    "bytes": 4739117,
+    "sha256": "6f412d4a43178dc78f67a7688ecade622e3d678120d8aa52918f44ba300264c3"
+  },
+  "packaged_package_metadata": {
+    "torch": {
+      "version": "2.14.1",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/torch-2.14.1.dist-info/METADATA",
+        "bytes": 38915,
+        "sha256": "46c6607ad635c5bb2837bf5469e53e74f4725eae4abcdc479bc5969b5bc8d7c1"
+      }
+    },
+    "transformers": {
+      "version": "4.57.6",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/transformers-4.57.6.dist-info/METADATA",
+        "bytes": 43991,
+        "sha256": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3"
+      }
+    },
+    "tokenizers": {
+      "version": "0.22.2",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/tokenizers-0.22.2.dist-info/METADATA",
+        "bytes": 7254,
+        "sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc"
+      }
+    },
+    "sentencepiece": {
+      "version": "0.2.2",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/sentencepiece-0.2.2.dist-info/METADATA",
+        "bytes": 33748,
+        "sha256": "bb49c79797fff1b8f3048efd4849d86dce4adbe26f7f3f0a5b37239a59d88ee8"
+      }
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/numpy-2.4.6.dist-info/METADATA",
+        "bytes": 6608,
+        "sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0"
+      }
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "metadata": {
+        "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData/Build/Products/Release/Kat translator.app/Contents/Resources/OpusPython/safetensors-0.8.0.dist-info/METADATA",
+        "bytes": 4189,
+        "sha256": "645be7b8d55e91534f991d144dc9e279581ea8dbea1a8c5b0be14e529d01e345"
+      }
+    }
+  },
+  "pid": 35418,
+  "exit_code": 0,
+  "after": {
+    "source_files": 1413,
+    "settings": 4,
+    "resource_pins": 10,
+    "retained_model_files": 28
+  },
+  "packaged_runtime_after": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/packaged-runtime-after.json",
+    "bytes": 4739117,
+    "sha256": "6f412d4a43178dc78f67a7688ecade622e3d678120d8aa52918f44ba300264c3"
+  },
+  "packaged_runtime_files_unchanged": 25511,
+  "xcresult_summary_argv": [
+    "/usr/bin/xcrun",
+    "xcresulttool",
+    "get",
+    "test-results",
+    "summary",
+    "--path",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/E09AppAcceptance-r1.xcresult"
+  ],
+  "xcresult_summary_exit": 0,
+  "test_counts": {
+    "totalTestCount": 4,
+    "passedTests": 4,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "functional_gate_passed": true,
+  "remaining": "Root checks full E09 outputs, observer trace, actual DYLD/AppPID evidence and no skipped gates",
+  "log": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-tests-r1/tests.log",
+    "bytes": 428140,
+    "sha256": "6c2f7cd0b69b37c80387bf83fef56d4c0f559dcbcb47307ba8e95d22218628c0"
+  },
+  "finished": "2026-12-02T01:40:37.550347-08:00"
+}

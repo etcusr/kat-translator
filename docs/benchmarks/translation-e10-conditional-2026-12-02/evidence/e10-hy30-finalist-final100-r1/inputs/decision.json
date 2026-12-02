@@ -1,0 +1,80 @@
+{
+  "schema": "kat.hy30.finalist-root-decision.v1",
+  "host_id": "m1-max",
+  "eligible": true,
+  "profile": "native-control",
+  "parent_inputs_sha256": "d52d7127e345f6c6057b8334ae5d5d8ac9aabbc863e1526df14c6b7bc7699783",
+  "corpus_manifest_sha256": "9f5e801f0eff733f0af1f41ddebde9d18c51dab99f5ef6471b707aa4bb9e3f3f",
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+  "builder_sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253",
+  "no_best_seed_selection": true,
+  "new_heldout20_not_read": true,
+  "screen_evidence": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-root-quality-r1/review.json",
+      "bytes": 249528,
+      "sha256": "fafe561fdd3aca78c2feac3ae44df86393e9380872bd81472b5199032d38d5a4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-independent-quality-r1/review.json",
+      "bytes": 267425,
+      "sha256": "30e23230315801e17b0900c91099ce05081487484cff5116b9844ad4633b70c7"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-blind-r1/mapping.private-until-review.json",
+      "bytes": 831792,
+      "sha256": "a009b867327187959b810be9d19c2f25329f0df65ceb125e9fd76963e379d455"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-blind-r1/audit.private-until-review.json",
+      "bytes": 195434,
+      "sha256": "014049cb725d8941f54b28664bacae5f5de1c843f3ed436586a592e66f642fa4"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/greedy-summary.json",
+      "bytes": 355232,
+      "sha256": "c2a95c90fd31c2ea935a890d06731b9b209e32b71f92f648a06fb79631dc0f23"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/profiles-summary.json",
+      "bytes": 358495,
+      "sha256": "c72cc3811ca848c829c2bbb79286c76145bd1734ef365b70996e2108f4ad0224"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-screen/predeclared-plan.json",
+      "bytes": 9155,
+      "sha256": "1ce8ff01891f4573f80327538fd223f0b6cf2b62639342dda7ae2797be55ee40"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-native-smoke.jsonl",
+      "bytes": 46638,
+      "sha256": "2c483275893507a1a0973db704335b657c474092df6476588bcf7edea5459c73"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-bn-verification-r2.json",
+      "bytes": 4380,
+      "sha256": "2079719b00493abe069ed9311b05d013bf704072cdaab36d80edf9d2e5dfc464"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-disclosure-r1/joined-review.json",
+      "bytes": 535677,
+      "sha256": "eed0a3ef2a0564cbb2344b02b16331e4d67c34315f72ff792f71a745bd5721a1"
+    }
+  ],
+  "phase": "final100",
+  "status": "ADMIT_FINAL100",
+  "created": "2026-12-02T15:31:20.547852+00:00",
+  "reason": "Both full frozen reviews agree on four Bn major EN->RU defects repaired by the unchanged Hy30 native greedy profile, with0newconfirmedmajor/critical across80ordinary cases. RU->EN is0versus0; this is preservation in that direction, not a claimed improvement. Minor/uncertain tradeoffs and the separate failed stress case remain explicit. Full-request paired slowdowns12.5108/9.5827/8.7909percent with control drift-1.8311percent and RSS about19.88GB versus5.59GB establish a real resource cost, not a speed/RAM benefit. The quality signal justifies exactly the planned prospective final100 confirmation for a possible explicit Mac quality profile; it does not admit product/catalog/Auto/Voice or unrestricted long documents. No new20have been read at this admission, no sampler/seed/runtime changes or rerun for favorable drift.",
+  "working_review": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-disclosure-r1/working-review-decision.json",
+    "bytes": 3816,
+    "sha256": "e76256c64239595b141d3fee3ffd3420dae4d2475128bc381540c5565aed27bf"
+  },
+  "limits": {
+    "product": false,
+    "auto": false,
+    "voice_default": false,
+    "long_document": false,
+    "only_planned_final100": true
+  }
+}

@@ -1,0 +1,72 @@
+"""Pure, narrowly scoped interpretation of pinned Transformers 5.6 defaults.
+
+No Transformers/Torch imports. This is source-derived inference, not a capture of
+GenerationMixin's effective runtime GenerationConfig.
+"""
+FIELDS = ("num_beams", "num_return_sequences", "do_sample")
+EXPECTED = {"num_beams": 1, "num_return_sequences": 1, "do_sample": False}
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def resolve_effective(model_config, explicit_kwargs, global_defaults):
+    """Pinned path: no explicit generation_config object; kwargs override last.
+
+    Missing fields model constructor defaults to None; None inherits the global
+    default. Explicit kwargs (including None) always override, never inherit.
+    """
+    require(isinstance(model_config, dict), "Generation config must be an object")
+    require(isinstance(explicit_kwargs, dict), "Generation kwargs must be an object")
+    require(isinstance(global_defaults, dict) and all(k in global_defaults for k in FIELDS),
+            "All three source-bound global defaults are required")
+    result = {}
+    for key in FIELDS:
+        value = model_config.get(key)
+        result[key] = global_defaults[key] if value is None else value
+        if key in explicit_kwargs:
+            result[key] = explicit_kwargs[key]
+    return result
+
+
+def require_greedy(effective):
+    require(type(effective.get("num_beams")) is int and effective["num_beams"] == 1,
+            "Effective num_beams is not integer 1")
+    require(type(effective.get("num_return_sequences")) is int and effective["num_return_sequences"] == 1,
+            "Effective num_return_sequences is not integer 1")
+    require(effective.get("do_sample") is False,
+            "Effective do_sample is not False")
+
+
+def validate_report_generation(model_config, rows, global_defaults):
+    """Only replaces the old three-field static-null guard.
+
+    num_beams/num_return_sequences/generation_config kwargs were not captured.
+    Their absence is derived from the exact pinned official generate_one call.
+    Actual do_sample is taken from each of the already captured per-call kwargs.
+    The original report validator still checks all its other generation fields.
+    """
+    require(global_defaults == EXPECTED and
+            all(type(global_defaults[k]) is type(EXPECTED[k]) for k in FIELDS),
+            "Pinned global defaults changed")
+    require(isinstance(rows, list) and rows, "Need actual generation observations")
+    effective_rows = []
+    for row in rows:
+        require(isinstance(row, dict) and isinstance(row.get("generation"), dict),
+                "Missing actual generation observation")
+        generation = row["generation"]
+        require("do_sample" in generation, "Actual do_sample was not captured")
+        # No guessing of uncaptured dynamic kwargs: the caller separately proves
+        # exact official source has no beam/return/generation_config kwargs.
+        require(not any(k in generation for k in ("num_beams", "num_return_sequences", "generation_config")),
+                "Observation schema differs from the exact r2 capture")
+        effective = resolve_effective(model_config, {"do_sample": generation["do_sample"]}, global_defaults)
+        require_greedy(effective)
+        effective_rows.append({
+            "fixture_id": row.get("fixture_id"), "task": row.get("task"), "repeat": row.get("repeat"),
+            "inferred_effective": effective,
+            "evidence_kind": "pinned source plus captured do_sample; not effective-runtime capture",
+        })
+    return effective_rows

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "status": "PREPARED_AWAITING_ROOT_COMPLETED_SIGNAL",
+  "created_utc": "2026-12-02T10:34:33.705160+00:00",
+  "host_id": "m1-max",
+  "scope": "Independent model-assisted semantic review of accepted Bn only; candidate has not been evaluated. No blinded comparison claim.",
+  "inputs": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/plan.json",
+      "bytes": 11825,
+      "sha256": "75c66d7b66424481dc37176ec9c9eefe782e03ddf4a63cd358d75e404f443c19"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-semantic-prereg-r1/expectations.json",
+      "bytes": 40777,
+      "sha256": "c5bd797ead21439bfff963345a7d9b64061b9d223819afc6744cb617068203e2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/known-corpus.json",
+      "bytes": 11447,
+      "sha256": "da6d7843ebd74e3c399e8c1a61952c456936d875788440bc5e36b103188a65b9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-bn-gate-poste05-r2/fresh-corpus.json",
+      "bytes": 23384,
+      "sha256": "485f1d7caa679c0f8479439fab3239801b8edfc2e853dccff8690a8ec3d9d6b8"
+    }
+  ],
+  "expected": {
+    "documents": 7,
+    "document_outputs": 14,
+    "criteria": 52,
+    "criterion_repetition_assessments": 104,
+    "known_documents": 3,
+    "fresh_documents": 4,
+    "source_blocks": 57
+  },
+  "criteria_ids": {
+    "cooling": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "logistics": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "support_dialogue": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "e10-new-ru-commissioning": [
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w5",
+      "w6",
+      "w7",
+      "w8",
+      "w9",
+      "w10"
+    ],
+    "e10-new-en-archive": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "a9",
+      "a10",
+      "a11",
+      "a12",
+      "a13"
+    ],
+    "e10-new-ru-ocr-courier": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6"
+    ],
+    "e10-new-en-ocr-exhibit": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ]
+  },
+  "method": [
+    "Read exact full sources and complete joined outputs for both repetitions; identical bytes can share annotation with both line/run references.",
+    "Assess all preregistered criteria and every source block; quote exact input/output spans for all non-pass findings and attach actual planned-piece/native/retry references.",
+    "Equivalent phrasing/style/transliteration is not a major error; uncertainty recorded separately.",
+    "Keep known3/fresh4 separate; no timing, candidate-relative or hosted-app/OCR-recognition claim."
+  ],
+  "admission_correction": {
+    "stale_prereg_admission_paragraph_applied": false,
+    "stale_original_plan_candidate_gate_applied": false,
+    "authoritative_successor": ".build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/manifest.json",
+    "rule": "Real long-document Text/OCR need and confirmed official RU-EN support admit the research; a completed Bn baseline/review is required, but remaining_material_defects may be empty. Do not invent defects or reject solely for zero defects.",
+    "quality_review_alone_grants_automatic_download": false
+  },
+  "actual_results_read": false,
+  "candidate_model_outputs_seen": false,
+  "Hy30_private_outputs_mapping_timing_read": false
+}

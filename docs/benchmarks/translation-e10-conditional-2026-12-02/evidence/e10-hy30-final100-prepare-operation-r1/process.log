@@ -1,0 +1,7 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "plan": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/plan.json",
+  "schedule": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/schedule.json",
+  "count": 100,
+  "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a"
+}

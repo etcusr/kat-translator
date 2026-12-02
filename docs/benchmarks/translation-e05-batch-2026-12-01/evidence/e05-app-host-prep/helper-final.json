@@ -1,0 +1,12 @@
+{
+  "file": "<REPO>/scripts/research/mac-index-runtime/e05_prepare_app_host.py",
+  "sha256": "875f9a12daabd0f462007c98229c142ab33bdbd0b27d460900d5577da51e26d5",
+  "AST": "pass",
+  "template_preflight": "pass",
+  "source_freeze": "not run, waiting Apple r2",
+  "host_created": false,
+  "native_copy": false,
+  "build": false,
+  "code_sign": false,
+  "model_copy": false
+}

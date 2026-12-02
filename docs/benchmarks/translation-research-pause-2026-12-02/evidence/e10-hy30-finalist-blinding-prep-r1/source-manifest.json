@@ -1,0 +1,19 @@
+{
+  "schema": "kat.hy30.finalist-mask-source.v1",
+  "status": "SOURCE_FROZEN_EXECUTION_PENDING",
+  "created": "2026-12-02T11:26:28.308066+00:00",
+  "helper_sha256": "6eadcc3419cca6bbdbe00c2fd173c83e0046ec2593660c863760eea452e6b778",
+  "helper_bytes": 20512,
+  "descriptor_sha256": "4ada666b98f5ae1e38b002962dbd5514457f5af8f14824728843d4fff758c3cd",
+  "base_masker": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-blinding-prep-r1/blind_screen.py",
+    "bytes": 36332,
+    "sha256": "bd2156534771ef9ce71b08467d54617b3032343218beb49116293818a26332be"
+  },
+  "finalist_builder": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-prep-r1/finalist_schedule.py",
+    "bytes": 20178,
+    "sha256": "38a5aafc35f313c466c69768bf5cacb83c67d33f1ffb571c75df55b26d5f2253"
+  },
+  "source_checks_sha256": "306c6cb3a9e6e4058cd80c3458f0376df2f6f0ff0d4729486e8eff11b2cac015"
+}

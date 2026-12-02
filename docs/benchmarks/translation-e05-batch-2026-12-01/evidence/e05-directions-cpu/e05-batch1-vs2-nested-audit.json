@@ -1,0 +1,345 @@
+{
+  "kind": "batch",
+  "strict_series_status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-schedule.json",
+    "bytes": 22296,
+    "sha256": "0cbfb12e421cc7a85171b743faa9cb364aad53685342fd9d73ba4237e2339375"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/e05-batch1-vs2-receipts/state.json",
+    "bytes": 4550,
+    "sha256": "83a1ea2892b8d4370adcd4c4b7992a284371c7ea6b6125d45d3cc4228d9d9a7a"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/corpus.json",
+    "bytes": 6326,
+    "sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a"
+  },
+  "auditor": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+    "bytes": 7215,
+    "sha256": "785c3c9beb276852b30a7e7ece550d258b7a0b3afff8ce681fb84c3e0efae001"
+  },
+  "independent_quality_cases": 8,
+  "unique_nested_segments": 32,
+  "interpretation": "Document/turn is the independent quality unit. Nested segments and repeated passes are not independent samples.",
+  "changed_unique_documents": [
+    "e05-ru-de-equipment"
+  ],
+  "changed_unique_segments": [
+    [
+      "e05-ru-de-equipment",
+      "e05-ru-de-equipment-1"
+    ]
+  ],
+  "all_segment_outputs_byte_equal": false,
+  "runs": {
+    "e05-batch1-vs2-01-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 6,
+      "cache_hits": 2,
+      "total_prepare_seconds": 0.38775500003248453,
+      "prepare_fraction_percent": 7.250191414563811,
+      "loading_request_prepare_seconds": 0.38772837503347546,
+      "loading_prepare_fraction_percent": 7.249693583873782,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.4935848749009892,
+        "mean": 0.18669810936262365,
+        "p50": 0.19622858299408108,
+        "p95": 0.2232554170768708,
+        "min": 0.13575379096437246,
+        "max": 0.2232554170768708
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 549716976,
+      "process_peak_resident_bytes": 565264384,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-02-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 6,
+      "cache_hits": 2,
+      "total_prepare_seconds": 0.39116408419795334,
+      "prepare_fraction_percent": 10.377799517619385,
+      "loading_request_prepare_seconds": 0.3911438341019675,
+      "loading_prepare_fraction_percent": 10.377262271371984,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 2.072769668069668,
+        "mean": 0.2590962085087085,
+        "p50": 0.25658225000370294,
+        "p95": 0.3516599170397967,
+        "min": 0.17891037510707974,
+        "max": 0.3516599170397967
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 566510576,
+      "process_peak_resident_bytes": 582057984,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-03-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 6,
+      "cache_hits": 2,
+      "total_prepare_seconds": 0.39259675005450845,
+      "prepare_fraction_percent": 10.618118589076964,
+      "loading_request_prepare_seconds": 0.39257387502584606,
+      "loading_prepare_fraction_percent": 10.617499914146435,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 2.039889541687444,
+        "mean": 0.2549861927109305,
+        "p50": 0.2572955419309437,
+        "p95": 0.3532376659568399,
+        "min": 0.18431795900687575,
+        "max": 0.3532376659568399
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 560038920,
+      "process_peak_resident_bytes": 575569920,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-04-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 6,
+      "cache_hits": 2,
+      "total_prepare_seconds": 0.3883982498664409,
+      "prepare_fraction_percent": 7.719706792741032,
+      "loading_request_prepare_seconds": 0.38837591686751693,
+      "loading_prepare_fraction_percent": 7.719262907621687,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.432945916079916,
+        "mean": 0.1791182395099895,
+        "p50": 0.1903866669163108,
+        "p95": 0.21668987500015646,
+        "min": 0.12105874996632338,
+        "max": 0.21668987500015646
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 543704048,
+      "process_peak_resident_bytes": 559251456,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-05-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 8,
+      "cache_hits": 0,
+      "total_prepare_seconds": 0.5231824979418889,
+      "prepare_fraction_percent": 9.701937726925978,
+      "loading_request_prepare_seconds": 0.5231824979418889,
+      "loading_prepare_fraction_percent": 9.701937726925978,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.6210694999899715,
+        "mean": 0.20263368749874644,
+        "p50": 0.19903154205530882,
+        "p95": 0.22284954192582518,
+        "min": 0.18823570804670453,
+        "max": 0.22284954192582518
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 544949232,
+      "process_peak_resident_bytes": 560496640,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-06-candidate": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 8,
+      "cache_hits": 0,
+      "total_prepare_seconds": 0.5240242920117453,
+      "prepare_fraction_percent": 13.583332771768674,
+      "loading_request_prepare_seconds": 0.5240242920117453,
+      "loading_prepare_fraction_percent": 13.583332771768674,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 2.234036623965949,
+        "mean": 0.2792545779957436,
+        "p50": 0.2554013329790905,
+        "p95": 0.4495389580260962,
+        "min": 0.24363795900717378,
+        "max": 0.4495389580260962
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 574407688,
+      "process_peak_resident_bytes": 589938688,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "e05-batch1-vs2-07-baseline": {
+      "unique_documents_or_turns": 8,
+      "measured_requests": 8,
+      "actual_model_loads": 6,
+      "cache_hits": 2,
+      "total_prepare_seconds": 0.3952370007755235,
+      "prepare_fraction_percent": 7.499180462291175,
+      "loading_request_prepare_seconds": 0.3952112508704886,
+      "loading_prepare_fraction_percent": 7.498691886615404,
+      "first_complete_batch_seconds": {
+        "n": 8,
+        "sum": 1.4879194998648018,
+        "mean": 0.18598993748310022,
+        "p50": 0.196100416011177,
+        "p95": 0.22397804202046245,
+        "min": 0.13521587499417365,
+        "max": 0.22397804202046245
+      },
+      "max_live_contexts": 1,
+      "process_peak_footprint_bytes": 541950960,
+      "process_peak_resident_bytes": 557498368,
+      "metal_allocated_peak_bytes": 65536
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "e05-batch1-vs2-01-baseline",
+      "candidate": "e05-batch1-vs2-02-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 1.4935848749009892,
+      "first_complete_batch_sum_candidate": 2.072769668069668,
+      "first_complete_batch_delta_percent": 38.778164060283046
+    },
+    {
+      "baseline": "e05-batch1-vs2-04-baseline",
+      "candidate": "e05-batch1-vs2-03-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 1.432945916079916,
+      "first_complete_batch_sum_candidate": 2.039889541687444,
+      "first_complete_batch_delta_percent": 42.35635265760291
+    },
+    {
+      "baseline": "e05-batch1-vs2-05-baseline",
+      "candidate": "e05-batch1-vs2-06-candidate",
+      "nested_differences": [
+        {
+          "pass_number": 1,
+          "document": "e05-ru-de-equipment",
+          "segment": "e05-ru-de-equipment-1",
+          "baseline": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.",
+          "candidate": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an."
+        }
+      ],
+      "first_complete_batch_sum_baseline": 1.6210694999899715,
+      "first_complete_batch_sum_candidate": 2.234036623965949,
+      "first_complete_batch_delta_percent": 37.812513527629086
+    }
+  ],
+  "drift": {
+    "kind": "drift",
+    "baseline": "e05-batch1-vs2-01-baseline",
+    "candidate": "e05-batch1-vs2-07-baseline",
+    "baseline_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+    "candidate_variant": "ct2-4.6.0-cpu-int8-directions-batch1",
+    "time_key": "request_seconds",
+    "corpus_sha256": "31590001f92ade2673f89b98b33c8756ab98268e17c1a5f363a4a67b631fba0a",
+    "expected_ids": [
+      "e05-en-es-archive",
+      "e05-es-en-workshop",
+      "e05-ru-de-delivery",
+      "e05-de-ru-museum",
+      "e05-en-es-library",
+      "e05-es-en-travel",
+      "e05-ru-de-equipment",
+      "e05-de-ru-rental"
+    ],
+    "expected_passes": 1,
+    "identity_checks": {
+      "expected_ids": true,
+      "expected_passes": true,
+      "corpus_hash": true,
+      "order_seed": true,
+      "actual_order": true
+    },
+    "ordinary_full": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 5.348203624715097,
+      "candidate_sum_seconds": 5.2704025828279555,
+      "delta_seconds": -0.07780104188714176,
+      "delta_percent": -1.4547135327385052,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "ordinary_exact_output_subset": {
+      "available": true,
+      "requests": 8,
+      "baseline_sum_seconds": 5.348203624715097,
+      "candidate_sum_seconds": 5.2704025828279555,
+      "delta_seconds": -0.07780104188714176,
+      "delta_percent": -1.4547135327385052,
+      "percent_formula": "100 * (candidate_sum / baseline_sum - 1); negative is faster"
+    },
+    "stress": {
+      "available": false,
+      "reason": "empty subset",
+      "requests": 0
+    },
+    "outputs": {
+      "byte_equal": 8,
+      "byte_different": 0,
+      "not_compared": 0,
+      "ordinary_byte_equal": 8,
+      "ordinary_byte_different": 0,
+      "equal": [
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-museum"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-de-ru-rental"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-archive"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-en-es-library"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-travel"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-es-en-workshop"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-delivery"
+        },
+        {
+          "pass_number": 1,
+          "id": "e05-ru-de-equipment"
+        }
+      ],
+      "changed": [],
+      "not_compared_cases": []
+    },
+    "note": "Exact-output subset is selected after outputs; descriptive control, not a quality score or substitute for the full ordinary set."
+  },
+  "limits": "First complete batch is not first token/TTS. Explicit runtime unload does not establish OS memory-pressure or app lifecycle acceptance. Process metrics are separate and non-additive."
+}

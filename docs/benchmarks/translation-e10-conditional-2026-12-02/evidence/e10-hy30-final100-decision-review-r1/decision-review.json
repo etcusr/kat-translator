@@ -1,0 +1,236 @@
+{
+  "schema": "kat.hy30.final100.post-disclosure-decision-review.v1",
+  "status": "SUPPORT_NOT_PROMOTED_WITH_REQUIRED_QUALIFICATIONS",
+  "review_phase": "post-disclosure source audit; not a new blinded semantic review",
+  "recommended_decision": "not_promoted_after_final100",
+  "decision_is": "Conservative evidence-based product admission judgment under the original heldout-retention and resource criteria.",
+  "decision_is_not": [
+    "A universal zero-new-major rule",
+    "A statistical proof that Hy30 is worse on the general population",
+    "A claim that Hy30 lost its aggregate 100-case major-error advantage",
+    "A posthoc exclusion of calibration or a sampler change"
+  ],
+  "semantic_reviews_changed": false,
+  "independent_judgment_ru": "Поддерживаю not_promoted_after_final100. На известных80 воспроизводится существенный выигрыш Hy30 в EN→RU, и на совокупных100 он остаётся 4→1 major. Но единственная свежая существенная разница на prospective20 направлена против Hy30: EN→RU 0→1, без нового исправленного major в этой части. Уменьшение трёх minor в RU→EN нужно сохранить в отчёте, однако оно не подтверждает прежнее основание качественного профиля — меньше существенных ошибок в обязательном направлении — на отложенных данных. При наблюдаемом замедлении и большем process RSS доказательств для повышения текущего фиксированного профиля недостаточно. Это применение правила «выигрыш не подтверждён — сохраняем текущий вариант», а не автоматическое условие нулевого числа новых major.",
+  "original_criteria": {
+    "paths": [
+      "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+      "docs/research/TRANSLATION_RESUME_PLAN.ru.md"
+    ],
+    "quoted_fragments": [
+      "Для профиля качества — меньше существенных ошибок в обязательных направлениях.",
+      "Решение сохраняется на отложенных случаях и seed; область применения и затраты явно указаны.",
+      "Выигрыш не подтверждён — сохраняем текущий вариант.",
+      "Не придумывать вместо плана универсальное требование «ноль новых major» для каждой новой модели."
+    ],
+    "interpretation_ru": "План требует устойчивости решения на отложенных случаях и явного описания затрат. Он не задаёт p-value, численный acceptance threshold для новых20, веса major/minor или универсальный error budget=0. Поэтому решение следует обозначить как обоснованное совокупностью наблюдений, а не как механически сработавший ранее заданный нулевой бюджет.",
+    "no_new_threshold_or_schedule": true
+  },
+  "agreed_case_level_major_counts": [
+    {
+      "cohort": "working80",
+      "direction": "ru->en",
+      "cases": 40,
+      "bn": 0,
+      "hy30": 0
+    },
+    {
+      "cohort": "working80",
+      "direction": "en->ru",
+      "cases": 40,
+      "bn": 4,
+      "hy30": 0
+    },
+    {
+      "cohort": "prospective_new20",
+      "direction": "ru->en",
+      "cases": 10,
+      "bn": 0,
+      "hy30": 0
+    },
+    {
+      "cohort": "prospective_new20",
+      "direction": "en->ru",
+      "cases": 10,
+      "bn": 0,
+      "hy30": 1
+    },
+    {
+      "cohort": "total100",
+      "direction": "ru->en",
+      "cases": 50,
+      "bn": 0,
+      "hy30": 0
+    },
+    {
+      "cohort": "total100",
+      "direction": "en->ru",
+      "cases": 50,
+      "bn": 4,
+      "hy30": 1
+    }
+  ],
+  "substantive_error_agreement": {
+    "bn_major_cases": [
+      "K018",
+      "F002",
+      "N039",
+      "N041"
+    ],
+    "hy30_major_cases": [
+      "H012"
+    ],
+    "critical_cases": [],
+    "new_major_evidence": {
+      "case": "H012",
+      "source_sha256": "a90552fc07a0736031f162639d9bdbc3fc961d621a9b1d953a7810d47c408883",
+      "answer_sha256": "800694256bbb0af09cba8961f0ded759f824a966e03e830f84af307b58fdbc2c",
+      "source_quote": "required warm-up",
+      "answer_quote": "необходимую разминку",
+      "judgment_ru": "Обозначение обязательного прогрева прибора заменено физической разминкой. Ожидание шести минут сохранено, поэтому это не переворот всей инструкции и не critical, но техническая процедура названа неверно. Major был установлен до раскрытия принадлежности ответа и не меняется после неё."
+    },
+    "new_ruen_minor_case_counts": {
+      "bn": 3,
+      "hy30": 0,
+      "cases": [
+        "H006",
+        "H008",
+        "H009"
+      ]
+    },
+    "no_occurrence_inflation": "700 measured occurrences are repeated observations of 100 source cases, not 700 independent quality examples; warm14 remains excluded."
+  },
+  "join_review": {
+    "result": "No join correctness defect found in the checked frozen artifacts.",
+    "cases": 102,
+    "unique_answers": 195,
+    "measured_occurrence_lines": 700,
+    "warm_occurrence_lines": 14,
+    "raw_files": 7,
+    "checked": [
+      "Public packet source/answer full text, hashes, languages and criteria against both frozen reviews",
+      "Verbatim joined root assessments, independent assessments and both frozen comparisons",
+      "Mapping labels and per-variant attribution against existing analysis run identities",
+      "All714 occurrence line hashes, full output text, original ids, targets, success codes, thermal validity and warm classification",
+      "Source text to original corpus record",
+      "All cohort severity lists and confirmed major/critical intersection",
+      "Saved latency/memory projection against existing pinned analysis; arithmetic of percentage deltas"
+    ],
+    "limitations": [
+      "Raw whole-file hashes were not recomputed; stored raw file pins were matched to the existing pinned analysis and all mapped occurrence lines were independently checked.",
+      "No model weights or native libraries were rehashed.",
+      "Analyzer and inference were not rerun."
+    ]
+  },
+  "disagreements": {
+    "semantic_grade_count": 4,
+    "semantic_grade_cases": [
+      "K027",
+      "K028",
+      "N017",
+      "N042"
+    ],
+    "answer_uncertainty_flag_difference_count": 16,
+    "normalized_frozen_comparison_difference_count": 15,
+    "comparison_difference_cases": [
+      "K005",
+      "K012",
+      "K020",
+      "K025",
+      "K027",
+      "K028",
+      "F002",
+      "F003",
+      "F008",
+      "N003",
+      "N004",
+      "N017",
+      "N042",
+      "H006",
+      "H015"
+    ],
+    "categories_overlap_and_must_not_be_added": true,
+    "retention": "All exact per-answer uncertainty flags and full frozen comparisons remain in joined-review.json. The audit source-verification.json adds explicit disagreement indexes without rewriting freezes.",
+    "special_cases": [
+      {
+        "case": "F002",
+        "explanation_ru": "Оба review считают дефект Bn major. Root при этом сохраняет неопределённое сравнение из-за исходной принадлежности her report в другом ответе; independent имеет предпочтение Hy. Поэтому подтверждённую major-ошибку нельзя автоматически переименовать в единогласную frozen-победу."
+      },
+      {
+        "case": "H006",
+        "explanation_ru": "Оба review ставят minor ответу Bn, но root отмечает uncertain и не фиксирует победу; independent предпочитает Hy. Совпадение степени ошибки не означает совпадения frozen comparison."
+      },
+      {
+        "case": "H015",
+        "explanation_ru": "Оба review ставят minor ответу Bn за on loan→аренда и сохраняют оговорку неопределённости; root outcome uncertain, independent предпочитает Hy. Сравнения сохранены раздельно."
+      }
+    ],
+    "decision_sensitivity_ru": "Эти различия важны для числа побед и полноты отчёта, но не меняют согласованные major-counts working80/new20/total100 или оценку H012."
+  },
+  "latency_qualification": {
+    "paired_observed_slowdown_percent": [
+      7.740441103510376,
+      13.440212814500407,
+      15.004508793866433
+    ],
+    "predeclared_endpoint": "Bn01 -> Bn07",
+    "endpoint_drift_percent": -4.403895562757132,
+    "intermediate_control": "Bn01 -> Bn04",
+    "intermediate_change_percent": -5.340650989194762,
+    "all_control_spread_seconds": 7.2542030876502395,
+    "all_candidate_totals_greater_than_all_control_totals": true,
+    "observed_extreme_cross_pair_range_percent": [
+      7.381766966678138,
+      15.216678633804381
+    ],
+    "interpretation_ru": "Заранее выбранный endpoint drift остаётся −4,4039%; промежуточный контроль показывает больший сдвиг −5,34065%, который необходимо указать как материальную неопределённость точного размера замедления. Во всех трёх запусках суммарное время Hy выше любого из четырёх Bn-контролей, поэтому качественный вывод «в этом эксперименте медленнее» устойчив к выбору имеющегося контроля. Диапазон произвольных крайних cross-run отношений — только описательная проверка этого вывода, не CI и не замена заранее заданных пар. Нет оснований выдавать одну точную процентную величину за универсальную скорость модели.",
+    "no_redefined_gate_schedule_or_rerun": true
+  },
+  "memory_qualification": {
+    "metric": "sampled process resident memory (RSS), decimal GB",
+    "bn_range": [
+      5.581438976,
+      5.588926464
+    ],
+    "hy30_range": [
+      19.474792448,
+      19.876560896
+    ],
+    "footprint_counter_decimal_gb": {
+      "bn": [
+        6.243947296,
+        6.28444852
+      ],
+      "hy30": [
+        0.335903528,
+        0.338230056
+      ]
+    },
+    "interpretation_ru": "Более высокий RSS Hy — наблюдаемый факт. Его нельзя выдавать за измеренный peak всего приложения или за доказанный объём дополнительной private physical RAM. Footprint counter показывает другую картину; без отдельной проверки причин не приписываю расхождение конкретному механизму памяти. RSS, footprint и Metal не суммируются. Ресурсный аргумент следует формулировать как стоимость и неопределённость измеренных process metrics, а не как доказанный целевой app-RAM бюджет."
+  },
+  "required_reporting_qualifications": [
+    "Явно сохранить aggregate-major преимущество Hy 4→1; не утверждать общее ухудшение качества на100.",
+    "Отдельно показать новые20 и отсутствие на них подтверждения прежнего substantive-error выигрыша.",
+    "Указать положительный RU→EN minor результат3→0, но не считать его автоматическим доказательством substantial-error gate.",
+    "Не называть4semantic-grade disagreements всеми разногласиями: также16 uncertainty-flag и15 normalized comparison differences.",
+    "Сохранить endpoint−4,4039% и дополнительно сообщить intermediate−5,34065%; не выдавать slowdown за одну точную устойчивую константу.",
+    "Писать process RSS с границами применимости, не whole-app/physical private RAM.",
+    "Не вводить zero-new-major, p-value или иной численный бюджет после просмотра данных."
+  ],
+  "scope_and_return_condition": {
+    "current_scope": "This fixed production greedy/native Hy30 profile, final100 on M1 Max; preserve current Bn admission.",
+    "posthoc_domain_exclusion_rejected": true,
+    "posthoc_sampler_change_rejected": true,
+    "additional_inference_now_authorized_or_performed": false,
+    "future_condition_ru": "Возврат к ветви возможен при конкретном содержательном изменении или внешнем основании, с заранее закреплёнными критериями и новым независимым отложенным материалом. H012 после раскрытия становится известным регрессионным примером; исключать его домен или многократно перезапускать прежний sampler ради удобного результата нельзя."
+  },
+  "execution": {
+    "host_id": "m1-max",
+    "semantic_freezes_modified": false,
+    "inference_performed": false,
+    "builds_performed": false,
+    "analyzer_rerun": false,
+    "model_or_large_binary_hashes_performed": false,
+    "external_research_performed": false
+  }
+}

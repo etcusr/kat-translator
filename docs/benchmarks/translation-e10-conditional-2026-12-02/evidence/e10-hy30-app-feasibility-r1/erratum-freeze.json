@@ -1,0 +1,37 @@
+{
+  "schema": "kat.hy30.source-feasibility.erratum.v1",
+  "created_utc": "2026-12-02T16:11:05.948405+00:00",
+  "status": "criterion_drift_corrected_before_final100_disclosure_to_author",
+  "supersedes_only": "README.ru.md condition without new major/critical",
+  "universal_zero_new_major_requirement": false,
+  "original_frozen_files_modified": false,
+  "final100_or_new20_read": false,
+  "model_admission": false,
+  "pins": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-app-feasibility-r1/README.ru.md",
+      "bytes": 14106,
+      "sha256": "687b3f887fbc795be6452b86b9fdc0b630d20d181141b6da7896522741f47a6e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-app-feasibility-r1/freeze.json",
+      "bytes": 439,
+      "sha256": "030f2bc00c33a4adf668e0712960a73b0e93c4dbf14c6863b5fcd63d130f8adb"
+    },
+    {
+      "path": "docs/research/TRANSLATION_RESUME_PLAN.ru.md",
+      "bytes": 23244,
+      "sha256": "9781b5204cf5c9180b014b7ff4e32f0d9604f3119dcf0de0cf2df49c3cda7ad4"
+    },
+    {
+      "path": "docs/research/TRANSLATION_TEST_PLAN.ru.md",
+      "bytes": 60714,
+      "sha256": "45344322aaa22ac2254ccb15aec832297514ed906204205a3c69bd421e15fce9"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-app-feasibility-r1/ERRATUM-quality-gate.ru.md",
+      "bytes": 2527,
+      "sha256": "4aa46dc4374bf22cd87c38b6f5dad885cebfea51f58c0033a749a38f89784d61"
+    }
+  ]
+}

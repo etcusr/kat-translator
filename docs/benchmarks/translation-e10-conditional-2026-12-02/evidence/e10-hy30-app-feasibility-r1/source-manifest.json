@@ -1,0 +1,137 @@
+{
+  "schema": "kat.hy30.source-feasibility.inputs.v1",
+  "host_id": "m1-max",
+  "scope": "source-only; no build/model import/inference; final100 and new20 not read",
+  "files": [
+    {
+      "path": "shared/native/TranslationRuntime/TranslationRuntime.cpp",
+      "bytes": 11838,
+      "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39"
+    },
+    {
+      "path": "shared/native/TranslationRuntime/TranslationRuntime.h",
+      "bytes": 1368,
+      "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3"
+    },
+    {
+      "path": "shared/native/TranslationRuntime/exports.txt",
+      "bytes": 118,
+      "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae"
+    },
+    {
+      "path": "shared/apple/Translation/LlamaTranslationBackend.swift",
+      "bytes": 8745,
+      "sha256": "ab6fd0b059752894936737ac961c8c93cb8bbe3559a30e7014adb0297275fce1"
+    },
+    {
+      "path": "shared/apple/Translation/RoutedTranslationBackend.swift",
+      "bytes": 5530,
+      "sha256": "34a80f4336c6befa04c367f34b9c2144b28ec696c5bd9e656e84e8fa5dcaedff"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationModel.swift",
+      "bytes": 5958,
+      "sha256": "3c4c5e2cbceca961c836d453e04c02467b479a6551c324201755bd1d5cf02b5f"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/LanguageSelection.swift",
+      "bytes": 28430,
+      "sha256": "28154f5351d38642bbc5cbcb92f43c1f1e858be31decd9a32ae362b6a319b4cf"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationPreflight.swift",
+      "bytes": 759,
+      "sha256": "4a5069136d2b6dfd83e04703ef07cb9f8dc24f2565eb6023595466ec4c912786"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/TranslationPrompt.swift",
+      "bytes": 861,
+      "sha256": "985e0fdb67adc5ddb8570b2a2555b17fc18c34b19290540473ce315a1f9c58ce"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift",
+      "bytes": 65932,
+      "sha256": "cf227fd1de57708cb4e5c7222a8ffca5d77bbca9fb525ca5a462faf3911ca5ee"
+    },
+    {
+      "path": "shared/packages/OfflineCore/Sources/OfflineCore/SharedModelAssets.swift",
+      "bytes": 6376,
+      "sha256": "8dec4433fe4bcce7b34e4b69af4ae386b914ca63640d1a496cb6da906b389a60"
+    },
+    {
+      "path": "shared/apple/Models/PackageDownloadCoordinator.swift",
+      "bytes": 39326,
+      "sha256": "287dde0b40ac74a098425973738cceb49bc504265a6d98388ee2453f73af9255"
+    },
+    {
+      "path": "shared/apple/Models/ModelDownloader.swift",
+      "bytes": 19599,
+      "sha256": "e2dc62521dca4e4cc9c2c79a9365af1e905d135aead6b075cbf8c626e86d4b79"
+    },
+    {
+      "path": "shared/apple/Models/ModelsView.swift",
+      "bytes": 37368,
+      "sha256": "d21aba5d1b33158a6bcaf7fb10a57802b456c1936448b82a09a659167f3794cb"
+    },
+    {
+      "path": "shared/apple/Conversation/AppModel.swift",
+      "bytes": 42031,
+      "sha256": "861fd0505c228ed442ee35bcef2bfce18631f1fce79b8db6a60926c5b0c4ea12"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/hy30_profile.py",
+      "bytes": 4603,
+      "sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/hy30_bench.py",
+      "bytes": 6413,
+      "sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "scripts/build-macos-runtimes.sh",
+      "bytes": 2598,
+      "sha256": "231909a7384b9e724a95fdd14380a0e63a1ecd4f74ddedb0379578ba7f75f293"
+    },
+    {
+      "path": "scripts/build-translation.sh",
+      "bytes": 4206,
+      "sha256": "40f5ac4348c3078a5163dd0493440699a259b532f01b4adfdfe3c9adb319160d"
+    },
+    {
+      "path": "assets/catalogs/models.json",
+      "bytes": 7608,
+      "sha256": "9cfe43eb6af894fbe84236fc7fbccd5caecfc9b9972c29880dcb630c3eb73126"
+    },
+    {
+      "path": "scripts/generate-model-catalog.py",
+      "bytes": 2139,
+      "sha256": "9b62189de32776c095be5ab89e0c8e7d5e482d22acba0a5ab8fe64305bb247db"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e03-frozen-inputs/manifest.json",
+      "bytes": 1370,
+      "sha256": "b5ef33930d7516ae3a322cefc4faa7291476618d9054d7f4ad5f878b5e9ab06b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-download/model-manifest.json",
+      "bytes": 2909,
+      "sha256": "3bbae1f98b061f9c252468e394a9c24ba934d55ac63434227631b081930a276e"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-prep/hy30-LICENSE.txt",
+      "bytes": 9673,
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+      "bytes": 14779,
+      "sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "library": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/inputs/ResearchOpus.dylib",
+    "bytes": 3520872,
+    "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+  },
+  "original_library": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/research-build/OpusRuntime.framework/Versions/A/OpusRuntime",
+    "bytes": 3520872,
+    "sha256": "3e9d32dc362ecd564208f04de6e5f8938a95d69c31ff05cd9a78d4670c7c7b47"
+  },
+  "corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/corpus.json",
+    "bytes": 744,
+    "sha256": "fb25f9ba861138429b3ae06db69a100ba52c38dc583bf5a8ff702e2f09f61f61"
+  },
+  "direction_map": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/inputs/direction-map.json",
+    "bytes": 812,
+    "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+  },
+  "direction_map_source": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-directions-cpu/direction-map.json",
+    "bytes": 812,
+    "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+  },
+  "manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/model-pins.json",
+    "bytes": 6179,
+    "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+  },
+  "model": "<REPO>/.build/translation-experiments-2026-12-01/models/opus-directions",
+  "sources": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e06_pool_probe.py",
+      "bytes": 14197,
+      "sha256": "5fd21b096244844ca074e2bec1c0bb8ea9997a30394e64416b20799b7f8653e6"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/opus_bench.py",
+      "bytes": 18490,
+      "sha256": "e227dfb7579cac11ecfb55f5110166f9b82d47a20a4516c4e1c4207c731dc005"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_prepare_native.py",
+      "bytes": 7135,
+      "sha256": "cb4a5b766de5b42d1fd62b4e59678ced0c3c2d5bfeddbaa88b07056e9f02c9df"
+    }
+  ]
+}

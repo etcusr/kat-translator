@@ -1,0 +1,26 @@
+{
+  "en-es": {
+    "direction": "en-es",
+    "marker": "",
+    "package_id": "opus-tc-big-en-es-int8",
+    "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214"
+  },
+  "es-en": {
+    "direction": "cat_oci_spa-en",
+    "marker": "",
+    "package_id": "opus-tc-big-cat-oci-spa-en-int8",
+    "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214"
+  },
+  "ru-de": {
+    "direction": "zle-de",
+    "marker": "",
+    "package_id": "opus-tc-big-zle-de-int8",
+    "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214"
+  },
+  "de-ru": {
+    "direction": "de-zle",
+    "marker": ">>rus<<",
+    "package_id": "opus-tc-big-de-zle-int8",
+    "catalog_sha256": "72190e6d32507aee7a1a50465497f63ba72cd581fa2026a18ee19876ee221214"
+  }
+}

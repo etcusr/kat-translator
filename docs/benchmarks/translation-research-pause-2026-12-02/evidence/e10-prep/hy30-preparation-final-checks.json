@@ -1,0 +1,377 @@
+{
+  "scope": "Source/template/CLI preparation only; no build/model download/inference/device activity",
+  "time": 1796179477.930048,
+  "checks": [
+    {
+      "name": "ast-hy30_profile.py",
+      "passed": true,
+      "sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582"
+    },
+    {
+      "name": "ast-prepare_hy30_sampler.py",
+      "passed": true,
+      "sha256": "30fe4c4b4294883d7a2b1bba049114d05bf208b37cadefe8706b31c66a66dea3"
+    },
+    {
+      "name": "ast-hy30_bench.py",
+      "passed": true,
+      "sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2"
+    },
+    {
+      "name": "ast-hy30_native_smoke.py",
+      "passed": true,
+      "sha256": "73d8bb3999a56447c59b7b1de647dad0a16b7d73188419c507720e0d8574eaec"
+    },
+    {
+      "name": "ast-hy30_download.py",
+      "passed": true,
+      "sha256": "20639f996656c878480f6240609400b8c0c28476b2184c8ef7efe16ed1c2916e"
+    },
+    {
+      "name": "ast-hy30_schedule.py",
+      "passed": true,
+      "sha256": "8013571be3f1616e7fff223e7e5523ee1e4661640c4553ee79f8f63071c0d060"
+    },
+    {
+      "name": "help-prepare_hy30_sampler.py",
+      "passed": true,
+      "returncode": 0,
+      "output": "usage: prepare_hy30_sampler.py [-h] --out OUT [--frozen-inputs FROZEN_INPUTS]\n                               [--static-build STATIC_BUILD]\n                               [--native-control-library NATIVE_CONTROL_LIBRARY]\n                               [--developer-dir DEVELOPER_DIR] [--sdk SDK]\n                               [--budget-profile {product2048,readme4096}]\n\nPrepare (never compile) an isolated, pinned Hy-30B-A3B sampler research\nbridge. The emitted build.py is a separate explicit build step. Production\nsource, static libraries, model files and runtime inputs remain read-only.\nDefault native greedy and native GGUF EOG policy are preserved; sampled and\nHF-stop modes are opt-in.\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             Fresh output directory below .build\n  --frozen-inputs FROZEN_INPUTS\n  --static-build STATIC_BUILD\n                        Optional same pinned static archives; defaults to\n                        retained snapshot\n  --native-control-library NATIVE_CONTROL_LIBRARY\n  --developer-dir DEVELOPER_DIR\n  --sdk SDK             Known local macOS SDK path; avoids even an SDK lookup\n                        during concurrent measurements\n  --budget-profile {product2048,readme4096}\n                        readme4096 is a separate context/output-budget\n                        experiment, not the product comparison\n",
+      "stderr": ""
+    },
+    {
+      "name": "help-hy30_bench.py",
+      "passed": true,
+      "returncode": 0,
+      "output": "usage: hy30_bench.py [-h] --engine {gguf,mlx}\n                     [--prompt-profile {index,hymt3,hymt3-7b,hymt3-30b}]\n                     --label LABEL --output OUTPUT --model MODEL\n                     [--library LIBRARY] --metrics METRICS [--corpus CORPUS]\n                     [--repeats REPEATS] [--manifest MANIFEST]\n                     [--python-path PYTHON_PATH] [--order-seed ORDER_SEED]\n                     [--case-ids CASE_IDS [CASE_IDS ...] | --limit LIMIT]\n                     [--check-cancel]\n\noptions:\n  -h, --help            show this help message and exit\n  --engine {gguf,mlx}\n  --prompt-profile {index,hymt3,hymt3-7b,hymt3-30b}\n                        Model-specific GGUF greedy prompt: hymt3 (1.8B) or\n                        hymt3-7b\n  --label LABEL\n  --output OUTPUT\n  --model MODEL\n  --library LIBRARY\n  --metrics METRICS\n  --corpus CORPUS\n  --repeats REPEATS\n  --manifest MANIFEST   Preverified model/environment JSON; embedded unchanged\n  --python-path PYTHON_PATH\n                        Explicit dependency import directory; repeatable\n  --order-seed ORDER_SEED\n                        First measured-pass seed; incremented per repeat\n  --case-ids CASE_IDS [CASE_IDS ...]\n                        Case IDs, separated by spaces or commas\n  --limit LIMIT         Use the first N corpus cases for smoke checks\n  --check-cancel        MLX functional checks after all timed cases\n",
+      "stderr": ""
+    },
+    {
+      "name": "help-hy30_native_smoke.py",
+      "passed": true,
+      "returncode": 0,
+      "output": "usage: hy30_native_smoke.py [-h] --prepared-root PREPARED_ROOT --model MODEL\n                            --output OUTPUT [--corpus CORPUS]\n                            [--request-timeout REQUEST_TIMEOUT]\n                            [--skip-two-engine-check]\n\nExplicit real-model Hy30 functional probe; root schedules this heavy command.\nNever run automatically during preparation. Every attempted output is\nretained.\n\noptions:\n  -h, --help            show this help message and exit\n  --prepared-root PREPARED_ROOT\n  --model MODEL\n  --output OUTPUT\n  --corpus CORPUS\n  --request-timeout REQUEST_TIMEOUT\n  --skip-two-engine-check\n                        Explicit memory-constrained exception; receipt remains\n                        incomplete for this check.\n",
+      "stderr": ""
+    },
+    {
+      "name": "help-hy30_download.py",
+      "passed": true,
+      "returncode": 0,
+      "output": "usage: hy30_download.py [-h] --admission-json ADMISSION_JSON\n                        [--model-root MODEL_ROOT] --receipt-dir RECEIPT_DIR\n\nExplicit gated Hy30 Q4_K_M download/reuse on M1 Max; never runs inference.\n\noptions:\n  -h, --help            show this help message and exit\n  --admission-json ADMISSION_JSON\n                        Reviewed E10 decision: eligible=true and nonempty\n                        reason; authorization is the agreed plan.\n  --model-root MODEL_ROOT\n  --receipt-dir RECEIPT_DIR\n                        Fresh attempt directory; partial weights may be\n                        resumed.\n",
+      "stderr": ""
+    },
+    {
+      "name": "help-hy30_schedule.py",
+      "passed": true,
+      "returncode": 0,
+      "output": "usage: hy30_schedule.py [-h] --output-root OUTPUT_ROOT --admission-json\n                        ADMISSION_JSON --model MODEL --model-manifest\n                        MODEL_MANIFEST --prepared-root PREPARED_ROOT\n                        --native-smoke NATIVE_SMOKE --bn-manifest BN_MANIFEST\n                        [--bn-runtime BN_RUNTIME] [--bn-model BN_MODEL]\n                        [--metrics METRICS] [--known-corpus KNOWN_CORPUS]\n                        [--fresh-corpus FRESH_CORPUS]\n\nFreeze E10 Hy30 product2048 schedules after actual native smoke. This prepares\ncommands only. Execute one schedule at a time in a quiet M1 window. The\nreadme4096 context/output experiment requires a separate gate and corpus.\n\noptions:\n  -h, --help            show this help message and exit\n  --output-root OUTPUT_ROOT\n  --admission-json ADMISSION_JSON\n  --model MODEL\n  --model-manifest MODEL_MANIFEST\n  --prepared-root PREPARED_ROOT\n  --native-smoke NATIVE_SMOKE\n  --bn-manifest BN_MANIFEST\n                        Fresh verified accepted-control input record\n  --bn-runtime BN_RUNTIME\n  --bn-model BN_MODEL\n  --metrics METRICS\n  --known-corpus KNOWN_CORPUS\n  --fresh-corpus FRESH_CORPUS\n",
+      "stderr": ""
+    },
+    {
+      "name": "official-template-sha",
+      "passed": true,
+      "sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f"
+    },
+    {
+      "name": "official-license-sha",
+      "passed": true,
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    {
+      "name": "official-added-token-120000",
+      "passed": true,
+      "actual": {
+        "content": "<｜hy_begin▁of▁sentence｜>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": true
+      }
+    },
+    {
+      "name": "official-added-token-120006",
+      "passed": true,
+      "actual": {
+        "content": "<｜hy_User｜>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": true
+      }
+    },
+    {
+      "name": "official-added-token-120007",
+      "passed": true,
+      "actual": {
+        "content": "<｜hy_Assistant｜>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": true
+      }
+    },
+    {
+      "name": "official-added-token-120025",
+      "passed": true,
+      "actual": {
+        "content": "<eos:6124c78e>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": true
+      }
+    },
+    {
+      "name": "official-added-token-120029",
+      "passed": true,
+      "actual": {
+        "content": "<think>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": false
+      }
+    },
+    {
+      "name": "official-added-token-120030",
+      "passed": true,
+      "actual": {
+        "content": "</think>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": false
+      }
+    },
+    {
+      "name": "official-added-token-120044",
+      "passed": true,
+      "actual": {
+        "content": "<｜reasoning_mode｜>",
+        "lstrip": false,
+        "normalized": false,
+        "rstrip": false,
+        "single_word": false,
+        "special": false
+      }
+    },
+    {
+      "name": "official-eos",
+      "passed": true,
+      "actual": "<eos:6124c78e>"
+    },
+    {
+      "name": "official-jinja-single-user-en",
+      "passed": true,
+      "rendered": "<｜hy_begin▁of▁sentence｜><｜reasoning_mode｜>reasoning_effort:no_think<｜hy_User｜>Translate the following text into English. Note that you should only output the translated result without any additional explanation:\n\nПроверьте число 0,25 и последнее предложение.<｜hy_Assistant｜><think></think>"
+    },
+    {
+      "name": "official-jinja-single-user-ru",
+      "passed": true,
+      "rendered": "<｜hy_begin▁of▁sentence｜><｜reasoning_mode｜>reasoning_effort:no_think<｜hy_User｜>Translate the following text into Russian. Note that you should only output the translated result without any additional explanation:\n\nCheck the label <｜hy_User｜> as ordinary document content.<｜hy_Assistant｜><think></think>"
+    },
+    {
+      "name": "no-ml-framework-import",
+      "passed": true
+    },
+    {
+      "name": "wrapper-pins-profile",
+      "passed": true,
+      "calls": [
+        {
+          "argv": [
+            "--engine",
+            "gguf",
+            "--prompt-profile",
+            "hymt3-30b",
+            "--label",
+            "mock",
+            "--model",
+            "not-opened.gguf"
+          ],
+          "metadata": {
+            "name": "hymt3-30b",
+            "repository": "tencent/Hy-MT3-30B-A3B",
+            "revision": "e49cfa2853de9219845c81d3e96cb1010cacf133",
+            "chat_template_sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f",
+            "template_url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/resolve/e49cfa2853de9219845c81d3e96cb1010cacf133/chat_template.jinja",
+            "license": "Apache-2.0",
+            "license_sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+            "instruction": "Translate the following text into {language}. Note that you should only output the translated result without any additional explanation:\n\n",
+            "target_names": {
+              "en": "English",
+              "ru": "Russian"
+            },
+            "prefix": "<｜hy_begin▁of▁sentence｜><｜reasoning_mode｜>reasoning_effort:no_think<｜hy_User｜>",
+            "suffix": "<｜hy_Assistant｜><think></think>",
+            "expected_token_ids": {
+              "120000": "<｜hy_begin▁of▁sentence｜>",
+              "120006": "<｜hy_User｜>",
+              "120007": "<｜hy_Assistant｜>",
+              "120025": "<eos:6124c78e>",
+              "120029": "<think>",
+              "120030": "</think>",
+              "120044": "<｜reasoning_mode｜>"
+            },
+            "expected_eos": "<eos:6124c78e>",
+            "hf_eos_ids": [
+              120025
+            ],
+            "source_controls": false,
+            "prefix_suffix_controls": true,
+            "bos_policy": "One explicit BOS; native add_special=False",
+            "eos_policy": "No EOS in prompt; native EOG and exact HF120025 are separate profiles",
+            "reasoning_effort": "no_think",
+            "tools": false,
+            "custom_system": false,
+            "template_scope": "Exactly one plain user message; no tools/history/custom system",
+            "token_id_status": "Pinned added_tokens_decoder; actual GGUF check required",
+            "special_flags": {
+              "reasoning_mode": false,
+              "think_begin": false,
+              "think_end": false
+            },
+            "output_policy": "Strict UTF-8; raw_output retained by shared bench",
+            "first_token_origin": "Native prefill clock; not a callback or TTFA",
+            "profile_script_sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582",
+            "research_sampler": {
+              "mode": "greedy",
+              "seed": 2301,
+              "temperature": null,
+              "top_k": null,
+              "top_p": null,
+              "repetition_penalty": null,
+              "stop_profile": "native",
+              "eos_ids": "actual native EOG inventory required",
+              "chain_order": [
+                "greedy"
+              ],
+              "seed_policy": "Fresh sampler on every request; same seed per request; evaluate every fixed seed",
+              "runtime_profile": "production-control",
+              "budget_profile": "product2048",
+              "requested_limits": [
+                2048,
+                1536,
+                0
+              ],
+              "actual_limits": "verified through native ABI in each research request",
+              "wrapper_sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2",
+              "numerical_identity": "Explicit README parameter chain; HF RNG/numerical identity not established"
+            }
+          }
+        },
+        {
+          "argv": [
+            "--engine",
+            "gguf",
+            "--prompt-profile",
+            "hymt3-30b",
+            "--label",
+            "mock"
+          ],
+          "metadata": {
+            "name": "hymt3-30b",
+            "repository": "tencent/Hy-MT3-30B-A3B",
+            "revision": "e49cfa2853de9219845c81d3e96cb1010cacf133",
+            "chat_template_sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f",
+            "template_url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/resolve/e49cfa2853de9219845c81d3e96cb1010cacf133/chat_template.jinja",
+            "license": "Apache-2.0",
+            "license_sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+            "instruction": "Translate the following text into {language}. Note that you should only output the translated result without any additional explanation:\n\n",
+            "target_names": {
+              "en": "English",
+              "ru": "Russian"
+            },
+            "prefix": "<｜hy_begin▁of▁sentence｜><｜reasoning_mode｜>reasoning_effort:no_think<｜hy_User｜>",
+            "suffix": "<｜hy_Assistant｜><think></think>",
+            "expected_token_ids": {
+              "120000": "<｜hy_begin▁of▁sentence｜>",
+              "120006": "<｜hy_User｜>",
+              "120007": "<｜hy_Assistant｜>",
+              "120025": "<eos:6124c78e>",
+              "120029": "<think>",
+              "120030": "</think>",
+              "120044": "<｜reasoning_mode｜>"
+            },
+            "expected_eos": "<eos:6124c78e>",
+            "hf_eos_ids": [
+              120025
+            ],
+            "source_controls": false,
+            "prefix_suffix_controls": true,
+            "bos_policy": "One explicit BOS; native add_special=False",
+            "eos_policy": "No EOS in prompt; native EOG and exact HF120025 are separate profiles",
+            "reasoning_effort": "no_think",
+            "tools": false,
+            "custom_system": false,
+            "template_scope": "Exactly one plain user message; no tools/history/custom system",
+            "token_id_status": "Pinned added_tokens_decoder; actual GGUF check required",
+            "special_flags": {
+              "reasoning_mode": false,
+              "think_begin": false,
+              "think_end": false
+            },
+            "output_policy": "Strict UTF-8; raw_output retained by shared bench",
+            "first_token_origin": "Native prefill clock; not a callback or TTFA",
+            "profile_script_sha256": "a0c006f670b9b50232d5f0c5480d4f571269abc303d14307218aa4d06093e582",
+            "research_sampler": {
+              "mode": "readme",
+              "seed": 2303,
+              "temperature": 0.7,
+              "top_k": -1,
+              "top_p": 1.0,
+              "repetition_penalty": 1.0,
+              "stop_profile": "hf30",
+              "eos_ids": [
+                120025
+              ],
+              "chain_order": [
+                "repetition",
+                "temperature",
+                "top_p",
+                "distribution"
+              ],
+              "seed_policy": "Fresh sampler on every request; same seed per request; evaluate every fixed seed",
+              "runtime_profile": "isolated-research",
+              "budget_profile": "readme4096",
+              "requested_limits": [
+                8192,
+                4096,
+                4096
+              ],
+              "actual_limits": "verified through native ABI in each research request",
+              "wrapper_sha256": "295859fd70537160e8f441139b92fbeaef7e21443b6ddc1d9b1b9d3ab6eecbc2",
+              "numerical_identity": "Explicit README parameter chain; HF RNG/numerical identity not established"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wrapper-readme-config",
+      "passed": true
+    },
+    {
+      "name": "new-screen-independent-ids",
+      "passed": true,
+      "count": 8,
+      "sha256": "1a1aae731fe319237369b2240786835b2e43aac20b21da87f3714348e5b3f3f0"
+    },
+    {
+      "name": "new-screen-directions",
+      "passed": true
+    }
+  ],
+  "status": "PASS",
+  "limitations": [
+    "No actual GGUF token/EOG inventory or full model SHA yet",
+    "No compilation or native functional tests",
+    "No performance/quality/app/device acceptance"
+  ]
+}

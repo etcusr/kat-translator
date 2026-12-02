@@ -1,0 +1,80 @@
+--- before/nativelong_runtime.py
++++ scripts/research/mac-index-runtime/nativelong_runtime.py
+@@ -3,6 +3,12 @@
+ import base64, ctypes as c, hashlib, threading, time
+ from pathlib import Path
+ import nativelong_profile as p
++
++def _observed_partial_cancel_evidence(reason, watchdog, observed_seconds, request_seconds):
++    """Only a fresh partial observed before the cancel request proves this phase."""
++    return (reason == "observed_partial" and watchdog is False
++        and observed_seconds is not None and request_seconds is not None
++        and 0 <= observed_seconds <= request_seconds)
+ 
+ class Engine:
+     def __init__(self,library,model):
+@@ -53,14 +59,23 @@
+         return list(out)
+     def run(self,parts,timeout=600,pre_cancel=False,cancel_after_partial=False,capacity=1024*1024,metrics=None):
+         p.require(not self.unresponsive and timeout>0 and capacity>0,"Invalid/unresponsive native run")
++        partial_before_start=None
++        if cancel_after_partial:
++            initial=c.create_string_buffer(1024*1024)
++            partial_before_start=self.lib.ot_mt_partial(self.handle,initial,len(initial))
++            p.require(partial_before_start==0,"Observed-partial cancellation requires an empty initial partial")
+         flag=self.lib.ot_mt_flag_create();p.require(flag,"Flag allocation failed")
+         out=c.create_string_buffer(capacity);first=c.c_double(-1);answer={};start=time.perf_counter()
+-        if pre_cancel:self.lib.ot_mt_flag_cancel(flag)
++        cancelled_at=None
++        if pre_cancel:
++            cancelled_at=time.perf_counter()-start
++            self.lib.ot_mt_flag_cancel(flag)
+         def work():
+             try:answer["code"]=self.lib.ot_mt_run(self.handle,*[x.encode() for x in parts],flag,out,capacity,c.byref(first))
+             except BaseException as ex:answer["error"]=repr(ex)
+         thread=threading.Thread(target=work,daemon=True);last="";events=[];samples=[];cancelled=pre_cancel
+-        cancelled_at=0.0 if pre_cancel else None;next_sample=0.0;peak={}
++        cancel_reason="pre_cancel" if pre_cancel else None;watchdog_fired=False
++        first_observed_partial=None;next_sample=0.0;peak={}
+         thread.start()
+         try:
+             while thread.is_alive():
+@@ -69,14 +84,23 @@
+                 p.require(0<=n<len(buf),"Partial output query failed/overflow")
+                 # A UTF-8 token piece can end within a codepoint. Preserve valid prefix, record raw byte count.
+                 text=buf.value.decode("utf-8","ignore")
++                if text and first_observed_partial is None:first_observed_partial=time.perf_counter()-start
+                 if text!=last:
+                     events.append({"seconds":elapsed,"bytes":n,"chars":len(text),"sha256":hashlib.sha256(buf.value).hexdigest()});last=text
+                 if metrics is not None and elapsed>=next_sample:
+                     sample=metrics.snapshot();samples.append({"seconds":elapsed,**sample})
+                     for key,value in sample.items():peak[key]=max(peak.get(key,0),value)
+                     next_sample=elapsed+.05
+-                if not cancelled and ((cancel_after_partial and bool(text)) or elapsed>=timeout):
+-                    self.lib.ot_mt_flag_cancel(flag);cancelled=True;cancelled_at=elapsed
++                if not cancelled:
++                    # A deadline cancellation is never phase evidence, even if a partial
++                    # becomes visible in the same poll or while cancellation drains.
++                    if time.perf_counter()-start>=timeout:
++                        cancel_reason="watchdog";watchdog_fired=True
++                    elif cancel_after_partial and bool(text):
++                        cancel_reason="observed_partial"
++                    if cancel_reason is not None:
++                        cancelled_at=time.perf_counter()-start
++                        self.lib.ot_mt_flag_cancel(flag);cancelled=True
+                 if cancelled_at is not None and elapsed>cancelled_at+30:
+                     self.unresponsive=True
+                     raise RuntimeError("Native cancellation did not return within30s; skip free, terminate this isolated process")
+@@ -92,7 +116,11 @@
+                 "first_token_seconds_native":first.value if first.value>=0 else None,
+                 "first_useful_seconds":next((x["seconds"] for x in events if x["chars"]),None),
+                 "seconds":time.perf_counter()-start,"diagnostics":diagnostic,"cancel_requested":cancelled,
+-                "cancel_seconds":cancelled_at,"cancel_after_observed_partial":bool(cancel_after_partial and events and cancelled),
++                "cancel_seconds":cancelled_at,"cancel_request_seconds":cancelled_at,
++                "cancel_reason":cancel_reason,"watchdog_fired":watchdog_fired,
++                "first_observed_partial_seconds":first_observed_partial,"partial_bytes_before_start":partial_before_start,
++                "cancel_after_observed_partial":_observed_partial_cancel_evidence(
++                    cancel_reason,watchdog_fired,first_observed_partial,cancelled_at),
+                 "partial_events":events,"sampled_process_peaks":peak,"metric_samples":samples,
+                 "timing_origin":"Native TTFT starts after reset/setup; first-useful polling includes wrapper/tokenization"}
+         finally:

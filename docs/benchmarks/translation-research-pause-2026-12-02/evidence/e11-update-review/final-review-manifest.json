@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_REVIEW",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/e11_update_fixture.reviewed-r1.py",
+      "bytes": 30367,
+      "sha256": "e0190f8641ae18f1ae25fcf088b8a1d49137c3efac4691358808ada1edcde306"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/e11_update_preservation.reviewed-r1.swift",
+      "bytes": 25722,
+      "sha256": "1fa71ad5d1ed6c1f998842cd17164a883668bfc9e9c8ec565e5f58bfbbf3ab6d"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/e11_update_preservation.reviewed-r2.swift",
+      "bytes": 27826,
+      "sha256": "678b0012b41e5de18297cc230a9192afda47cf38acd6bbb12ec6406709aaf93b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/history-assertions.reviewed-r2.patch",
+      "bytes": 5789,
+      "sha256": "8f1e57d327787214d75d1bcd0c71314635ffd9c64e132c332d5167338ecb3429"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/source-manifest-r1.reviewed-r1.json",
+      "bytes": 3031,
+      "sha256": "a2795e9c2aba4aecc26ab5268d9d642dd5d36b31c66bf57cc2d920ab7d1547db"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/source-manifest.reviewed-r2.json",
+      "bytes": 3643,
+      "sha256": "ce52e5617a310ff1c37d35269c07eba6b78788e72b615767c377ff6c8810d549"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/source-review-r1.json",
+      "bytes": 4943,
+      "sha256": "72fd2cc3a3ef0099a2407ac3a942f0d41c6197ccf6e218313c613328daa78e6f"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-update-review/source-review-r2.json",
+      "bytes": 4733,
+      "sha256": "b28fa980180f96a4e65a9201175536d5109f02b0c1dcefaefdb003a6142f2722"
+    }
+  ],
+  "scope": "New source/review artifacts only; no runtime or fixture execution"
+}

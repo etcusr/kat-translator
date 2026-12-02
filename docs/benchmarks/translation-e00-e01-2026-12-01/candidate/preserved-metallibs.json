@@ -1,0 +1,17 @@
+[
+  {
+    "path": "omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels_nax.metallib",
+    "bytes": 4140904,
+    "sha256": "6eed0df6f0558c11c7b0125700143adfac6761d5c283065a54be460db6133f12"
+  },
+  {
+    "path": "omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels.metallib",
+    "bytes": 2982632,
+    "sha256": "c5e97bc56b7612c10cc514fde171f3eb470daa80e9cd43b352e85d2a66e4cbaf"
+  },
+  {
+    "path": "omlx/custom_kernels/decode_fast/omlx_decode_fast_kernels.metallib",
+    "bytes": 556712,
+    "sha256": "6c37df9e981ca05947174827826d11703328e40d6839dc852282fc2ec0290d10"
+  }
+]

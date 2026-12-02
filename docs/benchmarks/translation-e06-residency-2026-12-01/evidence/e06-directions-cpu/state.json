@@ -1,0 +1,177 @@
+{
+  "stage": "E06",
+  "status": "completed",
+  "started": 1796185830.246489,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [
+    {
+      "name": "e06-loading-pilot-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-receipts"
+      ],
+      "started": 1796185831.638806,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-series.log",
+      "pid": 4138,
+      "exit_code": 0,
+      "finished": 1796185835.463157
+    },
+    {
+      "name": "e06-loading-pilot-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-summary.json"
+      ],
+      "started": 1796185835.463757,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-analysis.log",
+      "pid": 4144,
+      "exit_code": 0,
+      "finished": 1796185835.504962
+    },
+    {
+      "name": "e06-residency-series",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+        "--output-dir",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts"
+      ],
+      "started": 1796185835.507877,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-series.log",
+      "pid": 4145,
+      "exit_code": 0,
+      "finished": 1796185887.350848
+    },
+    {
+      "name": "e06-residency-analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-summary.json",
+        "--pair",
+        "e06-residency-01-baseline:e06-residency-02-candidate",
+        "--pair",
+        "e06-residency-04-baseline:e06-residency-03-candidate",
+        "--pair",
+        "e06-residency-05-baseline:e06-residency-06-candidate",
+        "--drift",
+        "e06-residency-01-baseline:e06-residency-07-baseline"
+      ],
+      "started": 1796185887.351459,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-analysis.log",
+      "pid": 4213,
+      "exit_code": 0,
+      "finished": 1796185887.429748
+    },
+    {
+      "name": "e06-residency-load-audit",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/ct2_audit.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts/state.json",
+        "--corpus",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/corpus.json",
+        "--kind",
+        "residency",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-load-audit.json"
+      ],
+      "started": 1796185887.430333,
+      "log": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-load-audit.log",
+      "pid": 4214,
+      "exit_code": 0,
+      "finished": 1796185887.506322
+    }
+  ],
+  "scenarios": {
+    "loading-pilot": {
+      "status": "completed",
+      "started": 1796185831.637307,
+      "finished": 1796185835.506436,
+      "result": {
+        "result": {
+          "config": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-schedule.json",
+          "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-receipts/state.json",
+          "summary": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-summary.json",
+          "result_paths": [
+            "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-01-baseline.jsonl"
+          ]
+        },
+        "actual_model_loads": 12,
+        "requests": 12,
+        "loading_prepare_fraction_percent": 37.19501816820867,
+        "eligible": true
+      }
+    },
+    "residency-comparison": {
+      "status": "completed",
+      "started": 1796185835.506709,
+      "finished": 1796185887.5070798,
+      "result": {
+        "config": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-schedule.json",
+        "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-receipts/state.json",
+        "summary": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-summary.json",
+        "result_paths": [
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-01-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-02-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-03-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-04-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-05-baseline.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-06-candidate.jsonl",
+          "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-07-baseline.jsonl"
+        ],
+        "pairs": [
+          [
+            "e06-residency-01-baseline",
+            "e06-residency-02-candidate"
+          ],
+          [
+            "e06-residency-04-baseline",
+            "e06-residency-03-candidate"
+          ],
+          [
+            "e06-residency-05-baseline",
+            "e06-residency-06-candidate"
+          ]
+        ],
+        "limits": "Drift above 5% makes exact speed gain inconclusive; quality changes require explicit review.",
+        "load_audit": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-residency-load-audit.json"
+      }
+    }
+  },
+  "decision": "Assess verified speed, RAM delta and E11 memory-pressure/app lifecycle before integrating; no automatic promotion.",
+  "finished": 1796185887.5077388
+}

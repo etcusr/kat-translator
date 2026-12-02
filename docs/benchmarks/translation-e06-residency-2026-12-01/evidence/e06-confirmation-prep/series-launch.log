@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py", line 269, in <module>
+    if __name__=="__main__":main()
+  File "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py", line 268, in main
+    args=p.parse_args();globals()[args.action](args)
+  File "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py", line 222, in run
+    require(test_summary.get("totalTestCount")==expected_tests and test_summary.get("passedTests")==expected_tests
+  File "<REPO>/scripts/research/mac-index-runtime/e06_app_confirmation.py", line 32, in require
+    if not ok: raise RuntimeError(message)
+RuntimeError: Selected XCTest count/pass/failure/skip gate failed

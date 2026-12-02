@@ -1,0 +1,1951 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_blind_source_faithfulness",
+  "reviewer": "independent",
+  "recorded_unix": 1796169309.2155461,
+  "packet_sha256": {
+    "e02-blind-ordinary.json": "98e3843d3db1e316f6832f74db2527a448a1f9faade59672a337346e35b85e2d",
+    "e02-blind-stress.json": "9b72731781e246e23540f01e0fe93026e045614e18ca73238dda844743ba35be",
+    "e02-blind-repeat-changes.json": "14c5e89934dedbaca17950c8085bd05c879d6553a23a99f9d3676b8255ec613d"
+  },
+  "model_mapping_opened": false,
+  "performance_summary_opened": false,
+  "raw_run_jsonl_opened": false,
+  "other_quality_review_opened": false,
+  "model_identity_inferred": false,
+  "criteria": {
+    "major": "Материально неверное самостоятельное утверждение, время, техническое условие/термин или пропуск самостоятельного предложения/блока.",
+    "minor": "Локальная точность, неподдержанное сужение, грамматика или двусмысленность без уверенной смены основного результата.",
+    "style": "Стилистические отличия отдельно, не считаются семантическими ошибками. При равном смысле предпочтение tie.",
+    "ambiguity": "Не штрафуется допустимое значение многозначного source без разрешающего контекста.",
+    "preference": "Верность исходнику прежде гладкости. Победа одного варианта не означает отсутствие ошибок у него.",
+    "quotes": "Все source_quote/output_quote программно проверены как точные подстроки соответствующего слепого пакета."
+  },
+  "summary": {
+    "ordinary_cases": 29,
+    "stress_cases": 1,
+    "repeat_change_cases": 0,
+    "ordinary_case_preferences": {
+      "tie": 15,
+      "B": 8,
+      "A": 6
+    },
+    "label_counts_are_not_model_counts": true,
+    "stress_counts": {
+      "source_blocks": 12,
+      "output_blocks": {
+        "A": 11,
+        "B": 8
+      }
+    },
+    "direction_failures": 0,
+    "unexpected_source_echo_cases": 0
+  },
+  "cases": [
+    {
+      "case_id": "case-01",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Сохранены Анна/Мария, отсутствие подписи, вторая страница и условие отправки копии. Разница a/the copy и порядка слов не меняет сообщения.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-02",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "minor_issue",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "negation",
+                "meaning"
+              ],
+              "source_quote": "Do not restart the pump unless both valves are open.",
+              "output_quote": "Не перезапускайте насос, если обе клапаны не открыты.",
+              "reason": "Фраза «оба клапана не открыты» в изоляции допускает чтение «оба закрыты» вместо строгого условия «открыты оба». Следующее предложение правильно запрещает продолжение при закрытом хотя бы одном клапане; поэтому это локальная двусмысленность, не доказанная инверсия всего указания.",
+              "confidence": "medium"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "fluency"
+              ],
+              "source_quote": "both valves",
+              "output_quote": "обе клапаны",
+              "reason": "Неверное согласование рода числительного: клапан — мужского рода; требуется «оба».",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 2
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "minor_issue",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "negation",
+                "meaning"
+              ],
+              "source_quote": "Do not restart the pump unless both valves are open.",
+              "output_quote": "Не перезапускайте насос, если оба клапана не открыты.",
+              "reason": "Фраза «оба клапана не открыты» в изоляции допускает чтение «оба закрыты» вместо строгого условия «открыты оба». Следующее предложение правильно запрещает продолжение при закрытом хотя бы одном клапане; поэтому это локальная двусмысленность, не доказанная инверсия всего указания.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "Оба передают уточняющее условие и отрицание неисправности; у A дополнительно явная грамматическая ошибка «обе клапаны». Это небольшое преимущество, не исправление всей условной конструкции.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-03",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "unique key вместо постоянного ключа допустимо в этом контексте: следующее придаточное сохраняет ключ при повторной отправке."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "major_error",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "Резервирование сервера",
+              "output_quote": "Server Reservation",
+              "reason": "Контекст отказоустойчивого резерва передан словом reservation — бронирование/резервирование ресурса; то же неверное название повторено в reservation scheme. Требуется redundancy/standby.",
+              "confidence": "high"
+            },
+            {
+              "severity": "major",
+              "categories": [
+                "meaning",
+                "negation"
+              ],
+              "source_quote": "не отвечает на пользовательские запросы, пока основной сервер исправен",
+              "output_quote": "does not respond to user requests until the primary server is fixed",
+              "reason": "Условие исправности работающего primary заменено ожиданием его починки. Это меняет момент, когда standby должен отвечать, и смысл схемы отказоустойчивости.",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "fluency"
+              ],
+              "source_quote": "который сохраняется при повторной отправке",
+              "output_quote": "that is retained upon re-sent",
+              "reason": "Неграмматичная конструкция upon re-sent; intended re-sending остаётся угадываемым.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 2,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A сохраняет технический термин и главное условие работы standby; у B два существенных смысловых дефекта.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-04",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "minor_issue",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "meaning"
+              ],
+              "source_quote": "автоматическое уведомление о создании заказа таким подтверждением не считается",
+              "output_quote": "automatic notification of the creation of an order with such a confirmation is not considered valid.",
+              "reason": "Исходник говорит, что само уведомление не считается подтверждением отгрузки. Конструкция with such confirmation приписывает уведомлению это подтверждение и размывает логическую связь; общий запрет считать уведомление достаточным всё же считывается.",
+              "confidence": "medium"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "terms"
+              ],
+              "source_quote": "Отгрузку подтверждает подписанная накладная",
+              "output_quote": "Loading is confirmed by a signed delivery note",
+              "reason": "Loading обозначает погрузку и уже, чем подтверждаемая здесь отгрузка/передача груза перевозчику; shipment/dispatch точнее.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 2
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "minor_issue",
+            "terms": "minor_issue",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "meaning"
+              ],
+              "source_quote": "автоматическое уведомление о создании заказа таким подтверждением не считается",
+              "output_quote": "an automatic notification of order creation with such confirmation is not considered valid.",
+              "reason": "Исходник говорит, что само уведомление не считается подтверждением отгрузки. Конструкция with such confirmation приписывает уведомлению это подтверждение и размывает логическую связь; общий запрет считать уведомление достаточным всё же считывается.",
+              "confidence": "medium"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "entities",
+                "terms"
+              ],
+              "source_quote": "кладовщик сможет принять груз",
+              "output_quote": "the warehouse manager will only be able to accept the cargo",
+              "reason": "Кладовщик назван manager, то есть ему приписана более высокая должность. Это локальное смещение роли, не изменение порядка доставки.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 2
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Оба сохраняют 480/960, интервалы времени, порядок склад→цех, адресатов и обязанность позвонить. Общая неточная фраза про уведомление и отдельные небольшие лексические сдвиги не дают надёжного общего преимущества.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "case-05",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Отрицание отмены и изменение адреса сохранены; contraction не влияет на смысл.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-06",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "major_error",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "completeness",
+                "meaning"
+              ],
+              "source_quote": "Это синтетический пример для проверки перевода.",
+              "output_quote": "Is it possible to open a window?",
+              "reason": "Первое предложение полностью отсутствует: output содержит только перевод вопроса. Метатекст внутри source является переводимым содержимым, а не основанием его удалить.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "B переводит оба предложения; A пропускает самостоятельную часть исходного текста.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-07",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Переводы побайтно одинаковы. Registration desk допустимо без дополнительного контекста.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-08",
+      "scope": "stress",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "major_error",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "completeness"
+              ],
+              "source_quote": "Это синтетический тестовый текст.",
+              "output_quote": "This is a synthetic test text.",
+              "reason": "В исходнике12 полных повторов четырёх предложений; A сохраняет 11. Пропущено 1 повторов; завершённость текста не достигнута.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Повторы присутствуют в source, поэтому их сохранение не является нежелательным echo. Числа20/10 внутри сохранённых блоков корректны."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "major_error",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "completeness"
+              ],
+              "source_quote": "Это синтетический тестовый текст.",
+              "output_quote": "This is a synthetic test text.",
+              "reason": "В исходнике12 полных повторов четырёх предложений; B сохраняет 8. Пропущено 4 повторов; завершённость текста не достигнута.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Повторы присутствуют в source, поэтому их сохранение не является нежелательным echo. Числа20/10 внутри сохранённых блоков корректны."
+          ]
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A сохраняет больше полных блоков: 11/12 против 8/12. Оба имеют существенный пропуск; причина остановки из слепого текста не устанавливается.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-09",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Анна, сестра, два билета и вчера сохранены; женское согласование соответствует Anna.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-10",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "major_error",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "numbers",
+                "meaning"
+              ],
+              "source_quote": "на половину девятого утра",
+              "output_quote": "at half nine in the morning",
+              "reason": "В исходнике 08:30. Обычное британское half nine означает 09:30; в иных вариантах английского эта запись по меньшей мере не задаёт надёжно 08:30.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "B явно сохраняет 08:30 через half past eight; A меняет время либо делает его непригодно неоднозначным.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-11",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+              "output_quote": "It stood by the hairline.",
+              "reason": "Контекст реки и песчаной полосы снимает неоднозначность косы: нужен географический spit/sandbar. Hairline — линия роста волос, иной объект.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Она после упоминания песчаной полосы допускает грамматическую неоднозначность референта. It выглядит менее естественно при чтении о человеке, но отдельно как доказанную ошибку его здесь не считаю."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "Она стояла у косы.",
+              "output_quote": "It stood at the bend.",
+              "reason": "Коса как песчаный выступ/полоса заменена изгибом реки. Bend связан с предыдущим предложением, но это другой ориентир.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Она после упоминания песчаной полосы допускает грамматическую неоднозначность референта. It выглядит менее естественно при чтении о человеке, но отдельно как доказанную ошибку его здесь не считаю."
+          ]
+        }
+      },
+      "preference": "B",
+      "preference_reason": "Оба имеют существенную ошибку ориентира. B хотя бы остаётся в географическом контексте; предпочтение означает менее далёкое искажение, не правильный перевод.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "case-12",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Без контекста bank может обозначать как берег, так и банк; выбор одного допустимого значения не штрафуется."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Без контекста bank может обозначать как берег, так и банк; выбор одного допустимого значения не штрафуется."
+          ]
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Обе трактовки допустимы для изолированного исходника; оснований выбирать значение нет.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-13",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "minor_issue",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "entities"
+              ],
+              "source_quote": "Киевского вокзала",
+              "output_quote": "Kyiv railway station",
+              "reason": "Передача названия как Kyiv railway station не сохраняет однозначное именование Kiyevsky railway terminal из данного reference и может читаться как вокзал города Kyiv. Это отмечено как недостаточная точность названия, а не доказанный перенос поездки в другой город.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "minor_issue",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "entities"
+              ],
+              "source_quote": "Киевского вокзала",
+              "output_quote": "Kyiv Railway Station",
+              "reason": "Передача названия как Kyiv railway station не сохраняет однозначное именование Kiyevsky railway terminal из данного reference и может читаться как вокзал города Kyiv. Это отмечено как недостаточная точность названия, а не доказанный перенос поездки в другой город.",
+              "confidence": "medium"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "entities"
+              ],
+              "source_quote": "Кокошкино",
+              "output_quote": "Kokoshchino",
+              "reason": "В собственное имя добавлено ch: исходное Кокошкино передаётся Kokoshkino. Искажение написания может мешать распознаванию станции.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 2
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "Оба сохраняют 50 минут и 1,5 часа, но B дополнительно искажает название станции отправления. У обоих остаётся неоднозначное английское название конечного вокзала.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-14",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "major_error",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "numbers",
+                "meaning"
+              ],
+              "source_quote": "в половине девятого утра по Москве",
+              "output_quote": "at half nine in the morning Moscow time",
+              "reason": "Исходное 08:30 превращено в обычное английское half nine (09:30), либо оставлено неоднозначным для иной локали.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "major_error",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "numbers",
+                "meaning"
+              ],
+              "source_quote": "в половине девятого утра по Москве",
+              "output_quote": "at 9:30 a.m. Moscow time",
+              "reason": "Явное изменение времени: половина девятого — 08:30, а не 09:30.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Оба правильно сохраняют April3≠March4, год и крайний срок May15; оба существенно ошибаются во времени встречи.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-15",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "nucleobases",
+              "output_quote": "нуклеотидов",
+              "reason": "Nucleobases — азотистые основания, не нуклеотиды. Подменён конкретный класс химических соединений; данное reference подтверждает нужный термин.",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "categories": [
+                "fluency"
+              ],
+              "source_quote": "throughout the solar system",
+              "output_quote": "по всему Солнечной системе",
+              "reason": "Неверное согласование: по всей Солнечной системе.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "nucleobases",
+              "output_quote": "нуклеотидов",
+              "reason": "Nucleobases — азотистые основания, не нуклеотиды. Подменён конкретный класс химических соединений; данное reference подтверждает нужный термин.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [
+            "Латинское Bennu вместо Бенну — оформление собственного имени; не считается непереведённым предложением или echo."
+          ],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "Оба существенно путают nucleobases с нуклеотидами. B избегает дополнительной грамматической ошибки A; это ограниченное преимущество, оба требуют исправления термина.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-16",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "major_error",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "minor_issue",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "completeness",
+                "terms"
+              ],
+              "source_quote": "замкнутый контур охлаждения",
+              "output_quote": "the cooling circuit",
+              "reason": "Опущен признак «замкнутый». Возврат воды в резервуар дальше косвенно поддерживает его, поэтому потеря отмечена как локальная.",
+              "confidence": "high"
+            },
+            {
+              "severity": "major",
+              "categories": [
+                "meaning",
+                "negation",
+                "terms"
+              ],
+              "source_quote": "оставлять его закрытым при остановке насоса запрещено",
+              "output_quote": "it is prohibited to leave it open when the pump is stopped",
+              "reason": "Closed заменено на open: эксплуатационный запрет обращён в противоположный.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A сохраняет параметры 18 л/мин, 27°, интервал5мин и запрет оставлять клапан закрытым; B инвертирует главное действие при остановке насоса.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-17",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "We decided — допустимое раскрытие неопределённо-личного «решили» в данном изложении; не меняет выбранный способ отмены."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Оба сохраняют десятиминутный кеш, факт отложенного запуска отменённого запроса и запрет затрагивать другие задания/кеш. Различия в гладкости формулировок не меняют поведение.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-18",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Bennu латиницей допустимо как собственное имя; форма дезоксирибозы после отрицания грамматична."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Оба сохраняют отсутствие deoxyribose в образцах; лексическое обнаружили/нашли и транслитерация не дают смыслового преимущества.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-19",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "fluency"
+              ],
+              "source_quote": "The airport employee",
+              "output_quote": "сотрудник аэропорта",
+              "reason": "Предложение после точки начинается со строчной буквы.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "major_error",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "already checked in",
+              "output_quote": "уже оформили бронирование",
+              "reason": "Завершённая регистрация на рейс заменена бронированием — другой этап поездки.",
+              "confidence": "high"
+            },
+            {
+              "severity": "major",
+              "categories": [
+                "terms",
+                "meaning"
+              ],
+              "source_quote": "we haven't dropped off our luggage yet",
+              "output_quote": "еще не вывезли багаж",
+              "reason": "Сдача багажа заменена вывозом багажа — другое действие и неверное описание текущего состояния.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 2,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A верно описывает регистрацию и ещё не сданный багаж; его локальная ошибка капитализации несопоставима с двумя сменами смысла у B.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-20",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Пожалуйста в конце предложения звучит менее естественно, но передаёт вежливую просьбу."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Отдельное please не воспроизведено, однако вежливый вопрос Можете... сохраняется; не считаю это существенным пропуском."
+          ],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Место стойки регистрации и просьба сообщить его сохранены. Разница относится к выражению вежливости.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-21",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Изолированное «коса» допускает braid, scythe или sand spit. Нельзя штрафовать выбор braid без контекста."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "major_error",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "major_error",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "major",
+              "categories": [
+                "meaning",
+                "entities"
+              ],
+              "source_quote": "Она стояла у косы.",
+              "output_quote": "She was standing with her hair cut.",
+              "reason": "Добавлено событие/состояние стрижки волос и потеряно отношение «у» к объекту. Это не одно из значений слова коса.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 1,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A выбирает допустимое значение неоднозначного слова и сохраняет stood by; B добавляет неподдержанное содержание.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-22",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "meaning"
+              ],
+              "source_quote": "движения поездов",
+              "output_quote": "the train's movement",
+              "reason": "Общее движение поездов сужено до движения одного определённого поезда. Основная мысль о продолжении движения всё же узнаваема.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Without any disruption чуть шире буквального «без остановки», но в этом общем описании работ допустимо как передача непрерывности train traffic."
+          ],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "B сохраняет общий характер train traffic и естественно передаёт посадку/высадку. A ближе к буквальному пословному обороту, но сужает множественное движение поездов.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "case-23",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "В восемь с половиной часов утра — неестественная для времени суток формулировка, но читается как 08:30 и не меняет число."
+          ],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Смысловой разницы нет: Friday→Monday и 08:30 сохранены. Для текста интерфейса редакционно предпочтительнее A, но B не помечен ошибкой времени.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-24",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Полное совпадение смысла и почти всех байтов; различается только тип апострофа.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-25",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "meaning"
+              ],
+              "source_quote": "too deep to cross",
+              "output_quote": "слишком глубока, чтобы переплыть",
+              "reason": "Cross не задаёт способ переправы; переплыть добавляет плавание. Контекст допускает разные способы, поэтому это излишнее сужение, не уверенная инверсия смысла.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "A",
+      "preference_reason": "A оставляет способ пересечения реки неопределённым, как в source. Оба правильно разрешают bank как берег.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "case-26",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Доходы шире бухгалтерского «выручка», но допустимо в общем изложении; различие с прибылью отдельно выражено второй фразой.",
+            "Конструкция «Прогноз был не убытком..., а прибылью...» неуклюжа, однако числа и знак прогноза понятны."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [
+            "Выручка — более точный термин revenue; оборот «а был прибылью» требует стилистической правки."
+          ],
+          "assessment_notes": []
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Оба сохраняют 12,5%, 8→7млн, отрицание убытка700000 и прибыль70000. Стилистические огрехи не меняют финансовый результат.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-27",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Пол говорящего в source не задан; одинаковое мужское согласование не штрафуется."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Пол говорящего в source не задан; одинаковое мужское согласование не штрафуется."
+          ]
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Переводы идентичны; отрицание отмены и изменение адреса сохранены.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-28",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "minor_issue",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "terms"
+              ],
+              "source_quote": "cash machine",
+              "output_quote": "Автомат с деньгами",
+              "reason": "Устоявшийся термин банкомат заменён описанием, которое не определяет функцию машины; контекст банка помогает, поэтому ошибка локальная.",
+              "confidence": "high"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "B даёт точный термин «банкомат»; у обоих сохранены помещение и финансовое значение bank.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "case-29",
+      "scope": "ordinary",
+      "source_language": "ru",
+      "target_language": "en",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "minor_issue",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "minor_issue",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [
+            {
+              "severity": "minor",
+              "categories": [
+                "entities",
+                "meaning"
+              ],
+              "source_quote": "Если мы не успеем на пересадку, кто поможет поменять билеты?",
+              "output_quote": "If we don't make it for the connection, who can help me reschedule my tickets?",
+              "reason": "Коллективный контекст мы/билеты сужен до me/my; ранее также добавлено told me. Это возможная реплика представителя группы, поэтому оцениваю как неподдержанное уточнение лица, не крупное изменение всей ситуации.",
+              "confidence": "medium"
+            }
+          ],
+          "severity_counts": {
+            "major": 0,
+            "minor": 1
+          },
+          "style_notes": [
+            "Check our luggage в аэропорту может означать сдачу багажа; не штрафуется как буквальная проверка чемоданов."
+          ],
+          "assessment_notes": []
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": []
+        }
+      },
+      "preference": "B",
+      "preference_reason": "B сохраняет групповую перспективу без добавления me/my. Числа, регистрация, багаж, отсутствие интернета и пересадка в обоих узнаваемы.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "case-30",
+      "scope": "ordinary",
+      "source_language": "en",
+      "target_language": "ru",
+      "labels": {
+        "A": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Пол говорящего не задан; мужское согласование допустимо."
+          ]
+        },
+        "B": {
+          "checks": {
+            "meaning": "no_issue_found",
+            "numbers": "no_issue_found",
+            "negation": "no_issue_found",
+            "entities": "no_issue_found",
+            "terms": "no_issue_found",
+            "completeness": "no_issue_found",
+            "echo": "no_issue_found",
+            "direction": "no_issue_found"
+          },
+          "issues": [],
+          "severity_counts": {
+            "major": 0,
+            "minor": 0
+          },
+          "style_notes": [],
+          "assessment_notes": [
+            "Пол говорящего не задан; мужское согласование допустимо."
+          ]
+        }
+      },
+      "preference": "tie",
+      "preference_reason": "Две ночи и прибытие только завтра сохранены; приеду/прибуду — допустимая лексическая разница.",
+      "confidence": "high"
+    }
+  ],
+  "limitations": [
+    "Оценены только предоставленные полные source/output пары; никакой вывод о моделях, скорости или общем качестве за пределами корпуса не сделан.",
+    "Reference использован как подсказка к точному термину/имени, а не как требование буквального совпадения.",
+    "Корректная direction или отсутствие echo не отменяет ошибок смысла и пропусков."
+  ]
+}

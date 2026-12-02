@@ -1,0 +1,66 @@
+{
+  "schema": "kat.omni.baseline-inputs.v1",
+  "weights": [
+    {
+      "id": "whisper-large-v3-turbo-f16",
+      "path": "<REPO>/model-store/downloads/whisper-large-v3-turbo-f16.bin",
+      "actual_bytes": 1624555275,
+      "expected_bytes": 1624555275,
+      "expected_sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+      "source_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin?download=true",
+      "fresh_sha_verified": false
+    },
+    {
+      "id": "vits-piper-en_US-lessac-medium",
+      "path": "<REPO>/model-store/downloads/vits-piper-en_US-lessac-medium.tar.bz2",
+      "actual_bytes": 67230653,
+      "expected_bytes": 67230653,
+      "expected_sha256": "9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e",
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2",
+      "fresh_sha_verified": false
+    },
+    {
+      "id": "vits-piper-zh_CN-huayan-medium",
+      "path": "<REPO>/model-store/downloads/vits-piper-zh_CN-huayan-medium.tar.bz2",
+      "actual_bytes": 67255926,
+      "expected_bytes": 67255926,
+      "expected_sha256": "dbdfec42b91d9cee31cce9ff4b3e9c305eb6fbf60546d071f7e46273554cce6b",
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-huayan-medium.tar.bz2",
+      "fresh_sha_verified": false
+    }
+  ],
+  "index_bn": {
+    "runtime": "<REPO>/Dependencies/build/index-mlx/IndexPython",
+    "worker": "<REPO>/shared/native/IndexMLX",
+    "model": "<REPO>/model-store/research/index9b-mlx-60fdfb",
+    "bn_manifest": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/bn-input-verification.json",
+      "bytes": 3109,
+      "sha256": "87a725b0cbc9464ea8e8991500419d38472c62917a489148c615e3f9b46a2018"
+    },
+    "accepted_description": "Index9B / MLX0.32.5 / MTP2"
+  },
+  "source_pins": {
+    "<REPO>/shared/apple/ASR/WhisperBackend.swift": "954c141b49c0b22ae8913111241c4f071654f067ba03db92d76e7bf4aea0ac2f",
+    "<REPO>/shared/apple/ASR/CoreMLRecognitionBackend.swift": "7e86f2e9f3c32a7d73b63e934b78b296c3b874f1c3cd04ff84988980b2f31ca1",
+    "<REPO>/shared/apple/Translation/RoutedTranslationBackend.swift": "91148b818c01667cafe1581620577c857bff0ca1cbada38811ad180b3d82edfa",
+    "<REPO>/shared/apple/Speech/SherpaSpeechBackend.swift": "2d1924ec52f394ed7eaf8f06b535d94561c777214aef2c82953d19733417bb67",
+    "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/AudioFileImport.swift": "06699fddd4d7a8f5b60762696403f0c1af7732b884968305b58c44e026fb539e",
+    "<REPO>/shared/packages/OfflineCore/Sources/OfflineCore/LanguageSelection.swift": "28154f5351d38642bbc5cbcb92f43c1f1e858be31decd9a32ae362b6a319b4cf",
+    "<REPO>/assets/catalogs/models.json": "9cfe43eb6af894fbe84236fc7fbccd5caecfc9b9972c29880dcb630c3eb73126",
+    "<REPO>/assets/catalogs/voice-manifests.json": "8aee5535c2960f04d809108b0d6f998c845895c1af25e1a92de3a0388b00738d",
+    "<REPO>/tests/benchmarks/AudioImportIntegrationTests.swift": "44740b2d343771cf37b05f7277290c8ce5e550b201f9782a1d5f7c15d39e5154",
+    "<REPO>/apps/macos/tests/runtime/StreamedSpeechIntegrationTests.swift": "5524a5701fd35b67d78482f7ae66a152f1415838c7a0064020e234c16dc41218",
+    "<REPO>/shared/apple/ASR/OmnilingualBackend.swift": "9ade9579178673a7e17e4352596aa1ed522d719ef049a18594927baed8716700"
+  },
+  "tts": "same Huayan for Chinese and Lessac for English in both arms",
+  "runtime": "real RoutedASRBackend -> real RoutedTranslationBackend Index9B MLX0.32.5 MTP2 -> real SherpaSpeechBackend",
+  "timing_scope": "closed file utterance, synthesize all speech after complete translation; excludes speaker playback and live mic/endpointing",
+  "app_source_prepared_only": "scripts/research/mac-index-runtime/omni_AppBaseline.swift; not compiled or registered in project",
+  "required_before_run": [
+    "fresh SHA verification; safe clone/extract public fixtures into owned test host",
+    "same packaged Bn runtime/worker receipt",
+    "isolated host compile using existing settings in coordinated window",
+    "no user ModelStore/history/defaults modifications"
+  ]
+}

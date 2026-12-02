@@ -1,0 +1,65 @@
+{
+  "scope": "Every changed unique document across batch1/2/4, full source/output, labels/time withheld",
+  "cases": [
+    {
+      "id": "e05-de-ru-rental",
+      "source": {
+        "id": "e05-de-ru-rental",
+        "source": "de",
+        "target": "ru",
+        "segments": [
+          {
+            "id": "e05-de-ru-rental-1",
+            "text": "Der Mietwagen muss am 22. November bis 08:10 Uhr zurückgegeben werden."
+          },
+          {
+            "id": "e05-de-ru-rental-2",
+            "text": "Die Buchung umfasst einen Kindersitz, jedoch kein Navigationsgerät."
+          },
+          {
+            "id": "e05-de-ru-rental-3",
+            "text": "Wenn das Büro geschlossen ist, werfen Sie den Schlüssel in den silbernen Briefkasten."
+          },
+          {
+            "id": "e05-de-ru-rental-4",
+            "text": "Notieren Sie den Kilometerstand, bevor Sie den Motor ausschalten."
+          }
+        ]
+      },
+      "answers": {
+        "A": "Аренда автомобиля должна быть возвращена 22 ноября до 08:10.\nБронирование включает в себя детское кресло, но не навигационное устройство.\nЕсли офис закрыт, бросьте ключ в серебряный почтовый ящик.\nЗапишите пробег перед выключением двигателя.",
+        "B": "Арендованный автомобиль должен быть возвращен 22 ноября до 08:10.\nБронирование включает в себя детское кресло, но не навигационное устройство.\nЕсли офис закрыт, бросьте ключ в серебряный почтовый ящик.\nЗапишите пробег перед выключением двигателя."
+      }
+    },
+    {
+      "id": "e05-ru-de-equipment",
+      "source": {
+        "id": "e05-ru-de-equipment",
+        "source": "ru",
+        "target": "de",
+        "segments": [
+          {
+            "id": "e05-ru-de-equipment-1",
+            "text": "Датчик на верхней панели показывает 6,4 вольта."
+          },
+          {
+            "id": "e05-ru-de-equipment-2",
+            "text": "Нижний датчик отключён и не должен участвовать в расчёте."
+          },
+          {
+            "id": "e05-ru-de-equipment-3",
+            "text": "Сохраните старый кабель до завершения повторного измерения."
+          },
+          {
+            "id": "e05-ru-de-equipment-4",
+            "text": "Отчёт за апрель заменяет только первую версию таблицы, а не весь журнал."
+          }
+        ]
+      },
+      "answers": {
+        "A": "Der Sensor auf der oberen Platte zeigt 6,4 Volt an.\nDer untere Sensor ist deaktiviert und sollte nicht an der Berechnung beteiligt sein.\nBewahren Sie das alte Kabel auf, bis die erneute Messung abgeschlossen ist.\nDer April-Bericht ersetzt nur die erste Version der Tabelle und nicht die gesamte Zeitschrift.",
+        "B": "Der Sensor auf der oberen Platte zeigt 6,4 Volt.\nDer untere Sensor ist deaktiviert und sollte nicht an der Berechnung beteiligt sein.\nBewahren Sie das alte Kabel auf, bis die erneute Messung abgeschlossen ist.\nDer April-Bericht ersetzt nur die erste Version der Tabelle und nicht die gesamte Zeitschrift."
+      }
+    }
+  ]
+}

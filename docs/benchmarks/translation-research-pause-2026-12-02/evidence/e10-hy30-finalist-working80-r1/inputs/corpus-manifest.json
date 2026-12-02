@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "version": "e10-hy30-finalist-corpus-v1",
+  "status": "FROZEN_PROSPECTIVE_CONDITIONAL_NO_EXECUTION",
+  "created_utc": "2026-12-02T08:49:11.292027+00:00",
+  "host_id": "m1-max",
+  "files": {
+    "new-heldout-source.json": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/new-heldout-source.json",
+      "bytes": 16810,
+      "sha256": "33bc8cdbb30e52e92b8faaa30e51f57cbf8935dc80321816b92bf229a8c0d617"
+    },
+    "working.json": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/working.json",
+      "bytes": 38895,
+      "sha256": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8"
+    },
+    "heldout.json": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/heldout.json",
+      "bytes": 17169,
+      "sha256": "807f25ed6338f44b441320f5a545d70ba0b5bff47c686551be1f3d4c1fbb9d2d"
+    },
+    "all.json": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/all.json",
+      "bytes": 55727,
+      "sha256": "5f675988214b32d41b6c2a2e5c08aca427d7948def34845526864ee5df19c834"
+    },
+    "README.md": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-corpus-v1/README.md",
+      "bytes": 1151,
+      "sha256": "5f0db45f9edf21387d923375b91e24b99dc3188272f067187caba7408d3e5869"
+    }
+  },
+  "counts": {
+    "working": 80,
+    "new_heldout": 20,
+    "all": 100
+  },
+  "directions": {
+    "working": {
+      "ru": 40,
+      "en": 40
+    },
+    "new_heldout": {
+      "ru": 10,
+      "en": 10
+    },
+    "all": {
+      "ru": 50,
+      "en": 50
+    }
+  },
+  "working_cohorts": {
+    "known": 29,
+    "fresh-screen": 8,
+    "new-working": 43
+  },
+  "new_categories": {
+    "roles": 2,
+    "condition": 1,
+    "dates": 1,
+    "units": 1,
+    "ocr": 2,
+    "document": 2,
+    "terminology": 2,
+    "scope": 2,
+    "instruction": 1,
+    "sequence": 2,
+    "modality": 1,
+    "time": 1,
+    "numbers": 1,
+    "quotation": 1
+  },
+  "provenance": {
+    "working_original": {
+      "path": ".build/translation-continuation-2026-12-01/quality-corpus-v1/working.json",
+      "bytes": 38895,
+      "sha256": "d79d568a7625900e0071c297d46c900fb2a78f6beab567b10a21d5b63ccdcfe8"
+    },
+    "original_freeze": {
+      "path": ".build/translation-continuation-2026-12-01/quality-corpus-v1/freeze.json",
+      "bytes": 564,
+      "sha256": "e3563463200403d59bb7d0ee5b57fd081fc811d6d10573f0347c30f253e230f1"
+    },
+    "original_working_byte_identity": true,
+    "original_corpus_modified": false,
+    "original_E09_heldout_sha256_not_reused": "c1aa9c02017ec940ddc47851010681273acc1115a330ab9770e92cb0b5003902",
+    "previous_E09_source_exclusion_review": {
+      "path": ".build/translation-continuation-2026-12-01/e09-confirmation-blind-review-independent/root-independent-review.json",
+      "bytes": 609675,
+      "sha256": "466550a0ac232d043110f733af6c2e847c7fd978cfbe29ee6da9e4831e5a821d"
+    },
+    "candidate_Hy30_outputs_seen": false,
+    "candidate_model_executed": false,
+    "runtime_or_tokenizer_imported": false,
+    "prior_E09_evidence_exposed_to_author": true,
+    "new_sources_are_synthetic": true,
+    "new_sources_are_not_mutual_translations": true,
+    "new_texts_not_sent_in_agent_messages": true,
+    "reference_answers_generated": false,
+    "meaning_criteria_frozen_before_candidate_outputs": true
+  },
+  "duplicate_check": {
+    "normalization": "NFKC, casefold, whitespace collapse",
+    "within_new20": 0,
+    "against_original_working80": 0,
+    "against_all_previous_E09_100_source_texts": 0,
+    "semantic_independence_or_population_representativeness_not_claimed": true
+  },
+  "admission_policy": "Prospective Hy30 E10 finalist confirmation only: use unchanged working80 for qualified screen/working stages; do not read/evaluate newheldout20 or all100 until the Hy30 finalist profile is fixed and its admission gates pass. Previous E09 heldout20 are already observed and are not reused as unseen. No model execution is performed by this preparation.",
+  "new_text_character_lengths": {
+    "minimum": 124,
+    "maximum": 292
+  },
+  "freeze_policy": "Read-only artifacts; any later corpus amendment requires a new version."
+}

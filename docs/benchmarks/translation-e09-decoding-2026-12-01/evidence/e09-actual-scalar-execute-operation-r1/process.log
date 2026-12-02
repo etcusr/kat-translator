@@ -1,0 +1,7 @@
+{"status": "verified", "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-before/verified.json", "sha256": "26c3bad39369ff9c491817712e4f828fb3c8cc7d2c5a203aeca35e4d46055349"}
+{"event": "start", "name": "e09-actual-scalar5-vs-ruen3-series"}
+{"event": "completed", "name": "e09-actual-scalar5-vs-ruen3-series"}
+{"event": "start", "name": "e09-actual-scalar5-vs-ruen3-analysis"}
+{"event": "completed", "name": "e09-actual-scalar5-vs-ruen3-analysis"}
+{"status": "verified", "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1/runtime-model-after/verified.json", "sha256": "c8672e035512fbde23546895514b03f0cddfc65db034846fba73936d8cf11dc5"}
+{"status": "completed", "output": "<REPO>/.build/translation-continuation-2026-12-01/e09-actual-scalar-r1", "measured": 700}

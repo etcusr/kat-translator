@@ -1,0 +1,131 @@
+{
+  "schema": "kat.e11.execution-independent-pin-checks.v1",
+  "host_id": "m1-max",
+  "created": "2026-12-02T03:11:29-08:00",
+  "small_file_sha256": [
+    {
+      "sha256": "1c251beadc65f2e49fb9fe7c94c77c91555c996a0f64a2f27329a4cc2299403d",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/manifest.json"
+    },
+    {
+      "sha256": "fd899163eaf2ae72a257f1050d09422196e44791a7865a4f908afd6a2910ca24",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/supervise_proposal.py"
+    },
+    {
+      "sha256": "c42238dcd44c7b9a91d2cedd5e3b0792fbbe6647c14d4f4c77e7f88566612c1f",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/CHECKLIST.ru.md"
+    },
+    {
+      "sha256": "22dece41a302c826605bd899ecac6d15f480e1681e1714ab457ee3bfd5ecda7d",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/observations.json"
+    },
+    {
+      "sha256": "54fb2c971cc88b4758208a6ee8c38e97634bccccb2a95a6b8182bd990d988f5d",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/source-checks.json"
+    },
+    {
+      "sha256": "c8b5acf61b7418d0f78e5e0559beaaf3e73d42c10fcbca7981336a9535d0d3a6",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/proposal.json"
+    },
+    {
+      "sha256": "40be5b7722f35b53524e8727afe3117ab2893dc48a7e0409a7d6c80e0af4b432",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/adoption.diff"
+    },
+    {
+      "sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/MacMLXIntegrationTests.before.swift"
+    },
+    {
+      "sha256": "510b193cae75fd942988e09b5ed06eb6f756e788e00bb68d034cb545afefb914",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-execution-review-r1/macmlx-adoption/MacMLXIntegrationTests.proposed.swift"
+    },
+    {
+      "sha256": "42c14b60f72b8cde0fdb9df071acb200eb298c353d71badc7098b5c779aa67e0",
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_compare_app.py"
+    },
+    {
+      "sha256": "227424f3a54763784edc219244bad0677a26e62e2e6c6afdfc502a844bc70658",
+      "path": "<REPO>/scripts/research/mac-index-runtime/e11_prepare_app_host.py"
+    },
+    {
+      "sha256": "dea15b5ba79144ef3c1e94260d910f4e2f93c06c2d5b1a1c0a7c4dc3447ef196",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_prepare_app_host.py"
+    },
+    {
+      "sha256": "39ac89bbae98936352ed6c6d2f48df30bf38d49b8b6594923e77623d01824ed6",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_fullchain_common.swift"
+    },
+    {
+      "sha256": "f426687eb18652dd515abb143747be7d7990d777f8a8358ebb70257942decb61",
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-selected-e09-prep/e11_candidate_checks.swift"
+    },
+    {
+      "sha256": "a0d2d89475c0a3b075272b486c540af8de156b5d3b1a54fff03bd6ee1aa84ebe",
+      "path": "<REPO>/apps/macos/tests/runtime/MacMLXIntegrationTests.swift"
+    },
+    {
+      "sha256": "e335d3a3dcc98f666d00a8e788e60f3de77e069148a083eff45785d4bc0d76cd",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/preparation.json"
+    },
+    {
+      "sha256": "c8601111cba02eba4cae3917b9a009b4ccf76d1ba2f2783a172c51526d353186",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/root-build-r1/receipt.json"
+    },
+    {
+      "sha256": "f1bf3abaf00e854d74156b3e1258ac7bc7890d7c2019d2b9a79843831aecacec",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/e11-inputs/stage.json"
+    },
+    {
+      "sha256": "9c5ef60b44d40f418351972680ab2fea93d309f38ad1be000bdd1d237f7cab84",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-B0-20261201-r2/DerivedData/Build/Products/KatTranslatorMac_macosx27.2-arm64.xctestrun"
+    },
+    {
+      "sha256": "bf2855462baf459f7891006831e567a0737e6549739fb788666586ab9be1e8f0",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/preparation.json"
+    },
+    {
+      "sha256": "02088acba20c41b1c92e8d63ccc1fb67fd656ca9348d602abaf12e0c4cc63dcc",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/root-build-r1/receipt.json"
+    },
+    {
+      "sha256": "2bd8a671c0a1298e1f0214669cd73dbff2a30285da154395d9c4edbc01b8502c",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/e11-inputs/stage.json"
+    },
+    {
+      "sha256": "9c5ef60b44d40f418351972680ab2fea93d309f38ad1be000bdd1d237f7cab84",
+      "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/KatMLXAcceptance-E11-Bn-20261201-r3/DerivedData/Build/Products/KatTranslatorMac_macosx27.2-arm64.xctestrun"
+    }
+  ],
+  "adoption": {
+    "prefix_before_chars": 30996,
+    "prefix_proposed_chars": 30995,
+    "prefix_exact_except_one_added_separator": true,
+    "common_block_exact": true,
+    "candidate_block_exact": true,
+    "old_marker_absent": true,
+    "current_before_full_SHA_matches_pin": true,
+    "note": "String equivalence performed in orchestrator on read-only complete small sources; outer marker separator newlines compared explicitly; no Swift/Python helper imported or executed.",
+    "before_prefix_bytes_including_separators": 31139,
+    "proposed_prefix_bytes_including_separators": 31138,
+    "original_31137_bytes_preserved": true
+  },
+  "historical_metadata": {
+    "configs_equal": true,
+    "command_environment_equal": true,
+    "index_model_pins_equal": true,
+    "stage_files_equal": true,
+    "audio_fixtures_equal": true,
+    "paths_equal": true,
+    "text_segments_equal": true,
+    "ocr_text_equal": true,
+    "b0_prepared_schema": "kat.e11.host-prepared.v1",
+    "bn_prepared_schema": "kat.e11.host-prepared.v1",
+    "b0_owned_runtime_absent": true,
+    "bn_owned_runtime_exact_validate_prepared_passed": true,
+    "b0_source_count": 1404,
+    "bn_source_count": 1415,
+    "stage_files_each": 395,
+    "index_model_records_each": 8
+  },
+  "execution_scope": "Only read-only source/JSON reads, exact small-file SHA commands and string/JSON comparisons in the orchestration environment. No imported/executed reviewed Python helper; no AST/compiler/model/runtime execution or inventory rehash."
+}

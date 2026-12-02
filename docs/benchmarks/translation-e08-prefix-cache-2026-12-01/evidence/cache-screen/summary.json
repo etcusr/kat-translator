@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETED_SCREEN",
+  "helper_sha256": "24ba94003ea0888058ee32c69c73560d9dcfabd3d7d7312c478bcb5920d83190",
+  "pairs": [
+    {
+      "pair": 1,
+      "delta": -0.08778830587714737
+    },
+    {
+      "pair": 2,
+      "delta": -0.11538460089207037
+    },
+    {
+      "pair": 3,
+      "delta": -0.055355525742223244
+    }
+  ],
+  "control_drift": 0.09144942293673619,
+  "per_case": [
+    {
+      "id": "prefix-new-en-ru-short",
+      "cache_key": "a1647cc843a8abd61dcb26958df4b5a86bbf4b7600f5f2fc61ecbf4437a0e455",
+      "shipping_median_seconds": 0.6419508330291137,
+      "warm_hit_median_seconds": 0.5478831670479849,
+      "cold_miss_median_seconds": 0.6609750000061467,
+      "control_drift": 0.07401946785133329,
+      "cold_penalty_seconds": 0.01902416697703302,
+      "additional_hits_to_amortize_cold": 1,
+      "exact_case_speed_claim_allowed": false
+    },
+    {
+      "id": "prefix-new-en-ru-detail",
+      "cache_key": "a1647cc843a8abd61dcb26958df4b5a86bbf4b7600f5f2fc61ecbf4437a0e455",
+      "shipping_median_seconds": 1.314939041971229,
+      "warm_hit_median_seconds": 1.218966874992475,
+      "cold_miss_median_seconds": 1.3208616249030456,
+      "control_drift": 0.08484469733952871,
+      "cold_penalty_seconds": 0.005922582931816578,
+      "additional_hits_to_amortize_cold": 1,
+      "exact_case_speed_claim_allowed": false
+    },
+    {
+      "id": "prefix-new-ru-en-detail",
+      "cache_key": "c44580e619fa28899f5e75dd4ebb3b7bb3f85b43a1cb21703a783cce992a1ff6",
+      "shipping_median_seconds": 1.231971374945715,
+      "warm_hit_median_seconds": 1.1270093750208616,
+      "cold_miss_median_seconds": 1.2476310420315713,
+      "control_drift": 0.12564457857229128,
+      "cold_penalty_seconds": 0.0156596670858562,
+      "additional_hits_to_amortize_cold": 1,
+      "exact_case_speed_claim_allowed": false
+    },
+    {
+      "id": "prefix-new-ru-en-glossary",
+      "cache_key": "96460b669c612abd63c8fa4f1629f6d65f4059380b9858a7b619e3d5ae1229c6",
+      "shipping_median_seconds": 0.9103722079889849,
+      "warm_hit_median_seconds": 0.7913237079046667,
+      "cold_miss_median_seconds": 1.0194875419838354,
+      "control_drift": 0.06737921691648596,
+      "cold_penalty_seconds": 0.10911533399485052,
+      "additional_hits_to_amortize_cold": 1,
+      "exact_case_speed_claim_allowed": false
+    }
+  ],
+  "precise_speed_claim_allowed": false,
+  "requests": 28,
+  "conditioning_requests": 28,
+  "p95_acceptance": false,
+  "product_or_device_acceptance": false
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "stage": "E04a",
+  "date": "2026-12-01",
+  "host_id": "m1-max",
+  "status": "completed",
+  "decision": "retain_production_cpu_4.6.0",
+  "selected_cpu": {
+    "version": "4.6.0",
+    "revision": "617405f4b050e994e829d527da6caa0e0030afe7"
+  },
+  "candidate": {
+    "version": "4.9.1",
+    "revision": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+    "cpu_performance_upgrade_accepted": false,
+    "remaining_scope": "isolated MPS candidate in E04b"
+  },
+  "production_modified": false,
+  "primary_metric": "request_seconds; token count + prepare/direction loading + full translation",
+  "delta_formula": "100 * (candidate_sum / baseline_sum - 1); negative is lower elapsed time",
+  "acceptance": {
+    "minimum_improvement_percent": 10,
+    "maximum_absolute_drift_percent": 5,
+    "critical_regressions_allowed": 0
+  },
+  "scenarios": {
+    "legacy-big": {
+      "paired_delta_percent": [
+        -3.3391852405064704,
+        -5.882383073714559,
+        2.0194848087372153
+      ],
+      "drift_delta_percent": 7.764979175888076,
+      "drift_within_5_percent": false,
+      "ordinary_cases_per_block": 29,
+      "byte_equal_per_pair": [
+        30,
+        30,
+        30
+      ],
+      "byte_different_per_pair": [
+        0,
+        0,
+        0
+      ],
+      "drift_changed": 0,
+      "measured_requests": 210,
+      "functional_checks": 14,
+      "all_functional_passed": true,
+      "thermal_max": 0,
+      "stress_pair_delta_percent": [
+        -1.2762084944663132,
+        -11.640930339787147,
+        7.2812545151568875
+      ]
+    },
+    "directions": {
+      "paired_delta_percent": [
+        -1.8975147704862638,
+        -2.9807266396501997,
+        -1.5472272375574248
+      ],
+      "drift_delta_percent": -0.737504682522927,
+      "drift_within_5_percent": true,
+      "ordinary_cases_per_block": 8,
+      "byte_equal_per_pair": [
+        8,
+        8,
+        8
+      ],
+      "byte_different_per_pair": [
+        0,
+        0,
+        0
+      ],
+      "drift_changed": 0,
+      "measured_requests": 56,
+      "functional_checks": 14,
+      "all_functional_passed": true,
+      "thermal_max": 0,
+      "stress_pair_delta_percent": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "lifecycle": {
+    "baseline": {
+      "checks": 27,
+      "passed": 27,
+      "completed": true,
+      "exact_decode_steps": 3,
+      "cross_thread_cancel_seconds": 0.022035875008441508
+    },
+    "candidate": {
+      "checks": 27,
+      "passed": 27,
+      "completed": true,
+      "exact_decode_steps": 3,
+      "cross_thread_cancel_seconds": 0.021306042093783617
+    }
+  },
+  "ios": {
+    "configure_exit_code": 0,
+    "build_exit_code": 0,
+    "target": "generic iOS arm64, deployment 18.0",
+    "scope": "unsigned runtime compile only",
+    "physical_device_tested": false,
+    "production_installed": false
+  },
+  "quality_scope": "Known corpus only; all paired and first/end outputs byte-identical; repetitions are not independent quality cases.",
+  "limitations": [
+    "Legacy timing drift exceeds threshold; no exact speed advantage is claimed.",
+    "Directional improvements are below 10 percent acceptance threshold.",
+    "Sampled process memory is not app ASR/MT/TTS peak memory.",
+    "No application UI, OS memory-pressure, physical iPhone, signing or production acceptance."
+  ],
+  "runtime_pins": {
+    "baseline": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3519928,
+      "sha256": "cab4de08fb50405ee413681acbbc4bf11681ef932912d635371624b12d405c74"
+    },
+    "candidate": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-cpu-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3987624,
+      "sha256": "1372b5d660b9daa34b63c34be22599d3247388c53109338926bd9b0004b9b50f"
+    }
+  },
+  "evidence_root": ".build/translation-continuation-2026-12-01/e04a-cpu",
+  "evidence_sha256": {
+    "state.json": "4663f1fd83509b646baa197728997f30c8de9e5a5dc84065ef864a6a7e123d13",
+    "runtime-pins.json": "b74a5a61f0d78bf1de7827dab06ba668a609192c85f3388cd97576780d5e1211",
+    "model-pins.json": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98",
+    "predeclared-plan.json": "3ea910cf6b31f4de48bf908fbf56b4514590c76328094192289210f1fa2ad55d",
+    "baseline-source.json": "602bd2703e318c2ad04cf02f9953fe1279353d27128ffdad2968a6e9d378acdf",
+    "candidate-source.json": "94d1cd6289cf8a3cb00ef00e158d5a7c094247ab16a5987cef7a112179478be6",
+    "legacy-big-schedule.json": "18f3f803c644d53f4e8c3f15fc4bd07b8479bef9680539a04a1ec69eacd600c7",
+    "directions-schedule.json": "fcc9acf177ac45312423d1ef2c5c616a6062d7e9f25464b8f983c35dc7bd812b",
+    "legacy-big-summary.json": "5b4f3b80cc2177a0ba3ff6ff042c4a06fd6bf994dca0ba7a3bfca5a2af3a61e3",
+    "directions-summary.json": "8b0fcf32882a104bd5445b29b261f01ebe979271c3b11f22a1d8c77d6a1afb83",
+    "lifecycle-baseline.jsonl": "4202c11bf5582eb195c5fb85d6a0d22da73cbada5bb5f51e85ed36420fc448cd",
+    "lifecycle-candidate.jsonl": "9c243ab6d091308a7728f63f0e99fa10d1a64de9930df2efbbca1d283262a5a8"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "model": {
+    "path": "<REPO>/model-store/blobs/sha256/9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+    "bytes": 5780090304,
+    "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+    "repository": "IndexTeam/Index-Translate-9B-GGUF",
+    "revision": "d01404384ba429b93f5f63d43573812d103b5bcd",
+    "catalogue_entry": {
+      "symbol": "indexTranslation",
+      "id": "index-translate-9b-q4km",
+      "title": "Index-Translate 9B · Q4_K_M",
+      "localized": false,
+      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-9B-GGUF/resolve/d01404384ba429b93f5f63d43573812d103b5bcd/Index-Translate-9B.Q4_K_M.gguf?download=true",
+      "byteCount": 5780090304,
+      "sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "platforms": [
+        "ios",
+        "macos",
+        "android"
+      ]
+    }
+  },
+  "candidate": {
+    "receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/build-receipt.json",
+      "bytes": 18228,
+      "sha256": "e3361c815598904b461970223a3402533567f7923066768b7ebc4ade8e63aa83"
+    },
+    "artifacts": {
+      "libTranslationRuntime-mtp.dylib": {
+        "sha256": "e152d73961be30a826326253d5c9072a750db5b3ae9e980c3f0fba3e2ead6af8",
+        "bytes": 17241520
+      },
+      "libTranslationRuntime-nomtp.dylib": {
+        "sha256": "c586e88a19d9c29179add6d40102ad5bf2ad8a167672cf6f10207e109304f34f",
+        "bytes": 17221920
+      },
+      "libTranslationRuntime-mtp-trace.dylib": {
+        "sha256": "8b110e8b9b63fa193871b6489d93ee9492cdf5242100714c7d16c6722d50143b",
+        "bytes": 17241528
+      }
+    },
+    "inputs": {
+      "TranslationRuntime.cpp": {
+        "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+        "bytes": 11838
+      },
+      "TranslationRuntime.h": {
+        "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+        "bytes": 1368
+      },
+      "IndexMTP.cpp": {
+        "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+        "bytes": 7100
+      },
+      "IndexMTP.h": {
+        "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+        "bytes": 673
+      },
+      "exports.txt": {
+        "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+        "bytes": 118
+      }
+    },
+    "revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "trace_protocol": null,
+    "upstream_executable": null
+  },
+  "candidate_source": {
+    "archive": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/llama-v1.1.0.tar.gz",
+      "bytes": 39780440,
+      "sha256": "00fe7d900aac2906edb7fee0a11c7255709f72c022ac1ba54a58984562eaf60c"
+    },
+    "source": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/source/llama.cpp-171527522610996f5f0acf12334e185156ca8f44",
+    "files_verified": 4741
+  },
+  "metrics": {
+    "path": "<REPO>/.build/mac-index-runtime/libmetrics.dylib",
+    "bytes": 50864,
+    "sha256": "8694a6fb0932771a79b1cf8ccdf754e7f86b752baf4b45123038920dc23f2df4"
+  },
+  "corpus": {
+    "path": "<REPO>/scripts/research/index-quantization/corpus.json",
+    "bytes": 20524,
+    "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03"
+  },
+  "python": {
+    "path": "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "bytes": 17294560,
+    "sha256": "f6098a8ffd3ef8717ed80bb256c319a4b1e70ce8f4d50e472b3a80079f1ddc5c"
+  },
+  "cmake": {
+    "path": "<REPO>/.build/translation-experiments-2026-12-01/candidate/build-tools/cmake/data/bin/cmake",
+    "bytes": 23762288,
+    "sha256": "cb2cbe87f7a7914bec020cf4afcda9c0e64ded2c69ed70a75cd46a2b45674c80"
+  },
+  "source_artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/llama_e07.py",
+      "bytes": 42836,
+      "sha256": "42763fcc9426ea7a44d5d03fa18a3c8abcf7ea9b9009594ff39f1e73b4980155"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/llama_build_candidate.py",
+      "bytes": 16333,
+      "sha256": "68882fa054625713f3a83c4cdf9b8218cb73ba57dbd15407982ccfe816f9204a"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/llama_state_smoke.py",
+      "bytes": 25868,
+      "sha256": "929cf214a52046a13e6b440a2cee26f40cd35851ee1d2169c4836c4ae7328394"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    }
+  ],
+  "host": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736,
+    "macos": "27.2.1"
+  },
+  "measurement": "Fresh process per library/block; hashing warms storage cache, not a cold-disk measurement"
+}

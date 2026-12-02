@@ -1,0 +1,71 @@
+{
+  "schema": "kat.e11.profile-preparation-manifest.v1",
+  "created": "2026-12-02T00:21:56.713261-08:00",
+  "status": "source_frozen_pending_root_profile_execution",
+  "files": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/observations.json",
+      "bytes": 18415,
+      "sha256": "234d86812eb787ae831fec1a496fd6a7f9ab58e261a69019147bc99b8f1b331f"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/opus-macho-inputs.json",
+      "bytes": 4953,
+      "sha256": "0a84622e544c1321cdf7da57fe3937fd96ec542f3df6efe042921da4ba945c7a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/required-path-presence.json",
+      "bytes": 2824,
+      "sha256": "b09a281471c84b7c9a8cb8c65863f4b8022d44e25aa90030891f8a40b117a571"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/build-recipes.json",
+      "bytes": 6776,
+      "sha256": "bc1220e72346f58dd92c16f00d73dd367a6419a4bcf12ea4d70fa32e17da7a26"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/snapshot_product_inputs.py",
+      "bytes": 5771,
+      "sha256": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/packaged_runtime_probe.py",
+      "bytes": 12121,
+      "sha256": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/README.ru.md",
+      "bytes": 21371,
+      "sha256": "968ad721c0ccfa551463e796fc78aaa46b24a909d8d36074490bf003be1a71cf"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/source-checks-r1.json",
+      "bytes": 2554,
+      "sha256": "c071c71b3cf739d0b8ae8d9faef1a999c5275401058c04cea6b755344bc56125"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e11-profile-gates-prep/observed-source-pins.json",
+      "bytes": 6041,
+      "sha256": "b7a3cc8608ced692d02b5f40818a3ffe4a895c1aba9afeb0732d71e23600e989"
+    }
+  ],
+  "performed": [
+    "Read-only source/settings/metadata",
+    "Actual OpusRuntime Mach-O minimum/closure headers",
+    "2 helper Python AST checks",
+    "12-path source-predicate and deletion-guard mock",
+    "Narrow independent source review, two gaps corrected"
+  ],
+  "not_performed": [
+    "Snapshot/seal/probe helper execution",
+    "product build",
+    "runtime/model imports or inference",
+    "large runtime/model hashes/copies",
+    "code signing or signing settings changes",
+    "accounts/key/profile store queries",
+    "device/Simulator/App Store access",
+    "installation/update/publication"
+  ],
+  "profile_source_commit": "Root binds the final selected commit via future snapshot helper; this planning manifest is not a shipping source freeze.",
+  "independent_review": "ct2_continue completed narrow source re-read; external final receipt follows this manifest."
+}

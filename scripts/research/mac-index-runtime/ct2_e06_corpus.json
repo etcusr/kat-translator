@@ -1,0 +1,31 @@
+{
+  "origin": "Four new synthetic short turns frozen before E06 inference; repeats are latency observations, not additional quality cases.",
+  "scope": "Prepared transcript turn switching; no microphone, ASR or TTS.",
+  "created": "2026-12-01T17:24:04.012724-08:00",
+  "cases": [
+    {
+      "id": "e06-en-one",
+      "source": "en",
+      "target": "ru",
+      "text": "Please keep the receipt."
+    },
+    {
+      "id": "e06-ru-one",
+      "source": "ru",
+      "target": "en",
+      "text": "Поезд задерживается на семь минут."
+    },
+    {
+      "id": "e06-en-two",
+      "source": "en",
+      "target": "ru",
+      "text": "The blue bag belongs to Nina."
+    },
+    {
+      "id": "e06-ru-two",
+      "source": "ru",
+      "target": "en",
+      "text": "Не закрывайте левое окно."
+    }
+  ]
+}

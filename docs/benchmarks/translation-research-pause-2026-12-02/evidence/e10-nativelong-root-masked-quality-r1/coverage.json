@@ -1,0 +1,20 @@
+{
+  "schema": "kat.nativelong.root-coverage.v1",
+  "manual_full_reading": true,
+  "checked_output_sha256": 14,
+  "checked_criterion_quotes": 104,
+  "by_cohort_status": {
+    "known3": {
+      "pass": 28,
+      "minor": 3,
+      "major": 1
+    },
+    "fresh4": {
+      "major": 4,
+      "minor": 14,
+      "pass": 54
+    }
+  },
+  "private_read_before_freeze": false,
+  "peer_read_before_freeze": false
+}

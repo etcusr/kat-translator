@@ -3,6 +3,7 @@ import XCTest
 
 private actor ResidencySpy: TranslationBackend {
     var loads = 0, frees = 0, calls = 0
+    var readyCalls = 0
     var loaded = false
     var failLoad = false
     func failNextLoad() { failLoad = true }
@@ -17,6 +18,12 @@ private actor ResidencySpy: TranslationBackend {
         XCTAssertTrue(loaded, "Idle expiry must not unload during inference")
         return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
     }
+    func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
+                        progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
+                        completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
+        readyCalls += 1
+        return try await translateReadySequentially(texts: texts, source: source, target: target, progress: progress, completed: completed)
+    }
     nonisolated func cancel() {}
     func unload() async { frees += 1; loaded = false }
     func counts() -> [Int] { [loads, frees, calls] }
@@ -28,7 +35,10 @@ final class RetainedTranslationTests: XCTestCase {
         let spy = ResidencySpy()
         let cache = RetainedTranslationBackend(base: spy, idleSeconds: 0.03)
         try await cache.load(modelURL: url, model: .index9B)
-        for _ in 0..<2 { _ = try await cache.translate(text: "hello", source: .english, target: .russian) }
+        let ready = try await cache.translateReady(texts: ["hello", "again"], source: .english, target: .russian,
+            progress: { _, _ in }, completed: { _, _ in })
+        XCTAssertEqual(ready.items.map(\.text), ["hello", "again"])
+        let readyCalls = await spy.readyCalls; XCTAssertEqual(readyCalls, 1, "The retained wrapper must forward the opt-in method")
         let warm = await spy.counts(); XCTAssertEqual(warm, [1, 0, 2])
         try await Task.sleep(nanoseconds: 100_000_000)
         let idle = await spy.counts(); XCTAssertEqual(idle, [1, 1, 2])
@@ -41,7 +51,7 @@ final class RetainedTranslationTests: XCTestCase {
         let spy = ResidencySpy(), url = self.url
         let cache = RetainedTranslationBackend(base: spy, idleSeconds: 10)
         try await cache.load(modelURL: url, model: .index9B)
-        async let a = cache.translate(text: "a", source: .english, target: .russian)
+        async let a = cache.translateReady(texts: ["a"], source: .english, target: .russian, progress: { _, _ in }, completed: { _, _ in })
         async let b = cache.translate(text: "b", source: .english, target: .russian)
         try await Task.sleep(nanoseconds: 10_000_000)
         await cache.setIdleTimeout(0.02)
@@ -64,7 +74,8 @@ final class RetainedTranslationTests: XCTestCase {
         await backend.setIdleTimeout(300)
         let active = Task { try await backend.translate(text: "active", source: .english, target: .russian) }
         try await Task.sleep(nanoseconds: 10_000_000)
-        let queued = Task { try await backend.translate(text: "cancelled", source: .english, target: .russian) }
+        let queued = Task { try await backend.translateReady(texts: ["cancelled"], source: .english, target: .russian,
+            progress: { _, _ in }, completed: { _, _ in }) }
         queued.cancel()
         _ = try await active.value
         do { _ = try await queued.value; XCTFail("Cancelled request must not run") } catch is CancellationError {} catch { XCTFail("Unexpected error") }

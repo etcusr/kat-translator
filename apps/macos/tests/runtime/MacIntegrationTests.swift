@@ -462,6 +462,75 @@ import SwiftUI
     }
     // Audit 22.10 (B25): cancel stops the request inside the OPUS worker and keeps the warm worker;
     // a worker that ignores cancel is killed after the grace period and replaced on the next request.
+
+    func testOpusReadyBatchWireRetryCancellationAndReuse() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("kat-opus-ready-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let script = folder.appendingPathComponent("fake_opus_ready.py")
+        try """
+        import sys, time
+        import opus_gpu
+        class Fake:
+            stopped = staticmethod(lambda: False)
+            seen = {}
+            def count(self, request):
+                return {"code": 0, "count": 480 if request["text"].lstrip().startswith("Large") else 3}
+            def run(self, request):
+                return {"code": 2} if self.stopped() else {"code": 0, "text": "ok " + request["text"], "device": "mps:0"}
+            def run_batch(self, request):
+                texts = request["texts"]
+                assert 1 <= len(texts) <= 8
+                assert sum(480 if text.startswith("Large") else 3 for text in texts) <= 960
+                if texts == ["bad-count"]:
+                    return {"code": 0, "items": []}
+                end = time.monotonic() + 20
+                while "slow" in texts and not self.stopped() and time.monotonic() < end:
+                    time.sleep(0.01)
+                if self.stopped():
+                    return {"code": 2}
+                rows = []
+                for text in texts:
+                    self.seen[text] = self.seen.get(text, 0) + 1
+                    if text in ("Kept sentence.", "Last paragraph.", "Other block."):
+                        assert self.seen[text] == 1, "Successful neighbours must not be generated twice"
+                    rows.append({"code": 1} if text == "Retry words." else {"code": 0, "text": "ok " + text})
+                return {"code": 0, "items": rows}
+        opus_gpu.serve(Fake(), sys.stdin.buffer, sys.stdout)
+        """.write(to: script, atomically: true, encoding: .utf8)
+        let backend = OpusGPUTranslationBackend(script: script)
+        try await backend.load(modelURL: folder)
+        let pid = try XCTUnwrap(backend.workerProcessIdentifier)
+        let result = try await backend.translateReady(texts: ["Retry words. Kept sentence.\n\nLast paragraph.", "Other block."],
+            source: .english, target: .russian, progress: { _, _ in }, completed: { _, _ in })
+        XCTAssertEqual(result.items.count, 2)
+        XCTAssertTrue(result.items[0].text.hasSuffix("ok Kept sentence.\n\nok Last paragraph."))
+        XCTAssertEqual(result.items[0].fragments, 4)
+        XCTAssertEqual(result.items[1].text, "ok Other block.")
+        let budget = try await backend.translateReady(texts: ["Large one.", "Large two.", "Large three."],
+            source: .english, target: .russian, progress: { _, _ in }, completed: { _, _ in })
+        XCTAssertEqual(budget.items.map(\.text), ["ok Large one.", "ok Large two.", "ok Large three."])
+        do {
+            _ = try await backend.translateReady(texts: ["bad-count"], source: .english, target: .russian,
+                progress: { _, _ in }, completed: { _, _ in })
+            XCTFail("Malformed item count was accepted")
+        } catch PipelineError.inference {} catch { XCTFail("Wrong protocol error: \(error)") }
+        let slow = Task { try await backend.translateReady(texts: ["slow", "Neighbour."], source: .english, target: .russian,
+            progress: { _, _ in }, completed: { _, _ in }) }
+        try await Task.sleep(nanoseconds: 300_000_000); slow.cancel()
+        do { _ = try await slow.value; XCTFail("Batch cancellation ignored") }
+        catch is CancellationError {} catch { XCTFail("Wrong cancellation: \(error)") }
+        XCTAssertEqual(backend.workerProcessIdentifier, pid, "A cancelled batch must leave a synchronized worker reusable")
+        let scalar = try await backend.translate(text: "Again.", source: .english, target: .russian)
+        XCTAssertEqual(scalar.text, "ok Again.")
+        let next = try await backend.translateReady(texts: ["Ready again."], source: .english, target: .russian,
+            progress: { _, _ in }, completed: { _, _ in })
+        XCTAssertEqual(next.items.first?.text, "ok Ready again.")
+        XCTAssertEqual(backend.workerProcessIdentifier, pid)
+        await backend.unload()
+        XCTAssertNil(backend.workerProcessIdentifier)
+    }
+
     func testOpusCancellationKeepsWarmWorker() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("kat-opus-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -541,6 +610,14 @@ import SwiftUI
         try await backend.load(modelURL: root, model: .opusDirections)
         let same = try await backend.translate(text: "Hello.", source: .english, target: .english)
         XCTAssertEqual(same.text, "Hello.")
+        let readySame = try await backend.translateReady(texts: ["Hello.", "Again."], source: .english, target: .english,
+            progress: { _, _ in }, completed: { _, _ in })
+        XCTAssertEqual(readySame.items.map(\.text), ["Hello.", "Again."])
+        do {
+            _ = try await backend.translateReady(texts: ["Hello."], source: .english, target: .russian,
+                progress: { _, _ in }, completed: { _, _ in })
+            XCTFail("No installed direction for a ready request")
+        } catch PipelineError.modelLanguageUnavailable {} catch { XCTFail("Wrong ready routing error: \(error)") }
         do { _ = try await backend.translate(text: "Hello.", source: .english, target: .russian); XCTFail("No installed direction") }
         catch PipelineError.modelLanguageUnavailable {} catch { XCTFail("Wrong error: \(error)") }
         await backend.unload()

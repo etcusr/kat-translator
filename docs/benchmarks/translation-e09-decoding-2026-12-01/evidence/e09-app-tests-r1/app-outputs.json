@@ -1,0 +1,124 @@
+[
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 3,
+    "id": "bridge-en-ru",
+    "kind": "default-scalar",
+    "output": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+    "source": "en",
+    "target": "ru",
+    "text": "Leave the blue box in room 204, but do not open it.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 5,
+    "id": "bridge-en-uk",
+    "kind": "default-scalar",
+    "output": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+    "source": "en",
+    "target": "uk",
+    "text": "Leave the blue box in room 204, but do not open it.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 5,
+    "id": "bridge-en-be",
+    "kind": "default-scalar",
+    "output": "Пакіньте сінюю скрыню ў пакоі 204, але не адкрываць яе.",
+    "source": "en",
+    "target": "be",
+    "text": "Leave the blue box in room 204, but do not open it.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 3,
+    "id": "bridge-ru-en",
+    "kind": "default-scalar",
+    "output": "Leave the blue box in room 204, but do not open it.",
+    "source": "ru",
+    "target": "en",
+    "text": "Оставьте синюю коробку в комнате 204, но не открывайте её.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 5,
+    "id": "bridge-uk-en",
+    "kind": "default-scalar",
+    "output": "Leave the blue box in room 204, but do not open it.",
+    "source": "uk",
+    "target": "en",
+    "text": "Залиште синю коробку в кімнаті 204, але не відкривайте її.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "beamObservation": "separate-observer-gate",
+    "expectedBeam": 5,
+    "id": "bridge-be-en",
+    "kind": "default-scalar",
+    "output": "Leave the blue box in room 204, but don't open it.",
+    "source": "be",
+    "target": "en",
+    "text": "Пакіньце сінюю скрынку ў пакоі 204, але не адкрывайце яе.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "cancellationScope": "request-level",
+    "kind": "scalar-cancel-reuse",
+    "nativeDecodeCancellationObserved": false,
+    "output": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+    "workerPID": 35439
+  },
+  {
+    "appPID": 35422,
+    "generations": 7,
+    "kind": "actual-generate-profiles",
+    "timingClaim": false,
+    "trace": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/e09-observed-6DAC50C9-0E98-4458-B212-64601DF9F1B2/trace.jsonl",
+    "traceSHA256": "e8f180e56d1e3ab9c82c2275348121104c7ab8664c3ed9d234428828af0bf17b",
+    "unchangedReturnedText": true,
+    "workerPID": 35448
+  },
+  {
+    "appPID": 35422,
+    "cancellationScope": "request-level",
+    "documentOutput": [
+      "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.\n\nЗамените синий кабель, но сохраните красный разъем.\n\nЕсли давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.\n\nОкончательная проверка назначена на четверг, а не на вторник.\n\nПаром отправляется с пирса 6 в 21:10.\n\nБилет включает в себя велосипед, но не включает в себя автомобиль.\n\nПассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.\n\nНе отменяйте обратный рейс при изменении даты выезда."
+    ],
+    "inputs": [
+      "Machine 42 must remain switched off until the inspection is complete.",
+      "Replace the blue cable, but keep the red connector.",
+      "If the pressure exceeds 3.2 bar, close valve B before opening valve A.",
+      "The final inspection is scheduled for Thursday, not Tuesday.",
+      "The ferry departs from pier 6 at 21:10.",
+      "The ticket includes a bicycle but does not include a car.",
+      "Passengers who arrive after boarding closes must contact Lea at the desk.",
+      "Do not cancel the return journey when changing the outward date."
+    ],
+    "kind": "ready-big-text-ocr-reuse",
+    "outputs": [
+      "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.",
+      "Замените синий кабель, но сохраните красный разъем.",
+      "Если давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.",
+      "Окончательная проверка назначена на четверг, а не на вторник.",
+      "Паром отправляется с пирса 6 в 21:10.",
+      "Билет включает в себя велосипед, но не включает в себя автомобиль.",
+      "Пассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.",
+      "Не отменяйте обратный рейс при изменении даты выезда."
+    ],
+    "readyOracle": "retained-actual-E05-batch5",
+    "readyScalarCrossProfileEquality": false,
+    "scalarRecovery": "Оставьте синюю коробку в комнате 204, но не открывайте ее.",
+    "workerPID": 35457
+  }
+]

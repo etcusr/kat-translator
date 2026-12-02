@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "localized_and_recovered_without_permission_or_signing_changes",
+  "first_attempt": {
+    "series": "e05-e06-series-r1",
+    "exit_code": 65,
+    "executed_requests": 0,
+    "cause": "dyld selected Build/Products OpusRuntime.framework symlink into Downloads; targeted TCC log records SystemPolicyDownloadsFolder prompting for the new app CDHash.",
+    "symptom": "Test runner hung before establishing connection; no XCTest JSON requests.",
+    "evidence": {
+      "functional-stall-sample.txt": "058b75b96116e4927fbad116add2a01c89cc670aeda18d39f03a818795bad7a4",
+      "functional-stall-lsof.txt": "14490bb9afa3b352654b1916e6cadb3cceb075cdcd37f364a37bb60899ce4157",
+      "functional-stall-tcc.log": "74df09e0ad5852d0e88505dfa0f3258305ae695429bac58aad034afc260c76c5",
+      "functional-stall-framework-stat.json": "d17eefcf8187b6590eeefb319e50a8068a23a2efdb0d7a74c67b7bdfaae2c804"
+    }
+  },
+  "retry": {
+    "series": "e05-e06-series-r2",
+    "app_rebuilt": false,
+    "change": "Prepend sealed app Contents/Frameworks in both DYLD paths; enable DYLD_PRINT_LIBRARIES and unique result paths.",
+    "proof": "All eight actual app PIDs load the sealed embedded OpusRuntime; 18 test executions passed, zero failed/skipped.",
+    "app_sources_signature_settings_unchanged": true,
+    "tcc_or_permissions_changed": false,
+    "process_session_handling_changed": false
+  },
+  "private_diagnostics": "Original OS logs retained locally, SHA recorded here; no local account/device identifiers published."
+}

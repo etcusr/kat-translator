@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "started": 1796184131.684345,
+  "argv": [
+    "xcodebuild",
+    "-project",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/source/apps/macos/KatTranslatorMac.xcodeproj",
+    "-scheme",
+    "KatTranslatorMac",
+    "-configuration",
+    "Release",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-derivedDataPath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-20261201-r1/DerivedData",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES",
+    "build-for-testing",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealReadyBatchesTextOCRAndScalarVoiceParity",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealMetalDirectionsCancellationAndReuse",
+    "-only-testing:MacRuntimeTests/MacIntegrationTests/testOpusCancellationKeepsWarmWorker",
+    "-only-testing:MacRuntimeTests/MacIntegrationTests/testOpusReadyBatchWireRetryCancellationAndReuse",
+    "-only-testing:MacRuntimeTests/MacIntegrationTests/testOpusDirectionRoutingOnQueue",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "preparation_sha256": "a9d9cc3bedbbbaadd3e8f356804d1736d912fee7235249172b27d9aff67aba01",
+  "pid": 774,
+  "exit_code": 0,
+  "settings_preserved": {
+    ".build/acceptance-host.entitlements": true,
+    ".build/macos-signing.xcconfig": true,
+    "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": true,
+    "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": true
+  },
+  "finished": 1796184280.165196
+}

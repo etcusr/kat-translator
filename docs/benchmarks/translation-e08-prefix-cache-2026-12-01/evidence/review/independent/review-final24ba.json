@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "source_review_ready_for_root_functional_smoke",
+  "host_id": "m1-max",
+  "helper": {
+    "path": "scripts/research/mac-index-runtime/mlx_prefix_cache.py",
+    "bytes": 55051,
+    "sha256": "24ba94003ea0888058ee32c69c73560d9dcfabd3d7d7312c478bcb5920d83190"
+  },
+  "source_checks": {
+    "path": ".build/translation-continuation-2026-12-01/e08-cache-prep/source-checks-r2.json",
+    "sha256": "45c353c45dc60a5ac2a3768548dda4fba7dbbb420e646d109c74cbd3ee47302a",
+    "result": "Author21stdlib-only checks PASS on final helper; independently inspected receipt and AST; no MLX execution by reviewer"
+  },
+  "blocking_findings": [],
+  "review_scope": [
+    "Pinned runtime API mapping and full837-line helper through preserved working/final snapshots and exact diffs",
+    "Actual profile-r2 metadata/schema/source pins; no model data reads/hashes",
+    "Independent final AST parse and unchanged exact_key/SidecarAdapter/scoped_prefill/require AST relative to previously checked candidate"
+  ],
+  "invariants_covered": [
+    "Exact prefix C, full original prompt N budgets, observed nonfinal prefix boundary; canonical singleton-unpadded attention plus both GDN conv/SSM states",
+    "Detached cloned backbone and exact MTP head offset C-1/pending hidden; materialized copied arrays; full typed byte fingerprints saved only in functional probes",
+    "prepare_prefix_context/insert/bindUID, later head_history_primed confirmation; no silent unprimed hit",
+    "First boundary publication only, no warm republish, atomic successful-EOS commit, final cancellation check",
+    "Full key binds pinned model/runtime/worker/template/effective glossary/declared terms/token IDs/EOS/policy/env/Engine epoch",
+    "No per-request UID/request/host-slot residue; scoped prompt method and original owner-attribute presence restored",
+    "Explicit release drops Runner model-host references; main fault-test entry reference cleared before unload/reload",
+    "Model path is checked against actually rehashed admitted artifacts; series admission binds smoke helper/identity/profile/Engine policy/tokenized inputs",
+    "Negative stale head/backbone/key/offset, same-prefix different source, language/glossary changes, five-key LRU, cold/warm boundary/postdecode cancel and same-input recovery are scheduled gates",
+    "Actual A Engine function remains original; B cold capture and C restored service use outer operation wall including return-frame cleanup, with inner timing preserved",
+    "Overall/per-case drift and thermal gates; full raw answers/token IDs and cancelled observed partials retained; failed attempt directory preserved"
+  ],
+  "source_defects_resolved": [
+    "Zero-argument mx.stream rejected by pinned API removed",
+    "Silent seam fallback guarded by actual head_history_primed",
+    "extract metadata canonicalization made explicit; active padding/unknown/speculative state rejected",
+    "Late same-C publication cannot replace captured snapshot",
+    "Model-directory and smoke-identity provenance gaps closed",
+    "Empty research owner and strong host/snapshot references cannot pollute later control/unload",
+    "Final evidence contains actual typed fingerprints instead of only a boolean; per-case thermal conjunction added"
+  ],
+  "not_established": [
+    "MLX deepcopy allocation behavior, exact numerical state/output preservation, MTP activation and cleanup must pass root-run smoke",
+    "No measured cache speed gain, cold amortization, process memory peak, app acceptance or device result exists from this source review",
+    "Store256MiB bounds retained recorded arrays, not total process memory or transient clones; metrics are request-boundary snapshots",
+    "A uses original Engine API inside an explicit research lifecycle reset; final app confirmation remains independent",
+    "Larger known/fresh confirmation and app lifecycle/device gates remain required for a promising screen; no auto-promotion"
+  ],
+  "next": "Root runs exact frozen smoke CLI from e08-cache-prep/README; series only after final-source smoke PASS. No further optional source changes required."
+}

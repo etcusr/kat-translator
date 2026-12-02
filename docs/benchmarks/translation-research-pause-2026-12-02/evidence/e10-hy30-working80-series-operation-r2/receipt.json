@@ -1,0 +1,32 @@
+{
+  "schema": "kat.functional.outer-guard.v1",
+  "host_id": "m1-max",
+  "argv": [
+    "/usr/bin/env",
+    "PYTHONHOME=<REPO>/Dependencies/build/macos15/StandalonePython/python",
+    "PYTHONNOUSERSITE=1",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "HF_HUB_OFFLINE=1",
+    "TRANSFORMERS_OFFLINE=1",
+    "HF_HUB_DISABLE_TELEMETRY=1",
+    "TOKENIZERS_PARALLELISM=false",
+    "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+    "-S",
+    "-B",
+    "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+    "--config",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/schedule.json",
+    "--output-dir",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/receipts"
+  ],
+  "cwd": "<REPO>",
+  "started": "2026-12-02T03:31:46.738183-08:00",
+  "timeout_seconds": 3600.0,
+  "scope": "Whole functional experiment including native model load; only owned process group is terminated on timeout; no speed claim from supervisor wall time.",
+  "helper_sha256": "def975994317798279ce73c5b4b9b1dda0fd231cbd582ee85cc87d5a322d22c9",
+  "status": "completed",
+  "pid": 43211,
+  "exit_code": 0,
+  "finished": "2026-12-02T03:42:20.224588-08:00",
+  "elapsed_seconds": 633.4834060000001
+}

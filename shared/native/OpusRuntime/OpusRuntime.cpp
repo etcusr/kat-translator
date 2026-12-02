@@ -164,6 +164,86 @@ int ot_opus_run_direction(void *raw, const char *text, const char *name, const c
     catch (const std::exception& error) { last_error = error.what(); return -1; }
     catch (...) { last_error = "Unknown OPUS translation error"; return -1; }
 }
+// Ready Text/OCR segments only. Scalar callers retain their original execution path.
+int ot_opus_run_batch_direction(void *raw, const char *const *texts, int count,
+                               const char *name, const char *marker, void *flag,
+                               char *const *outputs, const int *capacities, int *codes) {
+    if (count < 1 || !outputs || !capacities || !codes) return -1;
+    const auto clear = [&](int code) {
+        for (int i = 0; i < count; ++i) {
+            codes[i] = code;
+            if (outputs[i] && capacities[i] > 0) outputs[i][0] = '\0';
+        }
+    };
+    clear(-1);
+    if (count > 2) return -1;
+    try {
+        last_error.clear();
+        if (!raw || !texts || !name || !marker) return -1;
+        for (int i = 0; i < count; ++i)
+            if (!texts[i] || !outputs[i] || capacities[i] < 1) return -1;
+        ScopedFlag cancellation(static_cast<std::atomic_bool *>(flag));
+        kat_opus_check_cancel();
+        auto& context = *static_cast<Context *>(raw);
+        auto& selected = named(context, name);
+        std::vector<std::vector<std::string>> inputs;
+        std::vector<int> positions;
+        size_t total = 0;
+        for (int i = 0; i < count; ++i) {
+            auto input = encode(selected, texts[i], marker);
+            total += input.size();
+            if (input.size() > 480) { codes[i] = 1; continue; }
+            inputs.push_back(std::move(input));
+            positions.push_back(i);
+        }
+        // Validate the entire group before loading weights or generating any result.
+        if (total > 960) { clear(-1); return -1; }
+        if (inputs.empty()) { kat_opus_check_cancel(); return 0; }
+        const int prepared = ot_opus_prepare_direction(raw, name, flag);
+        if (prepared != 0) { clear(prepared); return prepared; }
+        kat_opus_check_cancel();
+        ctranslate2::TranslationOptions options;
+        options.beam_size = 5;
+        options.max_input_length = 0;
+        options.max_decoding_length = 512;
+        options.return_end_token = true;
+        const auto results = context.replica->translate(inputs, {}, options);
+        kat_opus_check_cancel();
+        if (results.size() != inputs.size()) {
+            last_error = "Unexpected OPUS batch result count";
+            clear(-1);
+            return -1;
+        }
+        // Stage decoded strings first: cancellation or an exception publishes no partial batch.
+        std::vector<std::string> translated(static_cast<size_t>(count));
+        for (size_t j = 0; j < results.size(); ++j) {
+            kat_opus_check_cancel();
+            const int i = positions[j];
+            if (results[j].hypotheses.empty()) continue;
+            auto tokens = results[j].hypotheses[0];
+            if (tokens.empty() || tokens.size() > 512 || tokens.back() != "</s>") {
+                codes[i] = 1;
+                continue;
+            }
+            tokens.pop_back();
+            const auto status = selected.target.Decode(tokens, &translated[i]);
+            if (!status.ok() || translated[i].empty()) { translated[i].clear(); continue; }
+            if (translated[i].size() + 1 > static_cast<size_t>(capacities[i])) {
+                translated[i].clear();
+                codes[i] = 1;
+                continue;
+            }
+            codes[i] = 0;
+        }
+        kat_opus_check_cancel();
+        for (int i = 0; i < count; ++i)
+            if (codes[i] == 0) std::memcpy(outputs[i], translated[i].c_str(), translated[i].size() + 1);
+        kat_opus_check_cancel();
+        return 0;
+    } catch (const Cancelled&) { clear(2); return 2; }
+    catch (const std::exception& error) { last_error = error.what(); clear(-1); return -1; }
+    catch (...) { last_error = "Unknown OPUS batch translation error"; clear(-1); return -1; }
+}
 int ot_opus_count(void *raw, const char *text, const char *source, const char *target) {
     try {
         if (!source || !target) return -1;

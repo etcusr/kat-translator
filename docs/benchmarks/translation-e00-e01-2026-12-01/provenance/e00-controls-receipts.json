@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "config_sha256": "284f4657e6c5e9da2828c22179d08d66f90fa23075d27d9d1d410b302dee9fe2",
+  "runner_sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938",
+  "started": 1796163181.552323,
+  "status": "completed",
+  "runs": [
+    {
+      "id": "e00-control-index2b-seed2101",
+      "variant": "index2b-gguf",
+      "started": 1796163181.552494,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-experiments-2026-12-01/e00-control-index2b-seed2101.jsonl",
+      "pid": 38786,
+      "exit_code": 0,
+      "measured_results": 30,
+      "skipped_results": 0,
+      "jsonl_sha256": "f5b10af6311462d151788842c6b73173ffde654ef6e4456d95c2660bbc60cd3b",
+      "finished": 1796163198.833515,
+      "elapsed_seconds": 17.281020879745483
+    },
+    {
+      "id": "e00-control-mps-seed2101",
+      "variant": "opus-big-mps",
+      "started": 1796163198.833975,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-experiments-2026-12-01/e00-control-mps-seed2101.jsonl",
+      "pid": 38809,
+      "exit_code": 0,
+      "measured_results": 30,
+      "skipped_results": 0,
+      "jsonl_sha256": "8bf7d24134d6935387bbd1c61f2e739308248c9e82d054acb84d9a6709564711",
+      "finished": 1796163216.682501,
+      "elapsed_seconds": 17.848526000976562
+    },
+    {
+      "id": "e00-control-mps-seed2102",
+      "variant": "opus-big-mps",
+      "started": 1796163216.682956,
+      "status": "completed",
+      "result": "<REPO>/.build/translation-experiments-2026-12-01/e00-control-mps-seed2102.jsonl",
+      "pid": 38839,
+      "exit_code": 0,
+      "measured_results": 30,
+      "skipped_results": 0,
+      "jsonl_sha256": "68a3c0c3745a6953c3076c144cb4a92c83de3aab24ebe5d467f8f8a343782b60",
+      "finished": 1796163233.99422,
+      "elapsed_seconds": 17.311264038085938
+    }
+  ],
+  "finished": 1796163233.994619
+}

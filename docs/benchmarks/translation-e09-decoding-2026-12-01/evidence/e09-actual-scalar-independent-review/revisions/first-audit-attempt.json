@@ -1,0 +1,7 @@
+{
+  "status": "auditor_only_implementation_error",
+  "source_sha256": "a5250f3313302405279e1e77d5178e8b4d88bf9fb1ffe07f5aef8fa7c46ca1f5",
+  "error": "TypeError duplicate dict keyword baseline while assembling pair summary; raw checks had completed; completed experiment files untouched",
+  "fix": "Rename pair identity fields baseline_run/candidate_run; distribution baseline/candidate fields retained",
+  "runtime_model_execution": false
+}

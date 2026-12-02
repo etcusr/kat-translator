@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "FUNCTIONAL_SMOKE_SUPPORTED",
+  "scope": "Independent read-only raw audit and model-assisted semantic review; no runtime/model executions",
+  "computed_audit": {
+    "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-audit-computed.json",
+    "bytes": 5024,
+    "sha256": "0dc995c35f3ea18d0c685ca2df00b3e4ded557e768ad6f604fa0f11a55130ce2"
+  },
+  "semantic_review": {
+    "path": ".build/translation-continuation-2026-12-01/e08-independent-review/smoke-semantic-review.json",
+    "bytes": 11602,
+    "sha256": "6f7e9f0f1c369a492fe3b9fe03850d9f78906dcf3a49335ed897af3867138922"
+  },
+  "audit_reproducer": {
+    "path": ".build/translation-continuation-2026-12-01/e08-independent-review/audit-smoke-stdlib.py",
+    "bytes": 17624,
+    "sha256": "85baad17d40a9b8c6ecf51eb95deb60e790437ace0929cc28dce5b2f8faa7f18"
+  },
+  "counts": {
+    "requests": 75,
+    "complete": 67,
+    "expected_cancelled": 6,
+    "expected_limits": 2,
+    "exact_text_comparisons": 67,
+    "exact_full_raw_output_and_emitted_id_comparisons": 59,
+    "shipping_text_only_anchors": 8,
+    "prototype_success_with_primed_head": 51,
+    "prototype_requests_with_full_state_and_cleanup_evidence": 57,
+    "actual_restore_hits_including_cancelled": 29,
+    "fingerprint_records_checked": 230,
+    "typed_array_fingerprint_occurrences": 11524,
+    "fingerprint_equal_pairs": {
+      "cold_snapshot_before/cold_snapshot_after": 28,
+      "backbone_stored/backbone_restored": 29,
+      "head_stored/head_restored": 29,
+      "warm_entry_before/warm_entry_after": 29
+    },
+    "case_specifications": 8,
+    "profile_cases": 4,
+    "new_state_scenarios": 4,
+    "unique_source_texts": 7,
+    "new_unique_source_texts": 3
+  },
+  "cache": {
+    "maximum_entries": 4,
+    "maximum_recorded_held_array_bytes": 214859776,
+    "byte_bound": 268435456,
+    "fifth_key_new_evictions": 1,
+    "fifth_key_victim_case": "prefix-new-ru-en-detail",
+    "normal_snapshot_bytes": 53256192,
+    "recorded_frontier_prefix_lengths": [
+      21,
+      48,
+      50
+    ],
+    "layers": {
+      "attention": 8,
+      "GDN_conv_SSM_pairs": 24
+    },
+    "pending_shape": [
+      1,
+      1,
+      4096
+    ]
+  },
+  "blocking_findings": [],
+  "nonblocking_evidence_note": {
+    "summary_vs_completed_difference": [
+      "cache_events"
+    ],
+    "explanation": "summary.json is written before final close. completed.summary references the same mutable cache_events list and includes the subsequent final-clear event. Other summary fields match. Keep both raw snapshots; this does not change request/state/parity results."
+  },
+  "limitations": [
+    "GPU array bytes were hashed by the running harness; this independent offline audit recomputes structure hashes and compares every persisted typed fingerprint, not original GPU buffers.",
+    "Functional diagnostic fingerprints materially affect latency; no speed estimate is derived from these75requests.",
+    "Injected cancellation at observed scheduler boundaries; no interruption inside a Metal kernel or application/UI callback acceptance.",
+    "Four-token output guard and1981-token input rejection do not test physical context exhaustion.",
+    "No app/device/memory-pressure/p95/production adoption claim. Larger known/fresh confirmation remains independent."
+  ],
+  "semantic_decision": "No substantive semantic error found in four profile cases or four state scenarios under their declared glossary; stylistic/ambiguity notes kept separate. Three genuinely new source texts, not four."
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "counts": {
+    "rounds": 943,
+    "accepted_tokens": 1510,
+    "rejected_tokens": 370,
+    "full_accept_rounds": 601,
+    "partial_accept_rounds": 310,
+    "zero_accept_rounds": 30
+  },
+  "invalid_rounds": [],
+  "replay_required": false,
+  "replay_allocation_lines": [],
+  "allocation_lines": [
+    "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+    "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB",
+    "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+    "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB",
+    "llama_memory_recurrent:       MTL0 RS buffer size =   150.75 MiB",
+    "llama_memory_recurrent: size =  150.75 MiB (     1 cells,  32 layers,  1 seqs  2 rs_seq), R (f32):    6.75 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB"
+  ],
+  "log": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/smoke-baseline-mtp-trace.stderr.log",
+    "bytes": 79822,
+    "sha256": "f0596a819f898431e355f582021618809d260989c359c7e538f3aa71f59b2cf1"
+  },
+  "scope": "Natural accepted/rejected draft coverage during a completed lifecycle suite; no forced token decisions"
+}

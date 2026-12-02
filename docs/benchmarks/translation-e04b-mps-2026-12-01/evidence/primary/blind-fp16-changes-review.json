@@ -1,0 +1,60 @@
+{
+  "scope": "Masked model-assisted review of every changed known ordinary answer in CT2 4.9.1 FP16 CPU/MPS series; no runtime labels or timings were included in the packet. Not a human-panel review.",
+  "cases": [
+    {
+      "id": "prior-ru-paragraph",
+      "preferred": "B",
+      "differences": [
+        {
+          "answer": "A",
+          "severity": "minor",
+          "confidence": "high",
+          "type": "terminology",
+          "finding": "Airport стойка is a check-in/service counter; rack describes shelving. Number and surrounding travel instructions remain, so this review conservatively treats the local terminology error as minor."
+        }
+      ],
+      "shared_limitations": [
+        "Awkward phrasing for missing a connection and changing tickets in both answers."
+      ]
+    },
+    {
+      "id": "technical-cooling",
+      "preferred": "B",
+      "differences": [
+        {
+          "answer": "A",
+          "severity": "minor",
+          "confidence": "medium",
+          "type": "unsupported_incomplete_fragment",
+          "finding": "The appended 'After changing the pressure.' is an incomplete and misleading fragment; the source describes replacing a filter and an observed pressure decrease."
+        }
+      ],
+      "shared_limitations": [
+        "Major omission: the second technical paragraph, including valve handling, safety restriction and leak finding, is absent.",
+        "Major mistranslation: the pump supplied water, while both answers say it closed the flow."
+      ]
+    },
+    {
+      "id": "technical-standby",
+      "preferred": "A",
+      "differences": [
+        {
+          "answer": "B",
+          "severity": "major",
+          "confidence": "high",
+          "type": "condition_reversal",
+          "finding": "'does not respond ... until the main server is functional' reverses the standby condition. The source says the standby server does not handle requests while the main server is functioning; A retains 'while'."
+        }
+      ],
+      "shared_limitations": [
+        "Both omit client retries, duplicate purchase prevention, persistent request key and the non-encryption distinction.",
+        "Both add 'Therefore' and awkward causal phrasing not in the source."
+      ]
+    }
+  ],
+  "limitations": [
+    "Known cases only; repeated runs do not add independent quality samples.",
+    "The native harness accepts whole multi-sentence cases; the application OPUS planner splits sentences. These shared long-input omissions are not direct proof of equivalent application failures.",
+    "All changed outputs are retained, including shared defects and disputed minor-severity classifications."
+  ]
+}

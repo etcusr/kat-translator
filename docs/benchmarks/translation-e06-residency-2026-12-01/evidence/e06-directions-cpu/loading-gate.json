@@ -1,0 +1,14 @@
+{
+  "result": {
+    "config": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-schedule.json",
+    "receipts": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-receipts/state.json",
+    "summary": "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-summary.json",
+    "result_paths": [
+      "<REPO>/.build/translation-continuation-2026-12-01/e06-directions-cpu/e06-loading-pilot-01-baseline.jsonl"
+    ]
+  },
+  "actual_model_loads": 12,
+  "requests": 12,
+  "loading_prepare_fraction_percent": 37.19501816820867,
+  "eligible": true
+}

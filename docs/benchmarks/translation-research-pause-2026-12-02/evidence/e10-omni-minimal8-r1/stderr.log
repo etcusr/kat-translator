@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py", line 69, in <module>
+    main()
+  File "<REPO>/.build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py", line 21, in main
+    raise RuntimeError("Need an explicit helper argument separator")
+RuntimeError: Need an explicit helper argument separator

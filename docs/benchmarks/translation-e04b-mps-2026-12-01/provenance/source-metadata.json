@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-01T17:03:59.647843-08:00",
+  "files": [
+    {
+      "name": "commit",
+      "url": "https://api.github.com/repos/OpenNMT/CTranslate2/git/ref/tags/v4.9.1",
+      "bytes": 347,
+      "sha256": "014c6d3c662b720c8137a0fc14c5801d34de0c8d81b5d313cdf1fbbfaf651852",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/commit.txt"
+    },
+    {
+      "name": "cmake",
+      "url": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.1/CMakeLists.txt",
+      "bytes": 32592,
+      "sha256": "4c30539d19a26ddc20d7404b95577b550da8c5e73f8509278b95d93d7b958899",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/cmake.txt"
+    },
+    {
+      "name": "decoding",
+      "url": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.1/src/decoding.cc",
+      "bytes": 57449,
+      "sha256": "9d4c8195002d09509082c0ac68c3381131d76062cefbfbd7f45d2e49c8b4754d",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/decoding.txt"
+    },
+    {
+      "name": "submodules",
+      "url": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.1/.gitmodules",
+      "bytes": 756,
+      "sha256": "5c91d8a3f142c0354e96a7a5122c78a2a1b6f735045aa4da74c474f55b6cedac",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/submodules.txt"
+    },
+    {
+      "name": "model-h",
+      "url": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.1/include/ctranslate2/models/model.h",
+      "bytes": 9187,
+      "sha256": "30a75d89dad4c144c3552a83775ea677453a182d9351a4dcdacffdf7d6640bc3",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/model-h.txt"
+    },
+    {
+      "name": "seq-h",
+      "url": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.1/include/ctranslate2/models/sequence_to_sequence.h",
+      "bytes": 5895,
+      "sha256": "fb946f6d37dbad2be7faf4224e2d5f7d28a5eb76af940d9a5a10ce9a26cf95bb",
+      "path": ".build/translation-continuation-2026-12-01/ct2-prep/seq-h.txt"
+    }
+  ]
+}

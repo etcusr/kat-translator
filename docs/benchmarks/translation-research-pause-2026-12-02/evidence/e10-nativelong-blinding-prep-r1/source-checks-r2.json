@@ -1,0 +1,26 @@
+{
+  "schema": "kat.nativelong.masking-source-checks.v1",
+  "host_id": "m1-max",
+  "status": "SYNTHETIC_ONLY_PASS",
+  "argv": [
+    "/usr/bin/python3",
+    "-S",
+    "-B",
+    "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-blinding-prep-r1/blind_documents.py",
+    "--self-check"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\": \"SYNTHETIC_ONLY_PASS\", \"checks\": 12, \"actual_candidate_outputs_read\": false, \"helper_sha256\": \"6381a3c1831f63dd0259393bd2fa2f9453758395f28badd9f920810e4934c40c\"}\n",
+  "result": {
+    "status": "SYNTHETIC_ONLY_PASS",
+    "checks": 12,
+    "actual_candidate_outputs_read": false,
+    "helper_sha256": "6381a3c1831f63dd0259393bd2fa2f9453758395f28badd9f920810e4934c40c"
+  },
+  "actual_candidate_outputs_read": false,
+  "model_runtime_imported": false,
+  "change_from_r1": "Add required final candidate raw SHA provided by root after outer completion, before preparer read outputs. No extraction logic change. Prior source and twelve-check receipt retained.",
+  "prior_source": "source-before-completed-raw-pin.py",
+  "prior_source_sha256": "1e480f2204c55a64c3da72b938a5b5c23b92a1c1b0adff9a9b717a80a8ea3db8",
+  "prior_checks": "source-checks-r1.json"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "host_id": "m1-max",
+  "scope": "Read-only source/help/man/OID availability; no notifications, simulation, allocation, sysctl writes, signing or TCC changes",
+  "observed_local_date": "2026-12-01 America/Los_Angeles",
+  "installed_kernel": {
+    "release": "27.2.0",
+    "build": "26B131",
+    "version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-h"
+      ],
+      "exit": 0,
+      "result": "-S simulates the system pressure without real pressure; no PID option; -p means percent-free"
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.osrelease",
+        "kern.osversion",
+        "kern.version"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-N",
+        "kern.memorystatus_vm_pressure_send"
+      ],
+      "exit": 1,
+      "stderr": "sysctl: unknown oid 'kern.memorystatus_vm_pressure_send'"
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-N",
+        "kern.memorypressure_manual_trigger"
+      ],
+      "exit": 0,
+      "stdout": "kern.memorypressure_manual_trigger"
+    }
+  ],
+  "sources": [
+    {
+      "project": "apple-oss-distributions/system_cmds",
+      "commit": "408bba7453608006b89772db185defbac8fe2fd0",
+      "path": "memory_pressure/memory_pressure.c",
+      "local_file": "apple-memory_pressure.c",
+      "sha256": "bbcc34308ca1667669b494c39b62f94e5547916d131b07f8c05b5c87d6389eac",
+      "url": "https://github.com/apple-oss-distributions/system_cmds/blob/408bba7453608006b89772db185defbac8fe2fd0/memory_pressure/memory_pressure.c"
+    },
+    {
+      "project": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_memorystatus_notify.c",
+      "local_file": "apple-kern_memorystatus_notify.c",
+      "sha256": "03ace4b49a83108b087d35b70d921d3862aa6ed48b881e198addbe7c118ceec4",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_memorystatus_notify.c"
+    }
+  ],
+  "decision": {
+    "stock_cli_target_pid": false,
+    "targeted_kernel_oid_available": false,
+    "systemwide_simulation_oid_available": true,
+    "pressure_test_performed": false,
+    "real_pressure_performed": false
+  },
+  "source_limit": "Pinned Apple open-source revisions explain semantics, but are not claimed to be the exact source of installed xnu-13432.41.4.",
+  "installed_man": {
+    "path": "/usr/share/man/man1/memory_pressure.1",
+    "local_file": "installed-memory_pressure.1",
+    "sha256": "5f326d6674ae22d87583e00f93ae07ab71e41c7c73c257d654f12f86dd41c654"
+  },
+  "installed_binary": {
+    "path": "/usr/bin/memory_pressure",
+    "sha256": "24695a9e4d4c9328eac369b7c709558dcefabeb5aa31b3214e474d8add24725d"
+  }
+}

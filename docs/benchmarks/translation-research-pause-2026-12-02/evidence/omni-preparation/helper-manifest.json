@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/omni_AppBaseline.swift",
+      "bytes": 9613,
+      "sha256": "03d6163db7ccf48bd990658462bf8a5309dfa6c59332dfea81703ea565a3e182"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+      "bytes": 13440,
+      "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_download.py",
+      "bytes": 3960,
+      "sha256": "9f9770bd8558f8216aec78610a2fd42e4bd7524939c9afd8a1f8c183a144acfb"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_environment.py",
+      "bytes": 4681,
+      "sha256": "fc550f5aebee5e8a4cc7e73dfe41cd25c884613169b057d90e0fc0435fa4ed63"
+    },
+    {
+      "path": "scripts/research/mac-index-runtime/omni_fixtures.py",
+      "bytes": 4554,
+      "sha256": "90120084b9d21db6a84001a9aa0748bfcef08ce2e37f7fa4f74e1c5e21be6aa4"
+    }
+  ],
+  "swift_status": "source prepared; NOT compiled",
+  "python_validation": "Final AST4; CLI help/dry/gate checks16; no ML imports"
+}

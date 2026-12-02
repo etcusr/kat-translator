@@ -1,0 +1,29 @@
+{
+  "status": "admitted_for_Mac_production_cache_implementation_and_fresh_confirmation",
+  "created": 1796186057.483459,
+  "baseline_commit": "68d1444b1bdad82b268d79bc53d5637223d59910",
+  "loading_prepare_share_percent": 37.19501816820867,
+  "pair_deltas_percent": [
+    -38.614959949475846,
+    -37.09655107877645,
+    -37.78618133177032
+  ],
+  "drift_percent": -1.074536681998206,
+  "exact_outputs": true,
+  "memory": {
+    "baseline": {
+      "process_peak_footprint_bytes": 478462912,
+      "process_peak_resident_bytes": 494043136,
+      "metal_allocated_peak_bytes": 65536
+    },
+    "candidate": {
+      "process_peak_footprint_bytes": 666649680,
+      "process_peak_resident_bytes": 682131456,
+      "metal_allocated_peak_bytes": 65536
+    }
+  },
+  "memory_limits": "Sampled standalone process, not app. Additional resident weights are an explicit cost, not a memory saving. Whole-app memory is required in fresh hosted confirmation. Capacity2 only on Mac, pressure reduces to1; iOS/legacyBig stay1. No Auto/model/weight changes.",
+  "functional_pool_checks": 27,
+  "functional_pool_scope": "Actual existing native research ABI; source-isolated functional verification only.",
+  "product_gate": "Short actual Swift lifecycle/identity/pressure-latch/cancel tests, independent3pairs+control and >=100 measured requests per variant; exact output equality, drift<=5 and >=10% gain in all3pairs. Require eviction before create, no transient3, explicit unload, reuse, and no loss of real prepare cost. OS delivery and physical phone remain separately identified in E11."
+}

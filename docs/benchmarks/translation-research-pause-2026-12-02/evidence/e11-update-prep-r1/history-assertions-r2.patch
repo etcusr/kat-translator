@@ -1,0 +1,75 @@
+--- r1/e11_update_preservation.swift
++++ r2/e11_update_preservation.swift
+@@ -256,6 +256,13 @@
+                              "History IDs/dates/text/kind/audio attachments were not preserved")
+ }
+ 
++private func e11UpdateRequireTranslation(_ entry: HistoryEntry, source: String, translation: String) throws {
++    try mlxAcceptanceRequire(entry.kind == .translation && entry.source == .english && entry.target == .spanish &&
++                             entry.text?.original == source && entry.text?.translation == translation &&
++                             !entry.hasAudio && !entry.hasImage,
++                             "New stored Text entry does not match the actual EN-to-ES request and output")
++}
++
+ extension MacMLXIntegrationTests {
+     @MainActor func testE11OwnedUpdateSeed() async throws {
+         let context = try e11UpdateContext("seed")
+@@ -282,18 +289,27 @@
+             await app.history.confirmPolicy()
+             let packages = try await e11UpdatePackages(app, context)
+             let source = "Please keep the two blue boxes beside door seven."
+-            report[source] = try await e11UpdateTranslate(app, text: source)
++            let translated = try await e11UpdateTranslate(app, text: source)
++            report[source] = translated
+             await app.history.applyRecordingSettings()
+             let audioURL = try context.url(context.input.audio)
+-            let audioID = try await app.history.store.saveOriginalRecording(audioURL, text: context.input.audioText, language: .russian)
+-            try mlxAcceptanceRequire(audioID != nil, "Own original-audio history was not saved")
++            let savedAudioID = try await app.history.store.saveOriginalRecording(audioURL, text: context.input.audioText, language: .russian)
++            let audioID = try XCTUnwrap(savedAudioID, "Own original-audio history was not saved")
+             await app.shutdown()
+             _ = defaults.synchronize()
+             let snapshot = try await e11UpdateSnapshot(context, app: app, packages: packages, translations: report)
+-            try mlxAcceptanceRequire(snapshot.entries.count == 2 && snapshot.attachments.count == 1 &&
+-                                     snapshot.entries.contains { $0.kind == .translation && $0.text?.original == source } &&
+-                                     snapshot.entries.contains { $0.kind == .originalRecording && $0.hasAudio },
+-                                     "Baseline must contain actual translation and own original-audio entries")
++            try mlxAcceptanceRequire(snapshot.entries.count == 2 && snapshot.attachments.count == 1,
++                                     "Baseline must contain exactly the translation and own original audio")
++            let recording = try XCTUnwrap(snapshot.entries.first { $0.id == audioID })
++            try mlxAcceptanceRequire(recording.kind == .originalRecording && recording.hasAudio && !recording.hasImage &&
++                                     recording.source == .russian && recording.target == .russian &&
++                                     recording.text?.original == context.input.audioText && recording.text?.translation == "",
++                                     "Original recording ID, label or language differs from the submitted owned audio")
++            let attachment = "test-data/History/" + audioID.uuidString + ".m4a"
++            try mlxAcceptanceRequire(snapshot.attachments[attachment] == context.input.audioPin,
++                                     "Stored original recording bytes differ from the owned input")
++            let textEntry = try XCTUnwrap(snapshot.entries.first { $0.id != audioID })
++            try e11UpdateRequireTranslation(textEntry, source: source, translation: translated)
+             try e11UpdateWrite(snapshot, context.control.appendingPathComponent("baseline.snapshot.json"))
+             try e11UpdateWrite(snapshot, context.output.appendingPathComponent("report.json"))
+         } catch {
+@@ -331,6 +347,11 @@
+                                      old.entries.allSatisfy { after.entries.contains($0) } &&
+                                      after.files == old.files && after.attachments == old.attachments,
+                                      "A fresh request damaged prior history or installed models")
++            let oldIDs = Set(old.entries.map(\.id))
++            let added = after.entries.filter { !oldIDs.contains($0.id) }
++            try mlxAcceptanceRequire(added.count == 1, "Exactly one new history ID must be created")
++            let addedEntry = try XCTUnwrap(added.first)
++            try e11UpdateRequireTranslation(addedEntry, source: source, translation: translated)
+             try e11UpdateWrite(after, context.control.appendingPathComponent("candidate.snapshot.json"))
+             try e11UpdateWrite(after, context.output.appendingPathComponent("report.json"))
+         } catch {
+@@ -361,6 +382,11 @@
+                                      previous.entries.allSatisfy { final.entries.contains($0) } &&
+                                      final.files == previous.files && final.attachments == previous.attachments,
+                                      "Retained Bn binary did not preserve candidate-created data")
++            let previousIDs = Set(previous.entries.map(\.id))
++            let added = final.entries.filter { !previousIDs.contains($0.id) }
++            try mlxAcceptanceRequire(added.count == 1, "Rollback request must create one new history ID")
++            let addedEntry = try XCTUnwrap(added.first)
++            try e11UpdateRequireTranslation(addedEntry, source: source, translation: translated)
+             try e11UpdateWrite(final, context.output.appendingPathComponent("report.json"))
+         } catch {
+             await app.shutdown()

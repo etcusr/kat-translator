@@ -1,0 +1,50 @@
+{
+  "status": "FUNCTIONAL_SCALAR_BRIDGE_SUPPORTED",
+  "prepared": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-inputs-r2/prepared.json",
+    "bytes": 16312,
+    "sha256": "4361a928bfd312349d883936bbfb7bb647d00616aec54a2cefa914b03e7dd07f"
+  },
+  "variants": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/baseline/summary.json",
+      "bytes": 1282,
+      "sha256": "ef430866d4c03e66d18e62aac5a2b86266a2623898456308c868843e33bf3403"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/candidate/summary.json",
+      "bytes": 1283,
+      "sha256": "c927df527a86092c094c70675dd98bf8cacf214755bf1149ae108b102d517032"
+    }
+  ],
+  "after_verification": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/after/verified.json",
+    "bytes": 8042,
+    "sha256": "2ddc034cc780d98cd7bce1fe3744f805591146ca0cb59d4376b83829acba552a"
+  },
+  "operations": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/operations.json",
+    "bytes": 4875,
+    "sha256": "98ebf9fcdd50f3fb2ca363ec53342b5969ce8ac7c107ad4a67207d24a1c105c7"
+  },
+  "total_scalar_run_requests": 220,
+  "additional_count_calls": 220,
+  "confirmation_profile_matches": 200,
+  "scalar_route_specifications": 12,
+  "unchanged_non_ruen_routes": [
+    "bridge-en-uk",
+    "bridge-en-be",
+    "bridge-uk-en",
+    "bridge-be-en"
+  ],
+  "ready_batch_AST_unchanged": true,
+  "ready_batch_executed": false,
+  "performance_claim": false,
+  "production_adoption": false,
+  "limitations": [
+    "Exact current research-to-actual Engine.run link for fixed confirmation100, not an app timing comparison.",
+    "Candidate beam3 applies only to scalar EN/RU; UK/BE remain beam5 and are checked with four unchanged-route smoke requests.",
+    "Ready batch8 remains beam5; no compound beam3+batch8 result or multiplication of gains.",
+    "Direct observed cancellation is functional; worker wire, actual application, Voice/Quick, process/app memory and release/device gates remain separate."
+  ]
+}

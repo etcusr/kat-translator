@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "generated_unix": 1796169667.5304892,
+  "data_status": "completed",
+  "numerical_speed_comparison_status": "inconclusive",
+  "source": {
+    "summary": ".build/translation-experiments-2026-12-01/e02-greedy-summary.json",
+    "summary_sha256": "6be4cbe6a86bf17861dfa195b24340f6878b5a3e81d128e3e4ecd06a969f2566",
+    "corpus_sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03",
+    "time_key": "total_seconds",
+    "timing": "count + native run, with two fixed warmups excluded"
+  },
+  "design": {
+    "matched_pairs": 3,
+    "ordinary_sources": 29,
+    "pooled_requests_per_variant": 87,
+    "drift_included_in_primary": false,
+    "quantile_method": "Nearest rank: sorted[ceil(p*n)-1], p50 rank 44 and p95 rank 83 of 87.",
+    "uncertainty": "Descriptive repeated-source/block statistics; no confidence interval or independent-sample claim."
+  },
+  "pairs": [
+    {
+      "baseline": "e02-01-pair1-index2b",
+      "candidate": "e02-02-pair1-hy",
+      "seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2201
+        ]
+      },
+      "ordinary_requests": 29,
+      "baseline_sum_seconds": 14.59149749809876,
+      "candidate_sum_seconds": 17.225838579121046,
+      "observed_delta_percent": 18.053946014557674,
+      "exact_output_cases": 2,
+      "different_output_cases": 27
+    },
+    {
+      "baseline": "e02-04-pair2-index2b",
+      "candidate": "e02-03-pair2-hy",
+      "seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2202
+        ]
+      },
+      "ordinary_requests": 29,
+      "baseline_sum_seconds": 15.695089962217025,
+      "candidate_sum_seconds": 17.454081330099143,
+      "observed_delta_percent": 11.207271650666284,
+      "exact_output_cases": 2,
+      "different_output_cases": 27
+    },
+    {
+      "baseline": "e02-05-pair3-index2b",
+      "candidate": "e02-06-pair3-hy",
+      "seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2203
+        ]
+      },
+      "ordinary_requests": 29,
+      "baseline_sum_seconds": 15.617201628047042,
+      "candidate_sum_seconds": 17.79947683494538,
+      "observed_delta_percent": 13.973535457076869,
+      "exact_output_cases": 2,
+      "different_output_cases": 27
+    }
+  ],
+  "ordinary_aggregate": {
+    "index2b_block_sums_seconds": {
+      "values": [
+        14.59149749809876,
+        15.695089962217025,
+        15.617201628047042
+      ],
+      "mean": 15.301263029454276,
+      "min": 14.59149749809876,
+      "max": 15.695089962217025
+    },
+    "hy_block_sums_seconds": {
+      "values": [
+        17.225838579121046,
+        17.454081330099143,
+        17.79947683494538
+      ],
+      "mean": 17.49313224805519,
+      "min": 17.225838579121046,
+      "max": 17.79947683494538
+    },
+    "observed_ratio_of_means_delta_percent": 14.32476008275696,
+    "mean_of_pair_delta_percent": 14.411584374100277,
+    "formula": "100*(candidate/baseline-1); positive means larger observed elapsed time. Both summaries are descriptive; drift gate prevents a confirmed speed claim."
+  },
+  "pooled_ordinary_total_seconds": {
+    "index2b": {
+      "n": 87,
+      "sum_seconds": 45.90378908836283,
+      "p50_seconds": 0.2568566669942811,
+      "p95_seconds": 1.921596333035268,
+      "p50_rank": 44,
+      "p95_rank": 83
+    },
+    "hy": {
+      "n": 87,
+      "sum_seconds": 52.47939674416557,
+      "p50_seconds": 0.30810491705778986,
+      "p95_seconds": 1.9644276670878753,
+      "p50_rank": 44,
+      "p95_rank": 83
+    }
+  },
+  "drift_gate": {
+    "first_run": "e02-01-pair1-index2b",
+    "last_run": "e02-07-drift-index2b",
+    "seed": 2201,
+    "first_ordinary_sum_seconds": 14.59149749809876,
+    "last_ordinary_sum_seconds": 15.458861834020354,
+    "observed_delta_percent": 5.944313364920961,
+    "plan_threshold_approximately_percent": 5.0,
+    "exceeded": true,
+    "status": "inconclusive",
+    "interpretation": "Same-seed ordinary drift exceeds the approximately 5% screening gate; observed paired differences are not a confirmed numerical speed comparison.",
+    "byte_equal_ordinary_outputs": 29,
+    "byte_equal_all_outputs": 30
+  },
+  "load": {
+    "scope": "Three matched fresh processes per variant, excluding drift. Model load API only, before two warmups; not a cold-filesystem-cache measurement.",
+    "index2b": {
+      "run_ids": [
+        "e02-01-pair1-index2b",
+        "e02-04-pair2-index2b",
+        "e02-05-pair3-index2b"
+      ],
+      "seconds": [
+        0.4565190840512514,
+        0.38105474994517863,
+        0.39032470900565386
+      ],
+      "min_seconds": 0.38105474994517863,
+      "max_seconds": 0.4565190840512514
+    },
+    "hy": {
+      "run_ids": [
+        "e02-02-pair1-hy",
+        "e02-03-pair2-hy",
+        "e02-06-pair3-hy"
+      ],
+      "seconds": [
+        0.21729795797728002,
+        0.22222829109523445,
+        0.21516087499912828
+      ],
+      "min_seconds": 0.21516087499912828,
+      "max_seconds": 0.22222829109523445
+    }
+  },
+  "memory": {
+    "scope": "Per-block peaks sampled over all 30 successful measured requests, including the separately analysed stress request; only three matched blocks, drift excluded.",
+    "caveats": "Process metrics, not whole-app RAM. Sampling may miss brief peaks. RSS high-water is process lifetime. Metal/RSS/footprint overlap and must not be added.",
+    "unit": "MiB=1048576 bytes",
+    "index2b": {
+      "sampled_process_footprint": {
+        "block_peaks_bytes": [
+          211699656,
+          212010976,
+          209766344
+        ],
+        "min_bytes": 209766344,
+        "max_bytes": 212010976,
+        "min_mib": 200.04877471923828,
+        "max_mib": 202.18942260742188
+      },
+      "sampled_resident_rss": {
+        "block_peaks_bytes": [
+          1524449280,
+          1524793344,
+          1522515968
+        ],
+        "min_bytes": 1522515968,
+        "max_bytes": 1524793344,
+        "min_mib": 1451.984375,
+        "max_mib": 1454.15625
+      },
+      "resident_lifetime_high_water": {
+        "block_peaks_bytes": [
+          1524482048,
+          1524826112,
+          1522548736
+        ],
+        "min_bytes": 1522548736,
+        "max_bytes": 1524826112,
+        "min_mib": 1452.015625,
+        "max_mib": 1454.1875
+      },
+      "sampled_metal_allocation": {
+        "block_peaks_bytes": [
+          1442349056,
+          1442349056,
+          1442349056
+        ],
+        "min_bytes": 1442349056,
+        "max_bytes": 1442349056,
+        "min_mib": 1375.53125,
+        "max_mib": 1375.53125
+      }
+    },
+    "hy": {
+      "sampled_process_footprint": {
+        "block_peaks_bytes": [
+          257148944,
+          257837048,
+          257820688
+        ],
+        "min_bytes": 257148944,
+        "max_bytes": 257837048,
+        "min_mib": 245.23634338378906,
+        "max_mib": 245.89257049560547
+      },
+      "sampled_resident_rss": {
+        "block_peaks_bytes": [
+          1649934336,
+          1650475008,
+          1650671616
+        ],
+        "min_bytes": 1649934336,
+        "max_bytes": 1650671616,
+        "min_mib": 1573.5,
+        "max_mib": 1574.203125
+      },
+      "resident_lifetime_high_water": {
+        "block_peaks_bytes": [
+          1649967104,
+          1650507776,
+          1650704384
+        ],
+        "min_bytes": 1649967104,
+        "max_bytes": 1650704384,
+        "min_mib": 1573.53125,
+        "max_mib": 1574.234375
+      },
+      "sampled_metal_allocation": {
+        "block_peaks_bytes": [
+          1545306112,
+          1545306112,
+          1545306112
+        ],
+        "min_bytes": 1545306112,
+        "max_bytes": 1545306112,
+        "min_mib": 1473.71875,
+        "max_mib": 1473.71875
+      }
+    }
+  },
+  "model_files": {
+    "scope": "GGUF file sizes, not RAM usage",
+    "index2b": {
+      "bytes": 1312164352,
+      "mib": 1251.37744140625,
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a"
+    },
+    "hy": {
+      "bytes": 1348432160,
+      "mib": 1285.9651184082031,
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
+    }
+  },
+  "stress": {
+    "in_primary": false,
+    "semantic_completeness_requires_separate_quality_review": true,
+    "index2b_seconds": [
+      2.6899739999789745,
+      3.1836705839959905,
+      3.3215292500099167
+    ],
+    "hy_seconds": [
+      4.40919966599904,
+      4.730991041986272,
+      4.552553541958332
+    ]
+  },
+  "sampled_profile": {
+    "implemented": false,
+    "measured": false,
+    "screening_profile": "deterministic native greedy"
+  },
+  "followup_scope": "No OPUS,100-request extension,phone runs or additional GPU work performed after this gate."
+}

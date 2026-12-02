@@ -1,0 +1,14 @@
+Kat Index: MLX MTP2; native kernels active
+Traceback (most recent call last):
+  File "<REPO>/scripts/research/mac-index-runtime/mlx_prefix_profile.py", line 608, in <module>
+    main()
+  File "<REPO>/scripts/research/mac-index-runtime/mlx_prefix_profile.py", line 573, in main
+    specs = [prepare_input(engine, case) for case in CASES]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/scripts/research/mac-index-runtime/mlx_prefix_profile.py", line 573, in <listcomp>
+    specs = [prepare_input(engine, case) for case in CASES]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/scripts/research/mac-index-runtime/mlx_prefix_profile.py", line 151, in prepare_input
+    effective = engine._prefix(p, case["text"])
+                ^^^^^^^^^^^^^^
+AttributeError: 'Engine' object has no attribute '_prefix'

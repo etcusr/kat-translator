@@ -1,0 +1,184 @@
+{
+  "artifacts": [
+    {
+      "path": "en-es/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "en-es/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+    },
+    {
+      "path": "en-es/model.bin",
+      "bytes": 467626539,
+      "sha256": "41a506698fff8d3ab572c8b9f4fc21db7c2fd76b8d7273aa1d8fc33ed560a1cb"
+    },
+    {
+      "path": "en-es/shared_vocabulary.json",
+      "bytes": 1003932,
+      "sha256": "4bb5db1d9067fd2d8fe0b1ed843bc338ebcc0d1840ac58acaad25e90495a98c7"
+    },
+    {
+      "path": "en-es/source.spm",
+      "bytes": 804235,
+      "sha256": "b1763341d3a71262ed5aacc3f8287d3c3c2f2ae82295e11d03aea80879c98009"
+    },
+    {
+      "path": "en-es/target.spm",
+      "bytes": 824118,
+      "sha256": "c70086dcac73d9c759cca0b5f195a073033906dcd29433d6c5fe74e66b2cc8da"
+    },
+    {
+      "path": "en-es/tokenizer_config.json",
+      "bytes": 337,
+      "sha256": "87237f0fcc8644b8acf407ddc3fd941748c4392c6083fa6f1d81da0ca66d2f23"
+    },
+    {
+      "path": "en-es/vocab.json",
+      "bytes": 1378022,
+      "sha256": "ee2728c5deb7c2dbe255df52b02b45285fda8a7c4dafc236e6d2af5dbeab5a36"
+    },
+    {
+      "path": "cat_oci_spa-en/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "cat_oci_spa-en/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+    },
+    {
+      "path": "cat_oci_spa-en/model.bin",
+      "bytes": 467015639,
+      "sha256": "b32eb7792b40ef7cab607bb19dae9bdfca0d82d988243d3238ae901269691c05"
+    },
+    {
+      "path": "cat_oci_spa-en/shared_vocabulary.json",
+      "bytes": 993705,
+      "sha256": "c6bfcb4a8aa172c7aecda8e0b77e008cab430f9bb68025a2950c3cc6abdb8388"
+    },
+    {
+      "path": "cat_oci_spa-en/source.spm",
+      "bytes": 820182,
+      "sha256": "0a23783d3c79054e9033fa55aaaeeeb6513cf712063ea87b4eeff5014ee49134"
+    },
+    {
+      "path": "cat_oci_spa-en/target.spm",
+      "bytes": 802657,
+      "sha256": "e8ba58a95c4029a5c5a16c43f6784ee30fe197a1766bf2dbacc9f9b255f9361e"
+    },
+    {
+      "path": "cat_oci_spa-en/tokenizer_config.json",
+      "bytes": 355,
+      "sha256": "43786f76f99a5e137030ed97021ed0e4d04f8c3e86d93f1d7ffb36d72311d01d"
+    },
+    {
+      "path": "cat_oci_spa-en/vocab.json",
+      "bytes": 1365709,
+      "sha256": "8ca07a99593025777e3d72bac2fbc8fecc225c47c9c085c1b87cc7da7246ccd1"
+    },
+    {
+      "path": "zle-de/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "zle-de/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+    },
+    {
+      "path": "zle-de/model.bin",
+      "bytes": 480211489,
+      "sha256": "ab03f085e560ce12e022e1c0e1404c38d9a3cb6ae51e393bc20700fc897ffc0e"
+    },
+    {
+      "path": "zle-de/shared_vocabulary.json",
+      "bytes": 2087259,
+      "sha256": "6af5d5d9ced5fdc4bf84b40c36f19e9e25e251155268be3641e77a14bc15c3f6"
+    },
+    {
+      "path": "zle-de/source.spm",
+      "bytes": 1008968,
+      "sha256": "ce6c0b9887274cbaef5320aec5db60c5afab66f983723ac4051aa68523f9032f"
+    },
+    {
+      "path": "zle-de/target.spm",
+      "bytes": 823197,
+      "sha256": "7c23b510033f9329f8f2c6200a5c8f2cedc03133690dbde920c0f4f14e6a8bda"
+    },
+    {
+      "path": "zle-de/tokenizer_config.json",
+      "bytes": 336,
+      "sha256": "9946907fad1e49a4ff5e493feaaf3af386211feac30e9d883aaaea61cf822a14"
+    },
+    {
+      "path": "zle-de/vocab.json",
+      "bytes": 2504322,
+      "sha256": "768fd9a234ab432101826b4fd77ebea6aff67b1e461bc242d81877442db9fcfc"
+    },
+    {
+      "path": "de-zle/LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "de-zle/config.json",
+      "bytes": 223,
+      "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+    },
+    {
+      "path": "de-zle/model.bin",
+      "bytes": 480139739,
+      "sha256": "5fa03b246ab364c667095c3b0f42076c38ee03328db4c1a7df159c7765579b54"
+    },
+    {
+      "path": "de-zle/shared_vocabulary.json",
+      "bytes": 2087774,
+      "sha256": "0720e880b4037c44db0d1c88428e8723e61cb6cf053465cc7916a8d7311186df"
+    },
+    {
+      "path": "de-zle/source.spm",
+      "bytes": 822915,
+      "sha256": "dde526685600b958138d2b3863bf9b8be10774bf8a99573aede7db619c9b5eb0"
+    },
+    {
+      "path": "de-zle/target.spm",
+      "bytes": 1009491,
+      "sha256": "3341e4c42304e509ef8068c1b0726be116a8ad90b513c62638db210bf47b4fb6"
+    },
+    {
+      "path": "de-zle/tokenizer_config.json",
+      "bytes": 336,
+      "sha256": "4cd738433f516c1205d9619098efdb383cde555fafd035f5410601908553f306"
+    },
+    {
+      "path": "de-zle/vocab.json",
+      "bytes": 2504592,
+      "sha256": "1afcad767fa7863a9a935f5b3e0efa0afa6a6918909b1fbffb14c5e2c07f3ff3"
+    }
+  ],
+  "converter_versions": {
+    "ctranslate2": "4.8.2",
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.2"
+  },
+  "quantization": "float16",
+  "source_pins": {
+    "path": "<REPO>/scripts/research/mac-index-runtime/ct2_direction_sources.json",
+    "bytes": 13051,
+    "sha256": "bdba966def42aef6b1d88f78bf79bf0034cd6dabbcc487a38dd6448df0f317fd"
+  },
+  "original_revisions": {
+    "en-es": "8f4d4924189681076e9c642b2fd85278d793fd4d",
+    "cat_oci_spa-en": "bf61da0ad53492bb780ec0b2c52981b9c95332e9",
+    "zle-de": "b2e247f0c413ca6aa51a32f2f2be8666cf72405e",
+    "de-zle": "d4db2a2cbaa6c2f1ea57d0ed40924d35767b05f9"
+  },
+  "method": "Official original checkpoints -> FP16 CT2. No INT8 dequantization.",
+  "shipping_int8_provenance_limit": "Tokenizers match shipping packages, but historical original weight revisions were not recorded. No claim of identical original weights."
+}

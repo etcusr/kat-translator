@@ -1,0 +1,1862 @@
+{
+  "schema": "kat.e07.timing-independent-recomputation.v1",
+  "status": "PASS",
+  "generated_unix": 1796190571.351978,
+  "source_sha256": "bb83f9e1db135fce000d3e038fb5b14cf8995ec4e7e3edcfab94cb38e58cefc0",
+  "checks": 2502,
+  "inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/timing-receipts/state.json",
+      "bytes": 4157,
+      "sha256": "4f6f0b9dcfcb4726684d2799cdbf7a06fd9da09f22140c45b71eb5d986a00b55"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/timing-schedule.json",
+      "bytes": 18270,
+      "sha256": "cb93275e1f81d5861a71b6171c2f55f3d6a520654b61046bbab0354c761e5c6c"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/input-pins.json",
+      "bytes": 5735,
+      "sha256": "580583cc4b0ca823b3bc783724dbfb270ead8c08c50f6c4fb18a438cc89f2fac"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/runtime-pins.json",
+      "bytes": 5620,
+      "sha256": "4f0d5b4d3754d7151429bee633180767e6ef43a1f0c4580f29f23256d593c722"
+    },
+    {
+      "path": "<REPO>/scripts/research/index-quantization/corpus.json",
+      "bytes": 20524,
+      "sha256": "99e71314dbb2aa3080839b80e60a6d16d94bb33f0b59300cbadc3fb16172bf03"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/bench.py",
+      "bytes": 22243,
+      "sha256": "727e860e34b70cd76523490903eadc00b9952ca3172cd1a82e68c1b0939e1017"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/run_series.py",
+      "bytes": 8755,
+      "sha256": "6a0d2b3c186edb16d97eeb69ed7de390165fea6b20321e0ddeb3d518294ce938"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/build-receipt.json",
+      "bytes": 19993,
+      "sha256": "3a1cecdd50098f7deb40ef85cb85388a8c8d10603125f82f33d64b0f8cbe411b"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/candidate-wrapper-refresh/build-receipt.json",
+      "bytes": 20256,
+      "sha256": "bdaa80b9c597f1d00454fedff4540a6feb3c35ba30a60803ff4e02f26be83408"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-01-baseline.jsonl",
+      "bytes": 50864,
+      "sha256": "d3adb75f1d159cbf007b5f7fe8c99e044360c7d35a8dc3f02e55e5c460aeb973"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-02-candidate.jsonl",
+      "bytes": 50910,
+      "sha256": "aeca7cc525142ff7dff6cbb4369cedb5b948cb26b24b0e58ce513f45a16b9000"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-03-candidate.jsonl",
+      "bytes": 50897,
+      "sha256": "fd9c4fa1531ad443517b40be4fe879aae7deacd06bf1cc342f1c6a0bf8c176a9"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-04-baseline.jsonl",
+      "bytes": 50880,
+      "sha256": "27aff22ac6e1d4fa9730fb0b84f7f209667097cd6b70fe15915cdab96d607841"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-05-baseline.jsonl",
+      "bytes": 50873,
+      "sha256": "0c41792d141ff09637d6fa4f645f08e9515d4ec5e158bb8c0b7f27cc5bbba726"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-06-candidate.jsonl",
+      "bytes": 50900,
+      "sha256": "7be2535b41c70f8f94ff4636b1947f90913c65a79e03d3a4eb5ac2a9315daa5f"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-07-baseline.jsonl",
+      "bytes": 50869,
+      "sha256": "35919c4c9cc6995c736121b5177229719072ee5988c3ff6d1da4134d451021bf"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/timing-summary.json",
+      "bytes": 320864,
+      "sha256": "1fcab2dce04c88f7f1b0c3dc307c805b9597d9c6f10940874ea06310e0b998b2"
+    }
+  ],
+  "toolchains": {
+    "baseline": {
+      "tree": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/llama-cmake",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "architecture": "arm64",
+      "deployment": "14.0",
+      "compiler": "AppleClang 21.0.0.21000401",
+      "banner_commit": "d812350",
+      "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+      "configuration": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GGML_METAL": "ON",
+        "GGML_BLAS": "ON",
+        "GGML_OPENMP": "OFF",
+        "GGML_NATIVE": "OFF",
+        "GGML_METAL_EMBED_LIBRARY": "ON"
+      }
+    },
+    "candidate": {
+      "tree": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake",
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "architecture": "arm64",
+      "deployment": "14.0",
+      "compiler": "AppleClang 21.0.0.21000401",
+      "banner_commit": "7539b10",
+      "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+      "configuration": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GGML_METAL": "ON",
+        "GGML_BLAS": "ON",
+        "GGML_OPENMP": "OFF",
+        "GGML_NATIVE": "OFF",
+        "GGML_METAL_EMBED_LIBRARY": "ON"
+      }
+    }
+  },
+  "toolchain_matched": true,
+  "metadata_runtime_pins": {
+    "baseline": {
+      "receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/build-receipt.json",
+        "bytes": 19993,
+        "sha256": "3a1cecdd50098f7deb40ef85cb85388a8c8d10603125f82f33d64b0f8cbe411b"
+      },
+      "artifacts": {
+        "libTranslationRuntime-mtp.dylib": {
+          "sha256": "b2c591af70fa70859e9f4215b892b7f789b32c87739d0969c8c5517342f8a5bb",
+          "bytes": 15086320
+        },
+        "libTranslationRuntime-nomtp.dylib": {
+          "sha256": "9c40bafb67a14f1d9d3f0e6d8bbcf55623c0c3234ccf8f90f30c34cb141a38ae",
+          "bytes": 15083008
+        },
+        "libTranslationRuntime-mtp-trace.dylib": {
+          "sha256": "748620edfc96588aff2c90a7b9f6fad85c31b6725f20f1a5e63c496740afe038",
+          "bytes": 15103608
+        },
+        "libTranslationRuntime-nomtp-trace.dylib": {
+          "sha256": "dac0d67058ce18f14b2a0a18985d32e2b66acda2b0d9edeef40f80284c74153d",
+          "bytes": 15083784
+        }
+      },
+      "inputs": {
+        "TranslationRuntime.cpp": {
+          "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+          "bytes": 11838
+        },
+        "TranslationRuntime.h": {
+          "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+          "bytes": 1368
+        },
+        "IndexMTP.cpp": {
+          "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+          "bytes": 7100
+        },
+        "IndexMTP.h": {
+          "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+          "bytes": 673
+        },
+        "exports.txt": {
+          "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+          "bytes": 118
+        }
+      },
+      "revision": "d81235049384534c167caea52b85a694f6103d14",
+      "trace_protocol": 2,
+      "upstream_executable": null
+    },
+    "candidate": {
+      "receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/candidate-wrapper-refresh/build-receipt.json",
+        "bytes": 20256,
+        "sha256": "bdaa80b9c597f1d00454fedff4540a6feb3c35ba30a60803ff4e02f26be83408"
+      },
+      "artifacts": {
+        "libTranslationRuntime-mtp.dylib": {
+          "sha256": "e152d73961be30a826326253d5c9072a750db5b3ae9e980c3f0fba3e2ead6af8",
+          "bytes": 17241520
+        },
+        "libTranslationRuntime-nomtp.dylib": {
+          "sha256": "c586e88a19d9c29179add6d40102ad5bf2ad8a167672cf6f10207e109304f34f",
+          "bytes": 17221920
+        },
+        "libTranslationRuntime-mtp-trace.dylib": {
+          "sha256": "a7d7ef958711a2f8bd08468dadbfaa7516caa5425fbf152ec5c7a49150e2a270",
+          "bytes": 17242280
+        },
+        "libTranslationRuntime-nomtp-trace.dylib": {
+          "sha256": "1a4c5029ef7ea6dc662e08e348b0065101f2fce7443fb39cadfe06870664fbbe",
+          "bytes": 17222712
+        }
+      },
+      "inputs": {
+        "TranslationRuntime.cpp": {
+          "sha256": "01bf8368b94b1623ef330ed0f530b7e8fa30de589148b6e5dd782188e89e6c39",
+          "bytes": 11838
+        },
+        "TranslationRuntime.h": {
+          "sha256": "89a5ab722204aa6e08de3caecee93e9b3cfd64fd3df0d458a9e3f420efe5fcb3",
+          "bytes": 1368
+        },
+        "IndexMTP.cpp": {
+          "sha256": "85ec7e88a4576043f87e608c2ed67b96b1c7fbb80741f7526ceeec2bde3b8db7",
+          "bytes": 7100
+        },
+        "IndexMTP.h": {
+          "sha256": "58c0d73099ad27a65d3ab29a080e192cb94a0b2bde3ca33bb8801700a6dd5767",
+          "bytes": 673
+        },
+        "exports.txt": {
+          "sha256": "ba3667257ed2e56e18aaf6c3b6354b1453786d32af3d0c9798c564d4447955ae",
+          "bytes": 118
+        }
+      },
+      "revision": "171527522610996f5f0acf12334e185156ca8f44",
+      "trace_protocol": 2,
+      "upstream_executable": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake/bin/test-llama-context",
+        "sha256": "4143d77c5cbf95d12c37585c50f3e3e44bef17ec02c6813d469f3db7311d3d0d",
+        "bytes": 17395840
+      }
+    },
+    "toolchains": {
+      "baseline": {
+        "tree": "<REPO>/.build/translation-continuation-2026-12-01/e07/baseline-build/llama-cmake",
+        "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "architecture": "arm64",
+        "deployment": "14.0",
+        "compiler": "AppleClang 21.0.0.21000401",
+        "banner_commit": "d812350",
+        "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+        "configuration": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "GGML_METAL": "ON",
+          "GGML_BLAS": "ON",
+          "GGML_OPENMP": "OFF",
+          "GGML_NATIVE": "OFF",
+          "GGML_METAL_EMBED_LIBRARY": "ON"
+        }
+      },
+      "candidate": {
+        "tree": "<REPO>/.build/translation-continuation-2026-12-01/llama-prep/candidate-build-r2/llama-cmake",
+        "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "architecture": "arm64",
+        "deployment": "14.0",
+        "compiler": "AppleClang 21.0.0.21000401",
+        "banner_commit": "7539b10",
+        "banner_warning": "Archive builds can inherit the parent Kat Git banner; exact source revision comes from the archive receipt.",
+        "configuration": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "GGML_METAL": "ON",
+          "GGML_BLAS": "ON",
+          "GGML_OPENMP": "OFF",
+          "GGML_NATIVE": "OFF",
+          "GGML_METAL_EMBED_LIBRARY": "ON"
+        }
+      }
+    },
+    "toolchain_matched": true
+  },
+  "counts": {
+    "processes": 7,
+    "measured": 210,
+    "ordinary": 203,
+    "stress": 7,
+    "warmups": 14,
+    "total_completed": 224,
+    "paired_ordinary_per_variant": 87,
+    "paired_stress_per_variant": 3,
+    "paired_all_per_variant": 90,
+    "drift_control_ordinary": 29,
+    "unique_known_ordinary_inputs": 29,
+    "unique_known_stress_inputs": 1
+  },
+  "blocks": [
+    {
+      "id": "e07-01-baseline",
+      "variant": "baseline",
+      "pid": 11975,
+      "seed": 8701,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 44.12619770935271,
+        "mean_seconds": 1.5215930244604383,
+        "p50_seconds": 0.8716555000282824,
+        "p95_seconds": 5.05230408301577,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.268186041,
+        "native_first_token_p95_seconds": 0.74695925,
+        "native_first_token_sum_seconds": 10.192957416999999,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 10.83169529098086,
+        "mean_seconds": 10.83169529098086,
+        "p50_seconds": 10.83169529098086,
+        "p95_seconds": 10.83169529098086,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.6408865,
+        "native_first_token_p95_seconds": 1.6408865,
+        "native_first_token_sum_seconds": 1.6408865,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 534631896,
+        "resident": 6351110144,
+        "resident_process_peak": 6351175680,
+        "metal_allocated": 6087475200
+      },
+      "all_measured_memory": {
+        "footprint": 534631896,
+        "resident": 6351110144,
+        "resident_process_peak": 6351175680,
+        "metal_allocated": 6087475200
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.5220191250555217,
+        "metrics": {
+          "footprint": 390780136,
+          "resident": 6207242240,
+          "resident_process_peak": 6207242240,
+          "thermal": 0,
+          "metal_allocated": 6084165632
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190025.66732,
+        "metrics": {
+          "footprint": 104023000,
+          "resident": 205357056,
+          "resident_process_peak": 6351175680,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-01-baseline.jsonl",
+        "bytes": 50864,
+        "sha256": "d3adb75f1d159cbf007b5f7fe8c99e044360c7d35a8dc3f02e55e5c460aeb973"
+      }
+    },
+    {
+      "id": "e07-02-candidate",
+      "variant": "candidate",
+      "pid": 12038,
+      "seed": 8701,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 44.19690429000184,
+        "mean_seconds": 1.5240311824138566,
+        "p50_seconds": 0.8720717079704627,
+        "p95_seconds": 5.177690249984153,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.271189542,
+        "native_first_token_p95_seconds": 0.74624625,
+        "native_first_token_sum_seconds": 10.306506460000001,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 10.864767999970354,
+        "mean_seconds": 10.864767999970354,
+        "p50_seconds": 10.864767999970354,
+        "p95_seconds": 10.864767999970354,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.564084292,
+        "native_first_token_p95_seconds": 1.564084292,
+        "native_first_token_sum_seconds": 1.564084292,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 333501816,
+        "resident": 6154174464,
+        "resident_process_peak": 6154240000,
+        "metal_allocated": 5422481408
+      },
+      "all_measured_memory": {
+        "footprint": 333501816,
+        "resident": 6154174464,
+        "resident_process_peak": 6154240000,
+        "metal_allocated": 5422481408
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.39724616694729775,
+        "metrics": {
+          "footprint": 287954128,
+          "resident": 6110920704,
+          "resident_process_peak": 6110920704,
+          "thermal": 0,
+          "metal_allocated": 5410832384
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190082.292594,
+        "metrics": {
+          "footprint": 112133128,
+          "resident": 204652544,
+          "resident_process_peak": 6154240000,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-02-candidate.jsonl",
+        "bytes": 50910,
+        "sha256": "aeca7cc525142ff7dff6cbb4369cedb5b948cb26b24b0e58ce513f45a16b9000"
+      }
+    },
+    {
+      "id": "e07-03-candidate",
+      "variant": "candidate",
+      "pid": 12102,
+      "seed": 8702,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 45.72167858527973,
+        "mean_seconds": 1.5766096063889563,
+        "p50_seconds": 0.8877949169836938,
+        "p95_seconds": 5.176271124975756,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.30306025,
+        "native_first_token_p95_seconds": 0.750267125,
+        "native_first_token_sum_seconds": 10.827957502,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 10.981480082962662,
+        "mean_seconds": 10.981480082962662,
+        "p50_seconds": 10.981480082962662,
+        "p95_seconds": 10.981480082962662,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.591576834,
+        "native_first_token_p95_seconds": 1.591576834,
+        "native_first_token_sum_seconds": 1.591576834,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 329913672,
+        "resident": 6154993664,
+        "resident_process_peak": 6155059200,
+        "metal_allocated": 5422481408
+      },
+      "all_measured_memory": {
+        "footprint": 334042440,
+        "resident": 6154993664,
+        "resident_process_peak": 6155059200,
+        "metal_allocated": 5422481408
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.4141730419360101,
+        "metrics": {
+          "footprint": 288609488,
+          "resident": 6111576064,
+          "resident_process_peak": 6111576064,
+          "thermal": 0,
+          "metal_allocated": 5410832384
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190140.6211698,
+        "metrics": {
+          "footprint": 112215024,
+          "resident": 205471744,
+          "resident_process_peak": 6155059200,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-03-candidate.jsonl",
+        "bytes": 50897,
+        "sha256": "fd9c4fa1531ad443517b40be4fe879aae7deacd06bf1cc342f1c6a0bf8c176a9"
+      }
+    },
+    {
+      "id": "e07-04-baseline",
+      "variant": "baseline",
+      "pid": 12168,
+      "seed": 8702,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 44.68442775006406,
+        "mean_seconds": 1.5408423362091055,
+        "p50_seconds": 0.8396737079601735,
+        "p95_seconds": 5.225805125082843,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.266513,
+        "native_first_token_p95_seconds": 0.822406791,
+        "native_first_token_sum_seconds": 10.489039790000001,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 10.835534958052449,
+        "mean_seconds": 10.835534958052449,
+        "p50_seconds": 10.835534958052449,
+        "p95_seconds": 10.835534958052449,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.560657292,
+        "native_first_token_p95_seconds": 1.560657292,
+        "native_first_token_sum_seconds": 1.560657292,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 524703144,
+        "resident": 6341214208,
+        "resident_process_peak": 6341296128,
+        "metal_allocated": 6087475200
+      },
+      "all_measured_memory": {
+        "footprint": 524703144,
+        "resident": 6341214208,
+        "resident_process_peak": 6341296128,
+        "metal_allocated": 6087475200
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.52032816701103,
+        "metrics": {
+          "footprint": 390599888,
+          "resident": 6207078400,
+          "resident_process_peak": 6207078400,
+          "thermal": 0,
+          "metal_allocated": 6084165632
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190197.8439229,
+        "metrics": {
+          "footprint": 104104920,
+          "resident": 207306752,
+          "resident_process_peak": 6341296128,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-04-baseline.jsonl",
+        "bytes": 50880,
+        "sha256": "27aff22ac6e1d4fa9730fb0b84f7f209667097cd6b70fe15915cdab96d607841"
+      }
+    },
+    {
+      "id": "e07-05-baseline",
+      "variant": "baseline",
+      "pid": 12234,
+      "seed": 8703,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 44.09277166821994,
+        "mean_seconds": 1.5204404023524116,
+        "p50_seconds": 0.8462341669946909,
+        "p95_seconds": 5.021102165919729,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.264729708,
+        "native_first_token_p95_seconds": 0.746735041,
+        "native_first_token_sum_seconds": 10.214119207999998,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 10.812280499958433,
+        "mean_seconds": 10.812280499958433,
+        "p50_seconds": 10.812280499958433,
+        "p95_seconds": 10.812280499958433,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.56021225,
+        "native_first_token_p95_seconds": 1.56021225,
+        "native_first_token_sum_seconds": 1.56021225,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 503453144,
+        "resident": 6340558848,
+        "resident_process_peak": 6340640768,
+        "metal_allocated": 6087475200
+      },
+      "all_measured_memory": {
+        "footprint": 522884568,
+        "resident": 6340558848,
+        "resident_process_peak": 6340640768,
+        "metal_allocated": 6087475200
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.5247284580254927,
+        "metrics": {
+          "footprint": 390681856,
+          "resident": 6207127552,
+          "resident_process_peak": 6207127552,
+          "thermal": 0,
+          "metal_allocated": 6084165632
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190254.4095418,
+        "metrics": {
+          "footprint": 104252352,
+          "resident": 204800000,
+          "resident_process_peak": 6340640768,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-05-baseline.jsonl",
+        "bytes": 50873,
+        "sha256": "0c41792d141ff09637d6fa4f645f08e9515d4ec5e158bb8c0b7f27cc5bbba726"
+      }
+    },
+    {
+      "id": "e07-06-candidate",
+      "variant": "candidate",
+      "pid": 12297,
+      "seed": 8703,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 44.32395495753735,
+        "mean_seconds": 1.5284122399150812,
+        "p50_seconds": 0.8618105000350624,
+        "p95_seconds": 5.0366604999871925,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.269542917,
+        "native_first_token_p95_seconds": 0.743994792,
+        "native_first_token_sum_seconds": 10.403783003000001,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 11.016032666084357,
+        "mean_seconds": 11.016032666084357,
+        "p50_seconds": 11.016032666084357,
+        "p95_seconds": 11.016032666084357,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.686280708,
+        "native_first_token_p95_seconds": 1.686280708,
+        "native_first_token_sum_seconds": 1.686280708,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 329979208,
+        "resident": 6153076736,
+        "resident_process_peak": 6153142272,
+        "metal_allocated": 5422481408
+      },
+      "all_measured_memory": {
+        "footprint": 332076360,
+        "resident": 6153076736,
+        "resident_process_peak": 6153142272,
+        "metal_allocated": 5422481408
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.39709600002970546,
+        "metrics": {
+          "footprint": 287003880,
+          "resident": 6109954048,
+          "resident_process_peak": 6109954048,
+          "thermal": 0,
+          "metal_allocated": 5410832384
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190311.352129,
+        "metrics": {
+          "footprint": 111903728,
+          "resident": 203603968,
+          "resident_process_peak": 6153142272,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-06-candidate.jsonl",
+        "bytes": 50900,
+        "sha256": "7be2535b41c70f8f94ff4636b1947f90913c65a79e03d3a4eb5ac2a9315daa5f"
+      }
+    },
+    {
+      "id": "e07-07-baseline",
+      "variant": "baseline",
+      "pid": 12362,
+      "seed": 8701,
+      "ordinary_stats": {
+        "n": 29,
+        "sum_seconds": 45.75923495797906,
+        "mean_seconds": 1.5779046537234158,
+        "p50_seconds": 0.8895933328894898,
+        "p95_seconds": 5.262736666947603,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 0.294996792,
+        "native_first_token_p95_seconds": 0.803847375,
+        "native_first_token_sum_seconds": 10.664872122999999,
+        "first_useful_seconds": null
+      },
+      "stress_stats": {
+        "n": 1,
+        "sum_seconds": 11.07091504195705,
+        "mean_seconds": 11.07091504195705,
+        "p50_seconds": 11.07091504195705,
+        "p95_seconds": 11.07091504195705,
+        "p95_sample_gate_100_met": false,
+        "native_first_token_p50_seconds": 1.570117334,
+        "native_first_token_p95_seconds": 1.570117334,
+        "native_first_token_sum_seconds": 1.570117334,
+        "first_useful_seconds": null
+      },
+      "ordinary_memory": {
+        "footprint": 534664688,
+        "resident": 6351126528,
+        "resident_process_peak": 6351208448,
+        "metal_allocated": 6087475200
+      },
+      "all_measured_memory": {
+        "footprint": 534664688,
+        "resident": 6351126528,
+        "resident_process_peak": 6351208448,
+        "metal_allocated": 6087475200
+      },
+      "load": {
+        "type": "loaded",
+        "seconds": 0.5230507500236854,
+        "metrics": {
+          "footprint": 390796520,
+          "resident": 6207258624,
+          "resident_process_peak": 6207258624,
+          "thermal": 0,
+          "metal_allocated": 6084165632
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+        "runtime": null
+      },
+      "completed": {
+        "type": "completed",
+        "finished": 1796190369.8458629,
+        "metrics": {
+          "footprint": 104285192,
+          "resident": 204849152,
+          "resident_process_peak": 6351208448,
+          "thermal": 0,
+          "metal_allocated": 655360
+        },
+        "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)"
+      },
+      "result_receipt": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e07/e07-07-baseline.jsonl",
+        "bytes": 50869,
+        "sha256": "35919c4c9cc6995c736121b5177229719072ee5988c3ff6d1da4134d451021bf"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "baseline": "e07-01-baseline",
+      "candidate": "e07-02-candidate",
+      "ordinary_total_delta_percent": 0.16023719314057772,
+      "stress_total_delta_percent": 0.30533271201813594,
+      "all_measured_total_delta_percent": 0.1888341855427189,
+      "ordinary_sampled_memory_delta_percent": {
+        "footprint": -37.62029192511926,
+        "resident": -3.100807190157906,
+        "resident_process_peak": -3.100775193798455,
+        "metal_allocated": -10.923967164580805
+      },
+      "all_measured_sampled_memory_delta_percent": {
+        "footprint": -37.62029192511926,
+        "resident": -3.100807190157906,
+        "resident_process_peak": -3.100775193798455,
+        "metal_allocated": -10.923967164580805
+      }
+    },
+    {
+      "pair": 2,
+      "baseline": "e07-04-baseline",
+      "candidate": "e07-03-candidate",
+      "ordinary_total_delta_percent": 2.3212803373412028,
+      "stress_total_delta_percent": 1.3469120396474077,
+      "all_measured_total_delta_percent": 2.1311180743154745,
+      "ordinary_sampled_memory_delta_percent": {
+        "footprint": -37.123747823397835,
+        "resident": -2.9366701374803905,
+        "resident_process_peak": -2.93689057001566,
+        "metal_allocated": -10.923967164580805
+      },
+      "all_measured_sampled_memory_delta_percent": {
+        "footprint": -36.33687089170557,
+        "resident": -2.9366701374803905,
+        "resident_process_peak": -2.93689057001566,
+        "metal_allocated": -10.923967164580805
+      }
+    },
+    {
+      "pair": 3,
+      "baseline": "e07-05-baseline",
+      "candidate": "e07-06-candidate",
+      "ordinary_total_delta_percent": 0.5243110844946886,
+      "stress_total_delta_percent": 1.8844513525773543,
+      "all_measured_total_delta_percent": 0.7921592608838512,
+      "ordinary_sampled_memory_delta_percent": {
+        "footprint": -34.45681848795843,
+        "resident": -2.9568704666961265,
+        "resident_process_peak": -2.9570906610301706,
+        "metal_allocated": -10.923967164580805
+      },
+      "all_measured_sampled_memory_delta_percent": {
+        "footprint": -36.491459047993935,
+        "resident": -2.9568704666961265,
+        "resident_process_peak": -2.9570906610301706,
+        "metal_allocated": -10.923967164580805
+      }
+    }
+  ],
+  "ordinary_control_drift_percent": 3.700833820721927,
+  "precise_overall_speed_claim_permitted": true,
+  "pooled_ordinary": {
+    "baseline": {
+      "n": 87,
+      "sum_seconds": 132.9033971276367,
+      "mean_seconds": 1.5276252543406519,
+      "p50_seconds": 0.8462341669946909,
+      "p95_seconds": 5.05230408301577,
+      "p95_sample_gate_100_met": false,
+      "native_first_token_p50_seconds": 0.266627208,
+      "native_first_token_p95_seconds": 0.751485917,
+      "native_first_token_sum_seconds": 30.896116414999995,
+      "first_useful_seconds": null
+    },
+    "candidate": {
+      "n": 87,
+      "sum_seconds": 134.24253783281893,
+      "mean_seconds": 1.543017676239298,
+      "p50_seconds": 0.8720717079704627,
+      "p95_seconds": 5.176271124975756,
+      "p95_sample_gate_100_met": false,
+      "native_first_token_p50_seconds": 0.275077042,
+      "native_first_token_p95_seconds": 0.74624625,
+      "native_first_token_sum_seconds": 31.538246965,
+      "first_useful_seconds": null
+    }
+  },
+  "pooled_ordinary_memory": {
+    "baseline": {
+      "footprint": 534631896,
+      "resident": 6351110144,
+      "resident_process_peak": 6351175680,
+      "metal_allocated": 6087475200
+    },
+    "candidate": {
+      "footprint": 333501816,
+      "resident": 6154993664,
+      "resident_process_peak": 6155059200,
+      "metal_allocated": 5422481408
+    }
+  },
+  "pooled_all_measured_memory": {
+    "baseline": {
+      "footprint": 534631896,
+      "resident": 6351110144,
+      "resident_process_peak": 6351175680,
+      "metal_allocated": 6087475200
+    },
+    "candidate": {
+      "footprint": 334042440,
+      "resident": 6154993664,
+      "resident_process_peak": 6155059200,
+      "metal_allocated": 5422481408
+    }
+  },
+  "pooled_ordinary_memory_delta_percent": {
+    "footprint": -37.62029192511926,
+    "resident": -3.0879086577529247,
+    "resident_process_peak": -3.087876794489808,
+    "metal_allocated": -10.923967164580805
+  },
+  "pooled_all_memory_delta_percent": {
+    "footprint": -37.5191711345258,
+    "resident": -3.0879086577529247,
+    "resident_process_peak": -3.087876794489808,
+    "metal_allocated": -10.923967164580805
+  },
+  "changed_outputs": [],
+  "all_known_outputs": [
+    {
+      "input": {
+        "id": "prior-ru-airport",
+        "source": "ru",
+        "target": "en",
+        "text": "Подскажите, пожалуйста, как пройти к стойке регистрации?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Could you please tell me how to get to the registration desk?",
+        "e07-02-candidate": "Could you please tell me how to get to the registration desk?",
+        "e07-03-candidate": "Could you please tell me how to get to the registration desk?",
+        "e07-04-baseline": "Could you please tell me how to get to the registration desk?",
+        "e07-05-baseline": "Could you please tell me how to get to the registration desk?",
+        "e07-06-candidate": "Could you please tell me how to get to the registration desk?",
+        "e07-07-baseline": "Could you please tell me how to get to the registration desk?"
+      },
+      "baseline_distinct_outputs": [
+        "Could you please tell me how to get to the registration desk?"
+      ],
+      "candidate_distinct_outputs": [
+        "Could you please tell me how to get to the registration desk?"
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 0.14918914515003046,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-ru-booking",
+        "source": "ru",
+        "target": "en",
+        "text": "Я забронировала номер на две ночи, но приеду только завтра.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-02-candidate": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-03-candidate": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-04-baseline": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-05-baseline": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-06-candidate": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "e07-07-baseline": "I booked a room for two nights, but I won't arrive until tomorrow."
+      },
+      "baseline_distinct_outputs": [
+        "I booked a room for two nights, but I won't arrive until tomorrow."
+      ],
+      "candidate_distinct_outputs": [
+        "I booked a room for two nights, but I won't arrive until tomorrow."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 9.709764887892746,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "prior-ru-time",
+        "source": "ru",
+        "target": "en",
+        "text": "Встречу перенесли с пятницы на понедельник, на половину девятого утра.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-02-candidate": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-03-candidate": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-04-baseline": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-05-baseline": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-06-candidate": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning.",
+        "e07-07-baseline": "The meeting has been rescheduled from Friday to Monday at half past eight in the morning."
+      },
+      "baseline_distinct_outputs": [
+        "The meeting has been rescheduled from Friday to Monday at half past eight in the morning."
+      ],
+      "candidate_distinct_outputs": [
+        "The meeting has been rescheduled from Friday to Monday at half past eight in the morning."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -1.003031709354496,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-ru-negation",
+        "source": "ru",
+        "target": "en",
+        "text": "Я не просил отменять заказ. Я хотел изменить адрес доставки.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-02-candidate": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-03-candidate": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-04-baseline": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-05-baseline": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-06-candidate": "I didn't ask to cancel the order. I wanted to change the delivery address.",
+        "e07-07-baseline": "I didn't ask to cancel the order. I wanted to change the delivery address."
+      },
+      "baseline_distinct_outputs": [
+        "I didn't ask to cancel the order. I wanted to change the delivery address."
+      ],
+      "candidate_distinct_outputs": [
+        "I didn't ask to cancel the order. I wanted to change the delivery address."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 0.501552081583112,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-ru-bank-alone",
+        "source": "ru",
+        "target": "en",
+        "text": "Она стояла у косы.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "She was standing at the spit.",
+        "e07-02-candidate": "She was standing at the spit.",
+        "e07-03-candidate": "She was standing at the spit.",
+        "e07-04-baseline": "She was standing at the spit.",
+        "e07-05-baseline": "She was standing at the spit.",
+        "e07-06-candidate": "She was standing at the spit.",
+        "e07-07-baseline": "She was standing at the spit."
+      },
+      "baseline_distinct_outputs": [
+        "She was standing at the spit."
+      ],
+      "candidate_distinct_outputs": [
+        "She was standing at the spit."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 1.023495320711687,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-ru-bank-context",
+        "source": "ru",
+        "target": "en",
+        "text": "Река здесь поворачивает, и посреди воды видна узкая песчаная полоса. Она стояла у косы.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "context"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-02-candidate": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-03-candidate": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-04-baseline": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-05-baseline": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-06-candidate": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit.",
+        "e07-07-baseline": "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit."
+      },
+      "baseline_distinct_outputs": [
+        "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit."
+      ],
+      "candidate_distinct_outputs": [
+        "The river bends here, and in the middle of the water, a narrow strip of sand is visible. She was standing at the spit."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -1.8279033414264956,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-ru-paragraph",
+        "source": "ru",
+        "target": "en",
+        "text": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудница аэропорта сказала подойти к стойке номер двенадцать. У меня нет интернета, поэтому покажите, пожалуйста, дорогу на карте. Если мы не успеем на пересадку, кто поможет поменять билеты?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "paragraph"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-02-candidate": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-03-candidate": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-04-baseline": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-05-baseline": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-06-candidate": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?",
+        "e07-07-baseline": "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?"
+      },
+      "baseline_distinct_outputs": [
+        "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?"
+      ],
+      "candidate_distinct_outputs": [
+        "Our flight has been delayed by two hours. We’ve already completed check-in, but we haven’t checked our luggage yet. An airport staff member told us to go to counter number twelve. I don’t have internet access, so could you please show me the way on the map? If we miss our connecting flight, who can help us rebook our tickets?"
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 2.854573132618765,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-airport",
+        "source": "en",
+        "target": "ru",
+        "text": "Could you tell me where the check-in desk is, please?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-02-candidate": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-03-candidate": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-04-baseline": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-05-baseline": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-06-candidate": "Скажите, пожалуйста, где находится стойка регистрации?",
+        "e07-07-baseline": "Скажите, пожалуйста, где находится стойка регистрации?"
+      },
+      "baseline_distinct_outputs": [
+        "Скажите, пожалуйста, где находится стойка регистрации?"
+      ],
+      "candidate_distinct_outputs": [
+        "Скажите, пожалуйста, где находится стойка регистрации?"
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -1.0956594720506585,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-booking",
+        "source": "en",
+        "target": "ru",
+        "text": "I booked a room for two nights, but I won't arrive until tomorrow.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-02-candidate": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-03-candidate": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-04-baseline": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-05-baseline": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-06-candidate": "Я забронировал номер на две ночи, но приеду только завтра.",
+        "e07-07-baseline": "Я забронировал номер на две ночи, но приеду только завтра."
+      },
+      "baseline_distinct_outputs": [
+        "Я забронировал номер на две ночи, но приеду только завтра."
+      ],
+      "candidate_distinct_outputs": [
+        "Я забронировал номер на две ночи, но приеду только завтра."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -0.13722175103163536,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-time",
+        "source": "en",
+        "target": "ru",
+        "text": "The meeting has been moved from Friday to Monday at half past eight in the morning.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-02-candidate": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-03-candidate": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-04-baseline": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-05-baseline": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-06-candidate": "Встречу перенесли с пятницы на понедельник на полдесятого утра.",
+        "e07-07-baseline": "Встречу перенесли с пятницы на понедельник на полдесятого утра."
+      },
+      "baseline_distinct_outputs": [
+        "Встречу перенесли с пятницы на понедельник на полдесятого утра."
+      ],
+      "candidate_distinct_outputs": [
+        "Встречу перенесли с пятницы на понедельник на полдесятого утра."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 1.623069366253338,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-negation",
+        "source": "en",
+        "target": "ru",
+        "text": "I didn't ask you to cancel the order. I wanted to change the delivery address.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-02-candidate": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-03-candidate": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-04-baseline": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-05-baseline": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-06-candidate": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки.",
+        "e07-07-baseline": "Я не просил вас отменить заказ. Я хотел изменить адрес доставки."
+      },
+      "baseline_distinct_outputs": [
+        "Я не просил вас отменить заказ. Я хотел изменить адрес доставки."
+      ],
+      "candidate_distinct_outputs": [
+        "Я не просил вас отменить заказ. Я хотел изменить адрес доставки."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -1.9322639775832928,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-bank-alone",
+        "source": "en",
+        "target": "ru",
+        "text": "She waited by the bank.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "short"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Она ждала у берега.",
+        "e07-02-candidate": "Она ждала у берега.",
+        "e07-03-candidate": "Она ждала у берега.",
+        "e07-04-baseline": "Она ждала у берега.",
+        "e07-05-baseline": "Она ждала у берега.",
+        "e07-06-candidate": "Она ждала у берега.",
+        "e07-07-baseline": "Она ждала у берега."
+      },
+      "baseline_distinct_outputs": [
+        "Она ждала у берега."
+      ],
+      "candidate_distinct_outputs": [
+        "Она ждала у берега."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 8.100240086850064,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "prior-en-bank-river",
+        "source": "en",
+        "target": "ru",
+        "text": "The river was too deep to cross. She waited by the bank.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "context"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-02-candidate": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-03-candidate": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-04-baseline": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-05-baseline": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-06-candidate": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу.",
+        "e07-07-baseline": "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу."
+      },
+      "baseline_distinct_outputs": [
+        "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу."
+      ],
+      "candidate_distinct_outputs": [
+        "Река была слишком глубокой, чтобы её пересечь. Она ждала на берегу."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 1.4290046641594945,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "prior-en-bank-money",
+        "source": "en",
+        "target": "ru",
+        "text": "The cash machine was inside the building. She waited by the bank.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "context"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-02-candidate": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-03-candidate": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-04-baseline": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-05-baseline": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-06-candidate": "Банкомат находился внутри здания. Она ждала у банка.",
+        "e07-07-baseline": "Банкомат находился внутри здания. Она ждала у банка."
+      },
+      "baseline_distinct_outputs": [
+        "Банкомат находился внутри здания. Она ждала у банка."
+      ],
+      "candidate_distinct_outputs": [
+        "Банкомат находился внутри здания. Она ждала у банка."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -5.605450749552087,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "prior-en-gender-context",
+        "source": "en",
+        "target": "ru",
+        "text": "My name is Anna. I'm travelling with my sister. I booked two tickets yesterday.",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "context"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-02-candidate": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-03-candidate": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-04-baseline": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-05-baseline": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-06-candidate": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета.",
+        "e07-07-baseline": "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета."
+      },
+      "baseline_distinct_outputs": [
+        "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета."
+      ],
+      "candidate_distinct_outputs": [
+        "Меня зовут Анна. Я путешествую со своей сестрой. Вчера я забронировала два билета."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 19.213281615477264,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "prior-en-paragraph",
+        "source": "en",
+        "target": "ru",
+        "text": "Our flight has been delayed by two hours. We've already checked in, but we haven't dropped off our luggage yet. The airport employee told us to go to counter twelve. I have no internet connection, so please show me the way on the map. If we miss our connecting flight, who can help us change our tickets?",
+        "origin": "tests/fixtures/mac-system-translation.json",
+        "kind": "paragraph"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-02-candidate": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-03-candidate": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-04-baseline": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-05-baseline": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-06-candidate": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?",
+        "e07-07-baseline": "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?"
+      },
+      "baseline_distinct_outputs": [
+        "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?"
+      ],
+      "candidate_distinct_outputs": [
+        "Наш рейс задержали на два часа. Мы уже прошли регистрацию, но ещё не сдали багаж. Сотрудник аэропорта сказал нам идти к стойке номер двенадцать. У меня нет доступа к интернету, поэтому, пожалуйста, покажите мне дорогу на карте. Если мы опоздаем на стыковочный рейс, кто поможет нам изменить билеты?"
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 1.3115630978769222,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "mtp-en01",
+        "source": "en",
+        "target": "ru",
+        "text": "What is important about the Bennu samples is that researchers did not find deoxyribose.",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "excerpt",
+        "reference": "Важно, что в образцах Бенну исследователи не обнаружили дезоксирибозу."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-02-candidate": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-03-candidate": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-04-baseline": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-05-baseline": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-06-candidate": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу.",
+        "e07-07-baseline": "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу."
+      },
+      "baseline_distinct_outputs": [
+        "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу."
+      ],
+      "candidate_distinct_outputs": [
+        "Важно то, что в образцах с Бенну исследователи не обнаружили дезоксирибозу."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 11.022640619080804,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "mtp-en02",
+        "source": "en",
+        "target": "ru",
+        "text": "Although these sugars are not evidence of life, their detection, along with previous detections of amino acids, nucleobases, and carboxylic acids in Bennu samples, show building blocks of biological molecules were widespread throughout the solar system.",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "excerpt",
+        "reference": "Хотя эти сахара не являются свидетельством жизни, их обнаружение, наряду с ранее обнаруженными в образцах Бенну аминокислотами, азотистыми основаниями и карбоновыми кислотами, показывает, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-02-candidate": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-03-candidate": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-04-baseline": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-05-baseline": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-06-candidate": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе.",
+        "e07-07-baseline": "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+      },
+      "baseline_distinct_outputs": [
+        "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+      ],
+      "candidate_distinct_outputs": [
+        "Хотя эти сахара не являются доказательством наличия жизни, их обнаружение, наряду с ранее выявленными аминокислотами, нуклеобазами и карбоновыми кислотами в образцах из Бенну, свидетельствует о том, что строительные блоки биологических молекул были широко распространены по всей Солнечной системе."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 15.929283458950882,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "mtp-ru01",
+        "source": "ru",
+        "target": "en",
+        "text": "Работы проходили без остановки движения поездов. Для посадки и высадки пассажиров соорудили временную деревянную платформу.",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "excerpt",
+        "reference": "The work was carried out without suspending train services. A temporary wooden platform was built for passengers to board and leave the trains."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-02-candidate": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-03-candidate": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-04-baseline": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-05-baseline": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-06-candidate": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight.",
+        "e07-07-baseline": "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight."
+      },
+      "baseline_distinct_outputs": [
+        "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight."
+      ],
+      "candidate_distinct_outputs": [
+        "The work was carried out without interrupting train traffic. A temporary wooden platform was constructed for passengers to board and alight."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 4.311517912538454,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "mtp-ru02",
+        "source": "ru",
+        "target": "en",
+        "text": "Поездка на поезде от станции Кокошкино до Киевского вокзала занимает примерно 50 минут, тогда как на автомобиле — около 1,5 часа.",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "excerpt",
+        "reference": "The train journey from Kokoshkino station to Kiyevsky railway terminal takes about 50 minutes, compared with around 1.5 hours by car."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-02-candidate": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-03-candidate": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-04-baseline": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-05-baseline": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-06-candidate": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours.",
+        "e07-07-baseline": "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours."
+      },
+      "baseline_distinct_outputs": [
+        "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours."
+      ],
+      "candidate_distinct_outputs": [
+        "The train journey from Kokoshkino station to Kyiv Railway Station takes approximately 50 minutes, while the drive by car takes about 1.5 hours."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -1.4031943763933352,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "mtp-synthetic_long_ru",
+        "source": "ru",
+        "target": "en",
+        "text": "Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. Это синтетический тестовый текст. В библиотеке двадцать книг. Десять книг лежат на столе, остальные стоят на полке. Сегодня библиотека открыта до вечера. ",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "prior",
+        "reference": null
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-02-candidate": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-03-candidate": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-04-baseline": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-05-baseline": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-06-candidate": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today.",
+        "e07-07-baseline": "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today."
+      },
+      "baseline_distinct_outputs": [
+        "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today."
+      ],
+      "candidate_distinct_outputs": [
+        "This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today. This is a synthetic test text. There are twenty books in the library. Ten books are on the table, while the rest are on the shelf. The library is open until evening today."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 2.208516252994852,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "mtp-travel_ru",
+        "source": "ru",
+        "target": "en",
+        "text": "Это синтетический пример для проверки перевода. Можно ли открыть окно?",
+        "origin": "tests/fixtures/index-mtp-cases.json",
+        "kind": "prior",
+        "reference": null
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-02-candidate": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-03-candidate": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-04-baseline": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-05-baseline": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-06-candidate": "This is a synthetic example for translation testing. Can I open the window?",
+        "e07-07-baseline": "This is a synthetic example for translation testing. Can I open the window?"
+      },
+      "baseline_distinct_outputs": [
+        "This is a synthetic example for translation testing. Can I open the window?"
+      ],
+      "candidate_distinct_outputs": [
+        "This is a synthetic example for translation testing. Can I open the window?"
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": -13.725812728285424,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "technical-cooling",
+        "source": "ru",
+        "target": "en",
+        "text": "Испытание охлаждения\n\nНа испытательном стенде проверили замкнутый контур охлаждения лазерного станка. Насос подавал воду через фильтр и теплообменник, после чего она возвращалась в резервуар. При расходе 18 литров в минуту температура на выходе держалась на уровне 27 градусов. Это результат лабораторного испытания, а не обещание такой же температуры при любой нагрузке. Оператор записывал показания каждые пять минут и не менял настройки во время серии.\n\nПосле замены фильтра давление перед теплообменником снизилось, однако расход остался прежним. Инженер Анна предположила, что часть воды проходит через обходной клапан. Она попросила техника закрыть его только на время измерения. Техник выполнил просьбу, но затем вернул клапан в исходное положение: оставлять его закрытым при остановке насоса запрещено. Никаких признаков утечки в соединениях не обнаружили.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-02-candidate": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-03-candidate": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-04-baseline": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-05-baseline": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-06-candidate": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found.",
+        "e07-07-baseline": "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found."
+      },
+      "baseline_distinct_outputs": [
+        "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found."
+      ],
+      "candidate_distinct_outputs": [
+        "Cooling Test\n\nA closed-loop cooling system for a laser machine was tested on the test bench. The pump circulated water through a filter and a heat exchanger, after which it returned to the reservoir. At a flow rate of 18 liters per minute, the outlet temperature remained at 27 degrees. This is the result of a laboratory test, not a guarantee of the same temperature under any load. The operator recorded readings every five minutes and did not change any settings during the test series.\n\nAfter replacing the filter, the pressure before the heat exchanger decreased, but the flow rate remained unchanged. Engineer Anna hypothesized that some of the water was bypassing through a bypass valve. She asked the technician to close it only for the duration of the measurements. The technician complied but then returned the valve to its original position: it was prohibited to leave it closed when the pump was stopped. No signs of leaks at the connections were found."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 0.8634456432449422,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "technical-software",
+        "source": "ru",
+        "target": "en",
+        "text": "Обновление сервиса\n\nСервис принимает запросы на построение отчётов и помещает их в очередь. Короткие запросы обрабатываются сразу, а большие отчёты выполняются фоновым процессом. Кеш хранит готовый результат только десять минут. Если пользователь повторно отправляет тот же запрос в этот срок, сервер возвращает сохранённый ответ. Это не означает, что новый запрос исчезает: в журнале остаётся отдельная запись с указанием источника результата.\n\nПосле обновления обнаружили ошибку: отменённый запрос иногда оставался в очереди и запускался позже. Программист Олег сначала предложил очищать всю очередь при отмене, но коллега объяснила, что тогда будут потеряны чужие задания. Решили удалять только запись с совпадающим идентификатором. Отмена одного отчёта не должна менять состояние остальных отчётов и не должна очищать их кеш.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-02-candidate": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-03-candidate": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-04-baseline": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-05-baseline": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-06-candidate": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results.",
+        "e07-07-baseline": "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results."
+      },
+      "baseline_distinct_outputs": [
+        "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results."
+      ],
+      "candidate_distinct_outputs": [
+        "Service Update\n\nThe service accepts report generation requests and places them in a queue. Short requests are processed immediately, while larger reports are handled by a background process. The cache stores the completed result for only ten minutes. If a user resubmits the same request within this period, the server returns the cached response. This does not mean that the new request is discarded: a separate entry remains in the log, indicating the source of the result.\n\nAfter the update, a bug was discovered: canceled requests sometimes remained in the queue and were executed later. Programmer Oleg initially suggested clearing the entire queue upon cancellation, but a colleague explained that this would result in the loss of other users' tasks. They decided to delete only the entry with the matching identifier. Canceling one report should not alter the state of other reports or clear their cached results."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 2.5265755679039215,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "technical-logistics",
+        "source": "ru",
+        "target": "en",
+        "text": "План доставки\n\nПоставщик подготовил три партии деталей для сборочного цеха. Первая партия состоит из 480 корпусов, вторая — из 960 крышек, а третья содержит запасные уплотнения. Наличие деталей на складе ещё не означает, что груз передан перевозчику. Отгрузку подтверждает подписанная накладная; автоматическое уведомление о создании заказа таким подтверждением не считается.\n\nДиспетчер сообщил, что машина прибудет во вторник между девятью и одиннадцатью часами. Однако кладовщик сможет принять груз только после десяти. Поэтому водитель должен сначала доставить крышки на соседний склад, а затем привезти корпуса в цех. Переставлять адреса в накладных не требуется: меняется порядок остановок, а не получатели. Если первая остановка затянется, водитель обязан позвонить диспетчеру.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-02-candidate": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-03-candidate": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-04-baseline": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-05-baseline": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-06-candidate": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher.",
+        "e07-07-baseline": "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher."
+      },
+      "baseline_distinct_outputs": [
+        "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher."
+      ],
+      "candidate_distinct_outputs": [
+        "Delivery Plan\n\nThe supplier has prepared three shipments of parts for the assembly workshop. The first shipment consists of 480 casings, the second of 960 covers, and the third contains spare seals. The presence of parts in the warehouse does not yet mean that the cargo has been handed over to the carrier. A signed delivery note confirms the shipment; an automatic order creation notification is not considered such confirmation.\n\nThe dispatcher reported that the truck will arrive on Tuesday between nine and eleven o’clock. However, the warehouse worker will only be able to accept the cargo after ten. Therefore, the driver must first deliver the covers to a neighboring warehouse and then bring the casings to the workshop. There is no need to change the addresses on the delivery notes: only the order of stops is changing, not the recipients. If the first stop is delayed, the driver must call the dispatcher."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 4.165081524669922,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "technical-standby",
+        "source": "ru",
+        "target": "en",
+        "text": "Резервирование сервера\n\nВ новой схеме резервирования второй сервер работает в режиме «горячего резерва». Он получает копии записей, но не отвечает на пользовательские запросы, пока основной сервер исправен. Термин «горячий резерв» не связан с температурой оборудования. Он означает, что резервный сервер готов быстро принять нагрузку без полной повторной загрузки данных.\n\nПри проверке основной сервер отключили от сети на 90 секунд. Резервный сервер начал отвечать через четыре секунды, а часть клиентов повторила запрос самостоятельно. Два одинаковых запроса не должны создавать две одинаковые покупки. Поэтому каждому заказу присваивается постоянный ключ, который сохраняется при повторной отправке. Ключ используется для распознавания заказа, а не для шифрования его содержимого.",
+        "origin": "scripts/research/mac-context-terms/corpus.json (first three blocks)",
+        "kind": "technical"
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-02-candidate": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-03-candidate": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-04-baseline": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-05-baseline": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-06-candidate": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents.",
+        "e07-07-baseline": "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents."
+      },
+      "baseline_distinct_outputs": [
+        "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents."
+      ],
+      "candidate_distinct_outputs": [
+        "Server Redundancy\n\nIn the new redundancy scheme, the second server operates in a “hot standby” mode. It receives copies of records but does not respond to user requests while the primary server is functional. The term “hot standby” is not related to the temperature of the hardware. It means that the backup server is ready to quickly take over the workload without a full reinitialization of data.\n\nDuring testing, the primary server was disconnected from the power supply for 90 seconds. The backup server began responding within four seconds, and some clients automatically resent their requests. Two identical requests should not result in two identical purchases. Therefore, each order is assigned a permanent key, which is retained when the request is resent. The key is used to identify the order, not to encrypt its contents."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 1.3315153395642154,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "challenge-dates",
+        "source": "ru",
+        "target": "en",
+        "text": "Заявку подали 3 апреля 2026 года, а не 4 марта. Ответ обещали не позднее 15 мая. Встреча начнётся в половине девятого утра по Москве.",
+        "origin": "synthetic, frozen before outputs",
+        "kind": "challenge",
+        "essential_meaning": "April 3, not March 4; no later than May 15; 08:30 Moscow."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-02-candidate": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-03-candidate": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-04-baseline": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-05-baseline": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-06-candidate": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time.",
+        "e07-07-baseline": "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time."
+      },
+      "baseline_distinct_outputs": [
+        "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time."
+      ],
+      "candidate_distinct_outputs": [
+        "The application was submitted on April 3, 2026, not March 4. A response was promised by May 15 at the latest. The meeting will begin at half past eight in the morning Moscow time."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 3.6234593565327433,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "challenge-condition",
+        "source": "en",
+        "target": "ru",
+        "text": "Do not restart the pump unless both valves are open. If either valve remains closed, the test must be postponed; this does not mean the pump is defective.",
+        "origin": "synthetic, frozen before outputs",
+        "kind": "challenge",
+        "essential_meaning": "Restart only when both valves open; either closed postpones; not proof of defect."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-02-candidate": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-03-candidate": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-04-baseline": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-05-baseline": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-06-candidate": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен.",
+        "e07-07-baseline": "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен."
+      },
+      "baseline_distinct_outputs": [
+        "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен."
+      ],
+      "candidate_distinct_outputs": [
+        "Не перезапускайте насос, если оба клапана не открыты. Если хотя бы один из клапанов остается закрытым, тест необходимо отложить; это не означает, что насос неисправен."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 2.183274305540084,
+      "precise_individual_speed_claim_allowed": true
+    },
+    {
+      "input": {
+        "id": "challenge-numbers",
+        "source": "en",
+        "target": "ru",
+        "text": "Revenue fell by 12.5%, from $8 million to $7 million. The forecast was not a loss of $700,000 but a profit of $70,000.",
+        "origin": "synthetic, frozen before outputs",
+        "kind": "challenge",
+        "essential_meaning": "12.5 percent decline; 8 to 7 million; forecast profit 70000, not loss 700000."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-02-candidate": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-03-candidate": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-04-baseline": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-05-baseline": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-06-candidate": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов.",
+        "e07-07-baseline": "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов."
+      },
+      "baseline_distinct_outputs": [
+        "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов."
+      ],
+      "candidate_distinct_outputs": [
+        "Выручка упала на 12,5% — с 8 до 7 миллионов долларов. Прогноз предполагал не убыток в 700 000 долларов, а прибыль в 70 000 долларов."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 18.074180154106422,
+      "precise_individual_speed_claim_allowed": false
+    },
+    {
+      "input": {
+        "id": "challenge-roles",
+        "source": "ru",
+        "target": "en",
+        "text": "Анна передала Марии договор, но не подписала его. Мария попросила Анну проверить вторую страницу. Только после проверки директор разрешил отправить копию клиенту.",
+        "origin": "synthetic, frozen before outputs",
+        "kind": "challenge",
+        "essential_meaning": "Anna gives Maria contract and does not sign; Maria asks Anna; director authorizes after review."
+      },
+      "outputs_by_run": {
+        "e07-01-baseline": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-02-candidate": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-03-candidate": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-04-baseline": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-05-baseline": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-06-candidate": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client.",
+        "e07-07-baseline": "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client."
+      },
+      "baseline_distinct_outputs": [
+        "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client."
+      ],
+      "candidate_distinct_outputs": [
+        "Anna handed the contract to Maria but did not sign it. Maria asked Anna to check the second page. Only after the check did the director approve sending a copy to the client."
+      ],
+      "baseline_stable": true,
+      "candidate_stable": true,
+      "cross_variant_equal": true,
+      "control_drift_percent": 11.878796224048838,
+      "precise_individual_speed_claim_allowed": false
+    }
+  ],
+  "warmup_outputs": {
+    "warm-ru-en": {
+      "e07-01-baseline": "Thanks for your help. See you tomorrow.",
+      "e07-02-candidate": "Thanks for your help. See you tomorrow.",
+      "e07-03-candidate": "Thanks for your help. See you tomorrow.",
+      "e07-04-baseline": "Thanks for your help. See you tomorrow.",
+      "e07-05-baseline": "Thanks for your help. See you tomorrow.",
+      "e07-06-candidate": "Thanks for your help. See you tomorrow.",
+      "e07-07-baseline": "Thanks for your help. See you tomorrow."
+    },
+    "warm-en-ru": {
+      "e07-01-baseline": "Спасибо за вашу помощь. До завтра.",
+      "e07-02-candidate": "Спасибо за вашу помощь. До завтра.",
+      "e07-03-candidate": "Спасибо за вашу помощь. До завтра.",
+      "e07-04-baseline": "Спасибо за вашу помощь. До завтра.",
+      "e07-05-baseline": "Спасибо за вашу помощь. До завтра.",
+      "e07-06-candidate": "Спасибо за вашу помощь. До завтра.",
+      "e07-07-baseline": "Спасибо за вашу помощь. До завтра."
+    }
+  },
+  "p95_scope": "Preliminary screening only:87 paired ordinary requests per variant, below the100-request acceptance target; no confidence or product-latency claim.",
+  "output_scope": "Exact equality refers to complete saved timing text after legacy UTF-8 replacement and strip, not raw C-buffer bytes. Strict UTF-8 functional comparisons are separate.",
+  "memory_scope": "Sampled harness-process footprint, RSS, lifetime RSS peak and Metal allocation are separate; no whole-app/physical-iPhone memory acceptance.",
+  "decision_scope": "Arithmetic and evidence integrity only; root assesses observed speed/memory and actual integration need.",
+  "no_model_binary_hash_or_runtime_load": true
+}

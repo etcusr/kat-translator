@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "prepared_pending_root_runtime_preflight_and_E09_execution",
+  "before_helper_sha256": "60dc43cbd1211f4e1cd1cb63b157ed78ad3e68781b8e82351e7be42e0929ca3c",
+  "files": [
+    {
+      "path": "scripts/research/mac-index-runtime/ct2_e09.py",
+      "bytes": 19761,
+      "sha256": "d407c676c6f51d38b67ffad10881e8a6b16e5ce9504bceca46abe56e0701eecd"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/freeze_runtime_inputs.py",
+      "bytes": 707,
+      "sha256": "eb81c5623cfa4cc1ad55fbb026e01bd86873ecb3ab14b0899706f19d8b7fdf18"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/README.ru.md",
+      "bytes": 16893,
+      "sha256": "da7c733da7d7c9feb0e4dfb571e0e89bde453d23e34dd135967774093f05c211"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/bottleneck-evidence.json",
+      "bytes": 14733,
+      "sha256": "5ac5692ee3e332d276aa875b2c30e1caf752404f1749e81ff159170931273b4b"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/accepted-runtime-evidence.json",
+      "bytes": 1396,
+      "sha256": "b368177a674333c7397af82c420b0b9f24e1443d3adaa7a8d494689fdd605f8a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/source-checks.json",
+      "bytes": 1788,
+      "sha256": "464676cddf7359dba877b31c4100bec5c7088675f7995e3ba6e3bdf89e9d5e4a"
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e09-prep/runtime-input-gate.patch",
+      "bytes": 14022,
+      "sha256": "512615ea55d1819480eda23c9809345c1c5bbca2b1b67714253f0215f0ec8d2d"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "kat.e09.app-build.v1",
+  "status": "build_passed_not_executed",
+  "host_id": "m1-max",
+  "preparation": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/preparation.json",
+    "sha256": "9972aaddbbde741fe36be75531b5b3d35a8bb277b04330ef9914ff6bab12f3bd"
+  },
+  "helper": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09_build_from_preparation.py",
+    "sha256": "47d7812649c9cc2371e63c40d0009a9cde5fe59b7b14f7302cd6206dac6cc339"
+  },
+  "argv": [
+    "xcodebuild",
+    "-project",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/source/apps/macos/KatTranslatorMac.xcodeproj",
+    "-scheme",
+    "KatTranslatorMac",
+    "-configuration",
+    "Release",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-derivedDataPath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/DerivedData",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES",
+    "build-for-testing",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testE09DefaultScalarProfilesAndRecovery",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testE09ObservedGenerateProfilesAndTextParity",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testE09ReadyBigTextOCRCancellationAndReuse",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionsReadyBatchAndScalarParity"
+  ],
+  "command_environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "cwd": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/source",
+  "started": "2026-12-02T01:35:02.280237-08:00",
+  "scope": "Compile/link frozen current sources only; same existing test-host settings; no app/model tests/install/publication",
+  "source_files_verified_before": 1413,
+  "pid": 33766,
+  "exit_code": 0,
+  "source_files_verified_after": 1413,
+  "finished": "2026-12-02T01:37:25.764616-08:00",
+  "log": {
+    "path": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e09-20261201-r1/root-build-r1/build.log",
+    "bytes": 1166082,
+    "sha256": "4d9da24815fdc8223af4988e490a833bd3df5f102ee4c8e290ff9833f461a5eb"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "original_sha256": "fa990195bef1553bcebca02baa68246ebe247477db5b4825391ce18ac5e14bac",
+  "successor_sha256": "8b96f011553d74fde71bc035fc963afe7f1d36768726a227cafd042b356632be",
+  "ast_equal": true,
+  "original_source_utf8_valid": true,
+  "original_error": "Direct Python3.9 script invocation reported Non-UTF-8 at line22; later strict UTF8 decode and compile(bytes) both passed. Cause not isolated; original preserved. ASCII-escaped source has identical AST. No model or admission output existed from failed invocation."
+}

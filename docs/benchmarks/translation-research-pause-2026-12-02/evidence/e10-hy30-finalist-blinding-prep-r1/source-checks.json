@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "status": "SOURCE_AND_AST_CHECKED_EXECUTION_PENDING",
+  "helper_sha256": "6eadcc3419cca6bbdbe00c2fd173c83e0046ec2593660c863760eea452e6b778",
+  "functions": [
+    "need",
+    "digest",
+    "load_frozen",
+    "build",
+    "main"
+  ],
+  "parent_small_pins_checked": 8,
+  "checks": [
+    "Python AST",
+    "all7 process receipt gate before current corpus read",
+    "final100 working review gate before current corpus read",
+    "reuse exact base metadata/order/full-output/mask functions",
+    "no model verification or model load call"
+  ],
+  "helper_imported_or_executed": false,
+  "actual_results_read": false,
+  "new_heldout20_or_all100_opened": false,
+  "working_schema_scope": "Only keys/types/cohort counts inspected in preparation; no text values printed",
+  "runtime_or_weight_hashed": false
+}

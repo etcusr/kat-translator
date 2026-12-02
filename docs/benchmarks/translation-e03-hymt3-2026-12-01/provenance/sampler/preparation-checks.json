@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "checks": [
+    "ast:hy_sampler_bench.py",
+    "ast:prepare_hy_sampler.py",
+    "ast:build.py",
+    "wrapper:greedy,2301,native,None",
+    "wrapper:greedy,2301,hf7b,None",
+    "wrapper:greedy,2302,native,None",
+    "wrapper:greedy,2302,hf7b,None",
+    "wrapper:greedy,2303,native,None",
+    "wrapper:greedy,2303,hf7b,None",
+    "wrapper:readme,2301,native,None",
+    "wrapper:readme,2301,hf7b,None",
+    "wrapper:readme,2302,native,None",
+    "wrapper:readme,2302,hf7b,None",
+    "wrapper:readme,2303,native,None",
+    "wrapper:readme,2303,hf7b,None",
+    "wrapper:readme,2301,hf7b,configure",
+    "wrapper:readme,2301,hf7b,readback",
+    "all_source_and_build_inputs_match_manifest",
+    "no_compilation_or_library",
+    "existing_output_refused"
+  ],
+  "count": 20,
+  "native_compilation": false,
+  "native_inference": false,
+  "limitations": "Mocks and preflight only; native ABI, C++ compile, numeric penalties and model output are not tested."
+}

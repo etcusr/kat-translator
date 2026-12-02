@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "started": 1796187454.838696,
+  "preparation": "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/preparation.json",
+  "argv": [
+    "xcodebuild",
+    "-project",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/source/apps/macos/KatTranslatorMac.xcodeproj",
+    "-scheme",
+    "KatTranslatorMac",
+    "-configuration",
+    "Release",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-derivedDataPath",
+    "<HOME>/Library/Developer/Xcode/DerivedData/KatMLXAcceptance-20261202-r3/e05-e06-20261201-r1/DerivedData",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "4",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES",
+    "build-for-testing",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyMeasuredBlock",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyLifecycle",
+    "-only-testing:MacRuntimeTests/OpusGPUIntegrationTests/testRealDirectionResidencyQueuedCancelRecovery",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testSwitchingRoutesTranslationAndUnloadsPreviousEngine",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testDirectionLRURetainsPreparedOutputsAndNeverCreatesThirdContext",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testFailedPreparationDoesNotBecomeAHitOrDestroyUnrelatedWarmDirection",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testDirectionIdentityChangesCannotReuseStalePreparedWeights",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testPressureKeepsActiveOutputAndTrimsSpareThenIdleContextWithoutCancellation",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testCoalescedWarningThenNormalStillTrimsIdleCache",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testDirectionOwnerDefaultsAndPressureSubscriptionReleaseWithoutWeights",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testCatalogDirectionLeaseForwardsReadyAndUnloadsOnModelSwitch",
+    "-only-testing:MacRuntimeTests/OpusRoutingTests/testPendingCancellationRejectsOutputAndAllowsTheNextSubmission"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "KAT_MAC_SIGNING_IDENTITY": "-"
+  },
+  "pid": 5928,
+  "exit_code": 0,
+  "finished": 1796187606.8644779,
+  "settings_preserved": {
+    ".build/acceptance-host.entitlements": true,
+    ".build/macos-signing.xcconfig": true,
+    "apps/macos/KatTranslatorMac.xcodeproj/project.pbxproj": true,
+    "apps/macos/KatTranslatorMac.xcodeproj/xcshareddata/xcschemes/KatTranslatorMac.xcscheme": true
+  }
+}

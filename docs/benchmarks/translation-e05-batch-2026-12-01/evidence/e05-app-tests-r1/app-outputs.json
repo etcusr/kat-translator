@@ -1,0 +1,58 @@
+[
+  {
+    "name": "directions-ready",
+    "outputs": [
+      "Auf dem Frachtbrief sind sieben Schränke und vierzehn Regale angegeben.",
+      "Lassen Sie den Schrank mit der blauen Markierung in Raum 308.",
+      "Irina unterschreibt den Akt erst, nachdem Paulus die Burgen überprüft hat.",
+      "Wenn die Verpackung beschädigt ist, fotografieren Sie sie vor der Autopsie."
+    ],
+    "sources": [
+      "В накладной указаны семь шкафов и четырнадцать полок.",
+      "Шкаф с синей меткой оставьте в комнате 308.",
+      "Ирина подписывает акт только после того, как Павел проверит замки.",
+      "Если повреждена упаковка, сфотографируйте её до вскрытия."
+    ]
+  },
+  {
+    "name": "directions-reverse",
+    "outputs": [
+      "В среду выставка откроется только в 10:45."
+    ],
+    "sources": [
+      "Am Mittwoch öffnet die Ausstellung erst um 10:45 Uhr."
+    ]
+  },
+  {
+    "name": "big-scalar-and-ocr",
+    "outputs": [
+      "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.",
+      "Замените синий кабель, но сохраните красный разъем.",
+      "Если давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.",
+      "Окончательная проверка назначена на четверг, а не на вторник.",
+      "Паром отправляется с пирса 6 в 21:10.",
+      "Билет включает в себя велосипед, но не включает в себя автомобиль.",
+      "Пассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.",
+      "Не отменяйте обратный рейс при изменении даты выезда."
+    ],
+    "sources": [
+      "Machine 42 must remain switched off until the inspection is complete.",
+      "Replace the blue cable, but keep the red connector.",
+      "If the pressure exceeds 3.2 bar, close valve B before opening valve A.",
+      "The final inspection is scheduled for Thursday, not Tuesday.",
+      "The ferry departs from pier 6 at 21:10.",
+      "The ticket includes a bicycle but does not include a car.",
+      "Passengers who arrive after boarding closes must contact Lea at the desk.",
+      "Do not cancel the return journey when changing the outward date."
+    ]
+  },
+  {
+    "name": "big-ready-text",
+    "outputs": [
+      "Машина 42 должна оставаться выключенной до тех пор, пока проверка не будет завершена.\n\nЗамените синий кабель, но сохраните красный разъем.\n\nЕсли давление превышает 3,2 бара, то перед открытием клапана А закрывают клапан В.\n\nОкончательная проверка назначена на четверг, а не на вторник.\n\nПаром отправляется с пирса 6 в 21:10.\n\nБилет включает в себя велосипед, но не включает в себя автомобиль.\n\nПассажиры, прибывающие после закрытия посадки, должны связаться с Леа за стойкой.\n\nНе отменяйте обратный рейс при изменении даты выезда."
+    ],
+    "sources": [
+      "Machine 42 must remain switched off until the inspection is complete.\n\nReplace the blue cable, but keep the red connector.\n\nIf the pressure exceeds 3.2 bar, close valve B before opening valve A.\n\nThe final inspection is scheduled for Thursday, not Tuesday.\n\nThe ferry departs from pier 6 at 21:10.\n\nThe ticket includes a bicycle but does not include a car.\n\nPassengers who arrive after boarding closes must contact Lea at the desk.\n\nDo not cancel the return journey when changing the outward date."
+    ]
+  }
+]

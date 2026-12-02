@@ -1,0 +1,21 @@
+{
+  "schema": "kat.analysis-launch-failure.v1",
+  "host_id": "m1-max",
+  "status": "guard_interpreter_failed_before_analyzer",
+  "analyzer_started": false,
+  "inference_repeated": false,
+  "process": {
+    "availableLines": 26,
+    "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,subprocess,sys\nw=Path('.build/translation-continuation-2026-12-01')\nfor n,h in [('e10-hy30-final100-root-review-r1','6d870cbc41cf12059d8d68935608ed409cc52b2aa61ea1b4746d0b97d3b3b3bf'),('e10-hy30-final100-independent-review-r1','584ce0b5d837c02636c2b92b77195ca4614d0acc9844c4c658e42acf59f776a1')]:\n p=w/n/'freeze.json';assert hashlib.sha256(p.read_bytes()).hexdigest()==h;f=json.loads(p.read_text());files=f.get('files') or [dict(v,path=k) for k,v in f['artifacts'].items()]\n files += [dict(v,path=k) for k,v in f.get('current_read_annotation_fragments',{}).items()]\n for v in files:\n  q=w/n/v['path'];assert q.stat().st_size==v['bytes'] and hashlib.sha256(q.read_bytes()).hexdigest()==v['sha256']\np=w/'e10-hy30-finalist-final100-r1/plan.json';assert hashlib.sha256(p.read_bytes()).hexdigest()=='f0ef038ab1dbb7d60e4ec7f07725fe4b233b8fcaeecad688bc356a7f119e0810';plan=json.loads(p.read_text());assert not (p.parent/'analysis.json').exists()\na=plan['analyzer'];assert hashlib.sha256(Path(a['path']).read_bytes()).hexdigest()==a['sha256'];env=os.environ.copy();env.update(plan['commands']['environment'])\ncmd=[sys.executable,'-B',str(w/'functional_outer_guard.py'),'--out',str(w/'e10-hy30-final100-analysis-operation-r1'),'--timeout-seconds','120','--',*plan['commands']['analyze']]\nraise SystemExit(subprocess.run(cmd,env=env).returncode)\nPY",
+    "cwd": "<REPO>",
+    "exitCode": 1,
+    "nextOffset": 26,
+    "offset": 1,
+    "olderOutputTruncated": false,
+    "output": "  PYTHONHOME = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  PYTHONPATH = (not set)\n  program name = '/Library/Developer/CommandLineTools/usr/bin/python3'\n  isolated = 0\n  environment = 1\n  user site = 0\n  import site = 1\n  sys._base_executable = '/Library/Developer/CommandLineTools/usr/bin/python3'\n  sys.base_prefix = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  sys.base_exec_prefix = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  sys.platlibdir = 'lib'\n  sys.executable = '/Library/Developer/CommandLineTools/usr/bin/python3'\n  sys.prefix = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  sys.exec_prefix = '<REPO>/Dependencies/build/macos15/StandalonePython/python'\n  sys.path = [\n    '<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python39.zip',\n    '<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.9',\n    '<REPO>/Dependencies/build/macos15/StandalonePython/python/lib/python3.9/lib-dynload',\n  ]\nFatal Python error: init_fs_encoding: failed to get the Python codec of the filesystem encoding\nPython runtime state: core initialized\nModuleNotFoundError: No module named 'encodings'\n\nCurrent thread 0x00000001ffb55300 (most recent call first):\n<no Python frame>",
+    "pid": 82157,
+    "running": false
+  },
+  "diagnosis": "The standalone Python3.11 PYTHONHOME was incorrectly applied to the system Python3.9 outer guard. Python failed importing encodings before functional_outer_guard or analyze_series ran.",
+  "correction": "Run outer guard with its normal system environment; apply pinned plan environment only to the exact standalone analyzer child via /usr/bin/env. No analyzer source, schedule, inputs or measurements change."
+}

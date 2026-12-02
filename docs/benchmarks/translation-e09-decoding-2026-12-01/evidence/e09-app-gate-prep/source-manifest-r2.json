@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "source-only-E09-app-gates-proposal",
+  "status": "not_registered_not_built_not_executed",
+  "previous_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-app-gate-prep/source-manifest-r1.json",
+    "sha256": "9693f8c1acb2ef38aacd6e40d9f446c0dc2eabc3e7fef09faa4a2be36b542e5c"
+  },
+  "files": {
+    "e09_app_tests_append.swift": {
+      "bytes": 17965,
+      "sha256": "0af9dc48b45f45d9c8214ef0457cff6f2f83978917d48dccdef7a6ae1a642eff"
+    },
+    "observe_packaged_worker.py": {
+      "bytes": 5732,
+      "sha256": "87e3088b5e6825e41aaad0080e22be31e525b8e7d57057c88c7b35ceeb443695"
+    },
+    "stage_oracles.py": {
+      "bytes": 13200,
+      "sha256": "07575cb68c3fbce11b75eb6693a10636acfcdf47a50a4d247d9baf5da4c97a2b"
+    },
+    "prepare_launch.py": {
+      "bytes": 5706,
+      "sha256": "d2eb4c9df294c85293764ddd1ab7213ffbb75d7b97b988cdda32aa9dad84dded"
+    }
+  },
+  "revision": {
+    "only_changed": "stage_oracles.py",
+    "before_sha256": "abe9e380a9b37f1c7b0018eb25230c5f3aa2ed99f89e72d37f439567d78e85e9",
+    "diff_sha256": "aaec2feb3f5a5daa20778d2ef5602df230d55b0eda763dc50cebcb22a23bf1f4",
+    "reason": "Bind reviewed bridge helper, both frozen workers, exact actual operation argv/environment and process log pins"
+  },
+  "checks": {
+    "python_ast_files": 3,
+    "swift_frontend": "not_run_root_timing_window",
+    "runtime_model_imports": false,
+    "helper_execution": false,
+    "model_reads_hashes": false
+  }
+}

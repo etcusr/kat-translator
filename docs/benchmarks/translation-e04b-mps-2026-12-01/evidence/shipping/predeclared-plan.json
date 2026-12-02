@@ -1,0 +1,93 @@
+{
+  "eligibility": {
+    "scope": "directions",
+    "reason": "Same installed INT8 artifacts provide a distinct ready configuration and loading path; bounded comparison after operational MPS smoke, without assuming that rejected FP16 speed transfers.",
+    "evidence": [
+      {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-admission.json",
+        "bytes": 1111,
+        "sha256": "e528dbdad17f72133674ce70c6fee1e02fa792ac9957edd75b783f16c0c30a3d"
+      }
+    ]
+  },
+  "comparison_scopes": [
+    "Within CT2 4.9.1: same shipping INT8 artifact, CPU int8_float32 versus MPS float16; backend and compute change.",
+    "Adjacent selected CPU product: CT2 4.6.0 INT8 versus 4.9.1 MPS float16 from exactly the same saved INT8 artifact.",
+    "Big only: current PyTorch MPS residency2 versus shipping-weight CT2 MPS residency1; weights/precision/residency may differ."
+  ],
+  "generator": {
+    "beam": 5,
+    "sampling": false,
+    "batch": 1,
+    "residency": 1,
+    "threads": 4,
+    "input_limit": 480,
+    "output_limit": 512
+  },
+  "model_serialization": "Existing shipping INT8; expanding into float16 does not restore original precision.",
+  "model_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/shipping-model-pins.json",
+    "bytes": 6179,
+    "sha256": "d8aa3fd52f44f227d3fde0990e4dd36b760b4e4c7ee687c8a57438089f868f98"
+  },
+  "protocol": "Each route: paired functionality smoke, then separate three-pair series with first/end drift. One warmup/direction plus one full unmeasured conditioning pass.",
+  "speed_acceptance_percent": 10,
+  "absolute_drift_limit_percent": 5,
+  "critical_regressions_allowed": 0,
+  "corpus_policy": "Known cases; stress reported separately; repeats do not create independent quality cases.",
+  "quality": "Every changed answer requires full review; no automatic acceptance.",
+  "application_boundary": "Whole-text native corpus only. Actual app sentence segmentation and discovered condition/terminology cases require separate acceptance.",
+  "routes": {
+    "directions": {
+      "model": "<REPO>/.build/translation-experiments-2026-12-01/models/opus-directions",
+      "corpus": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/directions-known-corpus.json",
+        "bytes": 2981,
+        "sha256": "1fb0b1f90f0c3f934cc4fc8962b6c4dc229081462aa6e7de8887bad9f0e16aee"
+      },
+      "smoke": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/directions-smoke-corpus.json",
+        "bytes": 1385,
+        "sha256": "5299a32f6d94c953ab3479fdb3b83c6c0c295b18de5e18f3dae323df43099446"
+      },
+      "direction_map": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e04b-shipping-directions/direction-map.json",
+        "bytes": 812,
+        "sha256": "f3687584a7c85bb80a5a52e4d84f3a8e57c2e5e5de90abec733cd690f79bcda2"
+      },
+      "source_corpus": {
+        "path": "<REPO>/.build/translation-experiments-2026-12-01/e00-opus-directions-corpus.json",
+        "bytes": 2981,
+        "sha256": "1fb0b1f90f0c3f934cc4fc8962b6c4dc229081462aa6e7de8887bad9f0e16aee"
+      }
+    }
+  },
+  "active_decode_cancellation": "A separate actual-MPS decode-phase probe is required before backend adoption; ordinary harness checks pre-cancel/recovery/unload only.",
+  "artifacts": [
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e04b_shipping.py",
+      "bytes": 11358,
+      "sha256": "c3c03b164f03fda4fbd90ed75e5fc9b2da3d1480a20f069a42486da335298b93"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_e04b.py",
+      "bytes": 10532,
+      "sha256": "902bfd3b55d126e962f4f687aabdf37db9a9d8fbbde31b4ce1892a2f5d5e65f4"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_series.py",
+      "bytes": 12666,
+      "sha256": "de7050550223b251ad26d09041dcb8dfb2a64eb0fcffab5a77fb55e82e396f81"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_bench.py",
+      "bytes": 19314,
+      "sha256": "59109c5d9dd0368253b340c91a441a77b02d74891b66ffadb6d6ecb4d935461f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/ct2_product_control.py",
+      "bytes": 2208,
+      "sha256": "5c2db0d24382304e3904dc0c85984198dd8f520e09b815ec70668482711c2ad9"
+    }
+  ]
+}

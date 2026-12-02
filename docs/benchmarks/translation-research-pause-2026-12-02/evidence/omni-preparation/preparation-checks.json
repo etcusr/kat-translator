@@ -1,0 +1,139 @@
+[
+  {
+    "check": "AST",
+    "file": "scripts/research/mac-index-runtime/omni_download.py",
+    "ok": true
+  },
+  {
+    "check": "help",
+    "file": "omni_download.py",
+    "exit_code": 0,
+    "ok": true
+  },
+  {
+    "check": "AST",
+    "file": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "ok": true
+  },
+  {
+    "check": "help",
+    "file": "omni_audio_smoke.py",
+    "exit_code": 0,
+    "ok": true
+  },
+  {
+    "check": "AST",
+    "file": "scripts/research/mac-index-runtime/omni_environment.py",
+    "ok": true
+  },
+  {
+    "check": "help",
+    "file": "omni_environment.py",
+    "exit_code": 0,
+    "ok": true
+  },
+  {
+    "check": "AST",
+    "file": "scripts/research/mac-index-runtime/omni_fixtures.py",
+    "ok": true
+  },
+  {
+    "check": "help",
+    "file": "omni_fixtures.py",
+    "exit_code": 0,
+    "ok": true
+  },
+  {
+    "check": "dry-plan",
+    "command": [
+      "omni_environment.py",
+      "--plan",
+      "<REPO>/.build/e10-omni-prep/environment-plan.json",
+      "--out",
+      "<REPO>/.build/e10-omni-prep/env-candidate"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"operation\": \"isolated environment plan\",\n  \"out\": \"<REPO>/.build/e10-omni-prep/env-candidate\",\n  \"torch\": \"existing 2.14.1 read-only\",\n  \"new_wheels\": 22,\n  \"new_wheel_bytes\": 84669370,\n  \"executing\": false\n}\n",
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "check": "dry-plan",
+    "command": [
+      "omni_download.py",
+      "--manifest",
+      "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "--out",
+      "<REPO>/.build/e10-omni-prep/weights-not-created"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"repo\": \"IndexTeam/Index-Translate-omni-2B\",\n  \"revision\": \"00303f1ec75bc736f81e3be0561e151ff0c4ec72\",\n  \"files\": 37,\n  \"bytes\": 6116516678,\n  \"executing\": false\n}\n",
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "check": "dry-plan",
+    "command": [
+      "omni_audio_smoke.py",
+      "--environment",
+      "<REPO>/.build/e10-omni-prep/env-candidate/environment-install.json",
+      "--out",
+      "<REPO>/.build/e10-omni-prep/smoke-not-created",
+      "--ops-only"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"mode\": \"ops-only\",\n  \"execute\": false,\n  \"repeats\": 2,\n  \"weights_loaded\": false,\n  \"native_generation\": {\n    \"sample\": false,\n    \"max_new_tokens\": 256,\n    \"EOS\": [\n      248044,\n      248046\n    ]\n  }\n}\n",
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "check": "closed-gate",
+    "command": [
+      "omni_environment.py",
+      "--plan",
+      "<REPO>/.build/e10-omni-prep/environment-plan.json",
+      "--out",
+      "<REPO>/.build/e10-omni-prep/env-candidate"
+    ],
+    "exit_code": 1,
+    "message": "Record root environment_setup decision and reason in admission JSON\n",
+    "ok": true
+  },
+  {
+    "check": "closed-gate",
+    "command": [
+      "omni_download.py",
+      "--manifest",
+      "<REPO>/.build/e10-omni-prep/audio-download-manifest.json",
+      "--out",
+      "<REPO>/.build/e10-omni-prep/weights-not-created"
+    ],
+    "exit_code": 1,
+    "message": "Omni license gate remains unresolved; preserve exact grant/evidence before downloading weights\n",
+    "ok": true
+  },
+  {
+    "check": "no-environment-weights-smoke-created",
+    "ok": true
+  },
+  {
+    "check": "official-manifest-pins",
+    "ok": true
+  },
+  {
+    "check": "audio-only-37-files",
+    "ok": true
+  },
+  {
+    "check": "final-AST4-after-bytecode-guard",
+    "ok": true
+  },
+  {
+    "check": "existing-36-distributions-Requires-Python-3.11",
+    "ok": true
+  },
+  {
+    "check": "standalone-pip-module-present",
+    "ok": true
+  }
+]

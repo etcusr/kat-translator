@@ -1,0 +1,66 @@
+[
+  {
+    "name": "baseline_scalar_complete",
+    "passed": true
+  },
+  {
+    "name": "production_reference_complete",
+    "passed": true
+  },
+  {
+    "name": "baseline_scalar_exact_for_probe_inputs",
+    "passed": true
+  },
+  {
+    "name": "reversed_item_order_exact",
+    "passed": true
+  },
+  {
+    "name": "output_capacity_is_per_item",
+    "passed": true
+  },
+  {
+    "name": "mixed_input_limit_within_group_budget",
+    "passed": true
+  },
+  {
+    "name": "input_limit_is_per_item",
+    "passed": true
+  },
+  {
+    "name": "oversized_group_rejected_empty",
+    "passed": true
+  },
+  {
+    "name": "token_budget_rejected_empty",
+    "passed": true
+  },
+  {
+    "name": "pre_cancel_empty",
+    "passed": true
+  },
+  {
+    "name": "production_same_input_recovery",
+    "passed": true
+  },
+  {
+    "name": "production_trace_exact",
+    "passed": true
+  },
+  {
+    "name": "active_decode_cancel_empty",
+    "passed": true
+  },
+  {
+    "name": "trace_same_context_recovery_exact",
+    "passed": true
+  },
+  {
+    "name": "explicit_unload_empty_context",
+    "passed": true
+  },
+  {
+    "name": "explicit_reload_exact",
+    "passed": true
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "stage": "E03",
+  "status": "screen_completed_integration_deferred",
+  "created_unix": 1796177575.07247,
+  "accepted_control": "Index9B MLX/MLX-metal0.32.5 with verified extensions andMTP2",
+  "tested_candidate": "Official Hy-MT3-7B Q4_K_M native greedy and README sampler, three fixed seeds",
+  "measured_requests": 416,
+  "warmup_requests": 28,
+  "native_functional_checks": 16,
+  "sampler_native_checks": 11,
+  "correctness": {
+    "all_run_codes_zero": true,
+    "all_run_outputs_nonempty": true,
+    "thermal_max": 0,
+    "production_bridge_parity": 38,
+    "stop_only_parity": 38,
+    "greedy_repeats_byte_equal": true
+  },
+  "quality": {
+    "primary_known_unique": 29,
+    "fresh_unique": 8,
+    "stress_separate": true,
+    "conservative_confirmed_major_cases": {
+      "bn": {
+        "known": 1,
+        "fresh": 1
+      },
+      "hy_greedy": {
+        "known": 1,
+        "fresh": 2
+      },
+      "hy_sampled_each_seed": {
+        "known": 1,
+        "fresh": 2
+      }
+    },
+    "disputed_cases": [
+      "mtp-ru02 proper-name rendering: medium-confidence major/minor disagreement",
+      "prior-en-gender-context booked-to-bought: medium-confidence major/minor disagreement"
+    ],
+    "stress_complete_blocks": {
+      "bn": 9,
+      "hy_greedy": 11,
+      "hy_sampled_each_seed": 11,
+      "source": 12
+    },
+    "limits": "Model-assisted reviews, not human expert evaluation. Known29 and new8 are separate. No final100/heldout execution."
+  },
+  "speed": {
+    "status": "inconclusive",
+    "control_drift_percent": 5.134955374097938,
+    "predeclared_threshold_percent": 5,
+    "observed_paired_ordinary_sum_mean_seconds": {
+      "bn": 37.52699976282505,
+      "hy": 66.67184258337754
+    },
+    "observed_delta_percent": 77.86964506270091,
+    "limitation": "Descriptive blocks only; do not report an exact causal speed gain/slowdown. Different model/runtime/sampler paths; stress excluded."
+  },
+  "memory": {
+    "status": "No whole-app RAM benefit established",
+    "reason": "RSS similar; mmap clean pages and MLX allocations have different footprint accounting. Metal/RSS/footprint must not be added."
+  },
+  "gates": {
+    "final100_unique": {
+      "eligible": false,
+      "executed": false,
+      "reason": "No model/sampler finalist: important regressions persist at all three seeds, no confirmed resource advantage"
+    },
+    "product_integration": {
+      "eligible": false,
+      "executed": false
+    }
+  },
+  "next": "E04a CT2 CPU same INT8 weights beam5",
+  "return_condition": "A new artifact, identified runtime/profile defect fix, or justified target-language requirement can reopen a separately pinned test.",
+  "preserved": {
+    "product_catalog_unchanged": true,
+    "Auto_unchanged": true,
+    "B0_unchanged": true,
+    "foreign_dirty_paths_unchanged": 5
+  }
+}

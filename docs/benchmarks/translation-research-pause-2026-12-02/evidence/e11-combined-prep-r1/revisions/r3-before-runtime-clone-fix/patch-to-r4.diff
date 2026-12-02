@@ -1,0 +1,132 @@
+--- a/scripts/research/mac-index-runtime/e11_prepare_app_host.py
++++ b/scripts/research/mac-index-runtime/e11_prepare_app_host.py
+@@ -75,8 +75,12 @@
+             m["runtime_identity"]["mlx_metal_version"]==spec["version"],"Runtime version differs")
+     return spec,m
+ def runtime_verify(spec, manifest):
+-    tree=P(spec["tree"]).resolve()
+-    actual={str(x.relative_to(tree)) for x in tree.rglob("*") if x.is_file()}
++    tree=P(spec["tree"])
++    require(tree.is_dir() and not tree.is_symlink(),"Expected a real pinned runtime directory")
++    entries=list(tree.rglob("*"))
++    require(all(not x.is_symlink() and (x.is_file() or x.is_dir()) for x in entries),
++            "Pinned runtime contains a symlink or unsupported entry")
++    actual={str(x.relative_to(tree)) for x in entries if x.is_file()}
+     require(actual==set(manifest["files"]),"Runtime path set differs")
+     for name,pin in manifest["files"].items():
+         p=tree/rel(name)
+@@ -176,7 +180,26 @@
+     factory="e11_candidate_checks.swift" if a.variant=="selected-combination" else "e11_baseline_factory.swift"
+     text+="\n// BEGIN E11 VARIANT SUPPORT\n"+(HERE/factory).read_text()+"\n// END E11 VARIANT SUPPORT\n"
+     blobs[TEST_SOURCE]=text.encode()
++    # The post-E01 bundler validates the actual directory, sibling inventory and lock.
++    # Pin the lock from the chosen revision separately; never inherit a live repository link.
++    validation_lock_bytes=None
++    if a.variant!="b0-reconstruction":
++        locked,_=git_blobs(revision,["Dependencies/index-mlx.lock.json"])
++        validation_lock_bytes=locked["Dependencies/index-mlx.lock.json"]
++        locked_metadata=json.loads(validation_lock_bytes);profile=locked_metadata["runtime_profiles"]["modern"]
++        require(profile["frozen_inventory_sha256"]==spec["inventory_sha"] and
++                profile["file_count"]==spec["count"] and profile["mlx_version"]==spec["version"] and
++                profile["mlx_metal_version"]==spec["version"],"Frozen source lock differs from the accepted runtime")
++        require(locked_metadata["preserved_metallibs"],"Frozen shader pins missing")
++        for shader in locked_metadata["preserved_metallibs"]:
++            require(manifest["files"].get(shader["path"])=={k:shader[k] for k in ("bytes","sha256")},
++                    "Frozen lock shader differs from accepted inventory: "+shader["path"])
++        require("scripts/prepare-index-mlx.py" in blobs,"Frozen runtime validator missing")
+     out.mkdir();tree=out/"tree";tree.mkdir()
++    validation_lock=None
++    if validation_lock_bytes is not None:
++        lock_path=out/"runtime-validation/index-mlx.lock.json";lock_path.parent.mkdir()
++        lock_path.write_bytes(validation_lock_bytes);validation_lock=rec(lock_path)
+     for name,b in blobs.items():
+         p=tree/rel(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+     verify(base["base_resources"]);model_pins=read(base["base_resources"]["path"])["model_files"]
+@@ -197,7 +220,9 @@
+       config_sha256={name:sha(tree/name) for name in CONFIGS},bundle_id=base["bundle_id"],
+       index_model_source=str(PARENT/"model"),index_model_files=model_pins,
+       runtime=dict(tree=str(spec["tree"]),manifest=rec(spec["manifest"]),inventory_sha256=spec["inventory_sha"],
+-                   count=spec["count"],version=spec["version"],verified_tree=False),
++                   count=spec["count"],version=spec["version"],verified_tree=False,
++                   validation_lock=validation_lock,
++                   prepared_layout="historical-symlink-input" if a.variant=="b0-reconstruction" else "real-apfs-clone"),
+       native=dict(root=str(native),binary=rec(native/"OpusRuntime"),
+                   sections=arm64_sections(native/"OpusRuntime")),
+       direction_capacity=spec["capacity"],tests=[COMMON_TEST]+([CANDIDATE_TEST] if a.variant=="selected-combination" else []),
+@@ -216,6 +241,41 @@
+         elif nested:overlay_tree(item.resolve(),target,nested)
+         else:target.symlink_to(item.resolve(),target_is_directory=item.is_dir())
+     require(all((destination/rel(name)).exists() for name in replacements),"Dependency overlay missing path")
++def clone_validated_runtime(source, f, spec, manifest):
++    """Only a fresh owned overlay is mutated. Called by explicit prepare, never by freeze."""
++    parent=source/"Dependencies/build/index-mlx";destination=parent/"IndexPython"
++    require(parent.is_dir() and not parent.is_symlink(),"Owned runtime parent must be real")
++    require(destination.is_symlink() and destination.resolve()==P(spec["tree"]).resolve(),
++            "Expected the just-created pinned runtime alias")
++    verify(f["runtime"]["manifest"]);verify(f["runtime"]["validation_lock"])
++    sibling=parent/"runtime-files.json";lock=source/"Dependencies/index-mlx.lock.json"
++    require(sibling.is_symlink() and lock.is_symlink(),"Expected fresh overlay metadata aliases")
++    # These are only links just created inside this new host, never the source targets.
++    destination.unlink();sibling.unlink();lock.unlink()
++    argv=["/bin/cp","-cRp",str(P(spec["tree"])),str(destination)]
++    subprocess.run(argv,check=True)
++    require(destination.is_dir() and not destination.is_symlink(),"APFS clone did not produce a real directory")
++    shutil.copy2(f["runtime"]["manifest"]["path"],sibling)
++    shutil.copy2(f["runtime"]["validation_lock"]["path"],lock)
++    require(sha(sibling)==f["runtime"]["manifest"]["sha256"] and
++            sha(lock)==f["runtime"]["validation_lock"]["sha256"],"Copied runtime metadata differs")
++    validator=source/"scripts/prepare-index-mlx.py"
++    require(sha(validator)==f["sources"]["scripts/prepare-index-mlx.py"]["sha256"],"Frozen validator changed")
++    # This unchanged script imports only stdlib; validate_prepared performs the full
++    # inventory/version/ABI/shader checks without importing or executing an ML runtime.
++    namespace={"__file__":str(validator),"__name__":"e11_frozen_runtime_validator"}
++    exec(compile(validator.read_text(),str(validator),"exec"),namespace)
++    validated=namespace["validate_prepared"](parent,"modern",source)
++    require(validated["files"]==manifest["files"] and
++            validated["inventory_sha256"]==f["runtime"]["inventory_sha256"],
++            "Unchanged validator accepted a different inventory")
++    runtime_verify(spec,manifest) # Source remains exactly pinned after cloning/validation.
++    return dict(tree=str(destination),copy_argv=argv,mode="APFS-clone",
++        manifest=rec(sibling),lock=rec(lock),validator=rec(validator),
++        validated_profile="modern",validated_files=len(validated["files"]),
++        inventory_sha256=validated["inventory_sha256"],exact_validate_prepared_passed=True,
++        source_reverified_after_copy=True)
++
+ def verify_sources(receipt):
+     src=P(receipt["source_root"])
+     for name,pin in receipt["sources"].items():
+@@ -252,6 +312,11 @@
+         else:(wrapper/item.name).symlink_to(item.resolve(),target_is_directory=item.is_dir())
+     overlay_tree((base_source/"Dependencies").resolve(),source/"Dependencies",{
+       "build/opus/OpusRuntime.xcframework":wrapper,"build/index-mlx/IndexPython":P(f["runtime"]["tree"])})
++    owned_runtime=None
++    if f["variant"]!="b0-reconstruction":
++        owned_runtime=clone_validated_runtime(source,f,spec,manifest)
++        for row in (owned_runtime["manifest"],owned_runtime["lock"]):
++            copied[str(P(row["path"]).relative_to(source))]={k:row[k] for k in ("bytes","sha256")}
+     (source/".build/wayu-env").symlink_to((base_source/".build/wayu-env").resolve(),target_is_directory=True)
+     env=dict(f["base_environment"])
+     for key in list(env):
+@@ -266,7 +331,7 @@
+     result=dict(schema="kat.e11.host-prepared.v1",freeze=rec(a.freeze),host_root=str(host),source_root=str(source),
+        variant=f["variant"],source_revision=f["source_revision"],sources=copied,config_sha256=f["config_sha256"],
+        tests=f["tests"],bundle_id=f["bundle_id"],command_environment=f["command_environment"],
+-       test_environment=env,build_argv=argv,runtime_input_verified=True,index_model_files=f["index_model_files"],
++       test_environment=env,build_argv=argv,runtime_input_verified=True,owned_runtime=owned_runtime,index_model_files=f["index_model_files"],
+        index_model_source=f["index_model_source"],direction_capacity=f["direction_capacity"],
+        status="prepared_not_built_no_models_copied",scope=f["scope"])
+     save(host/"preparation.json",result);print(str(host/"preparation.json"));print(json.dumps(argv))
+@@ -295,6 +360,13 @@
+     require(sha(contents/"Resources/OpusPython/opus_gpu.py")==p["sources"]["shared/native/OpusGPU/opus_gpu.py"]["sha256"],"Wrong historical/current worker")
+     # Verify all accepted runtime input files; package differences are explicitly checked below.
+     spec,manifest=runtime_metadata(p["variant"]);runtime_verify(spec,manifest)
++    if p.get("owned_runtime") is not None:
++        owned=p["owned_runtime"]
++        require(P(owned["tree"])==source/"Dependencies/build/index-mlx/IndexPython","Wrong owned runtime clone")
++        verify(owned["manifest"]);verify(owned["lock"]);verify(owned["validator"])
++        require(owned["exact_validate_prepared_passed"] and owned["inventory_sha256"]==spec["inventory_sha"],
++                "Owned runtime validation receipt differs")
++        runtime_verify(dict(spec,tree=P(owned["tree"])),manifest)
+     packaged=contents/"Resources/IndexPython";source_runtime=P(spec["tree"])
+     checked={};omitted=[]
+     for name,pin in manifest["files"].items():

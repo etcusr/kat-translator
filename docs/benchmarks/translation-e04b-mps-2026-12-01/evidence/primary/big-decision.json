@@ -1,0 +1,51 @@
+{
+  "stage": "E04b",
+  "scope": "OPUS Big replacement on modern Mac",
+  "status": "decision_complete",
+  "decision": "retain_current_PyTorch_MPS",
+  "candidate": "CT2 4.9.1 MPS float16 using newly converted pinned original FP16 weights; residency1, beam5, batch1",
+  "reason": [
+    "Although faster than CPU float32 with the same FP16 package, the candidate is slower than the current PyTorch MPS route in all three pairs.",
+    "Masked review finds an additional high-confidence major condition reversal and a minor airport terminology regression on known whole-input cases."
+  ],
+  "comparisons": {
+    "same_fp16_cpu_vs_mps": {
+      "delta_percent": [
+        -68.301,
+        -68.072,
+        -68.549
+      ],
+      "drift_percent": -0.0576744884927094
+    },
+    "current_pytorch_mps_vs_ct2_mps": {
+      "delta_percent": [
+        44.828,
+        33.165,
+        37.041
+      ],
+      "drift_percent": 0.1976095470565209
+    },
+    "current_cpu_int8_vs_ct2_mps_fp16": {
+      "delta_percent": [
+        21.139,
+        15.924,
+        18.333
+      ],
+      "drift_percent": 1.7166433442313167
+    }
+  },
+  "quantitative_source": "Use exact unrounded values in the three *-summary.json files; these rounded deltas are for readability.",
+  "additional_shipping_int8_mps_big_gate": {
+    "eligible": false,
+    "reason": "No demonstrated performance advantage for the Big MPS route over its real current PyTorch MPS control; do not expand an unpromising route."
+  },
+  "quality_review": [
+    "blind-fp16-changes-review.json",
+    "blind-big-all-review.json"
+  ],
+  "limits": [
+    "Whole-input harness is distinct from application sentence segmentation.",
+    "No exact whole-app/Voice latency, energy, memory saving, new model quality score or physical-device acceptance is claimed.",
+    "Directional route has its own independent decision; Big rejection does not decide directions."
+  ]
+}

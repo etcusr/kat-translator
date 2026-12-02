@@ -1,0 +1,46 @@
+{
+  "status": "SOURCE_CORRECTION_VERIFIED_NOT_BUILT",
+  "prior_operation": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-smoke-operation-r1/receipt.json",
+    "bytes": 1325,
+    "sha256": "ea916b3d7d2b1eebae21e9e034d0aa5eb96ec60f2af202f07a1172ce5223cdbc"
+  },
+  "required_ctypes_symbols": [
+    "_ot_mt_load_config",
+    "_ot_mt_free",
+    "_ot_mt_flag_create",
+    "_ot_mt_flag_cancel",
+    "_ot_mt_flag_free",
+    "_ot_mt_count",
+    "_ot_mt_tokens",
+    "_ot_mt_run",
+    "_ot_mt_partial",
+    "_ot_mt_nativelong_probe",
+    "_ot_mt_nativelong_diagnostics",
+    "_ot_mt_nativelong_stop_profile",
+    "_ot_mt_nativelong_eog_tokens",
+    "_ot_mt_nativelong_token_text",
+    "_ot_mt_nativelong_chat_template"
+  ],
+  "missing_before": [
+    "_ot_mt_load_config"
+  ],
+  "missing_after": [],
+  "cpp_header_build_byte_equal": true,
+  "all_scientific_plan_fields_equal": true,
+  "bridge_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/bridge-r2/manifest.json",
+    "bytes": 18399,
+    "sha256": "ddee55d7ba8d556c848afa934b10b8c4543fc8b56783ecacf142816c728f8bbe"
+  },
+  "candidate_plan": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/document-r2/plan.json",
+    "bytes": 13122,
+    "sha256": "319eaa2ec01b772d94e26f83edbf5975c9553702de3eca03ed451a252980fac0"
+  },
+  "admission": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-plan-aligned-r1/admission-r2.json",
+    "bytes": 16949,
+    "sha256": "f6774c6b43c9a8542befd596c6fb68b5dffb0e5711fe407578f9940df2de7434"
+  }
+}

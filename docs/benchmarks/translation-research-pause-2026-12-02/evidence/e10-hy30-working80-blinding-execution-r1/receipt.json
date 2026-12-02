@@ -1,0 +1,140 @@
+{
+  "schema": "kat.hy30.working80-data-operation.v1",
+  "host_id": "m1-max",
+  "status": "failed",
+  "phase": "working80",
+  "started": "2026-12-02T04:00:28.729984-08:00",
+  "inputs": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+      "bytes": 14779,
+      "sha256": "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/schedule.json",
+      "bytes": 31901,
+      "sha256": "734f61da3044e923934ec5bdaac7c533390c10ace21c559032415f1077c2585f"
+    },
+    {
+      "path": "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+      "bytes": 25047,
+      "sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/blind_finalist.py",
+      "bytes": 21340,
+      "sha256": "07bec79a43df16b0a538453ce3d79fd88944f47f8afc6a0c9811c31ea81c7335"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/source-manifest-r2.json",
+      "bytes": 1181,
+      "sha256": "03c2554e6d32657248ca4154a81bd893890a2aaf37d330faee15985292362d09"
+    }
+  ],
+  "stages": [
+    {
+      "name": "analysis",
+      "argv": [
+        "<REPO>/Dependencies/build/macos15/StandalonePython/python/bin/python3.11",
+        "-S",
+        "-B",
+        "<REPO>/scripts/research/mac-index-runtime/analyze_series.py",
+        "--config",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/schedule.json",
+        "--receipts",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/receipts/state.json",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+        "--drift",
+        "e10-hy30-working80-01-bn:e10-hy30-working80-07-bn",
+        "--pair",
+        "e10-hy30-working80-01-bn:e10-hy30-working80-02-candidate",
+        "--pair",
+        "e10-hy30-working80-04-bn:e10-hy30-working80-03-candidate",
+        "--pair",
+        "e10-hy30-working80-05-bn:e10-hy30-working80-06-candidate"
+      ],
+      "cwd": "<REPO>",
+      "environment_overlay": {
+        "PYTHONHOME": "<REPO>/Dependencies/build/macos15/StandalonePython/python",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "started": "2026-12-02T04:00:28.730879-08:00",
+      "status": "completed",
+      "exit_code": 0,
+      "finished": "2026-12-02T04:00:28.821856-08:00",
+      "stdout": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/analysis.stdout.private.log",
+        "bytes": 254,
+        "sha256": "4650aad235c8a012ae454c6a0a34246e451a8b9e53300ea7dd8cb4571fd2d15b"
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/analysis.stderr.private.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "blinding",
+      "argv": [
+        "/usr/bin/python3",
+        "-S",
+        "-B",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-blinding-prep-r1/blind_finalist.py",
+        "--phase",
+        "working80",
+        "--plan",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/plan.json",
+        "--plan-sha256",
+        "acb0a784e542a679e1bfd7355495b01e72da8aaff3aab5654a1d47b6456f4d03",
+        "--source-manifest-sha256",
+        "03c2554e6d32657248ca4154a81bd893890a2aaf37d330faee15985292362d09",
+        "--output",
+        "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-blind-r1",
+        "--execute-after-completion"
+      ],
+      "cwd": "<REPO>",
+      "environment_overlay": {
+        "PYTHONPATH": "",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started": "2026-12-02T04:00:28.822946-08:00",
+      "status": "failed",
+      "exit_code": 1,
+      "finished": "2026-12-02T04:00:28.912059-08:00",
+      "stdout": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/blinding.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/blinding.stderr.private.log",
+        "bytes": 980,
+        "sha256": "5028417d49304e4ec34e0f47c9f824b7fb71c4af7499aaea286f5dad6eddeed1"
+      }
+    }
+  ],
+  "root_source_review_sha256": "eb41de85bd62d69c01c473c47d93ba08e2ce86ada644f17136122f27b800b881",
+  "source_review_provenance": "Root provided frozen PASS in task before execution.",
+  "scope": "Pure JSON analyzer then frozen phase masker; no model/runtime generation, no semantic interpretation.",
+  "numerical_summary_or_private_mapping_displayed": false,
+  "final100_or_new20_opened": false,
+  "analysis_file": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-finalist-working80-r1/analysis.json",
+    "bytes": 552879,
+    "sha256": "254790a03cfe8a55c512237c1d46a5647915c40a33a2ce4f2307e18de8168258"
+  },
+  "error": "Data operation failed: blinding",
+  "finished": "2026-12-02T04:00:28.912724-08:00",
+  "driver": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-hy30-working80-blinding-execution-r1/run_data_operations.py",
+    "bytes": 5312,
+    "sha256": "43c397b18a3e71ecc26fa2cce5fbde83cfb50bfc458198c147f2dece21e5fbc0"
+  }
+}

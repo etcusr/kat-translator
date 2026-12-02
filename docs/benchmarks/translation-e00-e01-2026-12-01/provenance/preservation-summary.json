@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "preexisting_modified_files_unchanged": {
+    "apps/android/app/src/androidTest/java/org/openoffline/translator/android/IndexTranslateProbe.kt": "ea5cb2a494aacdf22d4c8461e27c95a1bdc1b3a4bd3b8fef398d2e8cb3183ed9",
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexEngine.kt": "dfa96875752a149e57a2f542349273fd5ff5f454b098826d9ee7bf06fc9d1a5a",
+    "docs/benchmarks/mac-glossary-corpus-2026-10-20/measurements.csv": "6e811a4b2b5cd16a0acc3170e0bb1c169b04d957a7b7df5b772134a23e149f72",
+    "docs/licensing/2026-10-14/piper-provenance.csv": "14a152e7e265711d181bd18d3874d54c604b25052c1abb0b2395906b214cc341"
+  },
+  "baseline_inventory_before_sha256": "3c1afd221ea92b46cfe083e09776ce4ef52533eedfa7c49b7489f35cd1ae77e7",
+  "baseline_inventory_after_sha256": "3c1afd221ea92b46cfe083e09776ce4ef52533eedfa7c49b7489f35cd1ae77e7",
+  "baseline_inventory_equal": true,
+  "baseline_inventory_files": 6587,
+  "native_protected_files_unchanged": true
+}

@@ -1,0 +1,241 @@
+{
+  "schema": "kat.translation.e10.final-decisions.v1",
+  "created_utc": "2026-12-02T16:37:25.366745+00:00",
+  "host_id": "m1-max",
+  "source_head_before_stage_commit": "d6ea2b654618b6e5cadf3e1069842a516d1a14fc",
+  "status": "E10_APPLICABLE_WORK_COMPLETE_NO_NEW_CANDIDATE_PROMOTED",
+  "hy30": {
+    "status": "not_promoted_after_final100",
+    "profile": "native-control",
+    "profile_fingerprint_sha256": "27bbd6258e9519e7b3448eba7740e8506659ae965607f17a495ab23d4def9b8a",
+    "model": "Hy-MT3-30B-A3B-Q4_K_M",
+    "model_sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea",
+    "quality": {
+      "unique_final_cases": 100,
+      "directions": {
+        "ru->en": 50,
+        "en->ru": 50
+      },
+      "prior_known_working_cases": 80,
+      "prospective_new_heldout": 20,
+      "measured_occurrences": 700,
+      "warm_occurrences": 14,
+      "warm_cases_excluded": 2,
+      "all100_major_both_reviewers": {
+        "ru->en": {
+          "bn": 0,
+          "hy30": 0
+        },
+        "en->ru": {
+          "bn": 4,
+          "hy30": 1
+        }
+      },
+      "working80_major_both_reviewers": {
+        "ru->en": {
+          "bn": 0,
+          "hy30": 0
+        },
+        "en->ru": {
+          "bn": 4,
+          "hy30": 0
+        }
+      },
+      "new20_major_both_reviewers": {
+        "ru->en": {
+          "bn": 0,
+          "hy30": 0
+        },
+        "en->ru": {
+          "bn": 0,
+          "hy30": 1
+        }
+      },
+      "new_heldout_defect": "H012: required technical warm-up translated as physical exercise (разминка); six-minute timing remains correct; major, not critical.",
+      "new20_ru_en_minor_both_reviewers": {
+        "bn": 3,
+        "hy30": 0
+      },
+      "critical": {
+        "bn": 0,
+        "hy30": 0
+      },
+      "minor_style_uncertainty_and_frozen_comparisons": "All preserved in complete reviews, joined review and independent decision audit;4 grade disagreements are not all comparison/uncertainty disagreements."
+    },
+    "resources": {
+      "paired_full_request_delta_percent": [
+        7.740441103510376,
+        13.440212814500407,
+        15.004508793866433
+      ],
+      "planned_endpoint_control_drift_percent": -4.403895562757132,
+      "intermediate_control_01_to_04_percent": -5.340650989194762,
+      "precise_slowdown_magnitude": "inconclusive due to control spread around/beyond5percent; all observed pairs are slower, not a speed improvement",
+      "candidate_process_rss_bytes": [
+        19474792448,
+        19876560896,
+        19876069376
+      ],
+      "control_process_rss_bytes": [
+        5581438976,
+        5585027072,
+        5583945728,
+        5588926464
+      ],
+      "memory_limits": "Process RSS, sampled footprint and Metal have different accounting; do not sum and do not claim whole-app or private physical RAM."
+    },
+    "reason": "The aggregate EN->RU count4versus1 is an authentic known-set benefit and remains reported. Its heldout confirmation did not hold: the20new inputs introduce one agreed major Hy30 defect versus none for Bn, with no new major repair; RU->EN remains0major for both and its new minor gains do not meet the stated major-quality objective. Together with slower measured requests, higher process RSS and the separately retained failed long stress, this evidence does not justify a new product quality profile. This is a conservative evidence-based decision, not an automatic rule rejecting any single new major error and not a statistical proof that the model is generally inferior.",
+    "scope": {
+      "app_trial_admitted": false,
+      "product_catalog": false,
+      "auto": false,
+      "voice_default": false,
+      "unrestricted_long_documents": false
+    },
+    "followup": "Retain artifacts and Bn. No sampler/seed tuning, expanded corpus or rerun for favorable drift. Revisit only with a specific new model/runtime/requirement rationale and new prospective protocol.",
+    "evidence": {
+      "disclosure_freeze": {
+        "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/freeze.json",
+        "bytes": 1901,
+        "sha256": "e81118747842b99725b50c46ea7d1ec95e61158b69b4ad5924f8e3fdfacb64ed"
+      },
+      "independent_decision_audit": {
+        "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-decision-review-r1/freeze.json",
+        "bytes": 1283,
+        "sha256": "5774bfa2a52cbebb5be7de271897e341a1fde49187a9813e7a01005d66b01d19"
+      },
+      "original_criteria": {
+        "path": ".build/translation-continuation-2026-12-01/e10-final-decisions-r1/original-criteria.json",
+        "bytes": 2274,
+        "sha256": "1d9790b8747963a40a03ef811995f584db870b5397c24c83bdd2170cd6abf5c5"
+      },
+      "working_admission": {
+        "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-admission-r1.json",
+        "bytes": 4632,
+        "sha256": "49f7cb9a6fa3590abafd510f025022205c0c9ca83158efbaa94a0867b7655336"
+      },
+      "final_plan": {
+        "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/plan.json",
+        "bytes": 16683,
+        "sha256": "f0ef038ab1dbb7d60e4ec7f07725fe4b233b8fcaeecad688bc356a7f119e0810"
+      },
+      "final_analysis": {
+        "path": ".build/translation-continuation-2026-12-01/e10-hy30-finalist-final100-r1/analysis.json",
+        "bytes": 651511,
+        "sha256": "1ac451b03c1de85d35d08c0ddb7dbec47d6f83d4ae70e000fc7c876dc5db2fe4"
+      }
+    }
+  },
+  "nativelong": {
+    "status": "not_promoted_from_limited_document_screen",
+    "decision": {
+      "path": ".build/translation-continuation-2026-12-01/e10-nativelong-disclosure-r1/decision.json",
+      "bytes": 2443,
+      "sha256": "5d45f6bb8937f7f7b6110e57c5238f41d0fba017507feb1a1994255f4ab87aa0"
+    },
+    "action": "Retain Bn chunking; no new screen/final100/integration"
+  },
+  "omni": {
+    "technical_status": "PASS_scoped_saved_data_sidecar",
+    "technical_decision": {
+      "path": ".build/translation-continuation-2026-12-01/e10-closure-prep-r1/omni-technical-acceptance.json",
+      "bytes": 3729,
+      "sha256": "0ecede7703d8f995a149a40de80ed3c50894959d05057674082b01234a11d7b5"
+    },
+    "historical_outer_status": "fail",
+    "semantic_status": "negative",
+    "wrong_target_translations": 4,
+    "unique_synthetic_audio": 2,
+    "new_inference_calls": 0,
+    "functional32_app_baseline_integration": false,
+    "scope": "Tested2B official audio-only BF16/MPS/SDPA profile, not all Omni/CUDA"
+  },
+  "new_base_index_weights_condition": false,
+  "conditions": [
+    {
+      "branch": "Hy30 working80 review/disclosure",
+      "entry_condition": "Existing completed working80 with corrected public packet",
+      "condition_met": true,
+      "executed": "Both full semantic freezes, all574occurrences verified; no repeated working inference/analyzer/extraction",
+      "result": "Prospective final100 admitted"
+    },
+    {
+      "branch": "Hy30 final100",
+      "entry_condition": "Frozen working quality signal and transparent cost justify prospective confirmation",
+      "condition_met": true,
+      "executed": "Fresh Bn/model input verification, fixed native greedy,7processes,700+14,2complete freezes,714occurrences audited",
+      "result": "not_promoted_after_final100"
+    },
+    {
+      "branch": "Hy30 app/integration/expansion",
+      "entry_condition": "Final confirmation supports a useful bounded product profile",
+      "condition_met": false,
+      "executed": false,
+      "result": "No app/catalog/default integration; source feasibility retained, not an access blocker"
+    },
+    {
+      "branch": "NativeLong expansion/integration",
+      "entry_condition": "Both full document-screen reviews demonstrate quality advantage with acceptable costs",
+      "condition_met": false,
+      "executed": "Existing both reviews/disclosure retained; no new model runs",
+      "result": "not_promoted_from_limited_document_screen; retain Bn chunking"
+    },
+    {
+      "branch": "Omni technical sidecar",
+      "entry_condition": "Saved r2 child completed8calls but outer static-null guard fails",
+      "condition_met": true,
+      "executed": "Only source-bound defaults/actualkwargs guard revalidation and independent review, no new inference",
+      "result": "Scoped technical pass; historical outer fail unchanged"
+    },
+    {
+      "branch": "Omni functional32/app-baseline/integration",
+      "entry_condition": "Minimal semantic target-language gate passes",
+      "condition_met": false,
+      "executed": false,
+      "result": "4wrong-target translations on2unique synthetic audio remain; local BF16/MPS/SDPA profile only"
+    },
+    {
+      "branch": "New base Index weights screen",
+      "entry_condition": "Base Index weights changed",
+      "condition_met": false,
+      "executed": false,
+      "result": "Fresh accepted Bn inventory/model pins unchanged; no rescreen"
+    }
+  ],
+  "selected_product": "Existing E05/E06/E09 Mac selection, Index9B MLX0.32.5/MTP2; Compatible independent0.32.2; iOS existing llama/Metal/MTP2. No E10 product runtime/catalog/routing changes.",
+  "e11_status": "Open actual acceptance; built/staged B0/Bn reused, selected host and real app/profile/update/device gates next. User can connect an iPhone; initial absence is not a permanent device/signing blocker.",
+  "limits": [
+    "No production installation, Store upload/publication or push",
+    "No accounts/keys/profiles/signing settings changed",
+    "No user data/models/history removed",
+    "Working80/nativelong/Omni inference not repeated",
+    "One failed outer analyzer launch before analyzer startup is preserved; exact analyzer ran once successfully after environment correction"
+  ],
+  "evidence": {
+    "hy_decision_audit": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-decision-review-r1/freeze.json",
+      "bytes": 1283,
+      "sha256": "5774bfa2a52cbebb5be7de271897e341a1fde49187a9813e7a01005d66b01d19"
+    },
+    "omni_peer_review": {
+      "path": ".build/translation-continuation-2026-12-01/e10-omni-model-revalidation-review-r1/freeze.json",
+      "bytes": 585,
+      "sha256": "8bde170173e0a9badeb4f3198e2583a2de69ae6f659e8684f75300f69fc7e20d"
+    },
+    "final_disclosure": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-disclosure-r1/freeze.json",
+      "bytes": 1901,
+      "sha256": "e81118747842b99725b50c46ea7d1ec95e61158b69b4ad5924f8e3fdfacb64ed"
+    },
+    "analysis_launch_failure": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-analysis-launch-failure-r1/receipt.json",
+      "bytes": 3913,
+      "sha256": "dd7f88c1bebf2f80d4f63d97801fcf7f2e454960764d9dc3d963765a189995b9"
+    },
+    "analysis_full_failure_output": {
+      "path": ".build/translation-continuation-2026-12-01/e10-hy30-final100-analysis-launch-failure-r1/full-process-output.json",
+      "bytes": 3290,
+      "sha256": "972167ebdf5e7383fdf1583f2a9351a7d8e8a671fd96cc44fee8eb5844088044"
+    }
+  }
+}

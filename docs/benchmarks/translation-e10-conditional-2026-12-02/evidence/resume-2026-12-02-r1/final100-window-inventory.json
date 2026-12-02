@@ -1,0 +1,7 @@
+{
+  "created": "2026-12-02T07:34:01.362231-08:00",
+  "processes": [],
+  "thermal_exit": 0,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+  "admission_sha256": "49f7cb9a6fa3590abafd510f025022205c0c9ca83158efbaa94a0867b7655336"
+}

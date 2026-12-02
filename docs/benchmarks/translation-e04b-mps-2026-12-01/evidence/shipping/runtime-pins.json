@@ -1,0 +1,64 @@
+{
+  "candidate": {
+    "binary": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-4.9.1/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 4506424,
+      "sha256": "307e5b5481f54b0b73ebbc37314648f70d0918820233a5492c1a9bf4fb6886d0"
+    },
+    "build_receipt": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/build-mps-research-state.json",
+      "bytes": 2466,
+      "sha256": "f4fe05c6118a01443e54258243833375934433d90993317cee2e165dab4f63ff"
+    },
+    "bridge_sources": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/research-bridge-source.json",
+      "bytes": 473,
+      "sha256": "1e8785caec00a68ecc34487ed6366355952b93e52d570ea207f02b4e9e678641"
+    },
+    "ct2_sources": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/candidate-source-pin.json",
+      "bytes": 1382,
+      "sha256": "71b168a9adf3afa6dbc414f4580b4f2f8a69b0b47a15d3012516e7c6fb4a0147"
+    }
+  },
+  "selected_cpu": {
+    "binary": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/build-4.6.0/OpusRuntime.framework/Versions/A/OpusRuntime",
+      "bytes": 3519928,
+      "sha256": "cab4de08fb50405ee413681acbbc4bf11681ef932912d635371624b12d405c74"
+    },
+    "pins": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/runtime-pins.json",
+      "bytes": 596,
+      "sha256": "b74a5a61f0d78bf1de7827dab06ba668a609192c85f3388cd97576780d5e1211"
+    },
+    "stage": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e04a-cpu/state.json",
+      "bytes": 13084,
+      "sha256": "4663f1fd83509b646baa197728997f30c8de9e5a5dc84065ef864a6a7e123d13"
+    },
+    "version": "4.6.0"
+  },
+  "sources": {
+    "candidate": {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1",
+      "revision": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+      "patch": {
+        "path": "<REPO>/scripts/research/mac-index-runtime/ct2_mobile_cancel_4_9_1.patch",
+        "bytes": 1444,
+        "sha256": "b0f929d1c365fc5cf9f0ab3bcfaf6d8c7c7565ad9c771e4d5bd541ce5de68b25"
+      },
+      "diff_sha256": "b0f929d1c365fc5cf9f0ab3bcfaf6d8c7c7565ad9c771e4d5bd541ce5de68b25"
+    },
+    "baseline": {
+      "path": "<REPO>/Dependencies/vendor/CTranslate2",
+      "revision": "617405f4b050e994e829d527da6caa0e0030afe7",
+      "patch": {
+        "path": "<REPO>/shared/native/OpusRuntime/mobile-cancel.patch",
+        "bytes": 1328,
+        "sha256": "771922c9f474afa307f025eb46b2d20af8692458d0d5b46f164604b55b1e8e35"
+      },
+      "diff_sha256": "771922c9f474afa307f025eb46b2d20af8692458d0d5b46f164604b55b1e8e35"
+    }
+  }
+}

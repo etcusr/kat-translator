@@ -1,0 +1,4 @@
+{"status": "verified", "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/before/verified.json", "sha256": "e431205cd39b0c32460761fda5765705546c20fbbe5b2a6ae33b9457e233e30a"}
+{"status": "verified", "path": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/after/verified.json", "sha256": "2ddc034cc780d98cd7bce1fe3744f805591146ca0cb59d4376b83829acba552a"}
+{"status": "FUNCTIONAL_SCALAR_BRIDGE_SUPPORTED", "output": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2/comparison", "requests": 220}
+{"status": "completed", "output": "<REPO>/.build/translation-continuation-2026-12-01/e09-scalar-bridge-execution-r2", "scalar_run_requests": 220}

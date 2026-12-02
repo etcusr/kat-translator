@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_unix": 1796205205.1316092,
+  "status": "FROZEN_READY_FOR_ROOT_EXPORT",
+  "destination": "docs/benchmarks/translation-e09-decoding-2026-12-01",
+  "files": [
+    {
+      "path": "README.draft.md",
+      "bytes": 15762,
+      "sha256": "0b7874761294979b85792108f600f9ea5364ed384c54179cb26e09899bd65ad3"
+    },
+    {
+      "path": "README.draft.ru.md",
+      "bytes": 21575,
+      "sha256": "e9abb349a099a3ad95cc7eeba8746f2c98fda3b96bc20ae0bcef11136d0a518d"
+    },
+    {
+      "path": "path-redaction-audit.json",
+      "bytes": 73613,
+      "sha256": "b6e3fe73069306425d42965b1176e19bf6c73d213ec7d395fa38fb6701ea4a4d"
+    },
+    {
+      "path": "prepare_publication.py",
+      "bytes": 8397,
+      "sha256": "b2ea2fa43464d4520f792cb092050e2d2e24c4f8559daa06549489fa59790ba9"
+    },
+    {
+      "path": "publication-spec.json",
+      "bytes": 88194,
+      "sha256": "2aa2ef9497d32ad330d84b0b954d8e6caf02603ab5c4e79b50803246eb4c6d8e"
+    },
+    {
+      "path": "source-pins.json",
+      "bytes": 131494,
+      "sha256": "7ce46bfa90ee3d6c13092e7909689113790b184ace93e168ea4de65ced7db1f4"
+    },
+    {
+      "path": "source-spec-checks.json",
+      "bytes": 856,
+      "sha256": "31afad8de9e4b2f4e36f348eb114022cef5cc90dbbd3bb89f54b6df9dcb293b9"
+    }
+  ],
+  "publication_files": 403,
+  "source_bytes": 49919863,
+  "max_source_file_bytes": 6350480,
+  "relative_links_checked": 102,
+  "broken_links": 0,
+  "protected_response_fields_unchanged": 27119,
+  "export_performed": false,
+  "limits": "Only source/metadata/text preparation; no runtime/model execution or rehash, no live docs edits, no export/commit. All future writes/export owned by root."
+}

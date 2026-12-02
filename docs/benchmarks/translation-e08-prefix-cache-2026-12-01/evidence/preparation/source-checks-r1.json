@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": [
+    "source_outside_prefix_does_not_change_key",
+    "key_separates_target",
+    "key_separates_original_prefix",
+    "key_separates_effective_prefix",
+    "key_separates_glossary",
+    "key_separates_prefix_token_ids",
+    "key_separates_model",
+    "key_separates_runtime",
+    "key_separates_policy",
+    "key_separates_environment",
+    "key_separates_engine_epoch",
+    "exact_first_prefix_publish",
+    "later_same_boundary_cannot_replace_snapshot",
+    "reject_after_prefix_boundary",
+    "reject_prefix_token_mismatch",
+    "reject_sidecar_identity_mismatch",
+    "warm_restore_without_republish_capture",
+    "warm_does_not_replace_sidecar",
+    "wrapper_delegates_exact_call",
+    "wrapper_restored_on_exception",
+    "no_actual_ml_or_model_import"
+  ],
+  "helper_sha256": "59642133c86c7d5bdfe10b409300748a79be1f215acb280520b09176b1ffb41f",
+  "scope": "stdlib-only exact key, sidecar publication and scoped-method exception checks",
+  "does_not_validate": "MLX allocation/cloning/state restoration/inference; root functional smoke remains required"
+}

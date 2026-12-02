@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "revealed_unix": 1796162906.9203572,
+  "review_sha256_before_reveal": "c8a9a7aa0350b9860696b1da46885474e3d3eb4b471c264972031333f716a353",
+  "blind_input_sha256": "5670c4b118e635d1fbff3232430ed00d66ec644d8c10016d56fe6f6d576e145e",
+  "mapping": {
+    "X": "MLX 0.32.5 with required extension ABI rebuild",
+    "Y": "B0 MLX 0.32.2"
+  },
+  "ordinary_counts": {
+    "ru-en": 16,
+    "en-ru": 13
+  },
+  "later_outputs_checked": {
+    "e01-confirm-01-b1": "all 30 equal to their X blind outputs",
+    "e01-confirm-02-b0": "all 30 equal to their Y blind outputs",
+    "e01-07-drift-b0": "all 30 equal to their Y blind outputs"
+  }
+}

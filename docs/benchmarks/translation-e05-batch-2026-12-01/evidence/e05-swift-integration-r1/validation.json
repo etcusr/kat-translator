@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source_manifest_sha256": "d0e4fead55453ba12de4803674046bc988b4661d26d1f06f1cb1d70b42ec48ea",
+  "syntax_parse": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "-swift-version",
+      "5",
+      "shared/packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift",
+      "shared/packages/OfflineCore/Sources/OfflineCore/TranslationProgress.swift",
+      "shared/packages/OfflineCore/Sources/OfflineCore/OpusTextSegments.swift",
+      "shared/packages/OfflineCore/Sources/OfflineCore/ConversationPipeline.swift",
+      "shared/packages/OfflineCore/Sources/OfflineCore/ImageTranslation.swift",
+      "shared/packages/OfflineCore/Sources/OfflineCore/RetainedTranslationBackend.swift",
+      "shared/apple/Translation/RoutedTranslationBackend.swift",
+      "shared/apple/Translation/OpusTranslationBackend.swift",
+      "apps/macos/OpusGPUTranslationBackend.swift",
+      "shared/packages/OfflineCore/Tests/OfflineCoreTests/OpusModelTests.swift",
+      "shared/packages/OfflineCore/Tests/OfflineCoreTests/TranslationProgressTests.swift",
+      "shared/packages/OfflineCore/Tests/OfflineCoreTests/RetainedTranslationTests.swift",
+      "shared/packages/OfflineCore/Tests/OfflineCoreTests/ImageTranslationTests.swift",
+      "shared/packages/OfflineCore/Tests/OfflineCoreTests/ConversationPipelineTests.swift",
+      "apps/macos/tests/runtime/MacIntegrationTests.swift",
+      "apps/macos/tests/runtime/OpusRoutingTests.swift",
+      "apps/macos/tests/runtime/OpusGPUIntegrationTests.swift"
+    ],
+    "exit_code": 0,
+    "diagnostics": "",
+    "files": 17,
+    "is_typecheck": false
+  },
+  "git_diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "not_run": [
+    "Swift package tests",
+    "Swift typecheck",
+    "Mac app build/tests",
+    "inference",
+    "iOS/device acceptance"
+  ]
+}

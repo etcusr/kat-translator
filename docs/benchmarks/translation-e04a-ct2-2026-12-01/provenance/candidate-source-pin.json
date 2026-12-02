@@ -1,0 +1,11 @@
+{
+  "revision": "88e735ac42a2a97c7c10daec4e7ce9db49edf562",
+  "submodules": "-8a494eb1e158ec2050e5f699a504fbc9b896a43b third_party/cpu_features\n-bbe579a9e3beb6ea6626d9227ec32d0dae119a49 third_party/cutlass\n-44380e5a44706ab7347f400698c703eb2a196202 third_party/cxxopts\n-f8d7d77c06936315286eb55f8de22cd23c188571 third_party/googletest\n 363f252289fb7a1fba1703d99196524698cb884d third_party/ruy (363f252)\n 082deffc80ce517f81dc2f3aebe6ba671fcd09c9 third_party/ruy/third_party/cpuinfo (082deff)\n 6c58c11d5497b6ee1df3cb400ce30deb72fc28c0 third_party/ruy/third_party/googletest (6c58c11)\n 76fb40d95455f249bd70824ecfcae7a8f0930fa3 third_party/spdlog (76fb40d)\n-b5fe509fd11a925f90d6495176707cc1184eed9d third_party/thrust\n",
+  "patch_sha256": "b0f929d1c365fc5cf9f0ab3bcfaf6d8c7c7565ad9c771e4d5bd541ce5de68b25",
+  "files": {
+    ".build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1/CMakeLists.txt": "ada31eb83c8f1f70f6422120e4322eb6b6aaa8d8836ef560ddea13c31d39df5c",
+    ".build/translation-continuation-2026-12-01/ct2-prep/CTranslate2-4.9.1/src/decoding.cc": "dfdb67086dd03b6f56ec84372a8658e56a3f011401958142dd7f963bad9b402f",
+    "shared/native/OpusRuntime/OpusRuntime.cpp": "eac4fd80974d89f5be9cb62ad0e83a5538f2a9da86ba1ea483bbae307925ec9e",
+    "shared/native/OpusRuntime/CMakeLists.txt": "e07be9d1c9101d7306ccd229839dbb48199e0cab9a48841705e0b8563d379f90"
+  }
+}

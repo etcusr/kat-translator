@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "PREPARATION_PINS_MATCH_REVIEWED_SOURCE",
+  "author_manifest": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e11-profile-gates-prep/manifest-r1.json",
+    "sha256": "cacaa291919f06200cdf9e5f177273fb3e9d1544142854492b4d2a3d133e10e4"
+  },
+  "verified_small_artifacts": 9,
+  "current_review": {
+    "path": "source-review-final-r2.json",
+    "sha256": "4aa1e189ce25409755e1a15241614bbcf39e3b45df7da8fd88618909d4580c87"
+  },
+  "reviewed_helper_shas": {
+    "snapshot_product_inputs.py": "6974379f715ca08ba22037aedd7dd88728d6905bfe362446d0bff5467c8692e6",
+    "packaged_runtime_probe.py": "6a4a9a170ac74262bc9091b75357cb6a68f579b75d2b3a1a3c1bdc34f797355a"
+  },
+  "scope": "Read small metadata/source bytes and hashes only; no reviewed-helper execution, runtime import, model/fixture reads, build or actual profile acceptance."
+}

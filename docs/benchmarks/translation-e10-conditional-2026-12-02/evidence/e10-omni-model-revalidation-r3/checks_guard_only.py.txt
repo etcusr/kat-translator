@@ -1,0 +1,138 @@
+"""Pure stdlib extraction of exact r2 report/origin checks; no model runner."""
+import math
+import pathlib
+from generation_defaults import validate_report_generation
+
+# The sidecar assigns these from exact source constants and pinned small files.
+O = None
+SOURCE_DEFAULTS = {}
+def need(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+
+
+def contract(phase):
+    ids = MINIMAL_IDS if phase == "minimal8" else ALL_IDS
+    return {"phase": phase, "fixture_ids": ids, "repeats": 2, "all_cases": phase == "functional32",
+            "tasks_by_source": TASKS, "generate_calls": len(ids) * 4,
+            "asr_calls": len(ids) * 2, "translation_calls": len(ids) * 2,
+            "unique_audio_inputs": len(ids), "child_timeout_seconds": DEADLINES[phase]}
+
+
+def verify_report(path, phase, admission_sha, fixture, profile, snap):
+    report, pin = O.json_input(path)
+    expected_fields = {"schema": "kat.omni.compatibility.v1", "host_id": "m1-max", "mode": "audio-only",
+                       "status": "pass", "environment_sha256": O.RECEIPT_SHA, "admission_sha256": admission_sha,
+                       "autocast": "none", "mps_fallback": "disabled", "model_revision": REVISION,
+                       "model_input_manifest_sha256": snap["model"]["input"]["sha256"]}
+    for key, value in expected_fields.items():
+        need(report.get(key) == value, "Wrong model report field: " + key)
+    need(report.get("mps_built") is True and report.get("mps_available") is True, "MPS not available")
+    for key in ("publisher_environment", "live_microphone", "speaker_playback"):
+        need(report.get(key) is False, "Unexpected scope: " + key)
+    plan, _ = O.json_input(O.PLAN, O.PLAN_SHA)
+    need(report.get("versions") == {r["name"]: r["version"] for r in plan["packages"]}, "Version coverage differs")
+    need(report.get("torch_file") == str(O.TORCH_INIT) and report.get("transformers_file") == str(O.TRANSFORMERS_INIT),
+         "Wrong actual Torch/Transformers origins")
+    actual = report["actual"]
+    header = snap["model"]["audio_header"]
+    need(actual.get("language_dtype") == "torch.bfloat16" and actual.get("language_device") in MPS and
+         actual.get("audio_dtype") == header["audio_dtype"] and actual.get("audio_device") in MPS,
+         "Observed language/audio dtype/device differs from pinned load policy/checkpoint")
+    need("language_attention" in actual and "audio_attention" in actual, "Missing attention observations")
+    generation_config = report["generation_config"]
+    validate_report_generation(generation_config, report.get("cases"), SOURCE_DEFAULTS)
+    need(finite_number(report.get("load_and_verify_seconds")), "Missing load/verify time")
+    ids = contract(phase)["fixture_ids"]
+    by_id = {r["id"]: r for r in fixture["cases"]}
+    expected = [(ident, task, repeat) for repeat in range(2) for ident in ids for task in TASKS[by_id[ident]["source"]]]
+    rows = report.get("cases")
+    need(isinstance(rows, list) and len(rows) == len(expected), "Wrong exact result count or empty corpus")
+    need([(r.get("fixture_id"), r.get("task"), r.get("repeat")) for r in rows] == expected,
+         "Duplicate, reordered or missing fixture/task/repeat tuple")
+    for row in rows:
+        source = by_id[row["fixture_id"]]
+        need(row.get("source") == source["source"] and row.get("fixture_origin") == source["origin"] and
+             row.get("wav_sha256") == source["wav_sha256"] and row.get("prompt") == profile["task_prompts"][row["task"]],
+             "Actual request provenance differs")
+        need(isinstance(row.get("text"), str) and row["text"].strip(), "Empty or non-text output")
+        gen = row.get("generation", {})
+        token_ids = gen.get("token_ids")
+        need(isinstance(token_ids, list) and 1 <= len(token_ids) <= 256 and
+             all(isinstance(t, int) and not isinstance(t, bool) and t >= 0 for t in token_ids) and
+             gen.get("output_tokens") == len(token_ids) and gen.get("stop") == "eos" and
+             token_ids[-1] in (248044, 248046), "Missing full token sequence or non-EOS/limited generation")
+        need(gen.get("max_new_tokens") == 256 and gen.get("do_sample") is False and
+             gen.get("temperature") is None and gen.get("eos_token_id") == [248044, 248046],
+             "Actual generation arguments changed")
+        need(isinstance(gen.get("input_embedding_tokens"), int) and gen["input_embedding_tokens"] > 0,
+             "Missing actual input embedding count")
+        need(row.get("functional_flags") == {"empty": False, "generation_limit": False}, "Helper functional failure")
+        encoded = row.get("audio_encoding", {})
+        segments = encoded.get("segments")
+        need(isinstance(segments, list) and len(segments) == 1, "Need one observed encoded segment per WAV")
+        segment = segments[0]
+        shape = segment.get("shape")
+        need(isinstance(shape, list) and len(shape) == 2 and
+             all(isinstance(v, int) and not isinstance(v, bool) and v > 0 for v in shape) and
+             shape[1] == snap["model"]["embedding_width"] and segment.get("device") in MPS and
+             segment.get("dtype") == header["connector_dtype"], "Encoded audio shape/dtype/device differs")
+        need(all(finite_number(v) for v in (row.get("seconds"), gen.get("seconds"), encoded.get("seconds"))),
+             "Missing/invalid measured operation duration")
+        for key in ("mps_allocated_bytes_after", "mps_driver_bytes_after", "process_maxrss_bytes"):
+            need(isinstance(row.get(key), int) and not isinstance(row[key], bool) and row[key] >= 0,
+                 "Missing process allocation observation: " + key)
+    repeated = []
+    for ident in ids:
+        for task in TASKS[by_id[ident]["source"]]:
+            pair = [r for r in rows if r["fixture_id"] == ident and r["task"] == task]
+            repeated.append({"fixture_id": ident, "task": task,
+                             "text_exact": pair[0]["text"] == pair[1]["text"],
+                             "token_ids_exact": pair[0]["generation"]["token_ids"] == pair[1]["generation"]["token_ids"]})
+    return {"report": pin, "phase": phase, "generate_calls": len(rows),
+            "asr_calls": len(ids) * 2, "translation_calls": len(ids) * 2, "unique_audio_inputs": len(ids),
+            "all_exact_tuples": True, "all_nonempty_terminal_eos": True, "all_generation_args_exact": True,
+            "repeat_comparisons": repeated, "actual": actual, "observed_checkpoint_dtype_match": True,
+            "quality_review": "pending separate root semantic review; completion is not quality acceptance",
+            "memory_scope": "Standalone model process; sampled MPS allocations and lifetime process RSS, not whole app",
+            "timing_scope": "Functional durations only; no paired speed claim or live/streaming latency"}
+
+
+def verify_origins(path, pid, helper_argv):
+    origins, pin = O.json_input(path)
+    need(origins.get("schema") == "kat.omni.actual-imports.v1" and origins.get("status") == "completed" and
+         origins.get("pid") == pid and origins.get("argv") == helper_argv and
+         origins.get("helper") == str(O.HELPER) and origins.get("helper_sha256") == O.HELPER_SHA and
+         origins.get("python_executable") == str(O.PYTHON.resolve(strict=True)) and
+         origins.get("python_version", [])[:2] == [3, 11] and origins.get("no_site") is True and
+         origins.get("dont_write_bytecode") is True, "Child origin/process provenance differs")
+    modules = origins["modules"]
+    required = {
+        "torch": O.TORCH_INIT, "transformers": O.TRANSFORMERS_INIT,
+        "index_omni": MODEL / "index_omni/__init__.py",
+        "index_omni.loader": MODEL / "index_omni/loader.py",
+        "index_omni.audio_generation": MODEL / "index_omni/audio_generation.py",
+        "index_omni.audio_encoding_2b35b": MODEL / "index_omni/audio_encoding_2b35b.py",
+        "index_omni.audio_frontends": MODEL / "index_omni/audio_frontends.py",
+        "transformers.models.qwen3_5.modeling_qwen3_5": O.SITE / "transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "transformers.models.qwen3_omni_moe.modeling_qwen3_omni_moe": AUDIO_CODE,
+    }
+    for name, expected in required.items():
+        need(modules.get(name) == str(expected), "Actual module origin differs: " + name)
+    roots = {"index_omni": MODEL / "index_omni", "torch": O.TORCH_INIT.parent,
+             "transformers": O.TRANSFORMERS_INIT.parent,
+             "safetensors": (O.SITE / "safetensors").resolve(strict=True),
+             "librosa": (O.SITE / "librosa").resolve(strict=True)}
+    for name, origin in modules.items():
+        root = roots[name.split(".")[0]]
+        need(pathlib.Path(origin).is_relative_to(root), "Imported module escaped pinned root: " + name)
+    paths = origins["sys_path"]
+    need(paths[:2] == [str(MODEL), str(O.SITE)], "Model/site import precedence differs")
+    need(all(p and pathlib.Path(p).resolve().is_relative_to(O.PYHOME / "lib") and
+             "site-packages" not in pathlib.Path(p).parts for p in paths[2:]),
+         "Unexpected post-helper import search path")
+    return {"receipt": pin, "required_modules": list(required), "all_recorded_origins_bound": True}

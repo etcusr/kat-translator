@@ -1,0 +1,4162 @@
+{
+  "schema_version": 1,
+  "generated_unix": 1796177339.843563,
+  "status": "verified_completed_series",
+  "config": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/sampler-screen-schedule.json",
+    "sha256": "3aaaeb51d9898f0f55912ffdf3bd4f8c510489fe12a8b9c222979d1c05fdd741"
+  },
+  "receipts": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e03/sampler-screen-receipts/state.json",
+    "sha256": "6760bde3ef97c03d10366b5a49913b9c03a71380a333505e5951ccc3cf2141d7"
+  },
+  "analyzer_sha256": "f9c8685c7ea7d8d9c4108f36bc42cda49761b6a0623aceb93b288de2956a4448",
+  "quantile_method": "nearest rank: sorted[ceil(p*n)-1]; p50 is not averaged for even n; p95 is descriptive",
+  "scopes": {
+    "ordinary": "all expected case IDs except mtp-synthetic_long_ru",
+    "stress": "mtp-synthetic_long_ru"
+  },
+  "outputs_policy": "Full translations remain unchanged in raw JSONL. Summary contains exact UTF-8 output hashes and locations; no truncation/normalization.",
+  "statistics_policy": "Warmups and functional checks excluded. Means/ranges describe observed blocks; no CI, causal claim or translation-quality score.",
+  "runs": [
+    {
+      "id": "e03-bridge-greedy-native",
+      "variant": "hy7b-greedy-native",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-bridge-greedy-native.jsonl",
+      "jsonl_sha256": "136492ce7b8aa8d3e8639dd91343ea5135f58f75eba6fa3356da4d9dac308d7e",
+      "receipt_status": "completed",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2311
+        ]
+      },
+      "observed_orders": [
+        [
+          "technical-logistics",
+          "prior-en-bank-money",
+          "mtp-en01",
+          "technical-cooling",
+          "prior-en-gender-context",
+          "technical-software",
+          "prior-ru-negation",
+          "fresh-en-ocr-boundary",
+          "prior-en-bank-river",
+          "prior-ru-bank-alone",
+          "prior-en-booking",
+          "fresh-ru-conditional",
+          "fresh-en-units",
+          "fresh-ru-ocr-list",
+          "prior-en-paragraph",
+          "fresh-en-time-modal",
+          "mtp-en02",
+          "mtp-ru02",
+          "challenge-roles",
+          "prior-en-bank-alone",
+          "prior-ru-paragraph",
+          "prior-ru-booking",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "challenge-numbers",
+          "fresh-ru-document",
+          "challenge-condition",
+          "prior-ru-time",
+          "fresh-en-roles",
+          "prior-ru-bank-context",
+          "challenge-dates",
+          "prior-en-negation",
+          "prior-ru-airport",
+          "mtp-synthetic_long_ru",
+          "fresh-ru-embedded-instruction",
+          "mtp-ru01",
+          "technical-standby",
+          "prior-en-time"
+        ]
+      ],
+      "measured_count": 38,
+      "skipped_count": 0,
+      "warmup_count": 2,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 38,
+          "expected_requests": 38,
+          "successful_requests": 38,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 38,
+            "sum": 112.29849495796952,
+            "mean": 2.955223551525514,
+            "p50": 1.6164094581035897,
+            "p95": 8.028401624993421,
+            "min": 0.4726138749392703,
+            "max": 17.056196333956905,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 38,
+              "sum": 0.017701791948638856,
+              "mean": 0.0004658366302273383,
+              "p50": 0.00033795798663049936,
+              "p95": 0.0011600840371102095,
+              "min": 0.00019320903811603785,
+              "max": 0.0013241670094430447,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 38,
+              "sum": 112.28079316602089,
+              "mean": 2.9547577148952864,
+              "p50": 1.6160184580367059,
+              "p95": 8.02730658405926,
+              "min": 0.4724185839295387,
+              "max": 17.05487216694746,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 38,
+              "sum": 18.205800377,
+              "mean": 0.4791000099210526,
+              "p50": 0.333861542,
+              "p95": 1.37281825,
+              "min": 0.13551875,
+              "max": 3.077344959,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 417862384,
+              "resident": 5603344384,
+              "resident_process_peak": 5603377152,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 417862384,
+            "process_footprint_sampled_peak_mib": 398.50462341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 37,
+          "expected_requests": 37,
+          "successful_requests": 37,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 37,
+            "sum": 95.24229862401262,
+            "mean": 2.574116179027368,
+            "p50": 1.6164094581035897,
+            "p95": 7.199229040998034,
+            "min": 0.4726138749392703,
+            "max": 8.028401624993421,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 37,
+              "sum": 0.016377624939195812,
+              "mean": 0.00044263851187015707,
+              "p50": 0.00033795798663049936,
+              "p95": 0.0011457500513643026,
+              "min": 0.00019320903811603785,
+              "max": 0.0011600840371102095,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 37,
+              "sum": 95.22592099907342,
+              "mean": 2.573673540515498,
+              "p50": 1.6160184580367059,
+              "p95": 7.198093875078484,
+              "min": 0.4724185839295387,
+              "max": 8.02730658405926,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 37,
+              "sum": 15.128455418,
+              "mean": 0.40887717345945945,
+              "p50": 0.333861542,
+              "p95": 1.244844,
+              "min": 0.13551875,
+              "max": 1.37281825,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 417796848,
+              "resident": 5603344384,
+              "resident_process_peak": 5603377152,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 417796848,
+            "process_footprint_sampled_peak_mib": 398.44212341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 1,
+          "expected_requests": 1,
+          "successful_requests": 1,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 1,
+            "sum": 17.056196333956905,
+            "mean": 17.056196333956905,
+            "p50": 17.056196333956905,
+            "p95": 17.056196333956905,
+            "min": 17.056196333956905,
+            "max": 17.056196333956905,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 1,
+              "sum": 0.0013241670094430447,
+              "mean": 0.0013241670094430447,
+              "p50": 0.0013241670094430447,
+              "p95": 0.0013241670094430447,
+              "min": 0.0013241670094430447,
+              "max": 0.0013241670094430447,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 1,
+              "sum": 17.05487216694746,
+              "mean": 17.05487216694746,
+              "p50": 17.05487216694746,
+              "p95": 17.05487216694746,
+              "min": 17.05487216694746,
+              "max": 17.05487216694746,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 1,
+              "sum": 3.077344959,
+              "mean": 3.077344959,
+              "p50": 3.077344959,
+              "p95": 3.077344959,
+              "min": 3.077344959,
+              "max": 3.077344959,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 417862384,
+              "resident": 5603344384,
+              "resident_process_peak": 5603360768,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 417862384,
+            "process_footprint_sampled_peak_mib": 398.50462341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e03-bridge-greedy-native",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 112.29849495796952,
+                "mean": 2.955223551525514,
+                "p50": 1.6164094581035897,
+                "p95": 8.028401624993421,
+                "min": 0.4726138749392703,
+                "max": 17.056196333956905,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.017701791948638856,
+                  "mean": 0.0004658366302273383,
+                  "p50": 0.00033795798663049936,
+                  "p95": 0.0011600840371102095,
+                  "min": 0.00019320903811603785,
+                  "max": 0.0013241670094430447,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 112.28079316602089,
+                  "mean": 2.9547577148952864,
+                  "p50": 1.6160184580367059,
+                  "p95": 8.02730658405926,
+                  "min": 0.4724185839295387,
+                  "max": 17.05487216694746,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.205800377,
+                  "mean": 0.4791000099210526,
+                  "p50": 0.333861542,
+                  "p95": 1.37281825,
+                  "min": 0.13551875,
+                  "max": 3.077344959,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417862384,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603377152,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417862384,
+                "process_footprint_sampled_peak_mib": 398.50462341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 95.24229862401262,
+                "mean": 2.574116179027368,
+                "p50": 1.6164094581035897,
+                "p95": 7.199229040998034,
+                "min": 0.4726138749392703,
+                "max": 8.028401624993421,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.016377624939195812,
+                  "mean": 0.00044263851187015707,
+                  "p50": 0.00033795798663049936,
+                  "p95": 0.0011457500513643026,
+                  "min": 0.00019320903811603785,
+                  "max": 0.0011600840371102095,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 95.22592099907342,
+                  "mean": 2.573673540515498,
+                  "p50": 1.6160184580367059,
+                  "p95": 7.198093875078484,
+                  "min": 0.4724185839295387,
+                  "max": 8.02730658405926,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.128455418,
+                  "mean": 0.40887717345945945,
+                  "p50": 0.333861542,
+                  "p95": 1.244844,
+                  "min": 0.13551875,
+                  "max": 1.37281825,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417796848,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603377152,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417796848,
+                "process_footprint_sampled_peak_mib": 398.44212341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 17.056196333956905,
+                "mean": 17.056196333956905,
+                "p50": 17.056196333956905,
+                "p95": 17.056196333956905,
+                "min": 17.056196333956905,
+                "max": 17.056196333956905,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0013241670094430447,
+                  "mean": 0.0013241670094430447,
+                  "p50": 0.0013241670094430447,
+                  "p95": 0.0013241670094430447,
+                  "min": 0.0013241670094430447,
+                  "max": 0.0013241670094430447,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 17.05487216694746,
+                  "mean": 17.05487216694746,
+                  "p50": 17.05487216694746,
+                  "p95": 17.05487216694746,
+                  "min": 17.05487216694746,
+                  "max": 17.05487216694746,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 3.077344959,
+                  "mean": 3.077344959,
+                  "p50": 3.077344959,
+                  "p95": 3.077344959,
+                  "min": 3.077344959,
+                  "max": 3.077344959,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417862384,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603360768,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417862384,
+                "process_footprint_sampled_peak_mib": 398.50462341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 417862384,
+          "resident": 5603344384,
+          "resident_process_peak": 5603377152,
+          "thermal": 0,
+          "metal_allocated": 5482201088
+        },
+        "process_footprint_sampled_peak_bytes": 417862384,
+        "process_footprint_sampled_peak_mib": 398.50462341308594,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 38,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 38
+        },
+        "warmup": {
+          "0": 2
+        },
+        "checks": {}
+      },
+      "skipped": [],
+      "output_hashes": {
+        "prior-ru-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+              "utf8_bytes": 61,
+              "characters": 61
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42",
+              "utf8_bytes": 66,
+              "characters": 66
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8",
+              "utf8_bytes": 86,
+              "characters": 86
+            }
+          ],
+          "distinct_successful_hashes": [
+            "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+              "utf8_bytes": 74,
+              "characters": 74
+            }
+          ],
+          "distinct_successful_hashes": [
+            "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c",
+              "utf8_bytes": 30,
+              "characters": 30
+            }
+          ],
+          "distinct_successful_hashes": [
+            "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e18209bc2cd6f9b8a0e50010f6d4305f4260f268e07c003acc41f9660b137f2b",
+              "utf8_bytes": 110,
+              "characters": 110
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e18209bc2cd6f9b8a0e50010f6d4305f4260f268e07c003acc41f9660b137f2b"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "522eb138f4afb075fd067569c3d44cbf914230f10d48ba20101fca0e8976746d",
+              "utf8_bytes": 312,
+              "characters": 312
+            }
+          ],
+          "distinct_successful_hashes": [
+            "522eb138f4afb075fd067569c3d44cbf914230f10d48ba20101fca0e8976746d"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7",
+              "utf8_bytes": 104,
+              "characters": 57
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+              "utf8_bytes": 105,
+              "characters": 58
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490",
+              "utf8_bytes": 128,
+              "characters": 69
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171",
+              "utf8_bytes": 118,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+              "utf8_bytes": 34,
+              "characters": 19
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-river": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2",
+              "utf8_bytes": 117,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-money": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+              "utf8_bytes": 95,
+              "characters": 52
+            }
+          ],
+          "distinct_successful_hashes": [
+            "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-gender-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd",
+              "utf8_bytes": 135,
+              "characters": 75
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bb388c9ad97ec543399acedc9441d72fd915621755bb0494559a2fe545e6d961",
+              "utf8_bytes": 515,
+              "characters": 285
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bb388c9ad97ec543399acedc9441d72fd915621755bb0494559a2fe545e6d961"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6",
+              "utf8_bytes": 135,
+              "characters": 73
+            }
+          ],
+          "distinct_successful_hashes": [
+            "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b4b0402e840ff93185c2a126a46a45a296e855612b5f72a3ba0fc0a83136eac7",
+              "utf8_bytes": 505,
+              "characters": 271
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b4b0402e840ff93185c2a126a46a45a296e855612b5f72a3ba0fc0a83136eac7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621",
+              "utf8_bytes": 140,
+              "characters": 140
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "87a9fc94fc544ae9b524e6e39f26fee88cc8e8ef824910dc92c27914f09aaba3",
+              "utf8_bytes": 132,
+              "characters": 132
+            }
+          ],
+          "distinct_successful_hashes": [
+            "87a9fc94fc544ae9b524e6e39f26fee88cc8e8ef824910dc92c27914f09aaba3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-synthetic_long_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "57a0bc76114841e5f6a1740f61e07e2242042b2184c6a5ca66fe1ae09116a92c",
+              "utf8_bytes": 1891,
+              "characters": 1891
+            }
+          ],
+          "distinct_successful_hashes": [
+            "57a0bc76114841e5f6a1740f61e07e2242042b2184c6a5ca66fe1ae09116a92c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-travel_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39",
+              "utf8_bytes": 83,
+              "characters": 83
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-cooling": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "96b302e476b68bf84a9b57605ad3796ea0419b8ed848da455980570d65791c86",
+              "utf8_bytes": 974,
+              "characters": 974
+            }
+          ],
+          "distinct_successful_hashes": [
+            "96b302e476b68bf84a9b57605ad3796ea0419b8ed848da455980570d65791c86"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-software": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "3ec736a3647b29d9d8531fec7e4a0654e9131e6479173e5c2a1528bc611f8fa7",
+              "utf8_bytes": 909,
+              "characters": 909
+            }
+          ],
+          "distinct_successful_hashes": [
+            "3ec736a3647b29d9d8531fec7e4a0654e9131e6479173e5c2a1528bc611f8fa7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-logistics": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e77a859aa17c98226f71f151818c872f23f00faea6e24fcca793237d0acebe1e",
+              "utf8_bytes": 926,
+              "characters": 926
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e77a859aa17c98226f71f151818c872f23f00faea6e24fcca793237d0acebe1e"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-standby": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f5fe4e08ce3c2242220042f4421689e07581fb374d429776a63c6adebf512073",
+              "utf8_bytes": 820,
+              "characters": 820
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f5fe4e08ce3c2242220042f4421689e07581fb374d429776a63c6adebf512073"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-dates": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e493c8f8298c52a525a14c3198b08a525de13c231b2c60eac08816f08140ed43",
+              "utf8_bytes": 177,
+              "characters": 177
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e493c8f8298c52a525a14c3198b08a525de13c231b2c60eac08816f08140ed43"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-condition": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1696000aa57db1700ab6d819a41060065efd4a827022a3b6b101feb02dc1d293",
+              "utf8_bytes": 305,
+              "characters": 167
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1696000aa57db1700ab6d819a41060065efd4a827022a3b6b101feb02dc1d293"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-numbers": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "324c40f92702fb2ce74259c108707f0a9f42d557d603e960182c2246a0c3c619",
+              "utf8_bytes": 294,
+              "characters": 171
+            }
+          ],
+          "distinct_successful_hashes": [
+            "324c40f92702fb2ce74259c108707f0a9f42d557d603e960182c2246a0c3c619"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ce8f715fffdc348a1d48f76778e6e610a33106d157e7fe0376f63cc33038a1f9",
+              "utf8_bytes": 177,
+              "characters": 177
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ce8f715fffdc348a1d48f76778e6e610a33106d157e7fe0376f63cc33038a1f9"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-conditional": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "69b477cfe15227ea27efeb9295eb9bac3384551e17009e3d95b7b8dcdfa955a7",
+              "utf8_bytes": 160,
+              "characters": 160
+            }
+          ],
+          "distinct_successful_hashes": [
+            "69b477cfe15227ea27efeb9295eb9bac3384551e17009e3d95b7b8dcdfa955a7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "32669e54eeeb792e130c77164fbd137878e0ebae06097239735dcff3b02f2b7a",
+              "utf8_bytes": 276,
+              "characters": 152
+            }
+          ],
+          "distinct_successful_hashes": [
+            "32669e54eeeb792e130c77164fbd137878e0ebae06097239735dcff3b02f2b7a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-ocr-list": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "16e69d99ac4171ad06c493858fd59058711efdf32b4de552fd1d210bcc12b3a4",
+              "utf8_bytes": 147,
+              "characters": 141
+            }
+          ],
+          "distinct_successful_hashes": [
+            "16e69d99ac4171ad06c493858fd59058711efdf32b4de552fd1d210bcc12b3a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-time-modal": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040",
+              "utf8_bytes": 320,
+              "characters": 174
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-embedded-instruction": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc",
+              "utf8_bytes": 212,
+              "characters": 212
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-units": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36",
+              "utf8_bytes": 267,
+              "characters": 159
+            }
+          ],
+          "distinct_successful_hashes": [
+            "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-document": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914",
+              "utf8_bytes": 426,
+              "characters": 426
+            }
+          ],
+          "distinct_successful_hashes": [
+            "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-ocr-boundary": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f1c58450ee6e715e425445c146daead7a9d3eb9a2124487b723401ef3cdc14c2",
+              "utf8_bytes": 637,
+              "characters": 349
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f1c58450ee6e715e425445c146daead7a9d3eb9a2124487b723401ef3cdc14c2"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "first_token/first_useful are run-relative; total includes count",
+      "functional_checks": [],
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 0.42708024999592453,
+          "metrics": {
+            "footprint": 394760896,
+            "resident": 5579931648,
+            "resident_process_peak": 5579931648,
+            "thermal": 0,
+            "metal_allocated": 5481414656
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    },
+    {
+      "id": "e03-bridge-greedy-hf",
+      "variant": "hy7b-greedy-hf7b",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-bridge-greedy-hf.jsonl",
+      "jsonl_sha256": "4f2d1ff57860613874e5219a6e08d5e49981073d63d05bd8073a766711b5b105",
+      "receipt_status": "completed",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2311
+        ]
+      },
+      "observed_orders": [
+        [
+          "technical-logistics",
+          "prior-en-bank-money",
+          "mtp-en01",
+          "technical-cooling",
+          "prior-en-gender-context",
+          "technical-software",
+          "prior-ru-negation",
+          "fresh-en-ocr-boundary",
+          "prior-en-bank-river",
+          "prior-ru-bank-alone",
+          "prior-en-booking",
+          "fresh-ru-conditional",
+          "fresh-en-units",
+          "fresh-ru-ocr-list",
+          "prior-en-paragraph",
+          "fresh-en-time-modal",
+          "mtp-en02",
+          "mtp-ru02",
+          "challenge-roles",
+          "prior-en-bank-alone",
+          "prior-ru-paragraph",
+          "prior-ru-booking",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "challenge-numbers",
+          "fresh-ru-document",
+          "challenge-condition",
+          "prior-ru-time",
+          "fresh-en-roles",
+          "prior-ru-bank-context",
+          "challenge-dates",
+          "prior-en-negation",
+          "prior-ru-airport",
+          "mtp-synthetic_long_ru",
+          "fresh-ru-embedded-instruction",
+          "mtp-ru01",
+          "technical-standby",
+          "prior-en-time"
+        ]
+      ],
+      "measured_count": 38,
+      "skipped_count": 0,
+      "warmup_count": 2,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 38,
+          "expected_requests": 38,
+          "successful_requests": 38,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 38,
+            "sum": 109.60587683622725,
+            "mean": 2.8843651799007173,
+            "p50": 1.6129841250367463,
+            "p95": 8.093876707949676,
+            "min": 0.4618936670012772,
+            "max": 16.758726791013032,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 38,
+              "sum": 0.01807866827584803,
+              "mean": 0.0004757544283117903,
+              "p50": 0.0003146659582853317,
+              "p95": 0.001437207916751504,
+              "min": 0.00017866701819002628,
+              "max": 0.0014469580492004752,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 38,
+              "sum": 109.5877981679514,
+              "mean": 2.8838894254724052,
+              "p50": 1.6125956249888986,
+              "p95": 8.092766249901615,
+              "min": 0.4617149999830872,
+              "max": 16.757407541037537,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 38,
+              "sum": 18.324231877,
+              "mean": 0.4822166283421052,
+              "p50": 0.320230125,
+              "p95": 1.429807708,
+              "min": 0.136618334,
+              "max": 2.991698333,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 420254448,
+              "resident": 5605720064,
+              "resident_process_peak": 5605752832,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 420254448,
+            "process_footprint_sampled_peak_mib": 400.78587341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 37,
+          "expected_requests": 37,
+          "successful_requests": 37,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 37,
+            "sum": 92.84715004521422,
+            "mean": 2.5093824336544386,
+            "p50": 1.6129841250367463,
+            "p95": 6.996325833024457,
+            "min": 0.4618936670012772,
+            "max": 8.093876707949676,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 37,
+              "sum": 0.01675941830035299,
+              "mean": 0.00045295725136089166,
+              "p50": 0.0003146659582853317,
+              "p95": 0.001437207916751504,
+              "min": 0.00017866701819002628,
+              "max": 0.0014469580492004752,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 37,
+              "sum": 92.83039062691387,
+              "mean": 2.5089294764030776,
+              "p50": 1.6125956249888986,
+              "p95": 6.995007624966092,
+              "min": 0.4617149999830872,
+              "max": 8.092766249901615,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 37,
+              "sum": 15.332533544,
+              "mean": 0.41439279848648647,
+              "p50": 0.320230125,
+              "p95": 1.201403208,
+              "min": 0.136618334,
+              "max": 1.429807708,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 420172528,
+              "resident": 5605720064,
+              "resident_process_peak": 5605752832,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 420172528,
+            "process_footprint_sampled_peak_mib": 400.70774841308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 1,
+          "expected_requests": 1,
+          "successful_requests": 1,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 1,
+            "sum": 16.758726791013032,
+            "mean": 16.758726791013032,
+            "p50": 16.758726791013032,
+            "p95": 16.758726791013032,
+            "min": 16.758726791013032,
+            "max": 16.758726791013032,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 1,
+              "sum": 0.0013192499754950404,
+              "mean": 0.0013192499754950404,
+              "p50": 0.0013192499754950404,
+              "p95": 0.0013192499754950404,
+              "min": 0.0013192499754950404,
+              "max": 0.0013192499754950404,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 1,
+              "sum": 16.757407541037537,
+              "mean": 16.757407541037537,
+              "p50": 16.757407541037537,
+              "p95": 16.757407541037537,
+              "min": 16.757407541037537,
+              "max": 16.757407541037537,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 1,
+              "sum": 2.991698333,
+              "mean": 2.991698333,
+              "p50": 2.991698333,
+              "p95": 2.991698333,
+              "min": 2.991698333,
+              "max": 2.991698333,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 420254448,
+              "resident": 5605720064,
+              "resident_process_peak": 5605752832,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 420254448,
+            "process_footprint_sampled_peak_mib": 400.78587341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e03-bridge-greedy-hf",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 109.60587683622725,
+                "mean": 2.8843651799007173,
+                "p50": 1.6129841250367463,
+                "p95": 8.093876707949676,
+                "min": 0.4618936670012772,
+                "max": 16.758726791013032,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.01807866827584803,
+                  "mean": 0.0004757544283117903,
+                  "p50": 0.0003146659582853317,
+                  "p95": 0.001437207916751504,
+                  "min": 0.00017866701819002628,
+                  "max": 0.0014469580492004752,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 109.5877981679514,
+                  "mean": 2.8838894254724052,
+                  "p50": 1.6125956249888986,
+                  "p95": 8.092766249901615,
+                  "min": 0.4617149999830872,
+                  "max": 16.757407541037537,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.324231877,
+                  "mean": 0.4822166283421052,
+                  "p50": 0.320230125,
+                  "p95": 1.429807708,
+                  "min": 0.136618334,
+                  "max": 2.991698333,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420254448,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420254448,
+                "process_footprint_sampled_peak_mib": 400.78587341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 92.84715004521422,
+                "mean": 2.5093824336544386,
+                "p50": 1.6129841250367463,
+                "p95": 6.996325833024457,
+                "min": 0.4618936670012772,
+                "max": 8.093876707949676,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.01675941830035299,
+                  "mean": 0.00045295725136089166,
+                  "p50": 0.0003146659582853317,
+                  "p95": 0.001437207916751504,
+                  "min": 0.00017866701819002628,
+                  "max": 0.0014469580492004752,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 92.83039062691387,
+                  "mean": 2.5089294764030776,
+                  "p50": 1.6125956249888986,
+                  "p95": 6.995007624966092,
+                  "min": 0.4617149999830872,
+                  "max": 8.092766249901615,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.332533544,
+                  "mean": 0.41439279848648647,
+                  "p50": 0.320230125,
+                  "p95": 1.201403208,
+                  "min": 0.136618334,
+                  "max": 1.429807708,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420172528,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420172528,
+                "process_footprint_sampled_peak_mib": 400.70774841308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 16.758726791013032,
+                "mean": 16.758726791013032,
+                "p50": 16.758726791013032,
+                "p95": 16.758726791013032,
+                "min": 16.758726791013032,
+                "max": 16.758726791013032,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0013192499754950404,
+                  "mean": 0.0013192499754950404,
+                  "p50": 0.0013192499754950404,
+                  "p95": 0.0013192499754950404,
+                  "min": 0.0013192499754950404,
+                  "max": 0.0013192499754950404,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 16.757407541037537,
+                  "mean": 16.757407541037537,
+                  "p50": 16.757407541037537,
+                  "p95": 16.757407541037537,
+                  "min": 16.757407541037537,
+                  "max": 16.757407541037537,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 2.991698333,
+                  "mean": 2.991698333,
+                  "p50": 2.991698333,
+                  "p95": 2.991698333,
+                  "min": 2.991698333,
+                  "max": 2.991698333,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420254448,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420254448,
+                "process_footprint_sampled_peak_mib": 400.78587341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 420254448,
+          "resident": 5605720064,
+          "resident_process_peak": 5605752832,
+          "thermal": 0,
+          "metal_allocated": 5482201088
+        },
+        "process_footprint_sampled_peak_bytes": 420254448,
+        "process_footprint_sampled_peak_mib": 400.78587341308594,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 38,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 38
+        },
+        "warmup": {
+          "0": 2
+        },
+        "checks": {}
+      },
+      "skipped": [],
+      "output_hashes": {
+        "prior-ru-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+              "utf8_bytes": 61,
+              "characters": 61
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42",
+              "utf8_bytes": 66,
+              "characters": 66
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f612f7e0e262772df684510517084fe474bf4eb5c7d9a871d0c1f9d271058d42"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8",
+              "utf8_bytes": 86,
+              "characters": 86
+            }
+          ],
+          "distinct_successful_hashes": [
+            "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+              "utf8_bytes": 74,
+              "characters": 74
+            }
+          ],
+          "distinct_successful_hashes": [
+            "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c",
+              "utf8_bytes": 30,
+              "characters": 30
+            }
+          ],
+          "distinct_successful_hashes": [
+            "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e18209bc2cd6f9b8a0e50010f6d4305f4260f268e07c003acc41f9660b137f2b",
+              "utf8_bytes": 110,
+              "characters": 110
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e18209bc2cd6f9b8a0e50010f6d4305f4260f268e07c003acc41f9660b137f2b"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "522eb138f4afb075fd067569c3d44cbf914230f10d48ba20101fca0e8976746d",
+              "utf8_bytes": 312,
+              "characters": 312
+            }
+          ],
+          "distinct_successful_hashes": [
+            "522eb138f4afb075fd067569c3d44cbf914230f10d48ba20101fca0e8976746d"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7",
+              "utf8_bytes": 104,
+              "characters": 57
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+              "utf8_bytes": 105,
+              "characters": 58
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490",
+              "utf8_bytes": 128,
+              "characters": 69
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171",
+              "utf8_bytes": 118,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+              "utf8_bytes": 34,
+              "characters": 19
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-river": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2",
+              "utf8_bytes": 117,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-money": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+              "utf8_bytes": 95,
+              "characters": 52
+            }
+          ],
+          "distinct_successful_hashes": [
+            "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-gender-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd",
+              "utf8_bytes": 135,
+              "characters": 75
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "bb388c9ad97ec543399acedc9441d72fd915621755bb0494559a2fe545e6d961",
+              "utf8_bytes": 515,
+              "characters": 285
+            }
+          ],
+          "distinct_successful_hashes": [
+            "bb388c9ad97ec543399acedc9441d72fd915621755bb0494559a2fe545e6d961"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6",
+              "utf8_bytes": 135,
+              "characters": 73
+            }
+          ],
+          "distinct_successful_hashes": [
+            "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "b4b0402e840ff93185c2a126a46a45a296e855612b5f72a3ba0fc0a83136eac7",
+              "utf8_bytes": 505,
+              "characters": 271
+            }
+          ],
+          "distinct_successful_hashes": [
+            "b4b0402e840ff93185c2a126a46a45a296e855612b5f72a3ba0fc0a83136eac7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621",
+              "utf8_bytes": 140,
+              "characters": 140
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "87a9fc94fc544ae9b524e6e39f26fee88cc8e8ef824910dc92c27914f09aaba3",
+              "utf8_bytes": 132,
+              "characters": 132
+            }
+          ],
+          "distinct_successful_hashes": [
+            "87a9fc94fc544ae9b524e6e39f26fee88cc8e8ef824910dc92c27914f09aaba3"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-synthetic_long_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "57a0bc76114841e5f6a1740f61e07e2242042b2184c6a5ca66fe1ae09116a92c",
+              "utf8_bytes": 1891,
+              "characters": 1891
+            }
+          ],
+          "distinct_successful_hashes": [
+            "57a0bc76114841e5f6a1740f61e07e2242042b2184c6a5ca66fe1ae09116a92c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-travel_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39",
+              "utf8_bytes": 83,
+              "characters": 83
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-cooling": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "96b302e476b68bf84a9b57605ad3796ea0419b8ed848da455980570d65791c86",
+              "utf8_bytes": 974,
+              "characters": 974
+            }
+          ],
+          "distinct_successful_hashes": [
+            "96b302e476b68bf84a9b57605ad3796ea0419b8ed848da455980570d65791c86"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-software": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "3ec736a3647b29d9d8531fec7e4a0654e9131e6479173e5c2a1528bc611f8fa7",
+              "utf8_bytes": 909,
+              "characters": 909
+            }
+          ],
+          "distinct_successful_hashes": [
+            "3ec736a3647b29d9d8531fec7e4a0654e9131e6479173e5c2a1528bc611f8fa7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-logistics": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e77a859aa17c98226f71f151818c872f23f00faea6e24fcca793237d0acebe1e",
+              "utf8_bytes": 926,
+              "characters": 926
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e77a859aa17c98226f71f151818c872f23f00faea6e24fcca793237d0acebe1e"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-standby": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f5fe4e08ce3c2242220042f4421689e07581fb374d429776a63c6adebf512073",
+              "utf8_bytes": 820,
+              "characters": 820
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f5fe4e08ce3c2242220042f4421689e07581fb374d429776a63c6adebf512073"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-dates": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e493c8f8298c52a525a14c3198b08a525de13c231b2c60eac08816f08140ed43",
+              "utf8_bytes": 177,
+              "characters": 177
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e493c8f8298c52a525a14c3198b08a525de13c231b2c60eac08816f08140ed43"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-condition": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1696000aa57db1700ab6d819a41060065efd4a827022a3b6b101feb02dc1d293",
+              "utf8_bytes": 305,
+              "characters": 167
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1696000aa57db1700ab6d819a41060065efd4a827022a3b6b101feb02dc1d293"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-numbers": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "324c40f92702fb2ce74259c108707f0a9f42d557d603e960182c2246a0c3c619",
+              "utf8_bytes": 294,
+              "characters": 171
+            }
+          ],
+          "distinct_successful_hashes": [
+            "324c40f92702fb2ce74259c108707f0a9f42d557d603e960182c2246a0c3c619"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ce8f715fffdc348a1d48f76778e6e610a33106d157e7fe0376f63cc33038a1f9",
+              "utf8_bytes": 177,
+              "characters": 177
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ce8f715fffdc348a1d48f76778e6e610a33106d157e7fe0376f63cc33038a1f9"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-conditional": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "69b477cfe15227ea27efeb9295eb9bac3384551e17009e3d95b7b8dcdfa955a7",
+              "utf8_bytes": 160,
+              "characters": 160
+            }
+          ],
+          "distinct_successful_hashes": [
+            "69b477cfe15227ea27efeb9295eb9bac3384551e17009e3d95b7b8dcdfa955a7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "32669e54eeeb792e130c77164fbd137878e0ebae06097239735dcff3b02f2b7a",
+              "utf8_bytes": 276,
+              "characters": 152
+            }
+          ],
+          "distinct_successful_hashes": [
+            "32669e54eeeb792e130c77164fbd137878e0ebae06097239735dcff3b02f2b7a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-ocr-list": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "16e69d99ac4171ad06c493858fd59058711efdf32b4de552fd1d210bcc12b3a4",
+              "utf8_bytes": 147,
+              "characters": 141
+            }
+          ],
+          "distinct_successful_hashes": [
+            "16e69d99ac4171ad06c493858fd59058711efdf32b4de552fd1d210bcc12b3a4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-time-modal": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040",
+              "utf8_bytes": 320,
+              "characters": 174
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-embedded-instruction": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc",
+              "utf8_bytes": 212,
+              "characters": 212
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-units": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36",
+              "utf8_bytes": 267,
+              "characters": 159
+            }
+          ],
+          "distinct_successful_hashes": [
+            "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-document": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914",
+              "utf8_bytes": 426,
+              "characters": 426
+            }
+          ],
+          "distinct_successful_hashes": [
+            "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-ocr-boundary": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f1c58450ee6e715e425445c146daead7a9d3eb9a2124487b723401ef3cdc14c2",
+              "utf8_bytes": 637,
+              "characters": 349
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f1c58450ee6e715e425445c146daead7a9d3eb9a2124487b723401ef3cdc14c2"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "first_token/first_useful are run-relative; total includes count",
+      "functional_checks": [],
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 0.4264819159870967,
+          "metrics": {
+            "footprint": 396284608,
+            "resident": 5581455360,
+            "resident_process_peak": 5581455360,
+            "thermal": 0,
+            "metal_allocated": 5481414656
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    },
+    {
+      "id": "e03-readme-seed2301-hf",
+      "variant": "hy7b-readme-hf7b",
+      "result": "<REPO>/.build/translation-continuation-2026-12-01/e03/e03-readme-seed2301-hf.jsonl",
+      "jsonl_sha256": "48e649d9bdf607cd47443225e18d2d8d8d2bd1fb24e0ee43551a5e344ab2e1d6",
+      "receipt_status": "completed",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "expected_passes": 1,
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "order_seed": {
+        "kind": "per_pass_seed",
+        "values": [
+          2311
+        ]
+      },
+      "observed_orders": [
+        [
+          "technical-logistics",
+          "prior-en-bank-money",
+          "mtp-en01",
+          "technical-cooling",
+          "prior-en-gender-context",
+          "technical-software",
+          "prior-ru-negation",
+          "fresh-en-ocr-boundary",
+          "prior-en-bank-river",
+          "prior-ru-bank-alone",
+          "prior-en-booking",
+          "fresh-ru-conditional",
+          "fresh-en-units",
+          "fresh-ru-ocr-list",
+          "prior-en-paragraph",
+          "fresh-en-time-modal",
+          "mtp-en02",
+          "mtp-ru02",
+          "challenge-roles",
+          "prior-en-bank-alone",
+          "prior-ru-paragraph",
+          "prior-ru-booking",
+          "mtp-travel_ru",
+          "prior-en-airport",
+          "challenge-numbers",
+          "fresh-ru-document",
+          "challenge-condition",
+          "prior-ru-time",
+          "fresh-en-roles",
+          "prior-ru-bank-context",
+          "challenge-dates",
+          "prior-en-negation",
+          "prior-ru-airport",
+          "mtp-synthetic_long_ru",
+          "fresh-ru-embedded-instruction",
+          "mtp-ru01",
+          "technical-standby",
+          "prior-en-time"
+        ]
+      ],
+      "measured_count": 38,
+      "skipped_count": 0,
+      "warmup_count": 2,
+      "scopes": {
+        "all": {
+          "expected_cases_per_pass": 38,
+          "expected_requests": 38,
+          "successful_requests": 38,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 38,
+            "sum": 105.9940553328488,
+            "mean": 2.7893172456012842,
+            "p50": 1.5220420829718933,
+            "p95": 7.367810334078968,
+            "min": 0.448195792036131,
+            "max": 16.311754290945828,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 38,
+              "sum": 0.017960787983611226,
+              "mean": 0.00047265231535819014,
+              "p50": 0.0003287079744040966,
+              "p95": 0.0014497500378638506,
+              "min": 0.00019358296412974596,
+              "max": 0.0019163329852744937,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 38,
+              "sum": 105.97609454486519,
+              "mean": 2.7888445932859263,
+              "p50": 1.521598874940537,
+              "p95": 7.366654750076123,
+              "min": 0.4479580420302227,
+              "max": 16.310304540907964,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 38,
+              "sum": 18.124801752,
+              "mean": 0.4769684671578947,
+              "p50": 0.327180334,
+              "p95": 1.313272875,
+              "min": 0.117926209,
+              "max": 3.06339925,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 418714352,
+              "resident": 5604261888,
+              "resident_process_peak": 5604261888,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 418714352,
+            "process_footprint_sampled_peak_mib": 399.31712341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "ordinary": {
+          "expected_cases_per_pass": 37,
+          "expected_requests": 37,
+          "successful_requests": 37,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 37,
+            "sum": 89.68230104190297,
+            "mean": 2.4238459741054856,
+            "p50": 1.5220420829718933,
+            "p95": 6.840611541992985,
+            "min": 0.448195792036131,
+            "max": 7.367810334078968,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 37,
+              "sum": 0.016511037945747375,
+              "mean": 0.00044624426880398313,
+              "p50": 0.0003287079744040966,
+              "p95": 0.0011555840028449893,
+              "min": 0.00019358296412974596,
+              "max": 0.0019163329852744937,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 37,
+              "sum": 89.66579000395723,
+              "mean": 2.4233997298366816,
+              "p50": 1.521598874940537,
+              "p95": 6.839555416954681,
+              "min": 0.4479580420302227,
+              "max": 7.366654750076123,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 37,
+              "sum": 15.061402502,
+              "mean": 0.4070649324864865,
+              "p50": 0.327180334,
+              "p95": 1.234335375,
+              "min": 0.117926209,
+              "max": 1.313272875,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 418632432,
+              "resident": 5604261888,
+              "resident_process_peak": 5604261888,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 418632432,
+            "process_footprint_sampled_peak_mib": 399.23899841308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        },
+        "stress": {
+          "expected_cases_per_pass": 1,
+          "expected_requests": 1,
+          "successful_requests": 1,
+          "skipped_requests": 0,
+          "complete": true,
+          "latency": {
+            "n": 1,
+            "sum": 16.311754290945828,
+            "mean": 16.311754290945828,
+            "p50": 16.311754290945828,
+            "p95": 16.311754290945828,
+            "min": 16.311754290945828,
+            "max": 16.311754290945828,
+            "time_key": "total_seconds"
+          },
+          "components": {
+            "count_seconds": {
+              "n": 1,
+              "sum": 0.0014497500378638506,
+              "mean": 0.0014497500378638506,
+              "p50": 0.0014497500378638506,
+              "p95": 0.0014497500378638506,
+              "min": 0.0014497500378638506,
+              "max": 0.0014497500378638506,
+              "missing": 0
+            },
+            "run_seconds": {
+              "n": 1,
+              "sum": 16.310304540907964,
+              "mean": 16.310304540907964,
+              "p50": 16.310304540907964,
+              "p95": 16.310304540907964,
+              "min": 16.310304540907964,
+              "max": 16.310304540907964,
+              "missing": 0
+            },
+            "first_token_seconds": {
+              "n": 1,
+              "sum": 3.06339925,
+              "mean": 3.06339925,
+              "p50": 3.06339925,
+              "p95": 3.06339925,
+              "min": 3.06339925,
+              "max": 3.06339925,
+              "missing": 0
+            }
+          },
+          "memory": {
+            "sampled_peak_by_metric": {
+              "footprint": 418714352,
+              "resident": 5604229120,
+              "resident_process_peak": 5604261888,
+              "thermal": 0,
+              "metal_allocated": 5482201088
+            },
+            "process_footprint_sampled_peak_bytes": 418714352,
+            "process_footprint_sampled_peak_mib": 399.31712341308594,
+            "scope": "successful measured requests; sampled process memory, not whole-app memory",
+            "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+          }
+        }
+      },
+      "blocks": [
+        {
+          "run_id": "e03-readme-seed2301-hf",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 105.9940553328488,
+                "mean": 2.7893172456012842,
+                "p50": 1.5220420829718933,
+                "p95": 7.367810334078968,
+                "min": 0.448195792036131,
+                "max": 16.311754290945828,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.017960787983611226,
+                  "mean": 0.00047265231535819014,
+                  "p50": 0.0003287079744040966,
+                  "p95": 0.0014497500378638506,
+                  "min": 0.00019358296412974596,
+                  "max": 0.0019163329852744937,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 105.97609454486519,
+                  "mean": 2.7888445932859263,
+                  "p50": 1.521598874940537,
+                  "p95": 7.366654750076123,
+                  "min": 0.4479580420302227,
+                  "max": 16.310304540907964,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.124801752,
+                  "mean": 0.4769684671578947,
+                  "p50": 0.327180334,
+                  "p95": 1.313272875,
+                  "min": 0.117926209,
+                  "max": 3.06339925,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418714352,
+                  "resident": 5604261888,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418714352,
+                "process_footprint_sampled_peak_mib": 399.31712341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 89.68230104190297,
+                "mean": 2.4238459741054856,
+                "p50": 1.5220420829718933,
+                "p95": 6.840611541992985,
+                "min": 0.448195792036131,
+                "max": 7.367810334078968,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.016511037945747375,
+                  "mean": 0.00044624426880398313,
+                  "p50": 0.0003287079744040966,
+                  "p95": 0.0011555840028449893,
+                  "min": 0.00019358296412974596,
+                  "max": 0.0019163329852744937,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 89.66579000395723,
+                  "mean": 2.4233997298366816,
+                  "p50": 1.521598874940537,
+                  "p95": 6.839555416954681,
+                  "min": 0.4479580420302227,
+                  "max": 7.366654750076123,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.061402502,
+                  "mean": 0.4070649324864865,
+                  "p50": 0.327180334,
+                  "p95": 1.234335375,
+                  "min": 0.117926209,
+                  "max": 1.313272875,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418632432,
+                  "resident": 5604261888,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418632432,
+                "process_footprint_sampled_peak_mib": 399.23899841308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 16.311754290945828,
+                "mean": 16.311754290945828,
+                "p50": 16.311754290945828,
+                "p95": 16.311754290945828,
+                "min": 16.311754290945828,
+                "max": 16.311754290945828,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0014497500378638506,
+                  "mean": 0.0014497500378638506,
+                  "p50": 0.0014497500378638506,
+                  "p95": 0.0014497500378638506,
+                  "min": 0.0014497500378638506,
+                  "max": 0.0014497500378638506,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 16.310304540907964,
+                  "mean": 16.310304540907964,
+                  "p50": 16.310304540907964,
+                  "p95": 16.310304540907964,
+                  "min": 16.310304540907964,
+                  "max": 16.310304540907964,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 3.06339925,
+                  "mean": 3.06339925,
+                  "p50": 3.06339925,
+                  "p95": 3.06339925,
+                  "min": 3.06339925,
+                  "max": 3.06339925,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418714352,
+                  "resident": 5604229120,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418714352,
+                "process_footprint_sampled_peak_mib": 399.31712341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "memory": {
+        "sampled_peak_by_metric": {
+          "footprint": 418714352,
+          "resident": 5604261888,
+          "resident_process_peak": 5604261888,
+          "thermal": 0,
+          "metal_allocated": 5482201088
+        },
+        "process_footprint_sampled_peak_bytes": 418714352,
+        "process_footprint_sampled_peak_mib": 399.31712341308594,
+        "scope": "successful measured requests; sampled process memory, not whole-app memory",
+        "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+      },
+      "thermal": {
+        "max_measured": 0,
+        "valid_measured": 38,
+        "invalid_measured": 0,
+        "max_warmup": 0
+      },
+      "codes": {
+        "measured": {
+          "0": 38
+        },
+        "warmup": {
+          "0": 2
+        },
+        "checks": {}
+      },
+      "skipped": [],
+      "output_hashes": {
+        "prior-ru-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674",
+              "utf8_bytes": 61,
+              "characters": 61
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f1e4672029b1ba461a9f32302b730171e02269636b0b5d68216f742c19c38674"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "42c09ff3102df207acd1af6f7a19dc5671704da90dbb4b0363ac903cf3a1e151",
+              "utf8_bytes": 62,
+              "characters": 62
+            }
+          ],
+          "distinct_successful_hashes": [
+            "42c09ff3102df207acd1af6f7a19dc5671704da90dbb4b0363ac903cf3a1e151"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8",
+              "utf8_bytes": 86,
+              "characters": 86
+            }
+          ],
+          "distinct_successful_hashes": [
+            "34c3235bdd0fccaa42e13245f8504455d3bcdb451df52aa5e38b34d3dafd28d8"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9",
+              "utf8_bytes": 74,
+              "characters": 74
+            }
+          ],
+          "distinct_successful_hashes": [
+            "626bdd7aa4a49080081eaa7cd7f110f3a45874f7f7bebfa9c6562e37152616a9"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c",
+              "utf8_bytes": 30,
+              "characters": 30
+            }
+          ],
+          "distinct_successful_hashes": [
+            "28f6f8cc8a38c45b1f4f30c7f9428fae8d8b518d0e040a3c31e603a552b8c58c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-bank-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "d84cd30c2377ba0bfc9f78ea96fa6517add531dcf413a232cb49930637281d53",
+              "utf8_bytes": 110,
+              "characters": 110
+            }
+          ],
+          "distinct_successful_hashes": [
+            "d84cd30c2377ba0bfc9f78ea96fa6517add531dcf413a232cb49930637281d53"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-ru-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1e1d2e3a9cfbea35e89d58c38961be5433931805ddfd57f610055536e68ddf6e",
+              "utf8_bytes": 306,
+              "characters": 306
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1e1d2e3a9cfbea35e89d58c38961be5433931805ddfd57f610055536e68ddf6e"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-airport": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7",
+              "utf8_bytes": 104,
+              "characters": 57
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9972a980078df5650809a729398396b262412fe167b103274fec2dc421806ae7"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-booking": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949",
+              "utf8_bytes": 105,
+              "characters": 58
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e326013b5043311ef699b55bdb8edeb192196d31e763fec0b5ecb8f9157dd949"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-time": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490",
+              "utf8_bytes": 128,
+              "characters": 69
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5c0b5addff13bd88616776e47acca8bf5bff6c74260ba13bc4f7d01a3c569490"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-negation": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171",
+              "utf8_bytes": 118,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12892b8e0da05d5149067023171ef3a159c3245bd1250e2ced717a5b63150171"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-alone": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24",
+              "utf8_bytes": 34,
+              "characters": 19
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ff8256fe0038aa4ef5a27a0ecc1ab01b0bee46fecd6c36b85b5f10efe1f90f24"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-river": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2",
+              "utf8_bytes": 117,
+              "characters": 65
+            }
+          ],
+          "distinct_successful_hashes": [
+            "f160df9d49b5492fe3ffd7d124928aee770376a4fa2fc6086bd5903d6400fdb2"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-bank-money": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a",
+              "utf8_bytes": 95,
+              "characters": 52
+            }
+          ],
+          "distinct_successful_hashes": [
+            "6ecb25b49e989eb5c6bbc5503d621623207d20eb7851399e97be0235c1dbf83a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-gender-context": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd",
+              "utf8_bytes": 135,
+              "characters": 75
+            }
+          ],
+          "distinct_successful_hashes": [
+            "9c7373b589820630b5f54e0fcac17e019253859c326238bd65927f01e51f15dd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "prior-en-paragraph": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "cfd362795dc67152bbfe28b0ad9545b1f1d3c782b1a776f82a8f8e0d74a6014e",
+              "utf8_bytes": 512,
+              "characters": 283
+            }
+          ],
+          "distinct_successful_hashes": [
+            "cfd362795dc67152bbfe28b0ad9545b1f1d3c782b1a776f82a8f8e0d74a6014e"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6",
+              "utf8_bytes": 135,
+              "characters": 73
+            }
+          ],
+          "distinct_successful_hashes": [
+            "0a21668cf4f31e4fef07ea102049b4a141442ff34043d730942cfdc3788b95b6"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-en02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1224c3382b9f600b5c74f280beba365a7f5ef04ef500539292fd3b0c7490c30c",
+              "utf8_bytes": 517,
+              "characters": 278
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1224c3382b9f600b5c74f280beba365a7f5ef04ef500539292fd3b0c7490c30c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru01": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621",
+              "utf8_bytes": 140,
+              "characters": 140
+            }
+          ],
+          "distinct_successful_hashes": [
+            "12494e261f2d9963f39bb2e57d5574af8f5561ee6bba4852353058a45cb3b621"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-ru02": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ab1797e315f3a203a326f92273a2db1d66f9f50dc1b7d69788de660ed12df4bd",
+              "utf8_bytes": 129,
+              "characters": 129
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ab1797e315f3a203a326f92273a2db1d66f9f50dc1b7d69788de660ed12df4bd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-synthetic_long_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "fe3631af051163bd9540b6a788bdef324c02f7c77517c5246b01dea4bc4b5b99",
+              "utf8_bytes": 1847,
+              "characters": 1847
+            }
+          ],
+          "distinct_successful_hashes": [
+            "fe3631af051163bd9540b6a788bdef324c02f7c77517c5246b01dea4bc4b5b99"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "mtp-travel_ru": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39",
+              "utf8_bytes": 83,
+              "characters": 83
+            }
+          ],
+          "distinct_successful_hashes": [
+            "1b9d7ef03bf214e73e5a14ba04223ed2033248bfb9f6766c834e2b12d4f6ea39"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-cooling": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "33a4238ee1980da7c29a00a14264853def1c201384f456767ebc675261505ca4",
+              "utf8_bytes": 949,
+              "characters": 949
+            }
+          ],
+          "distinct_successful_hashes": [
+            "33a4238ee1980da7c29a00a14264853def1c201384f456767ebc675261505ca4"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-software": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "4913a78a273cfb6b544980bad596d2d02f9615af0866d034a4711dbda387d6f2",
+              "utf8_bytes": 897,
+              "characters": 897
+            }
+          ],
+          "distinct_successful_hashes": [
+            "4913a78a273cfb6b544980bad596d2d02f9615af0866d034a4711dbda387d6f2"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-logistics": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "fef422133fb71a1a7094c926ee26c3664c63b3c6322dcd59724901e0fc3439fd",
+              "utf8_bytes": 940,
+              "characters": 940
+            }
+          ],
+          "distinct_successful_hashes": [
+            "fef422133fb71a1a7094c926ee26c3664c63b3c6322dcd59724901e0fc3439fd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "technical-standby": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "279f314a613cc9156a2ae4e7a86ed3b55e0430302784a5df335aab0dec766dda",
+              "utf8_bytes": 797,
+              "characters": 797
+            }
+          ],
+          "distinct_successful_hashes": [
+            "279f314a613cc9156a2ae4e7a86ed3b55e0430302784a5df335aab0dec766dda"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-dates": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "63b71493d98998ce869e1c3450027a5e734f6608af4e5bfb8d9bbcb4e7c2ec1c",
+              "utf8_bytes": 176,
+              "characters": 176
+            }
+          ],
+          "distinct_successful_hashes": [
+            "63b71493d98998ce869e1c3450027a5e734f6608af4e5bfb8d9bbcb4e7c2ec1c"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-condition": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "129eca439573aebb8cc95ac7020a1d0a522da4e77db3f14bc0a357dab8e83fcb",
+              "utf8_bytes": 305,
+              "characters": 167
+            }
+          ],
+          "distinct_successful_hashes": [
+            "129eca439573aebb8cc95ac7020a1d0a522da4e77db3f14bc0a357dab8e83fcb"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-numbers": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "e09388f9a37855f6312df75fda5b01a6615a0d091358e3e7f8310445f1efb41a",
+              "utf8_bytes": 259,
+              "characters": 153
+            }
+          ],
+          "distinct_successful_hashes": [
+            "e09388f9a37855f6312df75fda5b01a6615a0d091358e3e7f8310445f1efb41a"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "challenge-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "aa601b4d7f56b3d181de5ea7f30df2824de4613503a0705b668d9e0b78cb66ce",
+              "utf8_bytes": 176,
+              "characters": 176
+            }
+          ],
+          "distinct_successful_hashes": [
+            "aa601b4d7f56b3d181de5ea7f30df2824de4613503a0705b668d9e0b78cb66ce"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-conditional": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "a23e53ffd9259d66ba1e6579390e42e3ce413066c003d489199258fcbcb1b0db",
+              "utf8_bytes": 158,
+              "characters": 158
+            }
+          ],
+          "distinct_successful_hashes": [
+            "a23e53ffd9259d66ba1e6579390e42e3ce413066c003d489199258fcbcb1b0db"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-roles": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "4d4ec607028dca6a81adbee139afe8841b039582e3247e0449f5c792cc8d52bd",
+              "utf8_bytes": 268,
+              "characters": 148
+            }
+          ],
+          "distinct_successful_hashes": [
+            "4d4ec607028dca6a81adbee139afe8841b039582e3247e0449f5c792cc8d52bd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-ocr-list": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "386ac1e98eac2ad7ce820e5b0aebe98745a1dfd657ec58aa63ec423852c369bd",
+              "utf8_bytes": 147,
+              "characters": 143
+            }
+          ],
+          "distinct_successful_hashes": [
+            "386ac1e98eac2ad7ce820e5b0aebe98745a1dfd657ec58aa63ec423852c369bd"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-time-modal": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040",
+              "utf8_bytes": 320,
+              "characters": 174
+            }
+          ],
+          "distinct_successful_hashes": [
+            "5ba210bb61ce34553787e4b9724d8b3ff0f462dec296d647fe3a858536c3e040"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-embedded-instruction": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc",
+              "utf8_bytes": 212,
+              "characters": 212
+            }
+          ],
+          "distinct_successful_hashes": [
+            "ce0782a36ab7a64f5741b3df4f7936dc7fe33e3b8a03a9ef024c0050563cf5dc"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-units": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36",
+              "utf8_bytes": 267,
+              "characters": 159
+            }
+          ],
+          "distinct_successful_hashes": [
+            "75c9294720a236eaae46a6208bb3673b639987fa7752aba9358412e1d7c37a36"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-ru-document": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914",
+              "utf8_bytes": 426,
+              "characters": 426
+            }
+          ],
+          "distinct_successful_hashes": [
+            "874adb1c0d11332825806b01428d6870b4cf19935160c2b0be65026934f15914"
+          ],
+          "all_passes_byte_equal": true
+        },
+        "fresh-en-ocr-boundary": {
+          "passes": [
+            {
+              "pass_number": 1,
+              "status": "result",
+              "sha256": "3dc1f38610e57a3e219f39d8e998019900ba2b713cbb85efb3c331abaf587d19",
+              "utf8_bytes": 660,
+              "characters": 361
+            }
+          ],
+          "distinct_successful_hashes": [
+            "3dc1f38610e57a3e219f39d8e998019900ba2b713cbb85efb3c331abaf587d19"
+          ],
+          "all_passes_byte_equal": true
+        }
+      },
+      "timing_origin": "first_token/first_useful are run-relative; total includes count",
+      "functional_checks": [],
+      "load_records": [
+        {
+          "type": "loaded",
+          "seconds": 0.42872508300933987,
+          "metrics": {
+            "footprint": 396251840,
+            "resident": 5581422592,
+            "resident_process_peak": 5581422592,
+            "thermal": 0,
+            "metal_allocated": 5481414656
+          },
+          "swap": "vm.swapusage: total = 1024.00M  used = 223.88M  free = 800.12M  (encrypted)",
+          "runtime": null
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "variant": "hy7b-greedy-native",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "blocks": [
+        {
+          "run_id": "e03-bridge-greedy-native",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 112.29849495796952,
+                "mean": 2.955223551525514,
+                "p50": 1.6164094581035897,
+                "p95": 8.028401624993421,
+                "min": 0.4726138749392703,
+                "max": 17.056196333956905,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.017701791948638856,
+                  "mean": 0.0004658366302273383,
+                  "p50": 0.00033795798663049936,
+                  "p95": 0.0011600840371102095,
+                  "min": 0.00019320903811603785,
+                  "max": 0.0013241670094430447,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 112.28079316602089,
+                  "mean": 2.9547577148952864,
+                  "p50": 1.6160184580367059,
+                  "p95": 8.02730658405926,
+                  "min": 0.4724185839295387,
+                  "max": 17.05487216694746,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.205800377,
+                  "mean": 0.4791000099210526,
+                  "p50": 0.333861542,
+                  "p95": 1.37281825,
+                  "min": 0.13551875,
+                  "max": 3.077344959,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417862384,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603377152,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417862384,
+                "process_footprint_sampled_peak_mib": 398.50462341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 95.24229862401262,
+                "mean": 2.574116179027368,
+                "p50": 1.6164094581035897,
+                "p95": 7.199229040998034,
+                "min": 0.4726138749392703,
+                "max": 8.028401624993421,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.016377624939195812,
+                  "mean": 0.00044263851187015707,
+                  "p50": 0.00033795798663049936,
+                  "p95": 0.0011457500513643026,
+                  "min": 0.00019320903811603785,
+                  "max": 0.0011600840371102095,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 95.22592099907342,
+                  "mean": 2.573673540515498,
+                  "p50": 1.6160184580367059,
+                  "p95": 7.198093875078484,
+                  "min": 0.4724185839295387,
+                  "max": 8.02730658405926,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.128455418,
+                  "mean": 0.40887717345945945,
+                  "p50": 0.333861542,
+                  "p95": 1.244844,
+                  "min": 0.13551875,
+                  "max": 1.37281825,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417796848,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603377152,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417796848,
+                "process_footprint_sampled_peak_mib": 398.44212341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 17.056196333956905,
+                "mean": 17.056196333956905,
+                "p50": 17.056196333956905,
+                "p95": 17.056196333956905,
+                "min": 17.056196333956905,
+                "max": 17.056196333956905,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0013241670094430447,
+                  "mean": 0.0013241670094430447,
+                  "p50": 0.0013241670094430447,
+                  "p95": 0.0013241670094430447,
+                  "min": 0.0013241670094430447,
+                  "max": 0.0013241670094430447,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 17.05487216694746,
+                  "mean": 17.05487216694746,
+                  "p50": 17.05487216694746,
+                  "p95": 17.05487216694746,
+                  "min": 17.05487216694746,
+                  "max": 17.05487216694746,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 3.077344959,
+                  "mean": 3.077344959,
+                  "p50": 3.077344959,
+                  "p95": 3.077344959,
+                  "min": 3.077344959,
+                  "max": 3.077344959,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 417862384,
+                  "resident": 5603344384,
+                  "resident_process_peak": 5603360768,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 417862384,
+                "process_footprint_sampled_peak_mib": 398.50462341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "scope_block_sums": {
+        "all": {
+          "n": 1,
+          "values": [
+            112.29849495796952
+          ],
+          "mean": 112.29849495796952,
+          "min": 112.29849495796952,
+          "max": 112.29849495796952,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "ordinary": {
+          "n": 1,
+          "values": [
+            95.24229862401262
+          ],
+          "mean": 95.24229862401262,
+          "min": 95.24229862401262,
+          "max": 95.24229862401262,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "stress": {
+          "n": 1,
+          "values": [
+            17.056196333956905
+          ],
+          "mean": 17.056196333956905,
+          "min": 17.056196333956905,
+          "max": 17.056196333956905,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        }
+      },
+      "note": "One block is one measured pass; includes scheduled drift controls. Repeats within one process are not independent device samples."
+    },
+    {
+      "variant": "hy7b-greedy-hf7b",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "blocks": [
+        {
+          "run_id": "e03-bridge-greedy-hf",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 109.60587683622725,
+                "mean": 2.8843651799007173,
+                "p50": 1.6129841250367463,
+                "p95": 8.093876707949676,
+                "min": 0.4618936670012772,
+                "max": 16.758726791013032,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.01807866827584803,
+                  "mean": 0.0004757544283117903,
+                  "p50": 0.0003146659582853317,
+                  "p95": 0.001437207916751504,
+                  "min": 0.00017866701819002628,
+                  "max": 0.0014469580492004752,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 109.5877981679514,
+                  "mean": 2.8838894254724052,
+                  "p50": 1.6125956249888986,
+                  "p95": 8.092766249901615,
+                  "min": 0.4617149999830872,
+                  "max": 16.757407541037537,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.324231877,
+                  "mean": 0.4822166283421052,
+                  "p50": 0.320230125,
+                  "p95": 1.429807708,
+                  "min": 0.136618334,
+                  "max": 2.991698333,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420254448,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420254448,
+                "process_footprint_sampled_peak_mib": 400.78587341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 92.84715004521422,
+                "mean": 2.5093824336544386,
+                "p50": 1.6129841250367463,
+                "p95": 6.996325833024457,
+                "min": 0.4618936670012772,
+                "max": 8.093876707949676,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.01675941830035299,
+                  "mean": 0.00045295725136089166,
+                  "p50": 0.0003146659582853317,
+                  "p95": 0.001437207916751504,
+                  "min": 0.00017866701819002628,
+                  "max": 0.0014469580492004752,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 92.83039062691387,
+                  "mean": 2.5089294764030776,
+                  "p50": 1.6125956249888986,
+                  "p95": 6.995007624966092,
+                  "min": 0.4617149999830872,
+                  "max": 8.092766249901615,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.332533544,
+                  "mean": 0.41439279848648647,
+                  "p50": 0.320230125,
+                  "p95": 1.201403208,
+                  "min": 0.136618334,
+                  "max": 1.429807708,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420172528,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420172528,
+                "process_footprint_sampled_peak_mib": 400.70774841308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 16.758726791013032,
+                "mean": 16.758726791013032,
+                "p50": 16.758726791013032,
+                "p95": 16.758726791013032,
+                "min": 16.758726791013032,
+                "max": 16.758726791013032,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0013192499754950404,
+                  "mean": 0.0013192499754950404,
+                  "p50": 0.0013192499754950404,
+                  "p95": 0.0013192499754950404,
+                  "min": 0.0013192499754950404,
+                  "max": 0.0013192499754950404,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 16.757407541037537,
+                  "mean": 16.757407541037537,
+                  "p50": 16.757407541037537,
+                  "p95": 16.757407541037537,
+                  "min": 16.757407541037537,
+                  "max": 16.757407541037537,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 2.991698333,
+                  "mean": 2.991698333,
+                  "p50": 2.991698333,
+                  "p95": 2.991698333,
+                  "min": 2.991698333,
+                  "max": 2.991698333,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 420254448,
+                  "resident": 5605720064,
+                  "resident_process_peak": 5605752832,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 420254448,
+                "process_footprint_sampled_peak_mib": 400.78587341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "scope_block_sums": {
+        "all": {
+          "n": 1,
+          "values": [
+            109.60587683622725
+          ],
+          "mean": 109.60587683622725,
+          "min": 109.60587683622725,
+          "max": 109.60587683622725,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "ordinary": {
+          "n": 1,
+          "values": [
+            92.84715004521422
+          ],
+          "mean": 92.84715004521422,
+          "min": 92.84715004521422,
+          "max": 92.84715004521422,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "stress": {
+          "n": 1,
+          "values": [
+            16.758726791013032
+          ],
+          "mean": 16.758726791013032,
+          "min": 16.758726791013032,
+          "max": 16.758726791013032,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        }
+      },
+      "note": "One block is one measured pass; includes scheduled drift controls. Repeats within one process are not independent device samples."
+    },
+    {
+      "variant": "hy7b-readme-hf7b",
+      "engine": "gguf",
+      "time_key": "total_seconds",
+      "corpus_sha256": "ceaa1c4f507014a84854bd8936d8e4d35aacb1880ccbac7f61957d50547377ca",
+      "expected_ids": [
+        "prior-ru-airport",
+        "prior-ru-booking",
+        "prior-ru-time",
+        "prior-ru-negation",
+        "prior-ru-bank-alone",
+        "prior-ru-bank-context",
+        "prior-ru-paragraph",
+        "prior-en-airport",
+        "prior-en-booking",
+        "prior-en-time",
+        "prior-en-negation",
+        "prior-en-bank-alone",
+        "prior-en-bank-river",
+        "prior-en-bank-money",
+        "prior-en-gender-context",
+        "prior-en-paragraph",
+        "mtp-en01",
+        "mtp-en02",
+        "mtp-ru01",
+        "mtp-ru02",
+        "mtp-synthetic_long_ru",
+        "mtp-travel_ru",
+        "technical-cooling",
+        "technical-software",
+        "technical-logistics",
+        "technical-standby",
+        "challenge-dates",
+        "challenge-condition",
+        "challenge-numbers",
+        "challenge-roles",
+        "fresh-ru-conditional",
+        "fresh-en-roles",
+        "fresh-ru-ocr-list",
+        "fresh-en-time-modal",
+        "fresh-ru-embedded-instruction",
+        "fresh-en-units",
+        "fresh-ru-document",
+        "fresh-en-ocr-boundary"
+      ],
+      "blocks": [
+        {
+          "run_id": "e03-readme-seed2301-hf",
+          "pass_number": 1,
+          "scopes": {
+            "all": {
+              "expected_cases_per_pass": 38,
+              "expected_requests": 38,
+              "successful_requests": 38,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 38,
+                "sum": 105.9940553328488,
+                "mean": 2.7893172456012842,
+                "p50": 1.5220420829718933,
+                "p95": 7.367810334078968,
+                "min": 0.448195792036131,
+                "max": 16.311754290945828,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 38,
+                  "sum": 0.017960787983611226,
+                  "mean": 0.00047265231535819014,
+                  "p50": 0.0003287079744040966,
+                  "p95": 0.0014497500378638506,
+                  "min": 0.00019358296412974596,
+                  "max": 0.0019163329852744937,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 38,
+                  "sum": 105.97609454486519,
+                  "mean": 2.7888445932859263,
+                  "p50": 1.521598874940537,
+                  "p95": 7.366654750076123,
+                  "min": 0.4479580420302227,
+                  "max": 16.310304540907964,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 38,
+                  "sum": 18.124801752,
+                  "mean": 0.4769684671578947,
+                  "p50": 0.327180334,
+                  "p95": 1.313272875,
+                  "min": 0.117926209,
+                  "max": 3.06339925,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418714352,
+                  "resident": 5604261888,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418714352,
+                "process_footprint_sampled_peak_mib": 399.31712341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "ordinary": {
+              "expected_cases_per_pass": 37,
+              "expected_requests": 37,
+              "successful_requests": 37,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 37,
+                "sum": 89.68230104190297,
+                "mean": 2.4238459741054856,
+                "p50": 1.5220420829718933,
+                "p95": 6.840611541992985,
+                "min": 0.448195792036131,
+                "max": 7.367810334078968,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 37,
+                  "sum": 0.016511037945747375,
+                  "mean": 0.00044624426880398313,
+                  "p50": 0.0003287079744040966,
+                  "p95": 0.0011555840028449893,
+                  "min": 0.00019358296412974596,
+                  "max": 0.0019163329852744937,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 37,
+                  "sum": 89.66579000395723,
+                  "mean": 2.4233997298366816,
+                  "p50": 1.521598874940537,
+                  "p95": 6.839555416954681,
+                  "min": 0.4479580420302227,
+                  "max": 7.366654750076123,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 37,
+                  "sum": 15.061402502,
+                  "mean": 0.4070649324864865,
+                  "p50": 0.327180334,
+                  "p95": 1.234335375,
+                  "min": 0.117926209,
+                  "max": 1.313272875,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418632432,
+                  "resident": 5604261888,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418632432,
+                "process_footprint_sampled_peak_mib": 399.23899841308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            },
+            "stress": {
+              "expected_cases_per_pass": 1,
+              "expected_requests": 1,
+              "successful_requests": 1,
+              "skipped_requests": 0,
+              "complete": true,
+              "latency": {
+                "n": 1,
+                "sum": 16.311754290945828,
+                "mean": 16.311754290945828,
+                "p50": 16.311754290945828,
+                "p95": 16.311754290945828,
+                "min": 16.311754290945828,
+                "max": 16.311754290945828,
+                "time_key": "total_seconds"
+              },
+              "components": {
+                "count_seconds": {
+                  "n": 1,
+                  "sum": 0.0014497500378638506,
+                  "mean": 0.0014497500378638506,
+                  "p50": 0.0014497500378638506,
+                  "p95": 0.0014497500378638506,
+                  "min": 0.0014497500378638506,
+                  "max": 0.0014497500378638506,
+                  "missing": 0
+                },
+                "run_seconds": {
+                  "n": 1,
+                  "sum": 16.310304540907964,
+                  "mean": 16.310304540907964,
+                  "p50": 16.310304540907964,
+                  "p95": 16.310304540907964,
+                  "min": 16.310304540907964,
+                  "max": 16.310304540907964,
+                  "missing": 0
+                },
+                "first_token_seconds": {
+                  "n": 1,
+                  "sum": 3.06339925,
+                  "mean": 3.06339925,
+                  "p50": 3.06339925,
+                  "p95": 3.06339925,
+                  "min": 3.06339925,
+                  "max": 3.06339925,
+                  "missing": 0
+                }
+              },
+              "memory": {
+                "sampled_peak_by_metric": {
+                  "footprint": 418714352,
+                  "resident": 5604229120,
+                  "resident_process_peak": 5604261888,
+                  "thermal": 0,
+                  "metal_allocated": 5482201088
+                },
+                "process_footprint_sampled_peak_bytes": 418714352,
+                "process_footprint_sampled_peak_mib": 399.31712341308594,
+                "scope": "successful measured requests; sampled process memory, not whole-app memory",
+                "note": "Sampling may miss brief peaks; process RSS high-water is lifetime; do not add Metal/RSS/footprint."
+              }
+            }
+          }
+        }
+      ],
+      "scope_block_sums": {
+        "all": {
+          "n": 1,
+          "values": [
+            105.9940553328488
+          ],
+          "mean": 105.9940553328488,
+          "min": 105.9940553328488,
+          "max": 105.9940553328488,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "ordinary": {
+          "n": 1,
+          "values": [
+            89.68230104190297
+          ],
+          "mean": 89.68230104190297,
+          "min": 89.68230104190297,
+          "max": 89.68230104190297,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        },
+        "stress": {
+          "n": 1,
+          "values": [
+            16.311754290945828
+          ],
+          "mean": 16.311754290945828,
+          "min": 16.311754290945828,
+          "max": 16.311754290945828,
+          "interpretation": "descriptive observed blocks; no confidence interval",
+          "excluded_blocks": []
+        }
+      },
+      "note": "One block is one measured pass; includes scheduled drift controls. Repeats within one process are not independent device samples."
+    }
+  ],
+  "pairs": [],
+  "pair_groups": [],
+  "drift": null
+}

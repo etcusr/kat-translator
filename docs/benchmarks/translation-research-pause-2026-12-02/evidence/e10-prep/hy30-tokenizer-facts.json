@@ -1,0 +1,85 @@
+{
+  "source": "hy30-gguf-api.json:gguf.chat_template",
+  "sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f",
+  "bytes": 11259,
+  "config_eos_token_id": 120025,
+  "bos_token": "<｜hy_begin▁of▁sentence｜>",
+  "eos_token": "<eos:6124c78e>",
+  "pad_token": "<｜hy_▁pad▁｜>",
+  "selected_tokens": {
+    "120000": {
+      "content": "<｜hy_begin▁of▁sentence｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120002": {
+      "content": "<｜hy_▁pad▁｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120006": {
+      "content": "<｜hy_User｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120007": {
+      "content": "<｜hy_Assistant｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120025": {
+      "content": "<eos:6124c78e>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120026": {
+      "content": "<｜hy_place▁holder▁no▁8｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    "120029": {
+      "content": "<think>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": false
+    },
+    "120030": {
+      "content": "</think>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": false
+    },
+    "120044": {
+      "content": "<｜reasoning_mode｜>",
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": false
+    }
+  },
+  "template_render_test_performed": false,
+  "HF_standalone_template_file_fetched": false
+}

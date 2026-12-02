@@ -20,6 +20,18 @@ def complete(ids, eos):
     return bool(ids) and len(ids) < 513 and ids[-1] == eos
 
 
+def batch_complete_ids(ids, eos):
+    """Trim batch padding after the first generated EOS, retaining scalar's limit.
+
+    Position zero is the decoder start token, which can itself equal EOS. Finished
+    rows may be padded up to a longer row; that padding is not generated content.
+    """
+    end = next((index for index in range(1, len(ids)) if ids[index] == eos), None)
+    if end is None or end + 1 >= 513:
+        return None
+    return ids[:end + 1]
+
+
 class Engine:
     def __init__(self, directory):
         os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
@@ -77,7 +89,7 @@ class Engine:
         if self.stopped():
             return {"code": 2}
         with self.torch.inference_mode():
-            ids = model.generate(**inputs.to("mps"), num_beams=5, max_new_tokens=512, do_sample=False,
+            ids = model.generate(**inputs.to("mps"), num_beams=3 if (request["source"], request["target"]) in (("en", "ru"), ("ru", "en")) else 5, max_new_tokens=512, do_sample=False,
                                  stopping_criteria=self.stopping)[0].tolist()
         self.torch.mps.synchronize()
         if self.stopped():
@@ -88,6 +100,63 @@ class Engine:
         if not output:
             raise RuntimeError("Empty OPUS translation")
         return {"code": 0, "text": output, "device": "mps:0", "precision": "float16"}
+
+    def run_batch(self, request):
+        """Translate already available same-route segments without a fill delay.
+
+        Group errors reject before loading weights. Individual input/output limits
+        return code 1 only for that item. Cancellation discards the entire response.
+        The scalar run path and its generation profile are unchanged.
+        """
+        if self.stopped():
+            return {"code": 2}
+        allowed = {"command", "id", "source", "target", "texts"}
+        texts = request.get("texts")
+        if (set(request) - allowed or not isinstance(texts, list)
+                or not 1 <= len(texts) <= 8
+                or any(not isinstance(text, str) or not text.strip() for text in texts)
+                or not isinstance(request.get("source"), str)
+                or not isinstance(request.get("target"), str)):
+            raise ValueError("Invalid OPUS batch")
+        routes = [request_input(request["source"], request["target"], text) for text in texts]
+        direction = routes[0][0]
+        tokenizer = self.tokenizers[direction]
+        lengths = [len(tokenizer(text, truncation=False).input_ids) for _, text in routes]
+        if sum(lengths) > 960:
+            raise ValueError("OPUS batch token budget exceeded")
+        items = [{"code": 1} for _ in texts]
+        eligible = [index for index, length in enumerate(lengths) if length <= 480]
+        if self.stopped():
+            return {"code": 2}
+        if not eligible:
+            return {"code": 0, "items": items}
+        inputs = tokenizer([routes[index][1] for index in eligible],
+                           return_tensors="pt", padding=True, truncation=False)
+        if self.stopped():
+            return {"code": 2}
+        model = self.model_for(direction)
+        if self.stopped():
+            return {"code": 2}
+        with self.torch.inference_mode():
+            result = model.generate(**inputs.to("mps"), num_beams=5, max_new_tokens=512,
+                                    do_sample=False, stopping_criteria=self.stopping)
+        self.torch.mps.synchronize()
+        if self.stopped():
+            return {"code": 2}
+        sequences = result.tolist()
+        if len(sequences) != len(eligible):
+            raise RuntimeError("Incomplete OPUS batch")
+        for index, ids in zip(eligible, sequences):
+            if self.stopped():
+                return {"code": 2}
+            trimmed = batch_complete_ids(ids, model.config.eos_token_id)
+            if trimmed is not None:
+                output = tokenizer.decode(trimmed, skip_special_tokens=True).strip()
+                if output:
+                    items[index] = {"code": 0, "text": output}
+        if self.stopped():
+            return {"code": 2}
+        return {"code": 0, "items": items}
 
 
 class Requests:
@@ -122,10 +191,12 @@ def serve(engine, stdin, stdout):
                 raise ValueError("Oversized request")
             request = json.loads(line)
             command, identifier = request["command"], request["id"]
-            if command not in ("count", "run") or type(identifier) is not int:
+            if command not in ("count", "run", "run_batch") or type(identifier) is not int:
                 raise ValueError("Unknown command")
             engine.stopped = lambda: requests.cancelled >= identifier
             response = getattr(engine, command)(request)
+            if command == "run_batch" and engine.stopped():
+                response = {"code": 2}
         except Exception as error:
             # Do not retain tracebacks/model tensors between requests or return source text in logs.
             print(type(error).__name__, file=sys.stderr, flush=True)

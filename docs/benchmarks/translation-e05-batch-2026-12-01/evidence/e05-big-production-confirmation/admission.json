@@ -1,0 +1,29 @@
+{
+  "selected_maximum_batch_size": 8,
+  "direct_comparison": "frozen production scalar vs new production run_batch",
+  "minimum_completed_requests_per_paired_variant": 108,
+  "measured_per_block": 36,
+  "paired_blocks_per_variant": 3,
+  "baseline_drift_block_requests": 36,
+  "total_expected_measured_requests": 252,
+  "expected_warmup_and_conditioning_requests": 182,
+  "source_documents": 8,
+  "unique_segments": 32,
+  "document_shapes": 12,
+  "new_independent_quality_cases": 0,
+  "plan": "3 passes x 12 document shapes in each of 7 process blocks",
+  "conditioning_passes": 2,
+  "seed_base": 5100,
+  "exact_speed_gate_abs_control_drift_percent": 5,
+  "maximum_input_per_item": 480,
+  "maximum_output_per_item": 512,
+  "token_budget": 960,
+  "beam": 5,
+  "interpretation": "No multiplication of earlier batch1->4 and batch4->8 gains; infer direct effect only.",
+  "acceptance_limits": "Fresh execution is not fresh quality corpus, UI/TTS/Voice/device acceptance or active cancellation proof.",
+  "schedule": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-production-confirmation/e05-production-batch1-vs8-schedule.json",
+    "bytes": 21376,
+    "sha256": "cfa5c904ae0376307fccfe7afebcffe95a1720230812f72669adc50982a419dc"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_unix": 1796163127.231502,
+  "pid": 38700,
+  "hardware": "Apple M1 Max",
+  "runs": [
+    {
+      "label": "b0",
+      "returncode": 0,
+      "wall_seconds": 10.916260957717896,
+      "receipt": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.json",
+      "stdout": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.stdout.log",
+      "stderr": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b0.stderr.log",
+      "validated": true,
+      "receipt_sha256": "0cbcfcfe0e74e2d9d5677bba626b6cf2ab5cbce188d9d8a83fdd6c5db325228b",
+      "stdout_sha256": "d5d07046018846bd89991a836a3a89becb51c5861eaf697c48f377905b9d74f3",
+      "stderr_sha256": "6795b9c645aea8dd5e0849ec7a8edf54a3ac9d363630aa0cf7490e08e5f2d1f0"
+    },
+    {
+      "label": "b1",
+      "returncode": 0,
+      "wall_seconds": 9.436519145965576,
+      "receipt": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.json",
+      "stdout": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.stdout.log",
+      "stderr": "<REPO>/.build/translation-experiments-2026-12-01/native-bridge/b1.stderr.log",
+      "validated": true,
+      "receipt_sha256": "0ac0360b36327c9f58df0a3af2041c0de132d3dc967a3768f43ce78aded5c0a1",
+      "stdout_sha256": "ff7c57c27eabe126563e1d67a74480ec7be526f2d974d7d6aeb8c7288ae356d5",
+      "stderr_sha256": "d5e0044fce6501a8ea0522e9c75dfc0609232e4cd95c2a677feb9769498976fb"
+    }
+  ],
+  "full_app_ui_tested": false,
+  "swift_routing_tested": false,
+  "ipc_tested": false,
+  "protected_files_unchanged": true,
+  "completed_unix": 1796163147.616574
+}

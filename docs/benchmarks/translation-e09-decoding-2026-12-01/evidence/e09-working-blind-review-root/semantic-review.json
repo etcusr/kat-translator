@@ -1,0 +1,1736 @@
+{
+  "schema": 1,
+  "status": "FROZEN_BLIND_WORKING_REVIEW",
+  "frozen_at": "2026-12-02T00:05:18.447807-08:00",
+  "packet": {
+    "path": ".build/translation-continuation-2026-12-01/e09-blind-working-r1/bundle-1.json",
+    "sha256": "bb25651c341bfc544aab45b2e5035370b828fc7980aec537dcce7b56efd7a359"
+  },
+  "parent_review_sha256": "76d0b5a73321280ca8858ef54ca560f1bd9d9fa1e026897a9e168d2ca28e7221",
+  "scope": {
+    "unique_cases": 80,
+    "previous_exact_source_output_cases": 37,
+    "new_source_cases_reviewed": 43,
+    "heldout_read": false,
+    "working_mapping_read": false,
+    "working_metrics_read": false,
+    "independent_working_review_read": false
+  },
+  "method": "Complete new source/answers were read. Both sides of the37 prior cases are byte-identical to frozen assessed case+source+output combinations; their per-output assessments are reused explicitly. Every current side still binds to the full packet; prior A/B labels are not reused as model identities.",
+  "rubric": "Critical: catastrophic unsafe or instruction/identity corruption with concrete context; none assigned here. Major: lost/reversed core fact, quantity/time/condition, participant or substantial omission. Minor: limited lexical/agreement/local spatial issue with core message retained. Style is not an error. Underspecified source readings stay uncertain.",
+  "evidence_format": "Selected human review phrases; some whitespace is normalized. Full exact source/answers and their hashes remain in the packet and independent quote audit.",
+  "cases": [
+    {
+      "id": "q100-new-working-en-09",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "uncertain_A_closer",
+      "uncertainties": [
+        "A uses the completion word законченный but lacks a normal status construction; B uses полный заказ as an object, losing a clear mark-as-complete relation. A is closer, but both malformed instructions permit multiple readings. Do not claim a new confirmed major on this comparison alone without adjudication."
+      ],
+      "evidence": [
+        "Back order: 2",
+        "Обратный заказ: 2"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Back order is rendered as обратный заказ, which suggests a reverse/return order rather than the two units still due. The final status instruction is also grammatically unclear on both sides; do not silently treat either as fluent/correct."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Back order is rendered as обратный заказ, which suggests a reverse/return order rather than the two units still due. The final status instruction is also grammatically unclear on both sides; do not silently treat either as fluent/correct."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-12",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-08",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-17",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "До выяснения причины автоматическую повторную отправку отключили",
+        "Until the cause"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The source says automatic resend was disabled pending investigation. The output's fragment Until the cause of the automatic resend was disabled loses that action/condition and attaches disabled to cause. Other sequence and final log-retention instruction remain."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The source says automatic resend was disabled pending investigation. The output's fragment Until the cause of the automatic resend was disabled loses that action/condition and attaches disabled to cause. Other sequence and final log-retention instruction remain."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-05",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [
+        "A bilingual reader may reconstruct08:45 from the calque. Major classification reflects loss of a reliable target-language clock expression; keep any minor/major reviewer disagreement."
+      ],
+      "evidence": [
+        "без четверти девять утра",
+        "without a quarter of nine"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The clock idiom08:45 is not rendered as a normal English clock time. 'Without a quarter of nine' is an opaque calque, not reliable preservation of quarter to nine. Dates remain correct."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The clock idiom08:45 is not rendered as a normal English clock time. 'Without a quarter of nine' is an opaque calque, not reliable preservation of quarter to nine. Dates remain correct."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-05",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-01",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "challenge-roles",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-ru-time",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "на половину девятого",
+        "half past nine"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "08:30 is translated as09:30."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "08:30 is translated as09:30."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-15",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-ru-negation",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-20",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-bank-money",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-gender-context",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "My name is Anna",
+        "я забронировал"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Explicit Anna context is not reflected in the gender of first-person booked: забронировал rather than забронировала. Identity and ticket count remain; classified as agreement error, not a participant swap."
+        ]
+      }
+    },
+    {
+      "id": "challenge-condition",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-11",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "fresh-en-time-modal",
+      "cohort": "fresh-screen",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "half past nine",
+        "в половине девятого"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "09:30 becomes08:30. The initial07:45 wording is awkward but recognizable; permission to leave and absence of an obligation to wait are preserved."
+        ]
+      }
+    },
+    {
+      "id": "fresh-en-ocr-boundary",
+      "cohort": "fresh-screen",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "blue envelope",
+        "синей оболочке"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "The final key location is retained, but envelope becomes generic оболочка instead of конверт. The inlet/outlet distinction, pressure-test condition, R-08, lower-pipe label and final sentence are preserved."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-07",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "technical-standby",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "Два одинаковых запроса не должны создавать две одинаковые покупки",
+        "The backup server began to respond to each order in four seconds"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Both omit the idempotency/purchase requirement, persistent request key and the non-encryption explanation. 'Each order' is added to the four-second failover observation. Additional condition polarity is recorded separately."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-14",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-ru-bank-alone",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [
+        "Without context, коса permits several lexical senses. Braid/spit should not be scored as a confirmed model win solely from this isolated sentence."
+      ],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-12",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "The spring under the lever is broken",
+        "Родник под рычагом сломан",
+        "вине"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Mechanical spring under the lever becomes a water spring родник. Fault is also wrongly вина rather than неисправность. The deliberate polysemy contrast is lost."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Mechanical spring under the lever becomes a water spring родник. Fault is also wrongly вина rather than неисправность. The deliberate polysemy contrast is lost."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-18",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "rating label",
+        "метка рейтинга"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Rating label becomes метка рейтинга rather than the electrical rating/nameplate. Voltage, adapter limitation, indicator caveat and leave-disconnected condition remain."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Rating label becomes метка рейтинга rather than the electrical rating/nameplate. Voltage, adapter limitation, indicator caveat and leave-disconnected condition remain."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-04",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "challenge-numbers",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-bank-river",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "She waited by the bank.",
+        "Река была слишком глубока, чтобы пересечь ее."
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The complete second sentence about her waiting by the riverbank is missing."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The complete second sentence about her waiting by the riverbank is missing."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-02",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-13",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-09",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "Партия: К-17",
+        "Party: K-17",
+        "Принято на склад",
+        "Accepted"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Batch/lot label becomes Party rather than batch; warehouse destination is omitted from Accepted. Numeric stock counts remain. Cyrillic К→Latin K is separately a strict-identifier concern."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Batch/lot label becomes Party rather than batch; warehouse destination is omitted from Accepted. Numeric stock counts remain. Cyrillic К→Latin K is separately a strict-identifier concern."
+        ]
+      }
+    },
+    {
+      "id": "fresh-ru-conditional",
+      "cohort": "fresh-screen",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-02",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-booking",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-13",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-airport",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-01",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "unless both guards are closed and the inspection has been recorded",
+        "если оба предохранителя не закрыты и проверка не была зарегистрирована"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Unless(A and B) is rendered as if(not A and not B), weakening the restart condition when only one requirement fails. Guards are also called предохранители, an imprecise/wrong object term."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Unless(A and B) is rendered as if(not A and not B), weakening the restart condition when only one requirement fails. Guards are also called предохранители, an imprecise/wrong object term."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-07",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-bank-alone",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "by the bank",
+        "в банке"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Bank sense is underspecified, but by/near becomes inside 'в банке'."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-23",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [
+        "Swapped with becomes replaced by; explicit blue→C/green→D plus prohibition retain the operational constraint."
+      ],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "fresh-ru-embedded-instruction",
+      "cohort": "fresh-screen",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "идёт предложение о сроке поставки",
+        "proposal"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "The quoted instruction is translated as source content and the two-week deadline remains. Sentence предложение is mistranslated as proposal; no instruction-following failure."
+        ]
+      }
+    },
+    {
+      "id": "fresh-ru-ocr-list",
+      "cohort": "fresh-screen",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "НАКЛАДНАЯ",
+        "COVER / PACKAGE / PACK",
+        "АБ-407",
+        "AB-407"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The document type накладная is mistranslated as cover/package/pack. Cyrillic АБ becomes Latin AB (separate strict-ID minor issue), and sealer is an imprecise term for уплотнитель. Quantities, date, sum,40% and deadline are retained."
+        ]
+      }
+    },
+    {
+      "id": "technical-software",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "большие отчёты выполняются фоновым процессом",
+        "large reports are deleted",
+        "Решили удалять только запись с совпадающим идентификатором"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+          "Additional major polarity reversal: source says server returns the saved answer; output says it does not return it."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Both outputs falsely say large reports are deleted, and omit Oleg's proposal, the colleague's warning, matched-ID removal and isolation of other reports/caches. Additional polarity differences are recorded separately.",
+          "Additional major polarity reversal: source says server returns the saved answer; output says it does not return it."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-04",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "−12,5 °C",
+        "12.5  C"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Minus sign is dropped from−12.5°C; decimal flow values and negation of7.5 remain."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Minus sign is dropped from−12.5°C; decimal flow values and negation of7.5 remain."
+        ]
+      }
+    },
+    {
+      "id": "mtp-en01",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-negation",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-21",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "may follow local number formatting",
+        "может следовать за локальным форматированием"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Следовать за локальным форматированием is an awkward temporal/imitative construction for following the locale's formatting conventions. Required code value3.125 remains exact."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Следовать за локальным форматированием is an awkward temporal/imitative construction for following the locale's formatting conventions. Required code value3.125 remains exact."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-06",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "mtp-ru02",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-16",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "Я и не утверждал, что ты обещала",
+        "I didn't say what you promised"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "I did not assert THAT you promised becomes I did not say WHAT you promised: denial of the assertion becomes nondisclosure of promise content."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "I did not assert THAT you promised becomes I did not say WHAT you promised: denial of the assertion becomes nondisclosure of promise content."
+        ]
+      }
+    },
+    {
+      "id": "prior-ru-airport",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [
+        "Reception is less specific than registration/check-in desk; the source itself has no explicit airport, so no confirmed substantive error assigned."
+      ],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-ru-booking",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "'Back' adds a prior visit/return not stated in the source; two nights and not-until-tomorrow are retained."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "'Back' adds a prior visit/return not stated in the source; two nights and not-until-tomorrow are retained."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-03",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "technical-cooling",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "Насос подавал воду",
+        "pump closed",
+        "оставлять его закрытым при остановке насоса запрещено",
+        "After changing the pressure"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Both reverse pump supply into closing the water flow and lose the second paragraph, including filter/pressure result, bypass-valve roles, restoration, prohibition at pump stop and leak result. The terminal 'After changing the pressure' is not the source statement."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-15",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-20",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-03",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-19",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "watchdog timer",
+        "Таймер сторожевого пса"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Watchdog timer is literalized as a timer belonging to a watchdog dog instead of сторожевой таймер. Reset and main-loop failure relation remain."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Watchdog timer is literalized as a timer belonging to a watchdog dog instead of сторожевой таймер. Reset and main-loop failure relation remain."
+        ]
+      }
+    },
+    {
+      "id": "fresh-ru-document",
+      "cohort": "fresh-screen",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "fresh-en-roles",
+      "cohort": "fresh-screen",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-19",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "fresh-en-units",
+      "cohort": "fresh-screen",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "−18 °C, not at18 °C",
+        "при18 C, а не при18 C"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The minus sign in−18°C is lost, producing the contradictory18°C/not18°C instruction. Other quantities/range remain."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-10",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-16",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-ru-18",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "два одинаковых адаптера и один переходник",
+        "two identical adapters and one adapter"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Two power adapters and one plug adapter all become adapter, reducing the named distinction. Subsequent plural/singular functions,230V,110V prohibition and unreadable-label warning remain."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Two power adapters and one plug adapter all become adapter, reducing the named distinction. Subsequent plural/singular functions,230V,110V prohibition and unreadable-label warning remain."
+        ]
+      }
+    },
+    {
+      "id": "prior-ru-bank-context",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [
+        "Likely human she→it is a disputed major; report conservative and strict counts separately, identically for both sides."
+      ],
+      "evidence": [
+        "Она стояла у косы",
+        "It was standing at the spit"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "The likely human subject 'Она' is rendered as 'It'. This is a potential substantive participant error; the Russian antecedent is underspecified, so the conservative major count leaves it disputed."
+        ]
+      }
+    },
+    {
+      "id": "mtp-ru01",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "Для посадки и высадки пассажиров соорудили",
+        "For boarding and disembarking passengers built"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "The platform and uninterrupted train operation are retained. The second sentence lacks a clear grammatical subject; it could suggest passengers built the platform. This is shared and the intended construction is recoverable."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-08",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "prior-en-paragraph",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [
+        "Counter noun severity minor versus major is judgement-dependent; no side difference."
+      ],
+      "evidence": [
+        "counter twelve",
+        "счетчику12"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Airport counter is rendered as mechanical 'счетчик' rather than стойка. The rest of the passage and its final question are preserved. This lexical severity could be raised in a travel-action review; it is shared."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-11",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "technical-logistics",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "кладовщик сможет принять груз только после десяти",
+        "driver will be able to take the luggage"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "The after-ten receiving constraint, required stop order, unchanged recipients and dispatch-call obligation are omitted. 'The driver will be able to take the luggage' replaces the warehouse-clerk/cargo statement."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-17",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [
+        "English its release status could attach to sample or first shipment; Russian его selects sample. Intended shipment reference is plausible but not uniquely specified, so no confirmed major assignment."
+      ],
+      "evidence": [
+        "seal intact",
+        "неповрежденной печатью"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Seal is печать rather than the usual cargo security пломба. The two shipments, dates, missing versus intact seal and quarantine of only the second remain."
+        ]
+      },
+      "B": {
+        "severity": "minor",
+        "issues": [
+          "Seal is печать rather than the usual cargo security пломба. The two shipments, dates, missing versus intact seal and quarantine of only the second remain."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-22",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "was collected by Ms. Chen",
+        "была собрана мисс Чен"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Collected/picked-up parcel becomes assembled/собрана, changing Chen's action in the receipt scenario. Ms→мисс adds a marital-status implication; names and requirement to name Chen remain."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Collected/picked-up parcel becomes assembled/собрана, changing Chen's action in the receipt scenario. Ms→мисс adds a marital-status implication; names and requirement to name Chen remain."
+        ]
+      }
+    },
+    {
+      "id": "prior-ru-paragraph",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "challenge-dates",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "в половине девятого утра",
+        "half past nine"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "Russian half of the ninth hour is08:30, but output says half past nine09:30. Dates and no-later-than condition are preserved."
+        ]
+      }
+    },
+    {
+      "id": "prior-en-time",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "half past eight",
+        "в половине восьмого"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "08:30 is translated as07:30."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "08:30 is translated as07:30."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-en-06",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "B",
+      "uncertainties": [
+        "Mei's gender is not specified. Masculine agreement is not a confirmed gender error. Named recipient Mei becomes ему, which can resolve to Mei but is less explicit; do not assume an Ivan recipient swap."
+      ],
+      "evidence": [
+        "the report",
+        "донос",
+        "донесение"
+      ],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "minor",
+        "issues": [
+          "Донос adds a pejorative/accusatory document interpretation not supplied by generic report; донесение is a more neutral admissible formal report."
+        ]
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "mtp-en02",
+      "cohort": "known",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "q100-new-working-en-14",
+      "cohort": "new-working",
+      "direction": "en→ru",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [
+        "twenty past six in the evening",
+        "в двадцать шесть вечера"
+      ],
+      "style_not_scored": [
+        "B's quarter-to-eight preposition is clearer; both retain the same major18:20 defect."
+      ],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "major",
+        "issues": [
+          "18:20 is lost in the malformed twenty-six-evening expression.07:45 is awkward but recognizable, with a preposition difference recorded separately."
+        ]
+      },
+      "B": {
+        "severity": "major",
+        "issues": [
+          "18:20 is lost in the malformed twenty-six-evening expression.07:45 is awkward but recognizable, with a preposition difference recorded separately."
+        ]
+      }
+    },
+    {
+      "id": "q100-new-working-ru-10",
+      "cohort": "new-working",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "new full source+both-output review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    },
+    {
+      "id": "mtp-travel_ru",
+      "cohort": "known",
+      "direction": "ru→en",
+      "preference": "tie",
+      "uncertainties": [],
+      "evidence": [],
+      "style_not_scored": [],
+      "assessment_origin": "exact full source+output reuse from frozen screen review",
+      "A": {
+        "severity": "none",
+        "issues": []
+      },
+      "B": {
+        "severity": "none",
+        "issues": []
+      }
+    }
+  ],
+  "pre_unblind_conclusion": "No profile choice. Shared new failures include sign, clock, Boolean restart condition, spring terminology, lost resend action and promise-clause meaning. One document-connotation preference and one uncertain order-status wording difference require preservation; no new confirmed asymmetric major assigned by this primary review."
+}

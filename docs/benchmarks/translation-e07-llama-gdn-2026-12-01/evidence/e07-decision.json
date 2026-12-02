@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "stage": "E07",
+  "status": "research_screen_complete_product_promotion_deferred",
+  "host_id": "m1-max",
+  "time": 1796191031.714439,
+  "screen_sha256": "e1d099a4b0e117b80bac1d231505299f4b6cb0f9bd622556919bc818c3cd0623",
+  "runtime_baseline": "d81235049384534c167caea52b85a694f6103d14",
+  "runtime_candidate": "171527522610996f5f0acf12334e185156ca8f44",
+  "same_gguf_sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+  "paired_delta_percent_descriptive": [
+    0.16023719314057772,
+    2.3212803373412028,
+    0.5243110844946886
+  ],
+  "control_drift_percent": 3.700833820721927,
+  "exact_speed_gain_or_slowdown_claim": false,
+  "speed_reason": "No speed gain; observed0.16–2.32% differences are comparable to the3.70% control drift/noise, below the10% useful-gain gate.",
+  "memory": {
+    "scope": "pooled paired ordinary native-process sampled maxima, not whole target app",
+    "footprint_bytes": [
+      534631896,
+      333501816
+    ],
+    "rss_bytes": [
+      6351110144,
+      6154993664
+    ],
+    "metal_bytes": [
+      6087475200,
+      5422481408
+    ],
+    "footprint_delta_percent": -37.62029192511926,
+    "rss_delta_percent": -3.0879086577529247,
+    "metal_delta_percent": -10.923967164580805,
+    "recurrent_buffer_mib": [
+      150.75,
+      54.21
+    ],
+    "metrics_are_not_additive": true,
+    "rationale": "Promising process footprint reduction; internal RS buffer and all other version changes do not establish an equal whole-app saving."
+  },
+  "functional": {
+    "profiles": 8,
+    "named_checks": 188,
+    "native_call_records": 196,
+    "strict_full_output_comparisons": 68,
+    "natural_context_profiles": 4,
+    "natural_context_tokens": 2048,
+    "upstream_cases": 3,
+    "upstream_passed": 3,
+    "upstream_skipped": 0
+  },
+  "timing": {
+    "processes": 7,
+    "measured": 210,
+    "ordinary": 203,
+    "stress": 7,
+    "warmup": 14,
+    "paired_ordinary_per_variant": 87,
+    "p95_status": "preliminary: fewer than100 ordinary paired observations per variant",
+    "changed_saved_outputs": 0,
+    "saved_text_scope": "Timing retains full UTF-8 replace-decoded/stripped output; strict functional comparisons are separate."
+  },
+  "quality": "Known12-unit synthetic stress retains11 translated units in both runtimes despite code0; no quality correction is claimed. Separate lifecycle long retains all8 entries.",
+  "product": {
+    "modern_mac": "Index9B MLX0.32.5 MTP2 retained",
+    "ios": "Existing llama/Metal/MTP2 retained",
+    "android": "No MTP1/Vulkan/Mali acceptance or change"
+  },
+  "next_gate": "E11 rechecks physical iPhone access; promotion requires actual target-app combined memory/lifecycle and device acceptance. Generic iOS compilation is not execution.",
+  "production_integration": false,
+  "signing_settings_changed": false,
+  "installed": false
+}

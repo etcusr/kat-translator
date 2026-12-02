@@ -1,10 +1,7 @@
 {
-  "hardware": "Apple M3 Pro",
-  "memory_bytes": 19327352832,
-  "os": "macOS 27.0.1 26A434",
   "omlx_version": "0.7.0",
   "omlx_commit": "4d4f5a280bc1739ba2cf39c1cee44fd5cc89cb40",
-  "mlx_version": "0.32.2",
+  "mlx_version": "0.32.5",
   "mlx_lm_commit": "94cdcae13b266c337bcaca09b97b9c5a9c0e2cde",
   "transformers_version": "5.17.0",
   "model_repo": "rariruluis/Index-Translate-9B-MLX-4bit-MTP",
@@ -23,5 +20,127 @@
   "model_package": "assets/catalogs/index-mlx-package.json",
   "minimum_macos": "26.2",
   "minimum_packaged_macos": "27.0",
-  "packaged_minimum_reason": "Existing bundled liblzma.5.dylib has LC_BUILD_VERSION minos27.0"
+  "packaged_minimum_reason": "Existing bundled liblzma.5.dylib has LC_BUILD_VERSION minos27.0",
+  "runtime_profiles": {
+    "modern": {
+      "directory": "Dependencies/build/index-mlx",
+      "mlx_version": "0.32.5",
+      "mlx_metal_version": "0.32.5",
+      "nanobind_version": "3.1.0",
+      "nanobind_abi": "nanobind_system_libcpp_abi1_a1_v22",
+      "frozen_inventory_sha256": "b898fbe348f151576f9f34dec594921023bc093df5ce01f1bd780fb107f9e8b0",
+      "file_count": 6574,
+      "wheel_platform": "macosx_26_0_arm64",
+      "minimum_packaged_macos": "27.0",
+      "omlx_commit": "4d4f5a280bc1739ba2cf39c1cee44fd5cc89cb40",
+      "mlx_lm_commit": "94cdcae13b266c337bcaca09b97b9c5a9c0e2cde",
+      "runtime_wheels": [
+        {
+          "name": "mlx",
+          "version": "0.32.5",
+          "filename": "mlx-0.32.5-cp311-cp311-macosx_26_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/49/ed/6916adac21dc714e54dc4380d138e78e576353f47f3f28d90a62388a67da/mlx-0.32.5-cp311-cp311-macosx_26_0_arm64.whl",
+          "sha256": "da5d138c6f12a5573a2efb2c50acdecdf3fe4962d8a931de937df4e61b5640a2",
+          "bytes": 676122,
+          "role": "runtime"
+        },
+        {
+          "name": "mlx-metal",
+          "version": "0.32.5",
+          "filename": "mlx_metal-0.32.5-py3-none-macosx_26_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e7/a3/d8420d6f61fb704fd14be453eb1993baa01310155783c128739db3d7acd7/mlx_metal-0.32.5-py3-none-macosx_26_0_arm64.whl",
+          "sha256": "b63657c86bcdce634536717b2415464da7b944ef09134cb96e90b3dc8ad043eb",
+          "bytes": 80318564,
+          "role": "runtime"
+        }
+      ],
+      "kernel_build_wheels": [
+        {
+          "name": "nanobind",
+          "version": "3.1.0",
+          "filename": "nanobind-3.1.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/36/c1/6fd56f7a02a478d54a1a3e6000eccd34b446b1c45cbf0d002fe5d2937126/nanobind-3.1.0-py3-none-any.whl",
+          "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+          "bytes": 316917,
+          "role": "build"
+        },
+        {
+          "name": "cmake",
+          "version": "3.31.6",
+          "filename": "cmake-3.31.6-py3-none-macosx_10_10_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/7f/09/516b0d709672bc430eb13278f0316acd34869269447744f5d136daeef689/cmake-3.31.6-py3-none-macosx_10_10_universal2.whl",
+          "sha256": "da9d4fd9abd571fd016ddb27da0428b10277010b23bb21e3678f8b9e96e1686e",
+          "bytes": 47224338,
+          "role": "build"
+        }
+      ],
+      "kernel_build_change": "Pinned qwen35_prefill/decode_fast rebuilt for nanobind v22; command-buffer getter renamed to get_default_max_ops_mb_per_buffer; shader bytes and NAX architecture gate unchanged.",
+      "experiment_validation": {
+        "hardware": "Apple M1 Max",
+        "memory_bytes": 68719476736,
+        "os": "macOS 27.2.1",
+        "report": "docs/benchmarks/translation-e00-e01-2026-12-01/README.md",
+        "scope": "Paired standalone measurements and production native C bridge; full-app/Store/other OS and NAX-capable hardware acceptance separate.",
+        "evidence_type": "standalone_benchmark_and_native_bridge"
+      }
+    },
+    "compatible_base": {
+      "directory": "Dependencies/build/index-mlx-base-0.32.2",
+      "immutable": true,
+      "mlx_version": "0.32.2",
+      "mlx_metal_version": "0.32.2",
+      "nanobind_version": "2.15.0",
+      "nanobind_abi": "v21_system_libcpp_abi1",
+      "frozen_inventory_sha256": "8301ecd4554047cdd837e7ba6706cb6b2d1a8809c38616ae79f5ad96c53d5059",
+      "file_count": 6587,
+      "purpose": "Independent immutable source for rebuilding the macOS 15 compatibility runtime; never derive it from the active modern runtime.",
+      "omlx_commit": "4d4f5a280bc1739ba2cf39c1cee44fd5cc89cb40",
+      "mlx_lm_commit": "94cdcae13b266c337bcaca09b97b9c5a9c0e2cde"
+    },
+    "macos15": {
+      "directory": "Dependencies/build/index-mlx-macos15",
+      "source_profile": "compatible_base",
+      "mlx_version": "0.32.2",
+      "mlx_metal_version": "0.32.2",
+      "nanobind_version": "2.15.0",
+      "nanobind_abi": "v21_system_libcpp_abi1",
+      "wheel_platform": "macosx_15_0_arm64",
+      "minimum_packaged_macos": "15.0",
+      "wheel_sha256": {
+        "mlx": "e507dc67d268cf78254e17756f25057198fe74791508fcbd1e6d967673a8d374",
+        "mlx-metal": "55a369250d220b2cf10213a87a2ac1b1a420608c5b35b1df4e7147ac8e32f121"
+      },
+      "model_package": "assets/catalogs/index-mlx-package.json",
+      "derived_dependency_inventory_sha256": "0ed7fca506528a38e9aaa9ce3d8cf39ebd183130a838a089826e32bff3f6e4b4",
+      "current_worker_overlays": [
+        "index_mlx.py",
+        "index_glossary.py"
+      ]
+    }
+  },
+  "preserved_metallibs": [
+    {
+      "path": "omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels_nax.metallib",
+      "bytes": 4140904,
+      "sha256": "6eed0df6f0558c11c7b0125700143adfac6761d5c283065a54be460db6133f12"
+    },
+    {
+      "path": "omlx/custom_kernels/qwen35_prefill/omlx_qwen35_prefill_kernels.metallib",
+      "bytes": 2982632,
+      "sha256": "c5e97bc56b7612c10cc514fde171f3eb470daa80e9cd43b352e85d2a66e4cbaf"
+    },
+    {
+      "path": "omlx/custom_kernels/decode_fast/omlx_decode_fast_kernels.metallib",
+      "bytes": 556712,
+      "sha256": "6c37df9e981ca05947174827826d11703328e40d6839dc852282fc2ec0290d10"
+    }
+  ],
+  "baseline_validation": {
+    "hardware": "Apple M3 Pro",
+    "memory_bytes": 19327352832,
+    "os": "macOS 27.0.1 26A434",
+    "mlx_version": "0.32.2",
+    "scope": "Historical environment of the original frozen runtime; not a new app acceptance run."
+  },
+  "default_runtime_profile": "modern"
 }

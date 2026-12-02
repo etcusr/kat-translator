@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "IndexTeam/Index-Nailong-9B",
+  "revision": "b1eb976718173316d254756d73d5eb1a7d87ab61",
+  "files": [
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/config.json",
+      "url": "https://huggingface.co/IndexTeam/Index-Nailong-9B/resolve/b1eb976718173316d254756d73d5eb1a7d87ab61/config.json",
+      "bytes": 1981,
+      "git_blob": "5c68c9486c0489be9c59e7bd1fdb9f4642cecb04",
+      "sha256": "e673432d4090538b482fbce2701a61ddb15154d94253cfa1a7549978f58359b6"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/tokenizer_config.json",
+      "url": "https://huggingface.co/IndexTeam/Index-Nailong-9B/resolve/b1eb976718173316d254756d73d5eb1a7d87ab61/tokenizer_config.json",
+      "bytes": 1126,
+      "git_blob": "d6b53ef32096233f2f5f60477e1fb1eea02897d1",
+      "sha256": "353c083805d863719e54973335a38e252a92e1ac64d32b83bb0b333cc1644ef2"
+    },
+    {
+      "path": "<REPO>/.build/translation-continuation-2026-12-01/e10-nativelong-prep/metadata/chat_template.jinja",
+      "url": "https://huggingface.co/IndexTeam/Index-Nailong-9B/resolve/b1eb976718173316d254756d73d5eb1a7d87ab61/chat_template.jinja",
+      "bytes": 7756,
+      "git_blob": "a585dec894e63da457d9440ec6aa7caa16d20860",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    }
+  ],
+  "weights_downloaded": false
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "E06 LRU functional probe preparation",
+  "status": "completed",
+  "started": 1796184128.388555,
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "memory_bytes": 68719476736
+  },
+  "commands": [],
+  "scenarios": {},
+  "prepared": 1796184128.39838,
+  "pins": "<REPO>/.build/translation-continuation-2026-12-01/e06-pool-functional/pins.json",
+  "started_execution": 1796185988.7909398,
+  "finished": 1796185992.266929,
+  "checks": 27
+}

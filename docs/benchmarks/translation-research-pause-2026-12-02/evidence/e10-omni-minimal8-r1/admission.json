@@ -1,0 +1,135 @@
+{
+  "schema": "kat.omni.admission.v1",
+  "host_id": "m1-max",
+  "scenario_eligible": true,
+  "scenario": "Isolated EN↔ZH closed-file speech translation versus actual Kat ASR→Bn Index9B→same TTS, with separate ASR error attribution",
+  "license_resolved": true,
+  "license_scope": "isolated_local_research_no_redistribution",
+  "allow_environment_setup": false,
+  "allow_compatibility_smoke": true,
+  "compute_reserved": true,
+  "allow_weight_download": false,
+  "allow_inference": true,
+  "allow_product_integration": false,
+  "allow_redistribution": false,
+  "decision_reason": "Fresh exclusive M1 Max window after Hy30 working80 completed all seven processes, exit 0. Pinned Omni ops passed; all 37 downloaded files and all eight mono PCM16 16kHz synthetic fixtures are present. Both source reviews found no blocker. Admit only unchanged greedy minimal8 functional audio model calls; every ASR and translation response must be reviewed before any expansion. No product or redistribution admission.",
+  "license_evidence": [
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-prep/index-README.md",
+      "sha256": "824dc50471928bc74c9cc0189418c6e405a05b195d5343d01c5b4fbac44ce72c",
+      "git_blob": "71e5dc2fdea5d60abd6efd15608414b5f8de9b68",
+      "revision": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+      "url": "https://github.com/bilibili/Index-Translate/blob/5bc437dffea3a7605604e70e6a459c44e6fea19f/README.md",
+      "relevant_sections": [
+        "Index-Translate-Omni",
+        "License and feedback"
+      ]
+    },
+    {
+      "path": ".build/translation-continuation-2026-12-01/e10-prep/index-LICENSE.txt",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "git_blob": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "revision": "5bc437dffea3a7605604e70e6a459c44e6fea19f",
+      "url": "https://github.com/bilibili/Index-Translate/blob/5bc437dffea3a7605604e70e6a459c44e6fea19f/LICENSE"
+    }
+  ],
+  "limitations": [
+    "Local research only; no product/catalog/Store or redistribution permission.",
+    "Synthetic system-voice file input only; no live microphone, speaker or streaming.",
+    "Technical completion requires separate complete ASR/translation semantic review.",
+    "Source preparation and independent review are complete; actual model execution remains unproven until this separate run completes."
+  ],
+  "model_revision": "00303f1ec75bc736f81e3be0561e151ff0c4ec72",
+  "phase": "minimal8",
+  "scope_decision": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-scope-decision.json",
+    "sha256": "87a36bdbd063a836d0f43a132d4fecbd01ef63d13f92c65b5bd08c7723364a52"
+  },
+  "environment_receipt": {
+    "path": ".build/e10-omni-prep/env-native-mps/environment-install.json",
+    "sha256": "e05be52fac9ba8fffdc045b598a5cdfef57dfdac3e0ef0962314d28f31ab0295"
+  },
+  "helper": {
+    "path": "scripts/research/mac-index-runtime/omni_audio_smoke.py",
+    "sha256": "5ba6278e83ddaaaf6fda6597dd82fd7ed0dc5cd75e202830df5771900596209a"
+  },
+  "runner": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/run_model.py",
+    "sha256": "3c20af14c1c7ee171bb7247101e3cbca9e088b0f7ac58b873b0e744804fcbd8a"
+  },
+  "created": "2026-12-02T03:52:01.653161-08:00",
+  "execution": {
+    "phase": "minimal8",
+    "fixture_ids": [
+      "omni-fresh-en-01",
+      "omni-fresh-zh-01"
+    ],
+    "repeats": 2,
+    "all_cases": false,
+    "tasks_by_source": {
+      "en": [
+        "en_asr",
+        "en_to_zh"
+      ],
+      "zh": [
+        "zh_asr",
+        "zh_to_en"
+      ]
+    },
+    "generate_calls": 8,
+    "asr_calls": 4,
+    "translation_calls": 4,
+    "unique_audio_inputs": 2,
+    "child_timeout_seconds": 900
+  },
+  "child": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-r1/child_origins.py",
+    "sha256": "328d126b86fb20afb038f6d30356c04ab02f0e3f328ca96e9718b99f95a17e3c"
+  },
+  "ops_run": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/run.json",
+    "sha256": "0fba689d974f4318ff6029f46f1315ae5fe9254df3cea97cd5a4774379d5b57a"
+  },
+  "ops_report": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-ops-run-r1/ops/report.json",
+    "sha256": "22092400db7ac383a0d8e90d399d2d8445c5b24f9540358eaa0b3e7f31e00326"
+  },
+  "audio_profile": {
+    "path": ".build/e10-omni-prep/audio-profile.json",
+    "sha256": "a5e543523fe0f8e6b61a59a6408274e644ee7da9adda2e9d29cb41abfe3d1cb0"
+  },
+  "source_corpus": {
+    "path": ".build/e10-omni-prep/fresh-texts/prepared-corpus.json",
+    "sha256": "82f6f64d1cb194106b094a99cd476003419e2792e7f13342d4e11d5479a7bb30"
+  },
+  "download_manifest": {
+    "path": ".build/e10-omni-prep/audio-download-manifest.json",
+    "sha256": "eb87c548243da16e403c359d1745f3540418aca22370e1da9e1e75a6871998fb"
+  },
+  "download_receipt": {
+    "path": ".build/e10-omni-prep/weights-official2b-audio/download-receipt.json",
+    "bytes": 1724,
+    "sha256": "6b17d65d983ff8912e4b96f3390e56981453cd3ccc7ad1701127ecff47524bc0"
+  },
+  "weight_admission": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-weights-admission-r1.json",
+    "bytes": 3421,
+    "sha256": "c4908acd8a8a6c92abb0b50d27318bb4becb7c3f967244e6a1f031063209d48e"
+  },
+  "fixtures": {
+    "path": ".build/e10-omni-prep/fresh-audio-v1/fixtures.json",
+    "bytes": 13272,
+    "sha256": "cdd34c90f1711ec77cd6965113c0b8d33e972a40a10dec464b0dbf0255bb36d2"
+  },
+  "previous_minimal": null,
+  "source_peer_review": {
+    "path": ".build/translation-continuation-2026-12-01/e10-omni-model-runner-peer-review-r1/review.json",
+    "bytes": 6786,
+    "sha256": "b773e53ff275997d321838fb964c52fa264ca9cdd2a37c156d17934080f91d9e"
+  },
+  "preceding_operation": {
+    "path": ".build/translation-continuation-2026-12-01/e10-hy30-working80-series-operation-r2/receipt.json",
+    "bytes": 1495,
+    "sha256": "c24de0ec4bf11b252367c2cdc0f158861e710f432a9364a5302caf2f15923226"
+  }
+}

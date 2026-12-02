@@ -2,7 +2,9 @@
 
 **English** | [Русский](next-apple-release-plan.ru.md)
 
-**Upload, 25 October:** iOS **1.2.0 (75)** with the Voice caption fix was uploaded successfully at **04:05 MSK**. App Store Connect shows **Processing**; no new review was submitted and no metadata or screenshots were changed. The previous iOS 1.1.0 is now **Ready for Distribution**; macOS 1.1.0 remains **Waiting for Review**. Neither status was changed by this upload. [Upload record](ios-1.2.0-upload-2026-10-25.md).
+**Resubmission, 25 October at 04:52 MSK:** iOS **1.2.0 (75)** is **Waiting for Review** again, now with Duo screenshots: 7 each in EN/ES/TR and 10 in RU, including three unfolded views. All 31 files processed; existing iPhone/iPad assets and metadata are retained. Release remains manual. macOS was not changed. [Report](ios-duo-store-2026-10-25.md).
+
+**App Review, 25 October at 04:31 MSK:** iOS **1.2.0 (75)** is submitted and **Waiting for Review**. The version contains 28 iPad screenshots and release notes in EN/RU/ES/TR; existing iPhone assets and metadata are retained. Manual release remains selected. macOS was not changed. [Submission record](ios-1.2.0-review-2026-10-25.md).
 
 **24 October authorization:** additional history-content comparison is explicitly skipped. Proceed with metadata/screenshots, build upload and App Review submission, plus the macOS 15–26 compatibility package. Keep this waiver distinct from a passed test.
 

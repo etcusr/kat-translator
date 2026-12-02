@@ -1,0 +1,10 @@
+{
+  "reason": "The frozen adapter emits selected-combination; correct only the future build-label guard and add operation-helper provenance. Successful B0/Bn builds are not rerun or rewritten.",
+  "before_sha256": "a79b908de8f8b978e7a2dd3e4078fae1253e360a8d0c4c2040ad2ea72491b449",
+  "after_sha256": "80f30a963aa4d491d3b2b56e9acf4004b85ac326b181a2d694cbbaaed9687450",
+  "syntax": "pass",
+  "prior_builds_preserved": [
+    "B0-r2",
+    "Bn-r3"
+  ]
+}

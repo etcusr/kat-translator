@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/validation/test_docs_app_parity.py"
+  ],
+  "exit_code": 0,
+  "log": ".build/translation-continuation-2026-12-01/e09-docs-parity-r1.log",
+  "log_sha256": "6c6e85bc8f2cebb86c2395ab2385844c501d4b0d4b69a48a9082d6ecce781600"
+}

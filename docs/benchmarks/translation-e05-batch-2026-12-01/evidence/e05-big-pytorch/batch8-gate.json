@@ -1,0 +1,10 @@
+{
+  "eligible": true,
+  "requested": true,
+  "reason": "measured throughput, drift and exact-output gate passed",
+  "derived_corpus": {
+    "path": "<REPO>/.build/translation-continuation-2026-12-01/e05-big-pytorch/batch8-derived-corpus.json",
+    "bytes": 5911,
+    "sha256": "5552496e6e60bbe54e7ca38bc4a3c5e4363966df3b5777bfcb6a0d28154e64bc"
+  }
+}
