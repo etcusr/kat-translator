@@ -19,3 +19,7 @@ A later privacy review found machine metadata missed by the first literal-path s
 Original frozen blobs remain preserved privately. Historical evidence indexes retain their original expected hashes and therefore must not be used to claim that these redacted public bytes are identical to the originals. The manifest records both original and public hashes, the prior public revision, replacement counts and JSON pointers or original line numbers. Hostname checks in reproduced source snapshots remain guards using a redacted literal; they have not been disabled. A public working-tree cleanup alone does not remove any earlier public Git object or hosted cache.
 
 The follow-up scan covers decoded JSON values and embedded log text, with bounded repeated decoding of slash/backslash escapes, Unicode/hex escapes and URL percent encodings. Each edited log records exact original line numbers and replacement counts; substitutions remove only the owner home prefix and retain the remaining content.
+
+## Release-status follow-up
+
+The [release report](apple-optimization-update-2026-12-02.md) and paired current-state pages now record verified local packages and uploads, the iOS submission, the pending Mac processing state, and the saved availability/age-questionnaire changes. Their updated hashes are recorded in the manifest while original source and evidence hashes remain preserved. This documentation update changes no application code or measured benchmark results and does not complete the outstanding E11 acceptance gates.
