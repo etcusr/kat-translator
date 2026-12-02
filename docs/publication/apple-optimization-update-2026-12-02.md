@@ -7,17 +7,17 @@ This checkpoint records packaged candidates iOS **1.2.1 (76)** and Mac App Store
 | Platform | Published version | Candidate | Current observed state |
 |---|---|---|---|
 | iOS/iPadOS | 1.2.0 (75), Ready for Distribution | 1.2.1 (76) | Waiting for Review; one submitted item |
-| macOS App Store | 1.1.0 (79), Ready for Distribution | 1.2.0 (80) | Upload retry passed; App Store Connect processing |
+| macOS App Store | 1.1.0 (79), Ready for Distribution | 1.2.0 (80) | Waiting for Review; one submitted item |
 
-The iOS build was selected, saved, added for review and submitted successfully: Waiting for Review, with one submitted item. The Mac build remains Processing at the last observation and has not been submitted. Neither update is recorded as publicly released. Manual release is retained. The eight saved EN/RU/ES/TR release-note texts remain in [the locale JSON](apple-optimization-update-2026-12-02.release-notes.json). Upload completion, Apple processing, build selection, submission and public release are separate states.
+The iOS build was selected, saved, added for review and submitted successfully: Waiting for Review, with one submitted item. The Mac build also completed processing, was selected as 1.2.0 (80), saved, added for review and submitted successfully. Both platforms show Waiting for Review, with one submitted item each. Neither update is recorded as publicly released. Manual release is retained. The eight saved EN/RU/ES/TR release-note texts remain in [the locale JSON](apple-optimization-update-2026-12-02.release-notes.json). Upload completion, Apple processing, build selection, submission and public release are separate states.
 
 ## Availability and age-rating settings
 
-Mainland China was removed from the selected App Store territories: **175 → 174**. The saved change shows **Processing to Not Available**; Apple indicates propagation within 24 hours. Hong Kong, Macao and Taiwan remain selected. This records the saved selection and pending propagation, not a completed availability transition.
+Mainland China was removed from the selected App Store territories: **175 → 174**. The earlier settings check showed **Processing to Not Available**; Apple indicates propagation within 24 hours. Hong Kong, Macao and Taiwan remain selected. The territory status was not rechecked during final submission; this records the saved selection and previously observed pending propagation, not a completed availability transition.
 
 The newly requested **Shared Location** and **Dating** answers were saved as **No** and verified again after reload/reopening. The calculated rating is **4+**; other questionnaire answers were retained. China declaration forms were not saved and remain **Missing Info**. The iOS submission still shows **Waiting for Review**.
 
-At **15:21 PST**, the Mac build remained **Processing** after its **14:44 PST** upload. No Mac submission is recorded at this checkpoint.
+At **15:31 PST**, Mac **1.2.0 (80)** had reached Ready to Submit and was selected, saved and submitted. App Store Connect showed **Waiting for Review** for both iOS **1.2.1 (76)** and Mac **1.2.0 (80)**, and each submission showed **1 Item Submitted**. Manual release remained selected.
 
 ## Verified local artifacts
 
@@ -44,7 +44,7 @@ Implementation evidence: [MLX](../benchmarks/apple-mlx-integration-2026-12-02/RE
 
 The first iOS archive failed with exit 65 because the vendored Python build script encountered an ambiguous redirect in a path containing spaces. Source and dependency inputs remained unchanged. The same source archived successfully from a separate path without spaces; product code and signing settings were not changed.
 
-The first Mac upload failed before transfer because `xcodebuild` resolved to the Command Line Tools developer directory. Its failure remains preserved. The retry selects the installed Xcode for that process only; system `xcode-select`, signing settings, archive contents and export options apart from the upload destination are retained. The retry passed; the Mac build is Processing in App Store Connect at this checkpoint.
+The first Mac upload failed before transfer because `xcodebuild` resolved to the Command Line Tools developer directory. Its failure remains preserved. The retry selects the installed Xcode for that process only; system `xcode-select`, signing settings, archive contents and export options apart from the upload destination are retained. The retry passed; Apple subsequently completed processing and the Mac build was submitted for review as recorded above.
 
 ## Application checks and limits
 
@@ -56,7 +56,7 @@ A fresh corrected round removed only the five declared preference overrides. Its
 
 E11 is **not complete**. Applicable actual OS/UI, long-session, microphone/audible-output and physical-iPhone gates remain separate. No whole-app memory saving or unmeasured platform speed improvement is claimed.
 
-Next publication states to record: completion of Mac processing, exact Mac build selection and submission. iOS review is pending. Apple approval and public release remain later outcomes for both platforms.
+Both platform reviews are pending. Apple approval and manual public release remain later outcomes for both platforms.
 
 ## Retained check receipts
 
@@ -82,3 +82,4 @@ Original receipts remain private. Their SHA-256 values bind these observations w
 | Store OPUS model | PASS | `e79ad50509b2fba6f91717576ea37623b182128839a2e7c64cb637cd1472e1b2` |
 | Initial fixture cleanup | PASS | `b82f3793f0ada1ddd0160393a6fa704e7a11de9307d00d6e7ab728102f6cf742` |
 | Mac upload retry | PASS | `2962be12a3ff156437326a5b668dcaefe0e15d0e2cfbb06f6a1c6359d55786d8` |
+| App Store submissions, both platforms | Waiting for Review | `f70726e776bcfca8cc8acedec6cd0fe958f21a6d75385258f8be36bd1ac9ece0` |

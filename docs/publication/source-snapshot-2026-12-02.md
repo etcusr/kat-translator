@@ -22,4 +22,4 @@ The follow-up scan covers decoded JSON values and embedded log text, with bounde
 
 ## Release-status follow-up
 
-The [release report](apple-optimization-update-2026-12-02.md) and paired current-state pages now record verified local packages and uploads, the iOS submission, the pending Mac processing state, and the saved availability/age-questionnaire changes. Their updated hashes are recorded in the manifest while original source and evidence hashes remain preserved. This documentation update changes no application code or measured benchmark results and does not complete the outstanding E11 acceptance gates.
+The [release report](apple-optimization-update-2026-12-02.md) and paired current-state pages now record verified local packages and uploads, both successful submissions and their Waiting for Review status, and the previously saved availability/age-questionnaire changes. Their updated hashes are recorded in the manifest while original source and evidence hashes remain preserved. This documentation update changes no application code or measured benchmark results and does not complete the outstanding E11 acceptance gates.

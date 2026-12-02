@@ -165,8 +165,8 @@
         "sha256": "dda03c63d81c99bc18a10a5f59384fc86a572483494441d682847017499a0b31"
       },
       "public": {
-        "bytes": 99497,
-        "sha256": "dd82514559f0f031ed185628b9d9cebdb91da32acb929cd3fe7fc07ed065f352"
+        "bytes": 99618,
+        "sha256": "1515a6c0cd4e12dede4a33ee08a664d8c9d5bd498449bfc789b42a076c458adb"
       }
     },
     {
@@ -177,8 +177,8 @@
         "sha256": "69df21825b6eb57042934627ff035cea91e693748ebaa97f5c8d2c94a0ae7f99"
       },
       "public": {
-        "bytes": 158837,
-        "sha256": "f424663cb5f3d016fcf96a4eb20fd7cee96a774a1b995378b4605c177743878d"
+        "bytes": 158997,
+        "sha256": "4ceff8758de602d3bb1b905f8dd579796bdf26916da6ff818a9358264be0b24c"
       }
     },
     {
@@ -1055,8 +1055,8 @@
       "reason": "Dated candidate release scope, observed status and explicit remaining gates",
       "original": null,
       "public": {
-        "bytes": 8684,
-        "sha256": "304cbcbb361023b96e4eed6299a576d8053d5ecabf7f9838ec51d4695cf45afe"
+        "bytes": 9100,
+        "sha256": "ef4e2ede6fea60adace04df41dd4d161b823716db4019b5c709de84a9da316fa"
       }
     },
     {
@@ -1093,46 +1093,92 @@
     "escape_coverage": "Byte scans plus bounded repeated JSON slash/backslash, Unicode/hex and URL-percent decoding, including nested encodings; structured JSON values and embedded log text are checked separately."
   },
   "release_status_followup": {
-    "base_public_revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
-    "scope": "Documentation-only follow-up: verified packages and uploads, iOS Waiting for Review, Mac Processing, saved territory selection and age questionnaire. E11 remains incomplete. No new application-code or benchmark change.",
+    "base_public_revision": "dd945168310dde9436ddddf4e36e688f9787793d",
+    "scope": "Documentation-only final submission status: iOS 1.2.1 (76) and Mac App Store 1.2.0 (80) Waiting for Review at 15:31 PST, one submitted item each, manual release retained. Earlier territory propagation observation was not rechecked. E11 remains incomplete; no application-code or benchmark change.",
     "updated_public_documents": [
       {
         "path": "docs/CURRENT_STATE.md",
         "previous_public": {
-          "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
-          "bytes": 99079,
-          "sha256": "1f66cc66788c522356a8c9715301ac05ecd8db5da99d1ab2742e05b59e195e6f"
-        },
-        "public": {
+          "revision": "dd945168310dde9436ddddf4e36e688f9787793d",
           "bytes": 99497,
           "sha256": "dd82514559f0f031ed185628b9d9cebdb91da32acb929cd3fe7fc07ed065f352"
+        },
+        "public": {
+          "bytes": 99618,
+          "sha256": "1515a6c0cd4e12dede4a33ee08a664d8c9d5bd498449bfc789b42a076c458adb"
         }
       },
       {
         "path": "docs/CURRENT_STATE.ru.md",
         "previous_public": {
-          "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
-          "bytes": 158195,
-          "sha256": "f11d16df9bb4e4efd7a040d9e1e6b313986e32a4125de0d9404ec17fdbcefa8c"
-        },
-        "public": {
+          "revision": "dd945168310dde9436ddddf4e36e688f9787793d",
           "bytes": 158837,
           "sha256": "f424663cb5f3d016fcf96a4eb20fd7cee96a774a1b995378b4605c177743878d"
+        },
+        "public": {
+          "bytes": 158997,
+          "sha256": "4ceff8758de602d3bb1b905f8dd579796bdf26916da6ff818a9358264be0b24c"
         }
       },
       {
         "path": "docs/publication/apple-optimization-update-2026-12-02.md",
         "previous_public": {
-          "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
-          "bytes": 6085,
-          "sha256": "e838eb0a7f0ad76c17c3d90eb10c1eac175874860f53b7f2c70596b502bcef8f"
-        },
-        "public": {
+          "revision": "dd945168310dde9436ddddf4e36e688f9787793d",
           "bytes": 8684,
           "sha256": "304cbcbb361023b96e4eed6299a576d8053d5ecabf7f9838ec51d4695cf45afe"
+        },
+        "public": {
+          "bytes": 9100,
+          "sha256": "ef4e2ede6fea60adace04df41dd4d161b823716db4019b5c709de84a9da316fa"
         }
       }
     ],
+    "submission_receipt_sha256": "f70726e776bcfca8cc8acedec6cd0fe958f21a6d75385258f8be36bd1ac9ece0",
     "publication_status": "Prepared working-tree changes; no commit or push implied"
-  }
+  },
+  "release_status_followup_history": [
+    {
+      "base_public_revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
+      "scope": "Documentation-only follow-up: verified packages and uploads, iOS Waiting for Review, Mac Processing, saved territory selection and age questionnaire. E11 remains incomplete. No new application-code or benchmark change.",
+      "updated_public_documents": [
+        {
+          "path": "docs/CURRENT_STATE.md",
+          "previous_public": {
+            "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
+            "bytes": 99079,
+            "sha256": "1f66cc66788c522356a8c9715301ac05ecd8db5da99d1ab2742e05b59e195e6f"
+          },
+          "public": {
+            "bytes": 99497,
+            "sha256": "dd82514559f0f031ed185628b9d9cebdb91da32acb929cd3fe7fc07ed065f352"
+          }
+        },
+        {
+          "path": "docs/CURRENT_STATE.ru.md",
+          "previous_public": {
+            "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
+            "bytes": 158195,
+            "sha256": "f11d16df9bb4e4efd7a040d9e1e6b313986e32a4125de0d9404ec17fdbcefa8c"
+          },
+          "public": {
+            "bytes": 158837,
+            "sha256": "f424663cb5f3d016fcf96a4eb20fd7cee96a774a1b995378b4605c177743878d"
+          }
+        },
+        {
+          "path": "docs/publication/apple-optimization-update-2026-12-02.md",
+          "previous_public": {
+            "revision": "a24d92699fa297863a3bd0afe696dfd3b5f21337",
+            "bytes": 6085,
+            "sha256": "e838eb0a7f0ad76c17c3d90eb10c1eac175874860f53b7f2c70596b502bcef8f"
+          },
+          "public": {
+            "bytes": 8684,
+            "sha256": "304cbcbb361023b96e4eed6299a576d8053d5ecabf7f9838ec51d4695cf45afe"
+          }
+        }
+      ],
+      "publication_status": "Published in dd945168310dde9436ddddf4e36e688f9787793d"
+    }
+  ]
 }
