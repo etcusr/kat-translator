@@ -108,3 +108,6 @@ docs/benchmarks/crypto-voice-2026-10-11/
 /docs/branding/loading-animations/gallery/cat/
 /docs/branding/loading-animations/gallery/clips/
 /docs/branding/loading-animations/gallery/index.html
+
+# Generated soundtrack previews; the selected site video remains tracked.
+/site/assets/video/options/

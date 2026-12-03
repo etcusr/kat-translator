@@ -1,5 +1,7 @@
 # Demo music alternatives — 23 October 2026
 
+**Retention update, 2 December 2026:** after the owner selected funk, the eight generated MP3/MP4 previews were removed from the current tree. The selected `site/assets/video/kat-ios-demo.mp4` and synthesis source remain. Paths, hashes and checks below describe the historical comparison, not files currently retained. Recreate previews in ignored storage using the [generator instructions](../../scripts/publication/demo/README.md); the prior revision `db7bd174741ae4b7a740900645da5478b0243d4b` retains the exact exports.
+
 Two additional original synthesized arrangements for selection. The currently selected landing-page video is unchanged. Both alternatives use exactly the same compressed video stream, duration 33.478 s, and no subtitle tracks. Music contains no external samples or recordings; composition and synthesis source are part of the repository under its license.
 
 - **Playful:** D-major plucked strings, warm bass, light brushed rhythm, sparse breaks and a resolving ending.

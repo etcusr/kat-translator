@@ -16,6 +16,6 @@ The website has no subtitle tracks. Embedded English titles remain part of the p
 
 ## Alternative music
 
-`music_options.py --video <selected-mp4> --work <ignored-directory> --output <preview-directory>` creates `playful` and `airy` MP3/MP4 previews. It uses NumPy/FFmpeg, synthesizes original arrangements and copies the existing compressed picture unchanged. It does not replace the selected landing-page video. See the [comparison record](../../../docs/publication/demo-music-options-2026-10-23.md).
+`python3 scripts/publication/demo/music_options.py --video site/assets/video/kat-ios-demo.mp4 --work .build/demo-music/work --output .build/demo-music/previews` creates `playful` and `airy` MP3/MP4 previews from the repository root. It uses NumPy/FFmpeg, synthesizes original arrangements and copies the existing compressed picture unchanged. It does not replace the selected landing-page video. Keep generated previews in ignored local storage; only the selected final video belongs in site assets. The former `site/assets/video/options/` outputs were removed on 2 December 2026 and that directory is now ignored. See the [comparison record](../../../docs/publication/demo-music-options-2026-10-23.md).
 
 Additional styles: `--styles funk electronic` generates syncopated electric keys/bass/drums and warm downtempo synth/pulse arrangements. `--styles` selects exports without overwriting the other alternatives. The landing-page player starts muted; its native controls let viewers enable sound.
