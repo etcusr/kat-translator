@@ -102,6 +102,10 @@ struct OpusDirectionsView: View {
                 .disabled(!coordinator.restored || done || package.downloading)
                 .accessibilityIdentifier("opus.direction.\(from)-\(to)")
                 .accessibilityValue(checked ? L10n.text("Выбрано") : L10n.text("Не выбрано"))
+            if let error = package.error ?? package.downloaders.compactMap({ $0.state.error }).first {
+                Text(error).font(AppPlatform.panelCaption).foregroundStyle(.red)
+                    .accessibilityIdentifier("opus.error.\(from)-\(to)")
+            }
         } else {
             Text(label + " · " + L10n.text("нет модели")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
         }

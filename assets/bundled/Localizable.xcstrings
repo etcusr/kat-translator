@@ -8497,6 +8497,36 @@
         }
       }
     },
+    "Не удалось подготовить каталог кэша загрузок: %@": {
+      "comment": "UI. shared/apple/Models/ModelDownloader.swift",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not prepare the download cache folder: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось подготовить каталог кэша загрузок: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido preparar la carpeta de caché de descargas: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme önbelleği klasörü hazırlanamadı: %@"
+          }
+        }
+      }
+    },
     "Не удалось сохранить состояние загрузки: %@": {
       "comment": "UI. App/Models/ModelDownloader.swift",
       "extractionState": "manual",

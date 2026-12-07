@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**Download cache preparation (6 December 2026):** `ModelDownloader.preparedSession()` obtains `.cachesDirectory` in `.userDomainMask` through `FileManager` and creates it before the background session is initialized or reused. Restore and every start/resume repeat this step. A preparation failure leaves installed-file restoration available, exposes the underlying reason and permits retry. If session restoration was incomplete, retry reconciles daemon tasks first. Cancellation still drains verification and retains undisposed resume receipts when session preparation fails. OPUS direction rows expose downloader errors. Persistent model storage and catalog identities are unchanged. [Implementation and isolated macOS checks](maintenance/macos-download-cache-2026-12-06.md).
+
 **Mac package format (25 October):** direct builds now produce only a DMG and SHA-256 checksum file; ZIP packages are no longer generated. Four existing ZIPs were removed; their DMGs are retained and verified. Keep up to three latest releases per line; direct-download packages currently remain modern 68/69 and compatible macOS 15–26 builds 61/69. Mac App Store archives: 77/78/79; iOS: 73/74/75. Older binaries were removed; build logs were retained separately. The Mac App Store package and review are unchanged. ZIP mentions below describe historical checks.
 
 **Voice scroll captions (25 October):** the iOS Voice viewport supplies a normalized-offset Boolean to the language picker; caption opacity/accessibility changes without modifying layout height or auto-reveal. Text and Mac retain their defaults. [Checks](publication/voice-caption-scroll-2026-10-25.md).

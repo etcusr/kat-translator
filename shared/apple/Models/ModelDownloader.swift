@@ -29,7 +29,8 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     private var verificationGeneration: Int?
     private var storedTaskID: Int?
     private var lastPersist = Date.distantPast
-    private var session: URLSession!
+    private var session: URLSession?
+    private var sessionRestored = false
     private var restoreStarted = false
     private var recordURL: URL { transferRoot.appendingPathComponent("transfer.json") }
     private var resumeURL: URL { transferRoot.appendingPathComponent("resume.data") }
@@ -54,12 +55,31 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         } catch { state.fail(error.localizedDescription, generation: state.generation) }
         allowCellular = DownloadAccessSettings.shared.allowCellular
         cellularObserver = DownloadAccessSettings.shared.$allowCellular.dropFirst().sink { [weak self] value in self?.allowCellular = value }
+    }
+    /// nsurlsessiond cannot create a missing sandbox Library/Caches on the app's behalf.
+    /// Repeat this preparation even for an existing session: caches may have been removed.
+    nonisolated static func prepareDownloadCache(fileManager: FileManager = .default) throws {
+        do {
+            let cache = try fileManager.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+            try fileManager.createDirectory(at: cache, withIntermediateDirectories: true)
+        } catch {
+            throw NSError(domain: "ModelDownload", code: 2, userInfo: [
+                NSLocalizedDescriptionKey: L10n.text("Не удалось подготовить каталог кэша загрузок: \(error.localizedDescription)"),
+                NSUnderlyingErrorKey: error
+            ])
+        }
+    }
+    private func preparedSession() throws -> URLSession {
+        try Self.prepareDownloadCache()
+        if let session { return session }
         let config = URLSessionConfiguration.background(withIdentifier: identifier)
         config.sessionSendsLaunchEvents = true
         config.isDiscretionary = false
         config.waitsForConnectivity = true
         config.timeoutIntervalForResource = 7 * 24 * 3600
-        session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        let session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        self.session = session
+        return session
     }
     private func persist() {
         do {
@@ -98,7 +118,12 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
     func restore() async {
         guard !restoreStarted else { return }; restoreStarted = true
-        let tasks = await session.allTasks
+        let tasks: [URLSessionTask]
+        do { tasks = await (try preparedSession()).allTasks; sessionRestored = true }
+        catch {
+            // Still restore installed/staged files and enable retry when preparation fails.
+            state.error = error.localizedDescription; tasks = []
+        }
         for task in tasks {
             if task.taskIdentifier == storedTaskID, Int(task.taskDescription ?? "") == state.generation,
                state.phase == .downloading, let download = task as? URLSessionDownloadTask {
@@ -136,6 +161,18 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     func start(resuming: Bool = false) {
         guard restored, !isManaging, installedURL == nil, ![.downloading, .checking].contains(state.phase) else { return }
         do {
+            let session = try preparedSession()
+            if !sessionRestored {
+                // A failed cache preparation may have prevented reconnecting to old daemon tasks.
+                // Reconcile them before a retry creates another task, without restarting a cancelled request.
+                let generation = state.generation
+                restored = false; restoreStarted = false
+                Task {
+                    await restore()
+                    if sessionRestored, generation == state.generation { start(resuming: resuming) }
+                }
+                return
+            }
             try checkSpace()
             var resume: Data?
             // Resume data embeds the old URLRequest. Recreate it if permission changed;
@@ -148,6 +185,11 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             let task: URLSessionDownloadTask
             if let resume { task = session.downloadTask(withResumeData: resume) }
             else {
+                if let obsolete = try? Data(contentsOf: resumeURL) {
+                    // Dispose of a partial file retained by a failed cancellation or changed network policy.
+                    let discarded = session.downloadTask(withResumeData: obsolete)
+                    discarded.taskDescription = String(state.generation - 1); discarded.cancel()
+                }
                 try? FileManager.default.removeItem(at: resumeURL)
                 var request = URLRequest(url: model.remoteURL)
                 request.allowsCellularAccess = allowCellular
@@ -186,17 +228,23 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         isManaging = true
         let old = state.generation
         state.cancel(); persist()
+        var keepResumeData = false
         if currentTask == nil, let resume = try? Data(contentsOf: resumeURL) {
             // Resume data owns a system-managed partial file. Give it back to
             // URLSession for cancellation; deleting only the receipt leaks it.
             // Never start the task, and ignore its callbacks via the old generation.
-            let abandoned = session.downloadTask(withResumeData: resume)
-            abandoned.taskDescription = String(old)
-            abandoned.cancel()
+            do {
+                let abandoned = try (session ?? preparedSession()).downloadTask(withResumeData: resume)
+                abandoned.taskDescription = String(old)
+                abandoned.cancel()
+            } catch {
+                // Preserve the receipt for disposal later, but still cancel/drain verification below.
+                keepResumeData = true; state.error = error.localizedDescription
+            }
         }
         currentTask?.cancel(); currentTask = nil; storedTaskID = nil
         let pending = verification; pending?.cancel(); await pending?.value; verification = nil
-        try? FileManager.default.removeItem(at: resumeURL)
+        if !keepResumeData { try? FileManager.default.removeItem(at: resumeURL) }
         try? FileManager.default.removeItem(at: self.stagingURL(generation: old))
         // Installation may have finished just before cancellation. Drain verification before removing.
         if installedURL == nil { try? await store.remove(model) }
