@@ -1,0 +1,93 @@
+{
+  "scope": "source integration; real macOS backend host, not full product/device acceptance",
+  "head": "26555d08ceba2576bb0b549c0cff43b84dbbb084",
+  "protected_files_unchanged": 14,
+  "source_sha256": {
+    "shared/packages/OfflineCore/Sources/OfflineCore/IndexQualityPreparation.swift": "7261e3bfe4f46e6fd7ba5a1a162512586766b0d269e135629215d7675f3df593",
+    "shared/packages/OfflineCore/Tests/OfflineCoreTests/TranslationPromptTests.swift": "53f38332aabd7b7ed49189c156a5090e1c0fac6ddce7dd0dc16a50f2273b3d57",
+    "shared/apple/Translation/LlamaTranslationBackend.swift": "e91abb0c81463e70410541eac00739ca830d7d39363ed22d252358b7c240a505",
+    "apps/macos/MLXTranslationBackend.swift": "1003b9e99c8659450778a6503297dd58c679a33515fc353bd2dd24492e94f161",
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexQualityPreparation.kt": "984348c9decb02fb06757088574c517db22ea007e7d1df40529149e359ad7f0e",
+    "apps/android/inference/src/main/java/org/openoffline/translator/inference/IndexRequest.kt": "36f1327753f6ebd8fbc0a97bb90de497b04946291522394da30ca52337f5e428",
+    "apps/android/app/src/main/java/org/openoffline/translator/android/TranslatorState.kt": "d59655fc2a7775561674a17ca64cc2f9f3d1a86e4c47a271c5d7da1757211af1",
+    "apps/android/app/src/test/java/org/openoffline/translator/android/IndexQualityPreparationTest.kt": "213883970a3a11724257ee986e6abb798fbdd212b66da8cc87d762b7cefa13e3",
+    "tests/fixtures/index-quality-requests.json": "8e40d173607e1072e6412b8daab2cd6bf90c727114cfa41049a79aa9bc006f8e"
+  },
+  "fixtures": {
+    "total": 87,
+    "baseline": 58,
+    "clock": 17,
+    "insttrans": 12
+  },
+  "swift_tests": {
+    "tests": 7,
+    "failures": 0
+  },
+  "kotlin_direct_junit": {
+    "tests": 5,
+    "failures": 0
+  },
+  "android_gradle": {
+    "app": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inference": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "host": {
+    "gguf": {
+      "translation_runs": 40,
+      "ordinary_exact": 8,
+      "literal_command_completeness_manual": {
+        "before": 1,
+        "after": 6,
+        "total": 6
+      },
+      "clock_cases_correct_after_manual": 4,
+      "clock_cases_total": 4,
+      "tables_and_footer_preserved_after_manual": 2,
+      "checks": {
+        "rollback_same_loaded_model": true,
+        "pre_cancel": true,
+        "cancel_after_partial": true,
+        "reuse_after_cancel": true
+      },
+      "thermal_state": 0,
+      "raw_sha256": "c787ae98b3ac8739b298647aee6d67edee8cc93e9de5c83412f505605c9e19d8"
+    },
+    "mlx": {
+      "translation_runs": 40,
+      "ordinary_exact": 8,
+      "literal_command_completeness_manual": {
+        "before": 2,
+        "after": 6,
+        "total": 6
+      },
+      "clock_cases_correct_after_manual": 4,
+      "clock_cases_total": 4,
+      "tables_and_footer_preserved_after_manual": 2,
+      "checks": {
+        "rollback_same_loaded_model": true,
+        "pre_cancel": true,
+        "cancel_after_partial": true,
+        "reuse_after_cancel": true
+      },
+      "thermal_state": 0,
+      "raw_sha256": "77af952c0c2f235189381758237f2fd64df485d7e826e2969d1e8970a5f9ece4"
+    }
+  },
+  "transport_patch": {
+    "source_only": true,
+    "sha256": "75edf53f1c3c49994a68a544888be1b652815205bda894ab12ca2dec69dee465",
+    "bytes": 104063,
+    "public_apply_check_exit": 0,
+    "public_applied": false
+  }
+}

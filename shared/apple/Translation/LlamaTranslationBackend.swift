@@ -70,14 +70,26 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                     try TranslationPrompt.validate(text)
                     guard let context = self.context else { throw PipelineError.modelLoad }
                     let started = ProcessInfo.processInfo.systemUptime
-                    let pieces = try TextSegments.split(text) { part in
-                        let request = self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target)
+                    func fits(_ request: (prefix: String, text: String, suffix: String)) -> Bool {
                         let count = ot_mt_count(context, request.prefix, request.text, request.suffix)
-                        // The runtime can use all free response positions. Plan that space
-                        // before generation; retain limit-hit retries for unusually long output.
                         guard count > 0 && count <= 1536 else { return false }
+                        // Conservative reserve includes the literal instTrans constraints.
                         let sourceCount = ot_mt_count(context, "", request.text, "")
                         return TranslationPreflight.fits(promptTokens: Int(count), sourceTokens: Int(sourceCount))
+                    }
+                    // Select quality preparation only for the whole input, never a fragment
+                    // split out of quoted text or a table. Fall back to the existing planner.
+                    let qualityEnabled = UserDefaults.standard.object(forKey: "indexConditionalQuality") as? Bool ?? true
+                    var whole = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
+                        model: self.model, source: source, target: target, enabled: qualityEnabled)
+                    if let candidate = whole, !fits(candidate.request) { whole = nil }
+                    let pieces: [String]
+                    if whole != nil {
+                        pieces = [text]
+                    } else {
+                        pieces = try TextSegments.split(text) { part in
+                            fits(self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target))
+                        }
                     }
                     var translated: [String] = []; var first: Double?; var joiner = TranslationJoiner()
                     var work = TranslationWork(pieces: pieces)
@@ -88,7 +100,7 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                         var output = [CChar](repeating: 0, count: 65_536); var tokenSeconds = -1.0
                         let callStart = ProcessInfo.processInfo.systemUptime
                         TranslationMemoryTrace.record("translate.start", model: self.model)
-                        let request = self.model.request(text: input, source: source, target: target)
+                        let request = whole?.request ?? self.model.request(text: input, source: source, target: target)
                         let done = joiner.text, separator = joiner.separator(before: part)
                         let watcher = partial.map { report in PartialWatcher(context: context) { report(done.isEmpty ? $0 : done + separator + $0) } }
                         let code = ot_mt_run(context, request.prefix, request.text, request.suffix, flag.pointer, &output, output.count, &tokenSeconds)
@@ -96,6 +108,8 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                         TranslationMemoryTrace.record("translate.complete", model: self.model, seconds: ProcessInfo.processInfo.systemUptime - callStart, code: code)
                         if code == 2 { throw CancellationError() }
                         if code == 1 {
+                            // Do not reapply whole-input preparation after a limit split.
+                            whole = nil
                             try work.splitCurrent(); progress(work.progress); continue
                         }
                         guard code == 0 else { throw PipelineError.inference }

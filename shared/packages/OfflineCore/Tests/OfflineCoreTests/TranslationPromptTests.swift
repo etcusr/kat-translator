@@ -50,6 +50,31 @@ final class TranslationPromptTests: XCTestCase {
         }
     }
 
+    func testIndexQualitySharedRequestFixtures() throws {
+        struct Fixture: Decodable {
+            let id: String; let source: String; let target: String; let text: String
+            let enabled: Bool; let route: String; let prefix: String; let preparedText: String; let suffix: String
+        }
+        struct Corpus: Decodable { let cases: [Fixture] }
+        let root = (0..<6).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }
+        let corpus = try JSONDecoder().decode(Corpus.self, from: Data(contentsOf: root.appendingPathComponent("tests/fixtures/index-quality-requests.json")))
+        XCTAssertGreaterThanOrEqual(corpus.cases.count, 87)
+        for fixture in corpus.cases {
+            let source = try XCTUnwrap(SpeechLanguage(rawValue: fixture.source))
+            let target = try XCTUnwrap(SpeechLanguage(rawValue: fixture.target))
+            for model in [TranslationModel.index2B, .index9B] {
+                let candidate = IndexQualityPreparation.prepare(fixture.text, model: model, source: source, target: target, enabled: fixture.enabled)
+                XCTAssertEqual(candidate?.route.rawValue ?? "baseline", fixture.route, fixture.id)
+                let request = candidate?.request ?? model.request(text: fixture.text, source: source, target: target)
+                XCTAssertEqual(request.prefix, fixture.prefix, fixture.id)
+                XCTAssertEqual(request.text, fixture.preparedText, fixture.id)
+                XCTAssertEqual(request.suffix, fixture.suffix, fixture.id)
+                XCTAssertNil(IndexQualityPreparation.prepare(fixture.text, model: model, source: source, target: target, enabled: false), fixture.id)
+            }
+            XCTAssertNil(IndexQualityPreparation.prepare(fixture.text, model: .qwen9B, source: source, target: target), fixture.id)
+        }
+    }
+
     func testRussianToEnglishGoldenTemplate() {
         XCTAssertEqual(TranslationPrompt.prefix(source: .russian, target: .english), "<bos><start_of_turn>user\nYou are a professional Russian (ru) to English (en) translator. Your goal is to accurately convey the meaning and nuances of the original Russian text while adhering to English grammar, vocabulary, and cultural sensitivities.\nProduce only the English translation, without any additional explanations or commentary. Please translate the following Russian text into English:\n\n\n")
         XCTAssertEqual(TranslationPrompt.suffix, "<end_of_turn>\n<start_of_turn>model\n")

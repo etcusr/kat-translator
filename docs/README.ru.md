@@ -2,6 +2,8 @@
 
 [English](README.md) | **Русский**
 
+- [Условное качество Index, 7 декабря](benchmarks/index-quality-integration-2026-12-07/README.md) — интеграция исходников и проверки бэкендов.
+
 - [Локальная подготовка Apple 1.1.0](publication/2026-10-22/README.ru.md) — тексты, галерея, артефакты и остаток.
 
 - [Отложенный Android](android/DEFERRED_PARITY.ru.md) — срез различий и условия возврата.

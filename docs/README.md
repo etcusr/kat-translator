@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Index conditional quality, 7 December](benchmarks/index-quality-integration-2026-12-07/README.md) — source integration and backend validation.
+
 - [Apple 1.1.0 local release preparation](publication/2026-10-22/README.md) — copy, gallery, artifacts and remaining gates.
 
 - [Deferred Android parity](android/DEFERRED_PARITY.md) — source checkpoint and resume criteria.

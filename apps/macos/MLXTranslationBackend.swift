@@ -99,17 +99,29 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                     let prepared = kat_mlx_prepare_glossary(context, useGlossary ? document.text : "", useGlossary ? document.id.uuidString : "", flag.pointer)
                     if prepared == 2 { throw CancellationError() }
                     guard prepared == 0 else { throw MacGlossaryError.preparation }
-                    let planned = useSmallChunks
-                        ? try TranslationChunks.plan(text, count: { Int(kat_mlx_count(context, "", $0, "")) }, cancelled: { flag.isCancelled }) : [text]
-                    let pieces = try planned.flatMap { sourcePiece in try TextSegments.split(sourcePiece) { part in
-                        let request = self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target)
+                    func fits(_ request: (prefix: String, text: String, suffix: String)) -> Bool {
                         let count = kat_mlx_count(context, request.prefix, request.text, request.suffix)
-                        // The runtime can use all free response positions. Plan that space
-                        // before generation; retain limit-hit retries for unusually long output.
                         guard count > 0 && count <= 1536 else { return false }
+                        // Conservative reserve includes the literal instTrans constraints.
                         let sourceCount = kat_mlx_count(context, "", request.text, "")
                         return TranslationPreflight.fits(promptTokens: Int(count), sourceTokens: Int(sourceCount))
-                    } }
+                    }
+                    // Select quality preparation only for the whole input, never a fragment
+                    // split out of quoted text or a table. Fall back to the existing planner.
+                    let qualityEnabled = UserDefaults.standard.object(forKey: "indexConditionalQuality") as? Bool ?? true
+                    var whole = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
+                        model: self.model, source: source, target: target, enabled: qualityEnabled && !useGlossary)
+                    if let candidate = whole, !fits(candidate.request) { whole = nil }
+                    let pieces: [String]
+                    if whole != nil {
+                        pieces = [text]
+                    } else {
+                        let planned = useSmallChunks
+                            ? try TranslationChunks.plan(text, count: { Int(kat_mlx_count(context, "", $0, "")) }, cancelled: { flag.isCancelled }) : [text]
+                        pieces = try planned.flatMap { sourcePiece in try TextSegments.split(sourcePiece) { part in
+                            fits(self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target))
+                        } }
+                    }
                     var translated: [String] = []; var first: Double?
                     var joiner = TranslationJoiner()
                     var work = TranslationWork(pieces: pieces)
@@ -120,7 +132,7 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                         var output = [CChar](repeating: 0, count: 65_536); var tokenSeconds = -1.0
                         let callStart = ProcessInfo.processInfo.systemUptime
                         TranslationMemoryTrace.record("translate.start", model: self.model)
-                        let request = self.model.request(text: input, source: source, target: target)
+                        let request = whole?.request ?? self.model.request(text: input, source: source, target: target)
                         let done = joiner.text, separator = joiner.separator(before: part)
                         let code: Int32
                         if let partial {
@@ -139,6 +151,8 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                         TranslationMemoryTrace.record("translate.complete", model: self.model, seconds: ProcessInfo.processInfo.systemUptime - callStart, code: code)
                         if code == 2 { throw CancellationError() }
                         if code == 1 {
+                            // Do not reapply whole-input preparation after a limit split.
+                            whole = nil
                             partial?(done)
                             try work.splitCurrent(); progress(work.progress); continue
                         }
