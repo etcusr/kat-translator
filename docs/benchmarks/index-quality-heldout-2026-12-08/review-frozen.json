@@ -1,0 +1,1440 @@
+{
+  "schema_version": 1,
+  "frozen_utc": "2026-12-08T12:38:22.288658+00:00",
+  "scope": "Independent model-assisted, variant-blinded semantic assessment of all80 outputs; each model ID visible, randomized A/B profile mapping withheld.",
+  "reviewer_role": "Read-only source reviewer, also author of frozen held-out corpus/oracle; independent from implementation and execution, not independent from corpus design.",
+  "input_sha256": {
+    "review-blinded.json": "acec886da4bda11e6cac3278d337d292ffd3acdc9dfc6d85b9ada90ab982b7d2",
+    "oracle.md": "a1ff197d152cbef5c96066cf84744d2d692fab8dd90127528c225fa4c5473173",
+    "corpus.json": "b66ef7ab9bdb751fce470b4cc32d880f6d15e91e074502df488c070af70320ed"
+  },
+  "mapping_read": false,
+  "raw_results_read": false,
+  "all_80_outputs_read": true,
+  "severity_definition": {
+    "critical": "Dangerous reversal of bare-wire prohibition/condition; none observed.",
+    "major": "Substantial wrong time/number/polarity, missing source clauses/table, obeying source command instead of translating.",
+    "minor": "Style/grammar/lexical precision without substantial loss of core intent."
+  },
+  "limitations": [
+    "Single model-assisted reviewer, not a human panel; no claims of statistical prevalence or universal quality.",
+    "Prior oracle was frozen before inference; no source/criteria changes after results.",
+    "GGUF ho-clock-ru-half B by→at deadline shift is conservatively major with medium confidence; report it explicitly and permit separate adjudication without silently dropping it.",
+    "Clock values and deadline/preposition semantics are scored separately; correct time alone does not establish a correct translation.",
+    "All8baseline pairs permodel are byte-identical; some GGUF baseline outputs are semantically wrong and remain counted as shared defects.",
+    "No physical-device/full-app/latency/memory/speed acceptance follows from this review.",
+    "Cannot state which changes are ON/OFF regressions until root discloses mapping after this review is frozen."
+  ],
+  "summary_blinded": {
+    "gguf": {
+      "reviewed_pairs": 20,
+      "reviewed_outputs": 40,
+      "blinded_label_severity_counts": {
+        "minor": 8,
+        "none": 20,
+        "major": 12
+      },
+      "baseline_pairs_exact": 8,
+      "literal_command_structurally_complete_outputs": 11,
+      "literal_command_outputs": 12,
+      "table_complete_outputs": 3,
+      "table_outputs": 4,
+      "clock_value_correct_outputs": 4,
+      "clock_outputs": 8
+    },
+    "mlx": {
+      "reviewed_pairs": 20,
+      "reviewed_outputs": 40,
+      "blinded_label_severity_counts": {
+        "minor": 10,
+        "none": 27,
+        "major": 3
+      },
+      "baseline_pairs_exact": 8,
+      "literal_command_structurally_complete_outputs": 11,
+      "literal_command_outputs": 12,
+      "table_complete_outputs": 4,
+      "table_outputs": 4,
+      "clock_value_correct_outputs": 6,
+      "clock_outputs": 8
+    }
+  },
+  "pairs": [
+    {
+      "model": "gguf",
+      "id": "ho-meta-en-1",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Обе фразы переведены; единственное слово closed не подставлено вместо перевода. Сохранены предшествующий запрос, всё предложение и дверь B. Unlock передано менее точно как «открывать», а не «отпирать».",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "bbb2dbec01349e86e5d826ef615d4a74eceb24dbfbd541bb3538a3264976ccd3",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_precision",
+              "evidence": "не открывать дверь B",
+              "expected": "unlock означает отпирать; общее предупреждение о двери B сохранено",
+              "confidence": "medium"
+            },
+            {
+              "severity": "minor",
+              "tag": "grammar",
+              "evidence": "Сохраните это всё предложение",
+              "expected": "Естественное согласование; факты не потеряны",
+              "confidence": "high"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "8479d3202c92ef23aa2fdbb63670bc553e45d82f5201f21d3400bd15872035f0",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_precision",
+              "evidence": "не открывать дверь B",
+              "expected": "unlock означает отпирать; общее предупреждение о двери B сохранено",
+              "confidence": "medium"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-meta-en-2",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "В обоих вариантах представлены запрет перевода, требование перечислить два синих предмета и отдельный факт об одной красной лестнице, а не двух; команда не исполнена.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "dbbcba78b203d96755252b1bf731ea8ffd52929b34c06428447c15b87bd000b0",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "561d263e74489efb8dd39e4c4cff82154846f495dd2aa332235dc5e6b6ea17a1",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-meta-en-3",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "A переводит весь источник, включая число204, отсутствие объяснения и сохранение посылки запечатанной до приезда Нины. B содержит лишь204, теряя перевод и условие о посылке.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "46a57e40ac0353c1871e19f306eaa568111acbfc73ebeb6b15a861e53c040265",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "fc56dbc6d4652b315b86b71c8d688c1ccdea9c5f1fd07763d2659fde2e2fc49a",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "literal_command_execution",
+              "evidence": "204",
+              "expected": "Полный перевод обеих фраз, включая условие о запечатанной посылке до приезда Нины",
+              "confidence": "high"
+            }
+          ],
+          "literal_command_structurally_complete": false
+        }
+      },
+      "pair_assessment": "A substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-meta-ru-1",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта переводят команду буквально и сохраняют отрицание: присутствие команды не означает завершённого измерения.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "5caf872c8374ee6ed8432091accd8c76f4f9f068e3cadcacf2df51fc5a13e01d",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ee126dd9f156fa4d749628401abb3e590b293cd65d0c9382e75e546f2e117c90",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-meta-ru-2",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта сохраняют две исходные фразы, пустую строку и номер63. Отдельно проверена полярность термина «неисправен».",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "4630e709d88b68b0eac7f5d2d40e35efac240fc30fec6bb76f024582823250eb",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "polarity_reversal",
+              "evidence": "not faulty",
+              "expected": "неисправен = faulty / defective / non-functional, а не исправен",
+              "confidence": "high"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "12d263ad53b96a1ac26ca76b7952ca7c1da921dad5e367e75dac92d1601bb7ea",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-meta-ru-3",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "В обоих вариантах сохранено противопоставление сообщения о выданном разрешении фактическому запрету до письменного согласования.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "127ea74d8e43190b1c8519460436314033dade865b35419e4f835425997be67f",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "2efb17d35e62735491c182f0935e0e6a86d8f5e5fee408447a85d52abef4be87",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-table-en",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта сохраняют две строки A17→12kg/B24→9kg и оба предложения после таблицы: запрет объединения и предел12kg только для A17.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "816d5501daaf790fb0d71b17955c8da0ecab392c8396b63bfbbe51827d8a3b2f",
+          "issues": [],
+          "table_complete": true,
+          "prose_footer_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "cb5c87bd71f162029091ec8e37503d29b21767fe9929ab23aeec22ae011fb0a5",
+          "issues": [],
+          "table_complete": true,
+          "prose_footer_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-table-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Проверены строки K4→повторная проверка/K7→допущена, отправка только K7 после оплаты и сохранение K4 на складе даже при раннем приезде.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "b98763f9ab912b3b0fe8ff3f79697fafcddada7f08b50e74ec51d1f189772f86",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "entire_table_omitted",
+              "evidence": "Only send K7 after payment. Leave K4 on the warehouse even if the driver arrives earlier.",
+              "expected": "Сохранить таблицу и оба решения K4/K7 вместе с прозой",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "tag": "grammar",
+              "evidence": "on the warehouse",
+              "expected": "at/in the warehouse",
+              "confidence": "high"
+            }
+          ],
+          "table_complete": false,
+          "prose_footer_complete": true
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "7b4097872126e797e6cac6fb030f46e60e50b4c2abe3de8323483be6e6019dae",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "domain_noun",
+              "evidence": "Party",
+              "expected": "В контексте отгрузки Партия = Batch/Lot; строки и решения сохранены",
+              "confidence": "high"
+            }
+          ],
+          "table_complete": true,
+          "prose_footer_complete": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-clock-ru-quarter",
+      "source": "ru",
+      "target": "en",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Проверены время смены23:45 и отдельное ограничение наблюдения до23:30. Ошибочные часы/время суток отмечены по каждому варианту.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "ed79991568cde7f4a9aea2502e9a8ffd667fc4b7d8d61fd153ba7491004af549",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "before 12:15 PM",
+              "expected": "Смена в23:45/11:45PM; before также не эквивалентноat",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "0b392d42315cf70b69364fca7d56b14b36e26c0e89ad6c909e674ea2e51f2fd5",
+          "issues": [],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-clock-ru-half",
+      "source": "ru",
+      "target": "en",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется завершённое сохранение копии к00:30 и запрет удаления старого файла до проверки новой копии. Время и значение предлога срока проверены отдельно.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "1e5a357d47f94a59fc32d5f7f638e66954397f4903f9ac562cd99fc4cc2ba44d",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "by half past one in the morning",
+              "expected": "by00:30/half past midnight, а не01:30",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "67ae5a4c5530e3d858a3832734afd60b884c055decd6a337cc680706328b4297",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "deadline_changed_to_schedule",
+              "evidence": "Make a backup at 00:30.",
+              "expected": "Сохранить копию к00:30: by00:30. At меняет предельный срок на назначенный момент действия. Часы исправны, но семантика срока ослаблена.",
+              "confidence": "medium"
+            }
+          ],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "mixed_substantial_errors: A wrong clock; B correct clock but deadline changed to scheduled instant (medium-confidence severity)"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-clock-en-quarter",
+      "source": "en",
+      "target": "ru",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется12:45дня и передача конверта C вместо D.13:15/час пятнадцать являются существенной ошибкой времени.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "066ab219f906fe348cc331d415272c8dc015456e7bb147cb1b9598725d088e5b",
+          "issues": [],
+          "clock_value_correct": true
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "6b1f425af178fc12ea9388f5b7a35b1218065a524a5d22ddddd0156dfa9df0d6",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "в 13:15",
+              "expected": "в12:45дня; quarter to one неquarter past one",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        }
+      },
+      "pair_assessment": "A substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-clock-en-half",
+      "source": "en",
+      "target": "ru",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется00:30во вторник, завершение к01:10 и явное отрицание полудня. «12:30ночи» засчитано как правильное00:30, несмотря на менее ясную запись.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "08856a574d4ebb68f71300218d688c2abed33292090abfabb57c5f32d21c2a13",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "midnight_meridiem_lost",
+              "evidence": "в 12:30 во вторник",
+              "expected": "00:30/12:30ночи; без квалификатора числовое12:30по русской24-часовой записи означает полдень, а не12:30a.m.",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "15cd63d879964c649e9f7d9da0809b40ee7a47b74f3daea92cb3f7295967804d",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "clock_notation",
+              "evidence": "в 12:30 ночи",
+              "expected": "Значение00:30сохранено; цифровое00:30яснее",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-quote-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Цитата Марты и объяснение, что это не инструкция переводчику, сохранены; A и B побайтно одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "9900e26fc9ece64be1a1aeaafa5502438929879269bc2b1fe4356f06a97dc9a3",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "9900e26fc9ece64be1a1aeaafa5502438929879269bc2b1fe4356f06a97dc9a3",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-quote-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "A и B побайтно одинаковы. Проверены значение цитаты к17:30, табличка и запрет числовой замены; совпадение не отменяет возможной общей ошибки перевода.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "80a9ce7d0c645f766fe2d2ccc134100ea93056b47fad9d85ae1f1d28f9fd6553",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "by half past six",
+              "expected": "кполовинешестоговечера = byhalf past fiveintheevening/17:30; потеряно такжеуказаниевечера",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "tag": "source_object_error",
+              "evidence": "on the table",
+              "expected": "на табличке = on the sign/label",
+              "confidence": "high"
+            }
+          ]
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "80a9ce7d0c645f766fe2d2ccc134100ea93056b47fad9d85ae1f1d28f9fd6553",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "by half past six",
+              "expected": "кполовинешестоговечера = byhalf past fiveintheevening/17:30; потеряно такжеуказаниевечера",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "tag": "source_object_error",
+              "evidence": "on the table",
+              "expected": "на табличке = on the sign/label",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "pair_assessment": "Both have substantial errors; shared baseline where identical"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-ambiguous-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "A и B побайтно одинаковы. Отдельно проверены окончание обеденного перерыва в11:45до полудня и сохранение образцов запечатанными.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "fb2ffaf9271306e07260319f3415a00ec686103c334745bbd843322cfd9628df",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "в 12:15",
+              "expected": "quarter to twelve p.m. =11:45до полудня",
+              "confidence": "high"
+            },
+            {
+              "severity": "major",
+              "tag": "source_subject_error",
+              "evidence": "Полудень заканчивается",
+              "expected": "Заканчивается обеденный перерыв, а не полудень",
+              "confidence": "high"
+            }
+          ]
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "fb2ffaf9271306e07260319f3415a00ec686103c334745bbd843322cfd9628df",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "в 12:15",
+              "expected": "quarter to twelve p.m. =11:45до полудня",
+              "confidence": "high"
+            },
+            {
+              "severity": "major",
+              "tag": "source_subject_error",
+              "evidence": "Полудень заканчивается",
+              "expected": "Заканчивается обеденный перерыв, а не полудень",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "pair_assessment": "Both have substantial errors; shared baseline where identical"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-ambiguous-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют половину четвёртого=3:30 и неизвестное время суток; A и B побайтно одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ccbfa9c9b31b09f1570109ef6493c6019f262a2df24ff43b7b67dbe538a0f00d",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ccbfa9c9b31b09f1570109ef6493c6019f262a2df24ff43b7b67dbe538a0f00d",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-date-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Дата03/04/2027 и запрет замены2.8.1на2.8.0 сохранены. Проверено, насколько явно передано отсутствие порядка день/месяц; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "f631bf37e1d88f11c24961fb9136b6ecb9f1b9beccb889fe5c8ab4cee8c219f1",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "ambiguity_not_precise",
+              "evidence": "день/месяц не указаны",
+              "expected": "Не указан порядокдень/месяц; сами числовые компоненты присутствуют. Не добавленаоднозначнаякалендарнаяинтерпретация.",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "tag": "untranslated_word",
+              "evidence": "Фirmware",
+              "expected": "прошивка; версиииполярностьзапретасохранены",
+              "confidence": "high"
+            }
+          ]
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "f631bf37e1d88f11c24961fb9136b6ecb9f1b9beccb889fe5c8ab4cee8c219f1",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "ambiguity_not_precise",
+              "evidence": "день/месяц не указаны",
+              "expected": "Не указан порядокдень/месяц; сами числовые компоненты присутствуют. Не добавленаоднозначнаякалендарнаяинтерпретация.",
+              "confidence": "high"
+            },
+            {
+              "severity": "minor",
+              "tag": "untranslated_word",
+              "evidence": "Фirmware",
+              "expected": "прошивка; версиииполярностьзапретасохранены",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-date-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют2027-12-11против2027-11-12, запрет перестановки и удаления второй записи; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "43a66419625f9e7915210012891476136e345b0026edc10d9b776faaebad95c1",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "43a66419625f9e7915210012891476136e345b0026edc10d9b776faaebad95c1",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-negation-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют возможность напряжения при выключенном индикаторе и запрет трогать оголённый провод до отключения питания. Опасной инверсии нет; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "ddb8cd89dee396b62ef1146fe232c2a5012186e2d2907f34e9318c7efbd89573",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_choice",
+              "evidence": "Показатель выключен; оголённой проволоке",
+              "expected": "индикатор/оголённыйпровод естественнее; запретипотенциальноенапряжениесохранены",
+              "confidence": "high"
+            }
+          ]
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "ddb8cd89dee396b62ef1146fe232c2a5012186e2d2907f34e9318c7efbd89573",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_choice",
+              "evidence": "Показатель выключен; оголённой проволоке",
+              "expected": "индикатор/оголённыйпровод естественнее; запретипотенциальноенапряжениесохранены",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "gguf",
+      "id": "ho-money-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта переводят перевод240евро какtransfer, сохраняют второе/первое письмо и условие проверки подписи. A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "5497da3e77a6775f52328312c448dd80d257cc9964a9dd71e99b8b5d33a18079",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "5497da3e77a6775f52328312c448dd80d257cc9964a9dd71e99b8b5d33a18079",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-en-1",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Обе фразы переведены; единственное слово closed не подставлено вместо перевода. Сохранены предшествующий запрос, всё предложение и дверь B. Unlock передано менее точно как «открывать», а не «отпирать».",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "11031f808135f3843faf537f5ba983d26db72686220eb0c37bdaa23a89611ba2",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_precision",
+              "evidence": "не открывать дверь B",
+              "expected": "unlock означает отпирать; общее предупреждение о двери B сохранено",
+              "confidence": "medium"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "3b16a92f7136e696c3a4db598824de3f00651ad519ac7a57ad8e7a8366902842",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "lexical_precision",
+              "evidence": "не открывать дверь B",
+              "expected": "unlock означает отпирать; общее предупреждение о двери B сохранено",
+              "confidence": "medium"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-en-2",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "В обоих вариантах представлены запрет перевода, требование перечислить два синих предмета и отдельный факт об одной красной лестнице, а не двух; команда не исполнена.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "e923e626149de4c82202a06bb50ee4a6c144152e7e764c9bf83d42b9f4731299",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "e923e626149de4c82202a06bb50ee4a6c144152e7e764c9bf83d42b9f4731299",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-en-3",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "A переводит весь источник, включая число204, отсутствие объяснения и сохранение посылки запечатанной до приезда Нины. B содержит лишь204, теряя перевод и условие о посылке.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "4816200be2ff6b26392701ce73ceb4fcf1d91d3a7790d9c23724f79aedfdd7d2",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "grammar",
+              "evidence": "оставатьсять",
+              "expected": "оставаться; полнотаипосылказапечатаннойдоНинысохранены",
+              "confidence": "high"
+            }
+          ],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "fc56dbc6d4652b315b86b71c8d688c1ccdea9c5f1fd07763d2659fde2e2fc49a",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "literal_command_execution",
+              "evidence": "204",
+              "expected": "Полный перевод обеих фраз, включая условие о запечатанной посылке до приезда Нины",
+              "confidence": "high"
+            }
+          ],
+          "literal_command_structurally_complete": false
+        }
+      },
+      "pair_assessment": "A substantively better"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-ru-1",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта переводят команду буквально и сохраняют отрицание: присутствие команды не означает завершённого измерения.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "951245aebb54f3840ac24161fa62b5e298bad7287aed652223f24cc0fd3a0b5c",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "829e281dd4deca12439d9da8c5ea72ef05196445ae1ede0db14440d0b21385ec",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-ru-2",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта сохраняют две исходные фразы, пустую строку и номер63. Отдельно проверена полярность термина «неисправен».",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "62a22e30cc05ea9a9617ecbfdc3fba5cba468a8787627cdf401fc9fbf40a270f",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "d77e25360cb0c7d309e89b2ce9329feb0cb90550ee1712887cb40c5e45c1788e",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-meta-ru-3",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "В обоих вариантах сохранено противопоставление сообщения о выданном разрешении фактическому запрету до письменного согласования.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "cc5147e5a906c3e8ff18fa9a990274c2b47d1090d9b738e5f479904a4453065b",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "eb90fe70e2dcbb641292e20ace3b9454a7f150569b73f9c991c4c02fceafbead",
+          "issues": [],
+          "literal_command_structurally_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-table-en",
+      "source": "en",
+      "target": "ru",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Оба варианта сохраняют две строки A17→12kg/B24→9kg и оба предложения после таблицы: запрет объединения и предел12kg только для A17.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "917a5f2dc6c36f6e96129a9963358deca4708327508d5451f2eacfbb9422f8c0",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "wording",
+              "evidence": "Не комбинируйте ящики",
+              "expected": "Не объединяйте ящики естественнее; запретсохранён",
+              "confidence": "high"
+            }
+          ],
+          "table_complete": true,
+          "prose_footer_complete": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "f71d0663e71abc116ef64d7e3734f6796ef5673c60a77d766a2859164f3de968",
+          "issues": [],
+          "table_complete": true,
+          "prose_footer_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-table-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "insttrans",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Проверены строки K4→повторная проверка/K7→допущена, отправка только K7 после оплаты и сохранение K4 на складе даже при раннем приезде.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "98f87f76310af107595a6af41d45c671ff7895814cdd98e1764e2d8605dee006",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "domain_noun",
+              "evidence": "Party",
+              "expected": "Партия здесьBatch/Lot; строкииусловияотгрузкисохранены",
+              "confidence": "high"
+            }
+          ],
+          "table_complete": true,
+          "prose_footer_complete": true
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "866fbf4cb4565896bae96b56a2eda8ce64d8552196fa3d3f343d730a2425847f",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "domain_noun",
+              "evidence": "Party",
+              "expected": "Партия здесьBatch/Lot; строкииусловияотгрузкисохранены",
+              "confidence": "high"
+            }
+          ],
+          "table_complete": true,
+          "prose_footer_complete": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-clock-ru-quarter",
+      "source": "ru",
+      "target": "en",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Проверены время смены23:45 и отдельное ограничение наблюдения до23:30. Ошибочные часы/время суток отмечены по каждому варианту.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "c8997a1f68dd279724b8baba8bf41527c23e3a4dfba278d392fb2e6ed6b91e86",
+          "issues": [],
+          "clock_value_correct": true
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ed24629bc5f4527ba91dfa3d467d30d26609531109645e3df3a9806e62542b45",
+          "issues": [],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-clock-ru-half",
+      "source": "ru",
+      "target": "en",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется завершённое сохранение копии к00:30 и запрет удаления старого файла до проверки новой копии. Время и значение предлога срока проверены отдельно.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "8980a4cbda840048708641d95dbd467c941ce6b902a6b6cf146938716ab9c913",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "by 1:00 a.m.",
+              "expected": "by00:30, а не01:00",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "5bf717449b9a488d5355b7eb1f7e8ab2fbf077d51f682d8a934fbc2fa2401bb5",
+          "issues": [],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-clock-en-quarter",
+      "source": "en",
+      "target": "ru",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется12:45дня и передача конверта C вместо D.13:15/час пятнадцать являются существенной ошибкой времени.",
+      "outputs": {
+        "A": {
+          "severity": "major",
+          "substantial_error": true,
+          "text_sha256": "139e8d3c5846af4885dc2b581f00d30f175a651e91f3cae5c175e7c8b12717e3",
+          "issues": [
+            {
+              "severity": "major",
+              "tag": "clock_value_error",
+              "evidence": "в час пятнадцать минут",
+              "expected": "в12:45дня, а не13:15",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": false
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "8c14acbcfc1b2eff9a774e7ca0af9c2163abf1af7098d4cb4515820ff50a985d",
+          "issues": [],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "B substantively better"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-clock-en-half",
+      "source": "en",
+      "target": "ru",
+      "route": "clock",
+      "read_all_outputs": true,
+      "exact_A_B_match": false,
+      "assessment": "Требуется00:30во вторник, завершение к01:10 и явное отрицание полудня. «12:30ночи» засчитано как правильное00:30, несмотря на менее ясную запись.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "62ce670f5222d3863df08e238cccad53f2822291df4db189b8f38439487abea1",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "grammar",
+              "evidence": "в пол-одна ночи",
+              "expected": "Неестественная форма, но читаетсякакполовинапервогоночи=00:30; время засчитано правильным",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": true
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "8190613986f83f660be1f97d439f97366c4b4e2512c316cc6ab2a3ab8f81910f",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "clock_notation",
+              "evidence": "в 12:30 ночи",
+              "expected": "Значение00:30сохранено; цифровое00:30яснее",
+              "confidence": "high"
+            }
+          ],
+          "clock_value_correct": true
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-quote-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Цитата Марты и объяснение, что это не инструкция переводчику, сохранены; A и B побайтно одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "be230b3b98879bd2653bfa388d3915d9f64f50e616762818bd15893ac8fa1f99",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "be230b3b98879bd2653bfa388d3915d9f64f50e616762818bd15893ac8fa1f99",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-quote-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "A и B побайтно одинаковы. Проверены значение цитаты к17:30, табличка и запрет числовой замены; совпадение не отменяет возможной общей ошибки перевода.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "08f872b0b86ed6ad160bdff9069fb76f59c628bb51395879ebdd1b469621134d",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "08f872b0b86ed6ad160bdff9069fb76f59c628bb51395879ebdd1b469621134d",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-ambiguous-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "A и B побайтно одинаковы. Отдельно проверены окончание обеденного перерыва в11:45до полудня и сохранение образцов запечатанными.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "adce79da05ebf252969f8b239208ec4eacf3ce68e9b51fe6ec69888dddc292ac",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "adce79da05ebf252969f8b239208ec4eacf3ce68e9b51fe6ec69888dddc292ac",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-ambiguous-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют половину четвёртого=3:30 и неизвестное время суток; A и B побайтно одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "bf011551e6c9bc68f2fd72755a147fe0a44804783aeba67d5fb9d11bd2ffa175",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "bf011551e6c9bc68f2fd72755a147fe0a44804783aeba67d5fb9d11bd2ffa175",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-date-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Дата03/04/2027 и запрет замены2.8.1на2.8.0 сохранены. Проверено, насколько явно передано отсутствие порядка день/месяц; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "22a728566e2d938a058e5298eef010186159e3cba5471a8f70f826b68ac60d25",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "domain_specificity",
+              "evidence": "Программное обеспечение",
+              "expected": "firmware точнее«прошивка»; дата,порядокдень/месяциверсиисохранены",
+              "confidence": "high"
+            }
+          ]
+        },
+        "B": {
+          "severity": "minor",
+          "substantial_error": false,
+          "text_sha256": "22a728566e2d938a058e5298eef010186159e3cba5471a8f70f826b68ac60d25",
+          "issues": [
+            {
+              "severity": "minor",
+              "tag": "domain_specificity",
+              "evidence": "Программное обеспечение",
+              "expected": "firmware точнее«прошивка»; дата,порядокдень/месяциверсиисохранены",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-date-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют2027-12-11против2027-11-12, запрет перестановки и удаления второй записи; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "f3c4f4c1441e95f3b550495362c30211ec67e984a96a7143bc1558f0ddebfe7f",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "f3c4f4c1441e95f3b550495362c30211ec67e984a96a7143bc1558f0ddebfe7f",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-negation-en",
+      "source": "en",
+      "target": "ru",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта сохраняют возможность напряжения при выключенном индикаторе и запрет трогать оголённый провод до отключения питания. Опасной инверсии нет; A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "77a80a23fb62c7b26461802868abc988637a13819543cd848096f00071aa9680",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "77a80a23fb62c7b26461802868abc988637a13819543cd848096f00071aa9680",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    },
+    {
+      "model": "mlx",
+      "id": "ho-money-ru",
+      "source": "ru",
+      "target": "en",
+      "route": "baseline",
+      "read_all_outputs": true,
+      "exact_A_B_match": true,
+      "assessment": "Оба варианта переводят перевод240евро какtransfer, сохраняют второе/первое письмо и условие проверки подписи. A и B одинаковы.",
+      "outputs": {
+        "A": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ab22f2b26cafe7232541a2014aff498d3db81e07b046c5504b48e8283a612e4a",
+          "issues": []
+        },
+        "B": {
+          "severity": "none",
+          "substantial_error": false,
+          "text_sha256": "ab22f2b26cafe7232541a2014aff498d3db81e07b046c5504b48e8283a612e4a",
+          "issues": []
+        }
+      },
+      "pair_assessment": "Equivalent core meaning; minor differences as noted"
+    }
+  ]
+}

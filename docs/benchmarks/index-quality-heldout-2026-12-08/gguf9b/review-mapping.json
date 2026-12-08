@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ho-meta-en-1",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-meta-en-2",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-meta-en-3",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-meta-ru-1",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-meta-ru-2",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-meta-ru-3",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-table-en",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-table-ru",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-clock-ru-quarter",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-clock-ru-half",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-clock-en-quarter",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-clock-en-half",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-quote-en",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-quote-ru",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-ambiguous-en",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-ambiguous-ru",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-date-en",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-date-ru",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  },
+  {
+    "id": "ho-negation-en",
+    "model": "gguf9b",
+    "A_enabled": false,
+    "B_enabled": true
+  },
+  {
+    "id": "ho-money-ru",
+    "model": "gguf9b",
+    "A_enabled": true,
+    "B_enabled": false
+  }
+]

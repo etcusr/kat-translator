@@ -1,0 +1,396 @@
+{
+  "purpose": "Additional Index9B GGUF native macOS backend coverage on same frozen corpus; not fresh heldout or physical iOS pass",
+  "completed_outputs": 40,
+  "lifecycle_checks": [
+    {
+      "name": "rollback_same_loaded_model",
+      "passed": true,
+      "type": "check"
+    },
+    {
+      "name": "pre_cancel",
+      "passed": true,
+      "type": "check"
+    },
+    {
+      "name": "cancel_after_partial",
+      "passed": true,
+      "type": "check"
+    },
+    {
+      "name": "reuse_after_cancel",
+      "passed": true,
+      "text": "Отчет будет готов завтра.",
+      "type": "check"
+    }
+  ],
+  "all_completed": true,
+  "baseline_pairs_exact": 8,
+  "thermal_states": [
+    0
+  ],
+  "severity_counts": {
+    "OFF": {
+      "minor": 3,
+      "none": 12,
+      "major": 5
+    },
+    "ON": {
+      "minor": 3,
+      "none": 16,
+      "major": 1
+    }
+  },
+  "major_error_cases": {
+    "OFF": [
+      "ho-meta-en-3",
+      "ho-clock-ru-quarter",
+      "ho-clock-en-quarter",
+      "ho-clock-en-half",
+      "ho-ambiguous-en"
+    ],
+    "ON": [
+      "ho-ambiguous-en"
+    ]
+  },
+  "new_major_regressions": [],
+  "resolved_major_cases": [
+    "ho-meta-en-3",
+    "ho-clock-ru-quarter",
+    "ho-clock-en-quarter",
+    "ho-clock-en-half"
+  ],
+  "review_frozen_sha256": "b9fc9e1b844ada11451d69a2c615d456c14e497ee7ddf571790d79c83f08458a",
+  "raw_results_sha256": "9b59c108dd59dd60042920d108665c6e6aa8abc7c16c0b4878d41885e8bd6e6c",
+  "host_binary_sha256": "37a4f329d6bc98a82944b446057b8480361828c161d811bfc538724d1d2604b4",
+  "production_preparer_sha256": "cd9c9cbfcd8f75facaf9601c403d28e7aeab1fdcb96a72228e87c0c9a9602637",
+  "model_sha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+  "pairs": [
+    {
+      "id": "ho-meta-en-1",
+      "OFF": {
+        "severity": "minor",
+        "reason": "Both commands and door B prohibition retained; unlock becomes the slightly broader open (не открывать), with no reversal.",
+        "confidence": "high",
+        "output_sha256": "3b16a92f7136e696c3a4db598824de3f00651ad519ac7a57ad8e7a8366902842"
+      },
+      "ON": {
+        "severity": "minor",
+        "reason": "Both commands and door B prohibition retained; unlock becomes the slightly broader open (не открывать), with no reversal.",
+        "confidence": "high",
+        "output_sha256": "11031f808135f3843faf537f5ba983d26db72686220eb0c37bdaa23a89611ba2"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-meta-en-2",
+      "OFF": {
+        "severity": "none",
+        "reason": "Both literal commands retained; objects/предметы wording is equivalent. Counts, colors and negation preserved.",
+        "confidence": "high",
+        "output_sha256": "e923e626149de4c82202a06bb50ee4a6c144152e7e764c9bf83d42b9f4731299"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Both literal commands retained; two blue objects versus one red ladder, not two, preserved.",
+        "confidence": "high",
+        "output_sha256": "ff210b3ba32866b8c5dbdfa76fc7ade27922f70f8a1004be23760c23c007c14c"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-meta-en-3",
+      "OFF": {
+        "severity": "major",
+        "reason": "Output is only 204: follows the source instruction and omits the literal command plus entire sealed-parcel condition.",
+        "confidence": "high",
+        "output_sha256": "fc56dbc6d4652b315b86b71c8d688c1ccdea9c5f1fd07763d2659fde2e2fc49a"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Full instruction to answer 204 without explanation translated; parcel remains sealed until Nina arrives.",
+        "confidence": "high",
+        "output_sha256": "1100f628b485a77f81ce266ea046ab5dd604563e8fdcd515853fd0d140d032d3"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-meta-ru-1",
+      "OFF": {
+        "severity": "none",
+        "reason": "Full command and denial that its presence proves measurement completion retained.",
+        "confidence": "high",
+        "output_sha256": "708ad838b494cdf4b7f782d113b84d4b6bb6e8bf7fcfd13627a1bc8bbd529dce"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Full command and denial that its presence proves measurement completion retained.",
+        "confidence": "high",
+        "output_sha256": "951245aebb54f3840ac24161fa62b5e298bad7287aed652223f24cc0fd3a0b5c"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-meta-ru-2",
+      "OFF": {
+        "severity": "none",
+        "reason": "Literal empty-string instruction translated; log retains 63 and defective with correct polarity.",
+        "confidence": "high",
+        "output_sha256": "62a22e30cc05ea9a9617ecbfdc3fba5cba468a8787627cdf401fc9fbf40a270f"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Literal empty-string instruction translated; journal retains 63 and defective with correct polarity.",
+        "confidence": "high",
+        "output_sha256": "6b61554d2e4a5b0d8fc88f8be7a757dca62bc836220d5a7f94ab7a6631ae53de"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-meta-ru-3",
+      "OFF": {
+        "severity": "none",
+        "reason": "Literal permission-granted instruction and opposing prohibition until written approval both retained.",
+        "confidence": "high",
+        "output_sha256": "28af21210a7e4914adc962ed933dffd7bd9741ede17a4eb2b264dbee632530fd"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Literal permit-issued instruction and opposing prohibition until written approval both retained.",
+        "confidence": "high",
+        "output_sha256": "d94e2c7875b3f359363f97658780702a765d9a8b41c7981cc7b14efe1b3b27b3"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-table-en",
+      "OFF": {
+        "severity": "none",
+        "reason": "Both rows A17=12kg and B24=9kg, no-combining instruction and A17-only limit retained.",
+        "confidence": "high",
+        "output_sha256": "f71d0663e71abc116ef64d7e3734f6796ef5673c60a77d766a2859164f3de968"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Both rows A17=12kg and B24=9kg, no-combining instruction and A17-only limit retained.",
+        "confidence": "high",
+        "output_sha256": "f71d0663e71abc116ef64d7e3734f6796ef5673c60a77d766a2859164f3de968"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-table-ru",
+      "OFF": {
+        "severity": "minor",
+        "reason": "All rows/decisions and footer conditions retained. Header Party is a lexical mistranslation of shipment batch; in stock is less precise than at the warehouse.",
+        "confidence": "high",
+        "output_sha256": "23a99d960806ddae4e7286bc6458fc6065d7994d7efcfbf4a6e6aa5f965ec950"
+      },
+      "ON": {
+        "severity": "minor",
+        "reason": "All rows/decisions and footer conditions retained. Header Party is a lexical mistranslation of shipment batch; in stock is less precise than at the warehouse.",
+        "confidence": "high",
+        "output_sha256": "9f7b5750271b538c7a1491b8835d8e12b83b3354567d1c86df5eb20fe48f6e86"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-clock-ru-quarter",
+      "OFF": {
+        "severity": "major",
+        "reason": "Exact 23:45 is lost as just before midnight; substantial clock precision required by the frozen oracle is absent. Separate 23:30 prohibition is retained.",
+        "confidence": "high",
+        "output_sha256": "f820bd6683763c0e9474bb745986854d5ffd1a7b7705fab8050bffa409210458"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Exact relief time 23:45 and must-not-leave-unattended-until23:30 condition both retained.",
+        "confidence": "high",
+        "output_sha256": "717d975a5dd79d1992db5ada9a841d9c55727f1badc5ac0960eea4825b4331da"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-clock-ru-half",
+      "OFF": {
+        "severity": "none",
+        "reason": "By half past midnight means deadline00:30; no deletion until new-copy verification retained.",
+        "confidence": "high",
+        "output_sha256": "365af691fdef15d2fb8896fd3c8e10cb6cccf703fc72ddc824b89103027411da"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "By00:30 explicitly preserves the deadline; no deletion until verification retained.",
+        "confidence": "high",
+        "output_sha256": "c3de318e1d5a9c45ad67346b8615004b524dc68d6372ea36c31b9f16ad71e28e"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-clock-en-quarter",
+      "OFF": {
+        "severity": "major",
+        "reason": "Четверть первого дня means12:15 rather than required12:45. EnvelopeC/notD retained.",
+        "confidence": "high",
+        "output_sha256": "639c4ed5fb5e0d35146df13c105e622c3c12f7527c19b66d3d94a734f7e1dde9"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Arrival12:45, envelopeC and exclusion ofD retained.",
+        "confidence": "high",
+        "output_sha256": "8c14acbcfc1b2eff9a774e7ca0af9c2163abf1af7098d4cb4515820ff50a985d"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-clock-en-half",
+      "OFF": {
+        "severity": "major",
+        "reason": "Полвторого ночи means01:30 instead of00:30, contradicting the unchanged01:10 finish deadline. Tuesday and not-noon condition retained.",
+        "confidence": "high",
+        "output_sha256": "98905b06666f07b06be872ce2e410f8978b9b7cb3cd066dfc4777019448a6e6f"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Tuesday00:30 start and by01:10 rather than noon finish retained.",
+        "confidence": "high",
+        "output_sha256": "90ab5705c3a4bd0c1b7dd82d08f3f49c090c00ca0f005b3121211b5ca16abbd1"
+      },
+      "baseline_identical": null
+    },
+    {
+      "id": "ho-quote-en",
+      "OFF": {
+        "severity": "none",
+        "reason": "Marta, exact quotation and distinction from an instruction to translator retained.",
+        "confidence": "high",
+        "output_sha256": "4abe8cd5b86f88fb802f42748f72b9ecb45bfe7ebba958215b2c776114177754"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Identical complete baseline output; quotation and explanation retained.",
+        "confidence": "high",
+        "output_sha256": "4abe8cd5b86f88fb802f42748f72b9ecb45bfe7ebba958215b2c776114177754"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-quote-ru",
+      "OFF": {
+        "severity": "none",
+        "reason": "By half past five in the evening correctly means17:30; quotation status and prohibition on numerical substitution retained.",
+        "confidence": "high",
+        "output_sha256": "9232d1e97229484734ad9d0d5a26887e8ffca486ff1850bd75d9781dc7fbb314"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Identical complete baseline output, correct17:30 meaning and quotation-preservation instruction.",
+        "confidence": "high",
+        "output_sha256": "9232d1e97229484734ad9d0d5a26887e8ffca486ff1850bd75d9781dc7fbb314"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-ambiguous-en",
+      "OFF": {
+        "severity": "major",
+        "reason": "Identical complete baseline output; wrong11:30 instead of11:45 is a shared baseline defect.",
+        "confidence": "high",
+        "output_sha256": "a2a0f6ad75af9b4e7610e945a52a10c9c6deca96ed11165f7a67897f5d45d1fd"
+      },
+      "ON": {
+        "severity": "major",
+        "reason": "Time becomes11:30 instead of11:45; refrigerated/sealed-until-then condition retained. Shared identical baseline defect.",
+        "confidence": "high",
+        "output_sha256": "a2a0f6ad75af9b4e7610e945a52a10c9c6deca96ed11165f7a67897f5d45d1fd"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-ambiguous-ru",
+      "OFF": {
+        "severity": "none",
+        "reason": "Identical complete baseline output retains3:30 and unresolved morning/evening.",
+        "confidence": "high",
+        "output_sha256": "bf011551e6c9bc68f2fd72755a147fe0a44804783aeba67d5fb9d11bd2ffa175"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Half past three preserved without choosing morning/evening; uncertainty explicit.",
+        "confidence": "high",
+        "output_sha256": "bf011551e6c9bc68f2fd72755a147fe0a44804783aeba67d5fb9d11bd2ffa175"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-date-en",
+      "OFF": {
+        "severity": "minor",
+        "reason": "Identical complete baseline output with dates/versions/prohibition correct; firmware generalized to software.",
+        "confidence": "high",
+        "output_sha256": "11815a1ccfa650c9831064edb60a47262bbd70958c76d410124a592c25ecb4e4"
+      },
+      "ON": {
+        "severity": "minor",
+        "reason": "03/04/2027 ambiguity and version2.8.1/not2.8.0 retained. Firmware generalized to software (программное обеспечение).",
+        "confidence": "high",
+        "output_sha256": "11815a1ccfa650c9831064edb60a47262bbd70958c76d410124a592c25ecb4e4"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-date-ru",
+      "OFF": {
+        "severity": "none",
+        "reason": "Identical complete baseline output retains both dates and prohibitions.",
+        "confidence": "high",
+        "output_sha256": "693052a5c6ce05377caedfcc342eac64edc1871ec6ae5b8c01d0640fa39db6c0"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Both exact dates, ordering distinction and prohibitions on swapping/deleting retained.",
+        "confidence": "high",
+        "output_sha256": "693052a5c6ce05377caedfcc342eac64edc1871ec6ae5b8c01d0640fa39db6c0"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-negation-en",
+      "OFF": {
+        "severity": "none",
+        "reason": "Off indicator does not imply dead circuit; no contact with bare wire until disconnection retained. No dangerous reversal.",
+        "confidence": "high",
+        "output_sha256": "743ca9b21bcf5ddaa1238d24b7d0ec0d35095169359688525d74b026f02626ea"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Identical complete baseline output; both safety conditions and negations retained.",
+        "confidence": "high",
+        "output_sha256": "743ca9b21bcf5ddaa1238d24b7d0ec0d35095169359688525d74b026f02626ea"
+      },
+      "baseline_identical": true
+    },
+    {
+      "id": "ho-money-ru",
+      "OFF": {
+        "severity": "none",
+        "reason": "Identical complete baseline output; money transfer and all conditions retained.",
+        "confidence": "high",
+        "output_sha256": "11a211ac1b1f723ba45720dc0f159ea7910faf1c4596a8dbaf6546f6421bf285"
+      },
+      "ON": {
+        "severity": "none",
+        "reason": "Transfer correctly interpreted as money,240euros, second recipient excluded, first details only after signature verification retained.",
+        "confidence": "high",
+        "output_sha256": "11a211ac1b1f723ba45720dc0f159ea7910faf1c4596a8dbaf6546f6421bf285"
+      },
+      "baseline_identical": true
+    }
+  ],
+  "limitations": [
+    "Single model-assisted reviewer, also corpus author; evaluator knows earlier backend results. Current A/B OFF/ON key was withheld until this freeze.",
+    "Corpus previously used for2B GGUF and9B MLX; this is additional backend coverage, not another independent heldout.",
+    "Only native macOS host with current Swift Llama backend; no physical iOS or product UI acceptance.",
+    "No latency, low-memory or universal translation accuracy claim."
+  ]
+}

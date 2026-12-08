@@ -1,0 +1,94 @@
+{
+  "schema": "kat.apple-release-verification.v1",
+  "status": "uploaded_awaiting_app_store_authentication",
+  "source_base": "23a32dfe53c712eb8a57fbaa300fc4dc22f119a2",
+  "quality_guard_sha256": "cd9c9cbfcd8f75facaf9601c403d28e7aeab1fdcb96a72228e87c0c9a9602637",
+  "archive_source_binding": [
+    {
+      "platform": "ios",
+      "archiveIdentity": {
+        "configuration": "Release",
+        "identifier": "ios-070538fab5a95848",
+        "platform": "iphoneos",
+        "schema": 1,
+        "sha256": "070538fab5a95848515890c70d8cd53b6de3191eb3522938fd11f0148d7a5f08",
+        "sourceFileCount": 805
+      },
+      "currentSourceMatches": true,
+      "sourceFilesChecked": 805
+    },
+    {
+      "platform": "macos",
+      "archiveIdentity": {
+        "configuration": "Release",
+        "identifier": "mac-8e9cc133e5ef93f3",
+        "platform": "macosx",
+        "schema": 1,
+        "sha256": "8e9cc133e5ef93f3524ed46a6db8e9b8db5e761f6d7978a2d47986ee47047f6c",
+        "sourceFileCount": 807
+      },
+      "currentSourceMatches": true,
+      "sourceFilesChecked": 807
+    }
+  ],
+  "tests": {
+    "translation_prompt_tests": 8,
+    "documentation_parity_tests": 2,
+    "new_heldout_outputs": 80,
+    "guard_regression_outputs": 80,
+    "physical_device_acceptance": false,
+    "final_build_gui_acceptance": false,
+    "gguf9b_additional_outputs": 40,
+    "final_native_backend_outputs": 120,
+    "final_lifecycle_checks": 12
+  },
+  "artifacts": [
+    {
+      "platform": "ios",
+      "version": "1.2.2",
+      "build": 78,
+      "file": "OfflineTranslator.ipa",
+      "bytes": 67361119,
+      "sha256": "7e777f29948a12511bc1c8f035a81b1d476e2f7f81ec05d67e36fdc4bdb5d521",
+      "metadata": true,
+      "archive_identity_matches": true,
+      "test_bundles": false,
+      "strict_signature_verified": true,
+      "notices_match_source": true
+    },
+    {
+      "platform": "macos",
+      "version": "1.2.1",
+      "build": 82,
+      "file": "Kat translator.pkg",
+      "bytes": 469720367,
+      "sha256": "dd1c93dda03b1b515006f8c2f4552e2671e41f2e78cae0ae3a34c76604c4c105",
+      "metadata": true,
+      "archive_identity_matches": true,
+      "test_bundles": false,
+      "strict_signature_verified": true,
+      "sandbox": true,
+      "helper_sandbox_inheritance": true,
+      "apple_installer_certificate_verified": true,
+      "notices_match_source": true
+    }
+  ],
+  "uploads": {
+    "ios": {
+      "version": "1.2.2",
+      "build": 78,
+      "status": "upload_succeeded",
+      "observed_utc": "2026-12-08T12:49:30Z"
+    },
+    "macos": {
+      "version": "1.2.1",
+      "build": 82,
+      "status": "upload_succeeded",
+      "observed_utc": "2026-12-08T13:01:15Z"
+    }
+  },
+  "review_submitted": false,
+  "published": false,
+  "local_exports_verified": true,
+  "app_store_processing_verified_in_browser": false
+}

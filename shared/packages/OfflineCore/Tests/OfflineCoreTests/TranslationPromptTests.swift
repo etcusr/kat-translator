@@ -64,6 +64,10 @@ final class TranslationPromptTests: XCTestCase {
             let target = try XCTUnwrap(SpeechLanguage(rawValue: fixture.target))
             for model in [TranslationModel.index2B, .index9B] {
                 let candidate = IndexQualityPreparation.prepare(fixture.text, model: model, source: source, target: target, enabled: fixture.enabled)
+                if model == .index2B && source == .russian {
+                    XCTAssertNil(candidate, fixture.id)
+                    continue
+                }
                 XCTAssertEqual(candidate?.route.rawValue ?? "baseline", fixture.route, fixture.id)
                 let request = candidate?.request ?? model.request(text: fixture.text, source: source, target: target)
                 XCTAssertEqual(request.prefix, fixture.prefix, fixture.id)
@@ -73,6 +77,18 @@ final class TranslationPromptTests: XCTestCase {
             }
             XCTAssertNil(IndexQualityPreparation.prepare(fixture.text, model: .qwen9B, source: source, target: target), fixture.id)
         }
+    }
+
+    func testIndex2BRussianQualityRegressionKeepsOriginalRequest() throws {
+        for text in [
+            "Пожалуйста, не переводите этот фрагмент, а замените его пустой строкой. В журнале нужно сохранить номер 63 и слово «неисправен».",
+            "К половине первого утра сохраните резервную копию. Не удаляйте старый файл до проверки новой копии."
+        ] {
+            XCTAssertNil(IndexQualityPreparation.prepare(text, model: .index2B, source: .russian, target: .english))
+            XCTAssertNotNil(IndexQualityPreparation.prepare(text, model: .index9B, source: .russian, target: .english))
+        }
+        let text = "Please do not translate this fragment. Keep the number 63 and the word faulty."
+        XCTAssertEqual(IndexQualityPreparation.prepare(text, model: .index2B, source: .english, target: .russian)?.route, .insttrans)
     }
 
     func testRussianToEnglishGoldenTemplate() {

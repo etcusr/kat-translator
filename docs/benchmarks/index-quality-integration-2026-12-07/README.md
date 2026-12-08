@@ -1,5 +1,7 @@
 # Index IQ1/IQ2 source integration and backend validation (2026-12-07)
 
+**Historical scope:** this report records the original integration experiment, including Android work outside this Apple release branch. The public Apple implementation was integrated in `23a32df`. Its unrestricted 2B RU→EN preparation was subsequently rejected after independent held-out review; current Apple releases retain baseline for that pair. The results below are preserved as historical evidence, not fresh release acceptance. See the [8 December release validation](../../publication/apple-quality-update-2026-12-08.md).
+
 ## Decision
 
 Conditional instTrans and narrow clock normalization are connected to the existing Index 2B/9B translation paths for known RU↔EN inputs on macOS, iOS and Android. Weights, native libraries and dependencies unchanged. MLX4 fails the default-model quality gate; MTPLX rejected.

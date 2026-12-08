@@ -106,6 +106,9 @@ public enum IndexQualityPreparation {
               source != target, [.english, .russian].contains(source), [.english, .russian].contains(target),
               !text.isEmpty, text.utf16.count <= 8192,
               !markers.contains(where: { text.contains($0) }) else { return nil }
+        // Held-out 2B RU→EN outputs introduced a negation reversal and changed a
+        // deadline into an event time. Retain the original request for this pair.
+        guard model != .index2B || source != .russian else { return nil }
         let meta = source == .russian ? metaRU : metaEN
         let nonlinguistic = source == .russian ? nonlinguisticRU : nonlinguisticEN
         if (matches(meta, text) && !matches(nonlinguistic, text)) || tableWithFooter(text) {
