@@ -1,6 +1,6 @@
 {
   "schema": "kat.apple-release-verification.v1",
-  "status": "uploaded_awaiting_app_store_authentication",
+  "status": "waiting_for_review",
   "source_base": "23a32dfe53c712eb8a57fbaa300fc4dc22f119a2",
   "quality_guard_sha256": "cd9c9cbfcd8f75facaf9601c403d28e7aeab1fdcb96a72228e87c0c9a9602637",
   "archive_source_binding": [
@@ -87,8 +87,24 @@
       "observed_utc": "2026-12-08T13:01:15Z"
     }
   },
-  "review_submitted": false,
+  "review_submitted": true,
   "published": false,
   "local_exports_verified": true,
-  "app_store_processing_verified_in_browser": false
+  "app_store_processing_verified_in_browser": true,
+  "review_submission": {
+    "observed_date": "2026-12-08",
+    "verification": "App Store Connect in Safari: 1 Item Submitted for each platform, then both Waiting for Review",
+    "ios": {
+      "version": "1.2.2",
+      "build": 78,
+      "status": "Waiting for Review",
+      "release_mode": "automatic_after_approval"
+    },
+    "macos": {
+      "version": "1.2.1",
+      "build": 82,
+      "status": "Waiting for Review",
+      "release_mode": "automatic_after_approval"
+    }
+  }
 }

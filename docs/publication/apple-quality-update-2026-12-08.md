@@ -2,9 +2,13 @@
 
 ## Release status
 
-**iOS 1.2.2 (78)** and **Mac App Store 1.2.1 (82)** are built, locally exported, verified and uploaded successfully. Xcode reported upload success at **12:49:30 UTC** for iOS and **13:01:15 UTC** for Mac on 8 December. Neither version has been submitted for review or published. App Store Connect processing/selection, version-card metadata and submission still require the account holder to complete Safari authentication; local release notes are ready in EN/RU/ES/TR.
+**iOS 1.2.2 (78)** and **Mac App Store 1.2.1 (82)** were submitted for App Review on 8 December 2026. App Store Connect confirmed **1 Item Submitted** for each platform and then showed both versions as **Waiting for Review**. Both use **automatic release after approval**; public availability of these updates has not yet been observed.
 
-The previous iOS 1.2.1 and macOS 1.2.0 versions were observed as **Ready for Distribution** in App Store Connect on 7 December. Initial candidates iOS 77 and macOS 81 uploaded successfully on 8 December, but are **superseded and excluded from submission** because the subsequent independent quality check found a regression. The Safari session requires the account holder to complete system authentication before version cards can be edited.
+Both builds were processed and available for selection. The matching version cards were created, the final builds selected, and EN/RU/ES/TR release notes saved. Mac reviewer notes were updated for 1.2.1. Existing screenshots, descriptions, review contacts, privacy and territorial settings were retained. A transient Mac save error cleared on retry; a full page reload verified the selected build, notes and automatic-release setting before submission.
+
+Xcode previously reported successful uploads at **12:49:30 UTC** for iOS and **13:01:15 UTC** for Mac on 8 December. Those upload receipts and the checks below remain separate from the observed review-submission result.
+
+The previous iOS 1.2.1 and macOS 1.2.0 versions were observed as **Ready for Distribution** in App Store Connect on 7 December. Initial candidates iOS 77 and macOS 81 uploaded successfully on 8 December, but are **superseded and excluded from submission** because the subsequent independent quality check found a regression.
 
 ## Changes and retained behavior
 
@@ -49,4 +53,4 @@ The rerun after applying the guard uses the same frozen corpus as a regression c
 - Uploads emitted nonfatal missing-dSYM warnings for embedded Python/native dependencies. Uploads succeeded; those dependencies may have incomplete crash symbolication. The warnings were not suppressed or treated as complete symbol coverage.
 - The public source/evidence delta was checked for private home paths, credential patterns, sensitive file types and unexpected large artifacts. No matches were found. Only synthetic texts, source, small review evidence and artifact hashes are published; signing configuration, raw build/upload logs, models, packages and local journals remain excluded. This is a scoped change audit, not a proof about every possible historical secret.
 
-The [7 December integration report](../benchmarks/index-quality-integration-2026-12-07/README.md) remains historical evidence and includes Android work outside this Apple release branch. The release-specific Apple restriction above supersedes its unrestricted model/direction scope. [Prepared EN/RU/ES/TR release notes](apple-quality-update-2026-12-08.release-notes.json) describe only the retained behavior.
+The [7 December integration report](../benchmarks/index-quality-integration-2026-12-07/README.md) remains historical evidence and includes Android work outside this Apple release branch. The release-specific Apple restriction above supersedes its unrestricted model/direction scope. [Submitted EN/RU/ES/TR release notes](apple-quality-update-2026-12-08.release-notes.json) describe only the retained behavior.

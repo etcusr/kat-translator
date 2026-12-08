@@ -1,25 +1,25 @@
 {
   "schema": "kat.apple-release-notes.v1",
   "date": "2026-12-08",
-  "status": "prepared_for_review",
+  "status": "submitted_for_review",
   "ios": {
     "version": "1.2.2",
-    "planned_build": 78,
     "localizations": {
       "en-US": "Improved translation of time expressions, instructions and tables from English to Russian in Index, and from Russian to English in Index 9B.",
       "ru": "Улучшен перевод выражений времени, инструкций и таблиц с английского на русский в Index, а также с русского на английский в Index 9B.",
       "es-ES": "Mejorada la traducción de expresiones de hora, instrucciones y tablas del inglés al ruso con Index y del ruso al inglés con Index 9B.",
       "tr": "Index ile İngilizceden Rusçaya, Index 9B ile Rusçadan İngilizceye saat ifadelerinin, talimatların ve tabloların çevirisi iyileştirildi."
-    }
+    },
+    "submitted_build": 78
   },
   "macos": {
     "version": "1.2.1",
-    "planned_build": 82,
     "localizations": {
       "en-US": "Improved translation of time expressions, instructions and tables from English to Russian in Index, and from Russian to English in Index 9B. Fixed model downloads when the cache folder is missing. Download preparation errors now show the cause.",
       "ru": "Улучшен перевод выражений времени, инструкций и таблиц с английского на русский в Index, а также с русского на английский в Index 9B. Исправлено скачивание моделей при отсутствии папки кэша. При ошибке подготовки загрузки теперь показывается причина.",
       "es-ES": "Mejorada la traducción de expresiones de hora, instrucciones y tablas del inglés al ruso con Index y del ruso al inglés con Index 9B. Corregida la descarga de modelos cuando falta la carpeta de caché. Los errores de preparación ahora muestran la causa.",
       "tr": "Index ile İngilizceden Rusçaya, Index 9B ile Rusçadan İngilizceye saat ifadelerinin, talimatların ve tabloların çevirisi iyileştirildi. Önbellek klasörü eksik olduğunda model indirme sorunu düzeltildi. İndirme hazırlığı hatalarında artık neden gösteriliyor."
-    }
+    },
+    "submitted_build": 82
   }
 }
