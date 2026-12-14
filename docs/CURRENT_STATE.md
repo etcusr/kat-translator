@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**December 14, 2026.** Kat **1.3.0** for iPhone and iPad (80) keeps the selected speech recognizer in Online mode. This corrects the preference override in build 79. Mac (83) already uses the selected local recognizer in all translation modes. [Initial submissions](publication/apple-1.3.0-2026-12-14.md) · [Build and dependencies](publication/apple-1.3.0-build.md).
+**December 14, 2026.** Kat **1.3.0** for iPhone and iPad (80) keeps the selected speech recognizer in Online mode. This corrects the preference override in build 79. Mac (83) already uses the selected local recognizer in all translation modes. Both updates are waiting for review with automatic release after approval. [Replacement submission](publication/apple-1.3.0-2026-12-14.md#ios-replacement) · [Build and dependencies](publication/apple-1.3.0-build.md).
 
 **Apple release submission, 8 December 2026:** iOS **1.2.2 (78)** and Mac App Store **1.2.1 (82)** are built, locally exported, verified and uploaded. Both versions were submitted for App Review and show **Waiting for Review**. EN/RU/ES/TR release notes are saved, with automatic release after approval. Public availability of the updates has not yet been observed. Blinded review found a new negation reversal and deadline drift in Index 2B RU→EN, so preparation is disabled for that model/direction. Index 2B EN→RU and Index 9B RU↔EN retain eligible instruction/table and clock handling. Final native checks cover 120 outputs across 2B GGUF, 9B GGUF and 9B MLX, with no new major-error cases in this corpus; 8 prompt tests and 12 lifecycle checks passed. Physical iOS and final product UI acceptance were not run. Existing models/history are unchanged; superseded uploaded builds 77/81 must not be submitted. [Release evidence, artifacts and limits](publication/apple-quality-update-2026-12-08.md).
 
@@ -277,7 +277,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.4.6 / code21**, Debug | API 31+, arm64-v8a (ARMv8.2 dotprod/FP16 for Index); compile/target 36 | Installed on Pixel 9 Pro 13.10; native Auto OPUS→2B→OPUS, EN→EN, manual RU↔DE; voice RU/DE via import/microphone with GigaAM/Parakeet and TTS verified |
-| iPhone | **1.3.0 / build80** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Replacement for build 79. Previous version 1.2.2 (78). |
+| iPhone | **1.3.0 / build80** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Waiting for Review. Automatic release after approval. Replaces build 79. Previous version 1.2.2 (78). |
 | Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
 | Mac App Store | **1.3.0 / build83** | macOS 27+, Apple Silicon, sandbox | Waiting for Review. Automatic release after approval. Previous version 1.2.1 (82). |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
