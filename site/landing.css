@@ -2,3 +2,14 @@
 @media(max-width:380px){.phone-scene .orbit{width:220px;height:220px}.hero-phone{width:220px}.phone-scene{height:560px}.platforms{font-size:12px;letter-spacing:0}.platforms span{padding:0 7px}.mode-tabs button{padding:10px;font-size:14px}.detail-phone{width:min(100%,230px)}}
 
 .demo-section{margin:0 0 95px}.demo-section>p{color:var(--muted)}.demo-section video{display:block;width:100%;height:auto;margin:30px 0 16px;border:1px solid #3e4435;border-radius:18px;background:#0a0c09}.demo-section video:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+.mode-tabs{flex-wrap:wrap}
+.mode-tabs button{min-height:44px}
+.mode-panel>*,.intro>*,.offline>*{min-width:0}
+.landing :is(h1,h2,h3,.button){overflow-wrap:anywhere}
+.landing .intro h1,.landing h2,.mode-description h3{hyphens:auto}
+@media(max-width:650px){
+ .landing .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .landing .mode-tabs button{padding:10px 6px}
+ .landing nav{row-gap:12px}
+}
+.landing .phone-scene .orbit{max-width:calc(100% - 34px);height:auto;aspect-ratio:1}

@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kat translator — interface gallery</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../">Kat translator</a><nav><a href="https://github.com/etcusr/kat-translator">GitHub</a></nav></header><main><div class="eyebrow">Next Apple release · local preparation</div><h1>Inside Kat.</h1><p>Real iPhone simulator and Mac window captures, plus a Quick setup view preview, in four interface languages. These show development builds, not a newly published Store version.</p><p lang="ru">Интерфейс следующего выпуска. Снимки симулятора iPhone и окон Mac, плюс предпросмотр быстрой настройки; не сообщение о публикации.</p><div class="filters"><label>Platform / Платформа<select id="platform"><option value="ios">iPhone · simulator screenshots</option><option value="macos-preview">Mac · window screenshots</option></select></label><label>Language / Язык<select id="language"><option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="tr">Türkçe</option></select></label></div><p id="status" class="note" aria-live="polite"></p><div id="gallery" class="shots"></div><noscript><p>Enable JavaScript for filters, or <a href="../assets/screenshots/2026-10-22/manifest.json">open the image manifest</a>.</p></noscript><p class="note">Mac Voice/Text/language screens capture the real app window with diagnostics off. Voice uses a neutral imported audio fixture, not a live microphone recording. Quick setup remains a native view preview and is excluded from Store screenshots. iPhone Voice screens use prepared example text in a separate presentation build; they are not inference tests. Android captures and the real-device iOS demo remain pending. This candidate targets iPhone only.</p></main><footer><a href="../">Back to Kat</a> · <a href="../privacy/">Privacy</a></footer><script src="gallery.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inside Kat · Kat translator 1.3.0</title>
+  <link rel="icon" href="../assets/brand/kat.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../landing.css?v=130">
+  <link rel="stylesheet" href="gallery.css?v=130">
+</head>
+<body class="landing gallery-page">
+  <a class="skip" href="#gallery" data-label="skip">Skip to screenshots</a>
+  <header>
+    <a class="brand" data-home href="../"><img src="../assets/brand/kat.png" width="48" height="48" alt="">Kat<span>translator</span></a>
+    <nav>
+      <a data-home href="../" data-label="back">Back to Kat</a>
+      <a href="https://github.com/etcusr/kat-translator">GitHub</a>
+      <label class="language" hidden>
+        <span class="sr-only" data-label="language">Language</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="es" lang="es">Español</option>
+          <option value="tr" lang="tr">Türkçe</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">Kat translator · 1.3.0 · <span data-label="preview">Preview</span></div>
+    <h1 data-label="title">Inside Kat</h1>
+    <p class="lead" data-label="intro">Choose a device. Open a screenshot to see it at full size.</p>
+    <div class="mode-tabs" id="platform" hidden role="group" aria-label="Device">
+      <button type="button" data-platform="iphone" aria-pressed="true">iPhone</button>
+      <button type="button" data-platform="iphone-duo" aria-pressed="false">iPhone Duo</button>
+      <button type="button" data-platform="ipad" aria-pressed="false">iPad</button>
+      <button type="button" data-platform="mac" aria-pressed="false">Mac</button>
+    </div>
+    <p class="sr-only" id="status" role="status"></p>
+    <div id="gallery" class="shots" tabindex="-1"></div>
+    <template id="shot">
+      <figure><a><img loading="lazy" alt=""></a><figcaption></figcaption></figure>
+    </template>
+    <noscript>
+      <p class="note">Enable JavaScript to change the device or language.</p>
+      <div class="shots">
+      <figure id="voice"><a href="../assets/screenshots/1.3.0/iphone/en/01-voice.png"><img src="../assets/screenshots/1.3.0/iphone/en/01-voice.png" width="1206" height="2622" alt="Voice translation on iPhone"></a><figcaption>Voice translation</figcaption></figure>
+      <figure id="text"><a href="../assets/screenshots/1.3.0/iphone/en/02-text.png"><img src="../assets/screenshots/1.3.0/iphone/en/02-text.png" width="1206" height="2622" alt="Text translation on iPhone" loading="lazy"></a><figcaption>Text translation</figcaption></figure>
+      <figure id="online"><a href="../assets/screenshots/1.3.0/iphone/en/03-online.png"><img src="../assets/screenshots/1.3.0/iphone/en/03-online.png" width="1206" height="2622" alt="Sign in with ChatGPT on iPhone" loading="lazy"></a><figcaption>Sign in with ChatGPT</figcaption></figure>
+      <figure id="setup"><a href="../assets/screenshots/1.3.0/iphone/en/04-setup.png"><img src="../assets/screenshots/1.3.0/iphone/en/04-setup.png" width="1206" height="2622" alt="Quick setup on iPhone" loading="lazy"></a><figcaption>Quick setup</figcaption></figure>
+      <figure id="languages"><a href="../assets/screenshots/1.3.0/iphone/en/05-languages.png"><img src="../assets/screenshots/1.3.0/iphone/en/05-languages.png" width="1206" height="2622" alt="Language selection on iPhone" loading="lazy"></a><figcaption>Language selection</figcaption></figure>
+      </div>
+    </noscript>
+    <p class="note" data-label="note">Captured in the iOS simulator and the Mac app. The examples use prepared text. The ChatGPT screen shows the app before sign-in.</p>
+  </main>
+  <footer>
+    <a data-home href="../" data-label="back">Back to Kat</a>
+    <a href="../privacy/#en" data-label="privacy">Privacy</a>
+  </footer>
+  <script src="gallery.js?v=130"></script>
+</body>
+</html>

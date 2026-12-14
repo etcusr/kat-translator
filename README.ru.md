@@ -18,14 +18,15 @@
 
 ## Предпросмотр интерфейса
 
-Снимки раннего интерфейса Kat на симуляторе iPhone. [Все языки и сведения о съёмке](docs/publication/2026-10-22/README.ru.md).
+Kat 1.3.0 в симуляторе iPhone. [Снимки для iPhone, iPhone Duo, iPad и Mac на четырёх языках](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=iphone).
 
 <p>
-<a href="site/assets/screenshots/2026-10-22/ios/ru/01-text.png"><img src="site/assets/screenshots/2026-10-22/ios/ru/01-text.png" width="240" alt="Перевод текста"></a>
-<a href="site/assets/screenshots/2026-10-22/ios/ru/07-voice.png"><img src="site/assets/screenshots/2026-10-22/ios/ru/07-voice.png" width="240" alt="Перевод голоса"></a>
+<a href="site/assets/screenshots/1.3.0/iphone/ru/01-voice.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/01-voice.png" width="226" alt="Перевод речи"></a>
+<a href="site/assets/screenshots/1.3.0/iphone/ru/02-text.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/02-text.png" width="226" alt="Перевод текста"></a>
+<a href="site/assets/screenshots/1.3.0/iphone/ru/03-online.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/03-online.png" width="226" alt="Вход через ChatGPT"></a>
 </p>
 
-В кадрах Голос использован подготовленный пример: это показ интерфейса, а не проверка моделей.
+Для примеров подготовлены тексты. На третьем снимке показан экран входа через ChatGPT. Видео ниже снято в октябре 2026 года в Kat 1.1.0.
 
 [![Посмотреть Kat в работе](site/assets/video/kat-ios-demo-poster.jpg)](site/assets/video/kat-ios-demo.mp4)
 

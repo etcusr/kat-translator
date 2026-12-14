@@ -1,19 +1,102 @@
 'use strict';
-const platform=document.querySelector('#platform'),language=document.querySelector('#language'),gallery=document.querySelector('#gallery'),status=document.querySelector('#status');
-const initial=new URLSearchParams(location.search).get('language');
-if(['en','ru','es','tr'].includes(initial)) language.value=initial;
-const labels={'07-voice':'Voice translation','01-voice':'Voice translation','02-text':'Text translation','03-languages':'Language picker','01-text':'Text translation','02-languages':'Language picker','03-settings':'Settings','04-models-and-voices':'Models and voices','05-voices':'Voices','06-quick-setup':'Quick setup','01-settings':'Settings','02-models-and-voices':'Models and voices','03-voices':'Voices','04-quick-setup':'Quick setup'};
-fetch('../assets/screenshots/2026-10-22/manifest.json').then(r=>{if(!r.ok)throw Error('manifest');return r.json()}).then(data=>{
- function render(){
-  const rows=data.captures.filter(r=>r.platform===platform.value&&r.language===language.value).sort((a,b)=>a.screen.localeCompare(b.screen));
-  gallery.replaceChildren();gallery.classList.toggle('mac',platform.value==='macos-preview');
-  status.textContent=rows.length+' images · '+(rows[0]?.version||'')+' · '+(platform.value==='ios'?'iPhone 17 Pro simulator screenshots':'Mac window screenshots + Quick setup view preview');
-  for(const row of rows){
-   const figure=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption');
-   a.href='../'+row.path;img.src=a.href;img.alt=(labels[row.screen]||row.screen)+' — '+row.language;img.loading='lazy';img.width=row.width;img.height=row.height;
-   caption.textContent=(labels[row.screen]||row.screen)+' · '+row.width+' × '+row.height+(row.kind.startsWith('native view')?' · view preview':row.kind.startsWith('presentation fixture')?' · prepared example':'');
-   a.append(img);figure.append(a,caption);gallery.append(figure);
+
+const labels = {
+  en: {
+    skip: 'Skip to screenshots', language: 'Language', back: 'Back to Kat', privacy: 'Privacy',
+    title: 'Inside Kat', preview: 'Preview', device: 'Device',
+    intro: 'Choose a device. Open a screenshot to see it at full size.',
+    voice: 'Voice translation', text: 'Text translation', online: 'Sign in with ChatGPT',
+    setup: 'Quick setup', models: 'Translation models', languages: 'Language selection',
+    note: 'Captured in the iOS simulator and the Mac app. The examples use prepared text. The ChatGPT screen shows the app before sign-in.'
+  },
+  ru: {
+    skip: 'К снимкам экрана', language: 'Язык', back: 'Назад к Kat', privacy: 'Конфиденциальность',
+    title: 'Внутри Kat', preview: 'Предварительный показ', device: 'Устройство',
+    intro: 'Выберите устройство. Нажмите на снимок, чтобы открыть его в полном размере.',
+    voice: 'Перевод речи', text: 'Перевод текста', online: 'Вход через ChatGPT',
+    setup: 'Быстрая настройка', models: 'Модели перевода', languages: 'Выбор языков',
+    note: 'Снимки сделаны в симуляторе iOS и в приложении на Mac. Тексты для примеров подготовлены заранее. На экране ChatGPT показан шаг до входа в аккаунт.'
+  },
+  es: {
+    skip: 'Ir a las capturas', language: 'Idioma', back: 'Volver a Kat', privacy: 'Privacidad',
+    title: 'Dentro de Kat', preview: 'Vista previa', device: 'Dispositivo',
+    intro: 'Elige un dispositivo. Abre una captura para verla a tamaño completo.',
+    voice: 'Traducción de voz', text: 'Traducción de texto', online: 'Inicio de sesión con ChatGPT',
+    setup: 'Configuración rápida', models: 'Modelos de traducción', languages: 'Selección de idiomas',
+    note: 'Capturas del simulador de iOS y de la app para Mac. Los ejemplos usan textos preparados. La pantalla de ChatGPT muestra la app antes de iniciar sesión.'
+  },
+  tr: {
+    skip: 'Ekran görüntülerine geç', language: 'Dil', back: 'Kat’a dön', privacy: 'Gizlilik',
+    title: 'Kat’a yakından bakın', preview: 'Ön izleme', device: 'Cihaz',
+    intro: 'Bir cihaz seçin. Tam boyutta görmek için ekran görüntüsünü açın.',
+    voice: 'Sesli çeviri', text: 'Metin çevirisi', online: 'ChatGPT ile giriş',
+    setup: 'Hızlı kurulum', models: 'Çeviri modelleri', languages: 'Dil seçimi',
+    note: 'Ekran görüntüleri iOS simülatöründen ve Mac uygulamasından alındı. Örnek metinler önceden hazırlandı. ChatGPT ekranı, oturum açmadan önceki görünümü gösterir.'
   }
- }
- platform.addEventListener('change',render);language.addEventListener('change',render);render();
-}).catch(()=>{status.textContent='Could not load the gallery. Serve this directory over HTTP, or open the PNG files listed in the manifest.'});
+};
+const devices = {
+  iphone: [1206, 2622], 'iphone-duo': [1398, 2034], ipad: [2064, 2752], mac: [2880, 1800]
+};
+const language = document.querySelector('#language');
+const buttons = [...document.querySelectorAll('[data-platform]')];
+const gallery = document.querySelector('#gallery');
+const query = new URLSearchParams(location.search);
+const requested = query.get('platform');
+const selected = requested === 'macos-preview' ? 'mac' : requested;
+let device = Object.hasOwn(devices, selected) ? selected : 'iphone';
+language.value = Object.hasOwn(labels, query.get('language')) ? query.get('language') : 'en';
+
+language.closest('label').hidden = false;
+document.querySelector('#platform').hidden = false;
+const template = document.querySelector('#shot');
+for (let i = 0; i < 5; i++) gallery.append(template.content.cloneNode(true));
+gallery.querySelector('img').loading = 'eager';
+
+function render() {
+  const lang = language.value;
+  const copy = labels[lang];
+  const screenNames = device === 'mac'
+    ? ['text', 'voice', 'online', 'models', 'languages']
+    : ['voice', 'text', 'online', 'setup', 'languages'];
+  const [width, height] = devices[device];
+  const deviceName = buttons.find(button => button.dataset.platform === device).textContent;
+
+  document.documentElement.lang = lang;
+  document.title = copy.title + ' · ' + deviceName + ' · Kat translator 1.3.0';
+  document.querySelectorAll('[data-label]').forEach(node => { node.textContent = copy[node.dataset.label]; });
+  document.querySelectorAll('[data-home]').forEach(link => { link.href = '../?language=' + lang; });
+  document.querySelector('[data-label="privacy"]').href = '../privacy/#' + (lang === 'ru' ? 'ru' : 'en');
+  document.querySelector('#platform').setAttribute('aria-label', copy.device);
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === device)));
+  gallery.classList.toggle('mac', device === 'mac');
+  [...gallery.children].forEach((figure, index) => {
+    const name = screenNames[index];
+    const url = `../assets/screenshots/1.3.0/${device}/${lang}/0${index + 1}-${name}.png`;
+    const img = figure.querySelector('img');
+    figure.id = name;
+    figure.querySelector('a').href = url;
+    figure.querySelector('figcaption').textContent = copy[name];
+    img.width = width;
+    img.height = height;
+    img.alt = copy[name] + ' · ' + deviceName;
+    img.src = url;
+  });
+  document.querySelector('#status').textContent = deviceName + ' · ' + language.selectedOptions[0].textContent;
+}
+
+function change() {
+  const url = new URL(location.href);
+  url.searchParams.set('language', language.value);
+  url.searchParams.set('platform', device);
+  url.hash = '';
+  history.replaceState(null, '', url);
+  render();
+}
+
+buttons.forEach(button => button.addEventListener('click', () => {
+  if (device === button.dataset.platform) return;
+  device = button.dataset.platform;
+  change();
+}));
+language.addEventListener('change', change);
+render();
