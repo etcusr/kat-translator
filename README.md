@@ -6,6 +6,8 @@ Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac 
 
 The **Kat 1.3.0 source for iOS and macOS** adds optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
 
+On iPhone and iPad, Online respects your choice of speech recognizer. Select Whisper to keep using it when you switch translation modes. With automatic recognition, Online prefers TinyASR for supported fixed languages. Voice translation on Mac stays local.
+
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.

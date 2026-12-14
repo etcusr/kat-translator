@@ -1,6 +1,6 @@
 # Kat 1.3.0 for Apple platforms
 
-Release profile for iOS and iPadOS build 79 and Mac App Store build 83 on Apple silicon. The release used Xcode 27.2 with the Metal toolchain, CMake, Python 3.11 and stable Rust. Prepare the [base runtime sources](https://github.com/etcusr/kat-translator/releases/tag/dependency-sources-2026-10-14) and native libraries as described in the [build instructions](../../README.md). Minimum versions are iOS 18 and macOS 27. Keep signing settings local.
+Release profile for iOS and iPadOS build 80 and Mac App Store build 83 on Apple silicon. The release used Xcode 27.2 with the Metal toolchain, CMake, Python 3.11 and stable Rust. Prepare the [base runtime sources](https://github.com/etcusr/kat-translator/releases/tag/dependency-sources-2026-10-14) and native libraries as described in the [build instructions](../../README.md). Minimum versions are iOS 18 and macOS 27. Keep signing settings local.
 
 Run these commands from the repository root before generating the projects.
 

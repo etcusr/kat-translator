@@ -639,6 +639,35 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(log.filter { $0 == "play" }.count, 1)
     }
 
+    func testOnlineMicrophoneSwitchesFromTinyToExplicitWhisper() async throws {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let online = onlineFiles()
+        let whisper = URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin")
+        let missing = PipelineFiles(asr: nil, translation: nil, voices: [:],
+            recognitionPreference: .whisper, compactASR: online.compactASR)
+        XCTAssertEqual(missing.missingRecognitionPackage(for: .russian), .whisper)
+        await pipeline.prepare(online, memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        XCTAssertTrue(pipeline.recognitionIsReady(for: .russian, preference: .tinyASR))
+        await pipeline.updateRecognitionFiles(asr: whisper, ultra: nil, omnilingual: nil, preference: .whisper)
+        await pipeline.setRecognitionNeeded(true, source: .russian)
+        XCTAssertTrue(pipeline.preparedForOnlineVoice)
+        XCTAssertTrue(pipeline.recognitionIsReady(for: .russian, preference: .whisper))
+        XCTAssertFalse(pipeline.recognitionIsReady(for: .russian, preference: .tinyASR))
+        let router = PlanRouter(access: .online) { input, _, _ in
+            guard case .transcript(let text) = input else { throw PlanFailure.invalid }
+            return PlanTranslation(language: .russian, blocks: [.init(original: text, translation: "No sugar.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        await microphoneRun(pipeline, plan: try XCTUnwrap(MicrophoneTranslation(router: router)))
+        XCTAssertNil(pipeline.error)
+        XCTAssertEqual(pipeline.samples.last?.translationModelID, "ChatGPT")
+        let loaded = await asr.loadedURLs
+        XCTAssertEqual(loaded, [try XCTUnwrap(online.compactASR[TinyASRPack.east.id]), whisper])
+        let events = await calls.items
+        XCTAssertFalse(events.contains("loadMT"))
+    }
+
     func testOnlineMicrophoneUsesOnlyFinalTextAndLocalSpeech() async throws {
         let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

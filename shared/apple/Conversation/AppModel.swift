@@ -101,8 +101,11 @@ import OfflineCore
         }
     }
     var recognitionPreference: RecognitionPreference {
-        // Keep the user's offline choice. Unknown languages still go to Whisper or Meta.
-        onlineVoice && TinySpeech.available ? .tinyASR : packages.effectiveRecognition
+        // Online translation may prefer compact ASR only when the user chose Auto.
+        if onlineVoice, packages.requestedRecognition == .automatic, TinySpeech.available {
+            return .tinyASR
+        }
+        return packages.effectiveRecognition
     }
     var microphoneSource: SpeechLanguage? {
         languages.automaticActive(in: .voice) ? nil : languages.runtimeSource
