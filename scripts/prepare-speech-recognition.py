@@ -16,3 +16,6 @@ for name,remote,revision in [('FluidAudio','https://github.com/FluidInference/Fl
         text=text[:start]+text[end:]
         text=text.replace('                .target(name: "NemoTextProcessing", condition: .when(traits: ["NemoTextProcessing"])),\n','').replace('.default(enabledTraits: ["NemoTextProcessing"])','.default(enabledTraits: [])')
     (repo/'Package@swift-6.2.swift').write_text(text)
+
+# Keep the reviewed local Pocket compatibility overlay reproducible.
+subprocess.run(["python3", str(root/"scripts/prepare-pocket-2m.py")], check=True)

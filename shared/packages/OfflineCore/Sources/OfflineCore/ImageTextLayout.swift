@@ -43,6 +43,23 @@ public enum ImageTextLayout {
         blocks.map { compact($0.translation) }.filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 
+    /// One editable paragraph corresponds to one nonempty translated region.
+    /// If paragraphs were joined or split, leave the editor intact and let the
+    /// caller identify the original translation as the overlay.
+    public static func applyingEdits(_ text: String?, to blocks: [TranslatedImageBlock]) -> [TranslatedImageBlock]? {
+        guard let text, text != plainText(blocks) else { return blocks }
+        let visible = blocks.indices.filter { !compact(blocks[$0].translation).isEmpty }
+        let paragraphs = text.replacingOccurrences(of: "\r\n", with: "\n")
+            .components(separatedBy: "\n\n").map(compact)
+        guard paragraphs.count == visible.count, !paragraphs.contains("") else { return nil }
+        var result = blocks
+        for (index, paragraph) in zip(visible, paragraphs) {
+            let block = blocks[index]
+            result[index] = TranslatedImageBlock(original: block.original, translation: paragraph, box: block.box)
+        }
+        return result
+    }
+
     private static func compact(_ text: String) -> String {
         text.split(whereSeparator: \.isWhitespace).map(String.init).reduce("") { $0.isEmpty ? $1 : join($0, $1) }
     }
@@ -55,5 +72,127 @@ public enum ImageTextLayout {
     }
     private static func startsListItem(_ text: String) -> Bool {
         text.range(of: #"^(?:[•●▪◦‣*-]|\d+[.)]|[A-Za-z][.)])\s"#, options: .regularExpression) != nil
+    }
+}
+
+public enum ImageReadingOrder: String, CaseIterable, Sendable {
+    case standard, table, columns
+
+    public var title: String {
+        switch self {
+        case .standard: L10n.text("Обычный порядок")
+        case .table: L10n.text("Таблица по строкам")
+        case .columns: L10n.text("Две колонки")
+        }
+    }
+}
+
+public extension ImageTextLayout {
+    /// Explicit LTR still-image modes. A recognized layout is only a
+    /// permutation of the original blocks. nil means the caller must keep
+    /// its existing ordinary grouping, not a partially reordered document.
+    static func structuredBlocks(_ input: [ImageTextBlock], order: ImageReadingOrder) -> [ImageTextBlock]? {
+        guard order != .standard, (6...256).contains(input.count),
+              input.allSatisfy({ block in
+                  let b = block.box
+                  return b.x.isFinite && b.y.isFinite && b.width.isFinite && b.height.isFinite &&
+                      b.width > 0 && b.height > 0 &&
+                      !block.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                      !block.text.unicodeScalars.contains(where: unsupportedReadingDirection)
+              }) else { return nil }
+
+        switch order {
+        case .standard: return nil
+        case .table: return tableOrder(input)
+        case .columns: return columnOrder(input)
+        }
+    }
+
+    private static func centerY(_ b: ImageTextBlock) -> Double { b.box.y + b.box.height / 2 }
+
+    private static func byY(_ a: ImageTextBlock, _ b: ImageTextBlock) -> Bool {
+        let ay = centerY(a), by = centerY(b)
+        if ay != by { return ay < by }
+        return byX(a, b)
+    }
+
+    private static func byX(_ a: ImageTextBlock, _ b: ImageTextBlock) -> Bool {
+        if a.box.x != b.box.x { return a.box.x < b.box.x }
+        if a.box.y != b.box.y { return a.box.y < b.box.y }
+        if a.box.width != b.box.width { return a.box.width < b.box.width }
+        if a.box.height != b.box.height { return a.box.height < b.box.height }
+        return a.text < b.text
+    }
+
+    private static func median(_ values: [Double]) -> Double {
+        let v = values.sorted()
+        return v.count.isMultiple(of: 2) ? (v[v.count / 2 - 1] + v[v.count / 2]) / 2 : v[v.count / 2]
+    }
+
+    private static func nonoverlappingVertically(_ lines: [ImageTextBlock]) -> Bool {
+        zip(lines, lines.dropFirst()).allSatisfy { a, b in
+            a.box.y + a.box.height <= b.box.y
+        }
+    }
+
+    private static func tableOrder(_ input: [ImageTextBlock]) -> [ImageTextBlock]? {
+        var rows: [[ImageTextBlock]] = []
+        for block in input.sorted(by: byY) {
+            if let row = rows.last,
+               abs(centerY(block) - median(row.map(centerY))) <= 0.45 * min(block.box.height, median(row.map { $0.box.height })) {
+                rows[rows.count - 1].append(block)
+            } else {
+                rows.append([block])
+            }
+        }
+        rows = rows.map { $0.sorted(by: byX) }
+        let multi = rows.indices.filter { rows[$0].count > 1 }
+        guard multi.count >= 3, let first = multi.first, let last = multi.last,
+              multi.count == last - first + 1,
+              (3...8).contains(rows[first].count),
+              first <= 1, rows.count - last - 1 <= 1 else { return nil }
+        let anchors = rows[first].map { $0.box.x }
+        guard zip(anchors, anchors.dropFirst()).allSatisfy({ $1 - $0 >= 0.08 }) else { return nil }
+        for row in rows[first...last] {
+            guard row.count == anchors.count,
+                  zip(row, anchors).allSatisfy({ abs($0.box.x - $1) <= 0.035 }),
+                  zip(row, row.dropFirst()).allSatisfy({ $0.box.x + $0.box.width <= $1.box.x }) else { return nil }
+        }
+        // Reject vertically overlapping bands and any incomplete middle row.
+        for (a, b) in zip(rows, rows.dropFirst()) {
+            guard let bottom = a.map({ $0.box.y + $0.box.height }).max(),
+                  let top = b.map({ $0.box.y }).min(), bottom <= top else { return nil }
+        }
+        return rows.flatMap { $0 }
+    }
+
+    private static func columnOrder(_ input: [ImageTextBlock]) -> [ImageTextBlock]? {
+        let ordered = input.sorted(by: byX)
+        var right = ordered[0].box.x + ordered[0].box.width
+        var gaps: [Int] = []
+        for i in 1..<ordered.count {
+            let b = ordered[i].box
+            if b.x - right >= 0.08, i >= 3, ordered.count - i >= 3 { gaps.append(i) }
+            right = max(right, b.x + b.width)
+        }
+        guard gaps.count == 1, let split = gaps.first else { return nil }
+        let left = ordered[..<split].sorted(by: byY)
+        let other = ordered[split...].sorted(by: byY)
+        guard nonoverlappingVertically(left), nonoverlappingVertically(other),
+              let a = left.first, let b = left.last, let c = other.first, let d = other.last else { return nil }
+        let overlap = min(b.box.y + b.box.height, d.box.y + d.box.height) - max(a.box.y, c.box.y)
+        guard overlap >= 2 * median(input.map { $0.box.height }) else { return nil }
+        return left + other
+    }
+
+    private static func unsupportedReadingDirection(_ scalar: Unicode.Scalar) -> Bool {
+        // Conservative rejection of RTL scripts and explicit bidi controls.
+        // This is not a general Unicode direction classifier.
+        switch scalar.value {
+        case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF,
+             0x10800...0x10FFF, 0x1E800...0x1EEFF,
+             0x200E...0x200F, 0x202A...0x202E, 0x2066...0x2069: true
+        default: false
+        }
     }
 }

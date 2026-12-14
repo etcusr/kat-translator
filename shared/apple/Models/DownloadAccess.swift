@@ -96,7 +96,14 @@ struct DownloadButton<Label: View>: View {
     }
     var body: some View {
         Button {
-            Task { await request.request(items.map(\.downloadAccessItem), action: action) }
+            // The standalone Mac app copies compact packs from its signed resources.
+            // No cellular approval or network connection is needed for these files.
+            #if os(macOS)
+            let transfers = items.filter { $0.compactPack == nil }
+            #else
+            let transfers = items
+            #endif
+            Task { await request.request(transfers.map(\.downloadAccessItem), action: action) }
         } label: { label() }
             .disabled(request.checking)
             .sheet(item: Binding(get: { request.prompt }, set: { if $0 == nil && request.prompt != nil { request.cancel() } }), onDismiss: request.didDismiss) { prompt in

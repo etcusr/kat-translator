@@ -11,6 +11,8 @@ import OfflineCore
     @Published var source: SpeechLanguage = .english
     @Published var target: SpeechLanguage = .russian
     @Published var automaticSource = false
+    @Published var readingOrder: ImageReadingOrder = .standard
+    @Published private(set) var readingOrderFallback = false
     @Published var image: NSImage?
     @Published var error: String?
     @Published var editedTranslation: String?
@@ -25,10 +27,12 @@ import OfflineCore
     var hasResult: Bool { image != nil }
     private var active = false
     private var pendingImport = false
+    private var selectedGeneration: Int?
     private var revision = 0
     private var job: Task<Void, Never>?
     private let ocr = HybridOCR()
     private var pixels: CGImage?
+    private var palette: OverlayPalette?
     private var modelURL: URL?
     private var translationModel: TranslationModel = .index9B
     private let beforePreparing: @MainActor () async -> Void
@@ -55,20 +59,44 @@ import OfflineCore
             guard data.count <= 50*1024*1024,
                   let source = CGImageSourceCreateWithData(data as CFData, nil),
                   let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 3072] as CFDictionary) else { throw CameraError.image }
+            // A paste/Services import can arrive before the first model is ready.
+            // Never pair the previous translation with the newly selected pixels.
+            archiveResultIfNeeded()
+            editedTranslation = nil
+            translation.clearScene()
+            palette = OverlayPalette(cg)
             pixels = cg; image = NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
+            selectedGeneration = ChatAccount.shared.router.generation
             pendingImport = true
             recognize()
         } catch { self.error = error.localizedDescription }
     }
     func recognize() {
         guard let pixels, active, !opening else { return }
+        let router = ChatAccount.shared.router, request = ChatAccount.shared.router.generation
+        let online = router.enabled
         pendingImport = false
+        guard !online || selectedGeneration == request else { return }
         revision += 1; let id = revision
-        job?.cancel(); editedTranslation = nil; translation.clearScene(); recognizing = true; error = nil
-        let source = source, target = target, automatic = automaticSource
+        job?.cancel(); editedTranslation = nil; translation.clearScene(); recognizing = true; error = nil; readingOrderFallback = false
+        let source = source, target = target, automatic = automaticSource, order = readingOrder
         job = Task {
             defer { if revision == id { recognizing = false; opening = false; job = nil } }
             do {
+                if online {
+                    let start = ProcessInfo.processInfo.systemUptime
+                    let bytes = try await ChatImages.jpeg(pixels)
+                    try Task.checkCancellation()
+                    guard active, revision == id, request == router.generation else { return }
+                    let answer = try await router.run(.jpeg(bytes), source: automatic ? nil : source, target: target)
+                    try Task.checkCancellation()
+                    guard active, revision == id, request == router.generation else { return }
+                    if let answer {
+                        self.source = answer.language
+                        translation.acceptPlanImage(answer, target: target, seconds: ProcessInfo.processInfo.systemUptime - start)
+                        return
+                    }
+                }
                 guard TranslationLanguage.details(target).connected(to: translationModel) else { throw PipelineError.modelLanguageUnavailable }
                 if !translation.ready {
                     guard let modelURL else { throw ImagePreparationError.missingModel }
@@ -80,12 +108,18 @@ import OfflineCore
                     try Task.checkCancellation()
                     guard active, revision == id else { return }
                     opening = false
+                    if pendingImport {
+                        // The newest image owns recognition after the shared load.
+                        recognize()
+                        return
+                    }
                     guard translation.ready else { throw ImagePreparationError.failed(translation.error) }
                 }
-                let result = try await ocr.recognize(pixels, source: automatic ? nil : source, forceOpen: false, modelURL: automatic ? nil : packages.ocr(source)?.installedURL, mergeParagraphs: true)
+                let result = try await ocr.recognize(pixels, source: automatic ? nil : source, forceOpen: false, modelURL: automatic ? nil : packages.ocr(source)?.installedURL, mergeParagraphs: true, readingOrder: order)
                 try Task.checkCancellation()
                 guard active, revision == id else { return }
                 guard !result.blocks.isEmpty else { throw CameraError.noText }
+                readingOrderFallback = result.appliedReadingOrder != order
                 let detected: SpeechLanguage
                 if automatic {
                     guard let language = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
@@ -118,7 +152,7 @@ import OfflineCore
     func clear() async {
         await close()
         pendingImport = false
-        image = nil; pixels = nil; editedTranslation = nil; translation.clearScene(); archivedRevision = nil; error = nil
+        image = nil; pixels = nil; palette = nil; editedTranslation = nil; translation.clearScene(); archivedRevision = nil; error = nil; readingOrderFallback = false
         await open(modelURL: modelURL)
     }
     private func archiveResultIfNeeded() {
@@ -156,24 +190,58 @@ import OfflineCore
         formatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
         return formatter.string(from: Date()) + ".png"
     }
-    private func renderedPNG() -> Data? {
-        guard let pixels, translation.complete else { return nil }
+    var overlayBlocks: [TranslatedImageBlock]? {
+        ImageTextLayout.applyingEdits(editedTranslation, to: translation.displayedBlocks)
+    }
+
+    /// The preview and PNG use the same immutable snapshot, including local edits.
+    func translatedImage() -> NSImage? {
+        guard let pixels else { return nil }
+        let blocks = overlayBlocks ?? translation.displayedBlocks
+        guard !blocks.isEmpty else { return image }
         let size = NSSize(width: pixels.width, height: pixels.height)
-        let result = NSImage(size: size, flipped: false) { rect in
+        let palette = palette
+        return NSImage(size: size, flipped: false) { rect in
             NSImage(cgImage: pixels, size: size).draw(in: rect)
-            for block in self.translation.translated {
+            for block in blocks where !block.translation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 let b = block.box
                 let box = NSRect(x: b.x*size.width, y: (1-b.y-b.height)*size.height, width: b.width*size.width, height: b.height*size.height)
-                NSColor.black.withAlphaComponent(0.85).setFill(); box.fill()
-                let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byWordWrapping
-                var fontSize = min(32, max(8, box.height*0.6))
-                func attributes() -> [NSAttributedString.Key: Any] { [.font: NSFont.systemFont(ofSize: fontSize), .foregroundColor: NSColor.white, .paragraphStyle: paragraph] }
-                while fontSize > 4 && (block.translation as NSString).boundingRect(with: NSSize(width: max(1,box.width-4), height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], attributes: attributes()).height > box.height-4 { fontSize -= 0.5 }
-                (block.translation as NSString).draw(with: box.insetBy(dx: 2, dy: 2), options: [.usesLineFragmentOrigin], attributes: attributes())
+                guard box.width > 4, box.height > 4 else { continue }
+                NSGraphicsContext.saveGraphicsState()
+                defer { NSGraphicsContext.restoreGraphicsState() }
+                NSBezierPath(rect: box).addClip()
+                let colors = palette?.colors(for: b) ?? (.black, .white)
+                colors.0.setFill()
+                box.fill()
+                let inset = min(9, max(1, min(box.width, box.height) * 0.06))
+                let area = box.insetBy(dx: inset, dy: inset)
+                let paragraph = NSMutableParagraphStyle()
+                paragraph.lineBreakMode = .byWordWrapping
+                let label = block.translation as NSString
+                let options: NSString.DrawingOptions = [.usesLineFragmentOrigin, .usesFontLeading]
+                let limit = NSSize(width: area.width, height: .greatestFiniteMagnitude)
+                func attributes(_ pt: CGFloat) -> [NSAttributedString.Key: Any] {
+                    [.font: NSFont.systemFont(ofSize: pt, weight: .medium), .foregroundColor: colors.1, .paragraphStyle: paragraph]
+                }
+                var lo: CGFloat = 3, hi = min(140, area.height * 0.76)
+                while hi - lo > 0.5 {
+                    let mid = (lo + hi) / 2
+                    let r = label.boundingRect(with: limit, options: options, attributes: attributes(mid))
+                    if ceil(r.height) <= area.height && ceil(r.width) <= area.width { lo = mid }
+                    else { hi = mid }
+                }
+                let style = attributes(lo)
+                let height = min(area.height, ceil(label.boundingRect(with: limit, options: options, attributes: style).height) + 1)
+                let frame = NSRect(x: area.minX, y: area.midY - height / 2, width: area.width, height: height)
+                label.draw(with: frame, options: options, attributes: style)
             }
             return true
         }
-        guard let cg = result.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+    }
+
+    private func renderedPNG() -> Data? {
+        guard translation.complete, let result = translatedImage(),
+              let cg = result.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
         return NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])
     }
 }
@@ -188,11 +256,87 @@ private enum ImagePreparationError: LocalizedError {
     }
 }
 
+/// One small RGB sample per import. Uniform margins keep the original background.
+/// For photos and mixed backgrounds an opaque neutral backing hides the source.
+private struct OverlayPalette: Sendable {
+    private static let side = 192
+    private let rgb: [UInt8]
+
+    init?(_ source: CGImage) {
+        let n = Self.side
+        guard let context = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue),
+              let data = context.data else { return nil }
+        context.interpolationQuality = .low
+        context.draw(source, in: CGRect(x: 0, y: 0, width: n, height: n))
+        rgb = Array(UnsafeBufferPointer(start: data.assumingMemoryBound(to: UInt8.self), count: n * n * 4))
+    }
+
+    func colors(for box: ImageTextBox) -> (NSColor, NSColor) {
+        func sample(_ x: Double, _ y: Double) -> SIMD3<Double> {
+            func index(_ value: Double) -> Int { min(Self.side - 1, max(0, Int(value * Double(Self.side)))) }
+            let i = (index(y) * Self.side + index(x)) * 4
+            return SIMD3(Double(rgb[i]), Double(rgb[i+1]), Double(rgb[i+2])) / 255
+        }
+        let left = box.x + 0.025 * box.width, right = box.x + 0.975 * box.width
+        let top = box.y + 0.035 * box.height, bottom = box.y + 0.965 * box.height
+        let corners = [sample(left,top), sample(right,top), sample(left,bottom), sample(right,bottom)]
+        let mean = corners.reduce(SIMD3<Double>.zero, +) / 4
+        for color in corners {
+            let delta = color - mean
+            if (delta * delta).sum() > 0.025 { return (NSColor(white: 0.065, alpha: 1), .white) }
+        }
+        let fill = NSColor(deviceRed: mean.x, green: mean.y, blue: mean.z, alpha: 1)
+        func linear(_ c: Double) -> Double { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        let luma = linear(mean.x) * 0.2126 + linear(mean.y) * 0.7152 + linear(mean.z) * 0.0722
+        return (fill, luma > 0.179 ? .black : .white)
+    }
+}
+
+private struct TranslatedImagePreview: View {
+    let image: NSImage
+    let text: String
+    @State private var enlarged = false
+
+    private var content: some View {
+        Image(nsImage: image).resizable().scaledToFit()
+            .accessibilityIdentifier("image.overlay")
+            .accessibilityLabel(L10n.text("На изображении"))
+            .accessibilityValue(text)
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            if enlarged {
+                ScrollView([.horizontal, .vertical]) {
+                    let fit = min(proxy.size.width / max(1, image.size.width), proxy.size.height / max(1, image.size.height))
+                    let scale = max(1, fit * 2)
+                    content.frame(width: image.size.width * scale, height: image.size.height * scale)
+                        .frame(minWidth: proxy.size.width, minHeight: proxy.size.height)
+                }
+            } else {
+                content.frame(width: proxy.size.width, height: proxy.size.height)
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            let title = enlarged ? L10n.text("Уместить изображение") : L10n.text("Увеличить изображение")
+            Button { enlarged.toggle() } label: {
+                Image(systemName: enlarged ? "arrow.down.right.and.arrow.up.left" : "plus.magnifyingglass")
+                    .frame(width: 32, height: 32).background(.regularMaterial, in: Circle())
+            }.buttonStyle(.plain).accessibilityLabel(title).help(title)
+                .accessibilityIdentifier("image.overlay.zoom").padding(12)
+        }
+    }
+}
+
 struct CameraView: View {
+    @ObservedObject private var router = ChatAccount.shared.router
     @ObservedObject var app: AppModel
     @ObservedObject var model: CameraModel
     @ObservedObject var translation: ImageTranslationSession
     @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
+    @AppStorage("macImageShowsOverlay") private var showOverlay = false
     @State private var splitRatio: CGFloat = 0.5
     @State private var dragStart: CGFloat?
     @FocusState private var editingTranslation: Bool
@@ -238,6 +382,29 @@ struct CameraView: View {
                         .disabled(!translation.complete)
                 }.font(.system(size: 18))
             }.disabled(model.opening)
+            HStack {
+                Picker(L10n.text("Порядок чтения"), selection: $model.readingOrder) {
+                    ForEach(ImageReadingOrder.allCases, id: \.self) { order in Text(order.title).tag(order) }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("image.readingOrder")
+                .disabled(model.opening || model.recognizing || translation.working)
+                Spacer()
+                Picker(L10n.text("Вид перевода"), selection: $showOverlay) {
+                    Text(L10n.text("Текст")).tag(false)
+                    Text(L10n.text("На изображении")).tag(true)
+                }
+                .pickerStyle(.segmented).labelsHidden().frame(maxWidth: 250)
+                .accessibilityIdentifier("image.viewMode")
+                .onChange(of: showOverlay) { _, visible in
+                    if visible { editingTranslation = false }
+                }
+            }
+            if model.hasResult && model.readingOrderFallback {
+                Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if router.enabled { Text(router.access.title + " · " + (router.notice ?? "ChatGPT")).font(.caption).foregroundStyle(.secondary) }
             if let error = model.error ?? translation.error {
                 if error == ImagePreparationError.missingModel.localizedDescription {
                     PackageHintButton(text: error, shortcut: .translation, packages: app.packages, open: openModels)
@@ -285,23 +452,33 @@ struct CameraView: View {
                             TranslationTimingView(timing: timing, identifier: "image.timing")
                                 .padding(.horizontal, 12).padding(.top, 12)
                         }
-                    TextEditor(text: Binding(get: { model.displayedText }, set: { model.editedTranslation = $0 }))
-                        .focused($editingTranslation)
-                        .font(AppPlatform.translationFont).lineSpacing(4)
-                        .scrollContentBackground(.hidden).padding(12)
-                        .accessibilityIdentifier("image.translation")
-                        .disabled(model.opening || model.recognizing || translation.working || !translation.complete)
-                        .overlay(alignment: .topLeading) {
-                            if !translation.complete && model.displayedText.isEmpty {
-                                Text(L10n.text("Здесь появится перевод")).font(AppPlatform.translationFont)
-                                    .foregroundStyle(.secondary).padding(16).allowsHitTesting(false)
+                        if showOverlay, let preview = model.translatedImage() {
+                            if model.overlayBlocks == nil {
+                                Text(L10n.text("Число абзацев изменилось. На изображении показан перевод до правки."))
+                                    .font(.caption).foregroundStyle(.secondary).padding(10)
                             }
+                            TranslatedImagePreview(image: preview, text: ImageTextLayout.plainText(model.overlayBlocks ?? translation.displayedBlocks))
+                                .id(model.image.map(ObjectIdentifier.init))
+                        } else {
+                            TextEditor(text: Binding(get: { model.displayedText }, set: { model.editedTranslation = $0 }))
+                                .focused($editingTranslation)
+                                .font(AppPlatform.translationFont).lineSpacing(4)
+                                .scrollContentBackground(.hidden).padding(12)
+                                .accessibilityIdentifier("image.translation")
+                                .disabled(model.opening || model.recognizing || translation.working || !translation.complete)
+                                .overlay(alignment: .topLeading) {
+                                    if !translation.complete && model.displayedText.isEmpty {
+                                        Text(L10n.text("Здесь появится перевод")).font(AppPlatform.translationFont)
+                                            .foregroundStyle(.secondary).padding(16).allowsHitTesting(false)
+                                    }
+                                }
                         }
                     }.frame(width: available * (1 - ratio), height: geometry.size.height)
                 }
             }
 
         }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity).background(.black).tint(KatTheme.accent).katDesktopControls()
+            .onChange(of: model.readingOrder) { _,_ in model.recognize() }
             .onChange(of: app.languages) { _, value in
                 guard !app.importingScreenImage else { return }
                 model.automaticSource = value.automaticActive(in: .camera)

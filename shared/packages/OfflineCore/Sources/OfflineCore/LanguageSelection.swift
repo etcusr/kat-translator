@@ -21,6 +21,8 @@ public struct TranslationLanguage: Identifiable, Sendable {
     public func connected(to model: TranslationModel) -> Bool {
         guard available else { return false }
         switch model {
+        case .voxNexus: return VoxNexus.languages.contains(id)
+        case .opusTiny: return id == "ru" || id == "en"
         case .opusBig: return ["en", "ru", "uk", "be"].contains(id)
         case .index9B, .index2B: return indexName != nil
         case .opusDirections: return OpusDirectionRoutes.languages.contains(id)

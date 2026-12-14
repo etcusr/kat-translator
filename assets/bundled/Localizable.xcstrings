@@ -1,6 +1,2428 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powered by VoxNexus · Gemma use restrictions apply (§ 3.2)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powered by VoxNexus · Se aplican las restricciones de uso de Gemma (§ 3.2)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powered by VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)"
+          }
+        }
+      }
+    },
+    "Забыть разрешение и перейти в офлайн": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget permission and switch to Offline"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забыть разрешение и перейти в офлайн"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olvidar el permiso y cambiar al modo sin conexión"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzni unut ve çevrimdışı moda geç"
+          }
+        }
+      }
+    },
+    "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous startup was interrupted. Kat will use less memory next time you prepare the models."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se interrumpió el inicio anterior. Kat usará menos memoria al volver a preparar los modelos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki başlatma yarıda kesildi. Kat modelleri yeniden hazırlarken daha az bellek kullanacak."
+          }
+        }
+      }
+    },
+    "Модели выгружены из памяти. При повторной подготовке Kat снизит расход памяти.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Models were unloaded. Kat will use less memory when you prepare them again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модели выгружены из памяти. При повторной подготовке Kat снизит расход памяти."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los modelos se han retirado de la memoria. Kat usará menos memoria al volver a prepararlos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modeller bellekten kaldırıldı. Kat modelleri yeniden hazırlarken daha az bellek kullanacak."
+          }
+        }
+      }
+    },
+    "Устройство нагрелось. Перевод начнётся после записи.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your device is warm. Translation will start after recording."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устройство нагрелось. Перевод начнётся после записи."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dispositivo está caliente. La traducción comenzará al terminar la grabación."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıt ısındı. Çeviri kayıt bittikten sonra başlayacak."
+          }
+        }
+      }
+    },
+    "Перевод появится после остановки записи.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation will appear when you stop recording."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод появится после остановки записи."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La traducción aparecerá cuando detengas la grabación."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı durdurduğunuzda çeviri görünecek."
+          }
+        }
+      }
+    },
+    "До готовности текста: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to text: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До готовности текста: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo hasta el texto: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin hazır olana kadar geçen süre: %@"
+          }
+        }
+      }
+    },
+    "На изображении": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On image"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На изображении"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la imagen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görsel üzerinde"
+          }
+        }
+      }
+    },
+    "Вид перевода": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation view"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вид перевода"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista de traducción"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri görünümü"
+          }
+        }
+      }
+    },
+    "Число абзацев изменилось. На изображении показан перевод до правки.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragraph count changed. The image shows the original translation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Число абзацев изменилось. На изображении показан перевод до правки."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El número de párrafos ha cambiado. La imagen muestra la traducción sin editar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragraf sayısı değişti. Görselde düzenlenmemiş çeviri gösteriliyor."
+          }
+        }
+      }
+    },
+    "Увеличить изображение": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom in"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увеличить изображение"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliar la imagen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görseli büyüt"
+          }
+        }
+      }
+    },
+    "Уместить изображение": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit image"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уместить изображение"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar la imagen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görseli sığdır"
+          }
+        }
+      }
+    },
+    "В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto translates speech on this device and tries ChatGPT first for text and photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Automático, la voz se traduce en el dispositivo. Para el texto y las fotos se intenta usar ChatGPT primero."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik modda konuşmalar cihazda çevrilir. Metin ve fotoğraflar için önce ChatGPT denenir."
+          }
+        }
+      }
+    },
+    "Выбрать языки": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать языки"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose languages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir idiomas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilleri seç"
+          }
+        }
+      }
+    },
+    "Для текста и снимков достаточно войти в ChatGPT. Для разговора скачайте распознавание речи на iPhone.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для текста и снимков достаточно войти в ChatGPT. Для разговора скачайте распознавание речи на iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to ChatGPT to translate text and photos. For conversations, download speech recognition to your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en ChatGPT para traducir texto y fotos. Para conversar, descarga el reconocimiento de voz en tu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin ve fotoğrafları çevirmek için ChatGPT’ye giriş yapın. Konuşmak için konuşma tanımayı iPhone’unuza indirin."
+          }
+        }
+      }
+    },
+    "Озвучивать перевод": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Озвучивать перевод"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read translations aloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer las traducciones en voz alta"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevirileri seslendir"
+          }
+        }
+      }
+    },
+    "Подготовить микрофон": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовить микрофон"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare microphone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparar micrófono"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonu hazırla"
+          }
+        }
+      }
+    },
+    "Разрешить и войти": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить и войти"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow and sign in"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir e iniciar sesión"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin ver ve giriş yap"
+          }
+        }
+      }
+    },
+    "Речь распознаётся на устройстве. В ChatGPT отправляется только текст.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Речь распознаётся на устройстве. В ChatGPT отправляется только текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech is recognized on your device. Only text is sent to ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voz se reconoce en tu dispositivo. Solo se envía el texto a ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma cihazınızda tanınır. ChatGPT’ye yalnızca metin gönderilir."
+          }
+        }
+      }
+    },
+    "Скачать для разговора": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать для разговора"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download for conversations"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar para conversar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşmak için indir"
+          }
+        }
+      }
+    },
+    "Скачать переводчик": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать переводчик"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download translator"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar traductor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevirmeni indir"
+          }
+        }
+      }
+    },
+    "Скачать распознавание речи": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать распознавание речи"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download speech recognition"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar reconocimiento de voz"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma tanımayı indir"
+          }
+        }
+      }
+    },
+    "Скачать распознавание текста": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать распознавание текста"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download text recognition"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar reconocimiento de texto"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin tanımayı indir"
+          }
+        }
+      }
+    },
+    "Загрузка продолжится в фоне. Не закрывайте приложение смахиванием.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка продолжится в фоне. Не закрывайте приложение смахиванием."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads continue in the background. Keep the app in the app switcher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las descargas continúan en segundo plano. No cierres la app deslizando el dedo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme arka planda devam eder. Uygulamayı kaydırarak kapatmayın."
+          }
+        }
+      }
+    },
+    "В режиме «Онлайн» Kat отправляет в OpenAI текст, включая готовую расшифровку речи с микрофона, или выбранное изображение целиком. Звук остаётся на устройстве. Используются лимиты вашего плана ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режиме «Онлайн» Kat отправляет в OpenAI текст, включая готовую расшифровку речи с микрофона, или выбранное изображение целиком. Звук остаётся на устройстве. Используются лимиты вашего плана ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Online mode, Kat sends text, including the final microphone transcript, or the entire selected image to OpenAI. Audio stays on your device. Your ChatGPT plan limits apply."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el modo En línea, Kat envía a OpenAI el texto, incluida la transcripción final del micrófono, o la imagen seleccionada completa. El audio se queda en el dispositivo. Se aplican los límites de su plan de ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimiçi modda Kat, mikrofon kaydının son dökümü dahil metni veya seçilen görselin tamamını OpenAI’a gönderir. Ses cihazınızda kalır. ChatGPT planınızın sınırları geçerlidir."
+          }
+        }
+      }
+    },
+    "В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Online mode, Kat recognizes speech on your device and sends only the final transcript to ChatGPT. In Auto and Offline modes, voice translation runs on your device. Speech synthesis and audio file processing always run locally."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el modo En línea, Kat reconoce la voz en el dispositivo y envía a ChatGPT solo la transcripción final. En los modos Automático y Sin conexión, la voz se traduce en el dispositivo. La síntesis de voz y el procesamiento de archivos de audio siempre son locales."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimiçi modda Kat, konuşmayı cihazda tanır ve yalnızca son metni ChatGPT’ye gönderir. Otomatik ve Çevrimdışı modlarda sesli çeviri cihazda yapılır. Seslendirme ve ses dosyalarının işlenmesi her zaman cihazda gerçekleşir."
+          }
+        }
+      }
+    },
+    "Распознавание на устройстве": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распознавание на устройстве"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device recognition"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconocimiento en el dispositivo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazda tanıma"
+          }
+        }
+      }
+    },
+    "Разрешить отправку текста речи в ChatGPT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить отправку текста речи в ChatGPT"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow sending transcripts to ChatGPT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir el envío de transcripciones a ChatGPT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma metnini ChatGPT’ye göndermeye izin ver"
+          }
+        }
+      }
+    },
+    "Для голоса нужен пакет распознавания. Его можно скачать на вкладке «Голос». В режиме «Онлайн» модель перевода для микрофона не нужна.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для голоса нужен пакет распознавания. Его можно скачать на вкладке «Голос». В режиме «Онлайн» модель перевода для микрофона не нужна."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice input needs a recognition pack. Download it from the Voice tab. The microphone needs no translation model in Online mode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La entrada de voz necesita un paquete de reconocimiento. Puede descargarlo en la pestaña Voz. El micrófono no necesita un modelo de traducción en el modo En línea."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli giriş için tanıma paketi gerekir. Paketi Ses sekmesinden indirebilirsiniz. Çevrimiçi modda mikrofon için çeviri modeli gerekmez."
+          }
+        }
+      }
+    },
+    "В ChatGPT отправляется только текст речи.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В ChatGPT отправляется только текст речи."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the transcript is sent to ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se envía la transcripción a ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT’ye yalnızca konuşma metni gönderilir."
+          }
+        }
+      }
+    },
+    "Микрофон занят. Завершите звонок или голосовой сеанс и повторите запись.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микрофон занят. Завершите звонок или голосовой сеанс и повторите запись."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone is busy. End the call or voice session and try recording again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono está ocupado. Termina la llamada o la sesión de voz y vuelve a grabar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon meşgul. Aramayı veya sesli oturumu sonlandırıp tekrar kayıt yapın."
+          }
+        }
+      }
+    },
+    "Не удалось подготовить каталог кэша загрузок: %@": {
+      "comment": "UI. shared/apple/Models/ModelDownloader.swift",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not prepare the download cache folder: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось подготовить каталог кэша загрузок: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido preparar la carpeta de caché de descargas: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme önbelleği klasörü hazırlanamadı: %@"
+          }
+        }
+      }
+    },
+    "Не удалось включить микрофон. Проверьте подключение гарнитуры и повторите запись.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось включить микрофон. Проверьте подключение гарнитуры и повторите запись."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not activate the microphone. Check your headset connection and try recording again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo activar el micrófono. Comprueba los auriculares y vuelve a grabar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon açılamadı. Kulaklık bağlantısını kontrol edip tekrar kayıt yapın."
+          }
+        }
+      }
+    },
+    "ChatGPT подключён": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT подключён"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT is connected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT conectado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT bağlandı"
+          }
+        }
+      }
+    },
+    "Вход открывается через HTTPS. Для возврата в Kat используется локальный адрес 127.0.0.1. Если браузер предупреждает о небезопасном соединении, закройте окно и не вводите пароль.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход открывается через HTTPS. Для возврата в Kat используется локальный адрес 127.0.0.1. Если браузер предупреждает о небезопасном соединении, закройте окно и не вводите пароль."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in uses HTTPS. The return to Kat uses the local address 127.0.0.1. If your browser warns of an insecure connection, close the window and do not enter your password."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El inicio de sesión usa HTTPS. Para volver a Kat se usa la dirección local 127.0.0.1. Si el navegador avisa de una conexión insegura, cierra la ventana y no introduzcas tu contraseña."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş HTTPS üzerinden yapılır. Kat’a dönmek için yerel 127.0.0.1 adresi kullanılır. Tarayıcı güvensiz bağlantı uyarısı verirse pencereyi kapatın ve şifrenizi girmeyin."
+          }
+        }
+      }
+    },
+    "Перевод и ChatGPT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод и ChatGPT"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation and ChatGPT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción y ChatGPT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri ve ChatGPT"
+          }
+        }
+      }
+    },
+    "Режим перевода": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим перевода"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de traducción"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri modu"
+          }
+        }
+      }
+    },
+    "Офлайн": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Офлайн"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışı"
+          }
+        }
+      }
+    },
+    "Онлайн": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Онлайн"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En línea"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimiçi"
+          }
+        }
+      }
+    },
+    "Войти через ChatGPT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти через ChatGPT"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with ChatGPT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con ChatGPT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT ile oturum aç"
+          }
+        }
+      }
+    },
+    "Выйти из ChatGPT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выйти из ChatGPT"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of ChatGPT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar sesión en ChatGPT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT oturumunu kapat"
+          }
+        }
+      }
+    },
+    "Повторить подключение": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить подключение"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry connection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar conexión"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden bağlan"
+          }
+        }
+      }
+    },
+    "Разрешить отправку в OpenAI?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить отправку в OpenAI?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow sending content to OpenAI?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Permitir el envío a OpenAI?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI’a içerik gönderilsin mi?"
+          }
+        }
+      }
+    },
+    "Разрешить": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin ver"
+          }
+        }
+      }
+    },
+    "Продолжить без скачивания моделей": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить без скачивания моделей"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue without downloading models"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar sin descargar modelos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelleri indirmeden devam et"
+          }
+        }
+      }
+    },
+    "Войдите через ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите через ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT ile oturum açın."
+          }
+        }
+      }
+    },
+    "Вход через ChatGPT не завершён.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход через ChatGPT не завершён."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT sign-in was not completed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se completó el inicio de sesión con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT oturumu açılamadı."
+          }
+        }
+      }
+    },
+    "ChatGPT недоступен для этого аккаунта или региона.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT недоступен для этого аккаунта или региона."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT is unavailable for this account or region."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT no está disponible para esta cuenta o región."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT bu hesap veya bölge için kullanılamıyor."
+          }
+        }
+      }
+    },
+    "Достигнут лимит ChatGPT. Проверьте лимиты приложения в ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достигнут лимит ChatGPT. Проверьте лимиты приложения в ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT limit reached. Check the app limits in ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se alcanzó el límite de ChatGPT. Revisa los límites de la aplicación en ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT sınırına ulaşıldı. ChatGPT’de uygulama sınırlarını kontrol edin."
+          }
+        }
+      }
+    },
+    "Нет связи с ChatGPT. Проверьте подключение.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет связи с ChatGPT. Проверьте подключение."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot reach ChatGPT. Check your connection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede acceder a ChatGPT. Revisa la conexión."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT’ye erişilemiyor. Bağlantınızı kontrol edin."
+          }
+        }
+      }
+    },
+    "Не удалось проверить ответ ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось проверить ответ ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not validate the ChatGPT response."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar la respuesta de ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT yanıtı doğrulanamadı."
+          }
+        }
+      }
+    },
+    "Подходящая модель ChatGPT недоступна.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подходящая модель ChatGPT недоступна."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No suitable ChatGPT model is available."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ningún modelo de ChatGPT compatible."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygun bir ChatGPT modeli bulunamadı."
+          }
+        }
+      }
+    },
+    "Слишком большой объём данных для онлайн-перевода.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слишком большой объём данных для онлайн-перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The content is too large for online translation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenido es demasiado grande para traducirlo en línea."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik çevrimiçi çeviri için çok büyük."
+          }
+        }
+      }
+    },
+    "ChatGPT отклонил запрос.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT отклонил запрос."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT declined the request."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT rechazó la solicitud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT isteği reddetti."
+          }
+        }
+      }
+    },
+    "Для работы без сети скачайте модель перевода.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для работы без сети скачайте модель перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download a translation model to work offline."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarga un modelo de traducción para trabajar sin conexión."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışı çalışmak için bir çeviri modeli indirin."
+          }
+        }
+      }
+    },
+    "Сделайте или выберите снимок для отправки в ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сделайте или выберите снимок для отправки в ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take or select a picture to send to ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una foto o elige una imagen para enviarla a ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT’ye göndermek için fotoğraf çekin veya seçin."
+          }
+        }
+      }
+    },
+    "Вы вышли на этом устройстве. Проверьте отключение Kat в настройках ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы вышли на этом устройстве. Проверьте отключение Kat в настройках ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed out on this device. Check that Kat is disconnected in ChatGPT settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión cerrada en este dispositivo. Comprueba en los ajustes de ChatGPT que Kat se haya desconectado."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda oturum kapatıldı. ChatGPT ayarlarından Kat bağlantısının kesildiğini doğrulayın."
+          }
+        }
+      }
+    },
+    "Не удалось выйти из ChatGPT. Повторите попытку.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось выйти из ChatGPT. Повторите попытку."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not sign out of ChatGPT. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cerrar la sesión de ChatGPT. Inténtalo de nuevo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT oturumu kapatılamadı. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline uses your device. Auto tries ChatGPT first and switches to a downloaded model if the connection fails or you reach a limit. Online uses ChatGPT only."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión usa el dispositivo. Automático prueba primero ChatGPT y pasa a un modelo descargado si falla la conexión o llegas al límite. En línea solo usa ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışı mod cihazı kullanır. Otomatik mod önce ChatGPT’yi dener, bağlantı kesilirse veya sınıra ulaşırsanız indirilen modele geçer. Çevrimiçi mod yalnızca ChatGPT’yi kullanır."
+          }
+        }
+      }
+    },
+    "Голос и аудиофайлы во всех режимах обрабатываются на устройстве.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голос и аудиофайлы во всех режимах обрабатываются на устройстве."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice and audio files are processed on your device in every mode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voz y los archivos de audio se procesan en el dispositivo en todos los modos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm modlarda konuşma ve ses dosyaları cihazınızda işlenir."
+          }
+        }
+      }
+    },
+    "В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Auto and Online modes, Kat sends your text or the entire selected image, including screenshots, to OpenAI. Your ChatGPT plan limits apply."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los modos Automático y En línea, Kat envía a OpenAI el texto o la imagen seleccionada completa, incluidas las capturas de pantalla. Se aplican los límites de tu plan de ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik ve Çevrimiçi modlarda Kat, metni veya ekran görüntüleri dahil seçilen görselin tamamını OpenAI’a gönderir. ChatGPT planınızın sınırları geçerlidir."
+          }
+        }
+      }
+    },
+    "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline translations, voice and audio files are processed on your device. The Kat developer does not receive your translations."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las traducciones sin conexión, la voz y los archivos de audio se procesan en tu dispositivo. El desarrollador de Kat no recibe tus traducciones."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışı çeviriler, konuşma ve ses dosyaları cihazda işlenir. Kat geliştiricisi çevirilerinizi almaz."
+          }
+        }
+      }
+    },
+    "Модель распознавания": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель распознавания"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition model"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo de reconocimiento de voz"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma tanıma modeli"
+          }
+        }
+      }
+    },
+    "Экономный режим · tinyasr": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экономный режим · tinyasr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Economy mode · tinyasr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ahorro · tinyasr"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarruf modu · tinyasr"
+          }
+        }
+      }
+    },
+    "tinyasr распознаёт речь после паузы. Для автоопределения языка нужен Whisper.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tinyasr распознаёт речь после паузы. Для автоопределения языка нужен Whisper."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tinyasr transcribes after a pause. Automatic language detection requires Whisper."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tinyasr transcribe después de una pausa. La detección automática del idioma requiere Whisper."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tinyasr duraklamadan sonra konuşmayı yazıya döker. Otomatik dil algılama için Whisper gerekir."
+          }
+        }
+      }
+    },
+    "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With OPUS Tiny or VoxNexus, Auto uses tinyasr for supported languages and Whisper or Meta for other languages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con OPUS Tiny o VoxNexus, el modo automático elige tinyasr para los idiomas compatibles y Whisper o Meta para los demás."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik mod, OPUS Tiny veya VoxNexus ile desteklenen dillerde tinyasr, diğer dillerde Whisper veya Meta kullanır."
+          }
+        }
+      }
+    },
+    "Условия VoxNexus и Gemma": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Условия VoxNexus и Gemma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus and Gemma terms"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condiciones de VoxNexus y Gemma"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ve Gemma koşulları"
+          }
+        }
+      }
+    },
+    "Принимаю условия VoxNexus и Gemma": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Принимаю условия VoxNexus и Gemma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I accept the VoxNexus and Gemma terms"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acepto las condiciones de VoxNexus y Gemma"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ve Gemma koşullarını kabul ediyorum"
+          }
+        }
+      }
+    },
+    "32 языка": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "32 языка"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "32 languages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "32 idiomas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "32 dil"
+          }
+        }
+      }
+    },
+    "Быстрый перевод на устройствах с ограниченной памятью.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый перевод на устройствах с ограниченной памятью."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast translation on devices with limited memory."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción rápida en dispositivos con memoria limitada."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırlı belleğe sahip cihazlarda hızlı çeviri."
+          }
+        }
+      }
+    },
+    "VoxNexus переводит между 32 языками. Проверяйте числа, имена и даты.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus переводит между 32 языками. Проверяйте числа, имена и даты."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus translates between 32 languages. Check numbers, names and dates."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus traduce entre 32 idiomas. Comprueba los números, nombres y fechas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus 32 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin."
+          }
+        }
+      }
+    },
+    "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny uses the least memory and only supports Russian and English."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny es el que menos memoria usa y solo admite ruso e inglés."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny en az belleği kullanır ve yalnızca Rusça ile İngilizceyi destekler."
+          }
+        }
+      }
+    },
+    "Автовыбор учитывает пару языков, память и установленные модели.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автовыбор учитывает пару языков, память и установленные модели."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto considers the language pair, memory and installed models."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La selección automática tiene en cuenta el par de idiomas, la memoria y los modelos instalados."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik seçim dil çiftini, belleği ve yüklü modelleri dikkate alır."
+          }
+        }
+      }
+    },
+    "VoxNexus для 32 языков, OPUS Tiny для русского и английского, Index 2B и 9B для более широкого выбора.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus для 32 языков, OPUS Tiny для русского и английского, Index 2B и 9B для более широкого выбора."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus for 32 languages, OPUS Tiny for Russian and English, Index 2B and 9B for wider coverage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus para 32 idiomas, OPUS Tiny para ruso e inglés, Index 2B y 9B para una mayor cobertura."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "32 dil için VoxNexus, Rusça ve İngilizce için OPUS Tiny, daha fazla dil için Index 2B ve 9B."
+          }
+        }
+      }
+    },
+    "Встроенные пакеты загружаются, пока приложение открыто.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенные пакеты загружаются, пока приложение открыто."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the app open while it installs language packs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén la aplicación abierta mientras se instalan los paquetes de idiomas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil paketleri yüklenirken uygulamayı açık tutun."
+          }
+        }
+      }
+    },
+    "Экономный режим": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экономный режим"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Economy mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ahorro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarruf modu"
+          }
+        }
+      }
+    },
+    "Для коротких фраз. Возможны ошибки в смысле, числах и времени.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для коротких фраз. Возможны ошибки в смысле, числах и времени."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For short phrases. Meaning, numbers and times may be mistranslated."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para frases cortas. Puede haber errores de sentido, cifras y horas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa ifadeler için. Anlam, sayı ve saat çevirilerinde hata olabilir."
+          }
+        }
+      }
+    },
+    "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import the package and select OPUS Tiny. Russian and English only. Auto never selects Tiny."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa el paquete y elige OPUS Tiny. Solo ruso e inglés. El modo automático nunca selecciona Tiny."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketi içe aktarın ve OPUS Tiny’yi seçin. Yalnızca Rusça ve İngilizce. Otomatik mod Tiny’yi seçmez."
+          }
+        }
+      }
+    },
+    "Не удалось установить OPUS Tiny. Проверьте файл и свободное место.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось установить OPUS Tiny. Проверьте файл и свободное место."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not install OPUS Tiny. Check the file and available storage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo instalar OPUS Tiny. Comprueba el archivo y el espacio disponible."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny yüklenemedi. Dosyayı ve boş alanı kontrol edin."
+          }
+        }
+      }
+    },
+    "Пакет проверен": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет проверен"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Package verified"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete verificado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket doğrulandı"
+          }
+        }
+      }
+    },
+    "Проверяю пакет OPUS Tiny…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяю пакет OPUS Tiny…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying the OPUS Tiny package…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando el paquete de OPUS Tiny…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny paketi doğrulanıyor…"
+          }
+        }
+      }
+    },
+    "Импортировать OPUS Tiny": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировать OPUS Tiny"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import OPUS Tiny"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar OPUS Tiny"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny’yi içe aktar"
+          }
+        }
+      }
+    },
+    "Удалить OPUS Tiny?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить OPUS Tiny?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove OPUS Tiny?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar OPUS Tiny?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny silinsin mi?"
+          }
+        }
+      }
+    },
+    "Для OPUS Tiny выберите русский и английский.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для OPUS Tiny выберите русский и английский."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Russian and English for OPUS Tiny."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige ruso e inglés para OPUS Tiny."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPUS Tiny için Rusça ve İngilizceyi seçin."
+          }
+        }
+      }
+    },
+    "Установите OPUS Tiny из файла в разделе «Модели».": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установите OPUS Tiny из файла в разделе «Модели»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import the OPUS Tiny file in Models."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa el archivo de OPUS Tiny en Modelos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modeller bölümünde OPUS Tiny dosyasını içe aktarın."
+          }
+        }
+      }
+    },
+    "Пакет можно снова импортировать из файла.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет можно снова импортировать из файла."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can import the package again from the file."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes volver a importar el paquete desde el archivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketi dosyadan tekrar içe aktarabilirsiniz."
+          }
+        }
+      }
+    },
     "Полная политика конфиденциальности": {
       "localizations": {
         "ru": {
@@ -3683,31 +6105,31 @@
         }
       }
     },
-    "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться».": {
+    "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A diagnostic report is created at your request and contains performance metrics and model versions, without text or audio. Reports, translations and generated speech are shared only when you choose a Share action."
+            "value": "Kat creates a diagnostic report at your request. It includes technical details and model versions without translation text or audio. You choose who receives the report."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться»."
+            "value": "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El informe de diagnóstico se crea a petición suya e incluye métricas de rendimiento y versiones de modelos, sin texto ni audio. Los informes, traducciones y voces generadas solo se comparten al elegir una acción Compartir."
+            "value": "Kat genera un informe de diagnóstico cuando lo solicitas. Incluye datos técnicos y versiones de los modelos, sin el texto de las traducciones ni el audio. Tú eliges con quién compartirlo."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanılama raporu isteğiniz üzerine oluşturulur; metin veya ses içermeden performans ölçümlerini ve model sürümlerini içerir. Raporlar, çeviriler ve oluşturulan sesler yalnızca Paylaş işlemini seçtiğinizde paylaşılır."
+            "value": "Kat, isteğiniz üzerine bir tanılama raporu oluşturur. Rapor teknik bilgileri ve model sürümlerini içerir. Çeviri metinleri ve ses kayıtları rapora eklenmez. Raporu kiminle paylaşacağınızı siz seçersiniz."
           }
         }
       }
@@ -5597,31 +8019,31 @@
         }
       }
     },
-    "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета.": {
+    "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Internet access is used to download models and voices. Download servers receive standard connection data, such as your IP address and the requested file name. Your translation content is not sent to them. Translation works offline once the required packages are downloaded."
+            "value": "Internet access is needed to download models and voices, sign in to ChatGPT and translate online. Download servers receive your IP address and the requested file name. They do not receive translation text or images."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета."
+            "value": "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Internet se usa para descargar modelos y voces. Los servidores de descarga reciben datos de conexión habituales, como la dirección IP y el nombre del archivo solicitado. No reciben el contenido de sus traducciones. La traducción funciona sin conexión tras descargar los paquetes necesarios."
+            "value": "Necesitas internet para descargar modelos y voces, iniciar sesión en ChatGPT y traducir en línea. Los servidores de descarga reciben tu dirección IP y el nombre del archivo solicitado. No reciben los textos ni las imágenes que traduces."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İnternet, modelleri ve sesleri indirmek için kullanılır. İndirme sunucuları IP adresiniz ve istenen dosyanın adı gibi standart bağlantı verilerini alır. Çeviri içeriğiniz bu sunuculara gönderilmez. Gerekli paketler indirildikten sonra çeviri çevrimdışı çalışır."
+            "value": "Model ve ses indirmek, ChatGPT’ye giriş yapmak ve çevrimiçi çeviri için internet gerekir. İndirme sunucuları IP adresinizi ve dosya adını alır. Çevirdiğiniz metin ve görüntüler bu sunuculara gönderilmez."
           }
         }
       }
@@ -6752,60 +9174,60 @@
         }
       }
     },
-    "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна.": {
+    "После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Models translate on your Mac. Once downloaded, no internet connection is required."
+            "value": "Once the models are installed, Offline mode translates on your Mac without an internet connection."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна."
+            "value": "После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los modelos traducen en su Mac. Una vez descargados, no necesitan conexión a internet."
+            "value": "Una vez instalados los modelos, el modo Sin conexión traduce en tu Mac sin internet."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modeller Mac'inizde çeviri yapar. İndirildikten sonra internet bağlantısı gerekmez."
+            "value": "Modelleri indirdikten sonra Çevrimdışı modda Mac’inizde internetsiz çeviri yapabilirsiniz."
           }
         }
       }
     },
-    "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна.": {
+    "После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета.": {
       "comment": "UI. App/Models/ModelsView.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Models translate on your iPhone. After downloading them, you can translate without an internet connection."
+            "value": "Once the models are installed, Offline mode translates on your device without an internet connection."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна."
+            "value": "После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los modelos traducen en su iPhone. Tras descargarlos, puede traducir sin conexión a internet."
+            "value": "Una vez instalados los modelos, el modo Sin conexión traduce en tu dispositivo sin internet."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modeller iPhone'unuzda çeviri yapar. İndirdikten sonra internet bağlantısı olmadan çevirebilirsiniz."
+            "value": "Modelleri indirdikten sonra Çevrimdışı modda cihazınızda internetsiz çeviri yapabilirsiniz."
           }
         }
       }
@@ -8497,36 +10919,6 @@
         }
       }
     },
-    "Не удалось подготовить каталог кэша загрузок: %@": {
-      "comment": "UI. shared/apple/Models/ModelDownloader.swift",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not prepare the download cache folder: %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось подготовить каталог кэша загрузок: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido preparar la carpeta de caché de descargas: %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İndirme önbelleği klasörü hazırlanamadı: %@"
-          }
-        }
-      }
-    },
     "Не удалось сохранить состояние загрузки: %@": {
       "comment": "UI. App/Models/ModelDownloader.swift",
       "extractionState": "manual",
@@ -9091,31 +11483,31 @@
         }
       }
     },
-    "Обработка на устройстве": {
+    "Где обрабатываются данные": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On-device processing"
+            "value": "Where your data is processed"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обработка на устройстве"
+            "value": "Где обрабатываются данные"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Procesamiento en el dispositivo"
+            "value": "Dónde se procesan tus datos"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cihazda işleme"
+            "value": "Verileriniz nerede işlenir?"
           }
         }
       }
@@ -20746,6 +23138,258 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sessiz"
+          }
+        }
+      }
+    },
+    "Порядок чтения": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок чтения"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading order"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orden de lectura"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuma sırası"
+          }
+        }
+      }
+    },
+    "Обычный порядок": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный порядок"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard order"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orden habitual"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal sıra"
+          }
+        }
+      }
+    },
+    "Таблица по строкам": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таблица по строкам"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table by rows"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabla por filas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır sırasına göre tablo"
+          }
+        }
+      }
+    },
+    "Две колонки": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Две колонки"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two columns"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos columnas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki sütun"
+          }
+        }
+      }
+    },
+    "Структура не подтверждена. Используется обычный порядок чтения.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Структура не подтверждена. Используется обычный порядок чтения."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout not confirmed. Using standard reading order."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estructura no confirmada. Se utiliza el orden de lectura habitual."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzen doğrulanamadı. Normal okuma sırası kullanılıyor."
+          }
+        }
+      }
+    },
+    "Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket: unsupported phrases use an installed English Piper voice. LJ Speech or Lessac is required."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket: las frases no compatibles se leen con una voz inglesa Piper instalada. Se requiere LJ Speech o Lessac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket: desteklenmeyen ifadeler yüklü bir İngilizce Piper sesiyle okunur. LJ Speech veya Lessac gereklidir."
+          }
+        }
+      }
+    },
+    "Psy2 — экспериментальное распознавание. Выберите русский или английский вручную.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psy2 — экспериментальное распознавание. Выберите русский или английский вручную."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psy2 is experimental recognition. Select Russian or English manually."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psy2 es un reconocimiento experimental. Selecciona ruso o inglés manualmente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psy2 deneysel tanımadır. Rusça veya İngilizceyi elle seçin."
+          }
+        }
+      }
+    },
+    "Импортируйте локальный проверенный пакет Psy2. Автоматической загрузки нет.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте локальный проверенный пакет Psy2. Автоматической загрузки нет."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a verified local Psy2 package. There is no automatic download."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa un paquete local de Psy2 verificado. No hay descarga automática."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmış yerel bir Psy2 paketi içe aktarın. Otomatik indirme yoktur."
+          }
+        }
+      }
+    },
+    "Импортировать пакет": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировать пакет"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import package"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar paquete"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketi içe aktar"
           }
         }
       }

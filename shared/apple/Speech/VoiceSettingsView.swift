@@ -202,6 +202,10 @@ private struct VoiceChoiceRow: View {
             } else if let definition = AdditionalVoiceCatalog.catalog.package(containing: item.model.id) {
                 Link(L10n.text("Источник и условия голоса"), destination: definition.sourceURL).font(.caption)
                 Text(definition.license).font(.caption).foregroundStyle(.secondary)
+                if item.model.id == PocketVoiceCatalog.id {
+                    Link("Kyutai / Alba MacKenna · CC BY 4.0", destination: URL(string: "https://huggingface.co/kyutai/tts-voices")!).font(.caption)
+                    Text(L10n.text("Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac.")).font(.caption).foregroundStyle(.secondary)
+                }
                 if item.model.id == "omnivoice-q8-base" {
                     Text(L10n.text("Общий пакет OmniVoice: \(definition.languageAliases?.count ?? 1) языков в приложении. Скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Первый запуск может занять несколько десятков секунд.")).font(.caption).foregroundStyle(.secondary)
                 }
@@ -216,7 +220,7 @@ private struct VoiceChoiceRow: View {
                 Link("Supertonic 3 · OpenRAIL-M", destination: URL(string: "https://huggingface.co/Supertone/supertonic-3")!).font(.caption)
             }
             if packages.voiceDirectories[item.model.id] != nil {
-                Button(L10n.text("Использовать этот голос")) { Task { await apply() } }.disabled(applying || packages.selectedVoice(language) === item).buttonStyle(.borderless)
+                Button(L10n.text("Использовать этот голос")) { Task { await apply() } }.disabled(applying || packages.selectedVoice(language) === item || !packages.canSelectVoice(item)).buttonStyle(.borderless)
             } else if packages.components(item).count > 1 && groupedDownloadActive {
                 CatDownloadProgressView(value: Double(packages.components(item).reduce(0) { $0 + ($1.installedURL != nil ? $1.model.byteCount : $1.state.receivedBytes) }), total: Double(packages.components(item).reduce(0) { $0 + $1.model.byteCount }), isActive: packages.components(item).contains { $0.state.phase == .downloading })
                 Button(L10n.text("Пауза")) { Task { await packages.pauseVoiceDownloads() } }.buttonStyle(.borderless)

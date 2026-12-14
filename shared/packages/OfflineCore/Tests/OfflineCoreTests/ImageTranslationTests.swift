@@ -170,6 +170,29 @@ private actor CameraMT: TranslationBackend {
         XCTAssertFalse(active.displayedBlocks.isEmpty)
     }
 
+    func testStructuredReadingOrderReachesTranslatorAndCopyTextWithoutChangingBoxes() async throws {
+        let backend = CameraMT(); await backend.finish()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/synthetic"))
+        let lines = [0.03, 0.55].flatMap { x in
+            (0..<3).map { i in
+                ImageTextBlock(text: "\(x)-\(i)", box: ImageTextBox(x: x, y: 0.1 + Double(i) * 0.1, width: 0.3, height: 0.04))
+            }
+        }
+        let rowMajor = lines.sorted { $0.box.y == $1.box.y ? $0.box.x < $1.box.x : $0.box.y < $1.box.y }
+        let ordered = try XCTUnwrap(ImageTextLayout.structuredBlocks(rowMajor, order: .columns))
+        XCTAssertEqual(ordered, lines)
+        session.submit(ordered, source: .english, target: .russian)
+        await session.waitForIdle()
+        XCTAssertTrue(session.complete)
+        let calls = await backend.inputs
+        XCTAssertEqual(calls, lines.map { "en:" + $0.text })
+        XCTAssertEqual(session.translated.map(\.original), lines.map(\.text))
+        XCTAssertEqual(session.translated.map(\.box), lines.map(\.box))
+        XCTAssertEqual(ImageTextLayout.plainText(session.translated), lines.map { "translated " + $0.text }.joined(separator: "\n\n"))
+        await session.close()
+    }
+
     func testReconstructedParagraphReachesTranslatorAsOneRequest() async {
         let backend = CameraMT(); await backend.finish()
         let session = ImageTranslationSession(backend: backend)

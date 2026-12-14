@@ -5,6 +5,7 @@ import OfflineCore
 struct VoiceStageControls: View {
     @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
     @ObservedObject var model: AppModel
+    @ObservedObject private var account: ChatAccount
     @ObservedObject private var session: ConversationPipeline
     @ObservedObject private var recorder: AudioRecorder
     @ObservedObject private var packages: PackageDownloadCoordinator
@@ -17,7 +18,7 @@ struct VoiceStageControls: View {
     let importAudio: () -> Void
 
     init(model: AppModel, recordingMode: RecordingMode, status: String, showWizard: Bool, compact: Bool, availableSize: CGSize, showModels: @escaping () -> Void, importAudio: @escaping () -> Void) {
-        self.model = model; session = model.session; recorder = model.recorder; packages = model.packages
+        self.model = model; account = model.chatAccount; session = model.session; recorder = model.recorder; packages = model.packages
         self.recordingMode = recordingMode; self.status = status; self.showWizard = showWizard
         self.compact = compact; self.availableSize = availableSize; self.showModels = showModels; self.importAudio = importAudio
     }
@@ -43,6 +44,20 @@ struct VoiceStageControls: View {
         24
         #endif
     }
+    private var needsTranslator: Bool {
+        #if os(iOS)
+        model.needsPairTranslation || model.languageIssue != nil
+        #else
+        !packages.ready
+        #endif
+    }
+    private var needsRecognition: Bool {
+        #if os(iOS)
+        model.voiceLanguageIssue != nil
+        #else
+        false
+        #endif
+    }
     private var stageHeight: CGFloat {
         #if os(macOS)
         compact ? 64 : (showWizard ? 184 : actionDiameter + 40)
@@ -63,9 +78,25 @@ struct VoiceStageControls: View {
                 ModelPreparationView(checking: !packages.restored,
                     status: !packages.restored ? L10n.text("Проверяю модели…") : status,
                     canCancel: session.isBusy || model.importingAudio, cancel: model.cancel)
-            } else if !packages.ready {
+            } else if model.onlineVoice && !account.voiceApproved {
+                // Older installations approved text and images only.
+                Button(L10n.text("Разрешить отправку текста речи в ChatGPT")) { account.approveVoice() }
+                    .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold)
+                    .accessibilityIdentifier("voice.approveTranscript")
+                    .disabled(busy || account.busy)
+            } else if needsTranslator && !model.onlineVoice && !busy {
+                #if os(iOS)
+                // The language section groups all downloads in one scrollable area.
+                EmptyView()
+                #else
                 Button(L10n.text("Скачать модели для перевода"), action: showModels)
                     .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold)
+                #endif
+            } else if needsRecognition && !busy {
+                EmptyView()
+            } else if model.onlineVoice && account.onlineBlocked && !busy {
+                // ChatPlanSwitch above owns sign-in, progress and retries.
+                EmptyView()
             } else if !session.isReady || (!model.isVoiceReady && !busy) {
                 Button(prepareTitle) { Task { await model.load(resultMode: .voice) } }
                     .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold).disabled(busy)
@@ -80,7 +111,7 @@ struct VoiceStageControls: View {
                         MicrophoneActivityBackdrop(activity: recorder.microphoneActivity,
                                                paused: recorder.isPaused, diameter: actionDiameter)
                     }
-                    RecordButton(mode: recordingMode, enabled: !busy && model.isVoiceReady && model.voiceLanguageIssue == nil,
+                    RecordButton(mode: recordingMode, enabled: !busy && model.isVoiceReady && model.voiceLanguageIssue == nil && (!model.onlineVoice || account.connected),
                                  recording: recorder.isRecording, starting: recorder.starting || model.preparingRecording,
                                  processing: session.isBusy && !recorder.isRecording || model.finishing || model.importingAudio,
                                  paused: recorder.isPaused, speaking: session.isSpeaking,
@@ -164,7 +195,7 @@ struct VoiceStageControls: View {
     }
     private var prepareTitle: String {
         #if os(iOS)
-        L10n.text("Перевести")
+        L10n.text("Подготовить микрофон")
         #else
         L10n.text("Подготовить перевод")
         #endif

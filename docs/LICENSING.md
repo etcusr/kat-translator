@@ -37,3 +37,9 @@ Current review of the license kit: [contents of the final packages, fixes and sp
 ## Dependency source kit
 
 605 archives and 9 frontend files were [collected and verified locally](licensing/2026-10-14/source-kit.md); URLs/SHA-256, submodules, patches and reproducible notices are included in the repository. The archives are stored outside Git; see [public delivery, SDK signatures and remaining questions](licensing/2026-10-14/publication-and-sdk.md). Having them does not replace an independent check of the complete corresponding source for the binaries actually shipped and of the distribution channel terms.
+
+## Models in Kat 1.3.0 for Apple platforms
+
+**Powered by VoxNexus**. [VoxNexus MT 0.6B Q4_0](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) is subject to the VoxNexus MT Community License 1.0 and the [Gemma Terms of Use](https://gemma.ai/resources/terms/), including the use restrictions in section 3.2. The app includes the original LICENSE, NOTICE, GEMMA_TERMS and engine notices. Review sections 1.5 and 3–6, distribution requirements and [registration](https://www.voxnexus.ai/community-license/register) before redistributing the model.
+
+The [tinyasr sources](../Dependencies/sources/tinyasr/) are licensed under GPL-3.0-or-later. The library and first five language packs use revision `70ba462f`. Another 28 packs use `525b2b77`. The Silero VAD model uses the MIT license. OPUS Tiny uses Apache-2.0 Helsinki-NLP models for English to Russian and Russian to English. [Build instructions](publication/apple-1.3.0-build.md).

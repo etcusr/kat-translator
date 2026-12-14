@@ -61,6 +61,7 @@ struct SettingsView: View {
                     #endif
                     .accessibilityIdentifier("settings.setup")
                     category(.models)
+                    ChatPlanLink()
                 }
                 Section {
                     category(.recording)

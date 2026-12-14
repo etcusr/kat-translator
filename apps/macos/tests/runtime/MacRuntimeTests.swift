@@ -596,6 +596,18 @@ final class MacRuntimeTests: XCTestCase {
         await model.translation.waitForIdle()
         XCTAssertTrue(model.translation.complete, model.error ?? "No image translation")
         let translated = model.translation.translated.map(\.translation)
+        let preview = try XCTUnwrap(model.translatedImage())
+        XCTAssertEqual(preview.size, model.image?.size)
+        let originalPixels = try XCTUnwrap(model.image?.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        let previewPixels = try XCTUnwrap(preview.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        XCTAssertNotEqual(NSBitmapImageRep(cgImage: originalPixels).representation(using: .png, properties: [:]),
+                          NSBitmapImageRep(cgImage: previewPixels).representation(using: .png, properties: [:]))
+        let edit = "Edited " + model.displayedText
+        model.editedTranslation = edit
+        XCTAssertEqual(ImageTextLayout.plainText(try XCTUnwrap(model.overlayBlocks)), edit)
+        XCTAssertNotNil(model.translatedImage())
+        XCTAssertEqual(model.displayedText, edit)
+        model.editedTranslation = nil
         await model.close() // Same unload path as tab navigation.
         XCTAssertNotNil(model.image)
         XCTAssertEqual(model.translation.translated.map(\.translation), translated)

@@ -26,7 +26,7 @@ private final class OCRCancellation: @unchecked Sendable {
         if value { throw CancellationError() }
     }
 }
-struct OCRObservation: Sendable { let blocks: [ImageTextBlock]; let engine: String; let processingSeconds: Double }
+struct OCRObservation: Sendable { let blocks: [ImageTextBlock]; let engine: String; let processingSeconds: Double; let appliedReadingOrder: ImageReadingOrder }
 final class HybridOCR: @unchecked Sendable {
     private let queue = DispatchQueue(label: "org.openoffline.ocr", qos: .userInitiated)
     private var native: UnsafeMutableRawPointer?
@@ -38,7 +38,7 @@ final class HybridOCR: @unchecked Sendable {
     static func supports(_ language: SpeechLanguage) -> Bool {
         recognitionLanguages.contains { $0 == language.rawValue || $0.hasPrefix(language.rawValue + "-") }
     }
-    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false) async throws -> OCRObservation {
+    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false, readingOrder: ImageReadingOrder = .standard) async throws -> OCRObservation {
         try Task.checkCancellation()
         let cancellation = OCRCancellation()
         return try await withTaskCancellationHandler {
@@ -106,7 +106,10 @@ final class HybridOCR: @unchecked Sendable {
                     }
                 }
                 try cancellation.check()
-                c.resume(returning: OCRObservation(blocks: mergeParagraphs ? ImageTextLayout.paragraphs(blocks) : Self.group(blocks), engine: useVision ? "Apple Vision" : "PP-OCRv5", processingSeconds: ProcessInfo.processInfo.systemUptime - recognitionStarted))
+                let structured = ImageTextLayout.structuredBlocks(blocks, order: readingOrder)
+                let ordered = structured ?? (mergeParagraphs ? ImageTextLayout.paragraphs(blocks) : Self.group(blocks))
+                try cancellation.check()
+                c.resume(returning: OCRObservation(blocks: ordered, engine: useVision ? "Apple Vision" : "PP-OCRv5", processingSeconds: ProcessInfo.processInfo.systemUptime - recognitionStarted, appliedReadingOrder: structured == nil ? .standard : readingOrder))
             } catch { c.resume(throwing: error) }
         } }
         } onCancel: { cancellation.cancel() }

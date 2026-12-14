@@ -66,6 +66,19 @@ public struct TranslatedImageBlock: Sendable {
         }
         job = task; await task.value
     }
+    /// A complete remote scene is presented and archived like local OCR, without
+    /// mixing its translations into the local block cache.
+    public func acceptPlanImage(_ answer: PlanTranslation, target: SpeechLanguage, seconds: Double) {
+        guard closing == nil, !answer.blocks.isEmpty else { return }
+        if job != nil { generation += 1; job?.cancel(); backend.cancel() }
+        scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
+        readyProgress.removeAll(); document = nil; error = nil
+        self.source = answer.language; self.target = target
+        blocks = answer.blocks.map { ImageTextBlock(text: $0.original, box: $0.box) }
+        translated = answer.blocks
+        timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: seconds)
+        complete = true
+    }
     public func submit(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage? = nil, recognitionSeconds: Double? = nil) {
         guard ready, closing == nil else { return }
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil; readyProgress.removeAll()
@@ -111,7 +124,7 @@ public struct TranslatedImageBlock: Sendable {
             do {
                 while id == generation, !Task.isCancelled,
                       let block = blocks.first(where: { cache[key($0.text, source, target)] == nil }) {
-                    if [.opusBig, .opusDirections].contains(model) {
+                    if [.opusBig, .opusTiny, .opusDirections].contains(model) {
                         try await translateReadyBlocks(generation: id)
                         continue
                     }

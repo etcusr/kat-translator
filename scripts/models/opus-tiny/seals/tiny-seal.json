@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Helsinki-NLP/opus-mt_tiny_eng-rus",
+    "revision": "3172938c8acb3f54ab522db1aaca1f12bf168322",
+    "files": {
+      "config.json": [
+        957,
+        "480c811721f0a0dca0aa632ceb566570f06c46d15ad9bbdfcbec58af4734aef0"
+      ],
+      "added_tokens.json": [
+        19,
+        "8ddc41c7d18ed0378d47f4b32e3181dc4dc00ad889f74c0cc9006487e266f5d5"
+      ],
+      "generation_config.json": [
+        270,
+        "68e3e0677a3852008c48716deb2b498ab259eb824f7225c834c967a0eecdaf2c"
+      ],
+      "special_tokens_map.json": [
+        552,
+        "358c249e2fb29060c6b73157d428853b0c48710deffc8ee670ab1013880946c9"
+      ],
+      "tokenizer_config.json": [
+        1038,
+        "ba6c90b093ea281b23452e63e0601fcd0936d386c8b9ebd949bb239aebe0dd28"
+      ],
+      "vocab.json": [
+        1457584,
+        "84bf1b5212f13a1f28df67ad0341e80547689a108d97767087b8711bb311ba36"
+      ],
+      "source.spm": [
+        956510,
+        "8282335e85cc36ac5ec1cba7ce18399ce948bf72f3c755b1aced54a13b373c02"
+      ],
+      "target.spm": [
+        956510,
+        "8282335e85cc36ac5ec1cba7ce18399ce948bf72f3c755b1aced54a13b373c02"
+      ],
+      "model.safetensors": [
+        50743442,
+        "bf8078902d56cb354327315c49238bf32f129c9af7e13925f2072faf103c831a"
+      ]
+    }
+  },
+  {
+    "id": "Helsinki-NLP/opus-mt_tiny_rus-eng",
+    "revision": "795b0b2fb13d17b917287421c15e0d70db9ba940",
+    "files": {
+      "config.json": [
+        957,
+        "480c811721f0a0dca0aa632ceb566570f06c46d15ad9bbdfcbec58af4734aef0"
+      ],
+      "added_tokens.json": [
+        19,
+        "8ddc41c7d18ed0378d47f4b32e3181dc4dc00ad889f74c0cc9006487e266f5d5"
+      ],
+      "generation_config.json": [
+        270,
+        "68e3e0677a3852008c48716deb2b498ab259eb824f7225c834c967a0eecdaf2c"
+      ],
+      "special_tokens_map.json": [
+        552,
+        "358c249e2fb29060c6b73157d428853b0c48710deffc8ee670ab1013880946c9"
+      ],
+      "tokenizer_config.json": [
+        1038,
+        "ba6c90b093ea281b23452e63e0601fcd0936d386c8b9ebd949bb239aebe0dd28"
+      ],
+      "vocab.json": [
+        1455694,
+        "3dfeb79f213886598ff9dd61b1ac87f068f1f729f5a4536829c8468994f57eb4"
+      ],
+      "source.spm": [
+        956176,
+        "e684e7edf0c2a134665ac393e09e342175c7f909549e7aa0cbf0ad27390729f1"
+      ],
+      "target.spm": [
+        956176,
+        "e684e7edf0c2a134665ac393e09e342175c7f909549e7aa0cbf0ad27390729f1"
+      ],
+      "model.safetensors": [
+        50743442,
+        "bb936d77d38c92c465ac9b6269065163e2ab3aeac1fba7660730929ab5185f57"
+      ]
+    }
+  }
+]

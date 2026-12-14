@@ -7,25 +7,25 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запись речи для распознавания непосредственно на устройстве. Голос не отправляется на сервер."
+            "value": "Kat распознаёт речь на устройстве. В режиме «Онлайн» в ChatGPT отправляется только текст реплики."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record speech for recognition on your device. Your voice is not sent to a server."
+            "value": "Kat recognizes speech on your device. In Online mode, only the transcript is sent to ChatGPT."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grabar voz para reconocerla en su dispositivo. Su voz no se envía a un servidor."
+            "value": "Kat reconoce la voz en el dispositivo. En el modo En línea solo se envía la transcripción a ChatGPT."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konuşmayı cihazınızda tanımak için kaydeder. Sesiniz sunucuya gönderilmez."
+            "value": "Kat konuşmayı cihazda tanır. Çevrimiçi modda yalnızca konuşma metni ChatGPT’ye gönderilir."
           }
         }
       }
@@ -36,25 +36,25 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Камера для распознавания и перевода текста на устройстве. Изображения не отправляются на сервер."
+            "value": "Камера нужна для перевода текста. В режимах «Авто» и «Онлайн» выбранный снимок отправляется в OpenAI."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recognize and translate text using the camera on your device. Images are not sent to a server."
+            "value": "The camera translates text. In Auto and Online modes the selected photo is sent to OpenAI."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reconocer y traducir texto con la cámara del dispositivo. Las imágenes no se envían a un servidor."
+            "value": "La cámara permite traducir texto. En los modos Automático y En línea se envía la foto elegida a OpenAI."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cihaz kamerasıyla metin tanıma ve çeviri. Görüntüler sunucuya gönderilmez."
+            "value": "Kamera metni çevirmek için kullanılır. Otomatik ve Çevrimiçi modlarda seçilen fotoğraf OpenAI’a gönderilir."
           }
         }
       }

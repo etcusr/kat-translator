@@ -36,7 +36,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Запись речи для локального распознавания на Mac. Голос не отправляется на сервер.</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>Снимок выбранной области экрана для распознавания и перевода текста на Mac. Изображение не отправляется на сервер.</string>
+	<string>Kat делает снимок выбранной области для перевода. В режимах «Авто» и «Онлайн» с вашего разрешения весь снимок отправляется в OpenAI.</string>
 	<key>NSServices</key>
 	<array>
 		<dict>

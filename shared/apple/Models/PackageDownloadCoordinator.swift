@@ -7,9 +7,40 @@ import OfflineCore
     let whisper = ModelDownloader.shared
     let recognition = RecognitionPackages()
     let opus = OpusPackage()
+    let tiny = ModelDownloader(model: CompactPack.tiny.descriptor)
+    let vox = ModelDownloader(model: CompactPack.vox.descriptor)
+    var tinyDirectory: URL? { tiny.installedURL }
+    var managingTiny: Bool { tiny.isManaging || [.checking, .downloading].contains(tiny.state.phase) }
+    var tinyError: String? { tiny.state.error }
+    func importTiny(_ file: URL) async {
+        guard restored, tinyDirectory == nil, !managingTiny else { return }
+        await tiny.importFile(file)
+    }
+    func removeTiny() async {
+        guard restored, !managingTiny, tinyDirectory != nil else { return }
+        await tiny.remove()
+    }
+    func accepts(_ choice: TranslationModel) -> Bool {
+        // This integrated pack ships with LICENSE, NOTICE and the Gemma terms.
+        // Never synthesize user consent. Standalone Gemma downloads keep their own gate.
+        if choice == .voxNexus { return CompactPack.voxAvailable }
+        return !choice.requiresGemmaTerms || gemmaAccepted
+    }
+    func availableForSetup(_ choice: TranslationModel) -> Bool {
+        switch choice {
+        case .voxNexus: return CompactPack.voxAvailable
+        case .opusTiny: return CompactPack.available || tinyDirectory != nil
+        default: return true
+        }
+    }
     let opusDirections = OpusDirectionPackages()
     let index2B = ModelDownloader(model: SharedModelAssets.indexTranslation2B)
-    func primaryRecognition(for preference: RecognitionPreference) -> URL? { whisper.installedURL }
+    func primaryRecognition(for preference: RecognitionPreference) -> URL? {
+        if let id = preference.psy2PackageID {
+            return Psy2NativeAPI.bundledBinary == nil ? nil : recognition.directories[id]
+        }
+        return whisper.installedURL
+    }
     let omnilingual = ModelDownloader(model: ModelCatalog.omnilingual)
     var omnilingualDirectory: URL? { voiceDirectories[omnilingual.model.id] }
     let balineseVoice = ModelDownloader(model: ModelCatalog.balineseVoice)
@@ -35,6 +66,8 @@ import OfflineCore
     @Published private(set) var selectedTranslation = TranslationModel.restoredSelection(UserDefaults.standard.string(forKey: "selectedTranslationModel"))
     func singleFileTranslation(_ choice: TranslationModel) -> ModelDownloader? {
         switch choice {
+        case .voxNexus: return vox
+        case .opusTiny: return tiny
         case .opusBig: return nil
         case .index9B: return indexTranslation
         case .index2B: return index2B
@@ -43,9 +76,11 @@ import OfflineCore
     }
     var translationURL: URL? { translationURL(for: selectedTranslation) }
     func translationURL(for choice: TranslationModel) -> URL? {
+        if choice == .voxNexus && !accepts(choice) { return nil }
         #if os(macOS)
         if choice == .index9B { return indexMLX.directory }
         #endif
+        if choice == .opusTiny { return tinyDirectory }
         if choice == .opusDirections { return opusDirections.directories.isEmpty ? nil : ModelDownloader.root.appendingPathComponent("TranslationPackages") }
         return choice == .opusBig ? opus.directory : singleFileTranslation(choice)?.installedURL
     }
@@ -59,13 +94,14 @@ import OfflineCore
         #if os(macOS)
         if choice == .index9B { return MacIndexPackage.bytes }
         #endif
+        if choice == .opusTiny { return OpusTiny.archiveBytes }
         return choice == .opusBig ? OpusPackage.bytes : singleFileTranslation(choice)?.model.byteCount ?? 0
     }
     var translationDownloaders: [ModelDownloader] {
         #if os(macOS)
-        return indexMLX.downloaders + [index2B]
+        return indexMLX.downloaders + [index2B, vox, tiny]
         #else
-        return [indexTranslation, index2B]
+        return [indexTranslation, index2B, vox, tiny]
         #endif
     }
     /// Auto: the model follows the language pair and the device check (see AutoTranslation).
@@ -87,13 +123,19 @@ import OfflineCore
             return TranslationInstallation(model: model, url: url)
         }
     }
-    /// Translation part of a setup in Auto: Index 9B on powerful devices; otherwise OPUS per pair
-    /// (English package or both direction packages), and Index 2B for pairs OPUS cannot cover.
+    /// Compute the same per-pair priority used by Auto, with available packs
+    /// in place of already installed ones. Collapse duplicate package IDs below.
     func autoPlan(_ setup: LanguageSetup) -> (models: [TranslationModel], directions: [OpusDirectionPackage]) {
-        if strongDevice { return ([.index9B], []) }
+
         var models: [TranslationModel] = [], directions: [OpusDirectionPackage] = []
         for target in setup.targetIDs where target != setup.primaryID {
             guard let a = SpeechLanguage(rawValue: setup.primaryID), let b = SpeechLanguage(rawValue: target) else { continue }
+            if let preferred = CompactTranslation.preferred(source: a, target: b, strongDevice: strongDevice,
+                                                          memory: ProcessInfo.processInfo.physicalMemory,
+                                                          available: availableForSetup) {
+                models.append(preferred)
+                continue
+            }
             if TranslationModel.opusBig.supports(source: a, target: b) { models.append(.opusBig); continue }
             let pair = [(a.rawValue, b.rawValue), (b.rawValue, a.rawValue)].map { (opusDirections.installedRoute($0.0, $0.1) ?? OpusDirectionRoutes.route($0.0, $0.1, available: { $0.hosted }).flatMap { opusDirections.package($0.packageID) }) }
             if pair.allSatisfy({ $0 != nil && ($0!.directory != nil || $0!.route.hosted) }) { directions += pair.compactMap { $0 } }
@@ -103,7 +145,10 @@ import OfflineCore
         var seen = Set<String>()
         return (models.filter { seen.insert($0.rawValue).inserted }, directions.filter { seen.insert($0.id).inserted })
     }
-    var translationTermsAccepted: Bool { !selectedTranslation.requiresGemmaTerms || gemmaAccepted }
+    var translationTermsAccepted: Bool { accepts(selectedTranslation) }
+    func setupTermsAccepted(_ setup: LanguageSetup, model: TranslationModel) -> Bool {
+        (autoTranslation ? autoPlan(setup).models : [model]).allSatisfy(accepts)
+    }
     func selectTranslation(_ model: TranslationModel) {
         guard TranslationModel.selectable.contains(model) else { return }
         selectedTranslation = model
@@ -154,11 +199,17 @@ import OfflineCore
     }
     var selectedVoiceDirectories: [SpeechLanguage: URL] {
         Dictionary(uniqueKeysWithValues: SpeechLanguage.allCases.filter(\.hasVoice).compactMap { language in
-            voiceDirectories[selectedVoice(language).model.id].map { directory in
+            voiceDirectories[selectedVoice(language).model.id].flatMap { directory -> (SpeechLanguage, URL)? in
                 if selectedVoice(language) === wayuVoice {
                     var url = URLComponents(url: directory, resolvingAgainstBaseURL: false)!
                     url.fragment = "wayu:" + WayuVoice.selected.rawValue
                     return (language, url.url!)
+                }
+                if selectedVoice(language).model.id == PocketVoiceCatalog.id {
+                    guard let fallbackID = pocketFallbackID,
+                          var url = URLComponents(url: directory, resolvingAgainstBaseURL: false) else { return nil }
+                    url.fragment = "pocket:" + fallbackID
+                    return url.url.map { (language, $0) }
                 }
                 if selectedVoice(language).model.id == "omnivoice-q8-base" {
                     var url = URLComponents(url: directory, resolvingAgainstBaseURL: false)!
@@ -170,7 +221,12 @@ import OfflineCore
         })
     }
     var selectedVoiceModelIDs: [SpeechLanguage: String] {
-        Dictionary(uniqueKeysWithValues: selectedVoiceDirectories.keys.map { ($0, selectedVoice($0).model.id + (selectedVoice($0) === wayuVoice ? ":" + WayuVoice.selected.rawValue : "")) })
+        Dictionary(uniqueKeysWithValues: selectedVoiceDirectories.map { language, url in
+            let voice = selectedVoice(language)
+            let suffix = voice === wayuVoice ? ":" + WayuVoice.selected.rawValue
+                : voice.model.id == PocketVoiceCatalog.id ? ":" + (PocketVoiceCatalog.fallbackID(for: url) ?? "") : ""
+            return (language, voice.model.id + suffix)
+        })
     }
     var readyVoiceLanguageCount: Int { selectedVoiceDirectories.count }
     var missingVoiceDownloaders: [ModelDownloader] {
@@ -180,17 +236,26 @@ import OfflineCore
         }
     }
     var missingVoiceBytes: Int64 { missingVoiceDownloaders.filter { $0.installedURL == nil }.reduce(0) { $0 + $1.model.byteCount } }
+    var pocketFallbackID: String? {
+        PocketVoiceCatalog.fallbackIDs.first { voiceDirectories[$0] != nil }
+    }
+    func canSelectVoice(_ item: ModelDownloader) -> Bool {
+        voiceDirectories[item.model.id] != nil && (item.model.id != PocketVoiceCatalog.id || pocketFallbackID != nil)
+    }
     func selectedVoice(_ language: SpeechLanguage) -> ModelDownloader {
         let id = UserDefaults.standard.string(forKey: "voice." + language.rawValue)
-        if let chosen = voices(language).first(where: { $0.model.id == id }) { return chosen }
-        // Without an explicit choice keep a voice that is already installed (an earlier default),
-        // so changing the default never leaves an existing user without speech.
-        if voiceDirectories[voices(language)[0].model.id] == nil,
-           let installed = voices(language).first(where: { voiceDirectories[$0.model.id] != nil }) { return installed }
-        return voices(language)[0]
+        let options = voices(language)
+        if let chosen = options.first(where: { $0.model.id == id }),
+           chosen.model.id != PocketVoiceCatalog.id || canSelectVoice(chosen) { return chosen }
+        // Pocket is never implicitly selected, even if it is the only
+        // installed English pack. Its original-text Piper fallback is required.
+        let standard = options.filter { $0.model.id != PocketVoiceCatalog.id }
+        if voiceDirectories[standard[0].model.id] == nil,
+           let installed = standard.first(where: { voiceDirectories[$0.model.id] != nil }) { return installed }
+        return standard[0]
     }
     func selectVoice(_ item: ModelDownloader, language: SpeechLanguage) {
-        guard voiceDirectories[item.model.id] != nil, voices(language).contains(where: { $0 === item }) else { return }
+        guard canSelectVoice(item), voices(language).contains(where: { $0 === item }) else { return }
         objectWillChange.send(); UserDefaults.standard.set(item.model.id, forKey: "voice." + language.rawValue)
     }
     func downloadVoice(_ item: ModelDownloader) {
@@ -272,7 +337,8 @@ import OfflineCore
     private init() {
         let defaults = UserDefaults.standard
         RetiredTranslationModels.migratePreferences(defaults)
-        defaults.set(RecognitionPreference.restoredSelection(defaults.string(forKey: "recognitionPreference")).rawValue, forKey: "recognitionPreference")
+        let preference = RecognitionPreference.restoredSelection(defaults.string(forKey: "recognitionPreference"), includeExperimental: Psy2NativeAPI.bundledBinary != nil)
+        defaults.set(preference.rawValue, forKey: "recognitionPreference")
         #if os(macOS)
         indexMLX.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &observers)
         #endif
@@ -282,7 +348,7 @@ import OfflineCore
         do {
             guard let url = Bundle.main.url(forResource: "voice-manifests", withExtension: "json") else { throw PackageError.incomplete }
             let list = try JSONDecoder().decode([ModelPackage].self, from: Data(contentsOf: url))
-            manifests = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+            manifests = Dictionary(uniqueKeysWithValues: (list + [PocketVoiceCatalog.manifest]).map { ($0.id, $0) })
         } catch { errors["catalog"] = error.localizedDescription }
         for downloader in downloaders {
             downloader.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send(); DownloadLiveActivity.changed() }.store(in: &observers)
@@ -451,8 +517,9 @@ import OfflineCore
         for package in packages { package.start() }
     }
     func startAll() {
-        guard translationTermsAccepted, !downloadingAll, !cancellingBatch, restored else { return }
+        guard !downloadingAll, !cancellingBatch, restored else { return }
         let setup = activeDownloadSetup
+        guard setupTermsAccepted(setup, model: selectedTranslation) else { return }
         guard checkDownloadSpace(setupRequirements(setup, model: selectedTranslation)) else { return }
         currentBatch.include(setupRequirements(setup, model: selectedTranslation)); persistBatch()
         downloadingAll = true; UserDefaults.standard.set(true, forKey: "downloadAllPending")
@@ -462,7 +529,8 @@ import OfflineCore
             if !opus.contains(item) { DownloadNotifications.started(packageOwner(item).model.id) }
             item.start(resuming: item.state.phase == .paused)
         }
-        recognition.start(ids: Array(setup.recognitionIDs))
+        let recognitionIDs = recognitionIDs(for: setup)
+        recognition.start(ids: Array(recognitionIDs))
         queueTask = Task {
             defer {
                 downloadingAll = false; queueTask = nil; UserDefaults.standard.set(false, forKey: "downloadAllPending")
@@ -471,7 +539,7 @@ import OfflineCore
                 }
             }
             await recognition.waitForDownloads()
-            guard !Task.isCancelled, setup.recognitionIDs.filter({ $0 != LanguageSetup.omnilingualID && $0 != ModelDescriptor.turbo.id }).allSatisfy({ recognition.directories[$0] != nil }) else { return }
+            guard !Task.isCancelled, recognitionIDs.filter({ $0 != LanguageSetup.omnilingualID && $0 != ModelDescriptor.turbo.id }).allSatisfy({ recognition.directories[$0] != nil }) else { return }
             for downloader in required {
                 guard !Task.isCancelled else { return }
                 if downloader.installedURL == nil {
@@ -495,7 +563,29 @@ import OfflineCore
             }
         }
     }
-    private func checkDownloadSpace(_ files: [DownloadRequirement]) -> Bool {
+    #if os(iOS)
+    /// Download just the translator for the displayed pair. Do not start the
+    /// entire saved language plan when the user asks for a single package.
+    func startPairTranslation(_ setup: LanguageSetup, selected: TranslationModel, automatic: Bool) {
+        guard restored, automatic == autoTranslation, selected == selectedTranslation,
+              setup.isValid, setupTermsAccepted(setup, model: selected) else { return }
+        let needed = setupTranslationFiles(setup, model: selected, automatic: automatic)
+        guard !needed.isEmpty, checkDownloadSpace(needed.map {
+            DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil)
+        }) else { return }
+        let plan = autoPlan(setup)
+        for choice in automatic ? plan.models : [selected] where translationURL(for: choice) == nil {
+            if choice == .opusBig { opus.start() }
+            else if let file = singleFileTranslation(choice) {
+                file.start(resuming: file.state.phase == .paused)
+            }
+        }
+        if automatic {
+            for pair in plan.directions where pair.directory == nil { pair.start() }
+        }
+    }
+    #endif
+    func checkDownloadSpace(_ files: [DownloadRequirement]) -> Bool {
         errors["downloadSpace"] = nil
         let required = DownloadRequirement.missingBytes(files) * 2 + 256 * 1024 * 1024
         if let available = try? ModelDownloader.root.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage, available < required {
@@ -642,7 +732,7 @@ import OfflineCore
             catch { errors[id] = error.localizedDescription; return }
         }
         // cancel resets phase, so deleting the stored file uses the store directly.
-        do { try await downloader.store.remove(downloader.model) }
+        do { try await downloader.removeStorage() }
         catch { errors[id] = error.localizedDescription }
         await downloader.clearInstalledReference()
     }

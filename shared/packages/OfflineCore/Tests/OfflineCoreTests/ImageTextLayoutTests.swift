@@ -5,6 +5,22 @@ final class ImageTextLayoutTests: XCTestCase {
     private func line(_ text: String, _ y: Double, x: Double = 0.02, width: Double = 0.9, height: Double = 0.18) -> ImageTextBlock {
         ImageTextBlock(text: text, box: ImageTextBox(x: x, y: y, width: width, height: height))
     }
+    func testOverlayPreservesRegionsAndOnlyAppliesUnambiguousEdits() throws {
+        let blocks = [
+            TranslatedImageBlock(original: "A", translation: "первый", box: line("A", 0.1).box),
+            TranslatedImageBlock(original: "B", translation: "  ", box: line("B", 0.4).box),
+            TranslatedImageBlock(original: "C", translation: "второй", box: line("C", 0.7).box)
+        ]
+        let edits = try XCTUnwrap(ImageTextLayout.applyingEdits("Один\r\n\r\nДва", to: blocks))
+        XCTAssertEqual(edits.map(\.box), blocks.map(\.box))
+        XCTAssertEqual(edits.map(\.original), blocks.map(\.original))
+        XCTAssertEqual(ImageTextLayout.plainText(edits), "Один\n\nДва")
+        XCTAssertEqual(ImageTextLayout.applyingEdits(nil, to: blocks)?.map(\.translation), blocks.map(\.translation))
+        XCTAssertNil(ImageTextLayout.applyingEdits("joined", to: blocks))
+        XCTAssertNil(ImageTextLayout.applyingEdits("1\n\n2\n\n3", to: blocks))
+        XCTAssertNil(ImageTextLayout.applyingEdits("1\n\n ", to: blocks))
+        XCTAssertEqual(ImageTextLayout.plainText(blocks), "первый\n\nвторой")
+    }
     func testNarrowBannerKeepsEntireWrappedSentence() {
         let rows = [line("A museum opened in 2022", 0.30), line("and brings together art,", 0.50), line("science and technology.", 0.70, width: 0.6)]
         let result = ImageTextLayout.paragraphs(rows)
@@ -65,5 +81,74 @@ final class ImageTextLayoutTests: XCTestCase {
     }
     func testCJKWrappedTextDoesNotAcquireSpaces() {
         XCTAssertEqual(ImageTextLayout.paragraphs([line("博物館は", 0.2), line("毎日開いています。", 0.4)]).map(\.text), ["博物館は毎日開いています。"])
+    }
+
+    private struct Observations: Decodable {
+        struct Raw: Decodable {
+            let text: String
+            let x, y, w, h: Double
+            var block: ImageTextBlock { ImageTextBlock(text: text, box: ImageTextBox(x: x, y: y, width: w, height: h)) }
+        }
+        let id: String
+        let mode: ImageReadingOrderValue
+        let raw: [Raw]
+        let expected: [String]?
+    }
+    private enum ImageReadingOrderValue: String, Decodable {
+        case standard, table, columns
+        var order: ImageReadingOrder { ImageReadingOrder(rawValue: rawValue)! }
+    }
+
+    func testStructuredVisionObservationsAndPermutations() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "structured-ocr-observations", withExtension: "json"))
+        let cases = try JSONDecoder().decode([Observations].self, from: Data(contentsOf: url))
+        XCTAssertEqual(cases.count, 12)
+        for fixture in cases {
+            let blocks = fixture.raw.map(\.block)
+            XCTAssertNil(ImageTextLayout.structuredBlocks(blocks, order: .standard), fixture.id)
+            // Deterministic permutations of the exact native Vision observations.
+            for shift in blocks.indices {
+                let rotated = Array(blocks.dropFirst(shift)) + Array(blocks.prefix(shift))
+                for input in [rotated, Array(rotated.reversed())] {
+                    let result = ImageTextLayout.structuredBlocks(input, order: fixture.mode.order)
+                    if let expected = fixture.expected {
+                        let found = try XCTUnwrap(result, fixture.id)
+                        XCTAssertEqual(found.map(\.text), expected, fixture.id)
+                        XCTAssertEqual(found.count, input.count, fixture.id)
+                        var unmatched = input
+                        for block in found {
+                            let index = try XCTUnwrap(unmatched.firstIndex(of: block), fixture.id)
+                            unmatched.remove(at: index)
+                        }
+                        XCTAssertTrue(unmatched.isEmpty)
+                    } else { XCTAssertNil(result, fixture.id) }
+                }
+            }
+        }
+    }
+
+    func testStructuredLayoutRejectsAmbiguousGeometry() {
+        let prose = (0..<6).map { line("Line \($0)", 0.1 + Double($0)*0.1, x: 0.03, width: 0.8, height: 0.04) }
+        XCTAssertNil(ImageTextLayout.structuredBlocks(prose, order: .table))
+        XCTAssertNil(ImageTextLayout.structuredBlocks(prose, order: .columns))
+        let columns = [0.03, 0.55].flatMap { x in
+            (0..<4).map { i in line("Text \(x) \(i)", 0.12 + Double(i)*0.1, x: x, width: 0.32, height: 0.04) }
+        }
+        XCTAssertNotNil(ImageTextLayout.structuredBlocks(columns, order: .columns))
+        XCTAssertNil(ImageTextLayout.structuredBlocks(columns, order: .table))
+        XCTAssertNil(ImageTextLayout.structuredBlocks(columns + [line("Spanning title", 0.01, width: 0.92, height: 0.04)], order: .columns))
+        let rtl = columns.enumerated().map { index, block in index == 0 ? ImageTextBlock(text: "\u{05E9}\u{05DC}\u{05D5}\u{05DD}", box: block.box) : block }
+        XCTAssertNil(ImageTextLayout.structuredBlocks(rtl, order: .columns))
+        let table = (0..<4).flatMap { i in
+            [0.03, 0.34, 0.65].map { x in line("Cell \(i) \(x)", 0.1 + Double(i)*0.12, x: x, width: 0.13, height: 0.04) }
+        }
+        XCTAssertNotNil(ImageTextLayout.structuredBlocks(table, order: .table))
+        var missing = table; missing.remove(at: 4)
+        XCTAssertNil(ImageTextLayout.structuredBlocks(missing, order: .table))
+        var overlap = table
+        overlap[1] = line("Overlapping cell", 0.1, x: 0.08, width: 0.3, height: 0.04)
+        XCTAssertNil(ImageTextLayout.structuredBlocks(overlap, order: .table))
+        XCTAssertNil(ImageTextLayout.structuredBlocks(table + [table[0]], order: .table))
+        XCTAssertNil(ImageTextLayout.structuredBlocks(Array(repeating: table[0], count: 257), order: .table))
     }
 }

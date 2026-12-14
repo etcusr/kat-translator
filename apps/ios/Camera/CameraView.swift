@@ -31,6 +31,8 @@ struct CameraView: View, Equatable {
     /// Not observed: the coordinator republishes every download progress tick, which re-rendered the camera about
     /// 80 times a second during any download. Only the package state the camera shows is followed (audit 22.10, iOS C6).
     let packages: PackageDownloadCoordinator
+    @ObservedObject private var account = ChatAccount.shared
+    @ObservedObject private var access = ChatAccount.shared.router
     @State private var packageState = 0
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedPhoto: PhotosPickerItem?
@@ -49,11 +51,16 @@ struct CameraView: View, Equatable {
     @State private var showSettings = false
     @State private var settingsPage: SettingsPage = .ocr
     @State private var showText = false
-    /// Missing OCR leads to the OCR settings card, a missing translation model to Models.
-    private func packageHint(_ text: String, _ shortcut: PackageShortcut) -> some View {
-        PackageHintButton(text: text, shortcut: shortcut, packages: packages) {
-            settingsPage = $0 == .translation ? .translationModels : .ocr; showSettings = true
-        }.font(.caption)
+    @ViewBuilder private func packageHint(_ text: String, _ shortcut: PackageShortcut) -> some View {
+        if case .ocr = shortcut {
+            PackageDownloadButton(packages: packages, shortcut: shortcut,
+                                  title: L10n.text("Скачать распознавание текста"), id: "download.ocr")
+        } else {
+            PairTranslationDownload(packages: packages, source: model.source, target: model.target) {
+                settingsPage = .translationModels
+                showSettings = true
+            }
+        }
     }
     @ViewBuilder private func errorText(_ error: String) -> some View {
         if error == L10n.text("Сначала скачайте модель перевода в разделе «Модели».") { packageHint(error, .translation) }
@@ -91,6 +98,7 @@ struct CameraView: View, Equatable {
                     HStack(spacing: 12) {
                         VStack(spacing: 8) {
                             landscapeHeader
+                            accessSwitch
                             Spacer(minLength: 0)
                             landscapeFooter
                         }.frame(maxWidth: .infinity)
@@ -111,6 +119,10 @@ struct CameraView: View, Equatable {
                 }
             }.frame(width: geometry.size.width, height: geometry.size.height)
         }.background(.black).preferredColorScheme(.dark).tint(KatTheme.accent)
+        .onChange(of: access.access) { _, _ in
+            // Re-prepare local OCR on returning offline. Never submit the previous capture.
+            Task { await model.close(); if app.usingCamera { await app.openCamera() } }
+        }
         .sheet(isPresented: $showHistory) { HistoryView(history: app.history) }
         .sheet(isPresented: $showSettings, onDismiss: { Task { await app.openCamera() } }) {
             SettingsView(model: app, initialPage: settingsPage)
@@ -148,6 +160,10 @@ struct CameraView: View, Equatable {
             }
         }
         .onChange(of:model.forceOpenOCR) { _,_ in Task { await model.changedOptions() } }
+        .onChange(of:model.readingOrder) { _,_ in
+            guard model.frozen != nil else { return }
+            Task { await model.changedOptions() }
+        }
         // Each render subscribes anew and @Published replays its current value on subscription: drop it, or the
         // state change re-renders, resubscribes and replays forever (a 100% CPU loop seen on iPhone).
         .onReceive(packages.$selectedTranslation.dropFirst().removeDuplicates()) { _ in packageState &+= 1 }
@@ -171,6 +187,12 @@ struct CameraView: View, Equatable {
         .onDisappear { importer.cancel(); clearShare() }
         .sheet(item:Binding(get:{share},set:{ if let value=$0 {share=value} else {clearShare()} })) { item in AudioShareSheet(item:item,done:clearShare) }
     }
+    private var accessSwitch: some View {
+        ChatPlanSwitch()
+            .frame(maxWidth: 360)
+            .background(.black.opacity(0.70), in: RoundedRectangle(cornerRadius: 22))
+            .disabled(importer.busy || model.opening || model.takingPhoto || (model.frozen != nil && (model.recognizing || translation.working)))
+    }
     private var cameraHeader: some View {
         VStack(spacing: 4) {
             HStack {
@@ -184,6 +206,7 @@ struct CameraView: View, Equatable {
                 Button { settingsPage = .ocr; showSettings = true } label: { Image(systemName: "slider.horizontal.3").frame(width: 44, height: 44) }
                     .accessibilityLabel(L10n.text("Настройки распознавания"))
             }
+            accessSwitch
             LanguagePairPicker(selection: $app.languages, mode: .camera, model: packages.selectedTranslation, app: app, packages: packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil)
                 .disabled(importer.busy || model.opening || model.takingPhoto)
         }.padding(.horizontal, 14).padding(.bottom, 10).background(.black.opacity(0.75))
@@ -205,6 +228,9 @@ struct CameraView: View, Equatable {
             if !importer.busy, let shortcut = model.statusShortcut { packageHint(model.status, shortcut) }
             else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading) }
             if let error = importError ?? importer.error ?? model.error ?? translation.error { errorText(error).lineLimit(3) }
+            if model.frozen != nil && model.readingOrderFallback {
+                Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения.")).font(.caption).lineLimit(2)
+            }
             if let message = model.message { Text(message).foregroundStyle(.green).font(.caption).lineLimit(2) }
             captureControls
         }.padding(.horizontal, 20).padding(.vertical, 10).background(.black.opacity(0.8))
@@ -237,6 +263,9 @@ struct CameraView: View, Equatable {
                 } else { pictureActions }
             }
             if let error = importError ?? importer.error ?? model.error ?? translation.error { errorText(error).lineLimit(2) }
+            if model.frozen != nil && model.readingOrderFallback {
+                Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения.")).font(.caption).lineLimit(2)
+            }
             if let message = model.message { Text(message).foregroundStyle(.green).font(.caption).lineLimit(1) }
         }.padding(8).background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 14))
     }
@@ -247,6 +276,14 @@ struct CameraView: View, Equatable {
                     Button {
                         Task { do { share = SharedAudio(url: try await model.sharePicture()) } catch { importError = error.localizedDescription } }
                     } label: { Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44) }.disabled(!model.canSave).accessibilityLabel(L10n.text("Поделиться снимком"))
+                    Menu {
+                        Picker(L10n.text("Порядок чтения"), selection: $model.readingOrder) {
+                            ForEach(ImageReadingOrder.allCases, id: \.self) { order in Text(order.title).tag(order) }
+                        }
+                    } label: { Image(systemName: "rectangle.split.2x1").frame(width: 44, height: 44) }
+                    .accessibilityLabel(L10n.text("Порядок чтения"))
+                    .accessibilityIdentifier("camera.readingOrder")
+                    .disabled(importer.busy || model.opening || model.recognizing || translation.working || model.takingPhoto)
                     Button { showText = true } label: { Image(systemName: "text.alignleft").frame(width: 44, height: 44) }
                         .disabled(translation.translated.isEmpty).accessibilityLabel(L10n.text("Текст перевода"))
                 }
@@ -254,7 +291,7 @@ struct CameraView: View, Equatable {
     private var galleryButton: some View {
         PhotosPicker(selection: $selectedPhoto, matching: .images, photoLibrary: .shared()) {
                     VStack { Image(systemName: "photo").font(.title2); Text(L10n.text("Галерея")).font(.caption) }.frame(width: 80, height: 72)
-                }.disabled(model.opening || model.takingPhoto || importer.busy || !translation.ready)
+                }.disabled(model.opening || model.takingPhoto || importer.busy || account.onlineBlocked || (!translation.ready && !access.enabled))
     }
     private var shutterButton: some View {
         Button {
@@ -272,7 +309,7 @@ struct CameraView: View, Equatable {
                         }
                         Text(model.frozen != nil ? L10n.text("Ещё фото") : !model.active ? L10n.text("Запустить") : L10n.text("Снять")).font(.caption.weight(.semibold))
                     }
-                }.disabled(model.opening || model.takingPhoto || importer.busy || (model.active && model.frozen == nil && !model.canCapture))
+                }.disabled(model.opening || model.takingPhoto || importer.busy || (model.active && model.frozen == nil && (!model.canCapture || account.onlineBlocked)))
                     .accessibilityLabel(model.frozen != nil ? L10n.text("Вернуться к камере") : !model.active ? L10n.text("Запустить камеру") : L10n.text("Снять и перевести"))
                     .accessibilityIdentifier("camera.capture")
     }

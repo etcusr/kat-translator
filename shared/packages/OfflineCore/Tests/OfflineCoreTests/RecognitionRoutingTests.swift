@@ -17,7 +17,29 @@ final class RecognitionRoutingTests: XCTestCase {
         XCTAssertEqual(RecognitionPreference.restoredSelection("whisper"), .whisper)
         XCTAssertEqual(RecognitionPreference.restoredSelection("ultra"), .ultra)
         XCTAssertEqual(RecognitionPreference.restoredSelection(nil), .automatic)
-        XCTAssertEqual(RecognitionPreference.allCases, [.automatic, .ultra, .whisper])
+        XCTAssertEqual(RecognitionPreference.available(includeExperimental: false), [.automatic, .ultra, .whisper])
+        XCTAssertEqual(RecognitionPreference.available(includeExperimental: true), [.automatic, .ultra, .whisper, .psy2Metal, .psy2Split])
+        XCTAssertEqual(RecognitionPreference.restoredSelection("psy2Metal"), .automatic)
+        XCTAssertEqual(RecognitionPreference.restoredSelection("psy2Metal", includeExperimental: true), .psy2Metal)
+    }
+    func testPsy2IsExplicitLocalAndRestrictedToManualRUEN() throws {
+        for preference in [RecognitionPreference.psy2Metal, .psy2Split] {
+            let id = try XCTUnwrap(preference.psy2PackageID)
+            let package = URL(fileURLWithPath: "/RecognitionPackages/" + id, isDirectory: true)
+            let classic = URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin")
+            let files = PipelineFiles(asr: package, translation: classic, voices: [:], recognitionPreference: preference)
+            for language in [SpeechLanguage.english, .russian] {
+                XCTAssertEqual(try files.recognitionURL(for: language), package)
+                XCTAssertNil(files.missingRecognitionPackage(for: language))
+            }
+            for language: SpeechLanguage? in [nil, .japanese, .german, .thai] {
+                XCTAssertThrowsError(try files.recognitionURL(for: language))
+                XCTAssertNil(files.missingRecognitionPackage(for: language))
+            }
+            let wrong = PipelineFiles(asr: classic, translation: classic, voices: [:], recognitionPreference: preference)
+            XCTAssertThrowsError(try wrong.recognitionURL(for: .english))
+            XCTAssertEqual(wrong.missingRecognitionPackage(for: .english)?.localPsy2ID, id)
+        }
     }
     func testAutoUsesClassicEvenWithUltraInstalledAndPreservesMeta() throws {
         let classic = URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin")

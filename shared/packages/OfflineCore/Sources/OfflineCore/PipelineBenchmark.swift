@@ -13,6 +13,12 @@ public struct PipelineBenchmark: Codable, Sendable {
     public var fallbackReason: String?
     public var preprocessingSeconds: Double?
     public var previewBlocks: Int?
+    /// Aggregates only. A number or date warning means this record needs review.
+    public var fileRecordCount: Int?
+    /// Number of exact repetitions served inside this import, excluding native calls.
+    public var fileRecordReusedParts: Int?
+    public var fileRecordNumberWarnings: Int?
+    public var fileRecordDateWarnings: Int?
     public var verificationSeconds: Double?
     public var reusedPreviewBlocks: Int?
     public var retranslatedParts: Int?

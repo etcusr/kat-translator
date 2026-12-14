@@ -68,6 +68,7 @@ for name in ['Debug','Release']:
  'GCC_PREPROCESSOR_DEFINITIONS':['$(inherited)','OT_MACOS=1'],
  'OTHER_LDFLAGS':['$(inherited)','-lc++','-framework','Accelerate','-framework','Metal','-framework','Foundation','-framework','CoreML'],
  'LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/../Frameworks']}
+ns['attach_tinyasr']([objects[uid('target'+n)]['buildSettings'] for n in ('Debug','Release')], ['macosx'])
 # Hosted runtime tests and native UI tests exercise the actual packaged application.
 for name in ['Debug','Release']:
  objects[uid('target'+name)]['buildSettings']['ENABLE_TESTABILITY']='YES'

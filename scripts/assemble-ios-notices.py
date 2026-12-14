@@ -26,6 +26,10 @@ def assemble():
             raise ValueError('License checksum mismatch: ' + item['file'])
         scope = '\n' + item['scope'] if item.get('scope') else ''
         sections.append(item['file'] + scope + '\n\n' + data.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n'))
+    pocket = (ROOT / 'docs/licensing/2026-12-11/pocket-2m-attribution.txt').read_bytes()
+    if hashlib.sha256(pocket).hexdigest() != '67e7c63712201c462df24b94db8f06bea3c1051dd311f20c581009982c2e387f':
+        raise ValueError('Pocket attribution checksum mismatch')
+    sections.append(pocket.decode('utf-8'))
     return '\n\n' + ('\n\n' + '=' * 72 + '\n\n').join(sections) + '\n'
 
 

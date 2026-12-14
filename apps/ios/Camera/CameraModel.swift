@@ -10,6 +10,8 @@ import OfflineCore
     @Published var source: SpeechLanguage = .english
     @Published var target: SpeechLanguage = .russian
     @Published var automaticSource = false
+    @Published var readingOrder: ImageReadingOrder = .standard
+    @Published private(set) var readingOrderFallback = false
     @Published private(set) var takingPhoto = false
     @Published var forceOpenOCR = false
     @Published private(set) var frozen: UIImage?
@@ -80,10 +82,17 @@ import OfflineCore
             overlayTask = nil
         }
     }
+    private var router: PlanRouter { ChatAccount.shared.router }
+    private var selectedGeneration: Int?
     var needsOpenModel: Bool { !automaticSource && ((forceOpenOCR && packages.ocr(source) != nil) || !HybridOCR.supports(source)) }
     var canSave: Bool { frozen != nil && translation.complete && !recognizing && error == nil && !translation.translated.isEmpty }
     var canCapture: Bool { active && frame != nil && frozen == nil && !takingPhoto }
     var status: String {
+        if router.enabled {
+            if frozen == nil { return L10n.text("Сделайте или выберите снимок для отправки в ChatGPT.") }
+            if recognizing { return L10n.text("Распознаю текст…") }
+            return router.notice ?? "ChatGPT"
+        }
         if (!automaticSource && !packages.selectedTranslation.supports(source: source, target: target)) || !TranslationLanguage.details(target).connected(to: packages.selectedTranslation) { return PipelineError.modelLanguageUnavailable.localizedDescription }
         if opening { return L10n.text("Готовлю перевод с камеры…") }
         if takingPhoto { return L10n.text("Снимаю…") }
@@ -101,15 +110,15 @@ import OfflineCore
     func open(modelURL: URL?) async {
         guard await activation.waitForClose(closing) else { return }
         guard !active, startup == nil else { return }
-        guard let modelURL else { error = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return }
+        guard modelURL != nil || router.enabled else { error = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return }
         generation += 1; let id = generation; active = true; opening = true; error = nil; message = nil
         let task = Task {
             defer { opening = false; startup = nil }
-            await translation.prepare(modelURL, model: packages.selectedTranslation)
+            if let modelURL, !router.enabled { await translation.prepare(modelURL, model: packages.selectedTranslation) }
             guard id == generation, !Task.isCancelled else { return }
             // A failed preparation keeps its error but leaves the camera inactive, so the shutter offers
             // "Start" again instead of staying disabled until the camera is closed (audit 22.10, iOS C4).
-            guard translation.ready else { active = false; return }
+            guard translation.ready || router.enabled else { active = false; return }
             // Closing invalidates any pending raster. Rebuild a retained photo's overlay on return.
             if frozen != nil { scheduleOverlay(translation.translated) }
             do { if frozen == nil { try await capture.start() }; if id != generation || Task.isCancelled { await capture.stop() } }
@@ -120,24 +129,50 @@ import OfflineCore
     private func receive(_ image: CGImage, signature: [UInt8], revision: Int) {
         guard revision == orientationRevision, active, !opening, !takingPhoto, frozen == nil else { return }
         frame = image; frameSignature = signature
+        guard !router.enabled else { return }
         if !anchor.isEmpty && CameraOverlay.distance(signature,anchor) > 0.025 { scene += 1; translation.clearScene(); overlay = nil; anchor = signature }
         guard ocrTask == nil, translation.ready, ProcessInfo.processInfo.systemUptime-lastOCR >= 0.8 else { return }
         if needsOpenModel && packages.ocr(source)?.installedURL == nil { return }
         recognize(image, signature: signature)
     }
     private func recognize(_ image: CGImage, signature: [UInt8]) {
-        guard automaticSource || packages.selectedTranslation.supports(source: source, target: target), TranslationLanguage.details(target).connected(to: packages.selectedTranslation) else { error = PipelineError.modelLanguageUnavailable.localizedDescription; return }
+        let online = router.enabled, request = router.generation
+        guard !online || (frozen != nil && selectedGeneration == request) else { return }
         let id = generation, sceneID = scene, language = source, destination = target, automatic = automaticSource
         let force = !automatic && forceOpenOCR && packages.ocr(source) != nil, modelURL = automatic ? nil : packages.ocr(source)?.installedURL
-        recognizing = true; error = nil; lastOCR = ProcessInfo.processInfo.systemUptime
+        let order: ImageReadingOrder = frozen == nil ? .standard : readingOrder
+        recognizing = true; error = nil; readingOrderFallback = false; lastOCR = ProcessInfo.processInfo.systemUptime
         ocrTask = Task {
             defer { recognizing = false; ocrTask = nil }
             do {
-                let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force, modelURL: modelURL)
+                if online {
+                    let start = ProcessInfo.processInfo.systemUptime
+                    let jpeg = try await ChatImages.jpeg(image)
+                    try Task.checkCancellation()
+                    guard request == router.generation, active, id == generation, sceneID == scene else { return }
+                    let answer = try await router.run(.jpeg(jpeg), source: automatic ? nil : language, target: destination)
+                    try Task.checkCancellation()
+                    guard request == router.generation, active, id == generation, sceneID == scene else { return }
+                    if let answer {
+                        engine = "ChatGPT"; source = answer.language
+                        translation.acceptPlanImage(answer, target: destination, seconds: ProcessInfo.processInfo.systemUptime - start)
+                        return
+                    }
+                    if !translation.ready {
+                        guard let model = packages.translationURL else { throw PlanFailure.noLocalModel }
+                        await translation.prepare(model, model: packages.selectedTranslation)
+                        try Task.checkCancellation()
+                        guard active, id == generation, sceneID == scene, request == router.generation, translation.ready else { return }
+                    }
+                }
+                guard automatic || packages.selectedTranslation.supports(source: language, target: destination),
+                      TranslationLanguage.details(destination).connected(to: packages.selectedTranslation) else { throw PipelineError.modelLanguageUnavailable }
+                let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force, modelURL: modelURL, readingOrder: order)
                 try Task.checkCancellation()
                 guard id == generation, sceneID == scene, active, automatic == automaticSource, (automatic || language == source), destination == target else { return }
                 if frozen == nil, frame != nil, CameraOverlay.distance(signature,frameSignature) > 0.025 { return }
                 anchor = signature; engine = result.engine
+                readingOrderFallback = !result.blocks.isEmpty && result.appliedReadingOrder != order
                 if !result.blocks.isEmpty {
                     let resolved: SpeechLanguage
                     if automatic {
@@ -179,6 +214,7 @@ import OfflineCore
     }
     private func usePicture(_ image: CGImage) async {
         guard active else { return }
+        selectedGeneration = router.generation
         scene += 1; let sceneID = scene; frozen = UIImage(cgImage: image); frame = image; frameSignature = []; overlay = nil; message = nil; translation.clearScene()
         ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
@@ -200,7 +236,7 @@ import OfflineCore
     func resume() async {
         scene += 1; let sceneID = scene; ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
-        frozen = nil; frame = nil; overlay = nil; error = nil; message = nil; anchor = []; translation.clearScene()
+        frozen = nil; frame = nil; overlay = nil; error = nil; message = nil; anchor = []; readingOrderFallback = false; translation.clearScene()
         do { try await capture.start(); if !active { await capture.stop() } } catch { self.error = error.localizedDescription }
     }
     private func archiveResultIfNeeded() {

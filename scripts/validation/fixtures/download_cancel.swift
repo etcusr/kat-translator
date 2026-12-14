@@ -43,6 +43,8 @@ actor Store {
  }
  func stagingURL(generation: Int) -> URL { root.appendingPathComponent("staging-\(generation)") }
  func persist() {}
+ func stopPack() async {}
+ func removeStorage() async throws { await store.remove(model) }
  // PRODUCTION_CANCEL
 }
 @main struct Probe {

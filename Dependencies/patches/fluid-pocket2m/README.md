@@ -1,0 +1,3 @@
+# Pocket 2M compatibility overlay
+
+FluidAudio base ea63ac36fcadb8a6611d0f58a8e4a0e7dd4381e2; Small engine adapted from ff94e1411a9936b7a60d9608e571adcb404a2ad6. Apache-2.0 (FluidInference contributors), see LICENSE. Modified to remove automatic network fetching and optional Phonon text normalizer, use local packages only, and parameterize the existing cache/buffer helpers with backwards-compatible defaults. No base dependency upgrade. The installer admits only exact base or already-patched hashes; all other source files remain pinned. This is a local experimental integration, not a released runtime. Upstream: https://github.com/FluidInference/FluidAudio.

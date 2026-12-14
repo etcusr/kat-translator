@@ -1,0 +1,329 @@
+import Foundation
+import Security
+import OfflineCore
+
+private struct PlanRecord: Codable, Sendable {
+    struct Grant: Codable, Sendable {
+        let access, refresh: String
+        let scopes: Set<String>
+        let expires: Date
+    }
+    var host = "urn:uuid:" + UUID().uuidString.lowercased()
+    var client: String?
+    var subject: String?
+    var grant: Grant?
+    // Kept with the verified dynamic registration when its renewable grant expires.
+    // This is an optional account selector, never proof of a current session.
+    var idToken: String?
+    // Absent in older records. A registered mobile client cannot use a loopback redirect.
+    var usedHTTPS: Bool?
+}
+
+private enum PlanStore {
+    private static var query: [String:Any] {
+        [kSecClass as String: kSecClassGenericPassword,
+         kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Kat") + ".chatgpt",
+         kSecAttrAccount as String: "primary", kSecUseDataProtectionKeychain as String: true]
+    }
+
+    static func read() throws -> PlanRecord? {
+        var request = query
+        request[kSecReturnData as String] = true
+        var item: CFTypeRef?
+        let status = SecItemCopyMatching(request as CFDictionary, &item)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let bytes = item as? Data else { throw PlanFailure.denied }
+        return try JSONDecoder().decode(PlanRecord.self, from: bytes)
+    }
+
+    static func write(_ value: PlanRecord) throws {
+        let fields: [String:Any] = [
+            kSecValueData as String: try JSONEncoder().encode(value),
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        ]
+        let status = SecItemUpdate(query as CFDictionary, fields as CFDictionary)
+        if status == errSecItemNotFound {
+            guard SecItemAdd(query.merging(fields) { _, b in b } as CFDictionary, nil) == errSecSuccess else {
+                throw PlanFailure.denied
+            }
+        } else if status != errSecSuccess { throw PlanFailure.denied }
+    }
+}
+
+private final class PlanTransport: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+/// One local account. Only the provider receives requests. No API key, browser cookies or app backend.
+actor ChatGPTConnection {
+    static let shared = ChatGPTConnection()
+    private let session: URLSession
+    private var version = 0
+    private var refreshing: Task<PlanRecord.Grant, Error>?
+    private let catalogLifetime: TimeInterval = 300
+    private var catalog: (date: Date, bytes: Data)?
+    private var upcoming: (id: UUID, started: Date, work: Task<Data, Error>)?
+
+    private var freshCatalog: Data? {
+        guard let catalog, catalog.date.timeIntervalSinceNow > -catalogLifetime else { return nil }
+        return catalog.bytes
+    }
+
+    private func discardCatalog() {
+        upcoming?.work.cancel()
+        upcoming = nil
+        catalog = nil
+    }
+    private let temporary: Bool
+    private var memory: PlanRecord?
+
+    init(temporary: Bool = false) {
+        self.temporary = temporary
+        let config = URLSessionConfiguration.ephemeral
+        config.urlCache = nil
+        config.urlCredentialStorage = nil
+        config.httpCookieStorage = nil
+        config.httpShouldSetCookies = false
+        config.timeoutIntervalForRequest = 20
+        config.timeoutIntervalForResource = 85
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config, delegate: PlanTransport(), delegateQueue: nil)
+    }
+
+    private func read() throws -> PlanRecord {
+        if temporary { return memory ?? PlanRecord() }
+        return try PlanStore.read() ?? PlanRecord()
+    }
+
+    private func save(_ value: PlanRecord) throws {
+        if temporary { memory = value }
+        else { try PlanStore.write(value) }
+    }
+
+    func connected() -> Bool { (try? read().grant) != nil }
+
+    struct Registration: Sendable, CustomStringConvertible {
+        let host: String
+        let client: String?
+        fileprivate let idTokenHint: String?
+        var description: String { "ChatGPT registration (redacted)" }
+
+        func loopback(port: UInt16) throws -> (login: PlanLogin, browserURL: URL) {
+            let login = try PlanLogin(port: port, hostID: host, registered: client)
+            return (login, login.authorizationURL(idTokenHint: idTokenHint))
+        }
+    }
+
+    func registration(https: PlanHTTPSClient? = nil) throws -> Registration {
+        let value = try read()
+        guard value.grant == nil else { throw PlanFailure.denied }
+        guard value.usedHTTPS != true || https != nil else { throw PlanFailure.denied }
+        try save(value)
+        let returning = https == nil && value.client?.isEmpty == false && value.subject?.isEmpty == false
+        return Registration(host: value.host, client: value.client, idTokenHint: returning ? value.idToken : nil)
+    }
+
+    private func call(_ route: String, token: String? = nil, form: [String:String]? = nil, body: Data? = nil) async throws -> Data {
+        try Task.checkCancellation()
+        var req = URLRequest(url: URL(string: route)!)
+        if let token { req.setValue("Bearer " + token, forHTTPHeaderField: "Authorization") }
+        if let form {
+            req.httpMethod = "POST"
+            req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            req.httpBody = Data(PlanLogin.form(form).utf8)
+        } else if let body {
+            req.httpMethod = "POST"
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+            req.httpBody = body
+        }
+        let (data, response) = try await session.data(for: req)
+        guard let http = response as? HTTPURLResponse else { throw PlanFailure.network }
+        if http.statusCode != 200, form?["grant_type"] == "refresh_token" {
+            throw PlanLogin.refreshError(status: http.statusCode, data: data)
+        }
+        if http.statusCode == 400 && form != nil { throw PlanFailure.denied }
+        guard http.statusCode == 200 else { throw PlanFailure.status(http.statusCode) }
+        guard data.count <= 8_000_000 else { throw PlanFailure.tooLarge }
+        return data
+    }
+
+    func authorize(_ login: PlanLogin, callback: URL) async throws {
+        let pair = try login.resolve(callback)
+        var record = try read()
+        guard record.client == login.registered, record.grant == nil else { throw PlanFailure.denied }
+        record.client = pair.client
+        if login.https != nil {
+            // Exchange validates identity and plan access before committing a new client.
+            record.usedHTTPS = true
+        } else {
+            guard record.usedHTTPS != true else { throw PlanFailure.denied }
+            try save(record)
+        }
+        version += 1
+        discardCatalog()
+        _ = try await exchange(record, version: version, login: login, code: pair.code)
+    }
+
+    private func exchange(_ old: PlanRecord, version expected: Int, login: PlanLogin? = nil, code: String? = nil) async throws -> PlanRecord.Grant {
+        struct Response: Decodable {
+            let access_token, token_type: String
+            let id_token, refresh_token, scope: String?
+            let expires_in: Double
+        }
+        guard let client = old.client else { throw PlanFailure.signedOut }
+        var values = ["client_id":client, "resource":PlanLogin.resource]
+        if let login, let code {
+            values["grant_type"] = "authorization_code"
+            values["code"] = code
+            values["redirect_uri"] = login.redirect
+            values["code_verifier"] = login.verifier
+        } else if let grant = old.grant {
+            values["grant_type"] = "refresh_token"
+            values["refresh_token"] = grant.refresh
+        } else { throw PlanFailure.signedOut }
+        // Fetch public keys first so a transient discovery outage cannot lose a rotating refresh token.
+        let keys = try await call(PlanLogin.auth + "/.well-known/jwks.json")
+        guard version == expected else { throw CancellationError() }
+        let bytes = try await call(PlanLogin.auth + "/api/accounts/oauth/token", form: values)
+        let token = try JSONDecoder().decode(Response.self, from: bytes)
+        guard token.token_type.lowercased() == "bearer", token.expires_in > 0, !token.access_token.isEmpty,
+              let refresh = token.refresh_token ?? old.grant?.refresh, !refresh.isEmpty else { throw PlanFailure.invalid }
+        let scopes = token.scope.map { Set($0.split(separator: " ").map(String.init)) } ?? old.grant?.scopes ?? []
+        guard scopes.isSuperset(of: ["chatgpt.tokens.use.direct","resource.invoke"]) else {
+            throw PlanFailure.noPermission
+        }
+        var value = old
+        if let jwt = token.id_token {
+            let sub = try PlanLogin.identity(token: jwt, client: client, nonce: login?.nonce, keys: keys)
+            guard old.subject == nil || old.subject == sub else { throw PlanFailure.denied }
+            value.subject = sub
+            // A refresh may omit the ID token. Only replace it after validating a new one.
+            value.idToken = value.usedHTTPS == true ? nil : jwt
+        } else if login != nil || old.subject == nil { throw PlanFailure.denied }
+        try Task.checkCancellation()
+        guard version == expected else { throw CancellationError() }
+        let grant = PlanRecord.Grant(access: token.access_token, refresh: refresh, scopes: scopes,
+                                     expires: Date().addingTimeInterval(token.expires_in))
+        value.grant = grant
+        try save(value)
+        return grant
+    }
+
+    private func current(rejected: String? = nil) async throws -> PlanRecord.Grant {
+        if let refreshing { return try await refreshing.value }
+        var value = try read()
+        guard let grant = value.grant else { throw PlanFailure.signedOut }
+        if grant.expires.timeIntervalSinceNow > 60 && grant.access != rejected { return grant }
+        let expected = version
+        let job = Task { [value] in try await exchange(value, version: expected) }
+        refreshing = job
+        defer { if expected == version { refreshing = nil } }
+        do { return try await job.value }
+        catch PlanFailure.signedOut {
+            if version == expected { value.grant = nil; try save(value) }
+            throw PlanFailure.signedOut
+        }
+    }
+
+    func disconnect() async throws -> Bool {
+        version += 1
+        refreshing?.cancel()
+        refreshing = nil
+        discardCatalog()
+        var value = try read()
+        let refresh = value.grant?.refresh
+        guard value.grant != nil || value.idToken != nil else { return true }
+        value.grant = nil
+        value.idToken = nil
+        try save(value)
+        guard let token = refresh, let client = value.client else { return true }
+        let form = ["token":token, "token_type_hint":"refresh_token", "client_id":client]
+        for attempt in 0...1 {
+            do {
+                _ = try await call(PlanLogin.auth + "/api/accounts/oauth/revoke", form: form)
+                return true
+            } catch {
+                if attempt == 0 { try? await Task.sleep(for: .seconds(1)) }
+            }
+        }
+        return false
+    }
+
+    /// Only catalog metadata is requested during a recording. The translation
+    /// itself remains gated by the final transcript and the captured mode.
+    func prepareVoiceCatalog(for microphone: MicrophoneTranslation) {
+        guard !Task.isCancelled, freshCatalog == nil else { return }
+        if let job = upcoming, job.started.timeIntervalSinceNow > -catalogLifetime { return }
+        upcoming?.work.cancel()
+        let expected = version
+        let id = UUID()
+        let work = Task {
+            try Task.checkCancellation()
+            guard expected == version, await microphone.mayPrepare else { throw CancellationError() }
+            let grant = try await current()
+            guard await microphone.mayPrepare, expected == version else { throw CancellationError() }
+            try Task.checkCancellation()
+            return try await call(PlanLogin.resource + "/models", token: grant.access)
+        }
+        upcoming = (id, Date(), work)
+        Task {
+            do {
+                let bytes = try await work.value
+                guard upcoming?.id == id, expected == version else { return }
+                catalog = (Date(), bytes)
+                upcoming = nil
+            } catch {
+                // A failed speculative fetch must not poison the next recording.
+                if upcoming?.id == id { upcoming = nil }
+            }
+        }
+    }
+
+    func translate(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage) async throws -> PlanTranslation {
+        let expected = version
+        let grant = try await current()
+        guard expected == version else { throw CancellationError() }
+        do {
+            return try await perform(input, source: source, target: target, grant: grant, expected: expected)
+        } catch PlanFailure.signedOut {
+            // A 401 can arrive before local expiry. Refresh once, without replaying timeouts or partial replies.
+            try Task.checkCancellation()
+            guard expected == version else { throw CancellationError() }
+            discardCatalog()
+            let renewed = try await current(rejected: grant.access)
+            guard expected == version else { throw CancellationError() }
+            do { return try await perform(input, source: source, target: target, grant: renewed, expected: expected) }
+            catch PlanFailure.signedOut { throw PlanFailure.noPermission }
+        }
+    }
+
+    private func perform(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage,
+                         grant: PlanRecord.Grant, expected: Int) async throws -> PlanTranslation {
+        do {
+            let models: Data
+            if let freshCatalog {
+                models = freshCatalog
+            } else if case .transcript = input, let job = upcoming, job.started.timeIntervalSinceNow > -catalogLifetime {
+                models = try await job.work.value
+                try Task.checkCancellation()
+                guard expected == version else { throw CancellationError() }
+            } else {
+                models = try await call(PlanLogin.resource + "/models", token: grant.access)
+                guard expected == version else { throw CancellationError() }
+                catalog = (Date(), models)
+            }
+            let (input, model) = try PlanWire.select(input, source: source, target: target, catalog: models)
+            let body = try PlanWire.request(input, source: source, target: target, model: model)
+            let bytes = try await call(PlanLogin.resource + "/responses", token: grant.access, body: body)
+            guard expected == version else { throw CancellationError() }
+            return try PlanWire.result(bytes, input: input, source: source)
+        } catch PlanFailure.unavailable {
+            discardCatalog()
+            throw PlanFailure.unavailable
+        }
+    }
+}

@@ -2,23 +2,23 @@
 
 **English** | [Русский](README.ru.md)
 
-Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
+Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac and ARM64 Android**. Download the models and voices you need before a trip. Offline translation works without an account.
 
-iOS 1.2.0 enables native iPad layouts and adaptive iPhone Duo layouts. [Device-support verification](docs/publication/ios-device-support-2026-10-25.md). iOS 1.2.0 (75) is resubmitted to App Review with iPad and Duo screenshots in four languages and is Waiting for Review. Duo also includes three Russian unfolded views. This candidate is not installed on the test phone. [Candidate details](docs/publication/ios-1.2.0-2026-10-25/README.md).
+The **Kat 1.3.0 source for iOS and macOS** adds optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
 
 [App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.
 
-**Next release:** iOS 1.2.0 (75) is Waiting for Review; release after approval remains manual. [Release package](docs/publication/ios-1.2.0-2026-10-25/README.md). The experimental phrase-by-phrase voice mode is optional and may miss or change words.
+Auto tries ChatGPT first for text and images and can fall back to an installed model. On iPhone and iPad, Online mode can also send the final speech transcript with separate permission. On Mac, voice translation stays on the device in all modes.
 
-**Privacy:** processing and history stay on your device; model downloads require an internet connection. Recognition, translation and speech availability depend on the language, model and hardware. Check important numbers, names and conditions against the original.
+**Privacy.** Kat starts in Offline mode. For online translation, OpenAI receives your language choices and either text or the entire selected image, including screenshots. Recordings, audio files, speech playback and history stay on the device. Revoke consent in Translation and ChatGPT settings. [Privacy policy](https://etcusr.github.io/kat-translator/privacy/#en). Check important details against the original.
 
 **GPL-3.0-or-later.** [License](LICENSE) · [Third-party licenses](docs/LICENSING.md) · [Repository privacy](docs/REPOSITORY_PRIVACY.md).
 
 ## Interface preview
 
-Upcoming Apple update; iPhone simulator captures. [All languages and capture details](docs/publication/2026-10-22/README.md).
+Earlier Kat interface in the iPhone simulator. [All languages and capture details](docs/publication/2026-10-22/README.md).
 
 <p>
 <a href="site/assets/screenshots/2026-10-22/ios/en/01-text.png"><img src="site/assets/screenshots/2026-10-22/ios/en/01-text.png" width="240" alt="Text translation"></a>

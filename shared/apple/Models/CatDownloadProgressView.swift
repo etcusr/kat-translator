@@ -7,6 +7,15 @@ struct CatDownloadProgressView: View {
     var total: Double
     var isActive = true
     var label: String? = nil
+    var showsStory = false
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSize
+    private var compact: Bool { verticalSize == .compact }
+    #else
+    private var compact: Bool { false }
+    #endif
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var story: Bool { showsStory && !compact && !typeSize.isAccessibilitySize }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var motion = CatProgressMotion(progress: 0, now: 0)
@@ -17,15 +26,19 @@ struct CatDownloadProgressView: View {
         guard total.isFinite, total > 0, value.isFinite else { return 0 }
         return min(1, max(0, value / total))
     }
-    private var animating: Bool { isActive && !reduceMotion && scenePhase == .active }
+    private var animating: Bool { !story && isActive && !reduceMotion && scenePhase == .active }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if let label { Text(label).font(.caption).foregroundStyle(.secondary) }
-            GeometryReader { geometry in
-                CatProgressDrawing(motion: motion, coat: coat)
-                    .frame(width: 68, height: 54)
-                    .offset(x: max(0, geometry.size.width - 68) * motion.position)
-            }.frame(height: 54).accessibilityHidden(true)
+            if story {
+                WinterLoadingView(active: isActive, heightLimit: 118)
+            } else {
+                GeometryReader { geometry in
+                    CatProgressDrawing(motion: motion, coat: coat)
+                        .frame(width: 68, height: 54)
+                        .offset(x: max(0, geometry.size.width - 68) * motion.position)
+                }.frame(height: 54).accessibilityHidden(true)
+            }
             CatProgressTrack(fraction: fraction)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(label ?? L10n.text("Загрузка"))
@@ -36,14 +49,18 @@ struct CatDownloadProgressView: View {
             motion = CatProgressMotion(progress: fraction, now: ProcessInfo.processInfo.systemUptime)
         }
         .onChange(of: fraction) { _, _ in
+            guard !story else { return }
             latestFraction = fraction
             if !animating { motion = CatProgressMotion(progress: fraction, now: ProcessInfo.processInfo.systemUptime) }
         }
         .task(id: animating) {
             guard animating else {
+                if story { return }
                 motion = CatProgressMotion(progress: fraction, now: ProcessInfo.processInfo.systemUptime)
                 return
             }
+            latestFraction = fraction
+            motion = CatProgressMotion(progress: fraction, now: ProcessInfo.processInfo.systemUptime)
             while !Task.isCancelled {
                 var next = motion
                 next.advance(progress: latestFraction, active: true, now: ProcessInfo.processInfo.systemUptime)

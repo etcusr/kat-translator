@@ -1,0 +1,42 @@
+{
+  "base": "ea63ac36fcadb8a6611d0f58a8e4a0e7dd4381e2",
+  "upstream": "ff94e1411a9936b7a60d9608e571adcb404a2ad6",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Assets/PocketTtsConstantsLoader.swift",
+      "original_sha256": "ca55b7218c9541bfc0f5dab4fb32dc86e117f3caf69ca05ad9b7c206f4e6f7c0",
+      "sha256": "f605cac1ba8b77070c776ebf202bf274c00d48e6374e723cb9c25b740ecabeb4"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Pipeline/PocketTtsSynthesizer.swift",
+      "original_sha256": "5c5c2d36074b84a95d27928ee849b98b7b64a3f88ef469cb3eb683110c3d401c",
+      "sha256": "aa1c3a3bb182423c6b6b60e1ef3ad45e7890fec5bd995e1ebf703eabbe20e940"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Pipeline/PocketTtsStateEngine.swift",
+      "original_sha256": "6341587ee7ac80b6a718d1c461fa78b43a854af10b29b3e5343f81284bab880b",
+      "sha256": "1ac1d85f4484610e29d691c66d689abcb8ade3dd08682deef7326ae02aec887f"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallEngine.swift",
+      "original_sha256": null,
+      "sha256": "e4a40dfe0c42c45a3ae02a2e131b2dcd1176662d01c271554b6f439b8de6812c"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallManager.swift",
+      "original_sha256": null,
+      "sha256": "e4774c32ec0ce1b751c6aad066ba1966ed27b493bed0e949fc11238326b7f680"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallModel.swift",
+      "original_sha256": null,
+      "sha256": "2bcaadb1947270edce25f62e8df899f5ed38866f03acd771c8a12a2da5c37bbe"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift",
+      "original_sha256": null,
+      "sha256": "2a61b0487eefdbd512e0ba53cbe3956d8cfef1966cad2af65463349f4d7778de"
+    }
+  ]
+}

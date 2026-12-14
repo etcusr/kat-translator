@@ -7,6 +7,7 @@ import OfflineCore
 /// packages (CTranslate2 on both).
 final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     private let llama: any TranslationBackend
+    private let vox: any TranslationBackend
     private let compact: any TranslationBackend
     private let opus: any TranslationBackend
     private let directions: any TranslationBackend
@@ -30,17 +31,19 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
         #if os(macOS)
         self.llama = RetainedTranslationBackend(base: llama ?? Self.indexBackend(), idleSeconds: Self.idleSeconds)
         self.opus = RetainedTranslationBackend(base: opus ?? Self.opusBackend(), idleSeconds: Self.idleSeconds)
+        vox = RetainedTranslationBackend(base: VoxTranslationBackend(), idleSeconds: Self.idleSeconds)
         compact = RetainedTranslationBackend(base: LlamaTranslationBackend(), idleSeconds: Self.idleSeconds)
         directions = RetainedTranslationBackend(base: opusDirections ?? OpusTranslationBackend(directionCapacity: 2), idleSeconds: Self.idleSeconds)
         residencyObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: nil) { [weak self] _ in
             guard let self else { return }
             let seconds = Self.idleSeconds
-            Task { for backend in [self.llama, self.compact, self.opus, self.directions] {
+            Task { for backend in [self.llama, self.compact, self.vox, self.opus, self.directions] {
                 await (backend as? RetainedTranslationBackend)?.setIdleTimeout(seconds)
             } }
         }
         #else
         self.llama = llama ?? Self.indexBackend(); self.opus = opus ?? Self.opusBackend()
+        vox = VoxTranslationBackend()
         compact = self.llama
         directions = opusDirections ?? OpusTranslationBackend()
         #endif
@@ -54,8 +57,9 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     private var active: any TranslationBackend {
         lock.lock(); defer { lock.unlock() }
         switch model {
+        case .voxNexus: return vox
         case .opusBig: return opus
-        case .opusDirections: return directions
+        case .opusDirections, .opusTiny: return directions
         case .index2B: return compact
         default: return llama
         }
@@ -88,6 +92,6 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
                         completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
         try await active.translateReady(texts: texts, source: source, target: target, progress: progress, completed: completed)
     }
-    func cancel() { llama.cancel(); compact.cancel(); opus.cancel(); directions.cancel() }
-    func unload() async { cancel(); await llama.unload(); await compact.unload(); await opus.unload(); await directions.unload() }
+    func cancel() { vox.cancel(); llama.cancel(); compact.cancel(); opus.cancel(); directions.cancel() }
+    func unload() async { cancel(); await vox.unload(); await llama.unload(); await compact.unload(); await opus.unload(); await directions.unload() }
 }

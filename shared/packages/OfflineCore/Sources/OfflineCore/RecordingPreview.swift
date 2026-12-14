@@ -54,6 +54,17 @@ public struct RecordingPreviewResult: Sendable {
     private let trace: @MainActor (String) -> Void
     private let requestedSource: SpeechLanguage?
     private let requestedTarget: SpeechLanguage
+    private let allowIndependentOverlap: Bool
+    // At most one speculative recognition, owned by the drain job. Its input
+    // boundary is immutable and is never published before the preceding MT.
+    private struct Lookahead {
+        let start: Int
+        let end: Int
+        let source: SpeechLanguage
+        let task: Task<ASRResult, Error>
+    }
+    private var translatingBoundary: (end: Int, source: SpeechLanguage)?
+    private var lookahead: Lookahead?
     private var result = RecordingPreviewResult()
     private var pendingEnd: (end: Int, quiet: Bool)?
     private var previousTranscript = ""
@@ -67,22 +78,25 @@ public struct RecordingPreviewResult: Sendable {
                 translate: @escaping @MainActor (String, SpeechLanguage, SpeechLanguage) async throws -> TranslationResult,
                 prepareSpeech: (@MainActor (String, SpeechLanguage) async throws -> RecordingPreviewSpeech?)?,
                 publish: @escaping @MainActor (RecordingPreviewResult) -> Void,
-                trace: @escaping @MainActor (String) -> Void = { _ in }) {
-        requestedSource = source; requestedTarget = target; self.snapshot = snapshot
+                trace: @escaping @MainActor (String) -> Void = { _ in },
+                allowIndependentOverlap: Bool = false) {
+        requestedSource = source; requestedTarget = target; self.snapshot = snapshot; self.allowIndependentOverlap = allowIndependentOverlap
         self.recognize = recognize; self.translate = translate; self.prepareSpeech = prepareSpeech; self.publish = publish; self.trace = trace
     }
     public func offer(end: Int, endsInSilence: Bool = true) {
         guard !closed, !suspended, end > result.committedSamples else { return }
         if end >= (pendingEnd?.end ?? 0) { pendingEnd = (end, endsInSilence) }
         if job == nil { job = Task { await drain() } }
+        else { startLookaheadIfPossible() }
     }
     public func suspend(reason: String) {
         trace("preview.suspend." + reason)
         suspended = true; pendingEnd = nil; result.fallbackReason = reason
+        lookahead?.task.cancel()
         job?.cancel() // Preserve committed blocks, cancel only the speculative work in flight.
         if reason == "memory-warning" { result.firstSpeech = nil }
     }
-    public func cancel() { cancelled = true; closed = true; pendingEnd = nil; job?.cancel() }
+    public func cancel() { cancelled = true; closed = true; pendingEnd = nil; lookahead?.task.cancel(); job?.cancel() }
     public func waitForIdle() async { await job?.value }
     public func finish(end: Int? = nil, speechEnd: Int? = nil) async -> RecordingPreviewResult {
         closed = true
@@ -184,29 +198,81 @@ public struct RecordingPreviewResult: Sendable {
         recognitionStart += cut.endSample
         previousTranscript = ""
     }
+    private func startLookaheadIfPossible() {
+        guard allowIndependentOverlap, !closed, !cancelled, !suspended,
+              lookahead == nil, let boundary = translatingBoundary,
+              let next = pendingEnd, next.quiet, next.end > boundary.end,
+              next.end - boundary.end <= Self.maxWindowSamples else { return }
+        let start = boundary.end, end = next.end, source = boundary.source
+        let task = Task {
+            try check()
+            let audio = try await snapshot(start..<end)
+            try check()
+            trace("preview.lookahead.start.samples=\(audio.samples.count)")
+            let value = try await recognize(audio, source)
+            try check()
+            return value
+        }
+        lookahead = Lookahead(start: start, end: end, source: source, task: task)
+    }
+
     private func drain() async {
         defer { job = nil }
-        while let request = pendingEnd, !cancelled, !suspended {
+        while !cancelled, !suspended {
+            var prefetched: ASRResult?
+            if let candidate = lookahead {
+                // Keep the handle visible until the child finishes; cancel/suspend
+                // can still reach it while this await releases the main actor.
+                let start = ProcessInfo.processInfo.systemUptime
+                let response = await candidate.task.result
+                result.processingSeconds += ProcessInfo.processInfo.systemUptime - start
+                lookahead = nil
+                guard !cancelled, !suspended, !Task.isCancelled else { break }
+                if case .success(let value) = response {
+                    if candidate.start == recognitionStart, candidate.source == result.source,
+                       let next = pendingEnd, next.end == candidate.end, next.quiet,
+                       value.engineID == RecognitionCatalog.ultraID, value.segments.isEmpty {
+                        prefetched = value
+                        trace("preview.lookahead.use")
+                    } else {
+                        // A newer coalesced boundary or changed contract invalidates
+                        // the draft. Re-run the exact old serial path on the latest range.
+                        result.asrSeconds += value.processingSeconds
+                        trace("preview.lookahead.discard")
+                    }
+                } else { trace("preview.lookahead.retry") }
+            }
+            guard let request = pendingEnd else { break }
             let end = request.end
             pendingEnd = nil
             guard end > result.committedSamples else { continue }
-            await process(end: end, quiet: request.quiet, final: false)
+            await process(end: end, quiet: request.quiet, final: false, prefetched: prefetched)
         }
+        if let candidate = lookahead {
+            candidate.task.cancel()
+            _ = await candidate.task.result
+            lookahead = nil
+        }
+        translatingBoundary = nil
     }
     /// Without a confirmed sentence every pause re-recognized everything since the last commit, up to the whole
     /// recording, copying it each time. Past this window the preview stops and Stop processes the rest (audit 22.10, iOS M5).
     static let maxWindowSamples = 90 * 16_000
-    private func process(end: Int, quiet: Bool, final: Bool) async {
+    private func process(end: Int, quiet: Bool, final: Bool, prefetched: ASRResult? = nil) async {
         guard end - recognitionStart <= Self.maxWindowSamples else {
             trace("preview.suspend.window-limit"); result.fallbackReason = "window-limit"; suspended = true; pendingEnd = nil; return
         }
         let start = ProcessInfo.processInfo.systemUptime
-        defer { result.processingSeconds += ProcessInfo.processInfo.systemUptime - start }
+        defer { translatingBoundary = nil; result.processingSeconds += ProcessInfo.processInfo.systemUptime - start }
         do {
-            let audio = try await snapshot(recognitionStart..<end)
-            try check()
-            trace("preview.asr.start.samples=\(audio.samples.count)")
-            let asr = try await recognize(audio, result.source ?? requestedSource)
+            let asr: ASRResult
+            if let prefetched { asr = prefetched }
+            else {
+                let audio = try await snapshot(recognitionStart..<end)
+                try check()
+                trace("preview.asr.start.samples=\(audio.samples.count)")
+                asr = try await recognize(audio, result.source ?? requestedSource)
+            }
             try check(); result.asrSeconds += asr.processingSeconds
             let transcript = asr.text.trimmingCharacters(in: .whitespacesAndNewlines)
             let selected = completedPrefix(asr, sampleCount: end - recognitionStart, quiet: quiet, final: final)
@@ -223,9 +289,19 @@ public struct RecordingPreviewResult: Sendable {
             let text = selected.text
             let source = result.source ?? requestedSource ?? asr.language
             let target = requestedTarget
+            // Only a whole, quiet, non-timestamped Ultra utterance has an
+            // independent following range under the existing commit rules.
+            // Never speculate on LocalAgreement context or automatic languages.
+            if allowIndependentOverlap, !final, quiet, !usesTimestamps, contextText.isEmpty,
+               asr.engineID == RecognitionCatalog.ultraID, asr.segments.isEmpty,
+               requestedSource == source, selected.samples == end - recognitionStart, source != target {
+                translatingBoundary = (end, source)
+                startLookaheadIfPossible()
+            }
             trace("preview.mt.start")
             let mt = source == target ? TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 0)
                 : try await translate(text, source, target)
+            translatingBoundary = nil
             try check()
             let translated = mt.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !translated.isEmpty else { throw PipelineError.inference }

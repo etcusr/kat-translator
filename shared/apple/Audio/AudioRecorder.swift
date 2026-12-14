@@ -127,6 +127,48 @@ private struct RecordingEngineStartup: @unchecked Sendable {
     }
 }
 
+#if os(iOS)
+@MainActor enum RecordingAudioSession {
+    struct Failure: LocalizedError {
+        let code: Int
+        var occupied: Bool {
+            switch AVAudioSession.ErrorCode(rawValue: code) {
+            case .insufficientPriority, .cannotInterruptOthers, .siriIsRecording: return true
+            default: return false
+            }
+        }
+        var errorDescription: String? {
+            let message = occupied
+                ? L10n.text("Микрофон занят. Завершите звонок или голосовой сеанс и повторите запись.")
+                : L10n.text("Не удалось включить микрофон. Проверьте подключение гарнитуры и повторите запись.")
+            return message + " (iOS \(code))"
+        }
+    }
+
+    /// Wait once for an audio route transition. Never interrupt a higher-priority session.
+    static func activate(isCurrent: () -> Bool, attempt: (AVAudioSession.Mode) throws -> Void) async throws {
+        for mode: AVAudioSession.Mode in [.measurement, .default] {
+            guard isCurrent(), !Task.isCancelled else { throw CancellationError() }
+            do {
+                try attempt(mode)
+                return
+            } catch is CancellationError { throw CancellationError() }
+            catch {
+                let failure = Failure(code: (error as NSError).code)
+                RecordingStopTrace.mark("start.sessionFailed.\(failure.code)")
+                guard mode == .measurement, !failure.occupied else { throw failure }
+                try await Task.sleep(for: .milliseconds(200))
+            }
+        }
+    }
+
+    static func prepare(_ session: AVAudioSession, mode: AVAudioSession.Mode) throws {
+        try session.setCategory(.playAndRecord, mode: mode, options: [.defaultToSpeaker])
+        try session.setActive(true)
+    }
+}
+#endif
+
 @MainActor final class AudioRecorder: ObservableObject {
     let microphoneActivity = MicrophoneActivityState()
     @Published private(set) var isRecording = false
@@ -233,9 +275,14 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         RecordingStopTrace.mark("start.sessionBegin")
-        try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker])
-        try session.setActive(true)
+        try await RecordingAudioSession.activate(isCurrent: {
+            self.generation == operation && AppPlatform.isActive
+        }) { mode in
+            try RecordingAudioSession.prepare(session, mode: mode)
+        }
         activatedSession = true
+        guard generation == operation, !Task.isCancelled, AppPlatform.isActive else { throw CancellationError() }
+        guard session.sampleRate > 0, session.inputNumberOfChannels > 0 else { throw AudioError.invalidFormat }
         RecordingStopTrace.mark("start.sessionReady")
         #endif
         #if os(iOS)
@@ -280,6 +327,9 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         catch {
             engineStartInFlight = false; inputQueue = capture
             guard generation == operation, !Task.isCancelled else { throw CancellationError() }
+            if (error as NSError).domain == NSOSStatusErrorDomain {
+                throw RecordingAudioSession.Failure(code: (error as NSError).code)
+            }
             throw error
         }
         engineStartInFlight = false; inputQueue = capture

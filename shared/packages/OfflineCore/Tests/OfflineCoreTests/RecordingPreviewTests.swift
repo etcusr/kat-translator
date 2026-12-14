@@ -362,4 +362,112 @@ import XCTest
         XCTAssertEqual(policy.lastSpeechEnd, 102_400)
         XCTAssertGreaterThan(boundaries[0], policy.lastSpeechEnd)
     }
+
+    func testUltraLookaheadOverlapsAndPublishesInOrder() async {
+        var ranges: [Range<Int>] = [], published: [String] = []
+        var firstMT: CheckedContinuation<TranslationResult, Never>?
+        var nextRecognized = false
+        let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+            snapshot: { range in ranges.append(range); return CapturedAudio(samples: [Float(range.lowerBound)]) },
+            recognize: { audio, _ in
+                if audio.samples[0] > 0 { nextRecognized = true }
+                return ASRResult(text: audio.samples[0] == 0 ? "First." : "Second.", language: .english, processingSeconds: 0.1, engineID: RecognitionCatalog.ultraID)
+            }, translate: { text, _, _ in
+                if text == "First." { return await withCheckedContinuation { firstMT = $0 } }
+                return TranslationResult(text: "Second translation.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1)
+            }, prepareSpeech: nil, publish: { published.append($0.sourceText) }, allowIndependentOverlap: true)
+        worker.offer(end: 32_000)
+        while firstMT == nil { await Task.yield() }
+        worker.offer(end: 64_000)
+        for _ in 0..<1000 where !nextRecognized { await Task.yield() }
+        XCTAssertTrue(nextRecognized, "Second ASR must finish while first MT is held")
+        XCTAssertTrue(published.isEmpty)
+        firstMT?.resume(returning: TranslationResult(text: "First translation.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1))
+        let result = await worker.finish()
+        XCTAssertEqual(ranges, [0..<32_000, 32_000..<64_000])
+        XCTAssertEqual(published, ["First.", "First. Second."])
+        XCTAssertEqual(result.committedSamples, 64_000)
+        XCTAssertEqual(result.translatedText, "First translation. Second translation.")
+    }
+
+    func testUltraLookaheadDiscardsSupersededBoundary() async {
+        var ranges: [Range<Int>] = []
+        var firstMT: CheckedContinuation<TranslationResult, Never>?
+        var draft: CheckedContinuation<ASRResult, Never>?
+        var translated: [String] = []
+        let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+            snapshot: { range in ranges.append(range); return CapturedAudio(samples: [Float(range.upperBound)]) },
+            recognize: { audio, _ in
+                let end = Int(audio.samples[0])
+                if end == 64_000 { return await withCheckedContinuation { draft = $0 } }
+                return ASRResult(text: end == 32_000 ? "First." : "Second and third.", language: .english, processingSeconds: 0.1, engineID: RecognitionCatalog.ultraID)
+            }, translate: { text, _, _ in
+                translated.append(text)
+                if text == "First." { return await withCheckedContinuation { firstMT = $0 } }
+                return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1)
+            }, prepareSpeech: nil, publish: { _ in }, allowIndependentOverlap: true)
+        worker.offer(end: 32_000)
+        while firstMT == nil { await Task.yield() }
+        worker.offer(end: 64_000)
+        while draft == nil { await Task.yield() }
+        worker.offer(end: 96_000)
+        draft?.resume(returning: ASRResult(text: "Wrong draft.", language: .english, processingSeconds: 0.1, engineID: RecognitionCatalog.ultraID))
+        firstMT?.resume(returning: TranslationResult(text: "First.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1))
+        let result = await worker.finish()
+        XCTAssertEqual(ranges, [0..<32_000, 32_000..<64_000, 32_000..<96_000])
+        XCTAssertEqual(translated, ["First.", "Second and third."])
+        XCTAssertEqual(result.sourceText, "First. Second and third.")
+        XCTAssertEqual(result.committedSamples, 96_000)
+    }
+
+    func testUltraLookaheadCancellationJoinsBeforeIdle() async {
+        var firstMT: CheckedContinuation<TranslationResult, Never>?
+        var draft: CheckedContinuation<ASRResult, Never>?
+        var published = false, idle = false
+        let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+            snapshot: { range in CapturedAudio(samples: [Float(range.lowerBound)]) },
+            recognize: { audio, _ in
+                if audio.samples[0] > 0 { return await withCheckedContinuation { draft = $0 } }
+                return ASRResult(text: "First.", language: .english, processingSeconds: 0.1, engineID: RecognitionCatalog.ultraID)
+            }, translate: { _, _, _ in await withCheckedContinuation { firstMT = $0 } },
+            prepareSpeech: nil, publish: { _ in published = true }, allowIndependentOverlap: true)
+        worker.offer(end: 32_000)
+        while firstMT == nil { await Task.yield() }
+        worker.offer(end: 64_000)
+        while draft == nil { await Task.yield() }
+        worker.cancel()
+        firstMT?.resume(returning: TranslationResult(text: "Late.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1))
+        let waiting = Task { await worker.waitForIdle(); idle = true }
+        for _ in 0..<30 { await Task.yield() }
+        XCTAssertFalse(idle)
+        draft?.resume(returning: ASRResult(text: "Late draft.", language: .english, processingSeconds: 0.1, engineID: RecognitionCatalog.ultraID))
+        await waiting.value
+        let result = await worker.finish()
+        XCTAssertTrue(idle)
+        XCTAssertFalse(published)
+        XCTAssertEqual(result.committedSamples, 0)
+    }
+
+    func testLookaheadNotUsedForWhisperOrAutomaticSource() async {
+        for source: SpeechLanguage? in [.english, nil] {
+            var firstMT: CheckedContinuation<TranslationResult, Never>?
+            var ranges: [Range<Int>] = []
+            let worker = RecordingPreviewCoordinator(source: source, target: .russian,
+                snapshot: { range in ranges.append(range); return CapturedAudio(samples: [Float(range.lowerBound)]) },
+                recognize: { audio, _ in ASRResult(text: audio.samples[0] == 0 ? "First." : "Second.", language: .english, processingSeconds: 0.1, engineID: source == nil ? RecognitionCatalog.ultraID : "whisper") },
+                translate: { text, _, _ in
+                    if text == "First." { return await withCheckedContinuation { firstMT = $0 } }
+                    return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1)
+                }, prepareSpeech: nil, publish: { _ in }, allowIndependentOverlap: true)
+            worker.offer(end: 32_000)
+            while firstMT == nil { await Task.yield() }
+            worker.offer(end: 64_000)
+            for _ in 0..<30 { await Task.yield() }
+            XCTAssertEqual(ranges, [0..<32_000])
+            firstMT?.resume(returning: TranslationResult(text: "First.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1))
+            let result = await worker.finish()
+            XCTAssertEqual(ranges, [0..<32_000, 32_000..<64_000])
+            XCTAssertEqual(result.committedSamples, 64_000)
+        }
+    }
 }

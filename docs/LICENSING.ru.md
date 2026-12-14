@@ -37,3 +37,9 @@ GPL-3.0-or-later применяется к оригинальному коду K
 ## Комплект исходников зависимостей
 
 [Локально собраны и проверены](licensing/2026-10-14/source-kit.md) 605 архивов и 9 frontend-файлов; URL/SHA-256, подмодули, патчи и воспроизводимые notices включены в репозиторий. Архивы хранятся отдельно от Git; [публичная доставка, подписи SDK и оставшиеся вопросы](licensing/2026-10-14/publication-and-sdk.md). Их наличие не заменяет независимую проверку полного corresponding source для фактически поставляемых бинарников и условий канала распространения.
+
+## Модели в Kat 1.3.0 для Apple
+
+**Powered by VoxNexus**. Для [VoxNexus MT 0.6B Q4_0](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) действуют VoxNexus MT Community License 1.0 и [условия Gemma](https://gemma.ai/resources/terms/), включая ограничения раздела 3.2. В приложении доступны исходные LICENSE, NOTICE, GEMMA_TERMS и документы движка. Перед дальнейшей поставкой модели проверьте разделы 1.5, 3–6 лицензии, требования к распространению и [регистрации](https://www.voxnexus.ai/community-license/register).
+
+[Исходники tinyasr](../Dependencies/sources/tinyasr/) распространяются по GPL-3.0-or-later. Библиотека и первые пять языковых пакетов используют ревизию `70ba462f`, другие 28 пакетов — `525b2b77`. Silero VAD распространяется по MIT. Для OPUS Tiny используются модели Helsinki-NLP для перевода с английского на русский и обратно под Apache-2.0. [Инструкции по сборке](publication/apple-1.3.0-build.md).

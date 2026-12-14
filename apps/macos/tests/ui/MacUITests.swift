@@ -325,6 +325,18 @@ final class MacUITests: XCTestCase {
         resultEditor.typeKey("v", modifierFlags: .command)
         XCTAssertEqual(resultEditor.value as? String, edited)
         copy.click(); XCTAssertEqual(board.string(forType: .string), edited)
+        let mode = app.segmentedControls["image.viewMode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 3))
+        mode.buttons.element(boundBy: 1).click()
+        XCTAssertTrue(app.images["image.overlay"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.images["image.original"].exists)
+        XCTAssertFalse(resultEditor.exists)
+        let zoom = app.buttons["image.overlay.zoom"]
+        XCTAssertTrue(zoom.isEnabled)
+        zoom.click(); zoom.click()
+        mode.buttons.element(boundBy: 0).click()
+        XCTAssertTrue(resultEditor.waitForExistence(timeout: 3))
+        XCTAssertEqual(resultEditor.value as? String, edited)
         let normal = XCTAttachment(screenshot: app.windows.firstMatch.screenshot()); normal.name = "image-actions"; normal.lifetime = .keepAlways; add(normal)
         share.click()
         let sharingMenu = app.popovers["ShareSheet.Popover"].buttons["AirDrop"]

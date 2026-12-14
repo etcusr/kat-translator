@@ -23,6 +23,9 @@ class IOSNoticesTests(unittest.TestCase):
         (self.root / 'manifest.json').write_text(json.dumps([
             {'file': 'dependency.txt', 'sha256': hashlib.sha256(data).hexdigest()}
         ]))
+        self.pocket = self.root / 'docs/licensing/2026-12-11/pocket-2m-attribution.txt'
+        self.pocket.parent.mkdir(parents=True)
+        self.pocket.write_bytes((SCRIPT.parents[1] / 'docs/licensing/2026-12-11/pocket-2m-attribution.txt').read_bytes())
         self.module.ROOT = self.module.SOURCE = self.root
 
     def test_crlf_source_survives_text_readback(self):
@@ -36,6 +39,11 @@ class IOSNoticesTests(unittest.TestCase):
     def test_modified_license_is_rejected(self):
         (self.root / 'dependency.txt').write_text('Different license')
         with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+            self.module.assemble()
+
+    def test_modified_pocket_attribution_is_rejected(self):
+        self.pocket.write_text('Different attribution')
+        with self.assertRaisesRegex(ValueError, 'Pocket attribution checksum mismatch'):
             self.module.assemble()
 
     def test_missing_license_is_rejected(self):

@@ -1,3 +1,16 @@
+/// A normal local recording may be translated after Stop. This hint never replaces an error.
+public enum RecordingPreviewHint: Equatable, Sendable {
+    case afterStop, thermal
+
+    public static func forCapture(fallback: String?, seen: Bool) -> Self? {
+        switch fallback {
+        case "model", "recognizer", "memory-saving": return seen ? nil : .afterStop
+        case "thermal": return .thermal
+        default: return nil
+        }
+    }
+}
+
 /// Keeps an abandoned permission/native startup in flight until its async call returns.
 public struct RecordingStartGate {
     private var generation = 0

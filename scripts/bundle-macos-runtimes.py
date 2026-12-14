@@ -164,6 +164,9 @@ compiled=subprocess.run([str(py/'bin/python3.11'),'-S','-m','compileall','-q','-
 # Third-party trees contain a few intentionally invalid test/template files; report, do not fail.
 if compiled.returncode: print('compileall: some files were skipped\n'+compiled.stdout[-2000:]+compiled.stderr[-2000:])
 
+if (root/'Dependencies/build/compact-translation/NOTICE').is_file():
+ subprocess.run([sys.executable, str(root/'scripts/compact-translation.py'), 'bundle', str(contents.parent), 'macosx'], check=True)
+
 # Declare repackaged SDKs after all runtime copies, before the app is signed.
 subprocess.run([sys.executable, str(root/"scripts/install-sdk-privacy-manifests.py"),
                 "--platform", "macos", "--app", str(contents.parent)], check=True)

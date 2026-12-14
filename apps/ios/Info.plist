@@ -22,7 +22,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.2</string>
+	<string>1.3.0</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -35,7 +35,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>78</string>
+	<string>79</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>app.kattranslator.model-download.*</string>
@@ -49,9 +49,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера для распознавания и перевода текста на устройстве. Изображения не отправляются на сервер.</string>
+	<string>Камера нужна для перевода текста. В режимах «Авто» и «Онлайн» выбранный снимок отправляется в OpenAI.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Запись речи для распознавания непосредственно на устройстве. Голос не отправляется на сервер.</string>
+	<string>Kat распознаёт речь на устройстве. В режиме «Онлайн» в ChatGPT отправляется только текст реплики.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Сохранение выбранного снимка с переводом в Фото.</string>
 	<key>NSSupportsLiveActivities</key>

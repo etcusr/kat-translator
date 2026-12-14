@@ -16,10 +16,13 @@ extension PackageDownloadCoordinator {
     /// Every file of the shortcut's package, including installed ones (for progress).
     func files(for shortcut: PackageShortcut) -> [ModelDownloader] {
         switch shortcut {
+        case .recognition(.tinyASR(let pack)):
+            return RecognitionPackages.definitions.first { $0.id == pack.id }.map { recognition.parts($0) } ?? []
         case .recognition(.whisper): return [whisper]
         case .recognition(.omnilingual): return [omnilingual]
         case .recognition(.ultra):
             return RecognitionPackages.definitions.first { $0.id == RecognitionCatalog.ultraID }.map { recognition.parts($0) } ?? []
+        case .recognition(.psy2Metal), .recognition(.psy2Split): return []
         case .translation: return []
         case .voice(let language): return language.hasVoice ? components(selectedVoice(language)) : []
         case .ocr(let language): return ocr(language).map { [$0] } ?? []
@@ -31,8 +34,11 @@ extension PackageDownloadCoordinator {
     /// Card anchor in ModelsView; nil for packages managed on their own screens (voices, OCR).
     func modelsCardID(for shortcut: PackageShortcut) -> String? {
         switch shortcut {
+        case .recognition(.tinyASR(let pack)): return PackageShortcut.cardID(pack.id)
         case .recognition(.ultra): return PackageShortcut.cardID(RecognitionCatalog.ultraID)
-        case .recognition: return files(for: shortcut).first.map { PackageShortcut.cardID($0.model.id) }
+        case .recognition(let kind):
+            if let id = kind.localPsy2ID { return PackageShortcut.cardID(id) }
+            return files(for: shortcut).first.map { PackageShortcut.cardID($0.model.id) }
         case .translation: return PackageShortcut.translationCardID
         case .voice, .ocr: return nil
         }
@@ -42,6 +48,10 @@ extension PackageDownloadCoordinator {
         let items = files(for: shortcut)
         let active = items.contains { $0.isManaging || [.downloading, .checking].contains($0.state.phase) || installing.contains($0.model.id) }
             || (shortcut == .recognition(.ultra) && recognition.busyID == RecognitionCatalog.ultraID)
+            || recognition.busyID.map { id in
+                guard case .recognition(.tinyASR(let pack)) = shortcut else { return false }
+                return pack.id == id
+            } == true
         guard active, !items.isEmpty else { return nil }
         return (items.reduce(0) { $0 + ($1.installedURL != nil ? $1.model.byteCount : min($1.state.receivedBytes, $1.model.byteCount)) },
                 items.reduce(0) { $0 + $1.model.byteCount })
@@ -52,7 +62,9 @@ extension PackageDownloadCoordinator {
         switch shortcut {
         case .recognition(.whisper): whisper.start(resuming: whisper.state.phase == .paused)
         case .recognition(.omnilingual): downloadVoice(omnilingual)
+        case .recognition(.tinyASR(let pack)): recognition.start(ids: [pack.id])
         case .recognition(.ultra): recognition.start(ids: [RecognitionCatalog.ultraID])
+        case .recognition(.psy2Metal), .recognition(.psy2Split): break
         case .translation: break
         case .voice(let language): if language.hasVoice { downloadVoice(selectedVoice(language)) }
         case .ocr(let language): if let item = ocr(language), item.installedURL == nil { item.start(resuming: item.state.phase == .paused) }
@@ -101,7 +113,7 @@ struct PackageHintLabel: View {
             Label(text, systemImage: "info.circle").foregroundStyle(.orange)
                 .fixedSize(horizontal: false, vertical: true)
             if let progress {
-                CatDownloadProgressView(value: Double(progress.received), total: Double(max(1, progress.total)))
+                CatDownloadProgressView(value: Double(progress.received), total: Double(max(1, progress.total)), showsStory: true)
                 Text(opensCard ? L10n.text("Показать загрузку") : L10n.text("Скачиваю: \(title)"))
                     .foregroundStyle(opensCard ? KatTheme.accent : Color.secondary)
             } else {
@@ -111,3 +123,126 @@ struct PackageHintLabel: View {
         }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
     }
 }
+
+#if os(iOS)
+/// The action owns its progress and retry state, including assembly after the
+/// last byte. The underlying downloaders survive screen and language changes.
+struct InlineDownload: View {
+    @ObservedObject var packages: PackageDownloadCoordinator
+    let files: [ModelDownloader]
+    let title: String
+    let id: String
+    let progressTitle: String
+    var assembling = false
+    var blocked = false
+    let start: () -> Void
+    @State private var spaceError: String?
+
+    var body: some View {
+        let missing = files.filter { !packages.downloadReady($0) }
+        let running = assembling || missing.contains {
+            $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase)
+        }
+        let bytes = DownloadAccessItem.maximumDownloadBytes(missing.map(\.downloadAccessItem))
+        let detail = spaceError ?? missing.compactMap { $0.state.error ?? packages.errors[$0.model.id] }.first
+        let failed = detail != nil || missing.contains { packages.downloadPackageFailed($0) }
+        VStack(alignment: .leading, spacing: 6) {
+            if running {
+                let total = files.reduce(Int64(0)) { $0 + $1.model.byteCount }
+                let done = files.reduce(Int64(0)) { value, item in
+                    value + (item.installedURL == nil ? min(item.state.receivedBytes, item.model.byteCount) : item.model.byteCount)
+                }
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(progressTitle).font(.subheadline)
+                    ProgressView(value: Double(done), total: Double(max(1, total)))
+                    Text(done < total ? L10n.bytes(done) + " / " + L10n.bytes(total) : L10n.text("Проверяю модели…"))
+                        .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                }.accessibilityElement(children: .combine).accessibilityIdentifier(id + ".progress")
+            } else {
+                if failed {
+                    Text(detail ?? L10n.text("Загрузка не завершена. Проверьте подключение и продолжите скачивание."))
+                        .font(.caption).foregroundStyle(.orange)
+                }
+                DownloadButton(items: missing) {
+                    let needed = missing.map { DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil) }
+                    guard packages.checkDownloadSpace(needed) else { spaceError = packages.errors["downloadSpace"]; return }
+                    spaceError = nil
+                    DownloadNotifications.$inlineSetup.withValue(true) { start() }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: failed ? "arrow.clockwise" : "arrow.down.circle")
+                        Text(title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                        if bytes > 0 { Text(L10n.bytes(bytes)).font(.caption).monospacedDigit().fixedSize() }
+                    }.frame(maxWidth: .infinity, minHeight: 34)
+                }.buttonStyle(.bordered).disabled(!packages.restored || files.isEmpty || blocked)
+                    .accessibilityIdentifier(id)
+            }
+        }.onChange(of: files.map { $0.model.id }) { _,_ in spaceError = nil }
+    }
+}
+
+struct PackageDownloadButton: View {
+    @ObservedObject var packages: PackageDownloadCoordinator
+    let shortcut: PackageShortcut
+    let title: String
+    let id: String
+
+    private var progressTitle: String {
+        switch shortcut {
+        case .voice(let language): L10n.text("Голос") + " · " + TranslationLanguage.name(language.rawValue)
+        case .recognition: L10n.text("Распознавание речи")
+        case .ocr: L10n.text("Распознавание текста")
+        case .translation: L10n.text("Перевод")
+        }
+    }
+
+    private var queued: Bool {
+        guard case .recognition(let kind) = shortcut else { return false }
+        switch kind {
+        case .tinyASR, .ultra: return packages.recognition.busyID != nil
+        default: return false
+        }
+    }
+    var body: some View {
+        let active = packages.downloadProgress(for: shortcut) != nil
+        InlineDownload(packages: packages, files: packages.files(for: shortcut), title: title, id: id,
+                       progressTitle: progressTitle, assembling: active, blocked: queued) {
+            packages.start(shortcut)
+        }
+        if queued && !active {
+            Text(L10n.text("Скачиваю выбранные пакеты…")).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct PairTranslationDownload: View {
+    @ObservedObject var packages: PackageDownloadCoordinator
+    let source: SpeechLanguage
+    let target: SpeechLanguage
+    let configure: () -> Void
+    var body: some View {
+        let pair = LanguageSetup(primaryID: source.rawValue, targetIDs: [target.rawValue], recognition: false, speech: false)
+        let selected = packages.selectedTranslation
+        let automatic = packages.autoTranslation
+        let plan = packages.autoPlan(pair)
+        let models = automatic ? plan.models : [selected]
+        let files = packages.setupTranslationFiles(pair, model: selected, automatic: automatic)
+        let accepted = packages.setupTermsAccepted(pair, model: selected)
+        let assembling = (models.contains(.opusBig) && packages.opus.installing)
+            || (automatic && plan.directions.contains { $0.installing })
+        VStack(alignment: .leading, spacing: 8) {
+            if files.isEmpty || !pair.isValid || (!automatic && !selected.supports(source: source, target: target))
+                || !accepted {
+                Button(L10n.text("Выбрать языки"), action: configure).buttonStyle(.bordered)
+            } else {
+                if models.contains(.voxNexus) { VoxNoticeView() }
+                InlineDownload(packages: packages, files: files, title: L10n.text("Скачать переводчик"),
+                               id: "download.translation", progressTitle: L10n.text("Загрузка модели перевода"), assembling: assembling, blocked: !accepted) {
+                    packages.startPairTranslation(pair, selected: selected, automatic: automatic)
+                }
+            }
+        }
+    }
+}
+#endif

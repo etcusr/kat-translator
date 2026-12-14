@@ -19,15 +19,29 @@ public struct PipelineFiles: Sendable {
     public func replacingTranslation(_ value: TranslationInstallation) -> PipelineFiles {
         PipelineFiles(asr: asr, translation: value.url, voices: voices, voiceModelIDs: voiceModelIDs,
             translationModel: value.model, omnilingual: omnilingual, ultra: ultra,
-            recognitionPreference: recognitionPreference, translationResolver: translationResolver)
+            recognitionPreference: recognitionPreference, compactASR: compactASR, translationResolver: translationResolver)
     }
     public let asr: URL?
-    public let translation: URL
+    /// nil prepares only local ASR and speech synthesis for an online microphone.
+    public let translation: URL?
+    fileprivate func localTranslation() throws -> URL {
+        guard let translation else { throw PlanFailure.noLocalModel }
+        return translation
+    }
     public let omnilingual: URL?
     public let ultra: URL?
+    public let compactASR: [String: URL]
     public let recognitionPreference: RecognitionPreference
     public func recognitionURL(for language: SpeechLanguage?) throws -> URL {
         switch recognitionPreference {
+        case .tinyASR:
+            if let language, TinyASRPack.pack(for: language) != nil {
+                for pack in TinyASRPack.allCases where pack.languages.contains(language) {
+                    if let url = compactASR[pack.id], url.lastPathComponent == pack.id { return url }
+                }
+                throw RecognitionError.downloadRequired
+            }
+            // Unsupported languages and automatic detection follow the classic route.
         case .automatic: break
         case .whisper:
             guard language == nil || language?.whisperCode != nil else { throw PipelineError.recognitionUnavailable }
@@ -37,7 +51,10 @@ public struct PipelineFiles: Sendable {
             guard RecognitionCatalog.prefersUltra(language) else { throw PipelineError.recognitionUnavailable }
             guard let ultra else { throw RecognitionError.downloadRequired }
             return ultra
-
+        case .psy2Metal, .psy2Split:
+            guard RecognitionCatalog.supportsPsy2(language) else { throw PipelineError.recognitionUnavailable }
+            guard let asr, asr.lastPathComponent == recognitionPreference.psy2PackageID else { throw RecognitionError.localPackageRequired }
+            return asr
         }
         guard let language, language.whisperCode == nil else {
             guard let asr else { throw RecognitionError.downloadRequired }
@@ -51,6 +68,7 @@ public struct PipelineFiles: Sendable {
     public func missingRecognitionPackage(for language: SpeechLanguage?) -> RecognitionPackageKind? {
         do { _ = try recognitionURL(for: language); return nil }
         catch RecognitionError.downloadRequired { return RecognitionCatalog.package(for: language, preference: recognitionPreference) }
+        catch RecognitionError.localPackageRequired { return RecognitionCatalog.package(for: language, preference: recognitionPreference) }
         catch { return nil }
     }
     public let translationModel: TranslationModel
@@ -59,12 +77,13 @@ public struct PipelineFiles: Sendable {
     public var russianVoice: URL? { voices[.russian] }
     public var englishVoice: URL? { voices[.english] }
     public func voice(_ language: SpeechLanguage) -> URL? { voices[language] }
-    public init(asr: URL?, translation: URL, voices: [SpeechLanguage: URL], voiceModelIDs: [SpeechLanguage: String] = [:], translationModel: TranslationModel = .index9B, omnilingual: URL? = nil, ultra: URL? = nil, recognitionPreference: RecognitionPreference = .automatic, translationResolver: TranslationResolver? = nil) {
+    public init(asr: URL?, translation: URL?, voices: [SpeechLanguage: URL], voiceModelIDs: [SpeechLanguage: String] = [:], translationModel: TranslationModel = .index9B, omnilingual: URL? = nil, ultra: URL? = nil, recognitionPreference: RecognitionPreference = .automatic, compactASR: [String: URL] = [:], translationResolver: TranslationResolver? = nil) {
+        self.compactASR = compactASR
         self.translationResolver = translationResolver
         self.recognitionPreference = recognitionPreference
         self.ultra = ultra; self.omnilingual = omnilingual; self.translationModel = translationModel; self.asr = asr; self.translation = translation; self.voices = voices; self.voiceModelIDs = voiceModelIDs
     }
-    public init(asr: URL?, translation: URL, russianVoice: URL?, englishVoice: URL?) {
+    public init(asr: URL?, translation: URL?, russianVoice: URL?, englishVoice: URL?) {
         self.init(asr: asr, translation: translation, voices: [.russian: russianVoice, .english: englishVoice].compactMapValues { $0 })
     }
 }
@@ -73,6 +92,19 @@ public enum ConversationMode: Sendable, Hashable { case voice, text, quick }
 public struct TranslationTiming: Sendable, Equatable {
     public let recognitionSeconds: Double?
     public let translationSeconds: Double
+    public let recognitionEngineID: String?
+    init(recognitionSeconds: Double?, translationSeconds: Double, recognitionEngineID: String? = nil) {
+        self.recognitionSeconds = recognitionSeconds
+        self.translationSeconds = translationSeconds
+        self.recognitionEngineID = recognitionEngineID
+    }
+    public var recognitionName: String? {
+        guard let id = recognitionEngineID else { return nil }
+        if TinyASRPack.allCases.contains(where: { $0.id == id }) { return "TinyASR" }
+        if id == ModelDescriptor.turbo.id { return "Whisper" }
+        if id == RecognitionCatalog.ultraID { return "Parakeet Ultra" }
+        return nil
+    }
     public var totalSeconds: Double { (recognitionSeconds ?? 0) + translationSeconds }
 }
 public struct ConversationFields: Sendable {
@@ -165,6 +197,10 @@ public struct ConversationFields: Sendable {
     private var nextSpeech: Task<PreparedSpeech?, Error>?
     private var files: PipelineFiles? { didSet { refreshRecognitionReadiness() } }
     public var showsTranslationPartials = false
+    /// Internal opt-in until live microphone and lower-memory device acceptance.
+    public var experimentalUltraPreviewOverlap = false
+    /// Research only. No effect on live speech, typed text or automatic playback.
+    public var experimentalIndex9BFileRecords = false
     private var partialRequest: UUID?
     private var memorySaving = false
     private var recognitionReleasePending = false
@@ -175,6 +211,58 @@ public struct ConversationFields: Sendable {
     private var mtLoaded = false
     private var loadedASRURL: URL? { didSet { refreshRecognitionReadiness() } }
     private var voiceLoaded: SpeechLanguage?
+    private var voicePreparation: Task<Void, Never>?
+
+    /// Load only the selected local voice. No synthesizer or player runs until
+    /// translation has finished. The backend has one context shared by all modes.
+    public func prepareMicrophoneVoice(target: SpeechLanguage, speakResult: Bool) {
+        guard isReady, isRecognitionReady, speakResult, !memorySaving, !isBusy, unloading == nil else { return }
+        startVoicePreparation(target)
+    }
+
+    private func startVoicePreparation(_ target: SpeechLanguage) {
+        guard !Task.isCancelled, voicePreparation == nil, voiceLoaded != target,
+              let voice = files?.voice(target) else { return }
+        let modelID = files?.voiceModelIDs[target]
+        voiceLoaded = nil
+        voicePreparation = Task { [weak self, speech] in
+            defer { self?.voicePreparation = nil }
+            do {
+                try Task.checkCancellation()
+                try await speech.load(directory: voice, language: target)
+                try Task.checkCancellation()
+                guard self?.files?.voice(target) == voice, self?.files?.voiceModelIDs[target] == modelID else {
+                    await speech.unload()
+                    return
+                }
+                self?.voiceLoaded = target
+            } catch {
+                // Optional warmup must not prevent translation. Playback can load on demand.
+                await speech.unload()
+            }
+        }
+    }
+
+    // A short recording can end before the single speech context has finished loading.
+    // Preview and streamed sentences use the same in-flight load as regular playback.
+    private func ensureVoice(_ target: SpeechLanguage, directory: URL, id: Int) async throws {
+        try check(id)
+        if let job = voicePreparation {
+            await job.value
+            try check(id)
+        }
+        guard voiceLoaded != target else { return }
+        voiceLoaded = nil
+        try await speech.load(directory: directory, language: target)
+        try check(id)
+        voiceLoaded = target
+    }
+
+    private func drainVoicePreparation() async {
+        guard let job = voicePreparation else { return }
+        job.cancel()
+        await job.value
+    }
     private var generation = 0
     private var active: Task<Void, Never>?
     private var unloading: Task<Void, Never>?
@@ -183,6 +271,7 @@ public struct ConversationFields: Sendable {
     }
     private var now: Double { ProcessInfo.processInfo.systemUptime }
     private func check(_ id: Int) throws { try Task.checkCancellation(); if id != generation { throw CancellationError() } }
+    public var preparedForOnlineVoice: Bool { isReady && files?.translation == nil }
     public func recognitionIsReady(for source: SpeechLanguage?, preference: RecognitionPreference? = nil) -> Bool {
         guard recognitionNeeded, asrLoaded, let files,
               preference == nil || preference == files.recognitionPreference,
@@ -216,6 +305,23 @@ public struct ConversationFields: Sendable {
             active = job; await job.value
         }
     }
+    // Only the two compact backends may overlap. On failure neither half can be reused.
+    private func loadVoxAndTinyASR(translation: URL, recognition: URL, id: Int) async throws {
+        do {
+            async let mt: Void = translator.load(modelURL: translation, model: .voxNexus)
+            async let input: Void = asr.load(modelURL: recognition)
+            _ = try await (mt, input)
+            try check(id)
+        } catch {
+            await asr.unload()
+            await translator.unload()
+            throw error
+        }
+        mtLoaded = true
+        asrLoaded = true
+        loadedASRURL = recognition
+    }
+
     public func prepare(_ files: PipelineFiles, memorySaving: Bool, recognitionLanguage: SpeechLanguage? = nil, resultMode: ConversationMode? = nil) async {
         guard !isBusy, unloading == nil else { return }
         if let resultMode { activeMode = resultMode }
@@ -228,6 +334,14 @@ public struct ConversationFields: Sendable {
             let start = now
             defer { isBusy = false; stage = ""; active = nil }
             do {
+                await drainVoicePreparation()
+                try check(id)
+                if let language = voiceLoaded,
+                   previousFiles?.voice(language) != files.voice(language) || previousFiles?.voiceModelIDs[language] != files.voiceModelIDs[language] {
+                    voiceLoaded = nil
+                    await speech.unload()
+                    try check(id)
+                }
                 if mtLoaded, memorySaving || previousFiles?.translation != files.translation || previousFiles?.translationModel != files.translationModel { await translator.unload(); mtLoaded = false }
                 try check(id)
                 // App callers pass the current input mode. Voice preparation includes every
@@ -235,23 +349,35 @@ public struct ConversationFields: Sendable {
                 let initialASR = resultMode == .voice ? try files.recognitionURL(for: recognitionLanguage)
                     : (resultMode == nil ? try? files.recognitionURL(for: recognitionLanguage) : nil)
                 if asrLoaded, loadedASRURL != initialASR { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
+                if resultMode == .voice, !memorySaving, !mtLoaded, !asrLoaded,
+                   files.translationModel == .voxNexus, let translation = files.translation,
+                   files.recognitionPreference == .tinyASR, let initialASR,
+                   TinyASRPack.allCases.contains(where: { $0.id == initialASR.lastPathComponent }) {
+                    try check(id)
+                    stage = L10n.text("Загружаю перевод…")
+                    try await loadVoxAndTinyASR(translation: translation, recognition: initialASR, id: id)
+                }
                 // Large translation loading has a higher transient footprint. Finish it
                 // before adding recognition; memory saving still defers MT to its stage.
-                if resultMode == .voice, !memorySaving, !mtLoaded {
+                if resultMode == .voice, files.translation != nil, !memorySaving, !mtLoaded {
                     if asrLoaded { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
                     stage = L10n.text("Загружаю перевод…")
-                    try await translator.load(modelURL: files.translation, model: files.translationModel); mtLoaded = true
+                    try await translator.load(modelURL: files.localTranslation(), model: files.translationModel); mtLoaded = true
                     try check(id)
                 }
                 // MT loading yields to tab/language changes; honor the current Voice
                 // requirement before allocating recognition, not its initial snapshot.
                 let selectedASR = recognitionNeeded
                     ? (resultMode == .voice ? try files.recognitionURL(for: recognitionSource) : initialASR) : nil
+                if asrLoaded, loadedASRURL != selectedASR {
+                    await asr.unload(); asrLoaded = false; loadedASRURL = nil
+                    try check(id)
+                }
                 if let selectedASR, resultMode == .voice || !files.translationModel.defersRecognitionLoading || (!memorySaving && selectedASR.lastPathComponent == RecognitionCatalog.ultraID) {
                     if !asrLoaded { stage = L10n.text("Загружаю распознавание…"); try await asr.load(modelURL: selectedASR); asrLoaded = true; loadedASRURL = selectedASR }
                 }
                 try check(id)
-                if !memorySaving, !mtLoaded { stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.translation, model: files.translationModel); mtLoaded = true }
+                if files.translation != nil, !memorySaving, !mtLoaded { stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.localTranslation(), model: files.translationModel); mtLoaded = true }
                 await releaseRecognitionIfRequested()
                 try check(id); preparationSeconds = now - start; isReady = true
             } catch is CancellationError {} catch { if id == generation { self.error = error.localizedDescription } }
@@ -262,7 +388,7 @@ public struct ConversationFields: Sendable {
         guard !isBusy, let old = files else { return }
         files = PipelineFiles(asr: old.asr, translation: old.translation, voices: old.voices,
             voiceModelIDs: old.voiceModelIDs, translationModel: old.translationModel, omnilingual: old.omnilingual,
-            ultra: old.ultra, recognitionPreference: old.recognitionPreference, translationResolver: resolver)
+            ultra: old.ultra, recognitionPreference: old.recognitionPreference, compactASR: old.compactASR, translationResolver: resolver)
     }
     private func resolveTranslation(_ current: PipelineFiles, source: SpeechLanguage, target: SpeechLanguage, generation id: Int) async throws -> PipelineFiles {
         guard source != target, let resolve = current.translationResolver else { return current }
@@ -283,9 +409,10 @@ public struct ConversationFields: Sendable {
         isBusy = true; stage = L10n.text("Меняю голос…")
         let job = Task {
             defer { isBusy = false; stage = ""; active = nil }
+            await drainVoicePreparation()
             await speech.unload(); voiceLoaded = nil
             guard id == generation, !Task.isCancelled else { return }
-            files = PipelineFiles(asr: old.asr, translation: old.translation, voices: voices, voiceModelIDs: modelIDs, translationModel: old.translationModel, omnilingual: old.omnilingual, ultra: old.ultra, recognitionPreference: old.recognitionPreference, translationResolver: old.translationResolver)
+            files = PipelineFiles(asr: old.asr, translation: old.translation, voices: voices, voiceModelIDs: modelIDs, translationModel: old.translationModel, omnilingual: old.omnilingual, ultra: old.ultra, recognitionPreference: old.recognitionPreference, compactASR: old.compactASR, translationResolver: old.translationResolver)
         }
         active = job; await job.value
     }
@@ -293,9 +420,9 @@ public struct ConversationFields: Sendable {
         guard let old = files else { return }
         await updateRecognitionFiles(asr: old.asr, ultra: old.ultra, omnilingual: url, preference: old.recognitionPreference)
     }
-    public func updateRecognitionFiles(asr primary: URL?, ultra: URL?, omnilingual: URL?, preference: RecognitionPreference? = nil) async {
+    public func updateRecognitionFiles(asr primary: URL?, ultra: URL?, omnilingual: URL?, preference: RecognitionPreference? = nil, compactASR: [String: URL]? = nil) async {
         guard !isBusy, unloading == nil, let old = files,
-              old.asr != primary || old.ultra != ultra || old.omnilingual != omnilingual || (preference != nil && preference != old.recognitionPreference) else { return }
+              old.asr != primary || (compactASR != nil && compactASR != old.compactASR) || old.ultra != ultra || old.omnilingual != omnilingual || (preference != nil && preference != old.recognitionPreference) else { return }
         generation += 1; let id = generation
         isBusy = true
         let job = Task {
@@ -303,7 +430,7 @@ public struct ConversationFields: Sendable {
             if asrLoaded { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
             guard id == generation, !Task.isCancelled else { return }
             files = PipelineFiles(asr: primary, translation: old.translation, voices: old.voices,
-                voiceModelIDs: old.voiceModelIDs, translationModel: old.translationModel, omnilingual: omnilingual, ultra: ultra, recognitionPreference: preference ?? old.recognitionPreference, translationResolver: old.translationResolver)
+                voiceModelIDs: old.voiceModelIDs, translationModel: old.translationModel, omnilingual: omnilingual, ultra: ultra, recognitionPreference: preference ?? old.recognitionPreference, compactASR: compactASR ?? old.compactASR, translationResolver: old.translationResolver)
         }
         active = job; await job.value
     }
@@ -336,11 +463,61 @@ public struct ConversationFields: Sendable {
         active = job; await job.value
     }
 
-    public func run(audio: CapturedAudio?, text: String = "", source requestedSource: SpeechLanguage?, target requestedTarget: SpeechLanguage? = nil, speakResult: Bool = true, inputMode: String, thermal: String, preview: RecordingPreviewResult? = nil, stoppedAt: Double? = nil, recordedSeconds: Double? = nil, processingMode: String = "after-stop", fallbackReason: String? = nil, verifyPreview: Bool = false, resultMode: ConversationMode? = nil, originalRecording: CapturedAudio? = nil) async {
+    /// Keyboard input only. Recordings retain the voice result and history path.
+    /// False means the caller should run its existing local translation path.
+    public func runPlanText(_ text: String, source: SpeechLanguage?, target: SpeechLanguage,
+                            router: PlanRouter, speakResult: Bool = false) async -> Bool {
+        guard router.enabled else { return false }
+        guard !isBusy, unloading == nil, !Task.isCancelled else { return true }
+        generation += 1
+        let id = generation, request = router.generation
+        activeMode = .text
+        isBusy = true; stage = "ChatGPT"; player.stop()
+        currentFields = ConversationFields()
+        sourceText = text
+        var fallback = false
+        let job = Task {
+            defer { isBusy = false; stage = ""; active = nil }
+            let start = now
+            do {
+                guard let answer = try await router.run(.text(text), source: source, target: target) else {
+                    try check(id)
+                    fallback = true
+                    return
+                }
+                try check(id)
+                guard request == router.generation else { throw CancellationError() }
+                translatedText = answer.translated
+                resolvedSource = answer.language; resolvedTarget = target
+                currentFields.timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: now - start)
+                if let archive {
+                    do {
+                        let entry = try await archive.save(original: text, translation: translatedText, source: answer.language, target: target)
+                        try check(id); lastHistoryID = entry
+                    } catch is CancellationError { throw CancellationError() }
+                    catch { if id == generation { archiveWarning = L10n.text("Не удалось сохранить историю: ") + error.localizedDescription } }
+                }
+                try check(id)
+                if speakResult, let files, files.voice(target) != nil {
+                    var metric = PipelineBenchmark(source: answer.language, inputKind: "text", inputMode: "text",
+                        audioSeconds: nil, thermalState: "unknown", memorySaving: memorySaving)
+                    try await speak(translatedText, target: target, id: id, files: files, metric: &metric, start: start, historyID: lastHistoryID)
+                }
+            } catch is CancellationError { }
+            catch { if id == generation { self.error = error.localizedDescription } }
+        }
+        active = job
+        await withTaskCancellationHandler(operation: { await job.value }, onCancel: { job.cancel() })
+        return !fallback || generation != id || request != router.generation || Task.isCancelled
+    }
+    public func run(audio: CapturedAudio?, text: String = "", source requestedSource: SpeechLanguage?, target requestedTarget: SpeechLanguage? = nil, speakResult: Bool = true, inputMode: String, thermal: String, preview: RecordingPreviewResult? = nil, stoppedAt: Double? = nil, recordedSeconds: Double? = nil, processingMode: String = "after-stop", fallbackReason: String? = nil, verifyPreview: Bool = false, resultMode: ConversationMode? = nil, originalRecording: CapturedAudio? = nil,
+                    microphone: MicrophoneTranslation? = nil) async {
         guard isReady, !isBusy, unloading == nil, let files else { return }
         generation += 1; let id = generation
-        let displayParts = showsTranslationPartials && files.translationModel == .index9B
+        let displayParts = microphone == nil && showsTranslationPartials && files.translationModel == .index9B
         activeMode = resultMode ?? (audio == nil ? .text : .voice)
+        let useFileRecords = experimentalIndex9BFileRecords && inputMode == "audio-file" &&
+            activeMode == .voice && audio != nil && preview == nil && !verifyPreview && !speakResult
         if activeMode == .voice { voiceRecording.clear(); voiceSpeechShareCache.clear(); hasOriginalRecording = false }
         currentFields.timing = nil; currentFields.partialTranslation = nil
         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
@@ -349,7 +526,7 @@ public struct ConversationFields: Sendable {
             var source = verifyPreview ? requestedSource : (preview?.source ?? requestedSource)
             var metric = PipelineBenchmark(source: requestedSource, inputKind: audio == nil ? "text" : "speech", inputMode: inputMode,
                 audioSeconds: recordedSeconds ?? audio?.durationSeconds, thermalState: thermal, memorySaving: memorySaving)
-            metric.translationModelID = files.translationModel.rawValue
+            metric.translationModelID = microphone == nil ? files.translationModel.rawValue : "ChatGPT"
             metric.processingMode = processingMode; metric.fallbackReason = preview?.fallbackReason ?? fallbackReason
             metric.preprocessingSeconds = preview?.processingSeconds
             metric.previewBlocks = preview?.blocks
@@ -364,6 +541,12 @@ public struct ConversationFields: Sendable {
             sourceText = verifyPreview ? "" : (preview?.sourceText ?? ""); translatedText = verifyPreview ? "" : (preview?.translatedText ?? "")
             defer { usesPartialTranslationPresentation = false; partialRequest = nil; currentFields.partialTranslation = nil; earlyPlayback?.cancel(); streamedStart?.cancel(); isSpeaking = false; isSpeechPaused = false; translationProgress = nil; player.stop(); metric.totalSeconds = now - start; samples.append(metric); isBusy = false; stage = ""; active = nil }
             do {
+                if let microphone {
+                    guard microphone.isCurrent, activeMode == .voice, audio != nil, originalRecording != nil,
+                          inputMode != "audio-file", preview == nil else { throw CancellationError() }
+                } else if files.translation == nil {
+                    throw PlanFailure.noLocalModel
+                }
                 if activeMode == .voice, let recording = originalRecording {
                     do {
                         try await voiceRecording.replace(with: recording)
@@ -419,13 +602,31 @@ public struct ConversationFields: Sendable {
                     catch { archiveWarning = L10n.text("Не удалось сохранить запись оригинала: ") + error.localizedDescription }
                     try check(id)
                 }
-                files = try await resolveTranslation(files, source: source, target: target, generation: id)
-                metric.translationModelID = files.translationModel.rawValue
-                guard source == target || files.translationModel.supports(source: source, target: target) else { throw PipelineError.modelLanguageUnavailable }
+                if microphone == nil {
+                    files = try await resolveTranslation(files, source: source, target: target, generation: id)
+                    metric.translationModelID = files.translationModel.rawValue
+                    guard source == target || files.translationModel.supports(source: source, target: target) else { throw PipelineError.modelLanguageUnavailable }
+                }
                 metric.voiceModelID = files.voiceModelIDs[target] ?? files.voice(target)?.lastPathComponent
                 await releaseRecognitionIfRequested()
                 if memorySaving, asrLoaded { await asr.unload(); asrLoaded = false }
                 try check(id)
+                // Send the final, non-empty transcript exactly once. Audio, previews and
+                // imported files never enter PlanRouter. Reuse local voice history and TTS.
+                if let microphone {
+                    // On memory-saving devices wait until ASR has released its model.
+                    if memorySaving, speakResult, thermal == "nominal" || thermal == "fair" {
+                        startVoicePreparation(target)
+                    }
+                    stage = "ChatGPT"
+                    let started = now
+                    let answer = try await microphone.translate(sourceText, from: source, to: target)
+                    try check(id)
+                    guard microphone.isCurrent else { throw CancellationError() }
+                    translatedText = answer
+                    metric.mtSeconds = now - started
+                    metric.mtFragments = 1
+                }
                 let reconciliation = verifyPreview ? RecordingReconciliation(finalText: sourceText,
                     blocks: preview?.source == source && preview?.target == target ? (preview?.translations ?? []) : []) : nil
                 if let reconciliation {
@@ -435,7 +636,7 @@ public struct ConversationFields: Sendable {
                         validatedSpeech = cached
                     }
                 }
-                let parts = reconciliation?.parts ?? (newText.isEmpty ? [] : [RecordingReconciliation.Part(source: newText, translation: nil)])
+                let parts = reconciliation?.parts ?? (microphone != nil || newText.isEmpty ? [] : [RecordingReconciliation.Part(source: newText, translation: nil)])
                 for part in parts {
                     try check(id)
                     if source == target {
@@ -447,7 +648,7 @@ public struct ConversationFields: Sendable {
                         continue
                     }
                 usesPartialTranslationPresentation = displayParts
-                if !mtLoaded { let t = now; stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.translation, model: files.translationModel); mtLoaded = true; metric.mtLoadSeconds = now - t }
+                if !mtLoaded { let t = now; stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.localTranslation(), model: files.translationModel); mtLoaded = true; metric.mtLoadSeconds = now - t }
                 try check(id); stage = L10n.text("Перевожу…")
                 translationProgress = displayParts || part.source.count >= 1000 ? TranslationWork(pieces: [part.source]).progress : nil
                 // The first finished sentence is spoken while the rest is generated; the text itself is unchanged.
@@ -475,10 +676,7 @@ public struct ConversationFields: Sendable {
                         guard let streaming else { return }
                         streaming.offer(text, prepare: { sentence in
                             guard let voice = files.voice(target) else { return nil }
-                            try self.check(id)
-                            // A cancelled operation must not mark the voice loaded for a newer one (audit 22.10, iOS M6).
-                            if self.voiceLoaded != target { self.voiceLoaded = nil; try await self.speech.load(directory: voice, language: target); try self.check(id); self.voiceLoaded = target }
-                            try self.check(id)
+                            try await self.ensureVoice(target, directory: voice, id: id)
                             let producer = try SpeechPreparation(text: sentence, speech: self.speech)
                             var samples: [Float] = [], rate = 0, seconds = 0.0
                             // SpeechPreparation can split even a single sentence (including a
@@ -498,12 +696,17 @@ public struct ConversationFields: Sendable {
                     }
                 }
                 let result: TranslationResult
-                if audio == nil, activeMode == .text, [.opusBig, .opusDirections].contains(files.translationModel) {
+                if audio == nil, activeMode == .text, [.opusBig, .opusTiny, .opusDirections].contains(files.translationModel) {
                     let ready = try await translator.translateReady(texts: [part.source], source: source, target: target,
                         progress: { _, update in reportProgress(update) }, completed: { _, _ in })
                     guard ready.items.count == 1, let item = ready.items.first else { throw PipelineError.inference }
                     result = TranslationResult(text: item.text, firstTokenSeconds: nil,
                         processingSeconds: ready.processingSeconds, fragments: item.fragments)
+                } else if useFileRecords, files.translationModel == .index9B,
+                          source == .english, target == .russian,
+                          let pieces = FileRecordPlan.split(part.source) {
+                    result = try await translateFileRecords(pieces, source: source, target: target, id: id,
+                                                            displayParts: displayParts, metric: &metric)
                 } else {
                     result = try await translator.translate(text: part.source, source: source, target: target,
                         progress: reportProgress, partial: reportPartial)
@@ -517,7 +720,8 @@ public struct ConversationFields: Sendable {
                 }
                 guard !translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
                 // Freeze timings with the completed result, before history I/O or automatic speech.
-                currentFields.timing = TranslationTiming(recognitionSeconds: metric.asrSeconds, translationSeconds: metric.mtSeconds ?? 0)
+                currentFields.timing = TranslationTiming(recognitionSeconds: metric.asrSeconds, translationSeconds: metric.mtSeconds ?? 0,
+                    recognitionEngineID: metric.recognitionModelID)
                 if let archive {
                     do {
                         let entry = try await archive.save(original: sourceText, translation: translatedText, source: source, target: target)
@@ -527,7 +731,7 @@ public struct ConversationFields: Sendable {
                 }
                 try check(id)
                 await releaseRecognitionIfRequested()
-                if memorySaving { await translator.unload(); mtLoaded = false }
+                if memorySaving, mtLoaded { await translator.unload(); mtLoaded = false }
                 try check(id)
                 if files.voice(target) == nil { speechNotice = target.hasVoice ? L10n.text("Скачайте голос в настройках, чтобы озвучить перевод.") : L10n.text("Для этого языка пока доступен перевод без озвучки.") }
                 if let streamedStart, streamedStart.started {
@@ -566,16 +770,64 @@ public struct ConversationFields: Sendable {
         }
         active = job; await job.value
     }
+    /// Keep a single result and history entry. Commit only after every record succeeds.
+    private func translateFileRecords(_ pieces: [String], source: SpeechLanguage, target: SpeechLanguage,
+                                      id: Int, displayParts: Bool, metric: inout PipelineBenchmark) async throws -> TranslationResult {
+        var work = TranslationWork(pieces: pieces)
+        var joined = TranslationJoiner()
+        var review = FileRecordReview()
+        // The entire cache is scoped to this request, language pair and loaded model.
+        var translations: [Data: String] = [:]
+        var seconds = 0.0, fragments = 0, reused = 0
+        var firstToken: Double?
+        translationProgress = work.progress
+        metric.processingMode = "file-records"
+        for units in FileRecordPlan.translationUnits(for: pieces) {
+            guard let piece = work.current else { throw PipelineError.inference }
+            var record = TranslationJoiner()
+            for unit in units {
+                try check(id)
+                let key = FileRecordPlan.key(unit)
+                if let cached = translations[key] {
+                    record.append(cached, for: unit)
+                    reused += 1
+                    continue
+                }
+                let input = unit.trimmingCharacters(in: .whitespacesAndNewlines)
+                let result = try await translator.translate(text: input, source: source, target: target)
+                try check(id)
+                let output = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !output.isEmpty else { throw PipelineError.inference }
+                if translations.isEmpty { firstToken = result.firstTokenSeconds }
+                seconds += result.processingSeconds
+                fragments += result.fragments
+                translations[key] = output
+                record.append(output, for: unit)
+            }
+            review.inspect(source: piece, translation: record.text)
+            joined.append(record.text, for: piece)
+            work.completeCurrent()
+            translationProgress = work.progress
+            if displayParts { currentFields.partialTranslation = joined.text }
+        }
+        metric.fileRecordCount = pieces.count
+        metric.fileRecordReusedParts = reused
+        metric.fileRecordNumberWarnings = review.numberWarnings
+        metric.fileRecordDateWarnings = review.dateWarnings
+        return TranslationResult(text: joined.text, firstTokenSeconds: firstToken,
+                                 processingSeconds: seconds, fragments: fragments)
+    }
     private func speak(_ text: String, target: SpeechLanguage, id: Int, files: PipelineFiles, metric: inout PipelineBenchmark, start: Double, historyID: UUID? = nil, cached: RecordingPreviewSpeech? = nil, continuingPlayback: Bool = false, completedPrefix: SpeechPCM? = nil, archiveOriginal: Bool = false) async throws {
         guard let voice = files.voice(target) else { throw PipelineError.voiceUnavailable }
         if !continuingPlayback { isSpeechPaused = false }
         player.setRate(Float(playbackSpeed.rawValue))
         isSpeaking = true; isWaitingForSpeech = !continuingPlayback
         defer { isSpeaking = false; isSpeechPaused = false; isWaitingForSpeech = false }
-        if voiceLoaded != target {
-            voiceLoaded = nil; stage = L10n.text("Загружаю голос…"); let t = now
-            try await speech.load(directory: voice, language: target)
-            voiceLoaded = target; metric.ttsLoadSeconds = now - t
+        if voicePreparation != nil || voiceLoaded != target {
+            let t = now
+            stage = L10n.text("Загружаю голос…")
+            try await ensureVoice(target, directory: voice, id: id)
+            metric.ttsLoadSeconds = (metric.ttsLoadSeconds ?? 0) + (now - t)
         }
         try check(id)
         let validCache = cached.flatMap { text.hasPrefix($0.text) ? $0 : nil }
@@ -756,6 +1008,7 @@ public struct ConversationFields: Sendable {
                 if recordingPreview === preview { recordingPreview = nil; isRecordingPreview = false; isBusy = false; stage = "" }
             }
         }
+        voicePreparation?.cancel()
         active?.cancel(); nextSpeech?.cancel(); player.stop(); asr.cancel(); translator.cancel(); speech.cancel()
         if isBusy { stage = L10n.text("Останавливаю…") }
     }
@@ -772,6 +1025,7 @@ public struct ConversationFields: Sendable {
     /// Reclaim an inactive recognizer alongside a large translator without cancelling the turn.
     /// A busy backend is released only at the next safe pipeline boundary.
     public func relieveMemoryPressure() async -> Bool {
+        voicePreparation?.cancel()
         if recognitionReleasePending { return true }
         guard unloading == nil, !isRecordingPreview,
               files?.translationModel.defersRecognitionLoading == true, asrLoaded else { return false }
@@ -802,6 +1056,7 @@ public struct ConversationFields: Sendable {
         let job = Task {
             await preview?.waitForIdle()
             await work?.value
+            await drainVoicePreparation()
             isBusy = true; stage = L10n.text("Освобождаю память…")
             await asr.unload(); await translator.unload(); await speech.unload()
             asrLoaded = false; loadedASRURL = nil; mtLoaded = false; voiceLoaded = nil; isBusy = false; stage = ""; unloading = nil
@@ -818,8 +1073,16 @@ public extension ConversationPipeline {
         samples[samples.count - 1].peakResidentBytes = resident
         samples[samples.count - 1].endThermalState = thermal
     }
+    private func permitsUltraPreviewOverlap(_ files: PipelineFiles, source: SpeechLanguage?) -> Bool {
+        experimentalUltraPreviewOverlap && !memorySaving && files.translationModel == .index2B &&
+            files.translationResolver == nil && files.recognitionPreference == .ultra &&
+            source != nil && RecognitionCatalog.prefersUltra(source) &&
+            (try? files.recognitionURL(for: source))?.lastPathComponent == RecognitionCatalog.ultraID
+    }
     func recordingPreviewUnavailable(source: SpeechLanguage?) -> String? {
-        guard let files, [.index9B, .qwen9B].contains(files.translationModel) else { return "model" }
+        if preparedForOnlineVoice { return "online" }
+        guard let files, !files.recognitionPreference.experimentalPsy2,
+              [.index9B, .qwen9B].contains(files.translationModel) || permitsUltraPreviewOverlap(files, source: source) else { return "model" }
         if memorySaving { return "memory-saving" }
         if let source, source.whisperCode == nil { return "recognizer" }
         return nil
@@ -834,9 +1097,7 @@ public extension ConversationPipeline {
         let prepareAudio: (@MainActor (String, SpeechLanguage) async throws -> RecordingPreviewSpeech?)?
         if speakResult { prepareAudio = { [weak self] text, target in
                 guard let self, let voice = files.voice(target) else { return nil }
-                try self.check(id)
-                if self.voiceLoaded != target { self.voiceLoaded = nil; try await self.speech.load(directory: voice, language: target); try self.check(id); self.voiceLoaded = target }
-                try self.check(id)
+                try await self.ensureVoice(target, directory: voice, id: id)
                 let producer = try SpeechPreparation(text: text, speech: self.speech)
                 guard let part = try await producer.next() else { return nil }
                 try self.check(id)
@@ -857,7 +1118,7 @@ public extension ConversationPipeline {
                 try self.check(id)
                 if source == target { return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1) }
                 let resolved = try await self.resolveTranslation(self.files ?? files, source: source, target: target, generation: id)
-                if !self.mtLoaded { try await self.translator.load(modelURL: resolved.translation, model: resolved.translationModel); self.mtLoaded = true }
+                if !self.mtLoaded { try await self.translator.load(modelURL: resolved.localTranslation(), model: resolved.translationModel); self.mtLoaded = true }
                 try self.check(id)
                 let result = try await self.translator.translate(text: text, source: source, target: target)
                 try self.check(id)
@@ -866,15 +1127,20 @@ public extension ConversationPipeline {
                 guard let self, self.generation == id else { return }
                 self.voiceFields.sourceText = result.sourceText; self.voiceFields.translatedText = result.translatedText
                 self.voiceFields.resolvedSource = result.source; self.voiceFields.resolvedTarget = result.target
-            }, trace: trace)
+            }, trace: trace, allowIndependentOverlap: permitsUltraPreviewOverlap(files, source: source))
         return true
     }
     func offerRecordingBoundary(_ end: Int, endsInSilence: Bool = true) { recordingPreview?.offer(end: end, endsInSilence: endsInSilence) }
     func suspendRecordingPreview(reason: String) { recordingPreview?.suspend(reason: reason) }
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
-                      requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool = false) async {
+                      requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool = false,
+                      microphone: MicrophoneTranslation? = nil) async {
         let id = generation
+        if let microphone, !microphone.isCurrent || recordingPreview != nil {
+            if recordingPreview != nil { cancel() }
+            return
+        }
         let preview = recordingPreview
         let prepared = await preview?.finish(end: verifyPreview ? nil : audio.samples.count, speechEnd: speechEnd)
         guard id == generation else { return }
@@ -886,7 +1152,7 @@ public extension ConversationPipeline {
         await run(audio: verifying ? audio : CapturedAudio(samples: tail), source: source, target: target, speakResult: speakResult,
                   inputMode: inputMode, thermal: thermal, preview: prepared, stoppedAt: stoppedAt,
                   recordedSeconds: audio.durationSeconds, processingMode: preview == nil ? (requestedPreview ? "preview-fallback" : "after-stop") : (verifying ? "during-recording-verified" : "during-recording"),
-                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio)
+                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone)
     }
 }
 

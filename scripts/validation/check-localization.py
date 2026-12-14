@@ -30,7 +30,8 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
         if 'tests' in path.parts: continue
         # Language names are data for bilingual search. L10n owns plural lookup.
         if path.name in {'LanguageSelection.swift', 'L10n.swift', 'ASRComparisonProbe.swift',
-                         'RecordingPreviewProbe.swift', 'RussianSpeechText.swift', 'WhisperDateTimeRepair.swift'}:
+                         'RecordingPreviewProbe.swift', 'RussianSpeechText.swift', 'WhisperDateTimeRepair.swift',
+                         'IndexQualityPreparation.swift'}:
             # Developer fixtures and language-processing vocabulary are not interface copy.
             continue
         source = path.read_text()

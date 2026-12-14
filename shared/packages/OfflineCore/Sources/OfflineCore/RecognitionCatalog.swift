@@ -2,6 +2,13 @@ import Foundation
 
 public enum RecognitionCatalog {
     public static let ultraID = "asr-parakeet-ultra"
+    public static let psy2MetalID = "asr-psy2-06b-metal-q8"
+    public static let psy2SplitID = "asr-psy2-06b-split15"
+    // The local experimental route is intentionally limited to the two
+    // languages covered by our physical-device acceptance. No Auto route.
+    public static func supportsPsy2(_ language: SpeechLanguage?) -> Bool {
+        language == .english || language == .russian
+    }
     // Exact upstream Ultra language set; no inferred dialect/script aliases.
     public static let ultraLanguages: Set<String> = ["en", "de", "fr", "es", "it", "pt", "ru", "uk", "hr", "sl", "lv", "lt", "et", "fi", "sv", "da", "nl", "pl", "cs", "sk", "hu", "ro", "bg", "el", "mt"]
     // Ultra can infer the source from its multilingual output when no language is forced.
@@ -56,23 +63,50 @@ extension SpeechLanguage {
     public var supportsRecognition: Bool { whisperCode != nil || RecognitionCatalog.omnilingualCodes[rawValue] != nil }
 }
 public enum RecognitionPreference: String, CaseIterable, Sendable {
-    case automatic, ultra, whisper
+    case automatic, tinyASR, ultra, whisper, psy2Metal, psy2Split
+    public var experimentalPsy2: Bool { self == .psy2Metal || self == .psy2Split }
+    public var psy2PackageID: String? {
+        switch self {
+        case .psy2Metal: return RecognitionCatalog.psy2MetalID
+        case .psy2Split: return RecognitionCatalog.psy2SplitID
+        default: return nil
+        }
+    }
+    public static func available(includeExperimental: Bool, includeTinyASR: Bool = false) -> [Self] {
+        allCases.filter { (includeTinyASR || $0 != .tinyASR) && (includeExperimental || !$0.experimentalPsy2) }
+    }
 
-    public static func restoredSelection(_ value: String?) -> Self {
+    public static func restoredSelection(_ value: String?, includeExperimental: Bool = false) -> Self {
         // Preserve explicit Whisper selection when migrating away from retired experimental engines.
         if value == "whisperKit" || value == "apple" { return .whisper }
-        return value.flatMap(Self.init(rawValue:)) ?? .automatic
+        let selected = value.flatMap(Self.init(rawValue:)) ?? .automatic
+        return selected.experimentalPsy2 && !includeExperimental ? .automatic : selected
     }
 }
 
 /// The package a recognition route reads; lets a "download recognition" hint start that exact package.
-public enum RecognitionPackageKind: String, Sendable { case whisper, ultra, omnilingual }
+public enum RecognitionPackageKind: Hashable, Sendable {
+    case tinyASR(TinyASRPack)
+    case whisper, ultra, omnilingual, psy2Metal, psy2Split
+    public var localPsy2ID: String? {
+        switch self {
+        case .psy2Metal: return RecognitionCatalog.psy2MetalID
+        case .psy2Split: return RecognitionCatalog.psy2SplitID
+        default: return nil
+        }
+    }
+}
 extension RecognitionCatalog {
     /// Same routing as `PipelineFiles.recognitionURL(for:)`; nil when voice input is unavailable for the language.
     public static func package(for language: SpeechLanguage?, preference: RecognitionPreference) -> RecognitionPackageKind? {
         switch preference {
+        case .tinyASR:
+            if let pack = TinyASRPack.pack(for: language) { return .tinyASR(pack) }
+            return package(for: language, preference: .automatic)
         case .whisper: return language == nil || language?.whisperCode != nil ? .whisper : nil
         case .ultra: return prefersUltra(language) ? .ultra : nil
+        case .psy2Metal: return supportsPsy2(language) ? .psy2Metal : nil
+        case .psy2Split: return supportsPsy2(language) ? .psy2Split : nil
         case .automatic:
             guard let language, language.whisperCode == nil else { return .whisper }
             return omnilingualCodes[language.rawValue] != nil ? .omnilingual : nil
@@ -81,6 +115,11 @@ extension RecognitionCatalog {
 }
 
 public enum RecognitionError: LocalizedError {
-    case downloadRequired
-    public var errorDescription: String? { L10n.text("Скачайте распознавание для выбранного языка в разделе «Модели».") }
+    case downloadRequired, localPackageRequired
+    public var errorDescription: String? {
+        switch self {
+        case .downloadRequired: return L10n.text("Скачайте распознавание для выбранного языка в разделе «Модели».")
+        case .localPackageRequired: return L10n.text("Импортируйте локальный проверенный пакет Psy2. Автоматической загрузки нет.")
+        }
+    }
 }

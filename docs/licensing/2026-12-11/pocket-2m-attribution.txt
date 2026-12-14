@@ -1,0 +1,21 @@
+Pocket TTS 2M (optional downloadable English voice)
+Model and voice material: Kyutai, Pocket TTS; voice Alba MacKenna.
+https://huggingface.co/kyutai/pocket-tts
+https://huggingface.co/kyutai/tts-voices
+Core ML conversion and distribution: FluidInference.
+https://huggingface.co/FluidInference/pocket-tts-coreml/tree/c2e998e269e4d4b51f74061faddb8450cd8f9a9a/v4/english_2m_2026-10
+The pinned downloadable Core ML model and voice material are attributed under
+Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Kat uses the supplied fixed English voice and does not provide voice cloning.
+Kat normalizes eligible input and resamples fallback audio; downloaded model
+files are not modified.
+
+FluidAudio software, Apache License 2.0
+https://github.com/FluidInference/FluidAudio
+Base source: ea63ac36fcadb8a6611d0f58a8e4a0e7dd4381e2
+Pocket Small implementation adapted from ff94e1411a9936b7a60d9608e571adcb404a2ad6.
+Kat changes: local-only model loading, removal of automatic network downloads
+and optional Phonon text normalizer, compatible cache/buffer parameters.
+Corresponding adapted source and Apache license are in
+Dependencies/patches/fluid-pocket2m of the Kat source tree.

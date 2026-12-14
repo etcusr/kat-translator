@@ -107,11 +107,22 @@ private actor TestTTS: SpeechSynthesisBackend {
     func resolveDelayed() { delayed?.resume(returning: SpeechPCM(samples: [0.2], sampleRate: 22050)); delayed = nil }
     var second: XCTestExpectation?
     func expectSecond(_ value: XCTestExpectation) { second = value }
+    private var loadStarted: XCTestExpectation?
+    private var loadGate: CheckedContinuation<Void, Never>?
+    func pauseNextLoad(_ started: XCTestExpectation) { loadStarted = started }
+    func completeLoad() { loadGate?.resume(); loadGate = nil }
     var failingLanguage: SpeechLanguage?
     func fail(_ language: SpeechLanguage?) { failingLanguage = language }
     let calls: Calls
     init(_ calls: Calls) { self.calls = calls }
-    func load(directory: URL, language: SpeechLanguage) async throws { await calls.add("loadTTS:" + language.rawValue); if language == failingLanguage { throw PipelineError.modelLoad } }
+    func load(directory: URL, language: SpeechLanguage) async throws {
+        await calls.add("loadTTS:" + language.rawValue)
+        if let started = loadStarted {
+            loadStarted = nil
+            await withCheckedContinuation { loadGate = $0; started.fulfill() }
+        }
+        if language == failingLanguage { throw PipelineError.modelLoad }
+    }
     func synthesize(text: String) async throws -> SpeechPCM {
         texts.append(text); if texts.count == 2 { second?.fulfill() }
         await calls.add("TTS:" + text)
@@ -467,6 +478,269 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(StreamedSpeechStart.firstSentence(of: "Please wait here. The"), "Please wait here.")
         XCTAssertEqual(StreamedSpeechStart.firstSentence(of: "Price 2.5 euros now. Next"), "Price 2.5 euros now.")
     }
+    private func onlineFiles() -> PipelineFiles {
+        let east = TinyASRPack.east
+        return PipelineFiles(asr: files.asr, translation: nil, voices: files.voices,
+            translationModel: .opusTiny, recognitionPreference: .tinyASR,
+            compactASR: [east.id: URL(fileURLWithPath: "/packs/" + east.id)],
+            translationResolver: { _, _ in XCTFail("Unexpected local translation"); throw PlanFailure.noLocalModel })
+    }
+
+    private func microphoneRun(_ pipeline: ConversationPipeline, plan: MicrophoneTranslation?,
+                               source: SpeechLanguage? = .russian, target: SpeechLanguage = .english) async {
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16000))
+        await pipeline.runRecording(audio: audio, speechEnd: audio.samples.count, source: source, target: target,
+            speakResult: true, inputMode: "toggle", thermal: "nominal", stoppedAt: ProcessInfo.processInfo.systemUptime,
+            requestedPreview: false, fallbackReason: nil, microphone: plan)
+    }
+
+    func testMicrophoneVoiceDoesNotBlockRecognitionOrTranslation() async throws {
+        let calls = Calls(), tts = TestTTS(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: tts, player: TestPlayer(calls))
+        let load = expectation(description: "voice load started")
+        let answer = expectation(description: "translation received while voice is loading")
+        let router = PlanRouter(access: .online) { _,_,_ in
+            answer.fulfill()
+            return PlanTranslation(language: .russian, blocks: [.init(original: "Текст", translation: "No sugar.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        await tts.pauseNextLoad(load)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await fulfillment(of: [load], timeout: 2)
+        XCTAssertFalse(pipeline.isBusy)
+        let task = Task { await microphoneRun(pipeline, plan: MicrophoneTranslation(router: router)) }
+        await fulfillment(of: [answer], timeout: 2)
+        let before = await calls.items
+        XCTAssertFalse(before.contains("play"))
+        await tts.completeLoad()
+        await task.value
+        XCTAssertNil(pipeline.error)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "loadTTS:en" }.count, 1)
+        XCTAssertEqual(after.filter { $0 == "play" }.count, 1)
+    }
+
+    private func voxFiles() -> PipelineFiles {
+        PipelineFiles(asr: files.asr, translation: files.translation, voices: files.voices,
+            translationModel: .voxNexus, recognitionPreference: .tinyASR, compactASR: onlineFiles().compactASR)
+    }
+
+    func testVoxAndTinyASRPrepareTogetherAndRespectTabChange() async {
+        let calls = Calls(), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        await mt.delayLoad()
+        let prepare = Task { await pipeline.prepare(voxFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice) }
+        for _ in 0..<200 {
+            if await mt.loading, await calls.items.contains("loadASR") { break }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        let during = await calls.items
+        XCTAssertEqual(during.sorted(), ["loadASR", "loadMT"])
+        XCTAssertFalse(pipeline.isReady)
+        let switchTab = Task { await pipeline.setRecognitionNeeded(false) }
+        await Task.yield()
+        await mt.resolveLoad()
+        await prepare.value
+        await switchTab.value
+        XCTAssertTrue(pipeline.isReady)
+        XCTAssertFalse(pipeline.isRecognitionReady)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "unloadASR" }.count, 1)
+    }
+
+    func testFailedCompactPairReleasesBothBackendsBeforeRetry() async {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        await asr.configureLoad(fail: true)
+        await pipeline.prepare(voxFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        XCTAssertFalse(pipeline.isReady)
+        XCTAssertFalse(pipeline.isRecognitionReady)
+        let failed = await calls.items
+        XCTAssertEqual(Array(failed.suffix(2)), ["unloadASR", "unloadMT"])
+        await asr.configureLoad()
+        await pipeline.prepare(voxFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        XCTAssertTrue(pipeline.isReady)
+        XCTAssertTrue(pipeline.isRecognitionReady)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "loadMT" }.count, 2)
+        XCTAssertEqual(after.filter { $0 == "loadASR" }.count, 2)
+    }
+
+    func testOfflineVoiceLoadsDuringCaptureAndShortRecordingReusesIt() async {
+        let calls = Calls(), tts = TestTTS(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: tts, player: TestPlayer(calls))
+        await pipeline.prepare(voxFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        await calls.reset()
+        let started = expectation(description: "offline voice started")
+        await tts.pauseNextLoad(started)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await fulfillment(of: [started], timeout: 2)
+        XCTAssertFalse(pipeline.isBusy)
+        let run = Task { await microphoneRun(pipeline, plan: nil) }
+        for _ in 0..<200 where !(await calls.items.contains("MT")) { try? await Task.sleep(for: .milliseconds(5)) }
+        let during = await calls.items
+        XCTAssertEqual(during, ["loadTTS:en", "ASR", "MT"])
+        await tts.completeLoad()
+        await run.value
+        XCTAssertNil(pipeline.error)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await microphoneRun(pipeline, plan: nil)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "loadTTS:en" }.count, 1)
+        XCTAssertEqual(after.filter { $0 == "play" }.count, 2)
+    }
+
+    func testMicrophoneVoiceSkipsTextDisabledMissingAndMemorySaving() async {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        await pipeline.prepare(voxFiles(), memorySaving: false, resultMode: .text)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await Task.yield()
+        await pipeline.prepare(voxFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: false)
+        pipeline.prepareMicrophoneVoice(target: .japanese, speakResult: true)
+        await Task.yield()
+        await pipeline.prepare(voxFiles(), memorySaving: true, recognitionLanguage: .russian, resultMode: .voice)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await Task.yield()
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: false)
+        pipeline.prepareMicrophoneVoice(target: .japanese, speakResult: true)
+        await pipeline.prepare(onlineFiles(), memorySaving: true, recognitionLanguage: .russian, resultMode: .voice)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await pipeline.unload()
+        let events = await calls.items
+        XCTAssertFalse(events.contains(where: { $0.hasPrefix("loadTTS:") }))
+    }
+
+    func testCancelledVoicePreparationDoesNotSurviveVoiceChange() async throws {
+        let calls = Calls(), tts = TestTTS(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: tts, player: TestPlayer(calls))
+        let started = expectation(description: "voice load")
+        let router = PlanRouter(access: .online) { _,_,_ in
+            PlanTranslation(language: .russian, blocks: [.init(original: "Да", translation: "Yes.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        await tts.pauseNextLoad(started)
+        pipeline.prepareMicrophoneVoice(target: .english, speakResult: true)
+        await fulfillment(of: [started], timeout: 2)
+        pipeline.cancel()
+        let change = Task { await pipeline.updateVoices([.english: URL(fileURLWithPath: "/new-voice")]) }
+        await tts.completeLoad()
+        await change.value
+        await microphoneRun(pipeline, plan: MicrophoneTranslation(router: router))
+        XCTAssertNil(pipeline.error)
+        let log = await calls.items
+        XCTAssertEqual(log.filter { $0 == "loadTTS:en" }.count, 2)
+        XCTAssertEqual(log.filter { $0 == "play" }.count, 1)
+    }
+
+    func testOnlineMicrophoneUsesOnlyFinalTextAndLocalSpeech() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        let router = PlanRouter(access: .online) { input, source, target in
+            guard case .transcript(let text) = input else { XCTFail("Expected final text"); throw PlanFailure.invalid }
+            XCTAssertEqual(text, "Не добавляйте сахар")
+            XCTAssertEqual(source, .russian)
+            XCTAssertEqual(target, .english)
+            await calls.add("online")
+            return PlanTranslation(language: .russian, blocks: [.init(original: text, translation: "No sugar.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        XCTAssertTrue(pipeline.preparedForOnlineVoice)
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .russian), "online")
+        let urls = await asr.loadedURLs
+        XCTAssertEqual(urls.last?.lastPathComponent, TinyASRPack.east.id)
+        await microphoneRun(pipeline, plan: try XCTUnwrap(MicrophoneTranslation(router: router)))
+        XCTAssertNil(pipeline.error)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, "No sugar.")
+        XCTAssertEqual(pipeline.samples.last?.translationModelID, "ChatGPT")
+        let history = try await archive.list()
+        XCTAssertEqual(history.filter { $0.kind == .translation }.count, 1)
+        XCTAssertTrue(pipeline.hasOriginalRecording)
+        let log = await calls.items
+        XCTAssertEqual(log.filter { $0 == "online" }.count, 1)
+        XCTAssertFalse(log.contains("loadMT"))
+        XCTAssertTrue(log.contains("play"))
+        XCTAssertTrue(log.contains("TTS:No sugar."))
+        let local = await mt.translatedInputs
+        XCTAssertTrue(local.isEmpty)
+    }
+
+    func testOnlineMicrophoneRejectsStaleCapturesAndSilence() async throws {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let router = PlanRouter { _,_,_ in XCTFail("Unexpected network request"); throw PlanFailure.invalid }
+        XCTAssertNil(MicrophoneTranslation(router: router))
+        router.select(.automatic)
+        XCTAssertNil(MicrophoneTranslation(router: router))
+        router.select(.online)
+        let stale = try XCTUnwrap(MicrophoneTranslation(router: router))
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        router.select(.offline)
+        router.select(.online)
+        await microphoneRun(pipeline, plan: stale)
+        XCTAssertFalse(stale.isCurrent)
+        await asr.setText("   ")
+        await microphoneRun(pipeline, plan: try XCTUnwrap(MicrophoneTranslation(router: router)))
+        XCTAssertEqual(pipeline.error, PipelineError.noSpeech.localizedDescription)
+        await asr.setText("Два билета")
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+                           inputMode: "audio-file", thermal: "nominal", microphone: MicrophoneTranslation(router: router))
+        XCTAssertEqual(pipeline.samples.last?.status, "cancelled")
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        XCTAssertFalse(pipeline.preparedForOnlineVoice)
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: .english,
+                           speakResult: false, inputMode: "audio-file", thermal: "nominal")
+        XCTAssertEqual(pipeline.translatedText, TestMT.result.text)
+    }
+
+    func testOnlineMicrophoneChangeDuringRecognitionCancelsBeforeSending() async throws {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let router = PlanRouter(access: .online) { _,_,_ in XCTFail("Unexpected send"); throw PlanFailure.invalid }
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        let request = try XCTUnwrap(MicrophoneTranslation(router: router))
+        await asr.delay()
+        let task = Task { await self.microphoneRun(pipeline, plan: request) }
+        for _ in 0..<300 {
+            if await asr.waiting { break }
+            try await Task.sleep(nanoseconds: 5_000_000)
+        }
+        let waiting = await asr.waiting
+        XCTAssertTrue(waiting)
+        router.select(.offline)
+        await asr.resolve()
+        if !waiting { pipeline.cancel(); return }
+        await task.value
+        XCTAssertEqual(pipeline.samples.last?.status, "cancelled")
+        XCTAssertTrue(pipeline.translatedText.isEmpty)
+    }
+
+    func testOnlineMicrophoneDoesNotUseLocalTranslatorOnLimit() async throws {
+        let calls = Calls(), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let router = PlanRouter(access: .online) { _,_,target in
+            XCTAssertEqual(target, .japanese)
+            throw PlanFailure.limit
+        }
+        await pipeline.prepare(onlineFiles(), memorySaving: true, recognitionLanguage: .russian, resultMode: .voice)
+        await microphoneRun(pipeline, plan: try XCTUnwrap(MicrophoneTranslation(router: router)), target: .japanese)
+        XCTAssertEqual(pipeline.error, PlanFailure.limit.localizedDescription)
+        XCTAssertEqual(pipeline.sourceText, "Не добавляйте сахар")
+        XCTAssertTrue(pipeline.translatedText.isEmpty)
+        let models = await mt.loadedModels
+        XCTAssertTrue(models.isEmpty)
+    }
+
     func testVoiceRecordingIsArchivedWithoutSynthesizingOriginal() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1150,6 +1424,25 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertFalse(pipeline.isBusy); XCTAssertFalse(pipeline.isRecordingPreview)
         XCTAssertTrue(pipeline.voiceFields.translatedText.isEmpty)
     }
+
+    func testIndex2BUltraPreviewRemainsOptInAndManual() async {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let ultra = URL(fileURLWithPath: "/synthetic/" + RecognitionCatalog.ultraID, isDirectory: true)
+        let chosen = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index2B, ultra: ultra, recognitionPreference: .ultra)
+        await pipeline.prepare(chosen, memorySaving: false, recognitionLanguage: .english)
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .english), "model")
+        pipeline.experimentalUltraPreviewOverlap = true
+        XCTAssertNil(pipeline.recordingPreviewUnavailable(source: .english))
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: nil), "model")
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .thai), "model")
+        XCTAssertTrue(pipeline.beginRecordingPreview(source: .english, target: .russian, speakResult: false, snapshot: { _ in CapturedAudio(samples: []) }))
+        pipeline.cancel()
+        await pipeline.unload()
+        XCTAssertFalse(pipeline.isRecordingPreview)
+        XCTAssertFalse(pipeline.isBusy)
+    }
+
     func testPreviewUnavailableWithMemorySavingOrOtherRecognizer() async {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
@@ -1516,7 +1809,7 @@ private actor StreamingMT: TranslationBackend {
         let calls = Calls(); let mt = TestMT(calls)
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
         await pipeline.prepare(PipelineFiles(asr: nil, translation: files.translation, voices: [:], translationModel: .opusBig,
-            translationResolver: { _, _ in XCTFail("Manual mode must not resolve another model"); return TranslationInstallation(model: .index2B, url: self.files.translation) }), memorySaving: false)
+            translationResolver: { _, _ in XCTFail("Manual mode must not resolve another model"); return TranslationInstallation(model: .index2B, url: try XCTUnwrap(self.files.translation)) }), memorySaving: false)
         pipeline.updateTranslationResolver(nil)
         await pipeline.run(audio: nil, text: "Guten Morgen", source: .german, target: .english, speakResult: false, inputMode: "text", thermal: "nominal")
         XCTAssertEqual(pipeline.error, PipelineError.modelLanguageUnavailable.localizedDescription)
@@ -2095,5 +2388,337 @@ extension ConversationPipelineTests {
         XCTAssertEqual(pipeline.error, PipelineError.noSpeech.localizedDescription)
         let events = await calls.items
         XCTAssertFalse(events.contains("unloadMT"), "silence unloaded the warm model: \(events)")
+    }
+}
+
+extension ConversationPipelineTests {
+    private var numberedRecords: [String] {
+        (1...5).map { number in
+            "Confirm the current booking details before opening the doors. Reservation \(1000 + number) starts at 08:15 on April \(number), 2027. The entry fee is 31.05 euros. Please return the signed receipt to the desk beside the main entrance."
+        }
+    }
+
+    func testFileRecordsAreOptInAndKeepOrder() async {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let rows = numberedRecords
+        let text = rows.joined(separator: " ")
+        await asr.setText(text)
+        await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                               memorySaving: false, recognitionLanguage: .english, resultMode: .voice)
+        let audio = CapturedAudio(samples: [0.1])
+        await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false, inputMode: "audio-file", thermal: "nominal")
+        let stock = await mt.translatedInputs
+        XCTAssertEqual(stock, [text])
+        pipeline.experimentalIndex9BFileRecords = true
+        await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false, inputMode: "audio-file", thermal: "nominal")
+        let inputs = await mt.translatedInputs
+        XCTAssertEqual(inputs.count, 1 + rows.count)
+        XCTAssertEqual(Array(inputs.dropFirst()), rows)
+        XCTAssertEqual(pipeline.voiceFields.sourceText, text)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, Array(repeating: TestMT.result.text, count: rows.count).joined(separator: " "))
+        XCTAssertEqual(pipeline.samples.last?.mtFragments, rows.count)
+        XCTAssertEqual(pipeline.samples.last?.status, "completed")
+        XCTAssertNil(pipeline.translationProgress)
+    }
+}
+
+extension ConversationPipelineTests {
+    func testFileRecordsRejectAmbiguousInputAndPreserveSeparators() throws {
+        let rows = numberedRecords
+        let text = rows.joined(separator: "\n\n")
+        let pieces = try XCTUnwrap(FileRecordPlan.split(text))
+        XCTAssertEqual(pieces.joined(), text)
+        XCTAssertEqual(pieces.count, rows.count)
+        XCTAssertNil(FileRecordPlan.split(String(text.dropLast())))
+        XCTAssertNil(FileRecordPlan.split(rows.prefix(2).joined(separator: " ")))
+        XCTAssertNil(FileRecordPlan.split("Someone read the following announcement. " + text))
+        XCTAssertNil(FileRecordPlan.split(text.replacingOccurrences(of: "doors.", with: "“doors.”")))
+        XCTAssertNil(FileRecordPlan.split(text.replacingOccurrences(of: "the desk", with: "the previous desk")))
+        XCTAssertNil(FileRecordPlan.split(String(repeating: rows[0] + " ", count: 32) + rows[0]))
+        let story = ["a red suitcase", "a black wallet", "a long coat", "a large camera"].enumerated().map { i, item in
+            "At the next station on route 12, carriage 3, compartment \(i), the inspector checked the passenger list and asked the same question. After examining the baggage she found \(item). She put it beside the one from the previous station. Then she closed the door and left."
+        }.joined(separator: " ")
+        XCTAssertNil(FileRecordPlan.split(story))
+    }
+
+    func testFileRecordsFlagIsolatedFromOtherModesAndModels() async {
+        let text = numberedRecords.joined(separator: " ")
+        let audio = CapturedAudio(samples: [0.1])
+        for (model, mode, speak, language) in [
+            (TranslationModel.index2B, "audio-file", false, SpeechLanguage.english),
+            (.index9B, "toggle", false, .english), (.index9B, "text", false, .english),
+            (.index9B, "audio-file", true, .english), (.index9B, "audio-file", false, .russian)
+        ] {
+            let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+            let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+            pipeline.experimentalIndex9BFileRecords = true
+            await asr.setText(text)
+            await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: model),
+                                   memorySaving: false, recognitionLanguage: language)
+            await pipeline.run(audio: mode == "text" ? nil : audio, text: text,
+                               source: language, target: language.opposite, speakResult: speak, inputMode: mode, thermal: "nominal")
+            let inputs = await mt.translatedInputs
+            XCTAssertEqual(inputs, [text], mode)
+            XCTAssertNil(pipeline.samples.last?.fileRecordCount)
+            XCTAssertEqual(pipeline.samples.last?.status, "completed")
+            await pipeline.unload()
+        }
+    }
+
+    func testFileRecordsReviewFormattingMultiplicityAndDateAssociation() {
+        var review = FileRecordReview()
+        review.inspect(source: "May 12, 2027 at 18:15. 183.50 euros.", translation: "183,50 евро. 12 мая 2027 года в 18.15.")
+        review.inspect(source: "You may pay 2026 rubles. You may order twenty tickets.", translation: "Можно заплатить 2026 рублей и заказать двадцать билетов.")
+        XCTAssertEqual(review.numberWarnings, 0)
+        XCTAssertEqual(review.dateWarnings, 0)
+        review.inspect(source: "183.50", translation: "50,183")
+        review.inspect(source: "125 and 125", translation: "125")
+        review.inspect(source: "April 15th, 2027, model 23", translation: "15 апреля. Модель 23 2027 года.")
+        review.inspect(source: "April fifteenth, twenty twenty seven", translation: "Пятнадцатого апреля.")
+        XCTAssertEqual(review.numberWarnings, 2)
+        XCTAssertEqual(review.dateWarnings, 2)
+    }
+}
+
+private extension TestMT {
+    func finishRecord(_ text: String, waitForNext: Bool = false) {
+        delayed = waitForNext
+        continuation?.resume(returning: TranslationResult(text: text, firstTokenSeconds: 0.03, processingSeconds: 0.4, fragments: 2))
+        continuation = nil
+    }
+}
+
+extension ConversationPipelineTests {
+    func testFileRecordsCancelOrFailWithoutPublishingAndRecover() async throws {
+        for cancel in [true, false] {
+            let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: root) }
+            let archive = TranslationHistory(root: root)
+            let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+            pipeline.experimentalIndex9BFileRecords = true
+            pipeline.showsTranslationPartials = true
+            let rows = numberedRecords
+            let text = rows.joined(separator: " ")
+            let audio = CapturedAudio(samples: [0.1])
+            await asr.setText(text)
+            await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                                   memorySaving: true, recognitionLanguage: .english, resultMode: .voice)
+            await mt.delay()
+            let task = Task {
+                await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false,
+                                   inputMode: "audio-file", thermal: "nominal")
+            }
+            func waitForRequest() async throws -> Bool {
+                for _ in 0..<200 {
+                    if await mt.waiting { return true }
+                    try await Task.sleep(nanoseconds: 5_000_000)
+                }
+                return false
+            }
+            guard try await waitForRequest() else { return XCTFail("First record was not submitted") }
+            await mt.finishRecord("First", waitForNext: true)
+            guard try await waitForRequest() else { return XCTFail("Second record was not submitted") }
+            XCTAssertEqual(pipeline.translationProgress?.totalCharacters, text.count)
+            XCTAssertEqual(pipeline.translationProgress?.completedCharacters, rows[0].count + 1)
+            XCTAssertEqual(pipeline.translationProgress?.completedParts, 1)
+            XCTAssertEqual(pipeline.voiceFields.partialTranslation, "First")
+            XCTAssertTrue(pipeline.voiceFields.translatedText.isEmpty)
+            if cancel { pipeline.cancel() }
+            await mt.finishRecord(cancel ? "Late answer" : "   ")
+            await task.value
+            XCTAssertEqual(pipeline.samples.last?.status, cancel ? "cancelled" : "failed")
+            XCTAssertNil(pipeline.translationProgress)
+            XCTAssertNil(pipeline.voiceFields.partialTranslation)
+            XCTAssertTrue(pipeline.voiceFields.translatedText.isEmpty)
+            let saved = try await archive.list()
+            XCTAssertTrue(saved.isEmpty)
+            let requests = await mt.translatedInputs
+            XCTAssertEqual(requests, Array(rows.prefix(2)))
+            await asr.setText("Please call tomorrow.")
+            await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false,
+                               inputMode: "audio-file", thermal: "nominal")
+            XCTAssertEqual(pipeline.voiceFields.translatedText, TestMT.result.text)
+            XCTAssertNil(pipeline.samples.last?.fileRecordCount)
+            XCTAssertEqual(pipeline.samples.last?.status, "completed")
+            await pipeline.unload()
+        }
+    }
+}
+
+extension ConversationPipelineTests {
+    func testFileRecordsKeepSingleHistoryEntryAndAccountForNativeParts() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        pipeline.experimentalIndex9BFileRecords = true
+        let text = numberedRecords.joined(separator: "\n\n")
+        await asr.setText(text)
+        await mt.delay()
+        await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                               memorySaving: false, recognitionLanguage: .english, resultMode: .voice)
+        let task = Task {
+            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .english, target: .russian,
+                               speakResult: false, inputMode: "audio-file", thermal: "nominal")
+        }
+        for _ in 0..<200 {
+            if await mt.waiting { break }
+            try await Task.sleep(nanoseconds: 5_000_000)
+        }
+        guard await mt.waiting else { return XCTFail("First record was not submitted") }
+        await mt.finishRecord("First")
+        await task.value
+        let output = (["First"] + Array(repeating: TestMT.result.text, count: 4)).joined(separator: "\n\n")
+        let entries = try await archive.list()
+        XCTAssertEqual(entries.count, 1)
+        XCTAssertEqual(entries.first?.text?.original, text)
+        XCTAssertEqual(entries.first?.text?.translation, output)
+        let sample = try XCTUnwrap(pipeline.samples.last)
+        XCTAssertEqual(sample.fileRecordCount, 5)
+        XCTAssertEqual(sample.mtFragments, 6)
+        XCTAssertEqual(sample.firstTokenSeconds, 0.03)
+        XCTAssertEqual(try XCTUnwrap(sample.mtSeconds), 1.2, accuracy: 0.0001)
+        XCTAssertEqual(sample.fileRecordNumberWarnings, 5)
+        XCTAssertEqual(sample.fileRecordDateWarnings, 5)
+        XCTAssertEqual(sample.ttsFragments, 0)
+        let data = try PipelineBenchmark.export([sample], device: "test", osVersion: "test")
+        let serialized = String(decoding: data, as: UTF8.self)
+        XCTAssertFalse(serialized.contains("booking"))
+        XCTAssertFalse(serialized.contains("First"))
+        await pipeline.unload()
+    }
+}
+
+extension ConversationPipelineTests {
+    private var speedRecords: [String] {
+        (0..<8).map { i in
+            let action = i == 5 ? "Move" : "Do not move"
+            return "Please read the reservation details before the musicians enter the hall. The reservation number is 00\(410 + i). Rehearsal starts at 08:15 on April 12, 2027. The deposit is 31.05 euros. \(action) the piano to the stage. Leave the signed seating plan on the conductor's desk before the first break."
+        }
+    }
+
+    func testFileRecordsReuseOnlyExactFieldsWithinOneFile() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let rows = speedRecords
+        let text = rows.joined(separator: "\n\n")
+        await asr.setText(text)
+        await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                               memorySaving: false, recognitionLanguage: .english, resultMode: .voice)
+        pipeline.experimentalIndex9BFileRecords = true
+        for pass in 1...2 {
+            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .english, target: .russian,
+                               speakResult: false, inputMode: "audio-file", thermal: "nominal")
+            let sample = try XCTUnwrap(pipeline.samples.last)
+            XCTAssertEqual(sample.status, "completed")
+            XCTAssertEqual(sample.fileRecordCount, 8)
+            let inputs = await mt.translatedInputs
+            XCTAssertEqual(inputs.count, pass * 12)
+            XCTAssertEqual(inputs.filter { $0.hasPrefix("The reservation") }.count, pass * 8)
+            XCTAssertEqual(inputs.filter { $0.contains(". Move the piano") }.count, pass)
+            XCTAssertEqual(inputs.filter { $0.contains(". Do not move the piano") }.count, pass)
+            XCTAssertEqual(inputs.filter { $0.contains("conductor") }.count, pass * 2)
+            XCTAssertEqual(sample.mtFragments, 12)
+            XCTAssertEqual(sample.fileRecordNumberWarnings, 8)
+            XCTAssertEqual(sample.fileRecordDateWarnings, 8)
+            let expected = Array(repeating: TestMT.result.text, count: 4).joined(separator: " ")
+            XCTAssertEqual(pipeline.voiceFields.translatedText, Array(repeating: expected, count: rows.count).joined(separator: "\n\n"))
+            XCTAssertEqual(pipeline.voiceFields.sourceText, text)
+        }
+        await pipeline.unload()
+    }
+}
+
+extension ConversationPipelineTests {
+    func testFileReuseKeepsFieldsIntactAndKeysByteExact() throws {
+        let input = speedRecords.joined(separator: "\n\n")
+        let pieces = try XCTUnwrap(FileRecordPlan.split(input))
+        let fields = FileRecordPlan.translationUnits(for: pieces)
+        XCTAssertEqual(fields.map { $0.joined() }, pieces)
+        XCTAssertEqual(fields.flatMap { $0 }.joined(), input)
+        XCTAssertTrue(fields.allSatisfy { $0.count == 4 })
+        XCTAssertTrue(fields[5][3].contains("31.05 euros. Move the piano"))
+        XCTAssertTrue(fields[5][3].contains("conductor's desk"))
+        XCTAssertNotEqual(FileRecordPlan.key(fields[5][3]), FileRecordPlan.key(fields[4][3]))
+        XCTAssertEqual(FileRecordPlan.key("  Room 47.\n"), FileRecordPlan.key("Room 47."))
+        for other in ["room 47.", "Room 047.", "Room 47!", "Room  47.", "Room 74."] {
+            XCTAssertNotEqual(FileRecordPlan.key("Room 47."), FileRecordPlan.key(other))
+        }
+        XCTAssertNotEqual(FileRecordPlan.key("Caf\u{e9} 12"), FileRecordPlan.key("Cafe\u{301} 12"))
+    }
+
+    func testFileReusePrefersWholeRecordsWithoutSubstantialSavings() {
+        let repeated = Array(repeating: speedRecords[0], count: 8)
+        XCTAssertEqual(FileRecordPlan.translationUnits(for: repeated), repeated.map { [$0] })
+        let distinct = speedRecords.enumerated().map { i, record in
+            record.replacingOccurrences(of: "reservation details", with: "reservation details for group \(i)")
+                .replacingOccurrences(of: "08:15", with: "08:1\(i)")
+                .replacingOccurrences(of: "31.05", with: "31.0\(i)")
+        }
+        XCTAssertEqual(FileRecordPlan.translationUnits(for: distinct), distinct.map { [$0] })
+    }
+
+    func testWholeRecordReuseKeepsEveryOccurrenceWithoutExtraWork() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        pipeline.experimentalIndex9BFileRecords = true
+        let rows = Array(repeating: speedRecords[0], count: 8)
+        await asr.setText(rows.joined(separator: "\n"))
+        await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                               memorySaving: false, recognitionLanguage: .english, resultMode: .voice)
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .english, target: .russian,
+                           speakResult: false, inputMode: "audio-file", thermal: "nominal")
+        let sample = try XCTUnwrap(pipeline.samples.last)
+        let inputs = await mt.translatedInputs
+        XCTAssertEqual(inputs, [rows[0]])
+        XCTAssertEqual(sample.mtFragments, 1)
+        XCTAssertEqual(sample.fileRecordReusedParts, 7)
+        XCTAssertEqual(sample.fileRecordCount, 8)
+        XCTAssertEqual(sample.mtSeconds, TestMT.result.processingSeconds)
+        XCTAssertEqual(sample.firstTokenSeconds, TestMT.result.firstTokenSeconds)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, Array(repeating: TestMT.result.text, count: 8).joined(separator: "\n"))
+        await pipeline.unload()
+    }
+
+    func testCancelledFieldNeverPublishesOrSeedsNextRequest() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        pipeline.experimentalIndex9BFileRecords = true
+        pipeline.showsTranslationPartials = true
+        await asr.setText(speedRecords.joined(separator: " "))
+        await pipeline.prepare(PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .index9B),
+                               memorySaving: false, recognitionLanguage: .english, resultMode: .voice)
+        let audio = CapturedAudio(samples: [0.1])
+        await mt.delay()
+        let task = Task {
+            await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false,
+                               inputMode: "audio-file", thermal: "nominal")
+        }
+        for index in 0...1 {
+            for _ in 0..<200 {
+                if await mt.waiting { break }
+                try await Task.sleep(nanoseconds: 5_000_000)
+            }
+            guard await mt.waiting else { return XCTFail("No pending field request") }
+            if index == 0 { await mt.finishRecord("Stale", waitForNext: true) }
+        }
+        XCTAssertEqual(pipeline.translationProgress?.completedParts, 0)
+        XCTAssertNil(pipeline.voiceFields.partialTranslation)
+        pipeline.cancel()
+        await mt.finishRecord("Late")
+        await task.value
+        XCTAssertEqual(pipeline.samples.last?.status, "cancelled")
+        XCTAssertTrue(pipeline.voiceFields.translatedText.isEmpty)
+        await pipeline.run(audio: audio, source: .english, target: .russian, speakResult: false,
+                           inputMode: "audio-file", thermal: "nominal")
+        let inputs = await mt.translatedInputs
+        XCTAssertEqual(inputs.count, 14)
+        XCTAssertEqual(inputs.first, inputs[2])
+        XCTAssertEqual(pipeline.samples.last?.fileRecordReusedParts, 20)
+        XCTAssertFalse(pipeline.voiceFields.translatedText.contains("Stale"))
+        await pipeline.unload()
     }
 }

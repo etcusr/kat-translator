@@ -40,11 +40,18 @@ struct LanguagePairPicker: View {
                         .opacity(showsCaptions ? 1 : 0)
                         .accessibilityHidden(!showsCaptions)
                 }
-                HStack(spacing: 6) {
-                    if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
-                    else if automatic { Image(systemName: "globe") }
-                    else { LanguageFlagBadge(languageID: source ? selection.sourceID : selection.targetID, compact: true) }
-                    Text(detected.map { TranslationLanguage.name($0.rawValue) + " · " + L10n.text("Авто") } ?? (automatic ? L10n.text("Авто") : TranslationLanguage.name(source ? selection.sourceID : selection.targetID))).font(AppPlatform.languageFont).lineLimit(1).minimumScaleFactor(0.8)
+                let title = detected.map { TranslationLanguage.name($0.rawValue) + " · " + L10n.text("Авто") }
+                    ?? (automatic ? L10n.text("Авто") : TranslationLanguage.name(source ? selection.sourceID : selection.targetID))
+                HStack(spacing: 4) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) {
+                            if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
+                            else if automatic { Image(systemName: "globe") }
+                            else { LanguageFlagBadge(languageID: source ? selection.sourceID : selection.targetID, compact: true) }
+                            Text(title).font(AppPlatform.languageFont).lineLimit(1)
+                        }.fixedSize(horizontal: true, vertical: false)
+                        Text(title).font(AppPlatform.languageFont).lineLimit(singleLine ? 1 : 2).minimumScaleFactor(0.78)
+                    }
                     Image(systemName: "chevron.down").font(.caption2)
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(singleLine ? 8 : 12)
@@ -81,8 +88,11 @@ struct LanguageSearchSheet: View {
         if !next.insert(id).inserted { next.remove(id) }
         favoriteIDs = next.sorted().joined(separator: ",")
     }
+    private var independentOfLocalModel: Bool {
+        packages.autoTranslation || (mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled)
+    }
     private var matches: [TranslationLanguage] {
-        TranslationLanguage.selectable(for: model, automatic: packages.autoTranslation).filter { $0.matches(query) }.sorted {
+        TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel).filter { $0.matches(query) }.sorted {
             $0.displayName.compare($1.displayName, options: [.caseInsensitive], locale: L10n.locale) == .orderedAscending
         }
     }
@@ -92,15 +102,24 @@ struct LanguageSearchSheet: View {
         if side == .source { pair.selectSource(language.id) } else { pair.selectTarget(language.id) }
         return pair.runtimeSource
     }
+    private func compactPack(_ language: SpeechLanguage) -> TinyASRPack? {
+        guard app.recognitionPreference == .tinyASR else { return nil }
+        return TinyASRPack.pack(for: language)
+    }
+    private func canRecognize(_ language: TranslationLanguage) -> Bool {
+        guard let code = SpeechLanguage(rawValue: language.id) else { return false }
+        return code.supportsRecognition || compactPack(code) != nil
+    }
     private func limitation(_ language: TranslationLanguage) -> String? {
-        guard packages.autoTranslation || language.connected(to: model) else { return L10n.text("Не подключён для этой модели") }
+        if mode != .voice && ChatAccount.shared.router.enabled { return nil }
+        guard independentOfLocalModel || language.connected(to: model) else { return L10n.text("Не подключён для этой модели") }
         var candidate = selection
         if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
-        if !packages.autoTranslation && model == .opusBig && !candidate.automaticRequested && !candidate.connected(to: model) {
+        if !independentOfLocalModel && model == .opusBig && !candidate.automaticRequested && !candidate.connected(to: model) {
             return L10n.text("Для OPUS выберите английский на одной из сторон")
         }
         guard let source = resultingSource(language) else { return nil }
-        if mode == .voice && !source.supportsRecognition { return L10n.text("Голосовой ввод недоступен · используйте текст") }
+        if mode == .voice && !source.supportsRecognition && compactPack(source) == nil { return L10n.text("Голосовой ввод недоступен · используйте текст") }
         if mode == .camera && !HybridOCR.supports(source) && source != .russian && source != .english { return L10n.text("Камера не распознаёт · используйте текст") }
         return nil
     }
@@ -192,7 +211,9 @@ struct LanguageSearchSheet: View {
                 }
                 Section {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(model.title + L10n.text(" · в текстовом режиме: \(TranslationLanguage.supported(by: model).count)")).font(AppPlatform.panelFootnote)
+                        if !(mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled) {
+                            Text(model.title + L10n.text(" · в текстовом режиме: \(TranslationLanguage.supported(by: model).count)")).font(AppPlatform.panelFootnote)
+                        }
                         Button {
                             withAnimation(.easeInOut(duration: 0.15)) { showIconLegend.toggle() }
                         } label: {
@@ -239,7 +260,12 @@ struct LanguageSearchSheet: View {
         return packages.canSpeak(runtime)
     }
     private func capabilityDescription(_ language: TranslationLanguage) -> String {
-        let speech = SpeechLanguage(rawValue: language.id)?.supportsRecognition == true ? (language.whisperCode == nil && packages.omnilingualDirectory == nil ? L10n.text("Распознавание речи: скачайте пакет Meta") : L10n.text("Распознавание речи поддерживается")) : L10n.text("Распознавание речи недоступно")
+        let speech: String
+        if let code = SpeechLanguage(rawValue: language.id), compactPack(code) != nil {
+            speech = L10n.text("Распознавание речи поддерживается") + " · tinyasr"
+        } else {
+            speech = canRecognize(language) ? (language.whisperCode == nil && packages.omnilingualDirectory == nil ? L10n.text("Распознавание речи: скачайте пакет Meta") : L10n.text("Распознавание речи поддерживается")) : L10n.text("Распознавание речи недоступно")
+        }
         let voice: String
         if !language.hasVoice { voice = L10n.text("Озвучка недоступна") }
         else if !packages.restored { voice = L10n.text("Озвучка поддерживается, проверяю голос") }
@@ -251,18 +277,31 @@ struct LanguageSearchSheet: View {
         return packages.components(packages.selectedVoice(runtime))
     }
     private func voiceButton(_ language: TranslationLanguage) -> some View {
-        DownloadButton(items: voiceDownloadFiles(language), action: {
+        let items = voiceDownloadFiles(language)
+        let busy = items.contains { $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase) }
+        return DownloadButton(items: items, action: {
             guard let runtime = SpeechLanguage(rawValue: language.id), runtime.hasVoice else { return }
-            if !packages.canSpeak(runtime) { packages.downloadVoice(packages.selectedVoice(runtime)) }
+            if !packages.canSpeak(runtime) {
+                #if os(iOS)
+                DownloadNotifications.$inlineSetup.withValue(true) { packages.start(.voice(runtime)) }
+                return
+                #else
+                packages.downloadVoice(packages.selectedVoice(runtime))
+                #endif
+            }
             voiceLanguage = runtime
         }) {
-            voiceSymbol(available: language.hasVoice,
-                        badge: language.hasVoice && (!packages.restored || !voiceReady(language)) ? (packages.restored ? "arrow.down.circle.fill" : "clock.fill") : nil)
-                .frame(width: 44, height: 44)
-        }.buttonStyle(.borderless).disabled(!language.hasVoice || !packages.restored)
+            Group {
+                if busy { ProgressView().controlSize(.small) }
+                else {
+                    voiceSymbol(available: language.hasVoice,
+                                badge: language.hasVoice && (!packages.restored || !voiceReady(language)) ? (packages.restored ? "arrow.down.circle.fill" : "clock.fill") : nil)
+                }
+            }.frame(width: 44, height: 44)
+        }.buttonStyle(.borderless).disabled(!language.hasVoice || !packages.restored || busy)
             .accessibilityIdentifier("language.voice." + language.id)
             .accessibilityLabel((voiceReady(language) ? L10n.text("Голоса: ") : L10n.text("Скачать голос: ")) + language.displayName)
-            .accessibilityValue(!language.hasVoice ? L10n.text("Недоступно") : !packages.restored ? L10n.text("Проверка") : voiceReady(language) ? L10n.text("Готов") : L10n.text("Скачать"))
+            .accessibilityValue(busy ? L10n.text("Загрузка") : !language.hasVoice ? L10n.text("Недоступно") : !packages.restored ? L10n.text("Проверка") : voiceReady(language) ? L10n.text("Готов") : L10n.text("Скачать"))
     }
     private func languageSelectionButton(_ language: TranslationLanguage) -> some View {
         Button {
@@ -291,8 +330,8 @@ struct LanguageSearchSheet: View {
     }
     private func languageActions(_ language: TranslationLanguage) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: SpeechLanguage(rawValue: language.id)?.supportsRecognition == true ? "mic.fill" : "mic.slash")
-                .foregroundStyle(SpeechLanguage(rawValue: language.id)?.supportsRecognition == true ? Color.accentColor : Color.secondary)
+            Image(systemName: canRecognize(language) ? "mic.fill" : "mic.slash")
+                .foregroundStyle(canRecognize(language) ? Color.accentColor : Color.secondary)
                 .font(symbolFont).frame(width: 28, height: 44)
                 .accessibilityLabel(L10n.text("Речь"))
                 .accessibilityIdentifier("language.speech." + language.id)

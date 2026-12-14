@@ -88,7 +88,12 @@ class SDKPrivacyTests(unittest.TestCase):
                 self.assertEqual(data['NSPrivacyCollectedDataTypes'], ios['NSPrivacyCollectedDataTypes'])
                 self.assertEqual({x['NSPrivacyCollectedDataType'] for x in data['NSPrivacyCollectedDataTypes']},
                                  {'NSPrivacyCollectedDataType' + name for name in
-                                  ('CoarseLocation', 'DeviceID', 'ProductInteraction', 'OtherDiagnosticData')})
+                                  ('CoarseLocation', 'DeviceID', 'ProductInteraction', 'OtherDiagnosticData',
+                                   'UserID', 'OtherUserContent', 'PhotosorVideos')})
+                for item in data['NSPrivacyCollectedDataTypes']:
+                    if item['NSPrivacyCollectedDataType'] in {'NSPrivacyCollectedDataType' + name for name in
+                                                              ('UserID', 'OtherUserContent', 'PhotosorVideos')}:
+                        self.assertEqual(item['NSPrivacyCollectedDataTypePurposes'], ['NSPrivacyCollectedDataTypePurposeAppFunctionality'])
                 self.assertTrue(all(x['NSPrivacyCollectedDataTypeLinked'] and not x['NSPrivacyCollectedDataTypeTracking']
                                     for x in data['NSPrivacyCollectedDataTypes']))
             else:

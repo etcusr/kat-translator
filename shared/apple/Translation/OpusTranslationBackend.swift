@@ -255,6 +255,7 @@ final class OpusTranslationBackend: TranslationBackend, @unchecked Sendable {
     private var cancellationEpoch: UInt64 = 0
     private let beforeRequestActivationForTesting: (@Sendable () -> Void)?
     private var directionsRoot: URL?
+    private var tiny = false
     #if os(macOS)
     private let directionStore: OpusDirectionStore<UnsafeMutableRawPointer>
     private var loadGeneration: UInt64 = 0
@@ -308,10 +309,11 @@ final class OpusTranslationBackend: TranslationBackend, @unchecked Sendable {
         loadedPackage = nil
         #endif
         directionsRoot = nil
+        tiny = false
     }
 
     func load(modelURL: URL, model: TranslationModel) async throws {
-        guard model == .opusDirections else { return try await load(modelURL: modelURL) }
+        guard model == .opusDirections else { return try await loadSingle(modelURL, tiny: model == .opusTiny) }
         cancel()
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in queue.async {
             self.clearContexts(reason: "load")
@@ -322,9 +324,14 @@ final class OpusTranslationBackend: TranslationBackend, @unchecked Sendable {
     }
 
     func load(modelURL: URL) async throws {
+        try await loadSingle(modelURL, tiny: false)
+    }
+
+    private func loadSingle(_ modelURL: URL, tiny: Bool) async throws {
         cancel()
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in queue.async {
             self.clearContexts(reason: "load_legacy")
+            self.tiny = tiny
             self.context = ot_opus_load(modelURL.path)
             if self.context != nil { continuation.resume() } else { continuation.resume(throwing: PipelineError.modelLoad) }
         } }
@@ -396,10 +403,14 @@ final class OpusTranslationBackend: TranslationBackend, @unchecked Sendable {
                     self.servicePressureAtCheckpoint()
                     // Route and context selection use the same queue as load/model switching.
                     let directionsRoot = self.directionsRoot
-                    let route = directionsRoot.flatMap { root in OpusDirectionRoutes.route(source.rawValue, target.rawValue, available: { route in
+                    let tiny = self.tiny
+                    let route = tiny ? OpusTiny.route(source, target) : directionsRoot.flatMap { root in OpusDirectionRoutes.route(source.rawValue, target.rawValue, available: { route in
                         FileManager.default.fileExists(atPath: root.appendingPathComponent(route.packageID).appendingPathComponent("receipt.json").path)
                     }) }
-                    guard directionsRoot == nil ? TranslationModel.opusBig.supports(source: source, target: target) : (route != nil || source == target) else { throw PipelineError.modelLanguageUnavailable }
+                    let supported = tiny ? TranslationModel.opusTiny.supports(source: source, target: target)
+                        : directionsRoot == nil ? TranslationModel.opusBig.supports(source: source, target: target)
+                        : route != nil || source == target
+                    guard supported else { throw PipelineError.modelLanguageUnavailable }
                     try TranslationPrompt.validate(text)
                     if source == target { return continuation.resume(returning: TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)) }
                     // Includes metadata and explicit weight preparation, previously lazy in run().
@@ -434,7 +445,7 @@ final class OpusTranslationBackend: TranslationBackend, @unchecked Sendable {
                     }
                     let pieces = try OpusTextSegments.split(text) { part in
                         let count = count(part)
-                        return count > 0 && count <= 480
+                        return count > 0 && count <= (tiny ? Int32(OpusTiny.maxTokens) : 480)
                     }
                     var work = TranslationWork(pieces: pieces)
                     var translated = "", fragments = 0

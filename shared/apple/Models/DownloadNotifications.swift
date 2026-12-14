@@ -8,10 +8,13 @@ import AppKit
 import OfflineCore
 
 @MainActor enum DownloadNotifications {
+    // Inline setup already shows progress. Keep existing notification grants
+    // but do not interrupt a download with a second, unrelated system prompt.
+    @TaskLocal static var inlineSetup = false
     private static var permissionRequest: Task<Void, Never>?
     static func started(_ id: String) {
         UserDefaults.standard.set(true, forKey: "downloadNotice." + id)
-        guard permissionRequest == nil, AppPlatform.isActive else { return }
+        guard !inlineSetup, permissionRequest == nil, AppPlatform.isActive else { return }
         permissionRequest = Task {
             defer { permissionRequest = nil }
             let center = UNUserNotificationCenter.current()
@@ -30,7 +33,7 @@ import OfflineCore
         UserDefaults.standard.set(readyItems, forKey: "downloadReadyNotices")
         let center = UNUserNotificationCenter.current()
         let status = await center.notificationSettings().authorizationStatus
-        guard status != .notDetermined else { return }
+        guard status != .notDetermined || permissionRequest == nil else { return }
         // Another completion can arrive while notificationSettings is suspended.
         guard UserDefaults.standard.bool(forKey: key) else { return }
         UserDefaults.standard.removeObject(forKey: key)

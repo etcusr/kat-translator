@@ -25,7 +25,7 @@ final class RetiredTranslationModelsTests: XCTestCase {
     }
 
     func testRetiredSelectionFallsBackAndOldHistoryIDsStillDecode() throws {
-        XCTAssertEqual(TranslationModel.selectable, [.opusBig, .opusDirections, .index2B, .index9B])
+        XCTAssertEqual(TranslationModel.selectable, [.voxNexus, .opusBig, .opusTiny, .opusDirections, .index2B, .index9B])
         for id in RetiredTranslationModels.ids {
             XCTAssertEqual(TranslationModel.restoredSelection(id), .index9B)
             XCTAssertEqual(try JSONDecoder().decode(TranslationModel.self, from: JSONEncoder().encode(id)).rawValue, id)

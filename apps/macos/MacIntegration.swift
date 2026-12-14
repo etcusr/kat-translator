@@ -122,6 +122,10 @@ enum QuickTranslationLanguage {
             await model.synchronizeRecognition()
             await model.packages.restore()
             guard !Task.isCancelled, !model.isShuttingDown else { return }
+            if ChatAccount.shared.router.enabled {
+                await model.translateText(source)
+                return
+            }
             guard model.packages.ready, model.packages.translationTermsAccepted else {
                 message = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return
             }

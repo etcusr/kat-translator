@@ -1,6 +1,8 @@
 import Foundation
 
 public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifiable {
+    case voxNexus = "voxnexus-mt-06b-q4-0"
+    case opusTiny = "opus-mt-tiny-en-ru-int8"
     case opusBig = "opus-mt-big-en-zle-int8"
     case gemma4B = "translategemma-4b-q4km"
     case index9B = "index-translate-9b-q4km"
@@ -15,10 +17,12 @@ public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifia
         return selectable.contains(model) ? model : .index9B
     }
     // Keep retired IDs decodable for existing history and benchmark exports.
-    public static var selectable: [Self] { [.opusBig, .opusDirections, .index2B, .index9B] }
+    public static var selectable: [Self] { [.voxNexus, .opusBig, .opusTiny, .opusDirections, .index2B, .index9B] }
     public var id: String { rawValue }
     public var title: String {
         switch self {
+        case .voxNexus: return "VoxNexus · 0.6B"
+        case .opusTiny: return L10n.text("Экономный режим") + " · OPUS Tiny"
         case .opusBig:
             #if os(macOS)
             return "OPUS Big · GPU"
@@ -47,10 +51,12 @@ public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifia
         return self != .opusBig || source == target || source == .english || target == .english
     }
     public var defersRecognitionLoading: Bool { self == .index9B || self == .qwen9B || self == .mil12B }
-    public var requiresGemmaTerms: Bool { self == .gemma4B || usesRawCompletion }
+    public var requiresGemmaTerms: Bool { self == .voxNexus || self == .gemma4B || usesRawCompletion }
     private var usesRawCompletion: Bool { self == .mil4B || self == .mil12B }
     public var revision: String {
         switch self {
+        case .voxNexus: return "a61ddc99b6387b86324195b47aae6de5e6f3f857"
+        case .opusTiny: return "3172938c8acb3f54ab522db1aaca1f12bf168322 / 795b0b2fb13d17b917287421c15e0d70db9ba940"
         case .opusBig:
             #if os(macOS)
             return "708be1d372fe4c358a352f404e6dc9ca0126ba48 / 09a40f722d6d8b76aaad6fe51a06c914622a13d1"
@@ -74,6 +80,8 @@ public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifia
     public var modelCardURL: URL {
         let path: String
         switch self {
+        case .voxNexus: path = "voxnexusai/VoxNexus-MT-0.6B-GGUF"
+        case .opusTiny: path = "Helsinki-NLP/opus-mt_tiny_eng-rus"
         case .opusBig: path = "Helsinki-NLP/opus-mt-tc-big-en-zle"
         case .gemma4B: path = "google/translategemma-4b-it"
         case .index9B:

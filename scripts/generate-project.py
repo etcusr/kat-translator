@@ -165,8 +165,50 @@ if os.environ.get('KAT_MTP_TEST_BUILD') == '1' or os.environ.get('KAT_ARTICLE_BE
 test_arguments = ''
 if os.environ.get('KAT_VOICE_AUTO_TEST_BUILD') == '1':
     test_arguments = '<CommandLineArguments><CommandLineArgument argument="-automaticModelLoad" isEnabled="YES"/><CommandLineArgument argument="NO" isEnabled="YES"/></CommandLineArguments>'
+def attach_tinyasr(configs, platforms):
+    base = root / 'Dependencies/build/tinyasr'
+    if not (base / 'revision').is_file():
+        return
+    resources_to_add = ('tinyasr-vad.onnx', 'TinyASR-Notices.txt')
+    required = [*resources_to_add, 'tinyasr.h', *(p + '/libtinyasr.a' for p in platforms)]
+    if (base / 'revision').read_text().strip() != '70ba462fabf7683f1da0252f8223a94396aca4f6' or not all((base / p).is_file() for p in required):
+        raise SystemExit('Incomplete tinyasr runtime. Run python3 scripts/build-tinyasr.py')
+    for name in resources_to_add:
+        ref = obj('tinyspeech:' + name, isa='PBXFileReference', lastKnownFileType='file',
+                  path=(base/name).relative_to(root).as_posix(), sourceTree='<group>')
+        objects[main]['children'].append(ref)
+        objects[resources]['files'].append(obj('tinyspeech-build:' + name, isa='PBXBuildFile', fileRef=ref))
+    for cfg in configs:
+        cfg['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = cfg.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', '$(inherited)') + ' KAT_TINYASR'
+        cfg['HEADER_SEARCH_PATHS'].append('$(KAT_REPO_ROOT)/Dependencies/build/tinyasr')
+        cfg.setdefault('LIBRARY_SEARCH_PATHS', ['$(inherited)']).append('$(KAT_REPO_ROOT)/Dependencies/build/tinyasr/$(PLATFORM_NAME)')
+        cfg['OTHER_LDFLAGS'].extend(['-ltinyasr', '-lz'])
+
 # WRITE_IOS_PROJECT
-out=root/'apps/ios/OfflineTranslator.xcodeproj'; out.mkdir(exist_ok=True)
+attach_tinyasr([targetsettings], ['iphoneos', 'iphonesimulator'])
+# Only an explicitly prepared build gets the licensed packs. Keep them out of
+# the base download and the widget. Xcode creates the asset packs for App Store.
+packs = root/'Dependencies/build/compact-translation'
+if (packs/'NOTICE').is_file():
+    for tag, filename in [('kat-vox-06b', 'VoxNexus-MT-0.6B-Q4_0.gguf'),
+                          ('kat-opus-tiny', 'Kat-OPUS-Tiny-RU-EN.tar.bz2')]:
+        if not (packs/filename).is_file():
+            raise SystemExit('Incomplete compact packages. Run scripts/compact-translation.py prepare')
+        ref = obj(tag, isa='PBXFileReference', lastKnownFileType='file', path=(packs/filename).relative_to(root).as_posix(), sourceTree='<group>')
+        objects[main]['children'].append(ref)
+        resource_builds.append(obj('asset:'+tag, isa='PBXBuildFile', fileRef=ref, settings={'ASSET_TAGS':[tag]}))
+    targetsettings['ENABLE_ON_DEMAND_RESOURCES']='YES'
+    phase = obj('compact-runtime', isa='PBXShellScriptBuildPhase', buildActionMask='2147483647', files=[],
+                inputPaths=[], outputPaths=[], name='Embed compact translation framework and licenses',
+                shellPath='/bin/bash', alwaysOutOfDate='1', runOnlyForDeploymentPostprocessing='0',
+                shellScript='python3 "$KAT_REPO_ROOT/scripts/compact-translation.py" bundle "$TARGET_BUILD_DIR/$WRAPPER_NAME" "$PLATFORM_NAME"')
+    objects[target]['buildPhases'].insert(objects[target]['buildPhases'].index(privacy_phase),phase)
+# Generate a separate build in .build/<name> without overwriting an Xcode-edited project.
+project_dir=Path(os.environ.get('KAT_IOS_PROJECT_DIR', root/'apps/ios')).resolve()
+if project_dir.parent.parent != root:
+    raise SystemExit('KAT_IOS_PROJECT_DIR must be two levels below the repository root')
+out=project_dir/'OfflineTranslator.xcodeproj'
+out.mkdir(parents=True,exist_ok=True)
 text='// !$*UTF8*$!\n{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {\n'
 text+='\n'.join(f'{key} = {q(value)};' for key,value in objects.items())
 text+='\n}; rootObject = '+project+'; }\n'

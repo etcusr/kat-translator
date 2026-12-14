@@ -7,6 +7,8 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     public var targetIDs: [String]
     public var recognition: Bool
     public var speech: Bool
+    /// Optional so setups saved before compact speech support decode unchanged.
+    public var compactRecognition: Bool?
     public init(primaryID: String = "ru", targetIDs: [String] = ["en"], recognition: Bool = true, speech: Bool = true) {
         self.primaryID = primaryID; self.targetIDs = targetIDs; self.recognition = recognition; self.speech = speech
     }
@@ -22,16 +24,19 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
         if !strongDevice && isValid && Set(languages.map(\.rawValue)) == ["ru", "en"] { return .opusBig }
         return .index9B
     }
-    public var recognitionIDs: Set<String> {
+    public var recognitionIDs: Set<String> { recognitionIDs(installed: []) }
+    public func recognitionIDs(installed: Set<String>) -> Set<String> {
         guard recognition else { return [] }
-        return Set(languages.compactMap {
-            if $0.whisperCode != nil { return ModelDescriptor.turbo.id }
-            if RecognitionCatalog.omnilingualCodes[$0.rawValue] != nil { return Self.omnilingualID }
-            return nil
-        })
+        let packs = compactRecognition == true ? TinyASRPack.packs(for: languages, installed: installed) : []
+        var ids = Set(packs.map(\.id))
+        for language in languages where !packs.contains(where: { $0.languages.contains(language) }) {
+            if language.whisperCode != nil { ids.insert(ModelDescriptor.turbo.id) }
+            else if RecognitionCatalog.omnilingualCodes[language.rawValue] != nil { ids.insert(Self.omnilingualID) }
+        }
+        return ids
     }
     public var voiceLanguages: [SpeechLanguage] { speech ? languages.filter(\.hasVoice) : [] }
-    public var missingRecognition: [SpeechLanguage] { recognition ? languages.filter { !$0.supportsRecognition } : [] }
+    public var missingRecognition: [SpeechLanguage] { recognition ? languages.filter { !$0.supportsRecognition && !(compactRecognition == true && TinyASRPack.pack(for: $0) != nil) } : [] }
     public var missingSpeech: [SpeechLanguage] { speech ? languages.filter { !$0.hasVoice } : [] }
 }
 public struct DownloadRequirement: Sendable {

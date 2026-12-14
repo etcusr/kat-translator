@@ -2,6 +2,32 @@ import Foundation
 import Combine
 import OfflineCore
 
+/// The data comes from first-party asset packs, never a gated network URL.
+/// Keep receipts stable if a future version changes delivery channels.
+enum CompactPack: String {
+    case vox = "kat-vox-06b"
+    case tiny = "kat-opus-tiny"
+    var model: TranslationModel { self == .vox ? .voxNexus : .opusTiny }
+    var filename: String { self == .vox ? VoxNexus.filename : OpusTiny.filename }
+    var descriptor: ModelDescriptor {
+        ModelDescriptor(id: model.rawValue, title: model.title,
+                        remoteURL: URL(string: "kat-pack://" + rawValue)!,
+                        byteCount: self == .vox ? VoxNexus.bytes : OpusTiny.archiveBytes,
+                        sha256: self == .vox ? VoxNexus.digest : OpusTiny.archiveDigest)
+    }
+    static let available = Bundle.main.url(forResource: "KatCompact", withExtension: "plist") != nil
+    static var voxAvailable: Bool { available && VoxNexus.binary != nil && terms != nil }
+    static let terms: String? = {
+        var documents = [String]()
+        for name in ["NOTICE", "LICENSE", "GEMMA_TERMS", "ENGINE", "JSON"] {
+            guard let url = Bundle.main.url(forResource: "VoxNexus-" + name, withExtension: "txt"),
+                  let text = try? String(contentsOf: url, encoding: .utf8), !text.isEmpty else { return nil }
+            documents.append(text)
+        }
+        return documents.joined(separator: "\n\n")
+    }()
+}
+
 @MainActor
 final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDelegate {
     static let shared = ModelDownloader(model: .turbo)
@@ -24,6 +50,15 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     @Published private(set) var allowCellular = false
     private var cellularObserver: AnyCancellable?
     private var taskAllowsCellular: Bool?
+    private lazy var tinyPackages = PackageStore(root: Self.root.appendingPathComponent("TranslationPackages"))
+    var compactPack: CompactPack? {
+        guard model.remoteURL.scheme == "kat-pack", let name = model.remoteURL.host else { return nil }
+        return CompactPack(rawValue: name)
+    }
+    private var packTask: Task<Void, Never>?
+    #if os(iOS)
+    private var packRequest: NSBundleResourceRequest?
+    #endif
     private var currentTask: URLSessionDownloadTask?
     private var verification: Task<Void, Never>?
     private var verificationGeneration: Int?
@@ -141,7 +176,8 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         }
         isManaging = true
         do {
-            installedURL = try await store.installedURL(for: model)
+            if compactPack == .tiny { installedURL = try await OpusTiny.installed(in: tinyPackages) }
+            else { installedURL = try await store.installedURL(for: model) }
             if installedURL != nil { state.phase = .installed; state.error = nil }
             else if [.downloading, .checking, .installed].contains(state.phase) {
                 state.phase = FileManager.default.fileExists(atPath: resumeURL.path) ? .paused : .restartRequired
@@ -161,6 +197,15 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     func start(resuming: Bool = false) {
         guard restored, !isManaging, installedURL == nil, ![.downloading, .checking].contains(state.phase) else { return }
         do {
+            try checkSpace()
+            if let pack = compactPack {
+                guard CompactPack.available, pack != .vox || CompactPack.voxAvailable else { throw PipelineError.modelLoad }
+                state.start()
+                persist()
+                let ticket = state.generation
+                packTask = Task { await self.acquire(pack, generation: ticket) }
+                return
+            }
             let session = try preparedSession()
             if !sessionRestored {
                 // A failed cache preparation may have prevented reconnecting to old daemon tasks.
@@ -173,7 +218,6 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
                 }
                 return
             }
-            try checkSpace()
             var resume: Data?
             // Resume data embeds the old URLRequest. Recreate it if permission changed;
             // otherwise enabling cellular would leave the old Wi-Fi-only request waiting.
@@ -204,7 +248,67 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             persist(); task.resume()
         } catch { state.fail(error.localizedDescription, generation: state.generation); persist() }
     }
+    private func acquire(_ pack: CompactPack, generation: Int) async {
+        let destination = stagingURL(generation: generation)
+        defer { if generation == state.generation { packTask = nil } }
+        do {
+            try Task.checkCancellation()
+            #if os(iOS)
+            let request = NSBundleResourceRequest(tags: [pack.rawValue])
+            packRequest = request
+            defer { if packRequest === request { packRequest = nil } }
+            let monitor = Task { @MainActor in
+                while !Task.isCancelled, generation == state.generation {
+                    let received = Double(model.byteCount) * max(0, min(1, request.progress.fractionCompleted))
+                    state.receive(Int64(received), generation: generation)
+                    do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
+                }
+            }
+            defer { monitor.cancel() }
+            if !(await request.conditionallyBeginAccessingResources()) {
+                let network = await DownloadNetworkMonitor.shared.currentState()
+                guard network.canDownload(allowCellular: allowCellular) else { throw URLError(.notConnectedToInternet) }
+                try Task.checkCancellation()
+                try await request.beginAccessingResources()
+            }
+            defer { request.endAccessingResources() }
+            #endif
+            try Task.checkCancellation()
+            guard let source = Bundle.main.url(forResource: pack.filename, withExtension: nil) else {
+                throw CocoaError(.fileNoSuchFile)
+            }
+            try await Task.detached(priority: .utility) {
+                try FileManager.default.copyItem(at: source, to: destination)
+            }.value
+            try Task.checkCancellation()
+            guard generation == state.generation else { throw CancellationError() }
+            state.receive(model.byteCount, generation: generation)
+            verify(destination, generation: generation)
+        } catch {
+            try? FileManager.default.removeItem(at: destination)
+            guard !Task.isCancelled, generation == state.generation else { return }
+            state.fail(error.localizedDescription, generation: generation)
+            persist()
+        }
+    }
+    private func stopPack() async {
+        guard let task = packTask else { return }
+        packTask = nil
+        task.cancel()
+        #if os(iOS)
+        packRequest?.progress.cancel()
+        #endif
+        await task.value
+    }
     func pause() async {
+        if packTask != nil, state.phase == .downloading, !isManaging {
+            isManaging = true
+            state.pause(hasResumeData: false, generation: state.generation)
+            await stopPack()
+            isManaging = false
+            persist()
+            return
+        }
         guard !isManaging, state.phase == .downloading, let task = currentTask else { return }
         isManaging = true
         let generation = state.generation
@@ -228,6 +332,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         isManaging = true
         let old = state.generation
         state.cancel(); persist()
+        await stopPack()
         var keepResumeData = false
         if currentTask == nil, let resume = try? Data(contentsOf: resumeURL) {
             // Resume data owns a system-managed partial file. Give it back to
@@ -247,16 +352,20 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         if !keepResumeData { try? FileManager.default.removeItem(at: resumeURL) }
         try? FileManager.default.removeItem(at: self.stagingURL(generation: old))
         // Installation may have finished just before cancellation. Drain verification before removing.
-        if installedURL == nil { try? await store.remove(model) }
+        if installedURL == nil { try? await removeStorage() }
         isManaging = false; persist()
     }
     func clearInstalledReference() async {
         installedURL = nil; state.cancel(); persist()
     }
+    func removeStorage() async throws {
+        if compactPack == .tiny { try await OpusTiny.remove(from: tinyPackages) }
+        else { try await store.remove(model) }
+    }
     func remove() async {
         guard !isManaging, state.phase == .installed else { return }
         isManaging = true
-        do { try await store.remove(model); installedURL = nil; state.cancel() }
+        do { try await removeStorage(); installedURL = nil; state.cancel() }
         catch { state.error = error.localizedDescription }
         isManaging = false; persist()
     }
@@ -290,7 +399,13 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
                 }
             }
             do {
-                let installed = try await store.verifyAndInstall(stagingURL: url, model: model)
+                let installed: URL
+                if compactPack == .tiny {
+                    defer { try? FileManager.default.removeItem(at: url) }
+                    installed = try await OpusTiny.install(url, in: tinyPackages)
+                } else {
+                    installed = try await store.verifyAndInstall(stagingURL: url, model: model)
+                }
                 guard generation == state.generation, !Task.isCancelled else { return }
                 installedURL = installed; state.verified(generation: generation)
                 if TranslationModel(rawValue: model.id) != nil || model.id == ModelDescriptor.turbo.id {
