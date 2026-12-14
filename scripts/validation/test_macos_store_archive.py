@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import plistlib
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -77,6 +78,41 @@ exit "${TEST_BUILD_STATUS:-65}"
         result = self.run_script()
         self.assertEqual(result.returncode, 74, result.stderr)
         self.assertNotIn("codesign", self.calls())
+
+    def test_private_caller_keeps_output_private_and_allows_readable_store_files(self):
+        self.tool("xcodebuild", '''
+umask >> "$TEST_LOG"
+if [[ "$*" == *-exportArchive* ]]; then
+    echo "EXPORT SUCCEEDED"
+    exit 0
+fi
+while [ "$1" != -archivePath ]; do shift; done
+mkdir -p "$2/Products/Applications/Kat translator.app/Contents/_CodeSignature"
+touch "$2/Products/Applications/Kat translator.app/Contents/_CodeSignature/CodeResources"
+echo "ARCHIVE SUCCEEDED"
+''')
+        self.tool("codesign", 'echo "app-sandbox security.inherit"')
+        result = subprocess.run(["/bin/bash", str(self.root / "scripts" / SCRIPT.name)],
+                                env=self.env, capture_output=True, text=True, umask=0o077)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([int(line, 8) for line in self.calls().splitlines()], [0o022, 0o022])
+        self.assertEqual(stat.S_IMODE(self.output.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((self.output / "archive.log").stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE(next(self.output.rglob("CodeResources")).stat().st_mode), 0o644)
+
+    def test_private_file_inside_archive_stops_before_export(self):
+        self.tool("xcodebuild", '''
+echo "$*" >> "$TEST_LOG"
+while [ "$1" != -archivePath ]; do shift; done
+app="$2/Products/Applications/Kat translator.app"
+mkdir -p "$app/Contents/_CodeSignature"
+(umask 077 && touch "$app/Contents/_CodeSignature/CodeResources")
+echo "ARCHIVE SUCCEEDED"
+''')
+        result = self.run_script()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("CodeResources", result.stderr)
+        self.assertNotIn("-exportArchive", self.calls())
 
     def test_version_and_build_cannot_escape_output_directory(self):
         for key in ["KAT_MAC_STORE_VERSION", "KAT_MAC_STORE_BUILD"]:
