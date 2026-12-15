@@ -124,7 +124,7 @@ Android `kat_media` включает общий модуль `Privacy/InferenceP
 | Apple ASR | `shared/apple/ASR`, `shared/packages/OfflineCore/Sources/OfflineCore/RecognitionCatalog.swift` | Whisper/Meta/Ultra и политика выбора |
 | Apple TTS/OCR | `shared/apple/Speech`, `shared/apple/Camera`, `shared/native/app` | Локальные голоса, платформенные/OCR adapters |
 | Apple история/настройки | `shared/apple/History`, `shared/apple/Settings` | Общие экраны и сохранение |
-| Mac интеграция | `apps/macos/MacGlobalHotkeys.swift`, `ScreenRegionCapture.swift`, `MacShortcuts.swift` | Выделение, буфер, область экрана |
+| Mac интеграция | `apps/macos/MacIntegration.swift`, `MacGlobalHotkeys.swift`, `ScreenRegionCapture.swift`, `MacShortcuts.swift` | Выделение, буфер, «Службы» и область экрана используют язык перевода из главного окна. |
 | Android UI | `apps/android/app/src/main/java/org/openoffline/translator/android/KatApp.kt`, `MainActivity.kt` | Compose/workspaces/lifecycle |
 | Android speech/OCR | там же `SystemSpeechRecognizer.kt`, `OcrRouting.kt`, `MlKitOcr.kt`, `packages/RecognitionRouting.kt` | Выбор engine и явного source language |
 | Android пакеты | там же `packages/PackageRepository.kt`, `PackageDownloads.kt`, `PackageDownloadService.kt` | Integrity, lifecycle и загрузки |

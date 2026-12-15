@@ -5,8 +5,6 @@ import OfflineCore
 
 struct HotkeySettingsView: View {
     @ObservedObject private var settings = MacShortcutSettings.shared
-    @ObservedObject private var packages = PackageDownloadCoordinator.shared
-    @AppStorage(QuickTranslationLanguage.preferenceKey) private var quickTarget = ""
     @State private var error: String?
     @State private var accessibility = AXIsProcessTrusted()
     @State private var screenCapture = CGPreflightScreenCaptureAccess()
@@ -15,21 +13,9 @@ struct HotkeySettingsView: View {
     var body: some View {
         Form {
             Section {
-                Picker(L10n.text("Язык быстрого перевода"), selection: $quickTarget) {
-                    Text(L10n.text("Основной язык: ") + TranslationLanguage.name(QuickTranslationLanguage.primary().rawValue)).tag("")
-                    ForEach(TranslationLanguage.supported(by: packages.selectedTranslation).sorted { $0.displayName < $1.displayName }) { language in
-                        Text(language.displayName).tag(language.id)
-                    }
-                    if !quickTarget.isEmpty, !TranslationLanguage.supported(by: packages.selectedTranslation).contains(where: { $0.id == quickTarget }) {
-                        Text(TranslationLanguage.name(quickTarget)).tag(quickTarget)
-                    }
-                }.accessibilityIdentifier("shortcuts.targetLanguage")
-                if !TranslationLanguage.details(QuickTranslationLanguage.target()).connected(to: packages.selectedTranslation) {
-                    Text(PipelineError.modelLanguageUnavailable.localizedDescription).foregroundStyle(.orange)
-                }
                 ForEach(MacShortcutAction.allCases.filter(\.global)) { row($0) }
             } header: { SettingsSectionHeader(L10n.text("Из других приложений")) }
-            footer: { Text(L10n.text("Для выделенного текста и буфера. По умолчанию используется основной язык, выбранный при первом запуске. Для области экрана используется язык, выбранный в главном окне. Работает, пока Kat translator запущен.")) }
+            footer: { Text(L10n.text("Для выделенного текста, текста из буфера и области экрана Kat всегда использует язык перевода из главного окна. Горячие клавиши работают, пока Kat translator запущен.")) }
             Section {
                 ForEach(MacShortcutAction.allCases.filter { !$0.global }) { row($0) }
             } header: { SettingsSectionHeader(L10n.text("Внутри приложения")) }

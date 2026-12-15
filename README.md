@@ -41,7 +41,7 @@ The examples use prepared text. The third screenshot shows the ChatGPT sign-in s
 - Language lists, search and favorites, with separate state for each working mode.
 - History of text, original recordings, synthesized speech and images, depending on settings.
 - Original and translated audio playback, pause/speed controls, copying and system sharing.
-- Russian, English, Spanish and Turkish interfaces. Mac also supports keyboard shortcuts and translation of selected text, clipboard contents and screen regions.
+- Russian, English, Spanish and Turkish interfaces. On Mac, keyboard shortcuts translate selected text, clipboard text and screen regions into the target language chosen in the main window.
 
 The main voice workflow processes a recording after it stops. Recognition previews do not imply verified simultaneous conversation translation. Speed, quality and features are not guaranteed to be identical across all three platforms.
 

@@ -4,19 +4,6 @@ import Carbon
 import SwiftUI
 import OfflineCore
 
-enum QuickTranslationLanguage {
-    static let preferenceKey = "quickTranslationTarget"
-    static func primary(defaults: UserDefaults = .standard) -> SpeechLanguage {
-        if let data = defaults.data(forKey: "languageSetup"),
-           let setup = try? JSONDecoder().decode(LanguageSetup.self, from: data),
-           let language = SpeechLanguage(rawValue: setup.primaryID) { return language }
-        return .russian // The onboarding default; never borrow the last manual direction.
-    }
-    static func target(defaults: UserDefaults = .standard) -> SpeechLanguage {
-        defaults.string(forKey: preferenceKey).flatMap(SpeechLanguage.init(rawValue:)) ?? primary(defaults: defaults)
-    }
-}
-
 @MainActor final class MacIntegration: NSObject, ObservableObject {
     private weak var model: AppModel?
     private let hotkeys = MacGlobalHotkeys()
@@ -104,8 +91,6 @@ enum QuickTranslationLanguage {
         guard !source.isEmpty else { return }
         model.selectInputMode(.text)
         text = source; message = nil; needsAccessibility = false; needsScreenCapture = false; showingPermissionMessage = false
-        let target = QuickTranslationLanguage.target()
-        model.languages = LanguageSelection(sourceID: model.languages.sourceID, targetID: target.rawValue, automaticRequested: model.languages.automaticRequested)
         model.message = nil; model.session.clearFields(in: .text)
         pendingText = true; working = true; model.externalOperation = true
         textRequestID += 1

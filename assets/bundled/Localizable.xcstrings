@@ -6192,31 +6192,31 @@
         }
       }
     },
-    "Для выделенного текста и буфера. По умолчанию используется основной язык, выбранный при первом запуске. Для области экрана используется язык, выбранный в главном окне. Работает, пока Kat translator запущен.": {
+    "Для выделенного текста, текста из буфера и области экрана Kat всегда использует язык перевода из главного окна. Горячие клавиши работают, пока Kat translator запущен.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For selected text and clipboard text. Uses the primary language chosen at first launch by default. Screen regions use the language selected in the main window. Works while Kat translator is running."
+            "value": "Kat always translates selected text, clipboard text and screen regions into the language selected in the main window. Keyboard shortcuts work while Kat translator is running."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для выделенного текста и буфера. По умолчанию используется основной язык, выбранный при первом запуске. Для области экрана используется язык, выбранный в главном окне. Работает, пока Kat translator запущен."
+            "value": "Для выделенного текста, текста из буфера и области экрана Kat всегда использует язык перевода из главного окна. Горячие клавиши работают, пока Kat translator запущен."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para texto seleccionado y del portapapeles. Usa por defecto el idioma principal elegido al iniciar por primera vez. Las áreas de pantalla usan el idioma de la ventana principal. Funciona mientras Kat translator está en ejecución."
+            "value": "Kat siempre traduce el texto seleccionado, el texto del portapapeles y las áreas de pantalla al idioma de destino de la ventana principal. Los atajos de teclado funcionan mientras Kat translator está abierto."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seçili metin ve pano metni içindir. Varsayılan olarak ilk açılışta seçilen ana dili kullanır. Ekran alanları ana pencerede seçilen dili kullanır. Kat translator çalışırken kullanılabilir."
+            "value": "Kat seçili metni, panodaki metni ve ekran bölgelerini her zaman ana pencerede seçilen hedef dile çevirir. Klavye kısayolları Kat translator çalışırken kullanılabilir."
           }
         }
       }
@@ -12277,35 +12277,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ana diliniz"
-          }
-        }
-      }
-    },
-    "Основной язык: ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primary language: "
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Основной язык: "
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Idioma principal: "
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ana dil: "
           }
         }
       }
@@ -20882,35 +20853,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu ses henüz bu sayıları okuyamıyor. Seslendirme için sayıları yazıyla yazın."
-          }
-        }
-      }
-    },
-    "Язык быстрого перевода": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quick translation language"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Язык быстрого перевода"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Idioma de traducción rápida"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hızlı çeviri dili"
           }
         }
       }

@@ -50,21 +50,60 @@ import SwiftUI
         empty.restore(board, ifUnchangedSince: board.changeCount)
         XCTAssertNil(board.string(forType: .string))
     }
-    func testQuickLanguageFollowsOnboardingUnlessOverridden() throws {
-        let name = "quick-language-test-" + UUID().uuidString
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        defaults.set(try JSONEncoder().encode(LanguageSetup(primaryID: "ru", targetIDs: ["en"])), forKey: "languageSetup")
-        defaults.set("en", forKey: "translationTarget")
-        defaults.set("de", forKey: "translationSource")
-        XCTAssertEqual(QuickTranslationLanguage.target(defaults: defaults), .russian)
-        defaults.set("de", forKey: QuickTranslationLanguage.preferenceKey)
-        XCTAssertEqual(QuickTranslationLanguage.target(defaults: defaults), SpeechLanguage(rawValue: "de"))
+    func testExternalTextIgnoresLegacyShortcutLanguage() {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let previous = model.languages
+        let defaults = UserDefaults.standard
+        let key = "quickTranslationTarget"
+        let oldTarget = defaults.object(forKey: key)
+        defer {
+            model.integration.cancel()
+            model.languages = previous
+            if let oldTarget { defaults.set(oldTarget, forKey: key) } else { defaults.removeObject(forKey: key) }
+        }
+        let pair = LanguageSelection(sourceID: "ru", targetID: "en")
+        model.languages = pair
+        for stale in ["ru", "de", "invalid", ""] {
+            defaults.set(stale, forKey: key)
+            model.integration.accept("Добрый день.")
+            XCTAssertTrue(model.integration.working)
+            XCTAssertEqual(model.languages, pair)
+            XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
+            model.integration.cancel()
+        }
+    }
+    func testExternalTextFollowsMainTargetAcrossRequests() async throws {
+        let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let defaults = UserDefaults.standard
+        let saved = model.languages
+        defer { model.integration.cancel(); model.languages = saved }
+        await model.packages.restore()
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:], translationModel: .index9B), memorySaving: false)
+        let pair = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
+        model.languages = pair
+        model.integration.accept("Добрый день.")
+        XCTAssertEqual(model.languages, pair)
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
-        defaults.set(try JSONEncoder().encode(LanguageSetup(primaryID: "fr", targetIDs: ["en"])), forKey: "languageSetup")
-        XCTAssertEqual(QuickTranslationLanguage.target(defaults: defaults), SpeechLanguage(rawValue: "de"))
-        defaults.set("", forKey: QuickTranslationLanguage.preferenceKey)
-        XCTAssertEqual(QuickTranslationLanguage.target(defaults: defaults), SpeechLanguage(rawValue: "fr"))
+        model.integration.activateRequestedText()
+        for _ in 0..<200 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertFalse(model.integration.working)
+        XCTAssertNil(pipeline.textFields.error)
+        XCTAssertEqual(pipeline.textFields.resolvedSource, .russian)
+        XCTAssertEqual(pipeline.textFields.translatedText, "Translated: Добрый день.")
+        XCTAssertEqual(model.languages, pair)
+
+        for next in [LanguageSelection(sourceID: "en", targetID: "ru"),
+                     LanguageSelection(sourceID: "ru", targetID: "fr", automaticRequested: true)] {
+            model.languages = next
+            model.integration.accept("A second selection")
+            XCTAssertTrue(model.integration.working)
+            XCTAssertEqual(model.languages, next)
+            XCTAssertEqual(defaults.string(forKey: "translationTarget"), next.targetID)
+            model.integration.cancel()
+            XCTAssertEqual(model.languages, next)
+        }
+        await pipeline.unload()
     }
     func testPermissionRefreshRemovesOnlyGrantedPermissionNotice() {
         let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
@@ -178,17 +217,12 @@ import SwiftUI
         let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)
         let oldLanguages = model.languages
-        let defaults = UserDefaults.standard, oldQuick = UserDefaults.standard.object(forKey: QuickTranslationLanguage.preferenceKey)
-        defer {
-            model.languages = oldLanguages; model.integration.cancel()
-            if let oldQuick { defaults.set(oldQuick, forKey: QuickTranslationLanguage.preferenceKey) }
-            else { defaults.removeObject(forKey: QuickTranslationLanguage.preferenceKey) }
-        }
-        defaults.set("ru", forKey: QuickTranslationLanguage.preferenceKey)
+        defer { model.languages = oldLanguages; model.integration.cancel() }
         await model.packages.restore()
         await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:], translationModel: .index9B), memorySaving: false)
         model.languages = LanguageSelection(sourceID: "en", targetID: "fr", automaticRequested: false)
         model.integration.accept("12345") // Auto cannot reliably identify this input.
+        XCTAssertEqual(model.languages.runtimeTarget, .french)
         model.integration.activateRequestedText()
         for _ in 0..<200 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertFalse(model.integration.working)
@@ -196,7 +230,7 @@ import SwiftUI
         XCTAssertFalse(model.languages.automaticRequested)
         XCTAssertEqual(pipeline.textFields.resolvedSource, .english)
         XCTAssertEqual(pipeline.textFields.translatedText, "Translated: 12345")
-        model.languages = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false)
+        model.languages = LanguageSelection(sourceID: "ru", targetID: "ru", automaticRequested: false)
         model.integration.accept("12345")
         model.integration.activateRequestedText()
         for _ in 0..<200 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
@@ -210,13 +244,7 @@ import SwiftUI
         let pipeline = ConversationPipeline(asr: asr, translator: SlowIntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)
         let oldLanguages = model.languages
-        let defaults = UserDefaults.standard, oldQuick = UserDefaults.standard.object(forKey: QuickTranslationLanguage.preferenceKey)
-        defer {
-            model.languages = oldLanguages; model.integration.cancel()
-            if let oldQuick { defaults.set(oldQuick, forKey: QuickTranslationLanguage.preferenceKey) }
-            else { defaults.removeObject(forKey: QuickTranslationLanguage.preferenceKey) }
-        }
-        defaults.set("ru", forKey: QuickTranslationLanguage.preferenceKey)
+        defer { model.languages = oldLanguages; model.integration.cancel() }
         model.languages = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: false)
         await model.packages.restore()
         let url = FileManager.default.temporaryDirectory
@@ -265,7 +293,7 @@ import SwiftUI
         XCTAssertEqual(integration.text, "The library opens at nine.")
         XCTAssertEqual(integration.textRequestID, 1)
         XCTAssertTrue(model.languages.automaticActive(in: .text))
-        XCTAssertEqual(model.languages.runtimeTarget, QuickTranslationLanguage.target())
+        XCTAssertEqual(model.languages.runtimeTarget, .russian)
         // The main view starts the request after selecting its Text tab.
         integration.activateRequestedText()
         for _ in 0..<200 where integration.working { try await Task.sleep(for: .milliseconds(20)) }
@@ -289,13 +317,6 @@ import SwiftUI
         defer { model.languages = oldLanguages; model.integration.cancel() }
         // Fix both sides of the pair; saved equal languages bypass translation entirely.
         model.languages = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: false)
-        let defaults = UserDefaults.standard
-        let oldQuick = defaults.object(forKey: QuickTranslationLanguage.preferenceKey)
-        defaults.set("ru", forKey: QuickTranslationLanguage.preferenceKey)
-        defer {
-            if let oldQuick { defaults.set(oldQuick, forKey: QuickTranslationLanguage.preferenceKey) }
-            else { defaults.removeObject(forKey: QuickTranslationLanguage.preferenceKey) }
-        }
         await model.packages.restore()
         model.camera = CameraModel(packages: model.packages, backend: IntegrationMT())
         await model.openCamera()
@@ -328,9 +349,6 @@ import SwiftUI
             }
         }
         let defaults = UserDefaults.standard
-        let oldQuick = defaults.object(forKey: QuickTranslationLanguage.preferenceKey)
-        defaults.set("ru", forKey: QuickTranslationLanguage.preferenceKey)
-        defer { if let oldQuick { defaults.set(oldQuick, forKey: QuickTranslationLanguage.preferenceKey) } else { defaults.removeObject(forKey: QuickTranslationLanguage.preferenceKey) } }
         model.languages = LanguageSelection(sourceID: "en", targetID: "en", automaticRequested: true)
         model.camera = CameraModel(packages: model.packages, backend: IntegrationMT())
         let picture = NSImage(size: NSSize(width: 900, height: 250), flipped: false) { rect in
@@ -359,7 +377,6 @@ import SwiftUI
         XCTAssertTrue(model.languages.automaticRequested)
         XCTAssertEqual(model.languages.targetID, "en")
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
-        defaults.set("de", forKey: QuickTranslationLanguage.preferenceKey)
         model.languages = LanguageSelection(sourceID: "en", targetID: "fr", automaticRequested: false)
         // A second capture while Image is already selected must still import.
         model.requestScreenImage(data)
