@@ -111,7 +111,7 @@ import OfflineCore
                 await model.translateText(source)
                 return
             }
-            guard model.packages.ready, model.packages.translationTermsAccepted else {
+            guard model.pairTranslationReady, model.packages.accepts(model.pairTranslation) else {
                 message = L10n.text("Сначала скачайте модель перевода в разделе «Модели»."); return
             }
             if !model.session.isReady { await model.load(resultMode: .text) }

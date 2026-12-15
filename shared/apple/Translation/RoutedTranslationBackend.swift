@@ -43,7 +43,12 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
         }
         #else
         self.llama = llama ?? Self.indexBackend(); self.opus = opus ?? Self.opusBackend()
+        #if targetEnvironment(simulator)
+        // The simulator's Metal backend can load the GGUF but fail every inference.
+        vox = VoxTranslationBackend(useMetal: false)
+        #else
         vox = VoxTranslationBackend()
+        #endif
         compact = self.llama
         directions = opusDirections ?? OpusTranslationBackend()
         #endif

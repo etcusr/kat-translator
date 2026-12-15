@@ -78,6 +78,11 @@ import OfflineCore
     func translationURL(for choice: TranslationModel) -> URL? {
         if choice == .voxNexus && !accepts(choice) { return nil }
         #if os(macOS)
+        // The signed Mac bundle already contains the verified GGUF. Older
+        // installations may have their own copy, which remains usable.
+        if choice == .voxNexus {
+            return vox.installedURL ?? Bundle.main.url(forResource: VoxNexus.filename, withExtension: nil)
+        }
         if choice == .index9B { return indexMLX.directory }
         #endif
         if choice == .opusTiny { return tinyDirectory }
@@ -109,17 +114,39 @@ import OfflineCore
         ?? (UserDefaults.standard.string(forKey: "selectedTranslationModel") == nil)
     func setAutoTranslation(_ value: Bool) { autoTranslation = value; UserDefaults.standard.set(value, forKey: AutoTranslation.preferenceKey) }
     var strongDevice: Bool { DeviceProbe.saved?.strong ?? false }
+    var autoPrefersVox: Bool {
+        !strongDevice && CompactPack.voxAvailable
+    }
+    var prefersVox: Bool {
+        autoTranslation ? autoPrefersVox : selectedTranslation == .voxNexus
+    }
+    func recommends(_ model: TranslationModel) -> Bool {
+        if autoPrefersVox { return model == .voxNexus }
+        return ModelMemoryAdvice.recommended(model, physicalMemory: ProcessInfo.processInfo.physicalMemory,
+                                             compactAvailable: CompactPack.voxAvailable)
+    }
+    /// Keep the persisted choice (also used for setup and ASR) separate from the
+    /// model needed for this pair. No Index is queued by selecting VoxNexus.
+    func modelForPair(source: SpeechLanguage?, target: SpeechLanguage) -> TranslationModel {
+        guard prefersVox else { return selectedTranslation }
+        return VoxNexus.modelForPair(source: source, target: target,
+                                     installed: { self.translationURL(for: $0) != nil }) ?? .voxNexus
+    }
     func resolvedTranslation(source: SpeechLanguage, target: SpeechLanguage) -> TranslationModel? {
-        AutoTranslation.resolve(source: source, target: target, strongDevice: strongDevice,
+        if prefersVox {
+            let model = modelForPair(source: source, target: target)
+            return model.supports(source: source, target: target) && translationURL(for: model) != nil ? model : nil
+        }
+        return AutoTranslation.resolve(source: source, target: target, strongDevice: strongDevice,
                                 installed: { self.translationURL(for: $0) != nil },
                                 directionInstalled: { self.opusDirections.installedRoute($0, $1) != nil })
     }
     var translationResolver: TranslationResolver? {
-        guard autoTranslation else { return nil }
+        guard autoTranslation || prefersVox else { return nil }
         return { [weak self] source, target in
             guard let self, let model = self.resolvedTranslation(source: source, target: target),
                   let url = self.translationURL(for: model) else { throw PipelineError.modelLanguageUnavailable }
-            self.selectTranslation(model)
+            if self.autoTranslation { self.selectTranslation(model) }
             return TranslationInstallation(model: model, url: url)
         }
     }
@@ -127,6 +154,9 @@ import OfflineCore
     /// in place of already installed ones. Collapse duplicate package IDs below.
     func autoPlan(_ setup: LanguageSetup) -> (models: [TranslationModel], directions: [OpusDirectionPackage]) {
 
+        if autoPrefersVox, let model = VoxNexus.setupModel(setup, installed: { self.translationURL(for: $0) != nil }) {
+            return ([model], [])
+        }
         var models: [TranslationModel] = [], directions: [OpusDirectionPackage] = []
         for target in setup.targetIDs where target != setup.primaryID {
             guard let a = SpeechLanguage(rawValue: setup.primaryID), let b = SpeechLanguage(rawValue: target) else { continue }
@@ -563,12 +593,19 @@ import OfflineCore
             }
         }
     }
-    #if os(iOS)
     /// Download just the translator for the displayed pair. Do not start the
     /// entire saved language plan when the user asks for a single package.
     func startPairTranslation(_ setup: LanguageSetup, selected: TranslationModel, automatic: Bool) {
-        guard restored, automatic == autoTranslation, selected == selectedTranslation,
-              setup.isValid, setupTermsAccepted(setup, model: selected) else { return }
+        #if os(macOS)
+        // MLX and OPUS packages keep their existing Mac installation controls.
+        guard prefersVox, selected == .index2B else { return }
+        #endif
+        guard restored, automatic == autoTranslation, setup.isValid, setup.targetIDs.count == 1,
+              let source = SpeechLanguage(rawValue: setup.primaryID),
+              let target = setup.languages.first(where: { $0 != source }),
+              selected == modelForPair(source: source, target: target),
+              automatic || selected.supports(source: source, target: target),
+              setupTermsAccepted(setup, model: selected) else { return }
         let needed = setupTranslationFiles(setup, model: selected, automatic: automatic)
         guard !needed.isEmpty, checkDownloadSpace(needed.map {
             DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil)
@@ -584,7 +621,6 @@ import OfflineCore
             for pair in plan.directions where pair.directory == nil { pair.start() }
         }
     }
-    #endif
     func checkDownloadSpace(_ files: [DownloadRequirement]) -> Bool {
         errors["downloadSpace"] = nil
         let required = DownloadRequirement.missingBytes(files) * 2 + 256 * 1024 * 1024

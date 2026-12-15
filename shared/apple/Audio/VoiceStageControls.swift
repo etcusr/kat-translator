@@ -48,7 +48,7 @@ struct VoiceStageControls: View {
         #if os(iOS)
         model.needsPairTranslation || model.languageIssue != nil
         #else
-        !packages.ready
+        !model.pairTranslationReady
         #endif
     }
     private var needsRecognition: Bool {
@@ -89,8 +89,13 @@ struct VoiceStageControls: View {
                 // The language section groups all downloads in one scrollable area.
                 EmptyView()
                 #else
-                Button(L10n.text("Скачать модели для перевода"), action: showModels)
-                    .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold)
+                if packages.prefersVox, model.pairTranslation == .index2B,
+                   let source = model.languages.runtimeSource, let target = model.languages.runtimeTarget {
+                    PairTranslationDownload(packages: packages, source: source, target: target, configure: showModels)
+                } else {
+                    Button(L10n.text("Скачать модели для перевода"), action: showModels)
+                        .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold)
+                }
                 #endif
             } else if needsRecognition && !busy {
                 EmptyView()

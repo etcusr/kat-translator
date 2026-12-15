@@ -124,7 +124,6 @@ struct PackageHintLabel: View {
     }
 }
 
-#if os(iOS)
 /// The action owns its progress and retry state, including assembly after the
 /// last byte. The underlying downloaders survive screen and language changes.
 struct InlineDownload: View {
@@ -182,6 +181,7 @@ struct InlineDownload: View {
     }
 }
 
+#if os(iOS)
 struct PackageDownloadButton: View {
     @ObservedObject var packages: PackageDownloadCoordinator
     let shortcut: PackageShortcut
@@ -216,6 +216,8 @@ struct PackageDownloadButton: View {
     }
 }
 
+#endif
+
 struct PairTranslationDownload: View {
     @ObservedObject var packages: PackageDownloadCoordinator
     let source: SpeechLanguage
@@ -223,7 +225,7 @@ struct PairTranslationDownload: View {
     let configure: () -> Void
     var body: some View {
         let pair = LanguageSetup(primaryID: source.rawValue, targetIDs: [target.rawValue], recognition: false, speech: false)
-        let selected = packages.selectedTranslation
+        let selected = packages.modelForPair(source: source, target: target)
         let automatic = packages.autoTranslation
         let plan = packages.autoPlan(pair)
         let models = automatic ? plan.models : [selected]
@@ -237,7 +239,8 @@ struct PairTranslationDownload: View {
                 Button(L10n.text("Выбрать языки"), action: configure).buttonStyle(.bordered)
             } else {
                 if models.contains(.voxNexus) { VoxNoticeView() }
-                InlineDownload(packages: packages, files: files, title: L10n.text("Скачать переводчик"),
+                let title = packages.prefersVox ? L10n.text("Скачать") + " " + selected.title : L10n.text("Скачать переводчик")
+                InlineDownload(packages: packages, files: files, title: title,
                                id: "download.translation", progressTitle: L10n.text("Загрузка модели перевода"), assembling: assembling, blocked: !accepted) {
                     packages.startPairTranslation(pair, selected: selected, automatic: automatic)
                 }
@@ -245,4 +248,3 @@ struct PairTranslationDownload: View {
         }
     }
 }
-#endif

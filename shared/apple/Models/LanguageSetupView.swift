@@ -47,11 +47,11 @@ struct LanguageSetupView: View {
     private var options: [TranslationModel] {
         guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return [] }
         return TranslationModel.selectable.filter { item in
-            item != .opusDirections && packages.availableForSetup(item)
-                && packages.accepts(item)
-                && setup.languages.filter { $0 != source }.allSatisfy {
-                    item.supports(source: source, target: $0) && item.supports(source: $0, target: source)
-                }
+            guard item != .opusDirections, packages.availableForSetup(item), packages.accepts(item) else { return false }
+            if item == .voxNexus { return true }
+            return setup.languages.filter { $0 != source }.allSatisfy {
+                item.supports(source: source, target: $0) && item.supports(source: $0, target: source)
+            }
         }
     }
     private var manual: TranslationModel? { draft.flatMap { options.contains($0) ? $0 : nil } }
@@ -252,6 +252,11 @@ struct LanguageSetupView: View {
                     .accessibilityIdentifier("setup.translation.model")
                     .accessibilityValue(choice.title)
                 }
+                if choice == .voxNexus && (!automatic || packages.autoPrefersVox) {
+                    Text(L10n.text("Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары."))
+                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("setup.vox.fallback")
+                }
                 if planned.count == 1 {
                     Text(ModelAdvice.explanation(choice, memory: ProcessInfo.processInfo.physicalMemory))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
@@ -283,7 +288,7 @@ struct LanguageSetupView: View {
                 .padding().background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
                 .accessibilityElement(children: .contain).accessibilityIdentifier("setup.panel.models")
             Text(ModelMemoryAdvice.approximateRAM(choice)).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-            if !automatic && !ModelMemoryAdvice.recommended(choice, physicalMemory: ProcessInfo.processInfo.physicalMemory, compactAvailable: CompactPack.voxAvailable) {
+            if !automatic && !packages.recommends(choice) {
                 Text(ModelAdvice.recommendation(choice, memory: ProcessInfo.processInfo.physicalMemory)).font(AppPlatform.panelCaption).foregroundStyle(.orange)
             }
             #if os(iOS)

@@ -113,7 +113,14 @@ import OfflineCore
     var usesTinyMicrophone: Bool {
         recognitionPreference == .tinyASR && TinyASRPack.pack(for: microphoneSource) != nil
     }
+    /// The user's preference stays VoxNexus while an unsupported pair uses Index.
+    var pairTranslation: TranslationModel {
+        guard let target = languages.runtimeTarget else { return packages.selectedTranslation }
+        return packages.modelForPair(source: languages.automaticRequested ? nil : languages.runtimeSource, target: target)
+    }
+    var pairTranslationReady: Bool { packages.translationURL(for: pairTranslation) != nil }
     var needsPairTranslation: Bool {
+        if packages.prefersVox { return !pairTranslationReady || languageIssue != nil }
         guard packages.autoTranslation, !languages.automaticRequested,
               let source = languages.runtimeSource, let target = languages.runtimeTarget else { return !packages.ready }
         return packages.resolvedTranslation(source: source, target: target) == nil
@@ -285,19 +292,19 @@ import OfflineCore
         #endif
         let online = inputMode == .voice && onlineVoice
         guard !isShuttingDown, inputMode != nil, !showLanguageSetup, !automaticLoadAttempted, packages.restored,
-              online ? voiceLanguageIssue == nil : (packages.ready && packages.translationTermsAccepted),
+              online ? voiceLanguageIssue == nil : (pairTranslationReady && packages.accepts(pairTranslation)),
               AppPlatform.isActive, !usingCamera, !session.isBusy, !session.isReady,
               !changingTranslation, !importingAudio, !recorder.isRecording, !recorder.starting,
               (UserDefaults.standard.object(forKey: "automaticModelLoad") == nil || UserDefaults.standard.bool(forKey: "automaticModelLoad")) else { return }
         automaticLoadAttempted = true
         if online { await load(resultMode: .voice); return }
         let key = "unfinishedAutomaticModelLoad"
-        if UserDefaults.standard.string(forKey: key) == packages.selectedTranslation.rawValue {
+        if UserDefaults.standard.string(forKey: key) == pairTranslation.rawValue {
             recoverWithLessMemory = true
             message = L10n.text("Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти.")
             return
         }
-        UserDefaults.standard.set(packages.selectedTranslation.rawValue, forKey: key)
+        UserDefaults.standard.set(pairTranslation.rawValue, forKey: key)
         await load()
         UserDefaults.standard.removeObject(forKey: key)
     }
@@ -314,15 +321,16 @@ import OfflineCore
             if let error = session.recognitionPreparationError { message = error }
             return
         }
-        let mt = online ? nil : packages.translationURL
+        let translator = pairTranslation
+        let mt = online ? nil : packages.translationURL(for: translator)
         guard online || mt != nil else {
             if session.preparedForOnlineVoice { await session.unload() }
             return
         }
         let asr = packages.primaryRecognition(for: recognitionPreference)
         message = nil
-        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: packages.selectedTranslation, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: languages.automaticActive(in: .voice) ? nil : languages.runtimeSource, resultMode: mode)
-        if !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == packages.selectedTranslation.rawValue {
+        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: languages.automaticActive(in: .voice) ? nil : languages.runtimeSource, resultMode: mode)
+        if !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoad")
         }
     }
@@ -346,6 +354,15 @@ import OfflineCore
     /// preference stays Auto, only the loaded engine changes.
     func applyAutoTranslation() async {
         guard packages.autoTranslation, packages.restored, !(inputMode == .voice && onlineVoice) else { return }
+        if packages.prefersVox {
+            let choice = pairTranslation
+            if !usingCamera, choice != packages.selectedTranslation {
+                await selectTranslation(choice, keepAuto: true)
+                automaticLoadAttempted = false
+                await loadAutomaticallyIfNeeded()
+            }
+            return
+        }
         let resolved = languages.runtimeSource.flatMap { source in
             languages.runtimeTarget.flatMap { packages.resolvedTranslation(source: source, target: $0) }
         }
@@ -379,11 +396,11 @@ import OfflineCore
         await session.updateRecognitionFiles(asr: packages.primaryRecognition(for: recognitionPreference), ultra: packages.recognition.ultra, omnilingual: packages.omnilingualDirectory, preference: recognitionPreference, compactASR: packages.recognition.compactDirectories)
     }
     var languageIssue: String? {
-        if packages.autoTranslation { return nil } // The actual pair is checked after language detection.
+        if packages.autoTranslation && !packages.prefersVox { return nil } // The actual pair is checked after language detection.
         if languages.automaticActive(in: .text), let target = languages.runtimeTarget {
-            return TranslationLanguage.details(target).connected(to: packages.selectedTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
+            return TranslationLanguage.details(target).connected(to: pairTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
         }
-        return languages.connected(to: packages.selectedTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
+        return languages.connected(to: pairTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
     }
     private var recognitionCheckFiles: PipelineFiles {
         PipelineFiles(asr: packages.primaryRecognition(for: recognitionPreference), translation: URL(fileURLWithPath: "/unused"), voices: [:], omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories)
@@ -592,7 +609,7 @@ import OfflineCore
         guard languages.isAvailable else { return }
         // File imports keep their local translator even while Online is selected.
         if session.preparedForOnlineVoice {
-            guard packages.ready, packages.translationTermsAccepted else { message = PlanFailure.noLocalModel.localizedDescription; return }
+            guard pairTranslationReady, packages.accepts(pairTranslation) else { message = PlanFailure.noLocalModel.localizedDescription; return }
             await load(resultMode: .voice, localImport: true)
             guard session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
         }
@@ -654,7 +671,7 @@ import OfflineCore
                 return
             }
             guard id == interactionID, !isShuttingDown, !usingCamera, generation == router.generation, !Task.isCancelled else { return }
-            guard packages.ready else { message = PlanFailure.noLocalModel.localizedDescription; return }
+            guard pairTranslationReady else { message = PlanFailure.noLocalModel.localizedDescription; return }
         }
         if let languageIssue { message = languageIssue; return }
         #if os(macOS)
@@ -728,7 +745,7 @@ import OfflineCore
         camera.automaticSource = automatic
         if !automatic { camera.source = source }
         camera.target = target
-        await camera.open(modelURL: packages.translationURL)
+        await camera.open(modelURL: packages.translationURL(for: pairTranslation))
         if changed && camera.hasResult && !chatAccount.router.enabled {
             #if os(macOS)
             if !importingScreenImage { camera.recognize() }

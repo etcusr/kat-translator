@@ -87,13 +87,17 @@ import OfflineCore
     var needsOpenModel: Bool { !automaticSource && ((forceOpenOCR && packages.ocr(source) != nil) || !HybridOCR.supports(source)) }
     var canSave: Bool { frozen != nil && translation.complete && !recognizing && error == nil && !translation.translated.isEmpty }
     var canCapture: Bool { active && frame != nil && frozen == nil && !takingPhoto }
+    private var localModel: TranslationModel {
+        packages.modelForPair(source: automaticSource ? nil : source, target: target)
+    }
+    private var missingTranslator: String { L10n.text("Сначала скачайте модель перевода в разделе «Модели».") }
     var status: String {
         if router.enabled {
             if frozen == nil { return L10n.text("Сделайте или выберите снимок для отправки в ChatGPT.") }
             if recognizing { return L10n.text("Распознаю текст…") }
             return router.notice ?? "ChatGPT"
         }
-        if (!automaticSource && !packages.selectedTranslation.supports(source: source, target: target)) || !TranslationLanguage.details(target).connected(to: packages.selectedTranslation) { return PipelineError.modelLanguageUnavailable.localizedDescription }
+        if (!automaticSource && !localModel.supports(source: source, target: target)) || !TranslationLanguage.details(target).connected(to: localModel) { return PipelineError.modelLanguageUnavailable.localizedDescription }
         if opening { return L10n.text("Готовлю перевод с камеры…") }
         if takingPhoto { return L10n.text("Снимаю…") }
         if needsOpenModel && packages.ocr(source) == nil { return L10n.text("Распознавание этого языка камерой пока не подключено. Используйте текстовый режим.") }
@@ -114,7 +118,7 @@ import OfflineCore
         generation += 1; let id = generation; active = true; opening = true; error = nil; message = nil
         let task = Task {
             defer { opening = false; startup = nil }
-            if let modelURL, !router.enabled { await translation.prepare(modelURL, model: packages.selectedTranslation) }
+            if let modelURL, !router.enabled { await translation.prepare(modelURL, model: localModel) }
             guard id == generation, !Task.isCancelled else { return }
             // A failed preparation keeps its error but leaves the camera inactive, so the shutter offers
             // "Start" again instead of staying disabled until the camera is closed (audit 22.10, iOS C4).
@@ -158,15 +162,15 @@ import OfflineCore
                         translation.acceptPlanImage(answer, target: destination, seconds: ProcessInfo.processInfo.systemUptime - start)
                         return
                     }
-                    if !translation.ready {
+                    if !packages.prefersVox && !translation.ready {
                         guard let model = packages.translationURL else { throw PlanFailure.noLocalModel }
                         await translation.prepare(model, model: packages.selectedTranslation)
                         try Task.checkCancellation()
                         guard active, id == generation, sceneID == scene, request == router.generation, translation.ready else { return }
                     }
                 }
-                guard automatic || packages.selectedTranslation.supports(source: language, target: destination),
-                      TranslationLanguage.details(destination).connected(to: packages.selectedTranslation) else { throw PipelineError.modelLanguageUnavailable }
+                guard automatic || localModel.supports(source: language, target: destination),
+                      TranslationLanguage.details(destination).connected(to: localModel) else { throw PipelineError.modelLanguageUnavailable }
                 let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force, modelURL: modelURL, readingOrder: order)
                 try Task.checkCancellation()
                 guard id == generation, sceneID == scene, active, automatic == automaticSource, (automatic || language == source), destination == target else { return }
@@ -179,7 +183,20 @@ import OfflineCore
                         guard let detected = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
                         resolved = detected; source = detected
                     } else { resolved = language }
-                    guard packages.selectedTranslation.supports(source: resolved, target: destination) else { throw PipelineError.modelLanguageUnavailable }
+                    let choice = packages.modelForPair(source: resolved, target: destination)
+                    guard choice.supports(source: resolved, target: destination) else { throw PipelineError.modelLanguageUnavailable }
+                    if packages.prefersVox {
+                        guard let url = packages.translationURL(for: choice) else { error = missingTranslator; return }
+                        if translation.model != choice || !translation.ready {
+                            await translation.close()
+                            try Task.checkCancellation()
+                            guard active, id == generation, sceneID == scene, request == router.generation else { return }
+                            await translation.prepare(url, model: choice)
+                            try Task.checkCancellation()
+                            guard active, id == generation, sceneID == scene, request == router.generation,
+                                  translation.ready, translation.model == choice else { return }
+                        }
+                    }
                     translation.submit(result.blocks, source: resolved, target: destination)
                 }
                 if frozen != nil && result.blocks.isEmpty { error = CameraError.noText.localizedDescription }
@@ -228,6 +245,10 @@ import OfflineCore
         scene += 1; let sceneID = scene; translation.clearScene(); overlay = nil; error = nil; message = nil; anchor = []
         ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
+        if packages.prefersVox && !router.enabled && !automaticSource && packages.translationURL(for: localModel) == nil {
+            error = missingTranslator
+            return
+        }
         guard let frozen = frozen?.cgImage else { return }
         let signature = await Task.detached(priority: .userInitiated) { CameraOverlay.signature(frozen) }.value
         guard active, sceneID == scene else { return }

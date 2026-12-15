@@ -50,6 +50,54 @@ import SwiftUI
         empty.restore(board, ifUnchangedSince: board.changeCount)
         XCTAssertNil(board.string(forType: .string))
     }
+    func testVoxPriorityForCompactMacAndIndexFallback() throws {
+        let defaults = UserDefaults.standard
+        let key = "deviceProbeResult"
+        let oldProbe = defaults.object(forKey: key)
+        let packages = PackageDownloadCoordinator.shared
+        let oldAuto = packages.autoTranslation
+        let oldSelection = packages.selectedTranslation
+        let oldKeys = ["selectedTranslationModel", AutoTranslation.preferenceKey].map { ($0, defaults.object(forKey: $0)) }
+        defer {
+            packages.selectTranslation(oldSelection)
+            packages.setAutoTranslation(oldAuto)
+            for (name, value) in oldKeys { defaults.set(value, forKey: name) }
+            defaults.set(oldProbe, forKey: key)
+        }
+        defaults.set(try JSONEncoder().encode(DeviceProbeResult(cpuGbps: 10, gpuGbps: 12, estimate9B: 1, strong: false)), forKey: key)
+        packages.setAutoTranslation(true)
+        XCTAssertTrue(packages.autoPrefersVox)
+        XCTAssertTrue(packages.recommends(.voxNexus))
+        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])).models, [.voxNexus])
+        XCTAssertEqual(packages.resolvedTranslation(source: .russian, target: .english), .voxNexus)
+        // A hosted Mac test can already contain an MLX package. Check both the
+        // proposal and the installed route without depending on an empty profile.
+        let hasSmall = packages.translationURL(for: .index2B) != nil
+        let hasLarge = packages.translationURL(for: .index9B) != nil
+        let fallback: TranslationModel = !hasSmall && hasLarge ? .index9B : .index2B
+        XCTAssertEqual(packages.modelForPair(source: .english, target: .lang_fi), fallback)
+        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "fi", targetIDs: ["en"])).models, [fallback])
+        let resolver = try XCTUnwrap(packages.translationResolver)
+        XCTAssertEqual(try resolver(.russian, .english).model, .voxNexus)
+        if hasSmall || hasLarge {
+            XCTAssertEqual(try resolver(.lang_fi, .english).model, fallback)
+        } else {
+            XCTAssertThrowsError(try resolver(.lang_fi, .english))
+        }
+        XCTAssertEqual(try resolver(.english, .russian).model, .voxNexus)
+        packages.setAutoTranslation(false)
+        packages.selectTranslation(.index2B)
+        XCTAssertFalse(packages.prefersVox)
+        XCTAssertNil(packages.translationResolver)
+        packages.selectTranslation(.voxNexus)
+        XCTAssertTrue(packages.prefersVox)
+        XCTAssertEqual(packages.modelForPair(source: .lang_fi, target: .english), fallback)
+        if hasSmall || hasLarge {
+            XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(.english, .lang_fi).model, fallback)
+        }
+        XCTAssertEqual(packages.selectedTranslation, .voxNexus)
+    }
+
     func testExternalTextIgnoresLegacyShortcutLanguage() {
         let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
         let previous = model.languages

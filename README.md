@@ -4,7 +4,9 @@
 
 Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac and ARM64 Android**. Download the models and voices you need before a trip. Offline translation works without an account.
 
-The **Kat 1.3.0 source for iOS and macOS** adds optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
+**Kat 1.3.1 on iPhone, iPad and Mac.** On less powerful devices, automatic model selection prioritizes VoxNexus for 32 languages. Select VoxNexus manually to use the same policy on any device. For other pairs, Kat uses an installed Index 2B or 9B. If neither is installed, Kat shows the size of Index 2B and offers to download it. VoxNexus is built into the Mac app and takes about 363 MB on iPhone and iPad. Voices and recognition packs are separate.
+
+**Kat for iOS and macOS** supports optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
 
 On iPhone and iPad, Online respects your choice of speech recognizer. Select Whisper to keep using it when you switch translation modes. With automatic recognition, Online prefers TinyASR for supported fixed languages. Voice translation on Mac stays local.
 

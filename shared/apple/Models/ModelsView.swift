@@ -169,7 +169,9 @@ struct ModelsView: View {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack { Text(L10n.text("Авто")).font(AppPlatform.panelHeading); Spacer(minLength: 4)
                         if coordinator.autoTranslation { Image(systemName: "checkmark.circle.fill") } }
-                    Text(coordinator.strongDevice ? L10n.text("Мощное устройство: Index 9B для всех языков.")
+                    Text(coordinator.autoPrefersVox
+                         ? L10n.text("Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары.")
+                         : coordinator.strongDevice ? L10n.text("Мощное устройство: Index 9B для всех языков.")
                          : L10n.text("Автовыбор учитывает пару языков, память и установленные модели."))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                     Label(L10n.text("Рекомендуется"), systemImage: "checkmark.seal.fill").font(AppPlatform.panelCaption).foregroundStyle(.tint)
@@ -200,7 +202,7 @@ struct ModelsView: View {
                                     .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                                 Text(ModelMemoryAdvice.approximateRAM(choice)).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                             }
-                            if !coordinator.autoTranslation && ModelMemoryAdvice.recommended(choice, physicalMemory: memory, compactAvailable: CompactPack.voxAvailable) {
+                            if !coordinator.autoTranslation && coordinator.recommends(choice) {
                                 Label(L10n.text("Рекомендуется для вашего устройства"), systemImage: "checkmark.seal.fill")
                                     .font(AppPlatform.panelCaption).foregroundStyle(.tint)
                                     .accessibilityIdentifier("model.recommended." + choice.rawValue)

@@ -1821,6 +1821,30 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertLessThan(try XCTUnwrap(events.firstIndex(of: "unloadMT")), try XCTUnwrap(events.firstIndex(of: "loadMT")))
         XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.index2B.rawValue)
     }
+    func testManualVoxRoutesDetectedSpeechAndReturnsToVoxForText() async {
+        let calls = Calls(); let asr = TestASR(calls); let mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let initial = PipelineFiles(asr: files.asr, translation: URL(fileURLWithPath: "/vox"), voices: [:],
+            translationModel: .voxNexus, translationResolver: { source, target in
+                guard let choice = VoxNexus.modelForPair(source: source, target: target, installed: { $0 == .index2B })
+                else { throw PipelineError.modelLanguageUnavailable }
+                return TranslationInstallation(model: choice, url: URL(fileURLWithPath: choice == .voxNexus ? "/vox" : "/index"))
+            })
+        await pipeline.prepare(initial, memorySaving: false)
+        await asr.detect(.lang_fi)
+        await asr.setText("Hyvää huomenta")
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: nil, target: .english,
+                           speakResult: false, inputMode: "voice", thermal: "nominal")
+        XCTAssertNil(pipeline.error)
+        XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.index2B.rawValue)
+        await pipeline.run(audio: nil, text: "Доброе утро", source: .russian, target: .english,
+                           speakResult: false, inputMode: "text", thermal: "nominal")
+        XCTAssertNil(pipeline.error)
+        let loaded = await mt.loadedModels
+        XCTAssertEqual(loaded, [.voxNexus, .index2B, .voxNexus])
+        XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.voxNexus.rawValue)
+    }
+
     func testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack() async {
         let calls = Calls(); let mt = TestMT(calls)
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))

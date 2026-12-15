@@ -1,6 +1,35 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat uses VoxNexus for supported languages. For other pairs, Kat uses an installed Index model or offers to download it when you choose the pair."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat usa VoxNexus para los idiomas compatibles. Para los demás pares, usa el modelo Index instalado o te ofrece descargarlo cuando eliges el par."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat, desteklenen dillerde VoxNexus kullanır. Diğer dil çiftleri için yüklü Index modelini kullanır veya dil çiftini seçtiğinizde modeli indirmeyi önerir."
+          }
+        }
+      }
+    },
     "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)": {
       "extractionState": "manual",
       "localizations": {

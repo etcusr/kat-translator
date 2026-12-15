@@ -7,6 +7,30 @@ public enum VoxNexus {
     public static let languages = Set("ar bn cs de en es fa fr gu he hi id it ja km ko mr ms my nl pl pt ru ta te th tl tr uk ur vi zh".split(separator: " ").map(String.init))
     public static let bytes: Int64 = 362_850_848
     public static let digest = "8e5bb02399d158d5d4ddf0f9a705115b60d8c2af4f301de43d2bcea7e2b9cd97"
+    /// A mixed setup only needs Vox now. Resolve an Index download later, for a
+    /// specific unsupported pair. An Index-only setup can skip Vox altogether.
+    public static func setupModel(_ setup: LanguageSetup, installed: (TranslationModel) -> Bool) -> TranslationModel? {
+        guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return nil }
+        let targets = setup.languages.filter { $0 != source }
+        if targets.contains(where: { TranslationModel.voxNexus.supports(source: source, target: $0) }) {
+            return .voxNexus
+        }
+        guard let target = targets.first(where: { TranslationModel.index2B.supports(source: source, target: $0) }) else { return nil }
+        return modelForPair(source: source, target: target, installed: installed)
+    }
+
+    /// The pair determines the translator when VoxNexus has priority.
+    /// A missing file is a download offer, never permission to start a transfer.
+    public static func modelForPair(source: SpeechLanguage?, target: SpeechLanguage,
+                                    installed: (TranslationModel) -> Bool) -> TranslationModel? {
+        // With language detection on, the target can rule out Vox even before ASR/OCR.
+        let language = source ?? target
+        if TranslationModel.voxNexus.supports(source: language, target: target) { return .voxNexus }
+        guard TranslationModel.index2B.supports(source: language, target: target) else { return nil }
+        if installed(.index2B) { return .index2B }
+        return installed(.index9B) ? .index9B : .index2B
+    }
+
     public static var binary: URL? {
         #if os(macOS)
         let path = "libKatVoxRuntime.dylib"

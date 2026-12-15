@@ -2,6 +2,48 @@ import XCTest
 @testable import OfflineCore
 
 final class VoxNexusTests: XCTestCase {
+    func testVoxPlanDefersIndexForMixedListsRegardlessOfLanguageOrder() {
+        for targets in [["en", "fi", "kk"], ["fi", "kk", "en"]] {
+            let mixed = LanguageSetup(primaryID: "ru", targetIDs: targets)
+            XCTAssertEqual(VoxNexus.setupModel(mixed, installed: { _ in false }), .voxNexus)
+            XCTAssertEqual(VoxNexus.setupModel(mixed, installed: { _ in true }), .voxNexus)
+        }
+        let index = LanguageSetup(primaryID: "fi", targetIDs: ["ru", "en"])
+        XCTAssertEqual(VoxNexus.setupModel(index, installed: { _ in false }), .index2B)
+        XCTAssertEqual(VoxNexus.setupModel(index, installed: { $0 == .index9B }), .index9B)
+    }
+
+    func testManualVoxKeepsEverySupportedPairEvenWithBothIndexes() throws {
+        let languages = try VoxNexus.languages.map { try XCTUnwrap(SpeechLanguage(rawValue: $0)) }
+        for source in languages {
+            for target in languages {
+                XCTAssertEqual(VoxNexus.modelForPair(source: source, target: target, installed: { _ in
+                    XCTFail("A Vox pair should never need to look up Index")
+                    return true
+                }), .voxNexus)
+            }
+        }
+    }
+
+    func testManualVoxUsesInstalledIndexOrOffersOnlyTheSmallerOne() {
+        for (source, target) in [(SpeechLanguage.russian, SpeechLanguage.lang_fi), (.lang_fi, .english)] {
+            func model(_ available: Set<TranslationModel>) -> TranslationModel? {
+                VoxNexus.modelForPair(source: source, target: target, installed: available.contains)
+            }
+            XCTAssertEqual(model([.voxNexus]), .index2B)
+            XCTAssertEqual(model([.index9B]), .index9B)
+            XCTAssertEqual(model([.index2B]), .index2B)
+            XCTAssertEqual(model([.index2B, .index9B]), .index2B)
+        }
+        XCTAssertNil(VoxNexus.modelForPair(source: .russian, target: .lang_ban, installed: { _ in true }))
+    }
+
+    func testManualVoxWaitsForDetectionUnlessTargetRequiresIndex() {
+        XCTAssertEqual(VoxNexus.modelForPair(source: nil, target: .english, installed: { _ in true }), .voxNexus)
+        XCTAssertEqual(VoxNexus.modelForPair(source: nil, target: .lang_fi, installed: { $0 == .index9B }), .index9B)
+        XCTAssertEqual(VoxNexus.modelForPair(source: nil, target: .lang_fi, installed: { _ in false }), .index2B)
+    }
+
     func testConfiguredDeviceTiersAndCoverage() {
         let compact: (TranslationModel) -> Bool = { [.voxNexus, .opusTiny].contains($0) }
         func pick(_ s: SpeechLanguage, _ t: SpeechLanguage, _ gb: UInt64, _ strong: Bool = false) -> TranslationModel? {

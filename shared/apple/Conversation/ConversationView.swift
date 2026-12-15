@@ -149,7 +149,7 @@ struct ConversationView: View {
                     .padding(.horizontal, 20).padding(.bottom, 6)
                     .disabled(configurationBusy)
                 if showTechnicalInfo {
-                    Text(L10n.text("Модель: ") + (input == .voice && model.onlineVoice ? "ChatGPT" : packages.selectedTranslation.title))
+                    Text(L10n.text("Модель: ") + (input == .voice && model.onlineVoice ? "ChatGPT" : model.pairTranslation.title))
                         .font(AppPlatform.secondaryFont).foregroundStyle(.secondary).accessibilityIdentifier("model.current")
                 }
                 if showInlineTranslationProgress {
@@ -453,6 +453,17 @@ struct ConversationView: View {
                         Text(L10n.text("Перевод ещё не завершён")).font(.caption).foregroundStyle(.secondary)
                             .accessibilityIdentifier("translation.partial.notice")
                     }
+                    // Wait for ASR to identify the spoken language. An unsupported utterance
+                    // must not block recording the next one in a language Vox can translate.
+                    if packages.prefersVox, input == .voice, model.languages.automaticRequested,
+                       !model.needsPairTranslation, !busy, fields.error != nil,
+                       let source = fields.resolvedSource, let target = fields.resolvedTarget,
+                       target == model.languages.runtimeTarget,
+                       packages.resolvedTranslation(source: source, target: target) == nil {
+                        PairTranslationDownload(packages: packages, source: source, target: target) {
+                            model.showLanguageSetup = true
+                        }
+                    }
                     // The language-control hint above already shows (and acts on) the same missing package.
                     if let message = model.message ?? fields.error, message != shownIssue {
                         Label(message, systemImage: "info.circle").font(.subheadline).foregroundStyle(.orange)
@@ -679,8 +690,11 @@ struct ConversationView: View {
             }
             #endif
             #if os(iOS)
-            if !planRouter.enabled && !busy && (model.needsPairTranslation || model.languageIssue != nil),
-               let source = model.languages.runtimeSource, let target = model.languages.runtimeTarget {
+            if !planRouter.enabled && !busy,
+               let source = packages.prefersVox ? textSource ?? model.languages.runtimeSource : model.languages.runtimeSource,
+               let target = model.languages.runtimeTarget,
+               model.needsPairTranslation || model.languageIssue != nil ||
+                 (packages.prefersVox && textSource != nil && packages.resolvedTranslation(source: source, target: target) == nil) {
                 PairTranslationDownload(packages: packages, source: source, target: target) {
                     editingText = false
                     model.showLanguageSetup = true
@@ -689,13 +703,22 @@ struct ConversationView: View {
                 textPrimaryButton
             }
             #else
-            textPrimaryButton
+            if !planRouter.enabled && !busy, let source = textSource ?? model.languages.runtimeSource,
+               let target = model.languages.runtimeTarget, packages.prefersVox,
+               packages.modelForPair(source: source, target: target) == .index2B,
+               packages.translationURL(for: .index2B) == nil {
+                PairTranslationDownload(packages: packages, source: source, target: target) {
+                    openModels(.translation)
+                }
+            } else {
+                textPrimaryButton
+            }
             #endif
         }.padding(.horizontal, 20).padding(.vertical, 8)
     }
     private var textPrimaryTitle: String {
         if busy { return L10n.text("Отменить") }
-        if !planRouter.enabled && !packages.ready { return L10n.text("Скачать модели") }
+        if !planRouter.enabled && !model.pairTranslationReady { return L10n.text("Скачать модели") }
         #if os(macOS)
         if !planRouter.enabled && !session.isReady { return L10n.text("Подготовить перевод") }
         #endif
@@ -706,7 +729,7 @@ struct ConversationView: View {
         if planRouter.enabled { return account.onlineBlocked || typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if model.languageIssue != nil { return true }
         #if os(iOS)
-        return packages.ready && typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return model.pairTranslationReady && typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         #else
         return session.isReady && typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         #endif
@@ -726,7 +749,7 @@ struct ConversationView: View {
         guard !textPrimaryDisabled else { return }
         editingText = false
         if busy { model.cancel(); return }
-        if !planRouter.enabled && !packages.ready { modelsFocus = nil; settingsPage = .models; showSettings = true; return }
+        if !planRouter.enabled && !model.pairTranslationReady { modelsFocus = nil; settingsPage = .models; showSettings = true; return }
         #if os(macOS)
         if !planRouter.enabled && !session.isReady { Task { await model.load(resultMode: .text) }; return }
         #endif

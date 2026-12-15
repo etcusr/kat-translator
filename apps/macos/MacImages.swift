@@ -97,7 +97,26 @@ import OfflineCore
                         return
                     }
                 }
-                guard TranslationLanguage.details(target).connected(to: translationModel) else { throw PipelineError.modelLanguageUnavailable }
+                let result = try await ocr.recognize(pixels, source: automatic ? nil : source, forceOpen: false, modelURL: automatic ? nil : packages.ocr(source)?.installedURL, mergeParagraphs: true, readingOrder: order)
+                try Task.checkCancellation()
+                guard active, revision == id else { return }
+                guard !result.blocks.isEmpty else { throw CameraError.noText }
+                readingOrderFallback = result.appliedReadingOrder != order
+                let detected: SpeechLanguage
+                if automatic {
+                    guard let language = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
+                    detected = language; self.source = language
+                } else { detected = source }
+                if packages.prefersVox {
+                    translationModel = packages.modelForPair(source: detected, target: target)
+                    modelURL = packages.translationURL(for: translationModel)
+                }
+                guard translationModel.supports(source: detected, target: target) else { throw PipelineError.modelLanguageUnavailable }
+                if translation.ready && translation.model != translationModel {
+                    await translation.close()
+                    try Task.checkCancellation()
+                    guard active, revision == id else { return }
+                }
                 if !translation.ready {
                     guard let modelURL else { throw ImagePreparationError.missingModel }
                     opening = true
@@ -115,17 +134,6 @@ import OfflineCore
                     }
                     guard translation.ready else { throw ImagePreparationError.failed(translation.error) }
                 }
-                let result = try await ocr.recognize(pixels, source: automatic ? nil : source, forceOpen: false, modelURL: automatic ? nil : packages.ocr(source)?.installedURL, mergeParagraphs: true, readingOrder: order)
-                try Task.checkCancellation()
-                guard active, revision == id else { return }
-                guard !result.blocks.isEmpty else { throw CameraError.noText }
-                readingOrderFallback = result.appliedReadingOrder != order
-                let detected: SpeechLanguage
-                if automatic {
-                    guard let language = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
-                    detected = language; self.source = language
-                } else { detected = source }
-                guard translationModel.supports(source: detected, target: target) else { throw PipelineError.modelLanguageUnavailable }
                 translation.showsTranslationPartials = MacTranslationOptions.chunksEnabled()
                 translation.usesDocumentContext = MacTranslationOptions.glossaryEnabled() && translationModel == .index9B && detected == .russian && target == .english
                 translation.submit(result.blocks, source: detected, target: target, recognitionSeconds: result.processingSeconds)
@@ -407,7 +415,14 @@ struct CameraView: View {
             if router.enabled { Text(router.access.title + " · " + (router.notice ?? "ChatGPT")).font(.caption).foregroundStyle(.secondary) }
             if let error = model.error ?? translation.error {
                 if error == ImagePreparationError.missingModel.localizedDescription {
-                    PackageHintButton(text: error, shortcut: .translation, packages: app.packages, open: openModels)
+                    if app.packages.prefersVox, app.packages.modelForPair(source: model.source, target: model.target) == .index2B,
+                       app.packages.translationURL(for: .index2B) == nil {
+                        PairTranslationDownload(packages: app.packages, source: model.source, target: model.target) {
+                            openModels(.translation)
+                        }
+                    } else {
+                        PackageHintButton(text: error, shortcut: .translation, packages: app.packages, open: openModels)
+                    }
                 } else { Text(error).foregroundStyle(.orange).textSelection(.enabled) }
             }
             if model.opening || model.recognizing || translation.working {
@@ -478,6 +493,11 @@ struct CameraView: View {
             }
 
         }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity).background(.black).tint(KatTheme.accent).katDesktopControls()
+            .onReceive(app.packages.index2B.$installedURL.dropFirst()) { url in
+                guard url != nil, app.packages.prefersVox, !router.enabled,
+                      model.error == ImagePreparationError.missingModel.localizedDescription else { return }
+                Task { @MainActor in model.recognize() }
+            }
             .onChange(of: model.readingOrder) { _,_ in model.recognize() }
             .onChange(of: app.languages) { _, value in
                 guard !app.importingScreenImage else { return }

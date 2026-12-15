@@ -26,7 +26,7 @@ public struct TranslatedImageBlock: Sendable {
     public var usesDocumentContext = false
     private var document: TranslationDocument?
     private var displayPartials = false
-    private var model: TranslationModel = .index9B
+    public private(set) var model: TranslationModel = .index9B
     private var partialRequest: UUID?
     private var readyProgress: [String: TranslationProgress] = [:]
     public var displayedBlocks: [TranslatedImageBlock] {

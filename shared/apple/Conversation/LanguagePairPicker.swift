@@ -89,7 +89,7 @@ struct LanguageSearchSheet: View {
         favoriteIDs = next.sorted().joined(separator: ",")
     }
     private var independentOfLocalModel: Bool {
-        packages.autoTranslation || (mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled)
+        packages.autoTranslation || packages.prefersVox || (mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled)
     }
     private var matches: [TranslationLanguage] {
         TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel).filter { $0.matches(query) }.sorted {
@@ -115,6 +115,11 @@ struct LanguageSearchSheet: View {
         guard independentOfLocalModel || language.connected(to: model) else { return L10n.text("Не подключён для этой модели") }
         var candidate = selection
         if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
+        if packages.prefersVox, !(mode == .voice && app.onlineVoice), let target = candidate.runtimeTarget,
+           VoxNexus.modelForPair(source: candidate.automaticRequested ? nil : candidate.runtimeSource,
+                                  target: target, installed: { _ in false }) == nil {
+            return L10n.text("Не подключён для этой модели")
+        }
         if !independentOfLocalModel && model == .opusBig && !candidate.automaticRequested && !candidate.connected(to: model) {
             return L10n.text("Для OPUS выберите английский на одной из сторон")
         }
