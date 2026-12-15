@@ -67,7 +67,7 @@ function render() {
   const deviceName = buttons.find(button => button.dataset.platform === device).textContent;
 
   document.documentElement.lang = lang;
-  document.title = copy.title + ' · ' + deviceName + ' · Kat translator 1.3.0';
+  document.title = copy.title + ' · ' + deviceName + ' · Kat translator 1.3.1';
   document.querySelectorAll('[data-label]').forEach(node => { node.textContent = copy[node.dataset.label]; });
   document.querySelectorAll('[data-home]').forEach(link => { link.href = '../?language=' + lang; });
   document.querySelector('[data-label="privacy"]').href = '../privacy/#' + (lang === 'ru' ? 'ru' : 'en');
@@ -81,7 +81,7 @@ function render() {
     const [width, height] = unfolded ? [2853, 2007] : devices[device];
     const caption = unfolded ? copy[name.replace('unfolded-', '')] + ' · ' + copy.inner : copy[name];
     figure.classList.toggle('unfolded', unfolded);
-    const url = `../assets/screenshots/1.3.0/${device}/${lang}/0${index + 1}-${name}.png`;
+    const url = `../assets/screenshots/1.3.1/${device}/${lang}/0${index + 1}-${name}.png`;
     const img = figure.querySelector('img');
     figure.id = name;
     figure.querySelector('a').href = url;

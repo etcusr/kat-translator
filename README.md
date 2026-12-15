@@ -22,12 +22,12 @@ Auto tries ChatGPT first for text and images and can fall back to an installed m
 
 ## Interface preview
 
-Kat 1.3.0 in the iPhone simulator. [Explore iPhone, iPhone Duo, iPad and Mac in four languages](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=iphone).
+Kat 1.3.1 in the iPhone simulator. [Explore iPhone, iPhone Duo, iPad and Mac in four languages](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=iphone).
 
 <p>
-<a href="site/assets/screenshots/1.3.0/iphone/en/01-voice.png"><img src="site/assets/screenshots/1.3.0/iphone/en/01-voice.png" width="226" alt="Voice translation"></a>
-<a href="site/assets/screenshots/1.3.0/iphone/en/02-text.png"><img src="site/assets/screenshots/1.3.0/iphone/en/02-text.png" width="226" alt="Text translation"></a>
-<a href="site/assets/screenshots/1.3.0/iphone/en/03-online.png"><img src="site/assets/screenshots/1.3.0/iphone/en/03-online.png" width="226" alt="Sign in with ChatGPT"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/en/01-voice.png"><img src="site/assets/screenshots/1.3.1/iphone/en/01-voice.png" width="226" alt="Voice translation"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/en/02-text.png"><img src="site/assets/screenshots/1.3.1/iphone/en/02-text.png" width="226" alt="Text translation"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/en/03-online.png"><img src="site/assets/screenshots/1.3.1/iphone/en/03-online.png" width="226" alt="Sign in with ChatGPT"></a>
 </p>
 
 The examples use prepared text. The third screenshot shows the ChatGPT sign-in screen. The video below was recorded in October 2026 using Kat 1.1.0.

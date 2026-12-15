@@ -22,12 +22,12 @@
 
 ## Предпросмотр интерфейса
 
-Kat 1.3.0 в симуляторе iPhone. [Снимки для iPhone, iPhone Duo, iPad и Mac на четырёх языках](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=iphone).
+Kat 1.3.1 в симуляторе iPhone. [Снимки для iPhone, iPhone Duo, iPad и Mac на четырёх языках](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=iphone).
 
 <p>
-<a href="site/assets/screenshots/1.3.0/iphone/ru/01-voice.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/01-voice.png" width="226" alt="Перевод речи"></a>
-<a href="site/assets/screenshots/1.3.0/iphone/ru/02-text.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/02-text.png" width="226" alt="Перевод текста"></a>
-<a href="site/assets/screenshots/1.3.0/iphone/ru/03-online.png"><img src="site/assets/screenshots/1.3.0/iphone/ru/03-online.png" width="226" alt="Вход через ChatGPT"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/ru/01-voice.png"><img src="site/assets/screenshots/1.3.1/iphone/ru/01-voice.png" width="226" alt="Перевод речи"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/ru/02-text.png"><img src="site/assets/screenshots/1.3.1/iphone/ru/02-text.png" width="226" alt="Перевод текста"></a>
+<a href="site/assets/screenshots/1.3.1/iphone/ru/03-online.png"><img src="site/assets/screenshots/1.3.1/iphone/ru/03-online.png" width="226" alt="Вход через ChatGPT"></a>
 </p>
 
 Для примеров подготовлены тексты. На третьем снимке показан экран входа через ChatGPT. Видео ниже снято в октябре 2026 года в Kat 1.1.0.
