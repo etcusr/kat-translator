@@ -9,7 +9,7 @@ struct OpusPackageRow: View {
     var body: some View {
         KatPanelSection(TranslationModel.opusBig.title) {
             LabeledContent(L10n.text("Загрузка"), value: L10n.bytes(OpusPackage.bytes))
-            Text(L10n.text("Английский ↔ русский, украинский и белорусский. Обе модели входят в один пакет."))
+            Text(L10n.text("Английский ↔ русский и белорусский. Обе модели входят в один пакет."))
                 .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             if package.directory != nil {
                 Label(L10n.text("Скачано и проверено"), systemImage: "checkmark.circle")

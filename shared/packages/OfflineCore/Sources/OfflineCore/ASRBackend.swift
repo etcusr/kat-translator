@@ -152,9 +152,10 @@ public enum SpeechLanguage: String, Codable, Sendable, CaseIterable {
     case lang_kl = "kl"
     case lang_ban = "ban"
     case lang_zh_Hant = "zh-Hant"
-    public var hasVoice: Bool { TranslationLanguage.details(self).hasVoice }
+    public var isEnabled: Bool { TranslationLanguage.details(self).available }
+    public var hasVoice: Bool { isEnabled && TranslationLanguage.details(self).hasVoice }
     public var englishName: String { TranslationLanguage.details(self).englishName }
-    public var whisperCode: String? { TranslationLanguage.details(self).whisperCode }
+    public var whisperCode: String? { isEnabled ? TranslationLanguage.details(self).whisperCode : nil }
 }
 public enum TranslationDirection: String, CaseIterable, Sendable {
     case automatic = "auto", russianToEnglish = "ru", englishToRussian = "en"

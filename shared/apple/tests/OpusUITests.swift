@@ -21,11 +21,11 @@ final class OpusUITests: XCTestCase {
         XCTAssertTrue(models.waitForExistence(timeout: 120)); press(models)
         XCTAssertTrue(app.buttons["model.select.index-translate-9b-q4km"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["model.select.opus-mt-big-en-zle-int8"].exists)
-        for id in ["translategemma-4b-q4km", "mil-mmt46-4b-v1-q4km", "mil-mmt46-12b-v1-q4km", "qwen35-9b-q4km"] {
+        for id in ["index-translate-2b-q4km", "translategemma-4b-q4km", "mil-mmt46-4b-v1-q4km", "mil-mmt46-12b-v1-q4km", "qwen35-9b-q4km"] {
             XCTAssertFalse(app.buttons["model.select." + id].exists)
             XCTAssertFalse(app.buttons["model.info." + id].exists)
         }
-        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Only Index and OPUS"; shot.lifetime = .keepAlways; add(shot)
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Only supported translators"; shot.lifetime = .keepAlways; add(shot)
     }
     @MainActor func testOpusLanguagesAndInformation() throws {
         continueAfterFailure = false
@@ -40,7 +40,8 @@ final class OpusUITests: XCTestCase {
         #endif
         XCTAssertTrue(textMode.waitForExistence(timeout: 120)); press(textMode)
         XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 120)); press(app.buttons["language.target"])
-        for id in ["en", "ru", "uk", "be"] { XCTAssertTrue(app.buttons["language.option." + id].waitForExistence(timeout: 10)) }
+        for id in ["en", "ru", "be"] { XCTAssertTrue(app.buttons["language.option." + id].waitForExistence(timeout: 10)) }
+        XCTAssertFalse(app.buttons["language.option.uk"].exists)
         XCTAssertFalse(app.buttons["language.option.de"].exists)
         press(app.buttons["language.close"])
         press(app.buttons["Models"].firstMatch)
@@ -72,7 +73,7 @@ final class OpusUITests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.target.ja"].waitForExistence(timeout: 10)); press(app.buttons["setup.target.ja"])
         XCTAssertEqual(recommendation.value as? String, "Index-Translate 9B")
     }
-    @MainActor func testInstalledOpusTranslatesSixDirections() throws {
+    @MainActor func testInstalledOpusTranslatesFourDirections() throws {
         continueAfterFailure = false
         #if os(macOS)
         let previousInput = TISCopyCurrentKeyboardInputSource().takeRetainedValue()
@@ -82,9 +83,8 @@ final class OpusUITests: XCTestCase {
         let app = XCUIApplication()
         defer { app.terminate() }
         let english = "Please do not close the window. The train leaves at 18:45."
-        let cases = [("en", "ru", english), ("en", "uk", english), ("en", "be", english),
+        let cases = [("en", "ru", english), ("en", "be", english),
                      ("ru", "en", "Пожалуйста, не закрывайте окно. Поезд отправляется в 18:45."),
-                     ("uk", "en", "Будь ласка, не зачиняйте вікно. Потяг вирушає о 18:45."),
                      ("be", "en", "Калі ласка, не зачыняйце акно. Цягнік адпраўляецца а 18:45.")]
         #if os(macOS)
         let board = NSPasteboard.general

@@ -170,7 +170,7 @@ struct ModelsView: View {
                     HStack { Text(L10n.text("Авто")).font(AppPlatform.panelHeading); Spacer(minLength: 4)
                         if coordinator.autoTranslation { Image(systemName: "checkmark.circle.fill") } }
                     Text(coordinator.autoPrefersVox
-                         ? L10n.text("Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары.")
+                         ? L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B.")
                          : coordinator.strongDevice ? L10n.text("Мощное устройство: Index 9B для всех языков.")
                          : L10n.text("Автовыбор учитывает пару языков, память и установленные модели."))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
@@ -250,7 +250,7 @@ struct ModelsView: View {
         MacIndexPackageRow(package: coordinator.indexMLX, coordinator: coordinator, remove: {
             await model.closeCamera(); await model.unload(); await coordinator.pauseAll(); await coordinator.indexMLX.remove()
         })
-        ForEach([coordinator.index2B] + compactDownloaders, id: \.model.id) {
+        ForEach(compactDownloaders, id: \.model.id) {
             item in PackageRow(downloader: item, coordinator: coordinator, remove: { await remove(item) })
         }
         #else
@@ -530,11 +530,12 @@ struct PackageRow: View {
 enum ModelAdvice {
     static func languages(_ model: TranslationModel) -> String {
         switch model {
-        case .voxNexus: return L10n.text("32 языка")
+        case .voxNexus: return L10n.text("31 язык")
         case .opusTiny: return "RU ↔ EN"
-        case .opusBig: return L10n.text("35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский")
+        case .opusBig: return L10n.text("34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский")
         case .gemma4B: return L10n.text("55 языков")
-        case .index9B, .index2B: return L10n.text("150 языков")
+        case .index9B: return L10n.text("149 языков")
+        case .index2B: return ""
         case .opusDirections: return L10n.text("Отдельные направления OPUS")
         case .qwen9B: return L10n.text("201 язык и диалект")
         case .mil4B, .mil12B: return L10n.text("46 языков и вариантов")
@@ -542,16 +543,16 @@ enum ModelAdvice {
     }
     static func startingPoint(memory: UInt64) -> String {
         if CompactPack.voxAvailable {
-            return L10n.text("VoxNexus для 32 языков, OPUS Tiny для русского и английского, Index 2B и 9B для более широкого выбора.")
+            return L10n.text("VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков.")
         }
-        return L10n.text("Index 2B — 150 языков, быстрый. Index 9B — максимальное качество, медленнее. OPUS Big — компактные модели для отдельных направлений (русский ↔ европейские языки, английский ↔ ~30 языков); каждое направление скачивается отдельно.")
+        return L10n.text("Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления.")
     }
     static func recommendation(_ model: TranslationModel, memory: UInt64) -> String {
         switch model {
         case .voxNexus: return L10n.text("Быстрый перевод на устройствах с ограниченной памятью.")
         case .opusTiny: return L10n.text("Для коротких фраз. Возможны ошибки в смысле, числах и времени.")
         case .opusBig, .opusDirections: return L10n.text("Компактный офлайн-переводчик · меньше загрузка и расход памяти")
-        case .index2B: return L10n.text("150 языков · примерно в 3 раза быстрее 9B")
+        case .index2B: return ""
         case .mil12B: return L10n.text("Не рекомендуется для iPhone")
         case .index9B: return memory >= 10_500_000_000 ? L10n.text("Начните с этой модели") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать OPUS Big")
         case .qwen9B: return memory >= 10_500_000_000 ? L10n.text("Альтернатива Index · сравните качество") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать OPUS Big")
@@ -561,12 +562,11 @@ enum ModelAdvice {
     }
     static func explanation(_ model: TranslationModel, memory: UInt64) -> String {
         switch model {
-        case .voxNexus: return L10n.text("VoxNexus переводит между 32 языками. Проверяйте числа, имена и даты.")
+        case .voxNexus: return L10n.text("VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты.")
         case .opusTiny: return L10n.text("OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти.")
         case .opusBig, .opusDirections:
-            return L10n.text("Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.")
-        case .index2B:
-            return L10n.text("Index 2B — быстрая модель для 150 языков. Для максимального качества выберите Index 9B. Модель перевода общая для нескольких языков.")
+            return L10n.text("Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B.")
+        case .index2B: return ""
         case .mil12B:
             return L10n.text("При использовании MiLMMT-46 12B на iPhone 17 Pro iOS закрывала приложение из-за нехватки памяти. Для повседневного перевода выберите Index 9B или Qwen 9B. На других устройствах устойчивость 12B не подтверждена.")
         case .index9B, .qwen9B:

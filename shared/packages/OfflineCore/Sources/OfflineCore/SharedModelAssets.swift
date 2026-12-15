@@ -5,9 +5,6 @@ public enum SharedModelAssets {
     public static let indexTranslation = ModelDescriptor(id: "index-translate-9b-q4km", title: "Index-Translate 9B · Q4_K_M",
         remoteURL: URL(string: "https://huggingface.co/IndexTeam/Index-Translate-9B-GGUF/resolve/d01404384ba429b93f5f63d43573812d103b5bcd/Index-Translate-9B.Q4_K_M.gguf?download=true")!,
         byteCount: 5780090304, sha256: "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713")
-    public static let indexTranslation2B = ModelDescriptor(id: "index-translate-2b-q4km", title: "Index-Translate 2B · Q4_K_M",
-        remoteURL: URL(string: "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/Index-Translate-2B.Q4_K_M.gguf?download=true")!,
-        byteCount: 1312164352, sha256: "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a")
     public static let russianVoice = ModelDescriptor(id: "vits-piper-ru_RU-denis-medium", title: L10n.text("Русский голос · Denis"),
         remoteURL: URL(string: "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-denis-medium.tar.bz2")!,
         byteCount: 67190991, sha256: "efa4c18e0b5e32b81d1b6df36b9d312831e5d545200e27848ef926a4cd930300")

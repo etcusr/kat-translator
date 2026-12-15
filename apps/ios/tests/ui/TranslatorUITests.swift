@@ -420,7 +420,7 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertTrue(japanese.waitForExistence(timeout: 10)); XCTAssertTrue(japanese.isEnabled)
         let picker = XCTAttachment(screenshot: app.screenshot()); picker.name = "auto-opus-allows-japanese"; picker.lifetime = .keepAlways; add(picker)
         endLanguageSearch(app); app.buttons["language.close"].tap()
-        let cases = [("Der Zug nach Berlin fährt morgen um 07:45 ab.", ["index-translate-2b-q4km", "index-translate-9b-q4km"]),
+        let cases = [("Der Zug nach Berlin fährt morgen um 07:45 ab.", ["index-translate-9b-q4km", "voxnexus-mt-06b-q4-0"]),
                      ("Поезд до Москвы отправится завтра в 07:45.", ["opus-mt-big-en-zle-int8"])]
         for (text, models) in cases {
             let editor = app.textViews["Original text"]

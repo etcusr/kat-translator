@@ -18,7 +18,7 @@ struct OpusDirectionsView: View {
 
     /// Russian pairs first, then English, then by language name.
     static func rows(_ directions: OpusDirectionPackages) -> [Row] {
-        let languages = OpusDirectionRoutes.languages.filter { id in TranslationLanguage.catalog.contains { $0.id == id } }.sorted()
+        let languages = OpusDirectionRoutes.languages.filter { id in TranslationLanguage.catalog.contains { $0.id == id && $0.available } }.sorted()
         func package(_ source: String, _ target: String) -> OpusDirectionPackage? {
             OpusDirectionRoutes.route(source, target).flatMap { directions.package($0.packageID) }
         }
@@ -50,6 +50,8 @@ struct OpusDirectionsView: View {
         VStack(spacing: 0) {
             List {
                 Section {
+                    Link("OPUS-MT · Helsinki-NLP · CC BY 4.0 · CTranslate2 INT8",
+                         destination: URL(string: "https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1")!)
                     Text(L10n.text("Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар."))
                         .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
                     TextField(L10n.text("Поиск языка"), text: $query)

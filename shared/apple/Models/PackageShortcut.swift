@@ -227,19 +227,21 @@ struct PairTranslationDownload: View {
         let pair = LanguageSetup(primaryID: source.rawValue, targetIDs: [target.rawValue], recognition: false, speech: false)
         let selected = packages.modelForPair(source: source, target: target)
         let automatic = packages.autoTranslation
-        let plan = packages.autoPlan(pair)
-        let models = automatic ? plan.models : [selected]
-        let files = packages.setupTranslationFiles(pair, model: selected, automatic: automatic)
-        let accepted = packages.setupTermsAccepted(pair, model: selected)
-        let assembling = (models.contains(.opusBig) && packages.opus.installing)
-            || (automatic && plan.directions.contains { $0.installing })
+        let direction = selected == .opusDirections ? packages.direction(source, target) : nil
+        let files = direction?.downloaders ?? packages.translationFiles(selected)
+        let accepted = packages.accepts(selected)
+        let assembling = (selected == .opusBig && packages.opus.installing) || direction?.installing == true
         VStack(alignment: .leading, spacing: 8) {
-            if files.isEmpty || !pair.isValid || (!automatic && !selected.supports(source: source, target: target))
+            if files.isEmpty || !pair.isValid || !selected.supports(source: source, target: target)
                 || !accepted {
                 Button(L10n.text("Выбрать языки"), action: configure).buttonStyle(.bordered)
             } else {
-                if models.contains(.voxNexus) { VoxNoticeView() }
-                let title = packages.prefersVox ? L10n.text("Скачать") + " " + selected.title : L10n.text("Скачать переводчик")
+                if selected == .voxNexus { VoxNoticeView() }
+                let name = direction == nil ? selected.title : "OPUS · " + source.rawValue.uppercased() + " → " + target.rawValue.uppercased()
+                let title = L10n.text("Скачать") + " " + name
+                if selected == .index9B && !packages.strongDevice {
+                    Text(ModelMemoryAdvice.approximateRAM(.index9B)).font(.caption).foregroundStyle(.secondary)
+                }
                 InlineDownload(packages: packages, files: files, title: title,
                                id: "download.translation", progressTitle: L10n.text("Загрузка модели перевода"), assembling: assembling, blocked: !accepted) {
                     packages.startPairTranslation(pair, selected: selected, automatic: automatic)

@@ -455,7 +455,7 @@ struct ConversationView: View {
                     }
                     // Wait for ASR to identify the spoken language. An unsupported utterance
                     // must not block recording the next one in a language Vox can translate.
-                    if packages.prefersVox, input == .voice, model.languages.automaticRequested,
+                    if packages.routesByPair, input == .voice, model.languages.automaticRequested,
                        !model.needsPairTranslation, !busy, fields.error != nil,
                        let source = fields.resolvedSource, let target = fields.resolvedTarget,
                        target == model.languages.runtimeTarget,
@@ -691,10 +691,10 @@ struct ConversationView: View {
             #endif
             #if os(iOS)
             if !planRouter.enabled && !busy,
-               let source = packages.prefersVox ? textSource ?? model.languages.runtimeSource : model.languages.runtimeSource,
+               let source = packages.routesByPair ? textSource ?? model.languages.runtimeSource : model.languages.runtimeSource,
                let target = model.languages.runtimeTarget,
                model.needsPairTranslation || model.languageIssue != nil ||
-                 (packages.prefersVox && textSource != nil && packages.resolvedTranslation(source: source, target: target) == nil) {
+                 (packages.routesByPair && textSource != nil && packages.resolvedTranslation(source: source, target: target) == nil) {
                 PairTranslationDownload(packages: packages, source: source, target: target) {
                     editingText = false
                     model.showLanguageSetup = true
@@ -704,9 +704,8 @@ struct ConversationView: View {
             }
             #else
             if !planRouter.enabled && !busy, let source = textSource ?? model.languages.runtimeSource,
-               let target = model.languages.runtimeTarget, packages.prefersVox,
-               packages.modelForPair(source: source, target: target) == .index2B,
-               packages.translationURL(for: .index2B) == nil {
+               let target = model.languages.runtimeTarget, packages.routesByPair,
+               packages.resolvedTranslation(source: source, target: target) == nil {
                 PairTranslationDownload(packages: packages, source: source, target: target) {
                     openModels(.translation)
                 }

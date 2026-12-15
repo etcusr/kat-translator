@@ -253,7 +253,7 @@ struct LanguageSetupView: View {
                     .accessibilityValue(choice.title)
                 }
                 if choice == .voxNexus && (!automatic || packages.autoPrefersVox) {
-                    Text(L10n.text("Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары."))
+                    Text(L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B."))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("setup.vox.fallback")
                 }

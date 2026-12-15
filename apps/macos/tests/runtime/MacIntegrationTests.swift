@@ -70,32 +70,56 @@ import SwiftUI
         XCTAssertTrue(packages.recommends(.voxNexus))
         XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])).models, [.voxNexus])
         XCTAssertEqual(packages.resolvedTranslation(source: .russian, target: .english), .voxNexus)
-        // A hosted Mac test can already contain an MLX package. Check both the
-        // proposal and the installed route without depending on an empty profile.
-        let hasSmall = packages.translationURL(for: .index2B) != nil
-        let hasLarge = packages.translationURL(for: .index9B) != nil
-        let fallback: TranslationModel = !hasSmall && hasLarge ? .index9B : .index2B
-        XCTAssertEqual(packages.modelForPair(source: .english, target: .lang_fi), fallback)
-        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "fi", targetIDs: ["en"])).models, [fallback])
-        let resolver = try XCTUnwrap(packages.translationResolver)
-        XCTAssertEqual(try resolver(.russian, .english).model, .voxNexus)
-        if hasSmall || hasLarge {
-            XCTAssertEqual(try resolver(.lang_fi, .english).model, fallback)
-        } else {
-            XCTAssertThrowsError(try resolver(.lang_fi, .english))
+        XCTAssertNil(packages.translationURL(for: .index2B))
+        XCTAssertTrue(packages.translationFiles(.index2B).isEmpty)
+        XCTAssertFalse(packages.downloaders.contains { $0.model.id == RetiredTranslationModels.index2BID })
+        XCTAssertFalse(OpusDirectionRoutes.languages.contains("uk"))
+        XCTAssertNil(OpusDirectionRoutes.route("uk", "fi"))
+        XCTAssertNil(OpusDirectionRoutes.route("fi", "uk"))
+        XCTAssertEqual(OpusDirectionRoutes.all.filter(\.hosted).count, 14)
+        XCTAssertEqual(OpusDirectionRoutes.languages.count, 34)
+        for (src, dst, name) in [("ru","fi","zle-fi"),("fi","ru","fi-zle"),("fi","en","fi-en"),("en","fi","en-fi")] {
+            let from = try XCTUnwrap(SpeechLanguage(rawValue: src)), to = try XCTUnwrap(SpeechLanguage(rawValue: dst))
+            let pack = try XCTUnwrap(packages.direction(from, to))
+            XCTAssertEqual(pack.route.direction, name)
+            XCTAssertTrue(pack.route.hosted)
+            XCTAssertEqual(pack.route.parts.count, 5)
+            XCTAssertTrue(pack.route.parts.allSatisfy {
+                $0.remoteURL.absoluteString == "https://github.com/etcusr/kat-translator/releases/download/opus-fi-ct2-int8-v1/" + $0.path.replacingOccurrences(of: "/", with: "-")
+            })
+            let reuseIndex = pack.directory == nil && packages.translationURL(for: .index9B) != nil
+            let expected: TranslationModel = reuseIndex ? .index9B : .opusDirections
+            XCTAssertEqual(packages.modelForPair(source: from, target: to), expected)
+            let plan = packages.autoPlan(LanguageSetup(primaryID: src, targetIDs: [dst]))
+            XCTAssertEqual(plan.models, reuseIndex ? [.index9B] : [])
+            XCTAssertEqual(plan.directions.map(\.id), reuseIndex ? [] : [pack.id])
+            if reuseIndex || pack.directory != nil {
+                XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(from, to).model, expected)
+            } else {
+                XCTAssertThrowsError(try XCTUnwrap(packages.translationResolver)(from, to))
+            }
         }
-        XCTAssertEqual(try resolver(.english, .russian).model, .voxNexus)
+        XCTAssertEqual(packages.modelForPair(source: .russian, target: .lang_kk), .index9B)
+        XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(.english, .russian).model, .voxNexus)
         packages.setAutoTranslation(false)
-        packages.selectTranslation(.index2B)
+        packages.selectTranslation(.index9B)
         XCTAssertFalse(packages.prefersVox)
         XCTAssertNil(packages.translationResolver)
+        packages.selectTranslation(.index2B)
+        XCTAssertEqual(packages.selectedTranslation, .index9B)
         packages.selectTranslation(.voxNexus)
         XCTAssertTrue(packages.prefersVox)
-        XCTAssertEqual(packages.modelForPair(source: .lang_fi, target: .english), fallback)
-        if hasSmall || hasLarge {
-            XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(.english, .lang_fi).model, fallback)
-        }
+        XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(.english, .russian).model, .voxNexus)
         XCTAssertEqual(packages.selectedTranslation, .voxNexus)
+        defaults.set(try JSONEncoder().encode(DeviceProbeResult(cpuGbps: 100, gpuGbps: 200, estimate9B: 20, strong: true)), forKey: key)
+        XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .voxNexus)
+        packages.setAutoTranslation(true)
+        if packages.strongDevice {
+            XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])).models, [.index9B])
+            if packages.translationURL(for: .index9B) != nil {
+                XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .index9B)
+            }
+        }
     }
 
     func testExternalTextIgnoresLegacyShortcutLanguage() {

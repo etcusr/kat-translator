@@ -20,7 +20,7 @@ final class LanguageSetupTests: XCTestCase {
         let plan = LanguageSetup(primaryID: "ru", targetIDs: ["en"])
         XCTAssertEqual(plan.recognitionIDs, [ModelDescriptor.turbo.id])
         XCTAssertEqual(plan.voiceLanguages.map(\.rawValue).sorted(), ["en", "ru"])
-        XCTAssertEqual(plan.recommendedTranslation, .opusBig)
+        XCTAssertEqual(plan.recommendedTranslation, .voxNexus)
     }
     func testMixedLanguagesAndTextOnly() {
         let plan = LanguageSetup(primaryID: "ru", targetIDs: ["en", "th", "ban", "en", "ru"])
@@ -29,19 +29,19 @@ final class LanguageSetupTests: XCTestCase {
         let text = LanguageSetup(primaryID: "ru", targetIDs: ["en"], recognition: false, speech: false)
         XCTAssertTrue(text.recognitionIDs.isEmpty)
         XCTAssertTrue(text.voiceLanguages.isEmpty)
-        XCTAssertEqual(text.recommendedTranslation, .opusBig)
+        XCTAssertEqual(text.recommendedTranslation, .voxNexus)
     }
-    func testRussianEnglishRecommendsOpusInBothDirections() {
-        XCTAssertEqual(LanguageSetup(primaryID: "en", targetIDs: ["ru"]).recommendedTranslation, .opusBig)
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "en", "ru"]).recommendedTranslation, .opusBig)
+    func testRussianEnglishRecommendsVoxInBothDirections() {
+        XCTAssertEqual(LanguageSetup(primaryID: "en", targetIDs: ["ru"]).recommendedTranslation, .voxNexus)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "en", "ru"]).recommendedTranslation, .voxNexus)
     }
-    func testAdditionalLanguagesKeepABroadCoverageModel() {
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ja"]).recommendedTranslation, .index9B)
+    func testMixedLanguagesDeferOtherModels() {
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ja"]).recommendedTranslation, .voxNexus)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "uk"]).recommendedTranslation, .index9B)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ban"]).recommendedTranslation, .index9B)
-        XCTAssertNotEqual(LanguageSetup(primaryID: "ru", targetIDs: []).recommendedTranslation, .opusBig)
+        XCTAssertNotEqual(LanguageSetup(primaryID: "ru", targetIDs: []).recommendedTranslation, .voxNexus)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: true), .index9B)
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: false), .opusBig)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: false), .voxNexus)
         XCTAssertEqual(TranslationModel.restoredSelection(nil), .index9B)
         XCTAssertEqual(TranslationModel.restoredSelection(TranslationModel.qwen9B.rawValue), .index9B)
     }
@@ -73,7 +73,7 @@ final class LanguageSetupTests: XCTestCase {
         }
         XCTAssertEqual(resolve(.russian, .english, strong: true, installed: all), .index9B)
         XCTAssertEqual(resolve(.russian, .english, strong: false, installed: all), .opusBig)
-        XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: all), .index2B)
+        XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: all), .index9B)
         XCTAssertEqual(resolve(.russian, .german, strong: false, installed: all, direction: true), .opusDirections)
         XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: [.index9B]), .index9B)
         XCTAssertNil(resolve(.russian, .japanese, strong: false, installed: []))

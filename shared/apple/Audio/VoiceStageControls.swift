@@ -89,7 +89,7 @@ struct VoiceStageControls: View {
                 // The language section groups all downloads in one scrollable area.
                 EmptyView()
                 #else
-                if packages.prefersVox, model.pairTranslation == .index2B,
+                if packages.routesByPair,
                    let source = model.languages.runtimeSource, let target = model.languages.runtimeTarget {
                     PairTranslationDownload(packages: packages, source: source, target: target, configure: showModels)
                 } else {

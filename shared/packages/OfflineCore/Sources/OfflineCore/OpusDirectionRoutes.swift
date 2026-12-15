@@ -22,8 +22,25 @@ public enum OpusDirectionRoutes {
         let markers: [String: String]; let parts: [VoicePackagePart]
     }
     public static func decode(_ data: Data) throws -> [OpusDirectionRoute] {
-        try JSONDecoder().decode([Entry].self, from: data).map {
-            OpusDirectionRoute(packageID: $0.id, direction: $0.direction, sources: Set($0.sources), targets: Set($0.targets), markers: $0.markers, parts: $0.parts)
+        try JSONDecoder().decode([Entry].self, from: data).compactMap { entry in
+            let sources = Set(entry.sources).subtracting(["uk"])
+            let targets = Set(entry.targets).subtracting(["uk"])
+            guard !sources.isEmpty, !targets.isEmpty else { return nil }
+            let parts = entry.parts.map { part -> VoicePackagePart in
+                // The Android catalog is shared. Only Apple ships these verified mirrors.
+                let direction = entry.direction
+                guard ["fi-zle", "zle-fi", "en-fi", "fi-en"].contains(direction),
+                      entry.id == "opus-tc-big-" + direction + "-int8",
+                      part.remoteURL.absoluteString.contains("HOSTING-PENDING"),
+                      let file = part.path.split(separator: "/").last,
+                      part.path == direction + "/" + file,
+                      ["model.bin", "source.spm", "target.spm", "config.json", "shared_vocabulary.json"].contains(String(file)),
+                      let url = URL(string: "https://github.com/etcusr/kat-translator/releases/download/opus-fi-ct2-int8-v1/" + direction + "-" + file)
+                else { return part }
+                return VoicePackagePart(id: part.id, path: part.path, remoteURL: url, byteCount: part.byteCount, sha256: part.sha256)
+            }
+            return OpusDirectionRoute(packageID: entry.id, direction: entry.direction, sources: sources, targets: targets,
+                                      markers: entry.markers.filter { targets.contains($0.key) }, parts: parts)
         }
     }
     /// Empty when the bundle has no catalog (unit tests of other components).
@@ -43,11 +60,12 @@ public enum AutoTranslation {
     public static let preferenceKey = "translationAuto"
     public static func resolve(source: SpeechLanguage, target: SpeechLanguage, strongDevice: Bool, memory: UInt64 = ProcessInfo.processInfo.physicalMemory,
                                installed: (TranslationModel) -> Bool, directionInstalled: (String, String) -> Bool) -> TranslationModel? {
+        guard source.isEnabled, target.isEnabled else { return nil }
         if let top = CompactTranslation.preferred(source: source, target: target, strongDevice: strongDevice,
                                                   memory: memory, available: installed), installed(top) { return top }
         let opusPair = installed(.opusBig) && TranslationModel.opusBig.supports(source: source, target: target)
         let direction = directionInstalled(source.rawValue, target.rawValue)
-        let order: [TranslationModel] = strongDevice ? [.index9B, .index2B, .voxNexus, .opusBig, .opusDirections, .opusTiny] : [.voxNexus, .opusBig, .opusDirections, .index2B, .index9B, .opusTiny]
+        let order: [TranslationModel] = strongDevice ? [.index9B, .voxNexus, .opusBig, .opusDirections, .opusTiny] : [.voxNexus, .opusBig, .opusDirections, .index9B, .opusTiny]
         return order.first {
             switch $0 {
             case .opusBig: return opusPair

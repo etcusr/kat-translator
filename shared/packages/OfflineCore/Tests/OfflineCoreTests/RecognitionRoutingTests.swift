@@ -46,7 +46,7 @@ final class RecognitionRoutingTests: XCTestCase {
         let ultra = URL(fileURLWithPath: "/asr-parakeet-ultra", isDirectory: true)
         let omni = URL(fileURLWithPath: "/meta", isDirectory: true)
         let files = PipelineFiles(asr: classic, translation: classic, voices: [:], omnilingual: omni, ultra: ultra)
-        for language: SpeechLanguage? in [nil, .russian, .english, .german, .spanish, .french, .lang_uk] {
+        for language: SpeechLanguage? in [nil, .russian, .english, .german, .spanish, .french, .lang_fi] {
             XCTAssertEqual(try files.recognitionURL(for: language), classic)
         }
         for language: SpeechLanguage in [.thai, .turkish, .chinese, .japanese, .lang_no, .lang_ca] {

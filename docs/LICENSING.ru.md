@@ -2,6 +2,8 @@
 
 [English](LICENSING.md) | **Русский**
 
+**Финские пакеты OPUS для Apple.** Модели Helsinki-NLP доступны по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). В [OPUS](https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1) приведены исходные модели, авторы, сведения о конвертации в CTranslate2 INT8 и контрольные суммы. Каждое направление для пар русский ↔ финский и английский ↔ финский загружается отдельно.
+
 Исходный код Kat опубликован на GitHub под **GNU GPL version 3 or later — `GPL-3.0-or-later`**. Полный неизменённый текст GPL v3 — [LICENSE](../LICENSE). Предыдущие коммиты и датированные отчёты могут содержать историческое описание закрытого режима; настоящее решение относится к текущему выпуску исходников.
 
 Copyright (c) 2026 the respective copyright holders of Kat translator.

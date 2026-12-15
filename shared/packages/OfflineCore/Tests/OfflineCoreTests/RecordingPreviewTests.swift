@@ -8,15 +8,15 @@ import XCTest
             snapshot: { _ in CapturedAudio(samples: [0.1]) },
             recognize: { _, source in
                 XCTAssertNil(source)
-                return ASRResult(text: "Доброго ранку.", language: .lang_uk, processingSeconds: 0.1)
+                return ASRResult(text: "Hyvää huomenta.", language: .lang_fi, processingSeconds: 0.1)
             }, translate: { _, source, target in
                 directions.append(source.rawValue + "-" + target.rawValue)
                 return TranslationResult(text: "Bonjour.", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1)
             }, prepareSpeech: nil, publish: { _ in })
         worker.offer(end: 32_000)
         let result = await worker.finish()
-        XCTAssertEqual(directions, ["uk-fr"])
-        XCTAssertEqual(result.target, .french); XCTAssertEqual(result.source, .lang_uk)
+        XCTAssertEqual(directions, ["fi-fr"])
+        XCTAssertEqual(result.target, .french); XCTAssertEqual(result.source, .lang_fi)
         XCTAssertEqual(result.translatedText, "Bonjour.")
     }
     // Audit 22.10 (iOS M5): without a confirmed sentence every pause re-recognized everything since the last

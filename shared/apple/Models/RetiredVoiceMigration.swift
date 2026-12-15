@@ -4,6 +4,20 @@ import OfflineCore
 extension PackageDownloadCoordinator {
     func removeRetiredTranslationModels() async {
         let defaults = UserDefaults.standard
+        let indexKey = "removedIndexTranslate2BV1"
+        if !defaults.bool(forKey: indexKey) {
+            let identifier = ModelDownloader.sessionID + "." + RetiredTranslationModels.index2BID
+            let session = URLSession(configuration: .background(withIdentifier: identifier),
+                                     delegate: RetiredDownloadDelegate(), delegateQueue: nil)
+            for task in await session.allTasks { task.cancel() }
+            session.invalidateAndCancel()
+            do {
+                try RetiredTranslationModels.removeIndex2B(root: ModelDownloader.root)
+                defaults.set(true, forKey: indexKey)
+            } catch {
+                reportRetiredTranslationError(error)
+            }
+        }
         let migration = "removedGemmaMiLQwenTranslationV1"
         guard !defaults.bool(forKey: migration) else { return }
         for id in RetiredTranslationModels.ids {

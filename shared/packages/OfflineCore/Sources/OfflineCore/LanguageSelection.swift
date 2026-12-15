@@ -16,15 +16,16 @@ public struct TranslationLanguage: Identifiable, Sendable {
     public let whisperCode: String?
     public let hasVoice: Bool
     public let mil: Bool
-    public var available: Bool { id != "zh-Hant" }
+    public var available: Bool { id != "zh-Hant" && id != "uk" }
     public var nativeName: String { Locale(identifier: id).localizedString(forLanguageCode: id) ?? englishName }
     public func connected(to model: TranslationModel) -> Bool {
         guard available else { return false }
         switch model {
         case .voxNexus: return VoxNexus.languages.contains(id)
         case .opusTiny: return id == "ru" || id == "en"
-        case .opusBig: return ["en", "ru", "uk", "be"].contains(id)
-        case .index9B, .index2B: return indexName != nil
+        case .opusBig: return ["en", "ru", "be"].contains(id)
+        case .index9B: return indexName != nil
+        case .index2B: return false
         case .opusDirections: return OpusDirectionRoutes.languages.contains(id)
         case .qwen9B: return true // Expanded manual trials; not a claim of verified translation quality.
         case .mil4B, .mil12B: return mil
@@ -219,7 +220,7 @@ public struct LanguageSelection: Equatable, Sendable {
         self.sourceID = sourceID == "zh-Hant" ? "zh" : sourceID; self.targetID = targetID == "zh-Hant" ? "zh" : targetID; self.automaticRequested = automaticRequested
     }
     // Explicit source and target are passed through every backend and archive entry.
-    public var isAvailable: Bool { SpeechLanguage(rawValue: sourceID) != nil && SpeechLanguage(rawValue: targetID) != nil }
+    public var isAvailable: Bool { SpeechLanguage(rawValue: sourceID)?.isEnabled == true && SpeechLanguage(rawValue: targetID)?.isEnabled == true }
     public func connected(to model: TranslationModel) -> Bool {
         guard let source = runtimeSource, let target = runtimeTarget else { return false }
         return model.supports(source: source, target: target)

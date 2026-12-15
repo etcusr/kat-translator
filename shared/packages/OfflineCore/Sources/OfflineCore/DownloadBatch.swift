@@ -5,6 +5,7 @@ import Foundation
 public struct DownloadBatch: Codable, Sendable {
     public private(set) var ids: Set<String> = []
     public init() {}
+    public mutating func discard(_ id: String) { ids.remove(id) }
     public mutating func include(_ requirements: [DownloadRequirement]) {
         ids.formUnion(requirements.filter { !$0.installed }.map(\.id))
     }

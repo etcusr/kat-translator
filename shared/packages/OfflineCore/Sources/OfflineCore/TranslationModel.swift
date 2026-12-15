@@ -6,6 +6,7 @@ public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifia
     case opusBig = "opus-mt-big-en-zle-int8"
     case gemma4B = "translategemma-4b-q4km"
     case index9B = "index-translate-9b-q4km"
+    // Kept only for decoding history and cleaning up old installations.
     case index2B = "index-translate-2b-q4km"
     /// Installed OPUS-MT Big direction packages; the pair selects the package (see OpusDirectionRoutes).
     case opusDirections = "opus-tc-big-directions"
@@ -13,11 +14,12 @@ public enum TranslationModel: String, CaseIterable, Codable, Sendable, Identifia
     case mil4B = "mil-mmt46-4b-v1-q4km"
     case mil12B = "mil-mmt46-12b-v1-q4km"
     public static func restoredSelection(_ rawValue: String?) -> Self {
+        if rawValue == index2B.rawValue { return .voxNexus }
         let model = Self(rawValue: rawValue ?? "") ?? .index9B
         return selectable.contains(model) ? model : .index9B
     }
     // Keep retired IDs decodable for existing history and benchmark exports.
-    public static var selectable: [Self] { [.voxNexus, .opusBig, .opusTiny, .opusDirections, .index2B, .index9B] }
+    public static var selectable: [Self] { [.voxNexus, .opusBig, .opusTiny, .opusDirections, .index9B] }
     public var id: String { rawValue }
     public var title: String {
         switch self {

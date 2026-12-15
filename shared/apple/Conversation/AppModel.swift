@@ -113,18 +113,17 @@ import OfflineCore
     var usesTinyMicrophone: Bool {
         recognitionPreference == .tinyASR && TinyASRPack.pack(for: microphoneSource) != nil
     }
-    /// The user's preference stays VoxNexus while an unsupported pair uses Index.
+    /// The user's preference stays VoxNexus while an unsupported pair uses OPUS or Index 9B.
     var pairTranslation: TranslationModel {
         guard let target = languages.runtimeTarget else { return packages.selectedTranslation }
         return packages.modelForPair(source: languages.automaticRequested ? nil : languages.runtimeSource, target: target)
     }
-    var pairTranslationReady: Bool { packages.translationURL(for: pairTranslation) != nil }
-    var needsPairTranslation: Bool {
-        if packages.prefersVox { return !pairTranslationReady || languageIssue != nil }
-        guard packages.autoTranslation, !languages.automaticRequested,
-              let source = languages.runtimeSource, let target = languages.runtimeTarget else { return !packages.ready }
-        return packages.resolvedTranslation(source: source, target: target) == nil
+    var pairTranslationReady: Bool {
+        guard let target = languages.runtimeTarget else { return false }
+        let source = languages.automaticRequested ? nil : languages.runtimeSource
+        return packages.readyURL(for: pairTranslation, source: source, target: target) != nil
     }
+    var needsPairTranslation: Bool { !pairTranslationReady || languageIssue != nil }
     func translationAccessChanged() async {
         guard !isShuttingDown, !usingCamera, !showLanguageSetup, packages.restored,
               !recorder.isRecording, !recorder.starting, !preparingRecording, !finishing,
@@ -277,7 +276,10 @@ import OfflineCore
             return
         }
         #endif
-        if !UserDefaults.standard.bool(forKey: "languageSetupCompleted") {
+        if UserDefaults.standard.bool(forKey: "reviewChangedLanguagePair") {
+            UserDefaults.standard.removeObject(forKey: "reviewChangedLanguagePair")
+            showLanguageSetup = true
+        } else if !UserDefaults.standard.bool(forKey: "languageSetupCompleted") {
             if UserDefaults.standard.string(forKey: "selectedTranslationModel") != nil || packages.translationDownloaders.contains(where: { $0.installedURL != nil }) {
                 UserDefaults.standard.set(true, forKey: "languageSetupCompleted")
             } else { showLanguageSetup = true }
@@ -322,7 +324,9 @@ import OfflineCore
             return
         }
         let translator = pairTranslation
-        let mt = online ? nil : packages.translationURL(for: translator)
+        let mt = online ? nil : languages.runtimeTarget.flatMap {
+            packages.readyURL(for: translator, source: languages.automaticRequested ? nil : languages.runtimeSource, target: $0)
+        }
         guard online || mt != nil else {
             if session.preparedForOnlineVoice { await session.unload() }
             return
@@ -354,24 +358,8 @@ import OfflineCore
     /// preference stays Auto, only the loaded engine changes.
     func applyAutoTranslation() async {
         guard packages.autoTranslation, packages.restored, !(inputMode == .voice && onlineVoice) else { return }
-        if packages.prefersVox {
-            let choice = pairTranslation
-            if !usingCamera, choice != packages.selectedTranslation {
-                await selectTranslation(choice, keepAuto: true)
-                automaticLoadAttempted = false
-                await loadAutomaticallyIfNeeded()
-            }
-            return
-        }
-        let resolved = languages.runtimeSource.flatMap { source in
-            languages.runtimeTarget.flatMap { packages.resolvedTranslation(source: source, target: $0) }
-        }
-        // Do not keep a compact model active for an unsupported pair.
-        if resolved == nil, [.opusTiny, .voxNexus].contains(packages.selectedTranslation), languages.runtimeSource != nil, languages.runtimeTarget != nil {
-            await selectTranslation(.opusBig, keepAuto: true)
-            return
-        }
-        guard let resolved, resolved != packages.selectedTranslation else { return }
+        let resolved = pairTranslation
+        guard !usingCamera, resolved != packages.selectedTranslation else { return }
         await selectTranslation(resolved, keepAuto: true)
         automaticLoadAttempted = false
         await loadAutomaticallyIfNeeded()
@@ -396,7 +384,6 @@ import OfflineCore
         await session.updateRecognitionFiles(asr: packages.primaryRecognition(for: recognitionPreference), ultra: packages.recognition.ultra, omnilingual: packages.omnilingualDirectory, preference: recognitionPreference, compactASR: packages.recognition.compactDirectories)
     }
     var languageIssue: String? {
-        if packages.autoTranslation && !packages.prefersVox { return nil } // The actual pair is checked after language detection.
         if languages.automaticActive(in: .text), let target = languages.runtimeTarget {
             return TranslationLanguage.details(target).connected(to: pairTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
         }

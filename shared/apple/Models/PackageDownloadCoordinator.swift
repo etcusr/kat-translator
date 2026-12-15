@@ -34,7 +34,6 @@ import OfflineCore
         }
     }
     let opusDirections = OpusDirectionPackages()
-    let index2B = ModelDownloader(model: SharedModelAssets.indexTranslation2B)
     func primaryRecognition(for preference: RecognitionPreference) -> URL? {
         if let id = preference.psy2PackageID {
             return Psy2NativeAPI.bundledBinary == nil ? nil : recognition.directories[id]
@@ -70,7 +69,7 @@ import OfflineCore
         case .opusTiny: return tiny
         case .opusBig: return nil
         case .index9B: return indexTranslation
-        case .index2B: return index2B
+        case .index2B: return nil
         case .opusDirections, .gemma4B, .qwen9B, .mil4B, .mil12B: return nil
         }
     }
@@ -104,9 +103,9 @@ import OfflineCore
     }
     var translationDownloaders: [ModelDownloader] {
         #if os(macOS)
-        return indexMLX.downloaders + [index2B, vox, tiny]
+        return indexMLX.downloaders + [vox, tiny]
         #else
-        return [indexTranslation, index2B, vox, tiny]
+        return [indexTranslation, vox, tiny]
         #endif
     }
     /// Auto: the model follows the language pair and the device check (see AutoTranslation).
@@ -125,24 +124,58 @@ import OfflineCore
         return ModelMemoryAdvice.recommended(model, physicalMemory: ProcessInfo.processInfo.physicalMemory,
                                              compactAvailable: CompactPack.voxAvailable)
     }
-    /// Keep the persisted choice (also used for setup and ASR) separate from the
-    /// model needed for this pair. No Index is queued by selecting VoxNexus.
-    func modelForPair(source: SpeechLanguage?, target: SpeechLanguage) -> TranslationModel {
-        guard prefersVox else { return selectedTranslation }
+    var routesByPair: Bool { autoTranslation || selectedTranslation == .voxNexus || selectedTranslation == .opusDirections }
+
+    func direction(_ source: SpeechLanguage, _ target: SpeechLanguage) -> OpusDirectionPackage? {
+        opusDirections.installedRoute(source.rawValue, target.rawValue)
+            ?? OpusDirectionRoutes.route(source.rawValue, target.rawValue, available: { $0.hosted })
+                .flatMap { opusDirections.package($0.packageID) }
+    }
+    private func compactChoice(_ source: SpeechLanguage?, _ target: SpeechLanguage) -> TranslationModel? {
+        let pair = source.flatMap { direction($0, target) }
         return VoxNexus.modelForPair(source: source, target: target,
-                                     installed: { self.translationURL(for: $0) != nil }) ?? .voxNexus
+                                     directionInstalled: pair?.directory != nil, directionHosted: pair?.route.hosted == true,
+                                     installed: { self.translationURL(for: $0) != nil })
+    }
+    /// Return the proposed model even when it still needs a download. Never
+    /// infer readiness for one direction from the presence of a different one.
+    func modelForPair(source: SpeechLanguage?, target: SpeechLanguage) -> TranslationModel {
+        guard autoTranslation || prefersVox else { return selectedTranslation }
+        if source == nil {
+            // A seed for automatic recognition. The resolver is called again with the actual source.
+            if autoTranslation && strongDevice && translationURL(for: .index9B) != nil { return .index9B }
+            if VoxNexus.languages.contains(target.rawValue) && translationURL(for: .voxNexus) != nil { return .voxNexus }
+            if opusDirections.packages.contains(where: { $0.directory != nil && $0.route.targets.contains(target.rawValue) }) { return .opusDirections }
+            if translationURL(for: .index9B) != nil { return .index9B }
+            if TranslationLanguage.details(target).connected(to: .opusBig) && opus.directory != nil { return .opusBig }
+        }
+        if prefersVox { return compactChoice(source, target) ?? .voxNexus }
+        if let source, let installed = AutoTranslation.resolve(source: source, target: target, strongDevice: strongDevice,
+                installed: { self.translationURL(for: $0) != nil },
+                directionInstalled: { self.opusDirections.installedRoute($0, $1) != nil }) { return installed }
+        if !strongDevice, let source {
+            if direction(source, target) != nil { return .opusDirections }
+            if TranslationModel.opusBig.supports(source: source, target: target) { return .opusBig }
+        }
+        return .index9B
+    }
+    func readyURL(for choice: TranslationModel, source: SpeechLanguage?, target: SpeechLanguage) -> URL? {
+        guard let source else {
+            if choice == .opusDirections && !opusDirections.packages.contains(where: {
+                $0.directory != nil && $0.route.targets.contains(target.rawValue)
+            }) { return nil }
+            return translationURL(for: choice)
+        }
+        guard choice.supports(source: source, target: target) else { return nil }
+        if choice == .opusDirections && opusDirections.installedRoute(source.rawValue, target.rawValue) == nil { return nil }
+        return translationURL(for: choice)
     }
     func resolvedTranslation(source: SpeechLanguage, target: SpeechLanguage) -> TranslationModel? {
-        if prefersVox {
-            let model = modelForPair(source: source, target: target)
-            return model.supports(source: source, target: target) && translationURL(for: model) != nil ? model : nil
-        }
-        return AutoTranslation.resolve(source: source, target: target, strongDevice: strongDevice,
-                                installed: { self.translationURL(for: $0) != nil },
-                                directionInstalled: { self.opusDirections.installedRoute($0, $1) != nil })
+        let model = modelForPair(source: source, target: target)
+        return readyURL(for: model, source: source, target: target) == nil ? nil : model
     }
     var translationResolver: TranslationResolver? {
-        guard autoTranslation || prefersVox else { return nil }
+        guard routesByPair else { return nil }
         return { [weak self] source, target in
             guard let self, let model = self.resolvedTranslation(source: source, target: target),
                   let url = self.translationURL(for: model) else { throw PipelineError.modelLanguageUnavailable }
@@ -150,30 +183,34 @@ import OfflineCore
             return TranslationInstallation(model: model, url: url)
         }
     }
-    /// Compute the same per-pair priority used by Auto, with available packs
-    /// in place of already installed ones. Collapse duplicate package IDs below.
+    /// Setup covers the selected outgoing directions. If Vox covers any pair,
+    /// other models are deferred until that pair is used.
     func autoPlan(_ setup: LanguageSetup) -> (models: [TranslationModel], directions: [OpusDirectionPackage]) {
-
-        if autoPrefersVox, let model = VoxNexus.setupModel(setup, installed: { self.translationURL(for: $0) != nil }) {
-            return ([model], [])
-        }
+        if autoPrefersVox && VoxNexus.coversAny(setup) { return ([.voxNexus], []) }
         var models: [TranslationModel] = [], directions: [OpusDirectionPackage] = []
-        for target in setup.targetIDs where target != setup.primaryID {
-            guard let a = SpeechLanguage(rawValue: setup.primaryID), let b = SpeechLanguage(rawValue: target) else { continue }
-            if let preferred = CompactTranslation.preferred(source: a, target: b, strongDevice: strongDevice,
-                                                          memory: ProcessInfo.processInfo.physicalMemory,
-                                                          available: availableForSetup) {
-                models.append(preferred)
+        guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return ([], []) }
+        for target in setup.languages where target != source {
+            let model: TranslationModel?
+            if autoPrefersVox { model = compactChoice(source, target) }
+            else if strongDevice { model = .index9B }
+            else if let pack = direction(source, target) {
+                if !directions.contains(where: { $0.id == pack.id }) { directions.append(pack) }
                 continue
-            }
-            if TranslationModel.opusBig.supports(source: a, target: b) { models.append(.opusBig); continue }
-            let pair = [(a.rawValue, b.rawValue), (b.rawValue, a.rawValue)].map { (opusDirections.installedRoute($0.0, $0.1) ?? OpusDirectionRoutes.route($0.0, $0.1, available: { $0.hosted }).flatMap { opusDirections.package($0.packageID) }) }
-            if pair.allSatisfy({ $0 != nil && ($0!.directory != nil || $0!.route.hosted) }) { directions += pair.compactMap { $0 } }
-            else { models.append(.index2B) }
+            } else if TranslationModel.opusBig.supports(source: source, target: target) { model = .opusBig }
+            else { model = .index9B }
+            guard let model, model.supports(source: source, target: target) else { continue }
+            if model == .opusDirections {
+                if let pack = direction(source, target), !directions.contains(where: { $0.id == pack.id }) {
+                    directions.append(pack)
+                }
+            } else if !models.contains(model) { models.append(model) }
         }
-        if models.isEmpty && directions.isEmpty { models = [.index2B] }
-        var seen = Set<String>()
-        return (models.filter { seen.insert($0.rawValue).inserted }, directions.filter { seen.insert($0.id).inserted })
+        // A universal model already covers every pair. Avoid duplicate downloads.
+        if models.contains(.index9B) {
+            if autoPrefersVox && !directions.isEmpty { return ([], directions) }
+            return ([.index9B], [])
+        }
+        return (models, directions)
     }
     var translationTermsAccepted: Bool { accepts(selectedTranslation) }
     func setupTermsAccepted(_ setup: LanguageSetup, model: TranslationModel) -> Bool {
@@ -223,7 +260,7 @@ import OfflineCore
         case .thai: return [wayuVoice] + additional
         case .lang_ban: return [balineseVoice] + additional
         default:
-            let supertonicLanguages: Set<String> = ["ar", "de", "es", "fr", "hi", "it", "ja", "ko", "pt", "tr", "nl", "pl", "ro", "sv", "vi", "id", "uk", "cs", "el", "da", "hu", "fi", "sk", "bg", "lt", "sl", "et", "lv", "hr"]
+            let supertonicLanguages: Set<String> = ["ar", "de", "es", "fr", "hi", "it", "ja", "ko", "pt", "tr", "nl", "pl", "ro", "sv", "vi", "id", "cs", "el", "da", "hu", "fi", "sk", "bg", "lt", "sl", "et", "lv", "hr"]
             return (supertonicLanguages.contains(language.rawValue) ? [supertonicVoice] : []) + additional
         }
     }
@@ -366,7 +403,10 @@ import OfflineCore
     func canSpeak(_ language: SpeechLanguage) -> Bool { language.hasVoice && voiceDirectories[selectedVoice(language).model.id] != nil }
     private init() {
         let defaults = UserDefaults.standard
+        let replacing2B = defaults.string(forKey: "selectedTranslationModel") == RetiredTranslationModels.index2BID
         RetiredTranslationModels.migratePreferences(defaults)
+        currentBatch.discard(RetiredTranslationModels.index2BID)
+        if replacing2B { autoTranslation = true }
         let preference = RecognitionPreference.restoredSelection(defaults.string(forKey: "recognitionPreference"), includeExperimental: Psy2NativeAPI.bundledBinary != nil)
         defaults.set(preference.rawValue, forKey: "recognitionPreference")
         #if os(macOS)
@@ -596,30 +636,25 @@ import OfflineCore
     /// Download just the translator for the displayed pair. Do not start the
     /// entire saved language plan when the user asks for a single package.
     func startPairTranslation(_ setup: LanguageSetup, selected: TranslationModel, automatic: Bool) {
-        #if os(macOS)
-        // MLX and OPUS packages keep their existing Mac installation controls.
-        guard prefersVox, selected == .index2B else { return }
-        #endif
         guard restored, automatic == autoTranslation, setup.isValid, setup.targetIDs.count == 1,
               let source = SpeechLanguage(rawValue: setup.primaryID),
               let target = setup.languages.first(where: { $0 != source }),
               selected == modelForPair(source: source, target: target),
-              automatic || selected.supports(source: source, target: target),
-              setupTermsAccepted(setup, model: selected) else { return }
-        let needed = setupTranslationFiles(setup, model: selected, automatic: automatic)
-        guard !needed.isEmpty, checkDownloadSpace(needed.map {
-            DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil)
-        }) else { return }
-        let plan = autoPlan(setup)
-        for choice in automatic ? plan.models : [selected] where translationURL(for: choice) == nil {
-            if choice == .opusBig { opus.start() }
-            else if let file = singleFileTranslation(choice) {
-                file.start(resuming: file.state.phase == .paused)
-            }
+              selected.supports(source: source, target: target), accepts(selected),
+              readyURL(for: selected, source: source, target: target) == nil else { return }
+        if selected == .opusDirections {
+            guard let pack = direction(source, target), pack.route.hosted,
+                  pack.directory == nil, checkDownloadSpace(pack.requirements) else { return }
+            pack.start()
+            return
         }
-        if automatic {
-            for pair in plan.directions where pair.directory == nil { pair.start() }
-        }
+        #if os(macOS)
+        if selected == .index9B { startIndexMLX(); return }
+        #endif
+        if selected == .opusBig { startOpus(); return }
+        guard let file = singleFileTranslation(selected), file.installedURL == nil,
+              checkDownloadSpace([DownloadRequirement(id: file.model.id, bytes: file.model.byteCount, installed: false)]) else { return }
+        file.start(resuming: file.state.phase == .paused)
     }
     func checkDownloadSpace(_ files: [DownloadRequirement]) -> Bool {
         errors["downloadSpace"] = nil

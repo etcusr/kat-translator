@@ -24,7 +24,7 @@ final class TinyASRTests: XCTestCase {
         XCTAssertEqual(codes.count, 70)
         XCTAssertEqual(Set(all.map(\.id)).count, 33)
         XCTAssertEqual(Set(all.flatMap(\.languages).map(\.rawValue)), selectable)
-        var plan = LanguageSetup(primaryID: "en", targetIDs: selectable.sorted(), speech: false)
+        var plan = LanguageSetup(primaryID: "en", targetIDs: selectable.subtracting(["uk"]).sorted(), speech: false)
         plan.compactRecognition = true
         XCTAssertTrue(plan.isValid)
         XCTAssertEqual(plan.recognitionIDs, Set(all.map(\.id)))

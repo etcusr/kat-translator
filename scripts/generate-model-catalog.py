@@ -13,6 +13,8 @@ def generate():
         if m['localized']:title='L10n.text('+title+')'
         return f"    public static let {symbol} = ModelDescriptor(id: {quote(m['id'])}, title: {title},\n        remoteURL: URL(string: {quote(m['remoteURL'])})!,\n        byteCount: {m['byteCount']}, sha256: {quote(m['sha256'])})\n"
     for m in data['models']:
+        # The shared Android catalog still contains this retired Apple asset.
+        if m['symbol']=='indexTranslation2B': continue
         overrides=m.get('platformOverrides',{})
         if not overrides:
             out+=descriptor(m['symbol'],m)

@@ -167,9 +167,8 @@ struct CameraView: View, Equatable {
         // Each render subscribes anew and @Published replays its current value on subscription: drop it, or the
         // state change re-renders, resubscribes and replays forever (a 100% CPU loop seen on iPhone).
         .onReceive(packages.$selectedTranslation.dropFirst().removeDuplicates()) { _ in packageState &+= 1 }
-        .onReceive(packages.index2B.$installedURL.dropFirst().merge(with:
-            packages.indexTranslation.$installedURL.dropFirst(), packages.vox.$installedURL.dropFirst())) { url in
-            guard url != nil, packages.prefersVox, model.active, !access.enabled,
+        .onChange(of: packages.resolvedTranslation(source: model.source, target: model.target)) { _, ready in
+            guard ready != nil, packages.routesByPair, model.active, !access.enabled,
                   model.error == L10n.text("Сначала скачайте модель перевода в разделе «Модели».") else { return }
             Task { await model.changedOptions() }
         }

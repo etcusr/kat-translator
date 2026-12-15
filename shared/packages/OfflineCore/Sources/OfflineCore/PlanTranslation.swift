@@ -275,6 +275,7 @@ public enum PlanWire {
     public func run(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage) async throws -> PlanTranslation? {
         let choice = access, id = generation
         guard choice.usesNetwork else { return nil }
+        guard source?.isEnabled != false, target.isEnabled else { throw PipelineError.modelLanguageUnavailable }
         try Task.checkCancellation()
         do {
             if let paused { throw paused }
@@ -290,6 +291,7 @@ public enum PlanWire {
             } onCancel: { task.cancel() }
             try Task.checkCancellation()
             guard id == generation else { throw CancellationError() }
+            guard value.language.isEnabled else { throw PlanFailure.invalid }
             notice = "ChatGPT"
             return value
         } catch {

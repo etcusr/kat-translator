@@ -14,7 +14,7 @@ final class LanguageSelectionTests: XCTestCase {
         }
     }
     func testSpeechExpansionKeepsTranslationCoverageIndependent() {
-        for id in ["id", "vi", "uk", "pl", "hr", "ban"] {
+        for id in ["id", "vi", "pl", "hr", "ban"] {
             XCTAssertTrue(SpeechLanguage(rawValue: id)!.hasVoice, id)
         }
         XCTAssertFalse(SpeechLanguage(rawValue: "nrm")!.hasVoice)
@@ -34,7 +34,7 @@ final class LanguageSelectionTests: XCTestCase {
         XCTAssertFalse(balinese.connected(to: .index9B))
         XCTAssertNil(balinese.whisperCode)
         XCTAssertTrue(balinese.hasVoice)
-        XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .index9B) }.count, 150)
+        XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .index9B) }.count, 149)
         XCTAssertEqual(TranslationLanguage.catalog.filter { $0.connected(to: .mil4B) }.count, 45)
         XCTAssertEqual(SpeechLanguage(rawValue: "jv")?.whisperCode, "jw")
         XCTAssertNil(SpeechLanguage(rawValue: "sr-Latn")?.whisperCode)

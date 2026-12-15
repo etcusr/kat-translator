@@ -18,10 +18,9 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     }
     public var isValid: Bool { SpeechLanguage(rawValue: primaryID) != nil && languages.count >= 2 && languages.allSatisfy { language in TranslationModel.selectable.contains { TranslationLanguage.details(language).connected(to: $0) } } }
     public var recommendedTranslation: TranslationModel { recommendedTranslation(strongDevice: false) }
-    /// The first-run device check decides: a powerful device always gets Index 9B (best quality,
-    /// one model for every language); otherwise OPUS where its pairs suffice, Index 9B for the rest.
+    /// The coordinator refines this baseline with package availability for each direction.
     public func recommendedTranslation(strongDevice: Bool) -> TranslationModel {
-        if !strongDevice && isValid && Set(languages.map(\.rawValue)) == ["ru", "en"] { return .opusBig }
+        if !strongDevice && isValid && VoxNexus.coversAny(self) { return .voxNexus }
         return .index9B
     }
     public var recognitionIDs: Set<String> { recognitionIDs(installed: []) }

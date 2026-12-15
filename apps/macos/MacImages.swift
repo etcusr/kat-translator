@@ -107,9 +107,10 @@ import OfflineCore
                     guard let language = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
                     detected = language; self.source = language
                 } else { detected = source }
-                if packages.prefersVox {
+                if packages.routesByPair {
                     translationModel = packages.modelForPair(source: detected, target: target)
-                    modelURL = packages.translationURL(for: translationModel)
+                    modelURL = packages.readyURL(for: translationModel, source: detected, target: target)
+                    guard modelURL != nil else { throw ImagePreparationError.missingModel }
                 }
                 guard translationModel.supports(source: detected, target: target) else { throw PipelineError.modelLanguageUnavailable }
                 if translation.ready && translation.model != translationModel {
@@ -415,8 +416,8 @@ struct CameraView: View {
             if router.enabled { Text(router.access.title + " · " + (router.notice ?? "ChatGPT")).font(.caption).foregroundStyle(.secondary) }
             if let error = model.error ?? translation.error {
                 if error == ImagePreparationError.missingModel.localizedDescription {
-                    if app.packages.prefersVox, app.packages.modelForPair(source: model.source, target: model.target) == .index2B,
-                       app.packages.translationURL(for: .index2B) == nil {
+                    if app.packages.routesByPair,
+                       app.packages.resolvedTranslation(source: model.source, target: model.target) == nil {
                         PairTranslationDownload(packages: app.packages, source: model.source, target: model.target) {
                             openModels(.translation)
                         }
@@ -493,8 +494,8 @@ struct CameraView: View {
             }
 
         }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity).background(.black).tint(KatTheme.accent).katDesktopControls()
-            .onReceive(app.packages.index2B.$installedURL.dropFirst()) { url in
-                guard url != nil, app.packages.prefersVox, !router.enabled,
+            .onChange(of: app.packages.resolvedTranslation(source: model.source, target: model.target)) { _, ready in
+                guard ready != nil, app.packages.routesByPair, !router.enabled,
                       model.error == ImagePreparationError.missingModel.localizedDescription else { return }
                 Task { @MainActor in model.recognize() }
             }

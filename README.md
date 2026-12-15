@@ -4,7 +4,7 @@
 
 Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac and ARM64 Android**. Download the models and voices you need before a trip. Offline translation works without an account.
 
-**Kat 1.3.1 on iPhone, iPad and Mac.** On less powerful devices, automatic model selection prioritizes VoxNexus for 32 languages. Select VoxNexus manually to use the same policy on any device. For other pairs, Kat uses an installed Index 2B or 9B. If neither is installed, Kat shows the size of Index 2B and offers to download it. VoxNexus is built into the Mac app and takes about 363 MB on iPhone and iPad. Voices and recognition packs are separate.
+**Kat 1.3.1 on iPhone, iPad and Mac.** On less powerful devices, Auto prioritizes VoxNexus for 31 languages. Choose it on any device to skip the initial Index download. For Finnish, four separate [OPUS](https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1) packages cover both directions with English and Russian. This update removes Index 2B and its downloaded files. Ukrainian is no longer selectable. Existing translation history is preserved.
 
 **Kat for iOS and macOS** supports optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
 
@@ -54,8 +54,8 @@ The experimental Apple phrase-preview path uses speech pauses, timestamped sente
 | Stage | iPhone | Mac, modern release | Android |
 |---|---|---|---|
 | Index-Translate 9B | llama.cpp / Metal, Q4_K_M, MTP2 | MLX 4bit + MTP2 | llama.cpp / Vulkan, Q4_K_M, MTP; Mali-G715 profile |
-| Index-Translate 2B | llama.cpp / Metal, Q4_K_M | separate llama.cpp / Metal, Q4_K_M | llama.cpp / Vulkan, Q4_K_M, no MTP |
-| OPUS Big, EN↔RU/UK/BE | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker; scalar RU↔EN beam3, other scalar/ready beam5 | CTranslate2 CPU INT8 |
+| Index-Translate 2B | — | — | llama.cpp / Vulkan, Q4_K_M, no MTP |
+| OPUS Big, EN↔RU/BE (+ UK on Android) | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker; scalar RU↔EN beam3, other scalar/ready beam5 | CTranslate2 CPU INT8 |
 | OPUS directions from the catalog | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 |
 | Auto ASR | Whisper Q8 / Metal; Meta for additional languages | Whisper F16 / Metal; Meta for additional languages | RU → GigaAM v3; EN → Parakeet TDT v2; other supported languages → Whisper Q8 |
 | OCR | Apple Vision + local OCR routing | Apple Vision + local OCR routing | bundled ML Kit for supported scripts; PP-OCR for Russian |
@@ -63,7 +63,7 @@ The experimental Apple phrase-preview path uses speech pauses, timestamped sente
 
 On iOS, initial language setup recommends Whisper large-v3-turbo Q8 (874.2 MB) for Whisper-supported languages. Existing installations download this new asset once; old F16 files, other models, settings and history are retained. With technical information enabled, Voice exposes **Open audio file** for diagnostic recognition/translation using the existing automatic-speech switch. The native Whisper runtime uses Metal without Core ML.
 
-Updates preserve the saved model selection. Auto chooses an installed model for the language pair based on the device test: 9B, then 2B on powerful devices; supported OPUS, then 2B and 9B on others. The older OPUS EN package translates **EN↔RU/UK/BE**; the direction catalog adds direct pairs, including pairs without English. There is no hidden pivot translation. Of 54 direction packages, 10 are available for download and 44 require manual installation until hosting is available. Index has broad text-language coverage; this does not establish quality for every pair or equivalent ASR/TTS/OCR coverage. Model and license sources: [assets/catalogs](assets/catalogs), [publication package inventory](docs/publication/2026-10-12/evidence/model-inventory.csv).
+On powerful devices Auto prefers Index 9B. With manual VoxNexus or Auto on less powerful devices, Kat looks for an installed OPUS package for the requested direction or Index 9B for pairs outside VoxNexus. If neither is installed, Kat offers an available package for that pair or Index 9B. The user starts the download. Index 9B supports 149 languages and needs substantial memory. A saved 2B selection switches to Auto on upgrade.
 
 Mac `macos15-26` is a separate retained release with Index MLX+MTP2 and the earlier CPU OPUS implementation. It has not received GPU OPUS, Index 2B, the new directions, Auto translation or later interface changes from the modern release. [Versions, operating systems and verification limits](docs/CURRENT_STATE.md).
 

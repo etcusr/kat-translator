@@ -288,6 +288,7 @@ public struct RecordingPreviewResult: Sendable {
             }
             let text = selected.text
             let source = result.source ?? requestedSource ?? asr.language
+            guard source.isEnabled, requestedTarget.isEnabled else { throw PipelineError.modelLanguageUnavailable }
             let target = requestedTarget
             // Only a whole, quiet, non-timestamped Ultra utterance has an
             // independent following range under the existing commit rules.

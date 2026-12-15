@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**Kat 1.3.1 for Apple, December 14, 2026.** The iOS and iPadOS (81) and Mac App Store (85) builds are prepared. Auto prioritizes VoxNexus for 32 languages on less powerful devices. Other pairs use an installed Index model or prompt for Index 2B. On Mac, shortcuts translate selections and clipboard text into the target language in the main window. [Release notes in four languages](publication/apple-1.3.1-release-notes.json).
+**Kat 1.3.1 for Apple.** The iOS and iPadOS (82) and Mac App Store (86) builds are prepared. On Mac, shortcuts translate selections into the target language in the main window. [Changes in four languages](publication/apple-1.3.1-release-notes.json).
 
 **December 14, 2026.** Kat **1.3.0** for iPhone and iPad (80) keeps the selected speech recognizer in Online mode. This corrects the preference override in build 79. Mac (83) already uses the selected local recognizer in all translation modes. App Store Connect lists both versions as Ready for Distribution. [Replacement submission](publication/apple-1.3.0-2026-12-14.md#ios-replacement) · [Build and dependencies](publication/apple-1.3.0-build.md).
 
@@ -279,9 +279,9 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.4.6 / code21**, Debug | API 31+, arm64-v8a (ARMv8.2 dotprod/FP16 for Index); compile/target 36 | Installed on Pixel 9 Pro 13.10; native Auto OPUS→2B→OPUS, EN→EN, manual RU↔DE; voice RU/DE via import/microphone with GigaAM/Parakeet and TTS verified |
-| iPhone | **1.3.1 / build81** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Build prepared. Previous version 1.3.0 (80). |
+| iPhone | **1.3.1 / build82** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Build prepared. Previous version 1.3.0 (80). |
 | Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
-| Mac App Store | **1.3.1 / build85** | macOS 27+, Apple Silicon, sandbox | Build prepared. Previous version 1.3.0 (83). |
+| Mac App Store | **1.3.1 / build86** | macOS 27+, Apple Silicon, sandbox | Build prepared. Previous version 1.3.0 (83). |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
 
 Historical 18 October package/installation snapshot (superseded by the table above): Android code21 with the later Whisper Q8 option is installed on Pixel. The installed Mac application received the Image fixes on 18 October, retaining version 0.6.7 (60). Current modern and compatible DMG/ZIP packages are 0.6.8 (61); verification and hashes are in the [package report](publication/mac-direct-2026-10-18.md).

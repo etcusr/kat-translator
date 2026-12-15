@@ -162,7 +162,7 @@ import OfflineCore
                         translation.acceptPlanImage(answer, target: destination, seconds: ProcessInfo.processInfo.systemUptime - start)
                         return
                     }
-                    if !packages.prefersVox && !translation.ready {
+                    if !packages.routesByPair && !translation.ready {
                         guard let model = packages.translationURL else { throw PlanFailure.noLocalModel }
                         await translation.prepare(model, model: packages.selectedTranslation)
                         try Task.checkCancellation()
@@ -185,8 +185,8 @@ import OfflineCore
                     } else { resolved = language }
                     let choice = packages.modelForPair(source: resolved, target: destination)
                     guard choice.supports(source: resolved, target: destination) else { throw PipelineError.modelLanguageUnavailable }
-                    if packages.prefersVox {
-                        guard let url = packages.translationURL(for: choice) else { error = missingTranslator; return }
+                    if packages.routesByPair {
+                        guard let url = packages.readyURL(for: choice, source: resolved, target: destination) else { error = missingTranslator; return }
                         if translation.model != choice || !translation.ready {
                             await translation.close()
                             try Task.checkCancellation()
@@ -245,7 +245,7 @@ import OfflineCore
         scene += 1; let sceneID = scene; translation.clearScene(); overlay = nil; error = nil; message = nil; anchor = []
         ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
-        if packages.prefersVox && !router.enabled && !automaticSource && packages.translationURL(for: localModel) == nil {
+        if packages.routesByPair && !router.enabled && !automaticSource && packages.readyURL(for: localModel, source: source, target: target) == nil {
             error = missingTranslator
             return
         }

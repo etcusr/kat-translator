@@ -24,7 +24,7 @@ extension PackageDownloadCoordinator {
     func recognitionPlan(_ setup: LanguageSetup, translations: [TranslationModel],
                          requested: RecognitionPreference, automaticTranslation: Bool = false) -> LanguageSetup {
         var result = setup
-        // The small-device first-run plan also covers OPUS directions and Index 2B pairs.
+        // The small-device first-run plan also covers OPUS directions and other pairs.
         result.compactRecognition = TinyASRPack.preference(
             requested, available: TinySpeech.available, translations: translations,
             compactDevice: automaticTranslation && DeviceProbe.saved?.strong == false

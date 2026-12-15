@@ -9,7 +9,7 @@ struct MacIndexPackageRow: View {
     var body: some View {
         KatPanelSection("Index-Translate 9B · MLX + MTP2") {
             LabeledContent(L10n.text("Загрузка"), value: L10n.bytes(MacIndexPackage.bytes))
-            Text(L10n.text("150 языков. Ускоренный локальный перевод на Mac."))
+            Text(L10n.text("149 языков. Ускоренный локальный перевод на Mac."))
                 .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             if package.directory != nil {
                 Label(L10n.text("Скачано и проверено"), systemImage: "checkmark.circle")

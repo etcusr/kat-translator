@@ -6,7 +6,6 @@ public enum ModelMemoryAdvice {
         guard TranslationModel.selectable.contains(model) else { return false }
         if physicalMemory >= 10_500_000_000 { return model == .index9B }
         if !compactAvailable { return model == .opusBig }
-        if physicalMemory < CompactTranslation.tinyMemoryLimit { return model == .opusTiny }
         return model == .voxNexus
     }
     public static func approximateRAM(_ model: TranslationModel) -> String {

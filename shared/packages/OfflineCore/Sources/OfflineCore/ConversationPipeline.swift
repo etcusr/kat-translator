@@ -590,6 +590,7 @@ public struct ConversationFields: Sendable {
                     if requestedSource == nil { source = TextLanguageDetection.detect(sourceText) }
                 }
                 guard let source else { throw PipelineError.textNeedsLanguage }
+                guard source.isEnabled, requestedTarget?.isEnabled != false else { throw PipelineError.modelLanguageUnavailable }
                 resolvedSource = source; metric.source = source
                 guard requestedTarget != nil || [SpeechLanguage.russian, .english].contains(source) else { throw PipelineError.textNeedsLanguage }
                 let target = requestedTarget ?? source.opposite

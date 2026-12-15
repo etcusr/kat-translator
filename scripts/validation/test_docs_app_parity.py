@@ -27,6 +27,8 @@ def facts():
     hosted = sum("HOSTING-PENDING" not in d["parts"][0]["remoteURL"] for d in directions)
     return {
         "opus languages": len(languages),
+        "apple opus languages": len(languages - {"uk"}),
+        "apple index languages": len(set(capabilities["index"]) - {"uk"}),
         "opus directions": len(directions),
         "opus hosted": hosted,
         "opus manual": len(directions) - hosted,
@@ -54,6 +56,8 @@ def app_code():
 
 # (fact, pattern, where): where is "app" (strings), "code", "docs" (Russian) or "docs_en".
 CLAIMS = [
+    ("apple opus languages", r"(\d+) языка через направления OPUS", "apple"),
+    ("apple index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "apple"),
     ("opus languages", r"(\d+) языков через направления OPUS", "app"),
     ("opus english partners", r"английский ↔ ~(\d+) язык", "app"),
     ("opus english partners", r"EN ↔ ~(\d+) язык", "docs"),
@@ -66,9 +70,9 @@ CLAIMS = [
     ("opus directions", r"OPUS-MT Big — (\d+) directions", "docs_en"),
     ("opus hosted", r"(\d+) directions are downloadable", "docs_en"),
     ("opus manual", r"the remaining (\d+) require manual installation", "docs_en"),
-    ("index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "app"),
-    ("index languages", r"^(\d+) языков(?: ·|\.)", "app"),
-    ("index languages", r'case \.index9B, \.index2B: return L10n\.text\("(\d+) языков"\)', "code"),
+    ("index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "android"),
+    ("apple index languages", r"^(\d+) языков(?: ·|\.)", "apple"),
+    ("apple index languages", r'case \.index9B: return L10n\.text\("(\d+) языков"\)', "code"),
     ("index languages", r'else tr\("(\d+) языков"\)', "code"),
     ("ultra languages", r"Ultra поддерживает (\d+) язык", "app"),
     ("omnilingual languages", r"Omnilingual добавляет голосовой ввод для (\d+) язык", "app"),
@@ -80,7 +84,9 @@ CLAIMS = [
 class DocsAppParityTests(unittest.TestCase):
     def test_numeric_claims_match_catalogs(self):
         values = facts()
-        sources = {"app": app_strings(), "code": app_code(),
+        apple = list(json.loads((ROOT / "assets/bundled/Localizable.xcstrings").read_text())["strings"])
+        strings = app_strings()
+        sources = {"app": strings, "apple": apple, "android": strings[len(apple):], "code": app_code(),
                    "docs": [p.read_text() for p in DOCS_RU],
                    "docs_en": [p.read_text() for p in DOCS_EN]}
         for fact, pattern, where in CLAIMS:

@@ -2,9 +2,9 @@ import XCTest
 @testable import OfflineCore
 
 final class OpusModelTests: XCTestCase {
-    func testFourLanguagesAndSixDirectDirections() throws {
-        XCTAssertEqual(Set(TranslationLanguage.supported(by: .opusBig).map(\.id)), ["en", "ru", "uk", "be"])
-        for id in ["ru", "uk", "be"] {
+    func testThreeLanguagesAndFourDirectDirections() throws {
+        XCTAssertEqual(Set(TranslationLanguage.supported(by: .opusBig).map(\.id)), ["en", "ru", "be"])
+        for id in ["ru", "be"] {
             let language = try XCTUnwrap(SpeechLanguage(rawValue: id))
             XCTAssertTrue(TranslationModel.opusBig.supports(source: .english, target: language))
             XCTAssertTrue(TranslationModel.opusBig.supports(source: language, target: .english))

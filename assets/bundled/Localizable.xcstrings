@@ -1,35 +1,6 @@
 {
   "sourceLanguage": "ru",
   "strings": {
-    "Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kat uses VoxNexus for supported languages. For other pairs, Kat uses an installed Index model or offers to download it when you choose the pair."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для поддерживаемых языков Kat использует VoxNexus. Для остальных пар Kat использует установленный Index или предложит его скачать при выборе пары."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kat usa VoxNexus para los idiomas compatibles. Para los demás pares, usa el modelo Index instalado o te ofrece descargarlo cuando eliges el par."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kat, desteklenen dillerde VoxNexus kullanır. Diğer dil çiftleri için yüklü Index modelini kullanır veya dil çiftini seçtiğinizde modeli indirmeyi önerir."
-          }
-        }
-      }
-    },
     "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)": {
       "extractionState": "manual",
       "localizations": {
@@ -1948,30 +1919,30 @@
         }
       }
     },
-    "32 языка": {
+    "31 язык": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "32 языка"
+            "value": "31 язык"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "32 languages"
+            "value": "31 languages"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "32 idiomas"
+            "value": "31 idiomas"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "32 dil"
+            "value": "31 dil"
           }
         }
       }
@@ -2004,30 +1975,30 @@
         }
       }
     },
-    "VoxNexus переводит между 32 языками. Проверяйте числа, имена и даты.": {
+    "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus переводит между 32 языками. Проверяйте числа, имена и даты."
+            "value": "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus translates between 32 languages. Check numbers, names and dates."
+            "value": "VoxNexus translates between 31 languages. Check numbers, names and dates."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus traduce entre 32 idiomas. Comprueba los números, nombres y fechas."
+            "value": "VoxNexus traduce entre 31 idiomas. Comprueba los números, nombres y fechas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus 32 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin."
+            "value": "VoxNexus 31 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin."
           }
         }
       }
@@ -2084,34 +2055,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otomatik seçim dil çiftini, belleği ve yüklü modelleri dikkate alır."
-          }
-        }
-      }
-    },
-    "VoxNexus для 32 языков, OPUS Tiny для русского и английского, Index 2B и 9B для более широкого выбора.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VoxNexus для 32 языков, OPUS Tiny для русского и английского, Index 2B и 9B для более широкого выбора."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VoxNexus for 32 languages, OPUS Tiny for Russian and English, Index 2B and 9B for wider coverage."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VoxNexus para 32 idiomas, OPUS Tiny para ruso e inglés, Index 2B y 9B para una mayor cobertura."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "32 dil için VoxNexus, Rusça ve İngilizce için OPUS Tiny, daha fazla dil için Index 2B ve 9B."
           }
         }
       }
@@ -2807,32 +2750,32 @@
         }
       }
     },
-    "150 языков": {
+    "149 языков": {
       "comment": "UI. App/Models/ModelsView.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 languages"
+            "value": "149 languages"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 языков"
+            "value": "149 языков"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 idiomas"
+            "value": "149 idiomas"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 dil"
+            "value": "149 dil"
           }
         }
       }
@@ -2867,32 +2810,32 @@
         }
       }
     },
-    "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский": {
+    "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский": {
       "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский"
+            "value": "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "35 languages via OPUS directions · this package: English ↔ Russian, Ukrainian, Belarusian"
+            "value": "34 languages across OPUS directions · this pack: English ↔ Russian, Belarusian"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "35 idiomas mediante las direcciones de OPUS · este paquete: inglés ↔ ruso, ucraniano y bielorruso"
+            "value": "34 idiomas en las direcciones de OPUS · este paquete: inglés ↔ ruso, bielorruso"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OPUS yönleriyle 35 dil · bu paket: İngilizce ↔ Rusça, Ukraynaca, Belarusça"
+            "value": "OPUS yönlerinde 34 dil · bu paket: İngilizce ↔ Rusça, Belarusça"
           }
         }
       }
@@ -3900,32 +3843,32 @@
         }
       }
     },
-    "Английский ↔ русский, украинский и белорусский. Обе модели входят в один пакет.": {
+    "Английский ↔ русский и белорусский. Обе модели входят в один пакет.": {
       "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Английский ↔ русский, украинский и белорусский. Обе модели входят в один пакет."
+            "value": "Английский ↔ русский и белорусский. Обе модели входят в один пакет."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "English ↔ Russian, Ukrainian and Belarusian. Both directions are included in one package."
+            "value": "English ↔ Russian and Belarusian. Both models come in one package."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inglés ↔ ruso, ucraniano y bielorruso. Ambas direcciones se incluyen en un paquete."
+            "value": "Inglés ↔ ruso y bielorruso. El paquete incluye ambos modelos."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İngilizce ↔ Rusça, Ukraynaca ve Belarusça. Her iki yön tek pakete dahildir."
+            "value": "İngilizce ↔ Rusça ve Belarusça. İki model de aynı pakette."
           }
         }
       }
@@ -8965,32 +8908,32 @@
         }
       }
     },
-    "Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.": {
+    "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B.": {
       "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index."
+            "value": "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smaller download and lower memory use. Translate offline from English to Russian, Ukrainian and Belarusian and back. Complex texts may translate less accurately than with Index."
+            "value": "Compact offline translation between English and Russian or Belarusian. For complex texts, try Index 9B."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menor descarga y uso de memoria. Traduzca sin conexión del inglés al ruso, ucraniano y bielorruso y viceversa. Los textos complejos pueden traducirse con menos precisión que con Index."
+            "value": "Traducción compacta sin conexión entre inglés y ruso o bielorruso. Para textos complejos, prueba Index 9B."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Daha küçük indirme ve daha az bellek kullanımı. İngilizceden Rusçaya, Ukraynacaya ve Belarusçaya, ayrıca ters yönde çevrimdışı çeviri. Karmaşık metinlerde Index'e göre daha az doğru sonuçlar alınabilir."
+            "value": "İngilizce ile Rusça veya Belarusça arasında çevrimdışı çeviri. Karmaşık metinler için Index 9B deneyin."
           }
         }
       }
@@ -21063,31 +21006,31 @@
         }
       }
     },
-    "150 языков. Ускоренный локальный перевод на Mac.": {
+    "149 языков. Ускоренный локальный перевод на Mac.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 языков. Ускоренный локальный перевод на Mac."
+            "value": "149 языков. Ускоренный локальный перевод на Mac."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 languages. Faster local translation on Mac."
+            "value": "149 languages. Faster local translation on Mac."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 idiomas. Traducción local más rápida en Mac."
+            "value": "149 idiomas. Traducción local más rápida en Mac."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "150 dil. Mac'te daha hızlı yerel çeviri."
+            "value": "149 dil. Mac'te daha hızlı yerel çeviri."
           }
         }
       }
@@ -21260,34 +21203,6 @@
         }
       }
     },
-    "Рекомендуем: OPUS для поддерживаемых пар + Index 2B для остальных — быстрее на этом устройстве.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Рекомендуем: OPUS для поддерживаемых пар + Index 2B для остальных — быстрее на этом устройстве."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recommended: OPUS for supported pairs + Index 2B for the rest — faster on this device."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recomendado: OPUS para pares compatibles + Index 2B para el resto — más rápido en este dispositivo."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Önerilen: desteklenen dil çiftleri için OPUS + diğerleri için Index 2B — bu cihazda daha hızlı."
-          }
-        }
-      }
-    },
     "Мощное устройство: Index 9B для всех языков.": {
       "localizations": {
         "ru": {
@@ -21312,34 +21227,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güçlü cihaz: tüm diller için Index 9B."
-          }
-        }
-      }
-    },
-    "Для каждой пары — установленная модель OPUS, иначе Index 2B или 9B.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для каждой пары — установленная модель OPUS, иначе Index 2B или 9B."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each pair uses an installed OPUS model, otherwise Index 2B or 9B."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada par usa un modelo OPUS instalado; si no lo hay, Index 2B o 9B."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her dil çifti yüklü bir OPUS modelini, yoksa Index 2B veya 9B'yi kullanır."
           }
         }
       }
@@ -21396,62 +21283,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayrı OPUS yönleri"
-          }
-        }
-      }
-    },
-    "150 языков · примерно в 3 раза быстрее 9B": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "150 языков · примерно в 3 раза быстрее 9B"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "150 languages · about 3× faster than 9B"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "150 idiomas · unas 3 veces más rápido que 9B"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "150 dil · 9B'den yaklaşık 3 kat hızlı"
-          }
-        }
-      }
-    },
-    "Index 2B — быстрая модель для 150 языков. Для максимального качества выберите Index 9B. Модель перевода общая для нескольких языков.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B — быстрая модель для 150 языков. Для максимального качества выберите Index 9B. Модель перевода общая для нескольких языков."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B is a fast model for 150 languages. Select Index 9B for maximum quality. One translation model serves several languages."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B es un modelo rápido para 150 idiomas. Elija Index 9B para la máxima calidad. Un modelo de traducción sirve para varios idiomas."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B, 150 dil için hızlı bir modeldir. En yüksek kalite için Index 9B'yi seçin. Tek çeviri modeli birden fazla dile hizmet eder."
           }
         }
       }
@@ -22138,34 +21969,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pencereyi küçültebilirsiniz; indirme devam eder. Modeller hazır olduğunda haber almak için bildirimlere izin verin."
-          }
-        }
-      }
-    },
-    "Index 2B — 150 языков, быстрый. Index 9B — максимальное качество, медленнее. OPUS Big — компактные модели для отдельных направлений (русский ↔ европейские языки, английский ↔ ~30 языков); каждое направление скачивается отдельно.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B — 150 языков, быстрый. Index 9B — максимальное качество, медленнее. OPUS Big — компактные модели для отдельных направлений (русский ↔ европейские языки, английский ↔ ~30 языков); каждое направление скачивается отдельно."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B: 150 languages, fast. Index 9B: maximum quality, slower. OPUS Big: compact models for separate directions (Russian ↔ European languages, English ↔ ~30 languages); each direction downloads separately."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B: 150 idiomas, rápido. Index 9B: máxima calidad, más lento. OPUS Big: modelos compactos para direcciones independientes (ruso ↔ idiomas europeos, inglés ↔ unos 30 idiomas); cada dirección se descarga por separado."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Index 2B: 150 dil, hızlı. Index 9B: en yüksek kalite, daha yavaş. OPUS Big: ayrı yönler için küçük modeller (Rusça ↔ Avrupa dilleri, İngilizce ↔ yaklaşık 30 dil); her yön ayrı indirilir."
           }
         }
       }
@@ -23361,6 +23164,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paketi içe aktar"
+          }
+        }
+      }
+    },
+    "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat uses VoxNexus for supported pairs. Other pairs use an installed OPUS model or Index 9B. If neither is installed, Kat offers an OPUS download for that direction when available, or Index 9B."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat usa VoxNexus para los pares compatibles. Para los demás usa OPUS o Index 9B si están instalados. Si faltan, ofrece descargar OPUS para esa dirección cuando esté disponible o Index 9B."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat desteklenen dil çiftlerinde VoxNexus kullanır. Diğer çiftlerde yüklü OPUS veya Index 9B kullanılır. İkisi de yüklü değilse Kat varsa o yön için OPUS indirmeyi, yoksa Index 9B indirmeyi önerir."
+          }
+        }
+      }
+    },
+    "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus supports 31 languages, OPUS Tiny supports Russian and English, OPUS Big offers individual directions, and Index 9B supports 149 languages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus admite 31 idiomas, OPUS Tiny admite ruso e inglés, OPUS Big ofrece direcciones individuales e Index 9B admite 149 idiomas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus 31 dili, OPUS Tiny Rusça ve İngilizceyi, OPUS Big belirli çeviri yönlerini ve Index 9B 149 dili destekler."
+          }
+        }
+      }
+    },
+    "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index 9B supports 149 languages. OPUS Big offers separate downloads by direction."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index 9B admite 149 idiomas. OPUS Big permite descargar cada dirección por separado."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index 9B 149 dili destekler. OPUS Big için her çeviri yönünü ayrı indirebilirsiniz."
           }
         }
       }

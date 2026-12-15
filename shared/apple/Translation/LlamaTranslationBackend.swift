@@ -34,7 +34,7 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
     private var flag: TranslationFlag?
     func load(modelURL: URL) async throws { try await load(modelURL: modelURL, model: .index9B) }
     func load(modelURL: URL, model: TranslationModel) async throws {
-        guard model == .index9B || model == .index2B else { throw PipelineError.modelLoad }
+        guard model == .index9B else { throw PipelineError.modelLoad }
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async {
             if let old = self.context { ot_mt_free(old); self.context = nil }
             self.model = model
