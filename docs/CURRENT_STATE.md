@@ -4,7 +4,7 @@
 
 **16 December 2026.** [Android 0.5.0 (24)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
 
-App Store 1.4.0 candidates were built and signed locally for iOS and iPadOS (83) and macOS (89). No upload was made for these builds. Earlier release entries follow.
+App Store 1.4.0 candidates were built and signed locally for iOS and iPadOS (84) and macOS (90). No upload was made for these builds. Earlier release entries follow.
 
 **Kat 1.3.1 for Apple, December 14, 2026.** Submitted iOS and iPadOS (82) and Mac App Store (86) for review. Auto prioritizes VoxNexus on less powerful devices. Separate OPUS downloads cover Finnish with English and Russian. Upgrade removes Index 2B. Mac shortcuts use the target language from the main window. [Checks and limits](publication/apple-1.3.1-2026-12-14.md).
 
