@@ -1,24 +1,22 @@
-# Android: architecture and porting history of Kat translator
+# Android 0.5.0 (24) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
-**23 October: Android work is deferred.** [Current differences and resume checklist](DEFERRED_PARITY.md).
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
-**Android recognition routing (21 October):** Auto uses GigaAM v3 for Russian, Parakeet v2 for English and Whisper large-v3-turbo Q8 for other supported languages. Preparation, live phrases, file import and full-record verification share this selection; missing weights require a download rather than switching to Parakeet v3 or Android system ASR. Explicit manual selections remain consistent across these paths. The Pixel uses Auto recognition and the existing Index 2B translation selection. [Validation](asr-routing-2026-10-21.md).
+[Install](INSTALL.md) · [Build](../../apps/android/README.md) · [Device checks](DEFERRED_PARITY.md)
 
-Voice preparation loads the selected recognizer before enabling the microphone. Text/Camera release it safely; Voice return prepares it again. Memory-saving mode prepares ASR and defers MT. System recognition checks its service; Android controls its own model residency. The optional Whisper date/time repair setting defaults off and may add another recognition pass when enabled. See [current validation](../benchmarks/date-setting-capture-2026-10-18/README.md).
+Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. OPUS covers individual directions. Index 9B is an optional download for devices with enough memory.
 
-Android Whisper Q8 now has an optional i8mm CPU path on compatible devices, with the same weights and decoding settings. Native recognition improved by 7–9% on two private Pixel recordings; their transcripts and two short RU/EN controls match the previous runtime exactly. F16 and other model files retain the previous path; missing libraries or CPU support fall back. KleidiAI and Vulkan experiments were not selected. [Comparison, checks and limits](benchmarks/2026-10-17-whisper-i8mm/README.md). Fresh app imports improved from 14.03 to 12.97 s on the 25.18-second recording and from 13.72 to 12.54 s on the 28.86-second recording, with exact before/after transcripts; development 0.4.6 (21) is installed on Pixel.
+Offline is the default. In Auto, voice stays local. Text and selected images can use ChatGPT and fall back to an installed model. With separate permission, Online can share the final microphone transcript. An online image request includes the entire image. Imported recordings and speech output remain local. Switching to Offline preserves consent. You can revoke it separately from signing out.
 
-Android now streams Piper during synthesis, preloads the voice during translation and retains Whisper/Piper models when memory allows. Stop, replay and export use the complete sample sequence. [Installed streaming/cache checks](benchmarks/2026-10-17-streaming-cache/README.md).
+Index 2B has been removed from the Android catalog, setup and runtime. An old selection returns to Auto on upgrade. The app preserves previously downloaded files, so the upgrade does not automatically free their storage.
 
-Optional **Whisper large-v3-turbo Q8** (874 MB) is available in Models. In a fresh app comparison on a 25.18-second recording, recognition took **14.36 s versus 26.03 s for F16**; words, numbers and time match, with quotation marks differing. Q8 was selected for that comparison; the current Pixel uses language-based Auto. F16 remains available manually. This development APK passed 108 unit tests, lint and five device checks; no distribution APK was replaced. [Variant comparison, build scope and quality limits](benchmarks/2026-10-17-whisper-options/README.md).
+[Android 0.5.0 and Apple 1.4.0 candidates](../publication/kat-2026-12-16.md)
 
-Whisper CPU acceleration (17 October): the same large-v3-turbo F16 model recognized a 25.18-second input in **37.67 s instead of 117.41 s** through the real app path, with identical text. Compatible CPUs use FP16/dotprod; old arm64 CPUs retain baseline support. Run `setup-media.sh` again before rebuilding all three libraries. Auto routing is unchanged. [Measurements, fallback, tests and thermal limits](benchmarks/2026-10-17-whisper-latency/README.md). This is installed in the development APK; saved distribution APKs were not replaced.
+## Porting archive · October 2026
 
-Current release: **0.4.6 / code 21**. Compose, text/voice/camera, history and downloads; Index 9B on Vulkan with MTP, Index 2B on Vulkan without MTP, OPUS on CPU with separate directions, GigaAM/Parakeet ASR Auto. The initial translation choice is "Auto", based on the device class and language pair; a saved manual choice is kept. The initial CPU/GPU device check runs before language selection. [Current state](../CURRENT_STATE.md) · [install and build](INSTALL.md) · [actual layout](PLATFORM_LAYOUT.md).
-
-Historical [RU/DE voice acceptance](../benchmarks/voice-auto-devices-2026-10-13/README.md): import and the physical Pixel microphone, GigaAM/Parakeet → Auto OPUS/Index 2B → TTS. The Voice source language is chosen explicitly; ASR Auto selects an engine, it does not detect an unknown spoken language.
+The notes below record early design decisions and sizes. Use the release instructions above for current requirements.
 
 ## Porting history and initial decisions
 
@@ -202,7 +200,7 @@ For each device run, record the device model, API, ABI, page size, RAM/availMem,
 
 Preliminary Pixel acceptance criteria, still to be verified: 100 consecutive short translations without crash/ANR/success with truncation; a 20-minute alternating voice scenario without OOM; UI response to Stop ≤250 ms and the native job finishing within 2 s for a short test. For usability, measure warm TTFT and total time: target p95 ≤10 s to the first token and ≤30 s to translate a 20–40-word source. If Index is slower, show the actual result and optimize; do not declare these numbers achieved and do not swap the model. MT quality is assessed against agreed references/numbers/names and a manual bilingual sample, not by a single non-empty answer.
 
-## What is checked now
+## Checks at the time of the port
 
 `scripts/validation/android_readiness.py` and `test_android_readiness.py` were added; they use only the Python standard library.
 

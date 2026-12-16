@@ -2,6 +2,10 @@
 
 **English** | [Русский](OPEN_QUESTIONS.ru.md)
 
+**16 December 2026** · [Android 0.5.0 and Apple 1.4.0 candidates](kat-2026-12-16.md)
+
+Android is distributed from GitHub. Apple 1.4.0 exports are available locally for review. Upload and App Store submission remain pending. The dated items below describe earlier releases.
+
 **App Review resubmission (19 October):** iOS **1.0 (55)** and macOS **1.0 (76)** are both **Waiting for Review**, confirmed in their submission pages. Checked iOS Device Preview/localizations and available Mac screenshot previews; sent the owner’s saved iOS clarification about Live Activity unchanged. Manual release remains selected. Apple’s decision and TestFlight acceptance remain pending. [Verification and submission](store-resubmission-2026-10-19.md).
 
 **Earlier metadata update (19 October, before resubmission):** Mac was withdrawn from review; iOS **1.0 (55)** and Mac **1.0 (76)** are selected and both show Prepare for Submission. Corrected Mac copy and all four localized subtitles, saved the Live Activity clarification in iOS reviewer notes, uploaded four Turkish Mac screenshots and disabled Apple Vision Pro availability. Saved fields/builds/settings were verified; neither version was resubmitted. TestFlight acceptance and the iPad review question remain open. [Changes and verification](store-metadata-update-2026-10-19.md).

@@ -2,11 +2,14 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md) · 16 December 2026
+- [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
 - [Index conditional quality, 7 December](benchmarks/index-quality-integration-2026-12-07/README.md) — source integration and backend validation.
 
 - [Apple 1.1.0 local release preparation](publication/2026-10-22/README.md) — copy, gallery, artifacts and remaining gates.
 
-- [Deferred Android parity](android/DEFERRED_PARITY.md) — source checkpoint and resume criteria.
+- [Android 0.5.0 device checks](android/DEFERRED_PARITY.md)
 
 Living documentation exists in two languages: `NAME.md` is English and is the default, `NAME.ru.md` is Russian. Both versions state the same facts and are updated together ([rule](GIT_WORKFLOW.md#documentation-languages)). Dated reports, benchmarks and research notes are evidence of a specific run; they stay in their original language and are not the current specification.
 

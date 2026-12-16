@@ -16,7 +16,7 @@ Kat translator uses on-device AI models to translate speech, typed text and text
 - Categorized Apple settings with models, voices and Quick setup; package downloads with pause, resume and scoped Cancel all.
 - Russian, English, Spanish and Turkish interface languages.
 
-Speech, text, photos and translations are processed on your device and are not sent to the developer. Internet access is needed to download models and voices; download servers receive technical connection data. History is stored locally and can be disabled or cleared.
+Offline is the default. In Auto, voice stays local. Text and selected images can use ChatGPT and fall back to an installed model. With separate permission, Online can share the final microphone transcript. An online image request includes the entire image. Imported recordings and speech output remain local. Switching to Offline preserves consent. You can revoke it separately from signing out.
 
 Recognition, translation, speech output and camera support depend on the language, selected model and device. Models may require several gigabytes of storage. Translations can contain errors, including numbers, names and times. Check important information against the original.
 
@@ -24,7 +24,7 @@ Recognition, translation, speech output and camera support depend on the languag
 
 Current releases, platform differences and verification limits: [CURRENT_STATE](docs/CURRENT_STATE.md). This product description is not a claim of complete feature or language parity across platforms.
 
-This document is included in the Xcode navigator under **Kat translator — Project Info**. The App Store Connect record exists for iOS and macOS; localized store copy lives in `docs/publication/2026-10-22/`. iOS 1.0.1 was reported released; 1.1.0 is being prepared locally, without a new upload. See CURRENT_STATE for release evidence.
+[Android 0.5.0 and Apple 1.4.0 candidates](docs/publication/kat-2026-12-16.md) · [iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk)
 
 - Display name: `Kat translator` (same in RU and EN).
 - iOS project/scheme: `OfflineTranslator`; macOS: `KatTranslatorMac`; Android: Gradle `app`/`inference`.

@@ -2,6 +2,10 @@
 
 **English** | [Русский](README.ru.md)
 
+[Android 0.5.0 and Apple 1.4.0 candidates](../publication/kat-2026-12-16.md)
+
+The Mac App Store package is a local export. Use the [Mac App Store listing](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) for the published app.
+
 **Mac package format (25 October):** direct builds now produce only a DMG and SHA-256 checksum file; ZIP packages are no longer generated. Four existing ZIPs were removed; their DMGs are retained and verified. Keep up to three latest releases per line; direct-download packages currently remain modern 68/69 and compatible macOS 15–26 builds 61/69. Mac App Store archives: 77/78/79; iOS: 73/74/75. Older binaries were removed; build logs were retained separately. The Mac App Store package and review are unchanged. ZIP mentions below describe historical checks.
 
 **24–25 October:** iOS **1.1.0 (74)** uploaded, processed and submitted; App Store Connect confirms **Waiting for Review**. EN/RU/ES/TR descriptions, promotional text, release notes and seven iPhone screenshots per locale are synchronized; existing keywords, titles and subtitles retained. Mac **1.1.0 (79)** processed, selected and submitted on **25 October at 00:23 Europe/Moscow**; App Store Connect confirms **Waiting for Review**. Four localized descriptions, prepared AI keywords, promotional text and 12 screenshots are retained. Manual release remains selected. Compatible **0.7.0 (69), macOS 15–26** DMG/ZIP built and audited; not installed or tested on macOS 15. Additional history-content comparison was explicitly waived, not passed. [Report](../publication/apple-store-submission-2026-10-24.md).

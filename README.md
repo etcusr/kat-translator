@@ -2,6 +2,10 @@
 
 **English** | [Русский](README.ru.md)
 
+**Android 0.5.0 (24)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. OPUS covers individual directions. Index 9B is an optional download for devices with enough memory.
+
 Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac and ARM64 Android**. Download the models and voices you need before a trip. Offline translation works without an account.
 
 **Kat 1.3.1 on iPhone, iPad and Mac.** On less powerful devices, Auto prioritizes VoxNexus for 31 languages. Choose it on any device to skip the initial Index download. For Finnish, four separate [OPUS](https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1) packages cover both directions with English and Russian. This update removes Index 2B and its downloaded files. Ukrainian is no longer selectable. Existing translation history is preserved.
@@ -10,11 +14,11 @@ Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac 
 
 On iPhone and iPad, Online respects your choice of speech recognizer. Select Whisper to keep using it when you switch translation modes. With automatic recognition, Online prefers TinyASR for supported fixed languages. Voice translation on Mac stays local.
 
-[App Store](https://apps.apple.com/app/kat-translator/id6822496243) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
+[iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.
 
-Auto tries ChatGPT first for text and images and can fall back to an installed model. On iPhone and iPad, Online mode can also send the final speech transcript with separate permission. On Mac, voice translation stays on the device in all modes.
+Auto tries ChatGPT first for text and images and can fall back to an installed model. On iPhone, iPad and Android, Online mode can also send the final speech transcript with separate permission. On Mac, voice translation stays on the device in all modes.
 
 **Privacy.** Kat starts in Offline mode. For online translation, OpenAI receives your language choices and either text or the entire selected image, including screenshots. Recordings, audio files, speech playback and history stay on the device. Revoke consent in Translation and ChatGPT settings. [Privacy policy](https://etcusr.github.io/kat-translator/privacy/#en). Check important details against the original.
 
@@ -54,16 +58,16 @@ The experimental Apple phrase-preview path uses speech pauses, timestamped sente
 | Stage | iPhone | Mac, modern release | Android |
 |---|---|---|---|
 | Index-Translate 9B | llama.cpp / Metal, Q4_K_M, MTP2 | MLX 4bit + MTP2 | llama.cpp / Vulkan, Q4_K_M, MTP; Mali-G715 profile |
-| Index-Translate 2B | — | — | llama.cpp / Vulkan, Q4_K_M, no MTP |
+| VoxNexus MT 0.6B | Q4_0 | Q4_0 | Q4_0 in APK |
 | OPUS Big, EN↔RU/BE (+ UK on Android) | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker; scalar RU↔EN beam3, other scalar/ready beam5 | CTranslate2 CPU INT8 |
 | OPUS directions from the catalog | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 |
-| Auto ASR | Whisper Q8 / Metal; Meta for additional languages | Whisper F16 / Metal; Meta for additional languages | RU → GigaAM v3; EN → Parakeet TDT v2; other supported languages → Whisper Q8 |
+| Auto ASR | Whisper Q8 / Metal; Meta for additional languages | Whisper F16 / Metal; Meta for additional languages | Device and language routing with TinyASR, Whisper Q8, GigaAM or Parakeet |
 | OCR | Apple Vision + local OCR routing | Apple Vision + local OCR routing | bundled ML Kit for supported scripts; PP-OCR for Russian |
 | Initial MT selection | Auto | Auto | Auto |
 
 On iOS, initial language setup recommends Whisper large-v3-turbo Q8 (874.2 MB) for Whisper-supported languages. Existing installations download this new asset once; old F16 files, other models, settings and history are retained. With technical information enabled, Voice exposes **Open audio file** for diagnostic recognition/translation using the existing automatic-speech switch. The native Whisper runtime uses Metal without Core ML.
 
-On powerful devices Auto prefers Index 9B. With manual VoxNexus or Auto on less powerful devices, Kat looks for an installed OPUS package for the requested direction or Index 9B for pairs outside VoxNexus. If neither is installed, Kat offers an available package for that pair or Index 9B. The user starts the download. Index 9B supports 149 languages and needs substantial memory. A saved 2B selection switches to Auto on upgrade.
+**Apple.** On powerful devices Auto prefers Index 9B. With manual VoxNexus or Auto on less powerful devices, Kat looks for an installed OPUS package for the requested direction or Index 9B for pairs outside VoxNexus. If neither is installed, Kat offers an available package for that pair or Index 9B. The user starts the download. Index 9B supports 149 languages and needs substantial memory. A saved 2B selection switches to Auto on upgrade.
 
 Mac `macos15-26` is a separate retained release with Index MLX+MTP2 and the earlier CPU OPUS implementation. It has not received GPU OPUS, Index 2B, the new directions, Auto translation or later interface changes from the modern release. [Versions, operating systems and verification limits](docs/CURRENT_STATE.md).
 

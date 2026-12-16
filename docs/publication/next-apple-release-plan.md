@@ -2,6 +2,10 @@
 
 **English** | [Русский](next-apple-release-plan.ru.md)
 
+**16 December 2026** · [Android 0.5.0 and Apple 1.4.0 candidates](kat-2026-12-16.md)
+
+Android is distributed from GitHub. Apple 1.4.0 exports are available locally for review. Upload and App Store submission remain pending. The dated items below describe earlier releases.
+
 **Resubmission, 25 October at 04:52 MSK:** iOS **1.2.0 (75)** is **Waiting for Review** again, now with Duo screenshots: 7 each in EN/ES/TR and 10 in RU, including three unfolded views. All 31 files processed; existing iPhone/iPad assets and metadata are retained. Release remains manual. macOS was not changed. [Report](ios-duo-store-2026-10-25.md).
 
 **App Review, 25 October at 04:31 MSK:** iOS **1.2.0 (75)** is submitted and **Waiting for Review**. The version contains 28 iPad screenshots and release notes in EN/RU/ES/TR; existing iPhone assets and metadata are retained. Manual release remains selected. macOS was not changed. [Submission record](ios-1.2.0-review-2026-10-25.md).

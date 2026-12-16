@@ -2,6 +2,8 @@
 
 [English](LICENSING.md) | **Русский**
 
+**Android 0.5.0 · Powered by VoxNexus.** Подписанный APK содержит веса VoxNexus MT и четыре сопроводительных файла. В «Настройки → О приложении → Условия использования модели» доступны LICENSE, NOTICE, GEMMA_TERMS и RUNTIME_LICENSE. В репозитории исходного кода веса отсутствуют.
+
 **Финские пакеты OPUS для Apple.** Модели Helsinki-NLP доступны по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). В [OPUS](https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1) приведены исходные модели, авторы, сведения о конвертации в CTranslate2 INT8 и контрольные суммы. Каждое направление для пар русский ↔ финский и английский ↔ финский загружается отдельно.
 
 Исходный код Kat опубликован на GitHub под **GNU GPL version 3 or later — `GPL-3.0-or-later`**. Полный неизменённый текст GPL v3 — [LICENSE](../LICENSE). Предыдущие коммиты и датированные отчёты могут содержать историческое описание закрытого режима; настоящее решение относится к текущему выпуску исходников.

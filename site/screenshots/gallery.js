@@ -2,6 +2,7 @@
 
 const labels = {
   en: {
+    settings: 'Settings', androidNote: 'Android 0.5.0 in the Android emulator. The example uses offline translation with VoxNexus.',
     inner: 'Inner display',
     skip: 'Skip to screenshots', language: 'Language', back: 'Back to Kat', privacy: 'Privacy',
     title: 'Inside Kat', preview: 'Preview', device: 'Device',
@@ -11,6 +12,7 @@ const labels = {
     note: 'Captured in the iOS simulator and the Mac app. The examples use prepared text. The ChatGPT screen shows the app before sign-in.'
   },
   ru: {
+    settings: 'Настройки', androidNote: 'Android 0.5.0 в эмуляторе Android. В примере текст переведён локально с помощью VoxNexus.',
     inner: 'Внутренний экран',
     skip: 'К снимкам экрана', language: 'Язык', back: 'Назад к Kat', privacy: 'Конфиденциальность',
     title: 'Внутри Kat', preview: 'Предварительный показ', device: 'Устройство',
@@ -20,6 +22,7 @@ const labels = {
     note: 'Снимки сделаны в симуляторе iOS и в приложении на Mac. Тексты для примеров подготовлены заранее. На экране ChatGPT показан шаг до входа в аккаунт.'
   },
   es: {
+    settings: 'Ajustes', androidNote: 'Android 0.5.0 en el emulador de Android. El ejemplo muestra una traducción sin conexión con VoxNexus.',
     inner: 'Pantalla interior',
     skip: 'Ir a las capturas', language: 'Idioma', back: 'Volver a Kat', privacy: 'Privacidad',
     title: 'Dentro de Kat', preview: 'Vista previa', device: 'Dispositivo',
@@ -29,6 +32,7 @@ const labels = {
     note: 'Capturas del simulador de iOS y de la app para Mac. Los ejemplos usan textos preparados. La pantalla de ChatGPT muestra la app antes de iniciar sesión.'
   },
   tr: {
+    settings: 'Ayarlar', androidNote: 'Android emülatöründe Android 0.5.0. Örnek metin VoxNexus ile çevrimdışı çevrildi.',
     inner: 'İç ekran',
     skip: 'Ekran görüntülerine geç', language: 'Dil', back: 'Kat’a dön', privacy: 'Gizlilik',
     title: 'Kat’a yakından bakın', preview: 'Ön izleme', device: 'Cihaz',
@@ -39,6 +43,7 @@ const labels = {
   }
 };
 const devices = {
+  android: [1080, 2400],
   iphone: [1206, 2622], 'iphone-duo': [1398, 2034], ipad: [2064, 2752], mac: [2880, 1800]
 };
 const language = document.querySelector('#language');
@@ -56,8 +61,11 @@ const template = document.querySelector('#shot');
 
 function render() {
   const lang = language.value;
-  const copy = labels[lang];
-  const screenNames = device === 'mac'
+  const copy = { ...labels[lang] };
+  const version = device === 'android' ? '0.5.0' : '1.3.1';
+  document.querySelector('#version').textContent = version;
+  if (device === 'android') copy.note = copy.androidNote;
+  const screenNames = device === 'android' ? ['voice', 'text', 'settings', 'models'] : device === 'mac'
     ? ['text', 'voice', 'online', 'models', 'languages']
     : ['voice', 'text', 'online', 'setup', 'languages'];
   if (device === 'iphone-duo') screenNames.push('unfolded-voice', 'unfolded-text', 'unfolded-online');
@@ -67,7 +75,7 @@ function render() {
   const deviceName = buttons.find(button => button.dataset.platform === device).textContent;
 
   document.documentElement.lang = lang;
-  document.title = copy.title + ' · ' + deviceName + ' · Kat translator 1.3.1';
+  document.title = copy.title + ' · ' + deviceName + ' · Kat translator ' + version;
   document.querySelectorAll('[data-label]').forEach(node => { node.textContent = copy[node.dataset.label]; });
   document.querySelectorAll('[data-home]').forEach(link => { link.href = '../?language=' + lang; });
   document.querySelector('[data-label="privacy"]').href = '../privacy/#' + (lang === 'ru' ? 'ru' : 'en');
@@ -81,7 +89,7 @@ function render() {
     const [width, height] = unfolded ? [2853, 2007] : devices[device];
     const caption = unfolded ? copy[name.replace('unfolded-', '')] + ' · ' + copy.inner : copy[name];
     figure.classList.toggle('unfolded', unfolded);
-    const url = `../assets/screenshots/1.3.1/${device}/${lang}/0${index + 1}-${name}.png`;
+    const url = `../assets/screenshots/${version}/${device}/${lang}/0${index + 1}-${name}.png`;
     const img = figure.querySelector('img');
     figure.id = name;
     figure.querySelector('a').href = url;
