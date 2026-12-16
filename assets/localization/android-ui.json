@@ -1093,5 +1093,10 @@
     "en": "Process while recording",
     "es": "Procesar durante la grabación",
     "tr": "Kayıt sırasında işle"
+  },
+  "Сверьте с оригиналом сумму, валюту, вес или время.": {
+    "en": "Check the amount, currency, weight or time against the original.",
+    "es": "Comprueba el importe, la moneda, el peso o la hora en el original.",
+    "tr": "Tutarı, para birimini, ağırlığı veya saati aslıyla karşılaştırın."
   }
 }

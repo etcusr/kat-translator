@@ -2,7 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-[Download 0.5.0 (24) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+[Download 0.5.1 (25) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+
+For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](../../docs/benchmarks/android-vox-after-2026-12-16/README.md).
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 

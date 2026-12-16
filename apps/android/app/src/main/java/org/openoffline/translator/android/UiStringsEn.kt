@@ -836,6 +836,7 @@ internal object UiStringsEn {
         "Сбросить горячие клавиши" to "Reset keyboard shortcuts",
         "Сведения об источниках и условиях моделей доступны в разделах моделей и голосов." to "Model sources and terms are available in the model and voice sections.",
         "Свернуть" to "Collapse",
+        "Сверьте с оригиналом сумму, валюту, вес или время." to "Check the amount, currency, weight or time against the original.",
         "Сделайте или выберите снимок для отправки в ChatGPT." to "Take or select a picture to send to ChatGPT.",
         "Сейчас выполняется другая операция. Дождитесь её завершения и повторите." to "Another operation is in progress. Wait for it to finish and try again.",
         "Сейчас: " to "Current: ",
@@ -931,9 +932,9 @@ internal object UiStringsEn {
         "Текст содержит недопустимый нулевой символ. Удалите его и повторите перевод." to "The text contains an invalid null character. Remove it and try translating again.",
         "Текстовая история" to "Text history",
         "Телефон не успевает обработать запись. Попробуйте снова." to "The phone could not process the recording in time. Try again.",
-        "Тихо" to "Quiet",
     )
     private fun part9() = mapOf(
+        "Тихо" to "Quiet",
         "Тишина до остановки записи в секундах" to "Silence timeout in seconds",
         "Только Index 9B, с русского на английский. Подбирает общие термины для частей текста и изображения. Добавляет ожидание перед переводом и может ошибаться. Применяется к следующему переводу." to "Index 9B, Russian to English only. Chooses shared terms for text and image sections. Adds a delay before translation and may make mistakes. Applies to the next translation.",
         "Только Index 9B. Первые части могут появляться раньше, но контекст между ними может теряться, а полный перевод — занимать больше времени. Применяется к следующему переводу." to "Index 9B only. Initial chunks may appear sooner, but context between them may be lost and the full translation may take longer. Applies to the next translation.",
@@ -1033,9 +1034,9 @@ internal object UiStringsEn {
         "Языки перевода в приложении: %@" to "Translation languages in the app: %@",
         "вручную" to "manual",
         "всего: " to "total: ",
-        "камере" to "camera",
     )
     private fun part10() = mapOf(
+        "камере" to "camera",
         "микрофону" to "microphone",
         "мин" to "min",
         "моделей: " to "models: ",

@@ -268,7 +268,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         inputs[mode]=value;translatedAudio.remove(mode);audioRevision++
         directions.remove(mode);retry=null
     }
-    var output:String get()=outputs[mode].orEmpty(); set(value) { outputs[mode]=value }
+    private val reviewOutput = mutableStateMapOf<String,String>()
+    val checkAmounts get() = output.isNotBlank() && reviewOutput[mode] == output
+    var output:String get()=outputs[mode].orEmpty(); set(value) { outputs[mode]=value;reviewOutput.remove(mode) }
     var source by mutableStateOf(prefs.getString("source","ru")!!)
     private var manualSource=prefs.getString("manualSource","ru")!!
     val cameraSource get()=if(source=="auto")manualSource.takeUnless { it=="auto" || it.isBlank() } ?: "ru" else source
@@ -820,7 +822,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val to=if(forced!=null) dialog?.other(forced) ?: return else target
         val version=planRevision
         retry=null;directions.remove(workspace);detectedSource=null
-        outputs[workspace]="";translatedAudio.remove(workspace);audioRevision++;timings.remove(mode);firstToken=null
+        reviewOutput.remove(workspace);outputs[workspace]="";translatedAudio.remove(workspace);audioRevision++;timings.remove(mode);firstToken=null
         work(text("Подготовка перевода…","Preparing translation…"),workspace) {
             try {
                 val answer=if(workspace=="text")planResult(original,null,from,to,paired) else null
@@ -841,23 +843,33 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val preload=if(speak && retain)preloadVoice(language) else null
         // Finished sentences are spoken while Index writes the rest (Piper family and Supertonic; OmniVoice
         // and Wayu are too large to run beside Index). Synthesis runs on the voice thread after the preload.
-        val feed=if(speak && preparedTranslation==null && !memorySaving && streamableVoice(language))SentenceFeed() else null
+        val source = resolved ?: from
+        val travel = preparedTranslation == null && VoxTravel.supports(source,language) &&
+            resolveModel(source,language) == "vox"
+        // Keep the transcript and history verbatim. Check the final text before handing it to TTS.
+        val request = if(travel) VoxTravel.prepare(original,source,language,workspace=="voice") else original
+        val feed=if(speak && !travel && preparedTranslation==null && !memorySaving && streamableVoice(language))SentenceFeed() else null
         val streamKey="$workspace:target:streaming"
         val speechJob=feed?.let { sentences -> voiceLoader.submit(java.util.concurrent.Callable { synthesizeAndPlay(sentences.sentences(),language,streamKey,false,startSeconds=2) }) }
         val stream:(String)->Unit={ partial -> feed?.offer(partial);ui { if(!cancelled.get()) { outputs[workspace]=partial;streamingOutput=true } } }
-        val translated=try { TranslationRouting.translate(original,resolved ?: from,language) { preparedTranslation ?: translateParts(original,language,resolved ?: from,stream) } }
+        val raw=try { TranslationRouting.translate(original,source,language) {
+            preparedTranslation ?: translateParts(request,language,source,if(travel) null else stream)
+        } }
             catch(e:Exception) { feed?.abort();if(feed!=null)ui { stopPlayback() };ui { if(streamingOutput)outputs[workspace]="";streamingOutput=false };throw e }
             finally { if(feed==null)preload?.get() }
+        val translated=if(travel) VoxAmounts.restoreDong(request,raw,language) else raw
+        val review=travel && VoxAmounts.mismatch(request,translated)
         if(cancelled.get())feed?.abort() else feed?.finish(translated)
         checkCancelled()
         ui { if(!cancelled.get()) {
+            if(review) reviewOutput[workspace]=translated else reviewOutput.remove(workspace)
             inputs[workspace]=original;outputs[workspace]=translated;status=text("Готово","Done")
             rememberDirection(workspace,resolved ?: from,language)
         } }
         // Commit the completed translation before optional speech, as on iOS.
         val historyId=archive(original,translated,resolved ?: from,language,workspace,null)
         var speech:SpeechAudio?=null
-        if(speak) {
+        if(speak && !review) {
             val finalKey="$workspace:target:${translated.hashCode()}"
             try {
                 speech=if(speechJob!=null) {
@@ -1619,11 +1631,21 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val destination=pair?.from(detected)?.second ?: language
             val original=blocks.joinToString("\n") { it.text }
             ui { ocrBlocks=blocks;inputs["camera"]=original }
-            val translated=answer?.translations ?: blocks.map { checkCancelled();translateParts(it.text,destination,detected) }
+            val travel=answer==null && VoxTravel.supports(detected,destination) && resolveModel(detected,destination)=="vox"
+            var review=false
+            val translated=answer?.translations ?: blocks.map {
+                checkCancelled()
+                val request=if(travel) VoxTravel.prepare(it.text,detected,destination,false) else it.text
+                val raw=translateParts(request,destination,detected)
+                if(!travel) raw else VoxAmounts.restoreDong(request,raw,destination).also { result ->
+                    if(VoxAmounts.mismatch(request,result)) review=true
+                }
+            }
             checkCancelled()
             val result=translated.joinToString("\n")
             ui { if(!cancelled.get()) {
                 rememberDirection("camera",detected,destination)
+                if(review) reviewOutput["camera"]=result else reviewOutput.remove("camera")
                 translatedBlocks=translated;outputs["camera"]=result
                 if(answer!=null)cameraNotice="ChatGPT"
             } }

@@ -2,7 +2,9 @@
 
 [English](INSTALL.md) | **Русский**
 
-[Скачать Kat 0.5.0 (24)](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0)
+[Скачать Kat 0.5.1 (25)](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.1/kat-translator-0.5.1-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1)
+
+В офлайн-переводе с VoxNexus для русского и вьетнамского Kat уточняет формулировки вопросов после распознавания речи и приводит к единой записи время, вес и суммы. При расхождении в числах или валюте Kat предлагает сверить результат с оригиналом и пропускает автоматическую озвучку. Перевод можно прослушать вручную. Дополнительная загрузка не требуется. [Русский ↔ вьетнамский на Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.ru.md).
 
 Нужны Android 12 или новее и 64-разрядный процессор ARM. Размер APK около 548 МБ. Для загружаемых языков и голосов понадобится дополнительное место.
 
@@ -18,4 +20,4 @@
 
 SHA-256
 
-`f42b3c6497d13bf3bbe72eb6bd7ad1160e1a6e2569e93412ee15dc7e92625c0d`
+`6409eb8a6428fb4d2733d6ecfc5313fe048306a8587535f22efcd959d38c7956`

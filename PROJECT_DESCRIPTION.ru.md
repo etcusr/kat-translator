@@ -24,7 +24,7 @@ Kat translator использует локальные ИИ-модели и пе
 
 Текущие выпуски, различия платформ и границы проверок: [CURRENT_STATE](docs/CURRENT_STATE.ru.md). Это описание продукта не утверждает полного совпадения функций и языков на всех платформах.
 
-[Android 0.5.0 и кандидаты Apple 1.4.0](docs/publication/kat-2026-12-16.ru.md) · [iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk)
+[Android 0.5.1 и результаты проверки](docs/benchmarks/android-vox-after-2026-12-16/README.ru.md) · [Android 0.5.0 и кандидаты Apple 1.4.0](docs/publication/kat-2026-12-16.ru.md) · [iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk)
 
 - Отображаемое имя: `Kat translator` (одинаково в RU и EN).
 - Проект/схема iOS: `OfflineTranslator`; macOS: `KatTranslatorMac`; Android: Gradle `app`/`inference`.

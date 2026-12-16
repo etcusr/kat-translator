@@ -836,6 +836,7 @@ internal object UiStringsEs {
         "Сбросить горячие клавиши" to "Restablecer atajos de teclado",
         "Сведения об источниках и условиях моделей доступны в разделах моделей и голосов." to "Las fuentes y condiciones de los modelos están disponibles en las secciones de modelos y voces.",
         "Свернуть" to "Contraer",
+        "Сверьте с оригиналом сумму, валюту, вес или время." to "Comprueba el importe, la moneda, el peso o la hora en el original.",
         "Сделайте или выберите снимок для отправки в ChatGPT." to "Haz una foto o elige una imagen para enviarla a ChatGPT.",
         "Сейчас выполняется другая операция. Дождитесь её завершения и повторите." to "Hay otra operación en curso. Espere a que termine e inténtelo de nuevo.",
         "Сейчас: " to "Actual: ",
@@ -931,9 +932,9 @@ internal object UiStringsEs {
         "Текст содержит недопустимый нулевой символ. Удалите его и повторите перевод." to "El texto contiene un carácter nulo no válido. Elimínelo e intente traducir de nuevo.",
         "Текстовая история" to "Historial de texto",
         "Телефон не успевает обработать запись. Попробуйте снова." to "El teléfono no ha podido procesar la grabación a tiempo. Inténtelo de nuevo.",
-        "Тихо" to "Silencio",
     )
     private fun part9() = mapOf(
+        "Тихо" to "Silencio",
         "Тишина до остановки записи в секундах" to "Tiempo de silencio en segundos",
         "Только Index 9B, с русского на английский. Подбирает общие термины для частей текста и изображения. Добавляет ожидание перед переводом и может ошибаться. Применяется к следующему переводу." to "Solo Index 9B, de ruso a inglés. Elige términos comunes para las partes del texto y de las imágenes. Añade una espera antes de traducir y puede cometer errores. Se aplica a la próxima traducción.",
         "Только Index 9B. Первые части могут появляться раньше, но контекст между ними может теряться, а полный перевод — занимать больше времени. Применяется к следующему переводу." to "Solo Index 9B. Las primeras partes pueden aparecer antes, pero puede perderse el contexto entre ellas y la traducción completa puede tardar más. Se aplica a la siguiente traducción.",
@@ -1033,9 +1034,9 @@ internal object UiStringsEs {
         "Языки перевода в приложении: %@" to "Idiomas de traducción en la app: %@",
         "вручную" to "manual",
         "всего: " to "total: ",
-        "камере" to "cámara",
     )
     private fun part10() = mapOf(
+        "камере" to "cámara",
         "микрофону" to "micrófono",
         "мин" to "min",
         "моделей: " to "modelos: ",

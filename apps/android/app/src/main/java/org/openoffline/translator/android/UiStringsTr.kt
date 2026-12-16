@@ -836,6 +836,7 @@ internal object UiStringsTr {
         "Сбросить горячие клавиши" to "Klavye kısayollarını sıfırla",
         "Сведения об источниках и условиях моделей доступны в разделах моделей и голосов." to "Modellerin kaynakları ve koşulları, model ve ses bölümlerinde bulunur.",
         "Свернуть" to "Daralt",
+        "Сверьте с оригиналом сумму, валюту, вес или время." to "Tutarı, para birimini, ağırlığı veya saati aslıyla karşılaştırın.",
         "Сделайте или выберите снимок для отправки в ChatGPT." to "ChatGPT’ye göndermek için fotoğraf çekin veya seçin.",
         "Сейчас выполняется другая операция. Дождитесь её завершения и повторите." to "Başka bir işlem devam ediyor. Bitmesini bekleyip yeniden deneyin.",
         "Сейчас: " to "Şu an: ",
@@ -931,9 +932,9 @@ internal object UiStringsTr {
         "Текст содержит недопустимый нулевой символ. Удалите его и повторите перевод." to "Metin geçersiz bir boş (null) karakter içeriyor. Karakteri silip çeviriyi yeniden deneyin.",
         "Текстовая история" to "Metin geçmişi",
         "Телефон не успевает обработать запись. Попробуйте снова." to "Telefon kaydı zamanında işleyemedi. Yeniden deneyin.",
-        "Тихо" to "Sessiz",
     )
     private fun part9() = mapOf(
+        "Тихо" to "Sessiz",
         "Тишина до остановки записи в секундах" to "Sessizlik süresi (saniye)",
         "Только Index 9B, с русского на английский. Подбирает общие термины для частей текста и изображения. Добавляет ожидание перед переводом и может ошибаться. Применяется к следующему переводу." to "Yalnızca Index 9B, Rusçadan İngilizceye. Metin ve görsel bölümleri için ortak terimler seçer. Çeviri öncesinde bekleme süresi ekler ve hata yapabilir. Sonraki çeviride uygulanır.",
         "Только Index 9B. Первые части могут появляться раньше, но контекст между ними может теряться, а полный перевод — занимать больше времени. Применяется к следующему переводу." to "Yalnızca Index 9B. İlk parçalar daha erken görünebilir ancak aralarındaki bağlam kaybolabilir ve çevirinin tamamı daha uzun sürebilir. Sonraki çeviriye uygulanır.",
@@ -1033,9 +1034,9 @@ internal object UiStringsTr {
         "Языки перевода в приложении: %@" to "Uygulamadaki çeviri dilleri: %@",
         "вручную" to "elle",
         "всего: " to "toplam: ",
-        "камере" to "kamera",
     )
     private fun part10() = mapOf(
+        "камере" to "kamera",
         "микрофону" to "mikrofon",
         "мин" to "dk",
         "моделей: " to "model: ",

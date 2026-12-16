@@ -2,7 +2,9 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**16 December 2026.** [Android 0.5.0 (24)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
+**16 December 2026.** [Android 0.5.1 (25)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
+
+For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md).
 
 App Store 1.4.0 candidates were built and signed locally for iOS and iPadOS (84) and macOS (90). No upload was made for these builds. Earlier release entries follow.
 
@@ -282,7 +284,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.5.0 / code24**, Release | Android 12+, arm64-v8a | [Signed APK](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0), bundled VoxNexus. [Install](android/INSTALL.md). |
+| Android | **0.5.1 / code25**, Release | Android 12+, arm64-v8a | [Signed APK](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1), bundled VoxNexus. [Install](android/INSTALL.md). |
 | iPhone | **1.3.1 / build82** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Submitted for review. Previous version 1.3.0 (80). |
 | Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
 | Mac App Store | **1.3.1 / build86** | macOS 27+, Apple Silicon, sandbox | Submitted for review. Previous version 1.3.0 (83). |

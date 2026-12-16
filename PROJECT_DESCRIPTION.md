@@ -24,7 +24,7 @@ Recognition, translation, speech output and camera support depend on the languag
 
 Current releases, platform differences and verification limits: [CURRENT_STATE](docs/CURRENT_STATE.md). This product description is not a claim of complete feature or language parity across platforms.
 
-[Android 0.5.0 and Apple 1.4.0 candidates](docs/publication/kat-2026-12-16.md) · [iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk)
+[Android 0.5.1 and device tests](docs/benchmarks/android-vox-after-2026-12-16/README.md) · [Android 0.5.0 and Apple 1.4.0 candidates](docs/publication/kat-2026-12-16.md) · [iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.5.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk)
 
 - Display name: `Kat translator` (same in RU and EN).
 - iOS project/scheme: `OfflineTranslator`; macOS: `KatTranslatorMac`; Android: Gradle `app`/`inference`.

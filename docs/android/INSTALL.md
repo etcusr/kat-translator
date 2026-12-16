@@ -2,7 +2,9 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.5.0 (24)](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.0/kat-translator-0.5.0-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0)
+[Download Kat 0.5.1 (25)](https://github.com/etcusr/kat-translator/releases/download/android-v0.5.1/kat-translator-0.5.1-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1)
+
+For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.md).
 
 Requires Android 12 or later and 64-bit ARM. The APK is about 548 MB. Leave extra space for language and voice downloads.
 
@@ -18,4 +20,4 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`f42b3c6497d13bf3bbe72eb6bd7ad1160e1a6e2569e93412ee15dc7e92625c0d`
+`6409eb8a6428fb4d2733d6ecfc5313fe048306a8587535f22efcd959d38c7956`

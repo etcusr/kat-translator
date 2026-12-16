@@ -215,6 +215,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             }
                             "cameraText" -> {
                                 Row { GlyphButton("clear",tr("Очистить перевод снимка"),"camera.clearTranslation") { state.clearCameraText();closeSheet(back=true) };Spacer(Modifier.weight(1f));GlyphButton("copy",tr("Скопировать перевод"),"camera.copyTranslation") { copy(context,state.output) } }
+                                if(state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
                                 SelectionContainer { Text(state.output,fontSize=17.sp,modifier=Modifier.testTag("camera.translationText")) };if(state.showTechnical)state.timing?.let { TimingSummary(it) }
                             }
                             "licenses" -> Group(tr("Определение языка — лицензии")) { Text(tr("Определение языка предоставляется системным TextClassifier Android. Модели и лицензии управляются операционной системой.","Language detection is provided by Android’s system TextClassifier. Its models and licenses are managed by the operating system.")) }
@@ -271,6 +272,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
             }
             GlyphButton("clear",if(original)tr("Очистить оригинал") else tr("Очистить перевод"),"text.clear.$suffix",content.isNotEmpty(),40) { if(original)state.clear() else state.clearOutput() }
         }
+        if(!original && state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
         val inputLabel=tr("Текст оригинала","Original text")
         if(original && state.mode=="text")BasicTextField(value=state.input,onValueChange={state.input=it},textStyle=LabelStyle.copy(color=Color.White),cursorBrush=SolidColor(KatAccent),modifier=Modifier.fillMaxWidth().heightIn(min=88.dp).testTag("text.source.input").semantics { contentDescription=inputLabel })
         else SelectionContainer { Text(if(content.isEmpty()) { if(original)tr("Здесь появится распознанный текст","Recognized text will appear here") else tr("Здесь появится перевод") } else content,color=if(content.isEmpty())Muted else Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag(if(original)"voice.original.text" else "text.translation.text")) }
@@ -1013,6 +1015,7 @@ private const val settingsPrefix = "settings."
         }
     }
     val status:@Composable ()->Unit={
+        if(frozen && state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
         Text(if(state.busy)state.status else if(frozen) { state.cameraNotice ?: if(state.output.isBlank())tr("Текст не найден") else tr("Перевод снимка готов") } else if(state.planEnabled)tr("Сделайте или выберите снимок для отправки в ChatGPT.") else state.liveCameraMessage ?: tr("Наведите камеру на текст"),fontSize=12.sp,maxLines=2,modifier=Modifier.testTag("camera.status"))
         if(state.planEnabled && frozen)state.chatNotice?.let { Note(it) }
         if(cameraStatus.error!=null)Text(tr("Камера недоступна. Повторите попытку или откройте галерею.","Camera unavailable. Try again or open the gallery."),fontSize=12.sp,color=Color(0xFFFFB65C),maxLines=2)

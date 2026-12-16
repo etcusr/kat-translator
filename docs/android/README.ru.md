@@ -1,8 +1,10 @@
-# Android 0.5.0 (24) · ARM64 · Android 12+
+# Android 0.5.1 (25) · ARM64 · Android 12+
 
 [English](README.md) | **Русский**
 
-[Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+[Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+
+В офлайн-переводе с VoxNexus для русского и вьетнамского Kat уточняет формулировки вопросов после распознавания речи и приводит к единой записи время, вес и суммы. При расхождении в числах или валюте Kat предлагает сверить результат с оригиналом и пропускает автоматическую озвучку. Перевод можно прослушать вручную. Дополнительная загрузка не требуется. [Русский ↔ вьетнамский на Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.ru.md).
 
 [Установка](INSTALL.ru.md) · [Сборка](../../apps/android/README.ru.md) · [Проверки на устройствах](DEFERRED_PARITY.ru.md)
 
