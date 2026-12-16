@@ -34,11 +34,6 @@
     "es": "Los autores de los modelos indican los idiomas compatibles. La voz y la cámara tienen límites propios.",
     "tr": "Dil kapsamını model geliştiricileri belirtir. Ses ve kameranın sınırları ayrıdır."
   },
-  "Авто выбирает GigaAM для русского и Parakeet для остальных 24 поддерживаемых языков. Скачайте нужные пакеты один раз; затем распознавание работает без интернета.": {
-    "en": "Auto selects GigaAM for Russian and Parakeet for the other 24 supported languages. Download the required packages once; recognition then works offline.",
-    "es": "Auto elige GigaAM para ruso y Parakeet para los otros 24 idiomas compatibles. Descargue una vez los paquetes necesarios; después el reconocimiento funciona sin conexión.",
-    "tr": "Otomatik, Rusça için GigaAM'i, desteklenen diğer 24 dil için Parakeet'i seçer. Gerekli paketleri bir kez indirin; ardından tanıma çevrimdışı çalışır."
-  },
   "Установлено %@ из %@ направлений. Выберите нужные языки и скачайте их одной кнопкой.": {
     "en": "%@ of %@ directions installed. Choose languages and download them with one button.",
     "es": "Instaladas %@ de %@ direcciones. Elija los idiomas y descárguelos con un botón.",
@@ -98,16 +93,6 @@
     "en": "Powerful device%@: Index 9B translates all languages.",
     "es": "Dispositivo potente%@: Index 9B traduce todos los idiomas.",
     "tr": "Güçlü cihaz%@: Index 9B tüm dilleri çevirir."
-  },
-  "Устройство среднего класса%@: перевод — компактные модели OPUS для каждой пары; для пар без OPUS — Index 2B.": {
-    "en": "Mid-range device%@: compact OPUS models per pair; Index 2B for pairs OPUS does not cover.",
-    "es": "Dispositivo de gama media%@: modelos OPUS compactos para cada par; Index 2B para los pares sin OPUS.",
-    "tr": "Orta sınıf cihaz%@: her dil çifti için küçük OPUS modelleri; OPUS'un kapsamadığı çiftler için Index 2B."
-  },
-  "Index 9B — максимальное качество. Index 2B примерно в 3 раза быстрее. Модель перевода общая для нескольких языков.": {
-    "en": "Index 9B gives maximum quality. Index 2B is about 3× faster. One translation model serves several languages.",
-    "es": "Index 9B ofrece la máxima calidad. Index 2B es unas 3 veces más rápido. Un modelo de traducción sirve para varios idiomas.",
-    "tr": "Index 9B en yüksek kaliteyi sunar. Index 2B yaklaşık 3 kat daha hızlıdır. Tek çeviri modeli birden fazla dile hizmet eder."
   },
   "всего: ": {
     "en": "total: ",
@@ -428,11 +413,6 @@
     "en": "Checking model…",
     "es": "Comprobando modelo…",
     "tr": "Model kontrol ediliyor…"
-  },
-  "Установите Index 2B в разделе «Модели».": {
-    "en": "Install Index 2B in Models.",
-    "es": "Instale Index 2B desde Modelos.",
-    "tr": "Modeller'den Index 2B'yi yükleyin."
   },
   "Загрузка модели…": {
     "en": "Loading model…",
@@ -929,14 +909,189 @@
     "es": "Este paquete Core ML requiere Apple. Use Whisper en Android",
     "tr": "Bu Core ML paketi Apple içindir. Android’de Whisper kullanın"
   },
-  "Авто: русский — GigaAM, английский — Parakeet v2, остальные языки — Whisper Q8. Один и тот же выбор используется при записи, импорте и повторной проверке. Если модель не скачана, приложение предложит её загрузить. Ручной выбор модели действует во всех режимах.": {
-    "en": "Auto: Russian uses GigaAM, English uses Parakeet v2, other languages use Whisper Q8. Recording, import and verification use the same selection. If the model is missing, the app offers a download. A manual model selection applies to every mode.",
-    "es": "Auto: ruso con GigaAM, inglés con Parakeet v2 y los demás idiomas con Whisper Q8. La grabación, la importación y la verificación usan la misma selección. Si falta el modelo, la aplicación ofrece descargarlo. La selección manual se aplica a todos los modos.",
-    "tr": "Otomatik: Rusça için GigaAM, İngilizce için Parakeet v2, diğer diller için Whisper Q8 kullanılır. Kayıt, içe aktarma ve doğrulama aynı seçimi kullanır. Model eksikse uygulama indirmeyi önerir. Elle seçilen model tüm modlarda geçerlidir."
-  },
   "Скачиваю %@ · %@%": {
     "en": "Downloading %@ · %@%",
     "es": "Descargando %@ · %@%",
     "tr": "%@ indiriliyor · %@%"
+  },
+  "На слабых устройствах и с OPUS Tiny режим «Авто» выбирает tinyasr для поддерживаемых языков. Обычный режим использует GigaAM для русского, Parakeet v2 для английского и Whisper для остальных поддерживаемых языков.": {
+    "en": "On less powerful devices and with OPUS Tiny, Auto uses tinyasr for supported languages. Standard uses GigaAM for Russian, Parakeet v2 for English and Whisper for the other supported languages.",
+    "es": "En dispositivos menos potentes y con OPUS Tiny, Automático usa tinyasr para los idiomas compatibles. El modo estándar usa GigaAM para ruso, Parakeet v2 para inglés y Whisper para el resto de los idiomas compatibles.",
+    "tr": "Daha düşük performanslı cihazlarda ve OPUS Tiny ile Otomatik mod, desteklenen dillerde tinyasr kullanır. Standart mod Rusça için GigaAM, İngilizce için Parakeet v2, desteklenen diğer diller için Whisper kullanır."
+  },
+  "Обычное распознавание": {
+    "en": "Standard recognition",
+    "es": "Reconocimiento estándar",
+    "tr": "Standart tanıma"
+  },
+  "Для нескольких языков может хватить одного пакета tinyasr. Для остальных языков мастер добавит другие модели.": {
+    "en": "One tinyasr pack may cover several languages. Setup adds other models for the remaining languages.",
+    "es": "Un paquete de tinyasr puede abarcar varios idiomas. El asistente añade otros modelos para los demás idiomas.",
+    "tr": "Tek bir tinyasr paketi birkaç dili destekleyebilir. Kurulum, diğer diller için ek modeller seçer."
+  },
+  "«Авто» выбирает Whisper на подходящих устройствах и tinyasr для экономии памяти. Ручной выбор действует во всех режимах.": {
+    "en": "Auto selects Whisper on capable devices and tinyasr to save memory. A manual selection applies to all modes.",
+    "es": "Auto elige Whisper en dispositivos compatibles y tinyasr para ahorrar memoria. La selección manual se aplica a todos los modos.",
+    "tr": "Otomatik mod uygun cihazlarda Whisper, bellek tasarrufu için tinyasr seçer. Elle yapılan seçim tüm modlarda geçerlidir."
+  },
+  "VoxNexus встроен в приложение. Проверяйте имена, числа и даты.": {
+    "en": "VoxNexus is built in. Check names, numbers and dates.",
+    "es": "VoxNexus está integrado. Comprueba los nombres, las cifras y las fechas.",
+    "tr": "VoxNexus uygulamaya dahildir. Adları, sayıları ve tarihleri kontrol edin."
+  },
+  "Выберите исходный язык": {
+    "en": "Choose the source language",
+    "es": "Elige el idioma de origen",
+    "tr": "Kaynak dili seçin"
+  },
+  "Автонаправление для речи доступно с Whisper.": {
+    "en": "Automatic speech direction is available with Whisper.",
+    "es": "La detección automática del idioma hablado está disponible con Whisper.",
+    "tr": "Whisper ile konuşma dili otomatik algılanır."
+  },
+  "Язык": {
+    "en": "Language",
+    "es": "Idioma",
+    "tr": "Dil"
+  },
+  "Для поддерживаемых языков доступен встроенный VoxNexus. OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B.": {
+    "en": "VoxNexus is built in for supported languages. Download OPUS by direction or use Index 9B for other pairs.",
+    "es": "VoxNexus viene incluido para los idiomas compatibles. Descarga OPUS por dirección o usa Index 9B para otros pares.",
+    "tr": "Desteklenen dillerde VoxNexus yerleşiktir. OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın."
+  },
+  "Для этой пары доступен компактный пакет OPUS. Если для других направлений потребуется Index 9B, вы увидите размер до скачивания.": {
+    "en": "A compact OPUS package is available for this pair. If another pair needs Index 9B, you can review its size before downloading.",
+    "es": "Este par tiene un paquete OPUS compacto. Si otro par necesita Index 9B, verás su tamaño antes de descargarlo.",
+    "tr": "Bu çift için küçük bir OPUS paketi var. Başka bir çift için Index 9B gerekirse boyutunu indirmeden önce görebilirsiniz."
+  },
+  "Одна модель Index 9B для 150 языков. Для работы требуется больше памяти.": {
+    "en": "One Index 9B model covers 150 languages. It needs more memory.",
+    "es": "Un modelo Index 9B cubre 150 idiomas. Necesita más memoria.",
+    "tr": "Tek bir Index 9B modeli 150 dili destekler. Daha fazla bellek gerektirir."
+  },
+  "OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B.": {
+    "en": "Download OPUS by direction or use Index 9B for other pairs.",
+    "es": "Descarga OPUS por dirección o usa Index 9B para otros pares.",
+    "tr": "OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın."
+  },
+  "В план входит Index 9B. Для работы модели рекомендуется не менее 12 ГБ оперативной памяти.": {
+    "en": "This plan includes Index 9B. At least 12 GB of RAM is recommended.",
+    "es": "Este plan incluye Index 9B. Se recomiendan al menos 12 GB de RAM.",
+    "tr": "Bu plan Index 9B içerir. En az 12 GB RAM önerilir."
+  },
+  "Условия использования модели": {
+    "en": "Model terms of use",
+    "es": "Condiciones de uso del modelo",
+    "tr": "Model kullanım koşulları"
+  },
+  "Скрыть пояснения": {
+    "en": "Hide details",
+    "es": "Ocultar detalles",
+    "tr": "Ayrıntıları gizle"
+  },
+  "Проверяю, с какой скоростью устройство сможет переводить без интернета.": {
+    "en": "Estimating how fast this device can translate offline.",
+    "es": "Estimo a qué velocidad puede traducir este dispositivo sin conexión.",
+    "tr": "Cihazın çevrimdışı çeviri hızı tahmin ediliyor."
+  },
+  "Скорость чтения и объём памяти помогают подобрать размер модели.": {
+    "en": "Memory size and read speed help choose a model that fits.",
+    "es": "La capacidad y la velocidad de lectura de la memoria ayudan a elegir el tamaño del modelo.",
+    "tr": "Bellek kapasitesi ve okuma hızı uygun model boyutunu belirlemeye yardımcı olur."
+  },
+  "По скорости вычислений выбираю переводчик для работы без интернета.": {
+    "en": "Processing speed helps choose a translator for offline use.",
+    "es": "La velocidad de cálculo ayuda a elegir un traductor sin conexión.",
+    "tr": "İşlem hızı çevrimdışı çevirmenin seçiminde kullanılır."
+  },
+  "Подробнее": {
+    "en": "Learn more",
+    "es": "Más información",
+    "tr": "Ayrıntılar"
+  },
+  "Без скачивания моделей и записи звука": {
+    "en": "No model downloads or audio recording",
+    "es": "Sin descargar modelos ni grabar audio",
+    "tr": "Model indirilmez ve ses kaydedilmez"
+  },
+  "Сравниваю нагрузку при распознавании речи. Микрофон не используется.": {
+    "en": "Testing speech processing speed without using the microphone.",
+    "es": "Mido la velocidad del procesamiento del habla sin usar el micrófono.",
+    "tr": "Mikrofon kullanılmadan konuşma işleme hızı ölçülüyor."
+  },
+  "Подбираю модели": {
+    "en": "Choosing models",
+    "es": "Eligiendo modelos",
+    "tr": "Modeller seçiliyor"
+  },
+  "Не все проверки завершились. Можно повторить их позже.": {
+    "en": "Some checks could not finish. You can try again later.",
+    "es": "No se completaron todas las pruebas. Puedes repetirlas más tarde.",
+    "tr": "Bazı testler tamamlanamadı. Daha sonra tekrar deneyebilirsiniz."
+  },
+  "Проверяю, сколько памяти доступно и как быстро устройство читает данные.": {
+    "en": "Checking available memory and how fast this device reads data.",
+    "es": "Compruebo la memoria disponible y la velocidad de lectura.",
+    "tr": "Kullanılabilir bellek ve veri okuma hızı ölçülüyor."
+  },
+  "Выберите язык": {
+    "en": "Choose a language",
+    "es": "Elige un idioma",
+    "tr": "Bir dil seçin"
+  },
+  "Для каждого языка": {
+    "en": "By language",
+    "es": "Por idioma",
+    "tr": "Dile göre"
+  },
+  "Удержание": {
+    "en": "Hold",
+    "es": "Mantener",
+    "tr": "Basılı tut"
+  },
+  "Режим «Для каждого языка» выбирает GigaAM для русского, Parakeet для английского и Whisper для остальных языков.": {
+    "en": "By language uses GigaAM for Russian, Parakeet for English and Whisper for other languages.",
+    "es": "Por idioma usa GigaAM para ruso, Parakeet para inglés y Whisper para los demás idiomas.",
+    "tr": "Dile göre modunda Rusça için GigaAM, İngilizce için Parakeet ve diğer diller için Whisper kullanılır."
+  },
+  "Память и диагностика": {
+    "en": "Memory and diagnostics",
+    "es": "Memoria y diagnóstico",
+    "tr": "Bellek ve tanılama"
+  },
+  "По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется.": {
+    "en": "Speech processing speed helps choose Whisper or TinyASR. Your manual choice is preserved.",
+    "es": "La velocidad de procesamiento de voz ayuda a elegir entre Whisper y TinyASR. Se conserva tu elección manual.",
+    "tr": "Konuşma işleme hızı Whisper veya TinyASR seçiminde kullanılır. Elle yaptığınız seçim korunur."
+  },
+  "Перевод в обе стороны": {
+    "en": "Two-way translation",
+    "es": "Traducción en ambos sentidos",
+    "tr": "Çift yönlü çeviri"
+  },
+  "Нажатие": {
+    "en": "Tap",
+    "es": "Tocar",
+    "tr": "Dokun"
+  },
+  "150 языков": {
+    "en": "150 languages",
+    "es": "150 idiomas",
+    "tr": "150 dil"
+  },
+  "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский": {
+    "en": "35 languages across OPUS pairs. This pack covers English ↔ Russian, Ukrainian and Belarusian.",
+    "es": "35 idiomas entre todos los pares OPUS. Este paquete incluye inglés ↔ ruso, ucraniano y bielorruso.",
+    "tr": "OPUS yönlerinde 35 dil. Bu paket İngilizce ↔ Rusça, Ukraynaca ve Belarusçayı kapsar."
+  },
+  "Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.": {
+    "en": "Smaller download and lower memory use. Translate offline between English and Russian, Ukrainian or Belarusian. Index may handle complex texts better.",
+    "es": "Descarga más pequeña y menor consumo de memoria. Traduce sin conexión entre inglés y ruso, ucraniano o bielorruso. Index puede ofrecer mejores resultados con textos complejos.",
+    "tr": "Daha az depolama ve bellek kullanır. İngilizce ile Rusça, Ukraynaca veya Belarusça arasında çevrimdışı çeviri yapar. Karmaşık metinlerde Index daha iyi sonuç verebilir."
+  },
+  "Обрабатывать во время записи": {
+    "en": "Process while recording",
+    "es": "Procesar durante la grabación",
+    "tr": "Kayıt sırasında işle"
   }
 }

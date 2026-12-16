@@ -27,6 +27,51 @@ class SettingsParityTest {
         try { File(inst.targetContext.getExternalFilesDir(null),name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) } }
         finally { bitmap.recycle() }
     }
+    @Test fun modelsAreInSettingsInEveryInterfaceLanguage() {
+        val original = ui.runOnIdle { state().interfaceLanguage to state().translationModel }
+        try {
+            for (locale in listOf("ru", "en", "es", "tr")) {
+                ui.runOnIdle { state().changeInterfaceLanguage(locale) }
+                ui.openModels()
+                ui.onNodeWithTag("models.languageSetup").assertIsDisplayed()
+                ui.onNodeWithTag("sheet.back").performClick()
+                ui.onAllNodesWithTag("settings.open.models").assertCountEquals(1)
+                ui.onNodeWithTag("settings.open.voices").performScrollTo().performClick()
+                ui.onNodeWithTag("voices.list").assertIsDisplayed()
+                ui.onNodeWithTag("sheet.back").performClick()
+                ui.onNodeWithTag("settings.interfaceLanguage").performScrollTo().assertIsDisplayed()
+                ui.onNodeWithTag("sheet.close").performClick()
+                ui.onNodeWithTag("toolbar.models").assertDoesNotExist()
+                ui.runOnIdle { assertEquals(original.second, state().translationModel) }
+            }
+        } finally {
+            ui.runOnIdle { state().changeInterfaceLanguage(original.first) }
+        }
+    }
+
+    @Test fun compactIndexOpensEachSectionAndHelpWithoutChangingMode() {
+        val mode = ui.runOnIdle { state().planMode }
+        ui.onNodeWithTag("toolbar.settings").performClick()
+        ui.onNodeWithTag("settings.chatgpt").assertDoesNotExist()
+        ui.onNodeWithTag("settings.recordingSilence").assertDoesNotExist()
+        ui.onNodeWithTag("settings.clearHistory").assertDoesNotExist()
+        listOf("plan" to "plan", "record" to "record", "speech" to "speech",
+            "device" to "memory", "history" to "text").forEach { (page, help) ->
+            ui.onNodeWithTag("settings.open.$page").performScrollTo().performClick()
+            ui.onNodeWithTag("settings.notes.$help").assertDoesNotExist()
+            ui.onNodeWithTag("settings.help.$help").performScrollTo().performClick()
+            ui.onNodeWithTag("settings.notes.$help").performScrollTo().assertIsDisplayed()
+            ui.onNodeWithTag("settings.help.$help").performScrollTo().performClick()
+            ui.onNodeWithTag("settings.notes.$help").assertDoesNotExist()
+            ui.onNodeWithTag("sheet.back").performClick()
+        }
+        ui.onNodeWithTag("settings.open.about").performScrollTo().performClick()
+        ui.onNodeWithTag("settings.copyVersion").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("sheet.close").performClick()
+        ui.onNodeWithTag("sheet.container").assertDoesNotExist()
+        ui.runOnIdle { assertEquals(mode, state().planMode) }
+    }
+
     @Test fun settingsUseExplicitPickersStepperAndConditionalVerification() {
         var language="";var mode="";var minutes=0;var silence=0;var preprocessing=false;var verification=false;var dateRepair=false
         val orientation=ui.activity.requestedOrientation
@@ -42,13 +87,14 @@ class SettingsParityTest {
             ui.onNodeWithTag("toolbar.settings").performClick()
             ui.onNodeWithTag("sheet.header").assertIsDisplayed()
             screenshot("ui-settings-top.png")
-            ui.onNodeWithTag("settings.interfaceLanguage").performClick()
+            ui.onNodeWithTag("settings.interfaceLanguage").performScrollTo().performClick()
             listOf("system","ru","en").forEach { ui.onNodeWithTag("settings.interfaceLanguage.$it").assertIsDisplayed() }
             ui.runOnIdle { assertEquals("Opening a picker must not cycle its value","ru",state().interfaceLanguage) }
             ui.onNodeWithTag("settings.interfaceLanguage.en").performClick()
             ui.runOnIdle { assertEquals("en",state().interfaceLanguage) }
-            ui.onNodeWithTag("settings.interfaceLanguage").performClick()
+            ui.onNodeWithTag("settings.interfaceLanguage").performScrollTo().performClick()
             ui.onNodeWithTag("settings.interfaceLanguage.ru").performClick()
+            ui.onNodeWithTag("settings.open.record").performScrollTo().performClick()
             ui.onNodeWithTag("settings.recordingMode").performClick()
             listOf("hold","toggle").forEach { ui.onNodeWithTag("settings.recordingMode.$it").assertIsDisplayed() }
             ui.runOnIdle { assertEquals(mode,state().recordingMode) }
@@ -61,6 +107,8 @@ class SettingsParityTest {
             val nextSilence=if(silence==7)8 else 7
             ui.onNodeWithTag("settings.recordingSilence").performScrollTo().performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(nextSilence.toFloat())) }
             ui.runOnIdle { assertEquals(nextSilence,state().silenceSeconds) }
+            ui.onNodeWithTag("sheet.back").performClick()
+            ui.onNodeWithTag("settings.open.speech").performScrollTo().performClick()
             ui.onNodeWithTag("settings.whisperDateTimeRepair").performScrollTo().performClick()
             ui.runOnIdle {
                 assertEquals(!dateRepair,state().whisperDateTimeRepair)
@@ -71,14 +119,18 @@ class SettingsParityTest {
             ui.runOnIdle { assertEquals(!verification,state().recordingVerification) }
             ui.onNodeWithTag("settings.recordingPreprocessing").performScrollTo().performClick()
             ui.onNodeWithTag("settings.recordingPreviewVerification").assertDoesNotExist()
+            ui.onNodeWithTag("sheet.back").performClick()
+            ui.onNodeWithTag("settings.open.history").performScrollTo().performClick()
             ui.onNodeWithTag("settings.recordText").performScrollTo().assertIsDisplayed()
             var originalCount=0
             ui.runOnIdle { originalCount=state().historyCount }
             val draftCount=if(originalCount==0 || originalCount==10000)0 else originalCount+1
             ui.onNodeWithTag("settings.textCount").performScrollTo().performTextReplacement(draftCount.toString())
+            ui.onNodeWithTag("sheet.back").performClick()
             ui.onNodeWithText("Голоса и образцы").performScrollTo().performClick()
             ui.onNodeWithTag("voices.list").assertIsDisplayed()
             ui.onNodeWithTag("sheet.back").performClick()
+            ui.onNodeWithTag("settings.open.history").performScrollTo().performClick()
             ui.onNodeWithTag("settings.textCount").performScrollTo().assertTextEquals(draftCount.toString())
             ui.runOnIdle { assertEquals("Settings must save without an Apply button",draftCount,state().historyCount);assertEquals(draftCount,ui.activity.getSharedPreferences("kat",0).getInt("historyCount",-1)) }
             // Restore before closing, when retention cleanup runs.
@@ -87,6 +139,8 @@ class SettingsParityTest {
             ui.onNodeWithTag("history.recordImages").performScrollTo().assertIsDisplayed()
             ui.onNodeWithTag("settings.saveRetention").assertDoesNotExist()
             screenshot("ui-settings-history.png")
+            ui.onNodeWithTag("sheet.back").performClick()
+            ui.onNodeWithTag("settings.open.about").performScrollTo().performClick()
             ui.onNodeWithTag("settings.copyVersion").performScrollTo().assertIsDisplayed()
             screenshot("ui-settings-about.png")
             ui.onNodeWithTag("sheet.close").performClick()

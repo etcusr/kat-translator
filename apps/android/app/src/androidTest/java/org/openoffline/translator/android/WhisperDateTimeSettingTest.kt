@@ -19,7 +19,8 @@ class WhisperDateTimeSettingTest {
             assertTrue(state.recordingPreprocessing)
         }
         ui.onNodeWithTag("toolbar.settings").performClick()
-        ui.onNodeWithTag("settings.whisperDateTimeRepair").performScrollTo().performClick()
+        ui.onNodeWithTag("settings.open.speech").performScrollTo().performClick()
+            ui.onNodeWithTag("settings.whisperDateTimeRepair").performScrollTo().performClick()
         ui.runOnIdle {
             assertTrue(ViewModelProvider(ui.activity)[TranslatorState::class.java].whisperDateTimeRepair)
             assertTrue(ui.activity.getSharedPreferences("kat",0).getBoolean("whisperDateTimeRepair",false))

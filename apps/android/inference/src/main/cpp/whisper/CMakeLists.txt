@@ -28,7 +28,7 @@ add_subdirectory("${KAT_ROOT}/Dependencies/vendor/whisper.cpp" whisper)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(KAT_WHISPER_SOURCE "${KAT_ROOT}/Dependencies/vendor/whisper.cpp/src/whisper.cpp")
 set(KAT_WHISPER_PATCH "${KAT_ROOT}/scripts/android/patch-whisper-cancellation.py")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${KAT_WHISPER_SOURCE}" "${KAT_WHISPER_PATCH}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${KAT_WHISPER_SOURCE}" "${KAT_WHISPER_PATCH}" "${KAT_ROOT}/scripts/kat_whisper_window.py")
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${KAT_WHISPER_PATCH}" "${KAT_WHISPER_SOURCE}"
  "${CMAKE_CURRENT_BINARY_DIR}/whisper-cancellable.cpp" COMMAND_ERROR_IS_FATAL ANY)
 get_target_property(KAT_WHISPER_SOURCES whisper SOURCES)

@@ -32,7 +32,7 @@ class OpusDefaultFlowTest {
             state.changeAutomaticSpeech(false);state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
         }
         ui.waitUntil(30_000) { state.packages.restored.value && state.deviceClass!=null }
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         ui.onNodeWithTag("models.list",useUnmergedTree=true).performScrollToNode(hasTestTag("model.select.auto"))
         ui.onNodeWithTag("model.select.auto",useUnmergedTree=true).assertIsDisplayed()
         ui.onNodeWithTag("sheet.close").performClick()

@@ -5,7 +5,10 @@ import org.junit.Test
 
 class SheetNavigationTest {
     @Test fun nestedRecognitionModelsDoneKeepsSettings() {
-        assertEquals(SheetNavigation.Destination("settings",emptyList()),SheetNavigation.close("models",listOf("settings"),false))
+        val parents = listOf("settings", "settings.speech")
+        for (back in listOf(false, true)) {
+            assertEquals(SheetNavigation.Destination("settings.speech",listOf("settings")),SheetNavigation.close("models",parents,back))
+        }
     }
     @Test fun modelLanguagesDoneClosesDetailsOnly() {
         assertEquals(SheetNavigation.Destination("models",listOf("settings")),SheetNavigation.close("modelLanguages:index",listOf("settings","models","modelInfo:index"),false))
@@ -18,7 +21,7 @@ class SheetNavigationTest {
         assertEquals(SheetNavigation.Destination("history",emptyList()),SheetNavigation.close("historyImage",listOf("history"),false))
     }
     @Test fun settingsDestinationsHaveStepwiseBackAndRootDone() {
-        for(route in listOf("voices","licenses","privacy")) {
+        for(route in listOf("models","voices","licenses","privacy")) {
             assertEquals(SheetNavigation.Destination("settings",emptyList()),SheetNavigation.close(route,listOf("settings"),true))
             assertEquals(SheetNavigation.Destination("",emptyList()),SheetNavigation.close(route,listOf("settings"),false))
         }

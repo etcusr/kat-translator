@@ -1,13 +1,26 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose") }
+val acceptance = providers.gradleProperty("katAcceptance").orNull == "true"
+val withVox = providers.gradleProperty("katVox").orNull == "true"
 android {
     namespace = "org.openoffline.translator.android"
     compileSdk = 36
     defaultConfig {
         applicationId = "org.openoffline.translator.android"
+        if (acceptance) applicationIdSuffix = ".acceptance"
+        manifestPlaceholders["katLabel"] = if (acceptance) "Kat Acceptance" else "Kat translator"
         minSdk = 31; targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 21; versionName = "0.4.6"
+        versionCode = 24; versionName = "0.5.0"
         ndk { abiFilters += "arm64-v8a" }
+    }
+    if (withVox) {
+        val vox = rootProject.file("../../.build/android-vox")
+        check(vox.resolve("libs/arm64-v8a/libkat_vox.so").isFile &&
+            listOf("VoxNexus-MT-0.6B-Q4_0.gguf", "NOTICE", "LICENSE", "GEMMA_TERMS", "RUNTIME_LICENSE")
+                .all { vox.resolve("assets/vox/$it").isFile }) { "Run scripts/android/setup-vox.sh before -PkatVox=true" }
+        sourceSets["main"].assets.srcDir(vox.resolve("assets"))
+        sourceSets["main"].jniLibs.srcDir(vox.resolve("libs"))
+        androidResources.noCompress += "gguf"
     }
     sourceSets["main"].assets.srcDir("../../../assets/catalogs")
     sourceSets["main"].assets.srcDir("../../../assets/bundled/OCR")
@@ -25,6 +38,7 @@ val syncSharedMediaAssets by tasks.registering(Sync::class) {
     from(rootProject.file("../../assets/bundled/ThirdPartyNotices.txt"))
     from(rootProject.file("../../.build/android-media/assets")) { include("wayu-runtime.zip", "wayu-runtime.sha256") }
     from(rootProject.file("../../Dependencies/build/speech/silero_vad.onnx"))
+    from(rootProject.file("../../.build/android-tinyasr")) { include("tinyasr-vad.onnx", "TinyASR-Notices.txt") }
 }
 tasks.named("preBuild") { dependsOn(syncSharedMediaAssets) }
 dependencies {

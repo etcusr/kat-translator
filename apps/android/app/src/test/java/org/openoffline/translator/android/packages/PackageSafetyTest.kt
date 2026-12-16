@@ -157,13 +157,8 @@ class PackageSafetyTest {
         val catalog = PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
         assertTrue(catalog.size > 75)
         assertEquals(5780090304L, catalog.single { it.id == PackageCatalog.INDEX_ID }.downloadBytes)
-        val compact = catalog.single { it.id == PackageCatalog.INDEX2B_ID }
-        assertEquals(1312164352L, compact.downloadBytes)
-        assertEquals("044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a", compact.parts.single().sha256)
-        assertEquals(PackageCategory.TRANSLATION, compact.category)
-        assertEquals(PackageCatalog.MULTILINGUAL_BACKEND, compact.backend)
-        assertEquals(catalog.single { it.id == PackageCatalog.INDEX_ID }.languages, compact.languages)
-        assertTrue(compact.parts.single().remoteURL.contains("/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/"))
+        assertFalse(catalog.any { it.id == "index-translate-2b-q4km" })
+        assertEquals(setOf("index"), PackageCatalog.INDEX_MODELS.keys)
         assertEquals(PackageCatalog.INDEX_MODELS.values.map { it.second }.toSet(), catalog.filter { it.backend in PackageCatalog.INDEX_MODELS }.map { it.id }.toSet())
         assertTrue(catalog.single { it.backend == "supertonic" }.supports("ru"))
         assertFalse(catalog.single { it.backend == "supertonic" }.supports("zh"))

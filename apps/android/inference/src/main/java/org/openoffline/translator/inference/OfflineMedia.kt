@@ -7,6 +7,9 @@ import kotlin.math.*
 
 internal object MediaNative {
     init { System.loadLibrary("kat_whisper"); System.loadLibrary("kat_media") }
+    external fun whisperProbe():Double
+    external fun whisperArm82Probe():Double
+    external fun whisperI8mmProbe():Double
     external fun whisperArm82Supported():Boolean
     external fun whisperI8mmSupported():Boolean
     val acceleratedWhisper:Boolean by lazy {
@@ -108,11 +111,12 @@ class OfflineMedia : AutoCloseable {
     }
     private val piperCache=NativeModelCache { MediaNative.piperFree(it) }
     private val omniCache=NativeModelCache { MediaNative.omniFree(it) }
+    private val tiny = TinySpeech()
     private var omniLoaded=false
     private var nemoLoads=0
     private var nemoFamily:String?=null
-    val recognitionLoads get()=whisperCache.loads+nemoLoads+omniCache.loads
-    val recognitionRuntime get()=whisperCache.backend?.name?.lowercase() ?: nemoFamily ?: if(omniLoaded)"omnilingual" else null
+    val recognitionLoads get()=whisperCache.loads+nemoLoads+omniCache.loads+tiny.loads
+    val recognitionRuntime get()=whisperCache.backend?.name?.lowercase() ?: nemoFamily ?: if(omniLoaded)"omnilingual" else if(tiny.loaded)"tinyasr" else null
     val voiceLoads get()=piperCache.loads
     private fun identity(vararg paths:String)=paths.joinToString("|") { path ->
         val f=File(path);"${f.canonicalPath}:${f.length()}:${f.lastModified()}"
@@ -126,11 +130,32 @@ class OfflineMedia : AutoCloseable {
     private var nemoHandle=0L
     private var nemoKey=""
     @Synchronized fun releaseRecognition() {
-        whisperCache.close();omniCache.close();omniLoaded=false;nemoFamily=null
+        whisperCache.close();omniCache.close();tiny.close();omniLoaded=false;nemoFamily=null
         if(nemoHandle!=0L)MediaNative.nemoFree(nemoHandle)
         nemoHandle=0;nemoKey=""
     }
     @Synchronized override fun close() { closed = true;releaseModels() }
+    private fun switchToTiny() {
+        if (nemoHandle != 0L || whisperCache.backend != null || omniLoaded) releaseRecognition()
+    }
+    @Synchronized fun preloadTiny(pack: TinySpeechPack, path: String, detector: () -> ByteArray,
+                                   isCancelled: () -> Boolean = { false }) = operation(isCancelled) {
+        switchToTiny()
+        tiny.prepare(pack, path, detector) {
+            checkCancellation()
+            if (isCancelled()) throw CancellationException()
+        }
+        Unit
+    }
+    @Synchronized fun transcribeTiny(pack: TinySpeechPack, path: String, detector: () -> ByteArray, samples: FloatArray,
+                                      language: String, isCancelled: () -> Boolean = { false }): Transcript = operation(isCancelled) {
+        switchToTiny()
+        val text = tiny.transcribe(pack, path, detector, samples, language) {
+            checkCancellation()
+            if (isCancelled()) throw CancellationException()
+        }
+        Transcript(text, language)
+    }
     @Synchronized fun preloadWhisper(modelPath:String,isCancelled:()->Boolean={false}) = operation(isCancelled) {
         ensureWhisper(modelPath);checkCancellation();if(isCancelled())throw CancellationException()
     }
@@ -153,7 +178,7 @@ class OfflineMedia : AutoCloseable {
     }
     private fun ensureWhisper(modelPath:String):Pair<WhisperBackend,Long> {
         val path=file(modelPath)
-        if(nemoHandle!=0L || omniLoaded)releaseRecognition()
+        if(nemoHandle!=0L || omniLoaded || tiny.loaded)releaseRecognition()
         val name=File(modelPath).name
         val backend=whisperBackendFor(name,MediaNative.acceleratedWhisper,
             name=="ggml-large-v3-turbo-q8_0.bin" && MediaNative.acceleratedWhisper && MediaNative.i8mmWhisper)
@@ -168,7 +193,7 @@ class OfflineMedia : AutoCloseable {
     }
     private fun ensureOmnilingual(modelPath:String,tokensPath:String):Long {
         val model=file(modelPath);val tokens=file(tokensPath)
-        if(nemoHandle!=0L || whisperCache.backend!=null)releaseRecognition()
+        if(nemoHandle!=0L || whisperCache.backend!=null || tiny.loaded)releaseRecognition()
         return try { omniCache.acquire(identity(modelPath,tokensPath)) { MediaNative.omniCreate(model,tokens) }.also { omniLoaded=true } }
         catch(e:Exception) { omniLoaded=false;throw e }
     }
@@ -263,6 +288,13 @@ class OfflineMedia : AutoCloseable {
         SpeechAudio(MediaNative.wayu(utf8(runtimeDirectory),utf8(directory),utf8(text),utf8(voice),f) ?: throw CancellationException(),24000)
     }
     companion object {
+        /** Million-parameter projection, no dependency on a downloaded recognizer. */
+        fun speechProjectionGflops():Double = when {
+            !MediaNative.acceleratedWhisper -> MediaNative.whisperProbe()
+            MediaNative.i8mmWhisper -> MediaNative.whisperI8mmProbe()
+            else -> MediaNative.whisperArm82Probe()
+        }
+
         val wayuVoices = listOf("f_teen_bright","f_young_bright","f_young_clear","f_young_warm","f_mid_clear","f_mid_warm","f_elderly_soft","f_elderly_low","m_teen_bright","m_young_clear","m_mid_warm","m_elderly_deep")
     }
     @Synchronized fun synthesizeOmniVoice(directory: String, text: String, language: String): SpeechAudio = operation { f ->

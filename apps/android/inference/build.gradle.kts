@@ -24,6 +24,15 @@ androidComponents {
 dependencies {
     implementation("com.ibm.icu:icu4j:78.3")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
+}
+
+// Optional host-only JNI acceptance. Android builds use kat_media from the NDK.
+tasks.withType<Test>().configureEach {
+    System.getenv("KAT_TINYASR_HOST")?.let { dir ->
+        systemProperty("java.library.path", dir)
+        outputs.upToDateWhen { false }
+    }
 }

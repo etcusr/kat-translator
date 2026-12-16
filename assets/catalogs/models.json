@@ -16,20 +16,6 @@
       ]
     },
     {
-      "symbol": "indexTranslation2B",
-      "id": "index-translate-2b-q4km",
-      "title": "Index-Translate 2B · Q4_K_M",
-      "localized": false,
-      "remoteURL": "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/Index-Translate-2B.Q4_K_M.gguf?download=true",
-      "byteCount": 1312164352,
-      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
-      "platforms": [
-        "ios",
-        "macos",
-        "android"
-      ]
-    },
-    {
       "symbol": "russianVoice",
       "id": "vits-piper-ru_RU-denis-medium",
       "title": "Русский голос · Denis",

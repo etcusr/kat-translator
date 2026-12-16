@@ -91,7 +91,7 @@ class PackageRepository internal constructor(
     fun cancelAll() = states.value.filterValues { it.busy || it.phase == PackagePhase.PAUSED }.keys.forEach(::cancel)
     /** Upper bound for confirmation: the server may reject a resume and resend a part. */
     fun maximumDownloadBytes(ids: Collection<String>): Long = ids.distinct().mapNotNull(byId::get)
-        .filter { installedPath(it.id) == null && states.value[it.id]?.busy != true }
+        .filter { !it.importOnly && it.id != PackageCatalog.VOX_ID && installedPath(it.id) == null && states.value[it.id]?.busy != true }
         .filter { pack -> pack.parts.any { partFile(pack, it).length() != it.byteCount } }
         .sumOf { it.downloadBytes }
 
@@ -215,7 +215,11 @@ class PackageRepository internal constructor(
             operation.check()
             val file = partFile(pack, part)
             state(pack, PackagePhase.DOWNLOADING, completed + file.length())
-            operation.transfer.download(part, file, operation::check) { state(pack, PackagePhase.DOWNLOADING, completed + it) }
+            if (pack.id == PackageCatalog.VOX_ID) {
+                copyBundle(file, operation::check)
+            } else if (pack.importOnly) {
+                check(file.isFile && file.length() == part.byteCount) { "Установите OPUS Tiny из файла в разделе «Модели»." }
+            } else operation.transfer.download(part, file, operation::check) { state(pack, PackagePhase.DOWNLOADING, completed + it) }
             state(pack, PackagePhase.VERIFYING, completed + part.byteCount)
             try { PackageIntegrity.verify(file, part.byteCount, part.sha256, operation::check) }
             catch (error: PackageIntegrityException) { file.delete(); File(file.path + ".etag").delete(); throw error }
@@ -293,11 +297,38 @@ class PackageRepository internal constructor(
         }
     }
 
+    private fun copyBundle(file: File, check: () -> Unit) {
+        app.assets.open("vox/" + PackageCatalog.VOX_FILE).use { input ->
+            file.outputStream().use { output ->
+                val buffer = ByteArray(256 * 1024)
+                while (true) {
+                    check()
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    output.write(buffer, 0, count)
+                }
+            }
+        }
+    }
+
     private fun restore(pack: OfflinePackage) {
         try {
             val final = target(pack)
             val backup = File(packagesRoot, ".backup-${pack.id}")
             if (!final.exists() && backup.exists()) atomicMove(backup, final)
+            if (!final.exists() && pack.id == PackageCatalog.VOX_ID) {
+                ensureSpace(pack)
+                state(pack, PackagePhase.INSTALLING)
+                val temp = File(stagingRoot, pack.id)
+                val check = { if (closed) throw DownloadStopped() }
+                try {
+                    copyBundle(temp, check)
+                    val part = pack.parts.single()
+                    PackageIntegrity.verify(temp, part.byteCount, part.sha256, check)
+                    check()
+                    publishFile(pack, temp)
+                } finally { temp.delete() }
+            }
             if (!final.exists()) {
                 if (downloaded(pack) > 0) state(pack, PackagePhase.PAUSED, downloaded(pack))
                 return

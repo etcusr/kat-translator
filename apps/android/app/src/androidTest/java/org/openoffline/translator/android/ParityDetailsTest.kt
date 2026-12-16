@@ -40,7 +40,7 @@ class ParityDetailsTest {
         ui.runOnIdle { state.prepare() }
         ui.waitUntil(30_000) { !state.busy }
         ui.runOnIdle { assertTrue(state.modelReady);assertFalse(state.ready) }
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag("model.unload"))
         ui.onNodeWithTag("model.unload").assertIsEnabled().performClick()
         ui.waitUntil(5_000) { !state.modelReady }

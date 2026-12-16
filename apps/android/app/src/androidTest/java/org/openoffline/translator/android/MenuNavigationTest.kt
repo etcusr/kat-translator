@@ -18,13 +18,24 @@ class MenuNavigationTest {
         var model=""
         ui.runOnIdle { model=ViewModelProvider(ui.activity)[TranslatorState::class.java].translationModel }
         ui.onNodeWithTag("toolbar.settings").performClick()
+        ui.onNodeWithTag("settings.open.speech").performScrollTo().performClick()
         ui.onNodeWithTag("settings.recognition.models").performScrollTo().performClick()
         ui.onNodeWithTag("models.list").assertIsDisplayed()
+        ui.onNodeWithTag("models.speech").assertIsDisplayed()
+        ui.onNodeWithTag("models.languageSetup").assertDoesNotExist()
         ui.onNodeWithTag("sheet.close").performClick()
         ui.onNodeWithTag("settings.recognition.models").performScrollTo().assertIsDisplayed()
         ui.onNodeWithTag("sheet.close").performClick()
 
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
+        ui.onNodeWithTag("models.languageSetup").assertIsDisplayed()
+        ui.onNodeWithTag("sheet.back").performClick()
+        ui.onNodeWithTag("settings.open.models").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag("settings.help.models"))
+        ui.onNodeWithTag("settings.notes.models").assertDoesNotExist()
+        ui.onNodeWithTag("settings.help.models").performClick()
+        ui.onNodeWithTag("settings.notes.models").assertExists()
+        ui.onNodeWithTag("settings.help.models").performClick()
         val info="model.info.${PackageCatalog.INDEX_ID}"
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag(info))
         ui.onNodeWithTag(info).performClick()

@@ -1,1 +1,1 @@
-{ global: Java_org_openoffline_translator_inference_MediaNative_*; local: *; };
+{ global: Java_org_openoffline_translator_inference_MediaNative_*; Java_org_openoffline_translator_inference_TinyNative_*; local: *; };

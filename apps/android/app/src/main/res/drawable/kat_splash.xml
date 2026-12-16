@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system uses a 288dp canvas. Center the same 144dp artwork as Compose. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/kat_launch"
+    android:inset="25%"/>

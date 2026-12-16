@@ -29,7 +29,7 @@ class AutoRoutingRegressionTest {
         ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass != null }
         ui.runOnIdle {
             assertFalse("This acceptance fixture requires compact-device Auto", state.strongDevice)
-            assertNotNull(state.packages.installedPath(PackageCatalog.INDEX2B_ID))
+            assertNotNull(state.packages.installedPath(PackageCatalog.INDEX_ID))
             val plan = state.setupPlan(PackageLanguageSetup("ru", listOf("de"), false, false))
             assertTrue(plan.isValid)
             assertEquals(setOf("opus-tc-big-zle-de-int8", "opus-tc-big-de-zle-int8"), plan.ids.toSet())

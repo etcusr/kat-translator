@@ -6,6 +6,14 @@ import org.openoffline.translator.android.packages.PackageCatalog
 import java.io.File
 
 class MissingPackageTest {
+    @Test fun retiredSelectionReturnsToAutoAndKeepsSupportedManualChoices() {
+        for (old in listOf("index2b", "index-translate-2b-q4km", null, "")) {
+            assertEquals(AUTO_TRANSLATION, supportedTranslation(old))
+        }
+        for (current in listOf("auto", "index", "vox", "tiny", "opus")) {
+            assertEquals(current, supportedTranslation(current))
+        }
+    }
     @Test fun absentPackageCarriesItsIdForTheDownloadNotice() {
         val error=assertThrows(MissingPackageException::class.java) { requirePackagePath("ppocr-v5-mobile-det",null) { "Install the OCR text detector in Models." } }
         assertEquals(listOf("ppocr-v5-mobile-det"),error.ids)
@@ -15,13 +23,13 @@ class MissingPackageTest {
     }
     @Test fun translationHintDownloadsThePairPackage() {
         assertEquals(PackageCatalog.INDEX_ID,translationPackageFor("index",null))
-        assertEquals(PackageCatalog.INDEX2B_ID,translationPackageFor("index2b","opus-route"))
+        assertNull(translationPackageFor("index2b","opus-route"))
         assertEquals("opus-mt-de-en",translationPackageFor("opus","opus-mt-de-en"))
-        assertEquals(PackageCatalog.INDEX2B_ID,translationPackageFor("opus",null))
+        assertEquals(PackageCatalog.INDEX_ID,translationPackageFor("opus",null))
         assertNull(translationPackageFor("unknown",null))
     }
     @Test fun noticeActionsAreLocalized() {
         assertEquals("Download",UiStrings.text("Скачать",language="en"))
-        assertEquals("Descargando Index 2B · 40%",UiStrings.text("Скачиваю %@ · %@%",null,"es","Index 2B",40))
+        assertEquals("Descargando Index 9B · 40%",UiStrings.text("Скачиваю %@ · %@%",null,"es","Index 9B",40))
     }
 }

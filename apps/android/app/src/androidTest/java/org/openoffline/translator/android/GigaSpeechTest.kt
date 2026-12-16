@@ -65,7 +65,7 @@ class GigaSpeechTest {
         lateinit var state:TranslatorState
         ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java] }
         ui.waitUntil(30000) { state.packages.restored.value }
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         val tag="recognition.gigaam-v3-int8.select"
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag(tag))
         ui.onNodeWithTag(tag).performClick()

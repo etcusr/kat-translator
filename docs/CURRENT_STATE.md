@@ -2,6 +2,10 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**16 December 2026.** [Android 0.5.0 (24)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
+
+App Store 1.4.0 candidates were built and signed locally for iOS and iPadOS (83) and macOS (89). No upload was made for these builds. Earlier release entries follow.
+
 **Kat 1.3.1 for Apple, December 14, 2026.** Submitted iOS and iPadOS (82) and Mac App Store (86) for review. Auto prioritizes VoxNexus on less powerful devices. Separate OPUS downloads cover Finnish with English and Russian. Upgrade removes Index 2B. Mac shortcuts use the target language from the main window. [Checks and limits](publication/apple-1.3.1-2026-12-14.md).
 
 **December 14, 2026.** Kat **1.3.0** for iPhone and iPad (80) keeps the selected speech recognizer in Online mode. This corrects the preference override in build 79. Mac (83) already uses the selected local recognizer in all translation modes. App Store Connect lists both versions as Ready for Distribution. [Replacement submission](publication/apple-1.3.0-2026-12-14.md#ios-replacement) · [Build and dependencies](publication/apple-1.3.0-build.md).
@@ -278,7 +282,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.4.6 / code21**, Debug | API 31+, arm64-v8a (ARMv8.2 dotprod/FP16 for Index); compile/target 36 | Installed on Pixel 9 Pro 13.10; native Auto OPUS→2B→OPUS, EN→EN, manual RU↔DE; voice RU/DE via import/microphone with GigaAM/Parakeet and TTS verified |
+| Android | **0.5.0 / code24**, Release | Android 12+, arm64-v8a | [Signed APK](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.0), bundled VoxNexus. [Install](android/INSTALL.md). |
 | iPhone | **1.3.1 / build82** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Submitted for review. Previous version 1.3.0 (80). |
 | Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
 | Mac App Store | **1.3.1 / build86** | macOS 27+, Apple Silicon, sandbox | Submitted for review. Previous version 1.3.0 (83). |
@@ -295,7 +299,7 @@ Android checksums are in `dist/android/SHA256SUMS`; Mac checksums in the `*-SHA2
 
 Historical pre-submission snapshot: the iOS/Mac builds had been uploaded to App Store Connect but not yet submitted for review. Current Store states are in the release table above. The Android APK is signed with a debug key. The direct Mac build uses the existing Apple Development certificate; there is no Developer ID/notarization. The publication ZIP is preparation material, not a finished store build.
 
-## What is implemented now
+## October 2026 verification archive
 
 ### Translation and initial setup
 
@@ -307,7 +311,7 @@ Historical pre-submission snapshot: the iOS/Mac builds had been uploaded to App 
 - The short coverage label EN ↔ ~30 languages means the union of English partners in both directions, not a promise of both directions for each language. Exact routes are defined by the catalog; PT→EN is missing, EN↔KO and RU→Serbian Latin are excluded. 10 directions are downloadable; the remaining 44 require manual installation until hosting is available. With several routes the first installed one is chosen, so a missing bg-en does not block an installed zls-en. Direct pairs without English are already implemented; there is no hidden pivot. [Directions](android/benchmarks/2026-10-13-opus-directions/README.md).
 - The "OPUS directions" menu on all platforms: search, direction selection, status/size, total size and one download button. The Apple button uses the shared network confirmation with the size, including re-allowed cellular downloads. Android setup takes already installed manual directions into account; an Auto switch between OPUS/Index releases the previous context and lease. Identical source/target languages bypass MT. The pair packages from Android 0.3.9 were replaced with direction packages; the old report describes only that stage.
 
-### Android
+### Android · October 2026
 
 - Compose: text, voice, camera, history, downloads, playback and sharing of the original/TTS. Index 9B — GGUF Vulkan/MTP, Index 2B — GGUF Vulkan without MTP, OPUS — CT2 CPU INT8. `PackageCatalog.DEFAULT_TRANSLATION_BACKEND="opus"` is a legacy constant; the current initial setting `auto` comes from `TranslatorState`.
 - The CPU part of ggml is built for ARMv8.2 dotprod/FP16; `index_jni` checks HWCAP before starting. i8mm is not enabled. This is not an acceleration of the Vulkan path. The Mali-G715 Q6 optimizations are kept; specific measurements refer to [release 0.3.7](android/benchmarks/2026-10-12-mali-q6-kernels/README.md).

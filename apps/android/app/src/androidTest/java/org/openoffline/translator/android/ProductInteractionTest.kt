@@ -78,12 +78,14 @@ class ProductInteractionTest {
         ui.runOnIdle { enabled=state().recordHistory;ids=state().history.map { it.id } }
         try {
             ui.onNodeWithTag("toolbar.settings").performClick()
+            ui.onNodeWithTag("settings.open.history").performScrollTo().performClick()
             waitFor("settings.recordText")
             ui.onNodeWithTag("settings.recordText").performScrollTo().performClick()
             ui.runOnIdle { assertEquals(!enabled,state().recordHistory) }
             ui.onNodeWithTag("sheet.close").performClick()
             ui.activityRule.scenario.recreate()
             ui.onNodeWithTag("toolbar.settings").performClick()
+            ui.onNodeWithTag("settings.open.history").performScrollTo().performClick()
             waitFor("settings.recordText")
             ui.onNodeWithTag("settings.recordText").performScrollTo().let {
                 if(enabled)it.assertIsOff() else it.assertIsOn()

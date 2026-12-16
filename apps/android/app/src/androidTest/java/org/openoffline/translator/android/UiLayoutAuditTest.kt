@@ -76,7 +76,7 @@ class UiLayoutAuditTest {
     @Test fun panelScreensAlignLineStartsInCards() {
         ui.runOnIdle { ViewModelProvider(ui.activity)[TranslatorState::class.java].changeInterfaceLanguage("ru") }
         val problems=mutableListOf<String>()
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         ui.waitUntil(10_000) { ui.onAllNodesWithTag("models.list").fetchSemanticsNodes().isNotEmpty() }
         problems+=scrollAudit("models","models.list")
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag("models.languageSetup"))

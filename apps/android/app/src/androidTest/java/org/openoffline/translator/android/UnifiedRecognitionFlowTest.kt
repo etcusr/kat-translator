@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.openoffline.translator.inference.PcmRecorder
 import java.io.File
 
-/** Silent device regression: real decoded PCM, ASR and Index2B through import and
+/** Silent device regression: real decoded PCM, ASR and Index 9B through import and
  * finishRecording. Test-only injection supplies already captured samples; this is
  * NOT a microphone/AudioRecord acceptance test. No production injection API. */
 @RunWith(AndroidJUnit4::class)
@@ -51,7 +51,7 @@ class UnifiedRecognitionFlowTest {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
             state.mode="voice";state.setHistory(false);state.changeRecordAudio(false)
             state.changeAutomaticSpeech(false);state.changeMemorySaving(false)
-            state.changeRecognitionPreference("automatic");state.selectTranslation("index2b")
+            state.changeRecognitionPreference("automatic");state.selectTranslation("index")
         }
         ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass!=null }
         for((language,id) in listOf("ru" to "gigaam-v3-int8","en" to "parakeet-v2-en-int8")) {
@@ -70,7 +70,7 @@ class UnifiedRecognitionFlowTest {
             var imported=""
             ui.runOnIdle {
                 assertNull(state.error);assertEquals(backend,state.recognitionBackend)
-                assertEquals("index2b",state.effectiveModel);assertTrue(state.output.isNotBlank())
+                assertEquals("index",state.effectiveModel);assertTrue(state.output.isNotBlank())
                 assertTrue(state.input.isNotBlank());imported=words(state.input)
                 report("$language import package=$id backend=${state.recognitionBackend} asr=${state.timing?.recognition}")
             }
@@ -85,7 +85,7 @@ class UnifiedRecognitionFlowTest {
                 ui.runOnIdle {
                     assertNull(state.error);assertEquals(backend,state.recognitionBackend)
                     assertEquals(imported,words(state.input));assertTrue(state.output.isNotBlank())
-                    assertFalse(state.output.contains("Discard this"));assertEquals("index2b",state.effectiveModel)
+                    assertFalse(state.output.contains("Discard this"));assertEquals("index",state.effectiveModel)
                     report("$language $path package=$id backend=${state.recognitionBackend} asr=${state.timing?.recognition}")
                 }
             }

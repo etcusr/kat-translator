@@ -59,7 +59,6 @@ CLAIMS = [
     ("apple opus languages", r"(\d+) языка через направления OPUS", "apple"),
     ("apple index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "apple"),
     ("opus languages", r"(\d+) языков через направления OPUS", "app"),
-    ("opus english partners", r"английский ↔ ~(\d+) язык", "app"),
     ("opus english partners", r"EN ↔ ~(\d+) язык", "docs"),
     ("opus directions", r"(\d+) OPUS-направлени", "docs"),
     ("opus directions", r"OPUS-MT Big — (\d+) направлени", "docs"),
@@ -94,6 +93,15 @@ class DocsAppParityTests(unittest.TestCase):
             with self.subTest(fact=fact, pattern=pattern):
                 self.assertTrue(found, f"no text matches {pattern!r} in {where}; update the claim")
                 self.assertEqual(set(found), {values[fact]}, f"{fact}: catalog has {values[fact]}")
+
+    def test_default_android_opus_package_description(self):
+        # The detail sheet lists the languages of this pack separately from the entire catalog.
+        source = (ANDROID / "org/openoffline/translator/android/packages/PackageCatalog.kt").read_text()
+        match = re.search(r'OfflinePackage\("opus-mt-big-en-zle-int8".*?setOf\(([^)]+)\)', source)
+        self.assertIsNotNone(match)
+        self.assertEqual(set(re.findall(r'"([a-z]+)"', match.group(1))), {"en", "ru", "uk", "be"})
+        self.assertTrue(any("этот пакет: английский ↔ русский, украинский, белорусский" in s
+                            for s in app_strings()))
 
     def test_current_state_versions_match_builds(self):
         gradle = (ROOT / "apps/android/app/build.gradle.kts").read_text()

@@ -85,7 +85,7 @@ def main():
     parser.add_argument('--serial', default=os.environ.get('ANDROID_SERIAL'))
     parser.add_argument('--state-dir', type=Path, default=Path(__file__).resolve().parents[2] / '.build' / 'thermal-state')
     stop = parser.add_mutually_exclusive_group(required=True)
-    stop.add_argument('--stop-app', choices=['org.openoffline.translator.android'])
+    stop.add_argument('--stop-app', choices=['org.openoffline.translator.android', 'org.openoffline.translator.android.acceptance'])
     stop.add_argument('--stop-executable', choices=['kat_gpu_probe', 'kat_mtp_probe'])
     parser.add_argument('--attempts', type=int, choices=range(1, 4), default=2)
     parser.add_argument('command', nargs=argparse.REMAINDER)

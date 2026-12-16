@@ -11,6 +11,77 @@ class PackageLanguageSetupTest {
         return PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
     }
 
+    @Test fun bundledVoxUsesOneRecognizerAndBothVoicesWithoutDownloadingIndex() {
+        val catalog=catalog()+PackageCatalog.voxPackage
+        val setup=PackageLanguageSetup("ru",listOf("en"))
+        val plan=setup.plan(catalog,translationId=PackageLanguageSetup.AUTO_COMPACT,recognitionChoice="whisper")
+        assertTrue(plan.isValid)
+        assertEquals(listOf("vox"),plan.packages.filter { it.category==PackageCategory.TRANSLATION }.map { it.backend })
+        assertEquals(1,plan.packages.count { it.backend=="whisper" })
+        assertEquals(2,plan.packages.count { it.category==PackageCategory.VOICE })
+        val online=setup.plan(catalog,recognitionChoice="whisper",onlineOnly=true)
+        assertTrue(online.isValid)
+        assertEquals(plan.ids.filterNot { it==PackageCatalog.VOX_ID }.toSet(),online.ids.toSet())
+        val extended=setup.copy(targetIds=listOf("en","uk")).plan(catalog,translationId=PackageCatalog.VOX_ID)
+        assertTrue(extended.isValid)
+        assertTrue(extended.ids.contains(PackageCatalog.VOX_ID))
+        // Russian and Ukrainian lack a direct OPUS pair. Do not route through English.
+        assertEquals(setOf("vox", "index"), extended.packages.filter { it.category == PackageCategory.TRANSLATION }.map { it.backend }.toSet())
+    }
+
+    @Test fun automaticWhisperKeepsLanguagesOnlyAvailableInTiny() {
+        val catalog=catalog()
+        val extras=listOf("ky","or","ku","arz","ary","apc","sr-Latn","ckb","uz-Cyrl")
+        val setup=PackageLanguageSetup("en",extras,speech=false)
+        val automatic=setup.plan(catalog,recognitionChoice="whisper",automaticRecognition=true)
+        assertTrue(automatic.missingRecognition.toString(),automatic.missingRecognition.isEmpty())
+        for(language in extras) {
+            assertTrue(language,automatic.packages.any { it.backend=="tinyasr" && it.supports(language) })
+        }
+        val manual=setup.plan(catalog,recognitionChoice="whisper")
+        assertEquals(extras,manual.missingRecognition)
+    }
+
+    @Test fun tinyRemainsManualAndIsolatedFromAutoAndBig() {
+        val catalog = catalog()
+        val tiny = catalog.single { it.id == PackageCatalog.TINY_ID }
+        assertTrue(tiny.importOnly && tiny.parts.single().remoteURL.isEmpty())
+        assertEquals(12, tiny.files.size)
+        assertEquals(setOf("en", "ru"), tiny.languages)
+        assertEquals("en-ru", PackageCatalog.tinyRoute(catalog, "en", "ru")?.second?.direction)
+        assertEquals("ru-en", PackageCatalog.tinyRoute(catalog, "ru", "en")?.second?.direction)
+        assertEquals("", PackageCatalog.tinyRoute(catalog, "en", "ru")?.second?.marker)
+        assertEquals("", PackageCatalog.tinyRoute(catalog, "ru", "en")?.second?.marker)
+        assertNull(PackageCatalog.tinyRoute(catalog, "en", "en"))
+        assertNull(PackageCatalog.tinyRoute(catalog, "ru", "de"))
+        assertNull(PackageCatalog.opusRoute(catalog, "ru", "en") { it.id == tiny.id })
+        val setup = PackageLanguageSetup("ru", listOf("en"), false, false)
+        val ids = setOf(tiny.id)
+        assertFalse(setup.plan(catalog, translationId = tiny.id).isValid)
+        val plan = setup.plan(catalog, translationId = tiny.id, installedIDs = ids)
+        assertTrue(plan.isValid)
+        assertEquals(listOf(tiny.id), plan.ids)
+        assertFalse(PackageLanguageSetup("ru", listOf("fr"), false, false)
+            .plan(catalog, translationId = tiny.id, installedIDs = ids).isValid)
+        for (auto in listOf(PackageLanguageSetup.AUTO_COMPACT, PackageLanguageSetup.AUTO_STRONG))
+            assertFalse(tiny.id in setup.plan(catalog, translationId = auto, installedIDs = ids).ids)
+    }
+
+    @Test fun realTinyArchiveVerifiesAndExtractsWhenSupplied() {
+        val input = System.getenv("KAT_TINY_ARCHIVE")
+        org.junit.Assume.assumeTrue(!input.isNullOrBlank())
+        val archive = File(checkNotNull(input))
+        val pack = catalog().single { it.id == PackageCatalog.TINY_ID }
+        val part = pack.parts.single()
+        PackageIntegrity.verify(archive, part.byteCount, part.sha256)
+        val scratch = java.nio.file.Files.createTempDirectory("kat-tiny-").toFile()
+        val destination = File(scratch, "out")
+        try {
+            PackageIntegrity.extract(archive, destination, pack)
+            PackageIntegrity.verifyDirectory(destination, pack.files)
+        } finally { scratch.deleteRecursively() }
+    }
+
     @Test fun installedManualDirectionsDoNotRequireAnotherTranslationModel() {
         val catalog = catalog()
         val installed = setOf("opus-tc-big-zle-de-int8", "opus-tc-big-de-zle-int8")
@@ -62,9 +133,8 @@ class PackageLanguageSetupTest {
         assertEquals(listOf(PackageCatalog.DEFAULT_TRANSLATION_ID), unsupported.ids)
         assertTrue(PackageLanguageSetup("ru", listOf("de"), false, false)
             .plan(catalog, translationId = PackageCatalog.INDEX_ID).isValid)
-        val compact = PackageLanguageSetup("ru", listOf("de"), false, false).plan(catalog, translationId = PackageCatalog.INDEX2B_ID)
-        assertTrue(compact.isValid)
-        assertEquals(listOf(PackageCatalog.INDEX2B_ID), compact.ids)
+        assertFalse(PackageLanguageSetup("ru", listOf("de"), false, false)
+            .plan(catalog, translationId = "index-translate-2b-q4km").isValid)
     }
 
     @Test fun opusDirectionPackagesRouteEveryDeclaredPair() {
@@ -103,7 +173,7 @@ class PackageLanguageSetupTest {
         assertEquals(listOf(PackageCatalog.INDEX_ID), strong.ids)
         val compact = PackageLanguageSetup("ru", listOf("en", "ja"), false, false).plan(catalog, translationId = PackageLanguageSetup.AUTO_COMPACT)
         assertTrue(compact.isValid)
-        assertEquals(listOf(PackageCatalog.DEFAULT_TRANSLATION_ID, PackageCatalog.INDEX2B_ID), compact.ids)
+        assertEquals(listOf(PackageCatalog.DEFAULT_TRANSLATION_ID, PackageCatalog.INDEX_ID), compact.ids)
         val englishOnly = PackageLanguageSetup("ru", listOf("en"), false, false).plan(catalog, translationId = PackageLanguageSetup.AUTO_COMPACT)
         assertEquals(listOf(PackageCatalog.DEFAULT_TRANSLATION_ID), englishOnly.ids)
         // Two own languages: both pair with every target; neither is treated as a target.

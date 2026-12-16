@@ -4,6 +4,29 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RecognitionPreparationTest {
+    @Test fun sharingRequiresTheSameCompatiblePackageAndAnUnrevokedLoad() {
+        for (pack in listOf("tinyasr-en-ru-uk", "whisper", "parakeet-v3")) {
+            val state = RecognitionPreparation()
+            val ru = RecognitionPreparation.key("ru", "automatic", pack)
+            val en = RecognitionPreparation.key("en", "automatic", pack)
+            val ticket = state.begin(ru)
+            assertFalse(state.isReady(en))
+            assertTrue(state.complete(ticket))
+            assertTrue(state.isReady(en))
+            assertFalse(state.isReady(RecognitionPreparation.key("en", "automatic", "different-pack")))
+            assertFalse(state.isReady(RecognitionPreparation.key("en", "automatic", null)))
+            state.invalidate()
+            assertFalse(state.isReady(ru))
+            assertFalse(state.isReady(en))
+        }
+    }
+
+    @Test fun systemRecognitionStillRequiresTheMatchingLocale() {
+        val ru = RecognitionPreparation.key("ru", "system", null)
+        val en = RecognitionPreparation.key("en", "system", null)
+        assertNotEquals(ru, en)
+    }
+
     @Test fun onlySuccessfulCurrentSelectionBecomesReady() {
         val state=RecognitionPreparation()
         val ticket=state.begin("whisper:ru")

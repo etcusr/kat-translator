@@ -46,7 +46,7 @@ class IndexScreenTest {
         ui.onNodeWithText("Настройки", useUnmergedTree=true).assertIsDisplayed()
         screenshot("settings")
         ui.onNodeWithTag("sheet.close").performClick()
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag("model.index"))
         ui.onNodeWithTag("model.index").assertExists()
         screenshot("models")

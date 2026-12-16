@@ -15,11 +15,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.openoffline.translator.android.packages.PackageCatalog
 
-/** Index 2B through the real text controls: RU→EN, EN→RU, cancel, unload and reload.
+/** Index 9B through the real text controls: RU→EN, EN→RU, cancel, unload and reload.
  * Optional -e articleFile <path under /data/local/tmp> supplies a local article; the
  * default text is synthetic so the test carries no private material. */
 @RunWith(AndroidJUnit4::class)
-class Index2BAppFlowTest {
+class Index9BAppFlowTest {
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
 
@@ -36,7 +36,7 @@ class Index2BAppFlowTest {
     }
 
     private fun report(row:JSONObject) = InstrumentationRegistry.getInstrumentation()
-        .sendStatus(0,Bundle().apply { putString("stream","\nKAT_INDEX2B ${row}\n") })
+        .sendStatus(0,Bundle().apply { putString("stream","\nKAT_INDEX9B ${row}\n") })
 
     @Test fun translateCancelReloadThroughTextControls() {
         lateinit var state:TranslatorState
@@ -44,11 +44,11 @@ class Index2BAppFlowTest {
         ui.runOnIdle {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
             state.mode="text";state.setHistory(false);state.changeRecordAudio(false);state.changeMemorySaving(false)
-            state.changeAutomaticSpeech(false);state.selectTranslation(PackageCatalog.MULTILINGUAL_BACKEND)
+            state.changeAutomaticSpeech(false);state.selectTranslation("index")
         }
         ui.waitUntil(120_000) { state.packages.restored.value }
         ui.runOnIdle {
-            assertNotNull("Index 2B package must be installed",state.packages.installedPath(PackageCatalog.INDEX2B_ID))
+            assertNotNull("Index 9B package must be installed",state.packages.installedPath(PackageCatalog.INDEX_ID))
             assertFalse("MTP stays a 9B-only policy",state.mtpActive)
             state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
         }
@@ -95,6 +95,6 @@ class Index2BAppFlowTest {
         ui.waitUntil(30_000) { !state.modelReady }
         run("after-reload",source,"ru","en",true)
         ui.runOnIdle { assertTrue(state.modelReady) }
-        InstrumentationRegistry.getInstrumentation().targetContext.filesDir.resolve("index2b-app-flow.json").writeText(rows.toString(2))
+        InstrumentationRegistry.getInstrumentation().targetContext.filesDir.resolve("index9b-app-flow.json").writeText(rows.toString(2))
     }
 }

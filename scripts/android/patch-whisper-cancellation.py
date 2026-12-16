@@ -7,6 +7,9 @@ legacy CPU overload. Keep vendor/Apple sources intact and fail on source drift.
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from kat_whisper_window import reuse_first_window
+
 
 def patch(source: str) -> str:
     def replace(old: str, new: str, count: int) -> None:
@@ -25,7 +28,7 @@ def patch(source: str) -> str:
     # Convolution, encoder, cross-attention and decoder all share this overload.
     replace("ggml_graph_compute_helper(sched, gf, n_threads)",
             "ggml_graph_compute_helper(sched, gf, n_threads, true, abort_callback, abort_callback_data)", 4)
-    return source
+    return reuse_first_window(source)
 
 
 if __name__ == "__main__":

@@ -19,9 +19,12 @@ data class PackageLanguageSetup(
         selectedVoices: Map<String, String> = emptyMap(),
         translationId: String = PackageCatalog.DEFAULT_TRANSLATION_ID,
         installedIDs: Set<String> = emptySet(),
+        recognitionChoice: String = "automatic",
+        onlineOnly: Boolean = false,
+        automaticRecognition: Boolean = recognitionChoice == "automatic",
     ): PackageSetupPlan {
         val selected = linkedMapOf<String, OfflinePackage>()
-        val available = catalog.filter { it.unavailableReason == null || it.id in installedIDs }
+        val available = catalog.filter { (!it.importOnly && it.unavailableReason == null) || it.id in installedIDs }
         fun byId(id: String) = available.firstOrNull { it.id == id && it.category == PackageCategory.TRANSLATION }
         val explicit = byId(translationId)
         val missingTranslation = mutableListOf<String>()
@@ -37,15 +40,21 @@ data class PackageLanguageSetup(
             return uncovered
         }
         when {
+            onlineOnly -> translation = null
             translationId == AUTO_STRONG -> {
                 translation = byId(PackageCatalog.INDEX_ID)?.also { selected[it.id] = it }
                 missingTranslation += languages.filter { translation?.supports(it) != true }
             }
-            translationId == AUTO_COMPACT -> {
-                // Weak devices: OPUS for every pair it covers, Index 2B once for the rest.
-                val uncovered = opusFor(pairs)
-                val fallback = byId(PackageCatalog.INDEX2B_ID)
-                if (uncovered.isNotEmpty() || pairs.isEmpty()) fallback?.let { selected[it.id] = it }
+            translationId == AUTO_COMPACT || explicit?.backend=="vox" -> {
+                // Use bundled VoxNexus, then OPUS pairs, and request Index only for uncovered languages.
+                val vox = byId(PackageCatalog.VOX_ID)
+                val uncovered = opusFor(pairs.filterNot { (a, b) ->
+                    val covered = vox != null && vox.supports(a) && vox.supports(b)
+                    if (covered) selected[vox!!.id] = vox
+                    covered
+                })
+                val fallback = byId(PackageCatalog.INDEX_ID)
+                if (uncovered.isNotEmpty()) fallback?.let { selected[it.id] = it }
                 missingTranslation += uncovered.flatMap { listOf(it.first, it.second) }.filter { fallback?.supports(it) != true }
                 translation = selected.values.firstOrNull { it.category == PackageCategory.TRANSLATION }
             }
@@ -63,8 +72,10 @@ data class PackageLanguageSetup(
         val missingRecognition = mutableListOf<String>()
         val missingSpeech = mutableListOf<String>()
         for (language in languages) {
-            if (recognition) {
-                val model = RecognitionRouting.recommended(available,language)
+            if (recognition && recognitionChoice != "system") {
+                val id = requireNotNull(RecognitionRouting.compatibleId(available, language, recognitionChoice,
+                    translationId, languages, installedIDs, automaticRecognition))
+                val model = RecognitionRouting.recommended(available, language, id)
                 if (model == null) missingRecognition += language else selected[model.id] = model
             }
             if (speech) {
@@ -74,11 +85,11 @@ data class PackageLanguageSetup(
             }
         }
         return PackageSetupPlan(selected.values.toList(), missingTranslation.distinct(), missingRecognition, missingSpeech,
-            languages.size >= 2 && primaryId.isNotBlank() && translation != null && missingTranslation.isEmpty())
+            languages.size >= 2 && primaryId.isNotBlank() && (onlineOnly || translation != null) && missingTranslation.isEmpty())
     }
 
     companion object {
-        /** Automatic translation: Index 9B on strong devices, OPUS (+ Index 2B fallback) on others. */
+        /** Automatic translation: Index 9B on strong devices, VoxNexus or OPUS first on others. */
         const val AUTO_STRONG = "auto:strong"
         const val AUTO_COMPACT = "auto:compact"
     }

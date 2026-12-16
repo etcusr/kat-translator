@@ -44,12 +44,12 @@ class RecognitionRoutingTest {
         for((language,id) in listOf("ru" to "gigaam-v3-int8","en" to "parakeet-v2-en-int8","de" to "whisper-large-v3-turbo-q8_0")) {
             val missing=all.filter { it.id!=id }
             assertNull(RecognitionRouting.recommended(missing,language))
-            assertTrue(PackageLanguageSetup(language,listOf("en"),true,false).plan(missing,translationId=PackageCatalog.INDEX2B_ID).missingRecognition.contains(language))
+            assertTrue(PackageLanguageSetup(language,listOf("en"),true,false).plan(missing,translationId=PackageCatalog.INDEX_ID).missingRecognition.contains(language))
             assertNull(RecognitionRouting.recommended(all.map { if(it.id==id)it.copy(unavailableReason="Unavailable") else it },language))
         }
     }
     @Test fun setupUsesTheSameThreeModelsWithoutDuplicates() {
-        val setup=PackageLanguageSetup("ru",listOf("en","de","fr"),true,false).plan(catalog(),translationId=PackageCatalog.INDEX2B_ID)
+        val setup=PackageLanguageSetup("ru",listOf("en","de","fr"),true,false).plan(catalog(),translationId=PackageCatalog.INDEX_ID)
         assertEquals(listOf("gigaam-v3-int8","parakeet-v2-en-int8","whisper-large-v3-turbo-q8_0"),setup.packages.filter { it.category==PackageCategory.RECOGNITION }.map { it.id })
     }
 }

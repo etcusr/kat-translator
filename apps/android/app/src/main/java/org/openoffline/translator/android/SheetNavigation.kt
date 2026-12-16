@@ -14,7 +14,7 @@ internal object SheetNavigation {
             route.startsWith("modelInfo:") || route.startsWith("modelLanguages:")->owner("models")
             route=="setup" || route=="opusDirections"->owner("models")
             route=="historyImage"->owner("history")
-            route=="models" && parents.lastOrNull()=="settings"->pop()
+            route=="models" && parents.lastOrNull()=="settings.speech"->pop()
             // Settings destinations inherit its Done action. Language voice settings
             // inherit the language picker's Done action. Both dismiss their owner.
             else->Destination("",emptyList())

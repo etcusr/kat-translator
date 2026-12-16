@@ -17,7 +17,7 @@ import org.openoffline.translator.inference.TranslationResult
 import java.io.File
 
 /** Opt-in: translates "id|text" lines from a file in the app cache with the installed Index model.
- * Arguments: file, target (default en), model (2b/9b). Prints results only; no content assertion. */
+ * Arguments: file, target (default en), model (9b). Prints results only; no content assertion. */
 @RunWith(AndroidJUnit4::class)
 class IndexTranslateProbe {
     @get:Rule val environment=UiTestEnvironment.wrap()
@@ -27,7 +27,8 @@ class IndexTranslateProbe {
         val args=InstrumentationRegistry.getArguments()
         val name=args.getString("file");assumeTrue("file argument required",name!=null)
         val target=args.getString("target") ?: "en"
-        val id=if(args.getString("model")=="9b")PackageCatalog.INDEX_ID else PackageCatalog.INDEX2B_ID
+        require(args.getString("model","9b")=="9b")
+        val id=PackageCatalog.INDEX_ID
         val context=inst.targetContext
         val store=PackageRepository(context)
         // Receipts are verified asynchronously after the repository starts.

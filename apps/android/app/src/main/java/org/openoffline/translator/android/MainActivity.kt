@@ -1,5 +1,6 @@
 package org.openoffline.translator.android
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -14,6 +15,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.BLACK), SystemBarStyle.dark(android.graphics.Color.BLACK))
         translator = ViewModelProvider(this)[TranslatorState::class.java]
+        // The user reviews their selection and taps Translate before any network request.
+        if (savedInstanceState == null && intent.action == Intent.ACTION_PROCESS_TEXT && intent.type == "text/plain") {
+            val selection = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
+            if (!selection.isNullOrBlank()) {
+                translator.mode = "text"
+                translator.input = selection
+            }
+        }
         setContent { KatApp(translator) { busy ->
             if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

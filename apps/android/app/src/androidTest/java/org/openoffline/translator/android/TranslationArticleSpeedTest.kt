@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Same articles through the real text controls for any installed backend.
- * -e backend opus|index2b|index, -e partner en|de|fr|es, -e ruFile / -e partnerFile (under /data/local/tmp), -e passes N. */
+ * -e backend opus|vox|index, -e partner en|de|fr|es, -e ruFile / -e partnerFile (under /data/local/tmp), -e passes N. */
 @RunWith(AndroidJUnit4::class)
 class TranslationArticleSpeedTest {
     val ui=createAndroidComposeRule<MainActivity>()

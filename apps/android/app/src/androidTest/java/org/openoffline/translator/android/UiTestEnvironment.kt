@@ -1,5 +1,7 @@
 package org.openoffline.translator.android
 
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
@@ -7,6 +9,14 @@ import org.junit.rules.TestRule
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+
+/** Enter through the same Settings row a user sees. */
+internal fun ComposeTestRule.openModels() {
+    onNodeWithTag("toolbar.models").assertDoesNotExist()
+    onNodeWithTag("toolbar.settings").performClick()
+    onNodeWithTag("settings.open.models").performScrollTo().performClick()
+    onNodeWithTag("models.list").assertIsDisplayed()
+}
 
 /** UI tests must not load a 9B model just by creating an Activity.
  * Restore the user's preference only after the Activity rule has closed. */
@@ -32,7 +42,7 @@ object UiTestEnvironment {
     private val changedKeys=setOf("unfinishedAutomaticModelLoad","automaticModelLoad","interfaceLanguage","recordingMode","recordingLimitMinutes",
         "recordingSilenceSeconds","whisperDateTimeRepair","recordingPreprocessing","recordingPreviewVerification","recognitionPreference",
         "historyRecordText","historyRecordAudio","historyRecordImages","translationModel","recognitionModel",
-        "source","target","manualSource","automaticSpeech","automaticSpeechVoice","automaticSpeechText","favoriteLanguages",
+        "source","target","manualSource","dialog.twoWay","setup.asrPolicy","automaticSpeech","automaticSpeechVoice","automaticSpeechText","favoriteLanguages",
         "historyCount","historyDays","audioCount","audioDays","imageCount","imageDays","memorySaving","playbackSpeed")
     private val journal get()=File(InstrumentationRegistry.getInstrumentation().targetContext.noBackupFilesDir,"ui-test-preferences.json")
     fun restore() {

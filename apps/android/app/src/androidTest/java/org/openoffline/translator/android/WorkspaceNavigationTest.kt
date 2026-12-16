@@ -25,7 +25,7 @@ class WorkspaceNavigationTest {
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
     @Test fun modelsSwipeKeepsWindowAndHeaderStable() {
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         ui.waitForIdle()
         val header=ui.onNodeWithTag("sheet.header").fetchSemanticsNode().boundsInRoot
         val window=ui.onNodeWithTag("sheet.container").fetchSemanticsNode().boundsInRoot
@@ -98,7 +98,7 @@ class WorkspaceNavigationTest {
         val settled=ui.onNodeWithTag("models.list").fetchSemanticsNode().boundsInRoot
         repeat(5) { ui.mainClock.advanceTimeBy(200);ui.waitForIdle();assertEquals(settled,ui.onNodeWithTag("models.list").fetchSemanticsNode().boundsInRoot) }
         ui.onNodeWithTag("sheet.close").performClick()
-        ui.onNodeWithTag("toolbar.models").performClick()
+        ui.openModels()
         assertEquals("Reopening starts at the top",initialPosition,listPosition())
         assertEquals(header,ui.onNodeWithTag("sheet.header").fetchSemanticsNode().boundsInRoot)
         ui.onNodeWithTag("sheet.close").performClick()
