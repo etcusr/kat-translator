@@ -25,6 +25,10 @@ data = plistlib.loads(open(sys.argv[1], 'rb').read())
 data['CFBundleShortVersionString'] = sys.argv[3]
 data['CFBundleVersion'] = sys.argv[4]
 data['KatBuildProfile'] = 'mac-app-store'
+# The source application passes its selection through Services. Only the Store
+# build delegates Option-1 to AppKit. Direct builds register it in Carbon.
+selection, = [s for s in data['NSServices'] if s.get('NSMessage') == 'translateSelection']
+selection['NSKeyEquivalent'] = {'default': '~1'}
 # Store build carries no TLS/crypto library; HTTPS is the OS stack (as iOS).
 data['ITSAppUsesNonExemptEncryption'] = False
 open(sys.argv[2], 'wb').write(plistlib.dumps(data, sort_keys=False))
@@ -64,6 +68,12 @@ if [ -n "$UNREADABLE" ]; then
   echo "Store app contains a path inaccessible to other users: $UNREADABLE" >&2
   exit 1
 fi
+plutil -extract NSServices xml1 -o - "$APP/Contents/Info.plist" | python3 -c '
+import plistlib, sys
+service, = [s for s in plistlib.loads(sys.stdin.buffer.read()) if s.get("NSMessage") == "translateSelection"]
+if service.get("NSKeyEquivalent", {}).get("default") != "~1" or "public.utf8-plain-text" not in service["NSSendTypes"]:
+    sys.exit("Missing Option-1 translation service in Mac App Store archive")
+'
 # Development-only test bundles must never reach the store package.
 if find "$APP" -name '*.xctest' | grep -q .; then echo "xctest bundle in archive" >&2; exit 1; fi
 codesign --verify --deep --strict "$APP"

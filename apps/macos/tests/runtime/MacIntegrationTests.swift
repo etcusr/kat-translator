@@ -1,6 +1,7 @@
 import XCTest
 import AppKit
 import Carbon
+import ApplicationServices
 import Combine
 import AVFoundation
 import OfflineCore
@@ -26,30 +27,359 @@ import SwiftUI
         XCTAssertTrue(packages.files(for: .ocr(.japanese)).isEmpty)
         XCTAssertNil(packages.downloadProgress(for: .translation))
     }
-    func testSelectionClipboardFallbackRestoresRichDataButPreservesNewerCopies() throws {
+    func testDirectShortcutReadsOnlyCurrentSelectionAndRetriesAnUnreadyBrowser() async {
+        var reads = 0
+        var waits = 0
+        var current = true
+        let hit = await MacSelectedText.resolve(isCurrent: { current }, read: {
+            reads += 1
+            return reads == 1 ? nil : "bus stop"
+        }, wait: { _ in waits += 1 })
+        XCTAssertEqual(hit, "bus stop")
+        XCTAssertEqual(waits, 1)
+        XCTAssertEqual(reads, 2)
+        let immediate = await MacSelectedText.resolve(isCurrent: { true }, read: { "station" },
+            wait: { _ in XCTFail("No delay for a ready selection") })
+        XCTAssertEqual(immediate, "station")
+        let switched = await MacSelectedText.resolve(isCurrent: { current }, read: {
+            reads += 1
+            return nil
+        }, wait: { _ in current = false })
+        XCTAssertNil(switched)
+        XCTAssertEqual(reads, 3)
+        let cancelled = await MacSelectedText.resolve(isCurrent: { true }, read: { nil },
+            wait: { _ in throw CancellationError() })
+        XCTAssertNil(cancelled)
+        let stale = await MacSelectedText.resolve(isCurrent: { current }, read: { XCTFail("Stale target"); return "other" })
+        XCTAssertNil(stale)
+    }
+
+    func testSelectionReadsOnlyNonblankPlainOrAttributedText() {
+        XCTAssertEqual(MacSelectedText.nonblank("the station"), "the station")
+        XCTAssertEqual(MacSelectedText.nonblank(NSAttributedString(string: "К вокзалу")), "К вокзалу")
+        XCTAssertNil(MacSelectedText.nonblank(NSAttributedString(string: " ")))
+        XCTAssertNil(MacSelectedText.nonblank(12))
+        XCTAssertNil(MacSelectedText.nonblank(nil))
+    }
+
+    func testOnlyExactDeclaredSelectionServiceNamesAreAccepted() throws {
+        let services = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "NSServices") as? [[String: Any]])
+        XCTAssertTrue(MacSelectedText.matchesService("Translate in Kat translator", declarations: services))
+        XCTAssertTrue(MacSelectedText.matchesService("Перевести в Kat translator", declarations: services))
+        for title in ["", "Translate", "Translate in Kat translator 2", "Copy", "Kat translator"] {
+            XCTAssertFalse(MacSelectedText.matchesService(title, declarations: services))
+        }
+        let other: [[String: Any]] = [["NSMenuItem": ["default": "Other"], "NSMessage": "somethingElse"]]
+        XCTAssertFalse(MacSelectedText.matchesService("Other", declarations: other))
+    }
+
+    func testOnlyNonemptySelectedRangesAreRequested() throws {
+        for (start, length, valid) in [(0,1,true),(17,12,true),(0,0,false),(-1,4,false),(3,-1,false),(Int.max,1,false)] {
+            var range = CFRange(location: start, length: length)
+            let value = try XCTUnwrap(AXValueCreate(.cfRange, &range))
+            XCTAssertEqual(MacSelectedText.isNonemptyRange(value), valid)
+        }
+        XCTAssertFalse(MacSelectedText.isNonemptyRange("page" as CFString))
+    }
+
+    func testSystemServiceOwnsSelectionKeyAndKeepsDirectBindings() throws {
+        let suite = "kat.services." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let direct = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        XCTAssertEqual(direct.shortcut(for: .selectedText)?.label, "⌥1")
+        let custom = MacShortcut(keyCode: 23, modifiers: [.control, .option, .shift], character: "5")
+        XCTAssertNil(direct.set(custom, for: .selectedText))
+        let store = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: true)
+        XCTAssertNil(store.shortcut(for: .selectedText))
+        XCTAssertNil(HotkeySettingsView.helpKey(for: .selectedText, settings: store))
+        XCTAssertEqual(store.shortcut(for: .screenRegion)?.label, "⌥2")
+        XCTAssertEqual(store.shortcut(for: .clipboardText)?.label, "⌥3")
+        XCTAssertNil(store.set(nil, for: .clipboardText))
+        XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+            .shortcut(for: .selectedText), custom)
+        store.reset()
+        XCTAssertNil(store.shortcut(for: .selectedText))
+    }
+
+    func testDirectSelectionChecksGrantsWithoutPromptWhenRequestsAreUnavailable() async {
+        let prompt = MacSelectionAccess.allowsPrompt(scoped: true, sandboxed: true)
+        XCTAssertFalse(prompt)
+        XCTAssertFalse(MacSelectionAccess.allowsPrompt(scoped: false, sandboxed: false))
+        XCTAssertTrue(MacSelectionAccess.allowsPrompt(scoped: true, sandboxed: false))
+        for granted in [false, true] {
+            var checks: [Bool] = []
+            let result = await MacSelectionAccess.resolve(
+                allowPrompt: prompt, context: { .source },
+                check: { checks.append($0); return granted },
+                wait: { XCTFail("No consent panel to wait for") })
+            XCTAssertEqual(result, granted ? .ready : .unavailable)
+            XCTAssertEqual(checks, [false])
+        }
+    }
+
+    func testShortcutGuideUsesActiveBindingsOnly() throws {
+        let suite = "kat.shortcut.guide." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults)
+        func key(_ action: MacShortcutAction) -> String? {
+            HotkeySettingsView.helpKey(for: action, settings: settings)
+        }
+        XCTAssertEqual(key(.selectedText), "⌥1")
+        XCTAssertEqual(key(.screenRegion), "⌥2")
+        XCTAssertEqual(key(.clipboardText), "⌥3")
+        XCTAssertNil(key(.submit))
+        let custom = MacShortcut(keyCode: 23, modifiers: [.control, .option, .shift], character: "5")
+        XCTAssertNil(settings.set(custom, for: .selectedText))
+        XCTAssertEqual(key(.selectedText), custom.label)
+        settings.registrationErrors[.selectedText] = "Busy"
+        XCTAssertNil(key(.selectedText))
+        settings.registrationErrors.removeAll()
+        XCTAssertNil(settings.set(nil, for: .selectedText))
+        XCTAssertNil(key(.selectedText))
+    }
+
+    func testUnavailableSelectionKeepsEditorInFocusWithoutInstructions() {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        var opened = 0
+        integration.showMain = { opened += 1 }
+        let windows = Set(NSApp.windows.map(ObjectIdentifier.init))
+        integration.selectionMissing(inEditor: true)
+        XCTAssertEqual(opened, 0)
+        XCTAssertNil(integration.message)
+        XCTAssertEqual(Set(NSApp.windows.map(ObjectIdentifier.init)), windows)
+        XCTAssertEqual(integration.textRequestID, 0)
+        integration.selectionMissing(inEditor: false)
+        XCTAssertEqual(opened, 1)
+        XCTAssertEqual(integration.message, L10n.text("Выделенный текст недоступен."))
+    }
+
+    func testSelectionResumesOnceAfterAppConsentWithoutASecondShortcut() async {
+        var calls: [Bool] = []
+        var tick = 0
+        let result = await MacSelectionAccess.resolve(allowPrompt: true,
+            context: { tick == 1 ? .systemPanel : .source },
+            check: { prompt in calls.append(prompt); return tick >= 3 },
+            wait: { tick += 1 })
+        XCTAssertEqual(result, .ready)
+        XCTAssertEqual(calls, [false, true, false, false])
+        XCTAssertEqual(tick, 3)
+    }
+
+    func testSelectionSkipsPromptsForGrantsAndDoesNotNagAfterDenial() async {
+        for hasAccess in [true, false] {
+            var calls: [Bool] = []
+            let result = await MacSelectionAccess.resolve(allowPrompt: hasAccess, context: { .source },
+                check: { prompt in calls.append(prompt); return hasAccess }, wait: { XCTFail("No pending dialog") })
+            XCTAssertEqual(result, hasAccess ? .ready : .unavailable)
+            XCTAssertEqual(calls, [false])
+        }
+    }
+
+    func testSelectionStopsOnAppSwitchExpiryOrCancellation() async {
+        var calls: [Bool] = []
+        var focus = MacSelectionAccess.Focus.source
+        let switched = await MacSelectionAccess.resolve(allowPrompt: true, context: { focus },
+            check: { calls.append($0); return false }, wait: { focus = .changed })
+        XCTAssertEqual(switched, .changed)
+        XCTAssertEqual(calls, [false, true])
+        let cancelled = await MacSelectionAccess.resolve(allowPrompt: true, context: { .source },
+            check: { _ in false }, wait: { throw CancellationError() })
+        XCTAssertEqual(cancelled, .changed)
+        var prompts = 0
+        let denied = await MacSelectionAccess.resolve(allowPrompt: true, context: { .source },
+            check: { prompt in if prompt { prompts += 1 }; return false }, wait: {})
+        XCTAssertEqual(denied, .unavailable)
+        XCTAssertEqual(prompts, 1)
+    }
+
+    func testGrantedShortcutAndNativeApprovalNeverOpenSettings() async {
+        for alreadyAuthorized in [true, false] {
+            var ticks = 0
+            var prompts = 0
+            let decision = await MacSelectionAccess.resolve(
+                allowPrompt: true, context: { ticks == 1 ? .systemPanel : .source },
+                check: { prompt in
+                    if prompt { prompts += 1 }
+                    return alreadyAuthorized || ticks == 2
+                },
+                guide: .init(show: { _ in XCTFail("Unnecessary guide"); return false },
+                             granted: { XCTFail("Already in source") }),
+                wait: { ticks += 1 })
+            XCTAssertEqual(decision, .ready)
+            XCTAssertEqual(prompts, alreadyAuthorized ? 0 : 1)
+            XCTAssertEqual(ticks, alreadyAuthorized ? 0 : 2)
+        }
+    }
+
+    func testRepeatedShortcutCannotRetargetGuideToSettingsOrASystemPanel() {
+        let me = ProcessInfo.processInfo.processIdentifier
+        let source = me + 1
+        let another = me + 2
+        let settings = MacSelectionAccess.settingsBundleID
+        func keepsWaiting(_ pid: pid_t?, _ id: String?, regular: Bool = true) -> Bool {
+            MacSelectionAccess.isGuideRepeat(source: source, active: pid, bundleID: id, regular: regular)
+        }
+        XCTAssertTrue(keepsWaiting(source, "org.example.Editor"))
+        XCTAssertTrue(keepsWaiting(another, settings))
+        XCTAssertTrue(keepsWaiting(me, Bundle.main.bundleIdentifier))
+        XCTAssertTrue(keepsWaiting(nil, nil, regular: false))
+        XCTAssertTrue(keepsWaiting(another, "org.example.Panel", regular: false))
+        XCTAssertFalse(keepsWaiting(another, "org.example.OtherEditor"))
+        XCTAssertFalse(keepsWaiting(another, "org.example.Editor"))
+    }
+
+    func testSilentPermissionRequestAfterGuideOffersButtonWithoutLongWait() async {
+        var ticks = 0
+        var prompts = 0
+        let result = await MacSelectionAccess.resolve(allowPrompt: true, context: { .source },
+            check: { if $0 { prompts += 1 }; return false }, wait: { ticks += 1 })
+        XCTAssertEqual(result, .unavailable)
+        XCTAssertEqual(prompts, 1)
+        XCTAssertEqual(ticks, 5)
+    }
+
+    func testSilentPromptOpensSettingsOnceAndResumesOnlyInOriginalApp() async {
+        var ticks = 0
+        var opened = 0
+        var prompts = 0
+        var returns = 0
+        var focus = MacSelectionAccess.Focus.source
+        let result = await MacSelectionAccess.resolve(
+            allowPrompt: true, context: { focus }, check: { prompt in
+                if prompt { prompts += 1 }
+                XCTAssertNotEqual(focus, .systemPanel)
+                return ticks >= 30
+            }, guide: .init(show: { open in
+                XCTAssertTrue(open)
+                XCTAssertEqual(ticks, 5)
+                opened += 1
+                focus = .settings
+                return true
+            }, granted: {
+                XCTAssertEqual(focus, .settings)
+                returns += 1
+            }), wait: {
+                ticks += 1
+                if ticks == 8 { focus = .systemPanel }
+                if ticks == 32 { focus = .settings }
+                if ticks == 38 { focus = .source }
+            })
+        XCTAssertEqual(result, .ready)
+        XCTAssertEqual(ticks, 38)
+        XCTAssertEqual(opened, 1)
+        XCTAssertEqual(returns, 1)
+        XCTAssertEqual(prompts, 1)
+    }
+
+    func testSettingsWaitAbortsOnSwitchRefusalExpiryOrCancellation() async {
+        for event in ["switch", "refused", "expiry", "cancel", "failedOpen"] {
+            var ticks = 0
+            var focus = MacSelectionAccess.Focus.source
+            var attempts = 0
+            let result = await MacSelectionAccess.resolve(
+                allowPrompt: true, context: { focus }, check: { _ in false },
+                guide: .init(show: { _ in
+                    attempts += 1
+                    focus = .settings
+                    return event != "failedOpen"
+                }, granted: { XCTFail("No access") }),
+                wait: {
+                    ticks += 1
+                    guard ticks == 8 else { return }
+                    switch event {
+                    case "switch": focus = .changed
+                    case "refused": focus = .source
+                    case "cancel": throw CancellationError()
+                    default: break
+                    }
+                })
+            XCTAssertEqual(attempts, 1)
+            XCTAssertEqual(result, event == "failedOpen" ? .unavailable : .changed)
+            XCTAssertLessThanOrEqual(ticks, 365)
+        }
+    }
+
+    func testSystemAlreadyOpenedSettingsAndRevokedAccessBeforeReturn() async {
+        var focus = MacSelectionAccess.Focus.source
+        var calls: [Bool] = []
+        var tick = 0
+        let result = await MacSelectionAccess.resolve(
+            allowPrompt: true, context: { focus }, check: { _ in tick == 2 },
+            guide: .init(show: { open in calls.append(open); return true },
+                         granted: { focus = .source }),
+            wait: { tick += 1; if tick == 1 { focus = .settings } })
+        XCTAssertEqual(result, .changed)
+        XCTAssertEqual(calls, [false])
+    }
+
+    func testSelectionGuideDoesNotTakeFocusAndCloses() throws {
+        let before = NSApp.keyWindow
+        let guide = MacSelectionGuide(target: "Kat Sample", cancel: {})
+        defer { guide.dismiss() }
+        XCTAssertTrue(guide.present(openSettings: false))
+        let window = try XCTUnwrap(NSApp.windows.first { $0.identifier?.rawValue == "kat.selection.guide" })
+        XCTAssertTrue(window.styleMask.contains(.nonactivatingPanel))
+        XCTAssertGreaterThan(window.frame.height, 120)
+        XCTAssertEqual(NSApp.keyWindow, before)
+        guide.showGranted()
+        XCTAssertEqual(NSApp.keyWindow, before)
+        guide.dismiss()
+        XCTAssertFalse(window.isVisible)
+    }
+
+    func testSelectionOptionsScopeTheCheckAndRequestToExactlyOneApp() throws {
+        #if compiler(>=6.4.4)
+        guard #available(macOS 27.3, *) else { throw XCTSkip("macOS 27.3 SDK required") }
+        let app = "org.example.KatTestEditor"
+        let key = kAXTrustedCheckOptionTargetBundleIdentifier as String
+        let promptKey = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+        for prompt in [false, true] {
+            let options = try XCTUnwrap(MacSelectionAccess.scopedOptions(bundleID: app, prompt: prompt))
+            XCTAssertEqual(Set(options.keys), [key, promptKey])
+            XCTAssertEqual(options[key] as? String, app)
+            XCTAssertEqual(options[promptKey] as? Bool, prompt)
+            let invalid: [String?] = [nil, "", "*", "com.foo.*", "a,b", "com.test\n", "com..test", " ",
+                Bundle.main.bundleIdentifier, kAXTrustedCheckTargetAllApplications as String]
+            for id in invalid {
+                XCTAssertNil(MacSelectionAccess.scopedOptions(bundleID: id, prompt: prompt))
+            }
+        }
+        #else
+        XCTAssertFalse(MacSelectionAccess.supportsScopedRequests)
+        XCTAssertNil(MacSelectionAccess.scopedOptions(bundleID: "org.example.KatTestEditor", prompt: true))
+        #endif
+    }
+
+    func testServiceUsesOnlySuppliedTextAndLeavesRichPasteboardUntouched() throws {
         let board = NSPasteboard.withUniqueName()
         defer { board.releaseGlobally() }
         let item = NSPasteboardItem()
-        item.setString("Existing clipboard", forType: .string)
-        let rich = NSAttributedString(string: "Existing clipboard", attributes: [.font: NSFont.boldSystemFont(ofSize: 18)])
-        let richData = try rich.data(from: NSRange(location: 0, length: rich.length), documentAttributes: [.documentType: NSAttributedString.DocumentType.rtf])
+        item.setString("Where is the station?", forType: .string)
+        let richData = Data("{\\rtf1 Selected text}".utf8)
         item.setData(richData, forType: .rtf)
         board.writeObjects([item])
-        let original = try XCTUnwrap(MacClipboardSnapshot.capture(board))
-        board.clearContents(); board.setString("Selection", forType: .string)
-        original.restore(board, ifUnchangedSince: board.changeCount)
-        XCTAssertEqual(board.string(forType: .string), "Existing clipboard")
-        XCTAssertEqual(board.data(forType: .rtf), richData)
         let version = board.changeCount
-        board.clearContents(); board.setString("User's newer copy", forType: .string)
-        original.restore(board, ifUnchangedSince: version)
-        XCTAssertEqual(board.string(forType: .string), "User's newer copy")
-        board.clearContents()
-        let empty = try XCTUnwrap(MacClipboardSnapshot.capture(board))
-        board.setString("Selection", forType: .string)
-        empty.restore(board, ifUnchangedSince: board.changeCount)
-        XCTAssertNil(board.string(forType: .string))
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        defer { integration.cancel() }
+        integration.showPermissionWarning(.selection)
+        XCTAssertNil(integration.selectionAccessLabel, "No target means no app permission button")
+        integration.requestAccessibility()
+        var error: NSString?
+        integration.translateSelection(board, userData: nil, error: &error)
+        XCTAssertNil(error)
+        XCTAssertEqual(integration.text, "Where is the station?")
+        XCTAssertFalse(integration.needsAccessibility)
+        XCTAssertFalse(integration.needsScreenCapture)
+        XCTAssertNil(integration.message)
+        XCTAssertEqual(board.changeCount, version)
+        XCTAssertEqual(board.string(forType: .string), "Where is the station?")
+        XCTAssertEqual(board.data(forType: .rtf), richData)
     }
+
     func testVoxPriorityForCompactMacAndIndexFallback() throws {
         let defaults = UserDefaults.standard
         let key = "deviceProbeResult"
@@ -495,7 +825,7 @@ import SwiftUI
         XCTAssertTrue(key.matches(try event(76, .numericPad)))
         XCTAssertFalse(key.matches(try event(36, .shift)))
     }
-    // Audit 22.10 (B9): the 1 Hz permission poll must not republish unchanged state.
+    // Activation without an outstanding request must not republish unchanged state.
     func testUnchangedPermissionPollDoesNotRedrawWindow() {
         let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
         let integration = model.integration
@@ -503,9 +833,9 @@ import SwiftUI
         integration.applyPermissionStatus(accessibility: true, screenCapture: true)
         var changes = 0
         let token = integration.objectWillChange.sink { _ in changes += 1 }
-        for _ in 0..<5 { integration.applyPermissionStatus(accessibility: true, screenCapture: true) }
+        for _ in 0..<5 { integration.refreshPermissions() }
         token.cancel()
-        XCTAssertEqual(changes, 0, "an idle permission poll redraws observers every second")
+        XCTAssertEqual(changes, 0, "an idle permission check should not redraw observers")
     }
     // Audit 22.10 (B7): only the running capture engine may finish a recording.
     func testUnrelatedEngineConfigurationChangeDoesNotFinishRecording() {
@@ -516,17 +846,22 @@ import SwiftUI
         XCTAssertFalse(recorder.engineConfigurationChanged(nil))
         XCTAssertEqual(finished, 0)
     }
-    // Audit 22.10 (B19): restoring the clipboard keeps the preferred (first) representation.
-    func testClipboardRestorePreservesTypeOrder() throws {
+    // A service request without text cannot silently fall back to another pasteboard.
+    func testNonTextServiceRequestPreservesTypeOrder() throws {
         let board = NSPasteboard.withUniqueName(); defer { board.releaseGlobally() }
         let item = NSPasteboardItem()
         let types = ["com.example.kat.a", "com.example.kat.b", "com.example.kat.c", "com.example.kat.d", "com.example.kat.e", "com.example.kat.f"].map { NSPasteboard.PasteboardType(rawValue: $0) }
         for (index, type) in types.enumerated() { item.setData(Data("value \(index)".utf8), forType: type) }
         board.clearContents(); board.writeObjects([item])
         let original = try XCTUnwrap(board.pasteboardItems?.first?.types)
-        let snapshot = try XCTUnwrap(MacClipboardSnapshot.capture(board))
-        board.clearContents(); board.setString("Selection", forType: .string)
-        snapshot.restore(board, ifUnchangedSince: board.changeCount)
+        let version = board.changeCount
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        var error: NSString?
+        model.integration.translateSelection(board, userData: nil, error: &error)
+        XCTAssertNotNil(error)
+        XCTAssertTrue(model.integration.text.isEmpty)
+        XCTAssertNil(model.integration.selectionAccessLabel)
+        XCTAssertEqual(board.changeCount, version)
         XCTAssertEqual(board.pasteboardItems?.first?.types, original)
     }
     // Audit 22.10 (B28): the test host must not auto-load the owner's models while tests run.

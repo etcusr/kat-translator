@@ -2,6 +2,8 @@
 
 [English](ARCHITECTURE.md) | **Русский**
 
+**[Перевод выделения на Mac](macos/README.ru.md) · 17 декабря 2026.** В прямой сборке Kat регистрирует ⌥1 через Carbon. На macOS 27.3 первый запрос относится к приложению, где выделили текст. Если системное окно не появилось, Kat один раз открывает настройки и ждёт до 90 секунд. После возврата проверяет процесс, фокус и доступ. Текст считывается из текущего выделения. При задержке браузера Kat повторяет чтение через 60 мс и ещё через 120 мс. В сборке 92 для Mac App Store выделение передаётся через службу macOS. Команда буфера обмена работает отдельно.
+
 [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md)
 
 **Android 0.5.0.** По умолчанию включён «Офлайн». В «Авто» речь переводится на устройстве. Текст и снимки можно переводить через ChatGPT с переходом на локальную модель при сбое. В «Онлайн» по отдельному согласию передаётся готовая расшифровка речи. Для сетевого перевода изображение отправляется целиком. Аудиофайлы и озвучка остаются на устройстве. При переключении в «Офлайн» согласие сохраняется. Его можно отозвать без выхода из аккаунта.
@@ -130,7 +132,7 @@ Android `kat_media` включает общий модуль `Privacy/InferenceP
 | Apple ASR | `shared/apple/ASR`, `shared/packages/OfflineCore/Sources/OfflineCore/RecognitionCatalog.swift` | Whisper/Meta/Ultra и политика выбора |
 | Apple TTS/OCR | `shared/apple/Speech`, `shared/apple/Camera`, `shared/native/app` | Локальные голоса, платформенные/OCR adapters |
 | Apple история/настройки | `shared/apple/History`, `shared/apple/Settings` | Общие экраны и сохранение |
-| Mac интеграция | `apps/macos/MacIntegration.swift`, `MacGlobalHotkeys.swift`, `ScreenRegionCapture.swift`, `MacShortcuts.swift` | Выделение, буфер, «Службы» и область экрана используют язык перевода из главного окна. |
+| Интеграция Mac | `apps/macos/MacIntegration.swift`, `MacGlobalHotkeys.swift`, `MacShortcuts.swift`, `HotkeySettingsView.swift`, `ScreenRegionCapture.swift` | Горячие клавиши, разрешения, выделение, службы, буфер и область экрана |
 | Android UI | `apps/android/app/src/main/java/org/openoffline/translator/android/KatApp.kt`, `MainActivity.kt` | Compose/workspaces/lifecycle |
 | Android speech/OCR | там же `SystemSpeechRecognizer.kt`, `OcrRouting.kt`, `MlKitOcr.kt`, `packages/RecognitionRouting.kt` | Выбор engine и явного source language |
 | Android пакеты | там же `packages/PackageRepository.kt`, `PackageDownloads.kt`, `PackageDownloadService.kt` | Integrity, lifecycle и загрузки |

@@ -2,6 +2,9 @@
 
 [English](README.md) | **Русский**
 
+- [Перевод выделения на Mac](macos/README.ru.md) · ⌥1 в прямой сборке 92 и проверка в Brave · 17 декабря 2026
+- [Отправка Kat 1.4.0 на проверку Apple](publication/kat-apple-1.4.0-2026-12-15.ru.md) · iOS и iPadOS 84, Mac 90
+
 - Android 0.5.1 (25) · [Русский ↔ вьетнамский на Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.ru.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md) · 16 декабря 2026
 - [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
@@ -34,7 +37,7 @@
 
 | Документ | Назначение |
 |---|---|
-| [Mac](macos/README.ru.md) | Сборки для Mac App Store и прямой загрузки, упаковка, заметки о тестах, история сборок |
+| [Mac](macos/README.ru.md) | Перевод выделения по ⌥1, первый доступ, различия прямой сборки и Mac App Store, сборка и тестирование |
 | [Приложение Android](../apps/android/README.ru.md) · [Установка и сборка Android](android/INSTALL.ru.md) · [Архитектура Android](android/README.ru.md) | Выпуск Android, сборка и история переноса |
 | [Карта каталогов](android/PLATFORM_LAYOUT.ru.md) | Структура каталогов для всех платформ |
 | [Хранилище пакетов Android](android/PACKAGE-STORAGE.ru.md) · [Медиа-runtime Android](android/MEDIA.ru.md) | Технические справки |

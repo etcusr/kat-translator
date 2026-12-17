@@ -1,6 +1,470 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Доступ к выделению": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к выделению"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access to selected text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso al texto seleccionado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metne erişim"
+          }
+        }
+      }
+    },
+    "Доступ разрешён": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ разрешён"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access granted"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso permitido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim verildi"
+          }
+        }
+      }
+    },
+    "Нажмите «+» в списке доступа и выберите Kat translator.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «+» в списке доступа и выберите Kat translator."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click + in the access list and select Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa + en la lista de acceso y selecciona Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim listesinde + düğmesini tıklayıp Kat translator’ı seçin."
+          }
+        }
+      }
+    },
+    "Нажмите «Choose Apps» и разрешите доступ к «%@».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Choose Apps» и разрешите доступ к «%@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click Choose Apps and allow access to %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa «Elegir apps» y permite el acceso a «%@»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Uygulamaları Seç”i tıklayıp “%@” için erişime izin verin."
+          }
+        }
+      }
+    },
+    "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the text selected. Translation starts automatically when you return to %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el texto seleccionado. La traducción empezará al volver a «%@»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni seçili bırakın. “%@” uygulamasına döndüğünüzde çeviri otomatik olarak başlar."
+          }
+        }
+      }
+    },
+    "Вернитесь в «%@». Kat переведёт выделенный текст.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернитесь в «%@». Kat переведёт выделенный текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to %@. Kat will translate the selected text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a «%@». Kat traducirá el texto seleccionado."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” uygulamasına dönün. Kat seçili metni çevirecek."
+          }
+        }
+      }
+    },
+    "Настроить в macOS…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить в macOS…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up in macOS…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar en macOS…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS’te ayarla…"
+          }
+        }
+      }
+    },
+    "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default ⌥1. Change it in Keyboard Shortcuts → Services → Text → Translate in Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por omisión ⌥1. Puedes cambiarlo en Funciones rápidas de teclado → Servicios → Texto → Translate in Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saptanmış kısayol ⌥1. Klavye Kestirmeleri → Servisler → Metin → Translate in Kat translator bölümünden değiştirebilirsiniz."
+          }
+        }
+      }
+    },
+    "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If macOS asks, click Choose Apps and select “%@”. Kat does not need control of your entire Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si macOS te lo pide, pulsa Elegir apps y selecciona «%@». Kat no necesita controlar todo el Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS sorarsa Uygulamaları Seç’i tıklayın ve “%@” uygulamasını seçin. Kat’in tüm Mac’i denetlemesi gerekmez."
+          }
+        }
+      }
+    },
+    "Как пользоваться горячими клавишами": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться горячими клавишами"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use keyboard shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo usar los atajos de teclado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klavye kestirmeleri nasıl kullanılır?"
+          }
+        }
+      }
+    },
+    "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Kat running to use these shortcuts in other apps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja Kat abierta para usar estos atajos en otras apps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kestirmeleri diğer uygulamalarda kullanmak için Kat’i açık bırakın."
+          }
+        }
+      }
+    },
+    "Выделите текст в приложении и нажмите сочетание для перевода.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выделите текст в приложении и нажмите сочетание для перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select text in an app and press the shortcut to translate it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona texto en una app y pulsa el atajo para traducirlo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamada metni seçin ve çevirmek için kestirmeye basın."
+          }
+        }
+      }
+    },
+    "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the shortcut and drag around the text. Screen Recording permission is needed to capture the area."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el atajo y arrastra para rodear el texto. La captura requiere permiso para grabar la pantalla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeye basın ve metnin çevresini sürükleyerek seçin. Görüntüyü almak için ekran kaydı izni gerekir."
+          }
+        }
+      }
+    },
+    "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the text (⌘C), then press the shortcut to translate it from the clipboard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia el texto (⌘C) y pulsa el atajo para traducirlo desde el portapapeles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni kopyalayın (⌘C) ve panodan çevirmek için kestirmeye basın."
+          }
+        }
+      }
+    },
+    "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a selection is unavailable, open Privacy & Security → System & App Protection Override. Add Kat translator, click Choose Apps and select the apps you use. Choose At Any Time for access without repeated prompts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si no se puede leer la selección, abre Privacidad y seguridad → System & App Protection Override. Añade Kat translator, pulsa Choose Apps y elige las apps que uses. Selecciona At Any Time para evitar solicitudes repetidas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçime erişilemiyorsa Gizlilik ve Güvenlik → System & App Protection Override bölümünü açın. Kat translator’ı ekleyin, Choose Apps’e tıklayıp ilgili uygulamaları seçin. Her seferinde izin sorulmaması için At Any Time’ı seçin."
+          }
+        }
+      }
+    },
+    "Открыть настройки доступа…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть настройки доступа…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open permission settings…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de acceso…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim ayarlarını aç…"
+          }
+        }
+      }
+    },
     "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)": {
       "extractionState": "manual",
       "localizations": {

@@ -2,11 +2,13 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**17 December 2026 · [Mac selection translation](macos/README.md).** Direct build 1.4.0 (92) registers ⌥1 in Kat. It requests the foreground app’s accessibility role before reading the selection. On macOS 27.3, a live test started with permission removed. Kat opened access settings and translated the selection from Brave after approval. The separate sandboxed 92 experiment uses a macOS Service whose shortcut depends on the source app. Store package 1.4.0 (90) is unchanged.
+
 **16 December 2026.** [Android 0.5.1 (25)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
 
 For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md).
 
-App Store 1.4.0 candidates were built and signed locally for iOS and iPadOS (84) and macOS (90). No upload was made for these builds. Earlier release entries follow.
+**Kat 1.4.0.** Builds 84 for iOS and iPadOS and 90 for Mac were [submitted to Apple](publication/kat-apple-1.4.0-2026-12-15.md) on 15 December 2026 Pacific time. Both were waiting for review at submission. The build 92 shortcut changes came later.
 
 **Kat 1.3.1 for Apple, December 14, 2026.** Submitted iOS and iPadOS (82) and Mac App Store (86) for review. Auto prioritizes VoxNexus on less powerful devices. Separate OPUS downloads cover Finnish with English and Russian. Upgrade removes Index 2B. Mac shortcuts use the target language from the main window. [Checks and limits](publication/apple-1.3.1-2026-12-14.md).
 

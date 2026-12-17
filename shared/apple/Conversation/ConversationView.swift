@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 import UIKit
 #else
 import AppKit
+import Combine
 #endif
 import OfflineCore
 private enum TranslatorInput: String, CaseIterable { case voice, text, camera }
@@ -25,7 +26,6 @@ struct ConversationView: View {
     @ObservedObject private var imageModel: CameraModel
     @ObservedObject private var imageTranslation: ImageTranslationSession
     @ObservedObject private var integration: MacIntegration
-    private let permissionTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     #endif
     @AppStorage("recordingMode") private var recordingMode: RecordingMode = .toggle
     @AppStorage("automaticSpeechVoice") private var automaticSpeechVoice = true
@@ -133,7 +133,14 @@ struct ConversationView: View {
                             PackageHintButton(text: message, shortcut: .translation, packages: packages, open: openModels)
                                 .accessibilityIdentifier("integration.message")
                         } else { Text(message).foregroundStyle(.orange).textSelection(.enabled).accessibilityIdentifier("integration.message") }
-                        if integration.needsAccessibility { Button(L10n.text("Разрешить доступ к выделенному тексту…"), action: integration.requestAccessibility) }
+                        if let label = integration.selectionAccessLabel {
+                            HStack {
+                                Button(label, action: integration.requestAccessibility)
+                                    .accessibilityIdentifier("integration.selection.requestApp")
+                                Button(L10n.text("Перевести текст из буфера"), action: integration.clipboardText)
+                                    .accessibilityIdentifier("integration.selection.clipboard")
+                            }
+                        }
                         if integration.needsScreenCapture { Button(L10n.text("Разрешить запись экрана…"), action: integration.requestScreenCapture) }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20)
                 }
@@ -322,7 +329,9 @@ struct ConversationView: View {
                 showSettings = false; showHistory = false; showReport = false
             }
         }
-        .onReceive(permissionTimer) { _ in integration.refreshPermissions() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            integration.refreshPermissions()
+        }
         .onChange(of: model.screenImageRequestID, initial: true) { _, value in
             if value > 0 && model.importingScreenImage && input != .camera {
                 input = .camera

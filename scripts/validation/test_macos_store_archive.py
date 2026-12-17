@@ -21,7 +21,9 @@ class ArchiveFailureTests(unittest.TestCase):
         # Project generation is outside this suite's archive-failure contract.
         (self.root / "scripts/generate-macos-project.py").write_text("pass\n")
         (self.root / "apps/macos").mkdir(parents=True)
-        (self.root / "apps/macos/Info.plist").write_bytes(plistlib.dumps({}))
+        # Exercise the real service declaration and let the script add its Store shortcut.
+        self.direct_info = self.root / "apps/macos/Info.plist"
+        shutil.copy2(SCRIPT.parents[1] / "apps/macos/Info.plist", self.direct_info)
         self.bin = self.root / "bin"
         self.bin.mkdir()
         self.env = dict(os.environ, PATH=f"{self.bin}:/usr/bin:/bin", KAT_APPLE_TEAM_ID="TEST",
@@ -30,12 +32,14 @@ class ArchiveFailureTests(unittest.TestCase):
         self.tool("xcodebuild", '''echo "$*" >> "$TEST_LOG"
 if [[ "$*" == *-exportArchive* ]]; then exit 0; fi
 while [ "$1" != -archivePath ]; do shift; done
-mkdir -p "$2/Products/Applications/Kat translator.app"
+mkdir -p "$2/Products/Applications/Kat translator.app/Contents"
+cat "$TEST_INFO" > "$2/Products/Applications/Kat translator.app/Contents/Info.plist"
 echo "partial build output"
 exit "${TEST_BUILD_STATUS:-65}"
 ''')
         self.tool("codesign", 'echo codesign >> "$TEST_LOG"; exit 77\n')
         self.env["TEST_LOG"] = str(self.root / "calls.log")
+        self.env["TEST_INFO"] = str(self.output / "Info.plist")
 
     def tool(self, name, body):
         p = self.bin / name
@@ -56,6 +60,19 @@ exit "${TEST_BUILD_STATUS:-65}"
         self.assertNotIn("codesign", self.calls())
         self.assertNotIn("-exportArchive", self.calls())
         self.assertIn("partial build output", (self.output / "archive.log").read_text())
+
+    def test_missing_service_shortcut_stops_before_signing_or_export(self):
+        self.env["TEST_BUILD_STATUS"] = "0"
+        self.env["TEST_INFO"] = str(self.direct_info)
+        result = self.run_script()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing Option-1 translation service", result.stderr)
+        self.assertNotIn("codesign", self.calls())
+        self.assertNotIn("-exportArchive", self.calls())
+        for info, expected in [(self.direct_info, None), (self.output / "Info.plist", {"default": "~1"})]:
+            services = plistlib.loads(info.read_bytes())["NSServices"]
+            service, = [v for v in services if v["NSMessage"] == "translateSelection"]
+            self.assertEqual(service.get("NSKeyEquivalent"), expected)
 
     def test_existing_output_is_preserved_and_never_reused(self):
         self.output.mkdir(parents=True)
@@ -88,6 +105,7 @@ if [[ "$*" == *-exportArchive* ]]; then
 fi
 while [ "$1" != -archivePath ]; do shift; done
 mkdir -p "$2/Products/Applications/Kat translator.app/Contents/_CodeSignature"
+cat "$TEST_INFO" > "$2/Products/Applications/Kat translator.app/Contents/Info.plist"
 touch "$2/Products/Applications/Kat translator.app/Contents/_CodeSignature/CodeResources"
 echo "ARCHIVE SUCCEEDED"
 ''')

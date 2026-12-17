@@ -4,7 +4,15 @@
 
 [Android 0.5.0 and Apple 1.4.0 candidates](../publication/kat-2026-12-16.md)
 
-The Mac App Store package is a local export. Use the [Mac App Store listing](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) for the published app.
+Mac App Store build 1.4.0 (90) was [submitted to Apple](../publication/kat-apple-1.4.0-2026-12-15.md). Use the [Mac App Store listing](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) for the published app.
+
+**17 December 2026 · Selection translation.** In direct build 1.4.0 (92), leave Kat running, select text in another app and press **⌥1**. Change the key in Kat’s shortcut settings. With access to the source app, Kat reads only the selection. It retries twice if a browser reports it late. The clipboard stays unchanged. If direct reading fails and the source app exposes an enabled Kat service, the same shortcut can invoke it. Protected fields and apps providing neither interface are unsupported.
+
+**First approval on macOS 27.3.** Keep the text selected. If macOS shows no prompt, Kat opens access settings and shows a short guide during initial setup. Click **+**, select **Kat translator → Choose Apps** and choose the apps you use. Kat tries to bring the source app back. If Settings stays in front, return to that app within 90 seconds. Translation starts without another keypress. Switching to an unrelated app or closing the guide cancels the wait. If you need access later, click **Open permission settings…** in Kat.
+
+**Brave check.** With access revoked on macOS 27.3, ⌥1 opened Settings. After approval, Kat translated the selected text automatically. Pressing ⌥1 again during setup keeps the original request. Other apps may expose selections differently.
+
+The separate sandboxed 92 test build uses [macOS Services](https://support.apple.com/guide/mac-help/mchlp1012/mac). Some browsers can show a service in a menu without responding to its keyboard shortcut. In the 1.4.0 (90) store build, macOS may allow access but block reading the selection.
 
 **Mac package format (25 October):** direct builds now produce only a DMG and SHA-256 checksum file; ZIP packages are no longer generated. Four existing ZIPs were removed; their DMGs are retained and verified. Keep up to three latest releases per line; direct-download packages currently remain modern 68/69 and compatible macOS 15–26 builds 61/69. Mac App Store archives: 77/78/79; iOS: 73/74/75. Older binaries were removed; build logs were retained separately. The Mac App Store package and review are unchanged. ZIP mentions below describe historical checks.
 
@@ -131,7 +139,7 @@ Direct builds use the existing Apple Development certificate, **not Developer ID
 
 Before replacing `/Applications/Kat translator.app`, verify both the signature and its designated requirement against the previous certificate-signed release. A successful `codesign --verify` alone also accepts ad-hoc builds and does not prove continuity. Strip hosted XCTest bundles and use `KatMac.entitlements` when signing a direct install. Preserve models, preferences and history. [21 October diagnosis and repair](signing-repair-2026-10-21.md).
 
-When moving from an old ad-hoc build, remove Kat's old entries with minus in Accessibility and Screen Recording, then add the current `/Applications/Kat translator.app` with plus. Merely toggling the old entries may keep the old code requirement. The main window checks the actual macOS permission status and removes warnings for granted permissions automatically; it never treats a stale toggle as permission or requests these privileges at startup.
+**If access is already enabled.** Check that the permission belongs to the running copy of Kat. After a signing change, an old entry may refer to another build. If so, add the current copy in selection access settings. For ⌥1, allow just the apps you need. Screen Recording is a separate permission for ⌥2.
 
 ## Testing notes
 

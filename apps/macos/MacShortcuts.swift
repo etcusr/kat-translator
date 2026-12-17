@@ -105,15 +105,20 @@ enum MacShortcutAction: String, CaseIterable, Identifiable {
     static let shared = MacShortcutSettings(defaults: ProcessInfo.processInfo.environment["KAT_SHORTCUTS_TEST_SUITE"].flatMap { UserDefaults(suiteName: $0) } ?? .standard)
     private struct Binding: Codable { var shortcut: MacShortcut? }
     private let defaults: UserDefaults
+    let selectionManagedBySystem: Bool
     @Published private var bindings: [String: Binding]
     @Published private(set) var revision = 0
     @Published var recordingAction: MacShortcutAction?
     @Published var registrationErrors: [MacShortcutAction: String] = [:]
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, selectionManagedBySystem: Bool? = nil) {
         self.defaults = defaults
+        self.selectionManagedBySystem = selectionManagedBySystem ?? MacSelectionAccess.usesSelectionService
         bindings = defaults.data(forKey: "macShortcuts").flatMap { try? JSONDecoder().decode([String: Binding].self, from: $0) } ?? [:]
     }
     func shortcut(for action: MacShortcutAction) -> MacShortcut? {
+        // Carbon consumes the keystroke before the source app's Services menu.
+        // Leave direct-build bindings intact when upgrading or switching editions.
+        if action == .selectedText && selectionManagedBySystem { return nil }
         if let value = bindings[action.rawValue] { return value.shortcut }
         return action.defaultShortcut
     }

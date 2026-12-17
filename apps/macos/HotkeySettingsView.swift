@@ -1,49 +1,47 @@
 import SwiftUI
 import AppKit
-import ApplicationServices
 import OfflineCore
 
 struct HotkeySettingsView: View {
     @ObservedObject private var settings = MacShortcutSettings.shared
     @State private var error: String?
-    @State private var accessibility = AXIsProcessTrusted()
-    @State private var screenCapture = CGPreflightScreenCaptureAccess()
-    @State private var requestingScreenCapture = false
-    private let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
     var body: some View {
         Form {
             Section {
                 ForEach(MacShortcutAction.allCases.filter(\.global)) { row($0) }
+                DisclosureGroup(L10n.text("Как пользоваться горячими клавишами")) {
+                    Text(L10n.text("Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."))
+                        .fixedSize(horizontal: false, vertical: true)
+                    ForEach(MacShortcutAction.allCases.filter(\.global)) { action in
+                        if let key = Self.helpKey(for: action, settings: settings) {
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                Text(verbatim: key).font(.body.monospaced().weight(.medium))
+                                    .foregroundStyle(KatTheme.accent).fixedSize()
+                                Text(verbatim: Self.explanation(for: action))
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }.accessibilityElement(children: .combine)
+                        }
+                    }
+                    if #available(macOS 27.3, *), !settings.selectionManagedBySystem, Self.helpKey(for: .selectedText, settings: settings) != nil {
+                        Text(L10n.text("Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."))
+                            .font(.callout).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(L10n.text("Открыть настройки доступа…")) { Self.openPrivacy("Privacy_Accessibility") }
+                            .accessibilityIdentifier("shortcuts.help.access")
+                    }
+                }.accessibilityIdentifier("shortcuts.help")
             } header: { SettingsSectionHeader(L10n.text("Из других приложений")) }
-            footer: { Text(L10n.text("Для выделенного текста, текста из буфера и области экрана Kat всегда использует язык перевода из главного окна. Горячие клавиши работают, пока Kat translator запущен.")) }
             Section {
                 ForEach(MacShortcutAction.allCases.filter { !$0.global }) { row($0) }
             } header: { SettingsSectionHeader(L10n.text("Внутри приложения")) }
             footer: { Text(L10n.text("Стандартные команды редактирования macOS остаются системными. Shift+Enter добавляет новую строку.")) }
             Section {
-                permissionRow(L10n.text("Выделенный текст"), granted: accessibility, identifier: "accessibility") {
-                    _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
-                    Self.openPrivacy("Privacy_Accessibility")
-                }
-                permissionRow(L10n.text("Снимок области экрана"), granted: screenCapture, identifier: "screen") {
-                    guard !requestingScreenCapture else { return }
-                    requestingScreenCapture = true
-                    Task {
-                        screenCapture = await ScreenRegionCapture.requestPermission()
-                        requestingScreenCapture = false
-                        if !screenCapture { Self.openPrivacy("Privacy_ScreenCapture") }
-                    }
-                }.disabled(requestingScreenCapture)
-            } header: { SettingsSectionHeader(L10n.text("Доступ macOS")) }
-            footer: { Text(L10n.text("Выделенный текст читается через «Универсальный доступ», снимок — через «Запись экрана». Служба в контекстном меню и явный перевод из буфера не требуют доступа к другим приложениям.")) }
-            Section {
-                Text(L10n.text("В приложениях с поддержкой служб: выделите текст → правый клик → Службы → Перевести в Kat translator."))
-                Text(L10n.text("Проверяем системные и известные стандартные сочетания браузеров и Telegram. Пользовательские сочетания и расширения других приложений могут потребовать переназначения."))
                 Button(L10n.text("Сбросить горячие клавиши")) { settings.reset() }.accessibilityIdentifier("shortcuts.reset")
+            } footer: {
+                Text(L10n.text("Проверяем системные и известные стандартные сочетания браузеров и Telegram. Пользовательские сочетания и расширения других приложений могут потребовать переназначения."))
             }
         }.formStyle(.grouped).katDesktopPanelSurface()
             .navigationTitle(L10n.text("Горячие клавиши"))
-            .onReceive(timer) { _ in accessibility = AXIsProcessTrusted(); screenCapture = CGPreflightScreenCaptureAccess() }
             .sheet(item: $settings.recordingAction, onDismiss: { error = nil }) { action in
                 VStack(spacing: 20) {
                     Text(action.title).font(.title2)
@@ -68,29 +66,47 @@ struct HotkeySettingsView: View {
             }
             .onDisappear { settings.recordingAction = nil }
     }
+    static func helpKey(for action: MacShortcutAction, settings: MacShortcutSettings) -> String? {
+        guard action.global, settings.registrationErrors[action] == nil else { return nil }
+        return settings.shortcut(for: action)?.label
+    }
+    private static func explanation(for action: MacShortcutAction) -> String {
+        switch action {
+        case .selectedText: L10n.text("Выделите текст в приложении и нажмите сочетание для перевода.")
+        case .screenRegion: L10n.text("Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана.")
+        case .clipboardText: L10n.text("Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера.")
+        default: action.title
+        }
+    }
     private func row(_ action: MacShortcutAction) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(action.title).fixedSize(horizontal: false, vertical: true)
                 Spacer()
-                Button(settings.shortcut(for: action)?.label ?? L10n.text("Отключено")) {
-                    error = nil; settings.recordingAction = action
-                }.buttonStyle(.bordered).frame(minWidth: 115, alignment: .trailing)
-                    .accessibilityIdentifier("shortcuts.record." + action.rawValue)
+                if action == .selectedText && settings.selectionManagedBySystem {
+                    Button(L10n.text("Настроить в macOS…")) {
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts_Services") {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }.buttonStyle(.bordered).accessibilityIdentifier("shortcuts.selection.service")
+                } else {
+                    Button(settings.shortcut(for: action)?.label ?? L10n.text("Отключено")) {
+                        error = nil; settings.recordingAction = action
+                    }.buttonStyle(.bordered).frame(minWidth: 115, alignment: .trailing)
+                        .accessibilityIdentifier("shortcuts.record." + action.rawValue)
+                }
             }.frame(minHeight: 34)
+            if action == .selectedText && settings.selectionManagedBySystem {
+                Text(L10n.text("По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»."))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             if let error = settings.registrationErrors[action] { Text(error).font(.callout).foregroundStyle(.orange) }
         }
     }
-    private func permissionRow(_ title: String, granted: Bool, identifier: String, action: @escaping () -> Void) -> some View {
-        HStack {
-            Label(title, systemImage: granted ? "checkmark.circle" : "lock")
-            Spacer()
-            if granted { Text(L10n.text("Разрешено")).foregroundStyle(.secondary) }
-            else { Button(L10n.text("Разрешить…"), action: action).accessibilityIdentifier("shortcuts.permission." + identifier) }
-        }
-    }
-    static func openPrivacy(_ pane: String) {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?" + pane) { NSWorkspace.shared.open(url) }
+    @discardableResult
+    static func openPrivacy(_ pane: String) -> Bool {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?" + pane) else { return false }
+        return NSWorkspace.shared.open(url)
     }
 }
 
@@ -121,6 +137,115 @@ private struct ShortcutRecorder: NSViewRepresentable {
         override func performKeyEquivalent(with event: NSEvent) -> Bool {
             guard window?.firstResponder === self else { return false }
             if !event.isARepeat { receive?(event) }; return true
+        }
+    }
+}
+
+/// A passive companion to System Settings. It never becomes the key window or
+/// receives a selection. Closing it cancels only this pending translation.
+@MainActor final class MacSelectionGuide {
+    private let target: String
+    private let cancel: () -> Void
+    private var panel: NSPanel?
+
+    init(target: String, cancel: @escaping () -> Void) {
+        self.target = target
+        self.cancel = cancel
+    }
+
+    func present(openSettings: Bool) -> Bool {
+        guard !openSettings || HotkeySettingsView.openPrivacy("Privacy_Accessibility") else { return false }
+        let window = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+                             backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.backgroundColor = .clear
+        window.isOpaque = false
+        window.hasShadow = true
+        window.isMovableByWindowBackground = true
+        window.hidesOnDeactivate = false
+        window.level = .floating
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .ignoresCycle]
+        window.title = L10n.text("Доступ к выделению")
+        window.identifier = NSUserInterfaceItemIdentifier("kat.selection.guide")
+        panel = window
+        display(granted: false)
+        window.orderFrontRegardless()
+        return true
+    }
+
+    func showGranted() { display(granted: true) }
+
+    private func display(granted: Bool) {
+        guard let panel else { return }
+        let host = NSHostingView(rootView: MacSelectionGuideView(target: target, granted: granted, cancel: cancel))
+        let previous = panel.frame
+        panel.contentView = host
+        let size = host.fittingSize
+        panel.setContentSize(size)
+        if granted {
+            panel.setFrameTopLeftPoint(NSPoint(x: previous.minX, y: previous.maxY))
+        } else if let area = (NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main)?.visibleFrame {
+            panel.setFrameTopLeftPoint(NSPoint(x: area.maxX - size.width - 18, y: area.maxY - 18))
+        }
+    }
+
+    func dismiss() {
+        panel?.orderOut(nil)
+        panel?.close()
+        panel = nil
+    }
+}
+
+struct MacSelectionGuideView: View {
+    let target: String
+    let granted: Bool
+    let cancel: () -> Void
+    private let accent = Color(red: 0.79, green: 0.97, blue: 0.18)
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            HStack(spacing: 10) {
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 36, height: 36)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: "Kat translator").font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: granted ? L10n.text("Доступ разрешён") : L10n.text("Доступ к выделению"))
+                        .font(.system(size: 16, weight: .semibold))
+                }
+                Spacer(minLength: 4)
+                Button(action: cancel) {
+                    Image(systemName: "xmark").font(.system(size: 12, weight: .semibold))
+                        .frame(width: 26, height: 26).background(.white.opacity(0.09), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L10n.text("Закрыть"))
+                .accessibilityIdentifier("selection.guide.close")
+            }
+            if granted {
+                row("checkmark.circle.fill", L10n.text("Вернитесь в «\(target)». Kat переведёт выделенный текст."))
+            } else {
+                row("1.circle.fill", L10n.text("Нажмите «+» в списке доступа и выберите Kat translator."))
+                row("2.circle.fill", L10n.text("Нажмите «Choose Apps» и разрешите доступ к «\(target)»."))
+                Divider()
+                row("arrow.uturn.backward", L10n.text("Сохраните выделение. Перевод начнётся автоматически при возврате в «\(target)»."), secondary: true)
+            }
+        }
+        .padding(18)
+        .frame(width: 334, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(Color(red: 0.095, green: 0.097, blue: 0.106), in: RoundedRectangle(cornerRadius: 19))
+        .overlay(RoundedRectangle(cornerRadius: 19).strokeBorder(.white.opacity(0.16)))
+        .preferredColorScheme(.dark)
+        .environment(\.colorScheme, .dark)
+    }
+
+    private func row(_ symbol: String, _ detail: String, secondary: Bool = false) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: symbol).font(.system(size: secondary ? 14 : 18, weight: .semibold))
+                .foregroundStyle(accent).frame(width: 22, height: 19).accessibilityHidden(true)
+            Text(verbatim: detail)
+                .font(.system(size: secondary ? 12 : 14, weight: secondary ? .regular : .medium))
+                .foregroundStyle(secondary ? Color.white.opacity(0.72) : .white)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

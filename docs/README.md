@@ -2,6 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Mac selection translation](macos/README.md) · ⌥1 in direct build 92 and the Brave check · 17 December 2026
+- [Kat 1.4.0 submission to Apple](publication/kat-apple-1.4.0-2026-12-15.md) · iOS and iPadOS 84, Mac 90
+
 - Android 0.5.1 (25) · [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md) · 16 December 2026
 - [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
@@ -34,7 +37,7 @@ Living documentation exists in two languages: `NAME.md` is English and is the de
 
 | Document | Purpose |
 |---|---|
-| [Mac](macos/README.md) | Mac App Store and direct builds, packaging, testing notes, build history |
+| [Mac](macos/README.md) | Translating a selection with ⌥1, first-time access, direct and Mac App Store builds, packaging and testing |
 | [Android app](../apps/android/README.md) · [Android install and build](android/INSTALL.md) · [Android architecture](android/README.md) | Android release, build and porting history |
 | [Platform layout](android/PLATFORM_LAYOUT.md) | Directory map shared by all platforms |
 | [Android package storage](android/PACKAGE-STORAGE.md) · [Android media runtime](android/MEDIA.md) | Technical references |

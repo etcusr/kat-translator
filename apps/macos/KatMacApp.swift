@@ -118,8 +118,10 @@ import OfflineCore
         }
     }
     @ViewBuilder private var integrationCommands: some View {
-        Button(L10n.text("Перевести выделенный текст")) { model.integration.selectedText() }
-            .macShortcut(.selectedText)
+        if !MacSelectionAccess.usesSelectionService {
+            Button(L10n.text("Перевести выделенный текст")) { model.integration.selectedText() }
+                .macShortcut(.selectedText)
+        }
         Button(L10n.text("Перевести область экрана")) { model.integration.captureRegion() }
             .macShortcut(.screenRegion)
         Button(L10n.text("Перевести текст из буфера")) { model.integration.clipboardText() }

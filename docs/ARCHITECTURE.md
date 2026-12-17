@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**[Mac selection translation](macos/README.md) · 17 December 2026.** The direct build registers ⌥1 through Carbon. On macOS 27.3, the initial request targets the source app. If no system sheet appears, Kat opens Settings once and waits up to 90 seconds. On return it checks the process, focus and permission before reading the current selection. For delayed browser selections Kat retries after 60 ms and again 120 ms later. The Mac App Store variant of build 92 receives selections through a macOS Service. Clipboard translation is a separate command.
+
 [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md)
 
 **Android 0.5.0.** Offline is the default. In Auto, voice stays local. Text and selected images can use ChatGPT and fall back to an installed model. With separate permission, Online can share the final microphone transcript. An online image request includes the entire image. Imported recordings and speech output remain local. Switching to Offline preserves consent. You can revoke it separately from signing out.
@@ -130,7 +132,7 @@ Overall component map. Current versions and limitations: [CURRENT_STATE](CURRENT
 | Apple ASR | `shared/apple/ASR`, `shared/packages/OfflineCore/Sources/OfflineCore/RecognitionCatalog.swift` | Whisper/Meta/Ultra and selection policy |
 | Apple TTS/OCR | `shared/apple/Speech`, `shared/apple/Camera`, `shared/native/app` | Local voices, platform/OCR adapters |
 | Apple history/settings | `shared/apple/History`, `shared/apple/Settings` | Shared screens and persistence |
-| Mac integration | `apps/macos/MacIntegration.swift`, `MacGlobalHotkeys.swift`, `ScreenRegionCapture.swift`, `MacShortcuts.swift` | Selection, clipboard, Services and screen regions use the main window’s target language. |
+| Mac integration | `apps/macos/MacIntegration.swift`, `MacGlobalHotkeys.swift`, `MacShortcuts.swift`, `HotkeySettingsView.swift`, `ScreenRegionCapture.swift` | Shortcuts, access requests, selections, Services, clipboard and screen regions |
 | Android UI | `apps/android/app/src/main/java/org/openoffline/translator/android/KatApp.kt`, `MainActivity.kt` | Compose/workspaces/lifecycle |
 | Android speech/OCR | same place: `SystemSpeechRecognizer.kt`, `OcrRouting.kt`, `MlKitOcr.kt`, `packages/RecognitionRouting.kt` | Engine choice and explicit source language |
 | Android packages | same place: `packages/PackageRepository.kt`, `PackageDownloads.kt`, `PackageDownloadService.kt` | Integrity, lifecycle and downloads |
