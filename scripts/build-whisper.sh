@@ -8,10 +8,12 @@ if [ ! -d "$SOURCE/.git" ]; then
 fi
 [ "$(git -C "$SOURCE" rev-parse HEAD)" = "$REVISION" ] || { echo 'Unexpected whisper revision'; exit 1; }
 OUT="$ROOT/Dependencies/build"
+SOURCE="$OUT/whisper-apple-ios"
+python3 "$ROOT/scripts/prepare-whisper-apple.py" "$SOURCE"
 mkdir -p "$OUT/headers"
 cp "$SOURCE/include/whisper.h" "$SOURCE/ggml/include/ggml"*.h "$OUT/headers/"
 for SDK in iphoneos iphonesimulator; do
-  BUILD="$OUT/$SDK"
+  BUILD="$OUT/kat-whisper-$SDK"
   cmake -S "$SOURCE" -B "$BUILD" -G 'Unix Makefiles' \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=iOS \
     -DCMAKE_OSX_SYSROOT="$(xcrun --sdk "$SDK" --show-sdk-path)" \

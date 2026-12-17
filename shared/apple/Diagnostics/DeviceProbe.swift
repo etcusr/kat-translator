@@ -1,5 +1,6 @@
 import Foundation
 import Metal
+import MetalPerformanceShaders
 
 /// First-run device check, 3–5 s and no downloads. Index decoding streams every weight once per
 /// token, so sustained memory read bandwidth (CPU, and the GPU through Metal) predicts tokens/s.
@@ -9,6 +10,8 @@ struct DeviceProbeResult: Codable, Equatable, Sendable {
     var gpuGbps: Double
     var estimate9B: Double
     var strong: Bool
+    var projectionGFLOPS: Double? = nil
+    var hardwareClass: String? = nil
 }
 
 enum DeviceProbe {
@@ -31,10 +34,20 @@ enum DeviceProbe {
     static let strongMemoryBytes: UInt64 = 11_500_000_000
     private static let key = "deviceProbeResult"
 
+    private static let hardwareClass: String = {
+        let p = ProcessInfo.processInfo
+        return "2/\(p.physicalMemory)/\(p.processorCount)/\(MTLCreateSystemDefaultDevice()?.name ?? "cpu")/\(p.operatingSystemVersion.majorVersion)"
+    }()
+
     static var saved: DeviceProbeResult? {
         // The class is re-derived so a threshold change applies to results saved by older builds.
         UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(DeviceProbeResult.self, from: $0) }
-            .map { var result = $0; result.strong = isStrong(result.estimate9B); return result }
+            .flatMap { cached -> DeviceProbeResult? in
+                guard cached.hardwareClass == nil || cached.hardwareClass == hardwareClass else { return nil }
+                var result = cached
+                result.strong = isStrong(result.estimate9B)
+                return result
+            }
     }
 
     static func isStrong(_ estimate9B: Double) -> Bool {
@@ -45,18 +58,58 @@ enum DeviceProbe {
     /// estimate would mark a strong iPhone weak until the check is re-run (audit 22.10, iOS M10).
     static func shouldSave(cpuGbps: Double, gpuGbps: Double, hasGPU: Bool) -> Bool { cpuGbps > 0 && (gpuGbps > 0 || !hasGPU) }
 
-    static func run() async -> DeviceProbeResult {
-        await Task.detached(priority: .userInitiated) {
-            let cpu = kat_apple_read_bandwidth_gbps(4, 32 << 20, 1.5)
-            let gpu = metalReadBandwidth(seconds: 2)
-            let best = max(gpu > 0 ? gpuEfficiency * gpu : 0, cpu > 0 ? cpuEfficiency * cpu : 0)
-            let estimate = thermalMargin * best / index9BGigabytes
-            let result = DeviceProbeResult(cpuGbps: cpu, gpuGbps: gpu, estimate9B: estimate,
-                strong: isStrong(estimate))
-            if shouldSave(cpuGbps: cpu, gpuGbps: gpu, hasGPU: MTLCreateSystemDefaultDevice() != nil),
-               let data = try? JSONEncoder().encode(result) { UserDefaults.standard.set(data, forKey: key) }
-            return result
+    enum Stage: Int, CaseIterable, Sendable { case memory, translation, speech }
+
+    static func run(progress: @MainActor @Sendable (Stage) -> Void = { _ in }) async -> DeviceProbeResult {
+        await progress(.memory)
+        let cpu = await Task.detached(priority: .userInitiated) {
+            kat_apple_read_bandwidth_gbps(4, 32 << 20, 1.0)
         }.value
+        await progress(.translation)
+        let gpu = await Task.detached(priority: .userInitiated) { metalReadBandwidth(seconds: 1.35) }.value
+        await progress(.speech)
+        let rate = await Task.detached(priority: .userInitiated) { projectionSpeed() }.value
+        let best = max(gpu > 0 ? gpuEfficiency * gpu : 0, cpu > 0 ? cpuEfficiency * cpu : 0)
+        let estimate = thermalMargin * best / index9BGigabytes
+        let result = DeviceProbeResult(cpuGbps: cpu, gpuGbps: gpu, estimate9B: estimate,
+            strong: isStrong(estimate), projectionGFLOPS: rate, hardwareClass: hardwareClass)
+        let hasGPU = MTLCreateSystemDefaultDevice() != nil
+        if !Task.isCancelled, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue,
+           shouldSave(cpuGbps: cpu, gpuGbps: gpu, hasGPU: hasGPU), rate != nil || !hasGPU,
+           let data = try? JSONEncoder().encode(result) { UserDefaults.standard.set(data, forKey: key) }
+        return result
+    }
+
+    /// Median of five warmed FP16 batches on the GPU used for speech.
+    /// Small, deterministic buffers, never microphone input or a model download.
+    static func projectionSpeed() -> Double? {
+        guard let device = MTLCreateSystemDefaultDevice(), MPSSupportsMTLDevice(device),
+              let queue = device.makeCommandQueue() else { return nil }
+        let width = 1280, frames = 512, repeats = 6
+        func matrix(_ rows: Int) -> MPSMatrix? {
+            let layout = MPSMatrixDescriptor(rows: rows, columns: width, rowBytes: width * 2, dataType: .float16)
+            guard let buffer = device.makeBuffer(length: rows * width * 2, options: .storageModeShared) else { return nil }
+            let values = buffer.contents().bindMemory(to: UInt16.self, capacity: rows * width)
+            values.initialize(repeating: 0x2400, count: rows * width) // FP16 1/64
+            return MPSMatrix(buffer: buffer, descriptor: layout)
+        }
+        guard let input = matrix(frames), let weights = matrix(width), let output = matrix(frames) else { return nil }
+        let multiply = MPSMatrixMultiplication(device: device, transposeLeft: false, transposeRight: false,
+            resultRows: frames, resultColumns: width, interiorColumns: width, alpha: 1, beta: 0)
+        var samples = [Double]()
+        for batch in 0...5 {
+            guard let buffer = queue.makeCommandBuffer() else { return nil }
+            for _ in 0..<repeats {
+                multiply.encode(commandBuffer: buffer, leftMatrix: input, rightMatrix: weights, resultMatrix: output)
+            }
+            buffer.commit()
+            buffer.waitUntilCompleted()
+            let elapsed = buffer.gpuEndTime - buffer.gpuStartTime
+            guard buffer.status == .completed, elapsed.isFinite, elapsed > 0 else { return nil }
+            if batch > 0 { samples.append(elapsed) }
+        }
+        let seconds = samples.sorted()[2]
+        return Double(2 * frames * width * width * repeats) / seconds / 1e9
     }
 
     /// Reads a 128 MB private buffer repeatedly with a simple compute kernel; GPU time is taken

@@ -23,6 +23,7 @@ struct LanguageSetupView: View {
     @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
     @AppStorage("automaticSpeechVoice") private var automaticSpeechVoice = true
     @ObservedObject private var account = ChatAccount.shared
+    @State private var twoWay: Bool
     @State private var setup: LanguageSetup
     @State private var primarySearch = ""
     @State private var targetSearch = ""
@@ -32,17 +33,27 @@ struct LanguageSetupView: View {
     @State private var draftChanged = false
     @State private var probe: DeviceProbeResult? = DeviceProbe.saved
     @State private var probing = false
+    @State private var stage: DeviceProbe.Stage = .memory
+    @State private var expandedStage: DeviceProbe.Stage?
+    @State private var incompleteCheck = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var focusedColumn: Int?
     init(model: AppModel) {
         self.model = model; packages = model.packages
+        _twoWay = State(initialValue: model.languages.twoWay)
         _setup = State(initialValue: model.packages.languageSetup)
         _recognizer = State(initialValue: model.packages.requestedRecognition)
         _draft = State(initialValue: model.packages.autoTranslation ? nil : model.packages.selectedTranslation)
     }
     @State private var draft: TranslationModel?
     @State private var recognizer: RecognitionPreference
+    private var downloadScope: LanguageSetup {
+        var scope = setup
+        scope.twoWay = twoWay
+        return scope
+    }
     private var plan: LanguageSetup {
-        packages.recognitionPlan(setup, translations: planned, requested: recognizer, automaticTranslation: automatic)
+        packages.recognitionPlan(downloadScope, requested: recognizer)
     }
     private var options: [TranslationModel] {
         guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return [] }
@@ -59,7 +70,7 @@ struct LanguageSetupView: View {
     private var choice: TranslationModel { manual ?? autoPlan.models.first ?? .opusDirections }
     private var planned: [TranslationModel] { automatic ? autoPlan.models : [choice] }
     private var termsAccepted: Bool { planned.allSatisfy { packages.accepts($0) } }
-    private var autoPlan: (models: [TranslationModel], directions: [OpusDirectionPackage]) { packages.autoPlan(setup) }
+    private var autoPlan: (models: [TranslationModel], directions: [OpusDirectionPackage]) { packages.autoPlan(downloadScope) }
     private var bytes: Int64 { packages.setupBytes(plan, model: choice, automatic: automatic) }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
@@ -79,9 +90,8 @@ struct LanguageSetupView: View {
                     if chatRouter.enabled { skipDownloads }
                     #endif
                     if chatRouter.access.onlineMicrophone {
-                        #if os(iOS)
+                        deviceCheck
                         onlineSetup
-                        #endif
                     } else {
                         localSetup
                     }
@@ -92,26 +102,25 @@ struct LanguageSetupView: View {
             .katDoneToolbar(L10n.text("Позже"), enabled: !applying && !account.busy) { dismiss() }
             .safeAreaInset(edge: .bottom) {
                 if chatRouter.access.onlineMicrophone {
-                    #if os(iOS)
                     onlineActions
-                    #endif
                 } else {
-                    localActions
+                    if probe != nil && !probing { localActions }
                 }
             }
         }.disabled(packages.cancellingBatch)
-        .task(id: chatRouter.access.onlineMicrophone) {
-            if !chatRouter.access.onlineMicrophone && probe == nil && !probing { await runProbe() }
+        .task {
+            if probe?.projectionGFLOPS == nil && !probing { await runProbe() }
         }
         .onChange(of: chatRouter.access.onlineMicrophone) { _, online in
-            if online && draftChanged, let target = setup.languages.first(where: { $0.rawValue != setup.primaryID }) {
-                model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: target.rawValue)
+            if online && (draftChanged || twoWay != model.languages.twoWay), let target = setup.languages.first(where: { $0.rawValue != setup.primaryID }) {
+                model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: target.rawValue, twoWay: twoWay)
             }
         }
         .onChange(of: model.languages) { _, pair in
             guard chatRouter.access.onlineMicrophone else { return }
             onlineSpaceError = nil
             let other = setup.targetIDs.filter { $0 != pair.sourceID && $0 != pair.targetID && $0 != setup.targetIDs.first }
+            twoWay = pair.twoWay
             setup.primaryID = pair.sourceID
             setup.targetIDs = [pair.targetID] + other
         }
@@ -134,38 +143,52 @@ struct LanguageSetupView: View {
             .disabled(started || applying || account.busy).accessibilityIdentifier("setup.skip")
     }
 
-    #if os(iOS)
     private var missingMicrophone: PackageShortcut? {
         guard let shortcut = model.voiceIssueShortcut, !packages.files(for: shortcut).isEmpty else { return nil }
         return shortcut
     }
-    private var missingVoice: PackageShortcut? {
-        guard let target = model.languages.runtimeTarget, target.hasVoice, !packages.canSpeak(target) else { return nil }
-        return .voice(target)
+    private var voiceTargets: [SpeechLanguage] {
+        if let pair = model.languages.pair { return [pair.second, pair.first].filter(\.hasVoice) }
+        return [model.languages.runtimeTarget].compactMap { $0 }.filter(\.hasVoice)
+    }
+    private var missingVoices: [SpeechLanguage] {
+        automaticSpeechVoice ? voiceTargets.filter { !packages.canSpeak($0) } : []
+    }
+    private var reverseMicrophone: PackageShortcut? {
+        guard let item = model.reverseRecognitionShortcut, item != missingMicrophone else { return nil }
+        return item
     }
     private var onlineSetup: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(L10n.text("Для текста и снимков достаточно войти в ChatGPT. Для разговора скачайте распознавание речи на iPhone."))
+            Text(L10n.text("Для разговора скачайте распознавание речи. Для текста и снимков достаточно войти в ChatGPT."))
                 .font(AppPlatform.panelBody).foregroundStyle(.secondary)
             LanguagePairPicker(selection: $model.languages, mode: .voice, model: packages.selectedTranslation,
                                app: model, packages: packages, compact: true)
             VStack(alignment: .leading, spacing: 12) {
+                if TinySpeech.available {
+                    recognitionPicker
+                        .onChange(of: recognizer) { _, requested in
+                            UserDefaults.standard.set(requested.rawValue, forKey: "recognitionPreference")
+                            model.objectWillChange.send()
+                        }
+                }
                 if let shortcut = missingMicrophone {
-                    onlineSize(L10n.text("Распознавание речи"), shortcut)
+                    onlineSize(model.usesTinyMicrophone ? "TinyASR" : (shortcut == .recognition(.whisper) ? "Whisper" : L10n.text("Распознавание речи")), shortcut)
                 } else if let issue = model.voiceLanguageIssue {
-                    Text(issue).font(.footnote).foregroundStyle(.orange)
+                    Text(issue).font(AppPlatform.panelFootnote).foregroundStyle(.orange)
                 } else {
                     Label(L10n.text("Распознавание речи"), systemImage: "checkmark.circle")
                 }
                 Divider()
-                if model.languages.runtimeTarget?.hasVoice == true {
+                if let shortcut = reverseMicrophone { onlineSize(L10n.text("Распознавание речи") + " · " + TranslationLanguage.name(model.languages.targetID), shortcut) }
+                if !voiceTargets.isEmpty {
                     Toggle(L10n.text("Озвучивать перевод"), isOn: $automaticSpeechVoice)
                         .accessibilityIdentifier("setup.online.speech")
-                    if automaticSpeechVoice, let shortcut = missingVoice {
-                        onlineSize(L10n.text("Голос") + " · " + TranslationLanguage.name(model.languages.targetID), shortcut)
+                    ForEach(missingVoices, id: \.rawValue) { language in
+                        onlineSize(L10n.text("Голос") + " · " + TranslationLanguage.name(language.rawValue), .voice(language))
                     }
                 } else {
-                    Text(L10n.text("Для этого языка пока доступен перевод без озвучки.")).font(.footnote)
+                    Text(L10n.text("Для этого языка пока доступен перевод без озвучки.")).font(AppPlatform.panelFootnote)
                 }
             }.padding().background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
         }.disabled(account.busy)
@@ -176,26 +199,32 @@ struct LanguageSetupView: View {
         return SizeRow(title, bytes > 0 ? size(bytes) : L10n.text("Проверяю модели…"))
     }
     private var onlineActions: some View {
-        let shortcuts = [missingMicrophone, automaticSpeechVoice ? missingVoice : nil].compactMap { $0 }
+        let shortcuts = [missingMicrophone, reverseMicrophone].compactMap { $0 } + missingVoices.map { PackageShortcut.voice($0) }
         let needed = shortcuts.filter { packages.downloadProgress(for: $0) == nil }
-        let files = needed.flatMap { packages.missingFiles(for: $0) }
+        var seen = Set<String>()
+        let files = needed.flatMap { packages.missingFiles(for: $0) }.filter { seen.insert($0.model.id).inserted }
         let bytes = DownloadAccessItem.maximumDownloadBytes(files.map(\.downloadAccessItem))
         return VStack(spacing: 10) {
-            if let error = onlineSpaceError { Text(error).font(.footnote).foregroundStyle(.orange) }
+            if let error = onlineSpaceError { Text(error).font(AppPlatform.panelFootnote).foregroundStyle(.orange) }
             if !files.isEmpty {
                 DownloadButton(items: files) {
                     let required = files.map { DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil) }
                     guard packages.checkDownloadSpace(required) else { onlineSpaceError = packages.errors["downloadSpace"]; return }
                     onlineSpaceError = nil
                     DownloadNotifications.$inlineSetup.withValue(true) {
-                        for shortcut in needed { packages.start(shortcut) }
+                        var packs = Set<String>()
+                        for shortcut in needed {
+                            if case .recognition(.tinyASR(let pack)) = shortcut { packs.insert(pack.id) }
+                            else { packages.start(shortcut) }
+                        }
+                        if !packs.isEmpty { packages.recognition.start(ids: packs.sorted()) }
                     }
                     continueToTranslator()
                 } label: {
                     Text(L10n.text("Скачать для разговора") + (bytes > 0 ? " · " + size(bytes) : ""))
                         .fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 34)
                 }.buttonStyle(.borderedProminent).foregroundStyle(.black)
-                    .disabled(!packages.restored || (missingMicrophone != nil && packages.recognition.busyID != nil))
+                    .disabled(!packages.restored || probing || ((missingMicrophone != nil || reverseMicrophone != nil) && packages.recognition.busyID != nil))
                     .accessibilityIdentifier("setup.online.download")
                 skipDownloads
             } else {
@@ -206,11 +235,10 @@ struct LanguageSetupView: View {
         }.disabled(account.busy).padding().frame(maxWidth: .infinity)
             .background(AppPlatform.badgeBackground).overlay(alignment: .top) { Divider() }
     }
-    #endif
 
     @ViewBuilder private var localSetup: some View {
         deviceCheck
-        if probe != nil {
+        if probe != nil && !probing {
             Text(L10n.text("Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже."))
                 .font(AppPlatform.panelBody).foregroundStyle(.secondary)
             HStack(alignment: .top, spacing: 12) {
@@ -219,6 +247,8 @@ struct LanguageSetupView: View {
             }.disabled(started || applying)
             // Leading alignment: centered toggles of different widths looked misaligned on Mac.
             VStack(alignment: .leading, spacing: 12) {
+                Toggle(L10n.text("Перевод в обе стороны"), isOn: $twoWay)
+                    .accessibilityIdentifier("setup.twoWay")
                 Toggle(L10n.text("Распознавание речи"), isOn: $setup.recognition).accessibilityIdentifier("setup.recognition")
                 if setup.recognition && TinySpeech.available && showDiagnostics {
                     recognitionPicker
@@ -233,7 +263,7 @@ struct LanguageSetupView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L10n.text("Нужные модели")).font(AppPlatform.panelHeading)
                 if setup.recognition && TinySpeech.available && !showDiagnostics {
-                    recognitionPicker
+                    recognitionPicker.disabled(started || applying)
                 }
                 Picker(L10n.text("Модель перевода"), selection: Binding(get: { manual }, set: { draft = $0 })) {
                     Text(L10n.text("Авто")).tag(TranslationModel?.none)
@@ -360,32 +390,98 @@ struct LanguageSetupView: View {
         true
         #endif
     }
-    /// Step 1: 3–5 s memory and GPU check before languages, so the plan fits this device.
-    private var deviceCheck: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if showDiagnostics || probe == nil {
-                Text(L10n.text("Проверка устройства")).font(AppPlatform.panelHeading)
+    private var profileSummary: String {
+        let local = (planned.map(\.title) + (automatic && !autoPlan.directions.isEmpty ? ["OPUS"] : []))
+        let online = chatRouter.access.onlineMicrophone
+        var labels = online ? ["ChatGPT"] : local
+        if plan.recognition || online {
+            if plan.compactRecognition == true {
+                labels.append("TinyASR")
+            } else if plan.recognitionIDs.contains(ModelDescriptor.turbo.id) {
+                labels.append("Whisper")
             }
-            if let probe, !probing {
-                if showDiagnostics {
-                    let cpu = String(format: "%.0f", probe.cpuGbps), gpu = String(format: "%.0f", probe.gpuGbps), speed = String(format: "%.1f", probe.estimate9B)
-                    Text(L10n.text("Память: \(cpu) ГБ/с · GPU: \(gpu) ГБ/с · Index 9B: ~\(speed) ток/с"))
-                    .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                }
-                let details = (autoPlan.models.map(\.title) + (autoPlan.directions.isEmpty ? [] : ["OPUS"])).joined(separator: " + ")
-                let primary = TranslationLanguage.name(setup.primaryID)
-                let targets = setup.targetIDs.map(TranslationLanguage.name).joined(separator: ", ")
-                Text(showDiagnostics ? L10n.text("Рекомендуется") + " · " + details : primary + " ↔ " + targets)
-                    .font(AppPlatform.panelBody).foregroundStyle(KatTheme.accent).accessibilityIdentifier("setup.recommendation")
-                if showDiagnostics {
-                    Button(L10n.text("Проверить снова")) { Task { await runProbe() } }.disabled(started || applying).accessibilityIdentifier("setup.probe")
-                }
-            } else {
-                ProgressView()
-                Text(L10n.text("Проверяю память и графический процессор, 3–5 секунд. Ничего не скачивается.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-            }
-        }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
+        }
+        return labels.joined(separator: "  ·  ")
     }
+
+    private func stageButton(_ item: DeviceProbe.Stage, running: Bool) -> some View {
+        let names = [L10n.text("Память"), L10n.text("Перевод"), L10n.text("Речь")]
+        let current = running && stage == item
+        let complete = !running || item.rawValue < stage.rawValue
+        let highlight = current || expandedStage == item
+        let symbols = ["memorychip", "character.bubble", "waveform"]
+        let unavailable = !running && ((item == .memory && (probe?.cpuGbps ?? 0) <= 0) ||
+            (item == .translation && (probe?.gpuGbps ?? 0) <= 0) ||
+            (item == .speech && probe?.projectionGFLOPS == nil))
+        return Button {
+            expandedStage = expandedStage == item ? nil : item
+        } label: {
+            VStack(spacing: 7) {
+                Capsule().fill(unavailable ? Color.secondary : complete ? KatTheme.accent : current ? KatTheme.accent.opacity(0.55) : Color.secondary.opacity(0.25))
+                    .frame(height: 4)
+                HStack(spacing: 5) {
+                    if current {
+                        Image(systemName: symbols[item.rawValue]).foregroundStyle(KatTheme.accent)
+                            .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
+                    } else if unavailable { Image(systemName: "minus.circle").foregroundStyle(.secondary) }
+                    else { Image(systemName: complete ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(complete ? KatTheme.accent : Color.secondary) }
+                    Text(names[item.rawValue]).font(AppPlatform.panelCaption).multilineTextAlignment(.center)
+                }.frame(maxWidth: .infinity, minHeight: 34)
+                    .background(highlight ? KatTheme.accent.opacity(0.11) : .clear, in: RoundedRectangle(cornerRadius: 9))
+            }.contentShape(Rectangle())
+        }.buttonStyle(.plain)
+        .accessibilityValue(unavailable ? L10n.text("Проверить снова") : complete ? L10n.text("Готово") : current ? L10n.text("Проверка устройства") : "")
+        .accessibilityIdentifier("setup.stage.\(item.rawValue)")
+    }
+
+    private var deviceCheck: some View {
+        let running = probing || probe == nil
+        let actions = [L10n.text("Проверяю, сколько памяти доступно и как быстро устройство читает данные."), L10n.text("Проверяю, с какой скоростью устройство сможет переводить без интернета."), L10n.text("Сравниваю нагрузку при распознавании речи. Микрофон не используется.")]
+        let hints = [L10n.text("Скорость чтения и объём памяти помогают подобрать размер модели."), L10n.text("По скорости вычислений выбираю переводчик для работы без интернета."), L10n.text("По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется.")]
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(systemName: "pawprint.fill").foregroundStyle(KatTheme.accent)
+                Text(running ? L10n.text("Подбираю модели") : L10n.text("Проверка устройства"))
+                    .font(AppPlatform.panelHeading)
+                Spacer(minLength: 4)
+                if running {
+                    Text("\(stage.rawValue + 1) / 3").font(AppPlatform.panelCaption.monospacedDigit()).foregroundStyle(.secondary)
+                } else {
+                    Button { Task { await runProbe() } } label: {
+                        Image(systemName: "arrow.clockwise").frame(width: 40, height: 40).contentShape(Rectangle())
+                    }.buttonStyle(.plain).disabled(started || applying || packages.downloadingAll || account.busy)
+                        .accessibilityLabel(L10n.text("Проверить снова")).accessibilityIdentifier("setup.probe")
+                }
+            }
+            HStack(alignment: .top, spacing: 6) {
+                ForEach(DeviceProbe.Stage.allCases, id: \.rawValue) { item in stageButton(item, running: running) }
+            }
+            if let expandedStage {
+                Text(hints[expandedStage.rawValue]).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+            }
+            if running {
+                Text(actions[stage.rawValue]).font(AppPlatform.panelBody)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("setup.stage.status")
+                Text(L10n.text("Без скачивания моделей и записи звука")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+            } else {
+                Text(profileSummary).font(AppPlatform.panelBody).foregroundStyle(KatTheme.accent)
+                    .accessibilityIdentifier("setup.recommendation")
+                if incompleteCheck || probe?.projectionGFLOPS == nil || (probe?.cpuGbps ?? 0) <= 0 || (probe?.gpuGbps ?? 0) <= 0 {
+                    Text(L10n.text("Не все проверки завершились. Можно повторить их позже.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                }
+                if let probe, showDiagnostics, expandedStage != nil {
+                    let cpu = String(format: "%.0f", probe.cpuGbps), gpu = String(format: "%.0f", probe.gpuGbps)
+                    let speed = String(format: "%.1f", probe.estimate9B)
+                    Text(L10n.text("Память: \(cpu) ГБ/с · GPU: \(gpu) ГБ/с · Index 9B: ~\(speed) ток/с"))
+                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                }
+            }
+        }.animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: stage)
+            .padding().frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
+    }
+
     @ViewBuilder private var recognitionPicker: some View {
         Picker(L10n.text("Модель распознавания"), selection: $recognizer) {
             Text(L10n.text("Авто")).tag(RecognitionPreference.automatic)
@@ -401,7 +497,20 @@ struct LanguageSetupView: View {
         }
     }
 
-    private func runProbe() async { probing = true; probe = await DeviceProbe.run(); probing = false }
+    @MainActor private func runProbe() async {
+        guard !probing else { return }
+        expandedStage = nil
+        stage = .memory
+        probing = true
+        defer { probing = false }
+        let measured = await DeviceProbe.run { stage = $0 }
+        if !Task.isCancelled {
+            let saved = DeviceProbe.saved
+            incompleteCheck = saved != measured
+            probe = saved ?? measured
+            model.objectWillChange.send()
+        }
+    }
     private func names(_ values: [SpeechLanguage]) -> String { values.map { TranslationLanguage.name($0.rawValue) }.joined(separator: ", ") }
     private func languageColumn(primary: Bool) -> some View {
         let compact = setup.recognition && plan.compactRecognition == true
@@ -425,7 +534,7 @@ struct LanguageSetupView: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(item.displayName).font(AppPlatform.panelBody).foregroundStyle(.primary).multilineTextAlignment(.leading)
                                     if compact && TinyASRPack.pack(for: SpeechLanguage(rawValue: item.id)) != nil {
-                                        Text(verbatim: "tinyasr").font(.caption2).foregroundStyle(Color.accentColor)
+                                        Text(verbatim: "tinyasr").font(AppPlatform.panelCaption).foregroundStyle(Color.accentColor)
                                             .accessibilityIdentifier("setup.tinyasr." + item.id)
                                     }
                                 }
@@ -468,7 +577,7 @@ struct LanguageSetupView: View {
         }
         packages.saveLanguageSetup(plan)
         model.objectWillChange.send()
-        model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: setup.languages.first { $0.rawValue != setup.primaryID }!.rawValue, automaticRequested: false)
+        model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: setup.languages.first { $0.rawValue != setup.primaryID }!.rawValue, automaticRequested: false, twoWay: twoWay)
         UserDefaults.standard.set(true, forKey: "languageSetupCompleted")
         return true
     }

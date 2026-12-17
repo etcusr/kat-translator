@@ -4,6 +4,8 @@
 
 **17 December 2026 · [Mac selection translation](macos/README.md).** Direct build 1.4.0 (92) registers ⌥1 in Kat. It requests the foreground app’s accessibility role before reading the selection. On macOS 27.3, a live test started with permission removed. Kat opened access settings and translated the selection from Brave after approval. The separate sandboxed 92 experiment uses a macOS Service whose shortcut depends on the source app. Store package 1.4.0 (90) is unchanged.
 
+**16 December 2026 · [Mac test build](macos/README.md).** Image brings the original and translation closer together, checks the last line when fitting text, enlarges a block on click and offers direct ChatGPT image translation into the primary language. Voice groups both checkboxes and offers a switch from TinyASR to single-microphone Whisper detection on the recording screen. The prepared Apple packages are unchanged.
+
 **16 December 2026.** [Android 0.5.1 (25)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) for ARM64 bundles VoxNexus and supports OPUS and Index 9B. Upgrades replace a saved Index 2B selection with Auto and retain downloaded files. [Installation and setup](android/INSTALL.md).
 
 For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md).

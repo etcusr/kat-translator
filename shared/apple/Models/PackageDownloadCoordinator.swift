@@ -183,13 +183,12 @@ import OfflineCore
             return TranslationInstallation(model: model, url: url)
         }
     }
-    /// Setup covers the selected outgoing directions. If Vox covers any pair,
+    /// Setup includes reverse packages for conversations. If Vox covers any pair,
     /// other models are deferred until that pair is used.
     func autoPlan(_ setup: LanguageSetup) -> (models: [TranslationModel], directions: [OpusDirectionPackage]) {
         if autoPrefersVox && VoxNexus.coversAny(setup) { return ([.voxNexus], []) }
         var models: [TranslationModel] = [], directions: [OpusDirectionPackage] = []
-        guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return ([], []) }
-        for target in setup.languages where target != source {
+        for (source, target) in setup.directions {
             let model: TranslationModel?
             if autoPrefersVox { model = compactChoice(source, target) }
             else if strongDevice { model = .index9B }

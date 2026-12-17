@@ -116,6 +116,7 @@ public struct ConversationFields: Sendable {
     public var resolvedTarget: SpeechLanguage?
     public var lastHistoryID: UUID?
     public var speechNotice: String?
+    public var review: [VoxReview] = []
     public var archiveWarning: String?
     public var error: String?
     public var timing: TranslationTiming?
@@ -164,6 +165,33 @@ public struct ConversationFields: Sendable {
         player.setRate(Float(speed.rawValue))
     }
     @Published public private(set) var isReady = false
+    @Published public private(set) var directionRetry: LanguagePair?
+    @Published public private(set) var alternateVoiceSource: SpeechLanguage?
+    /// The clip is held only for the current two-way turn and never persisted here.
+    private var correctRecording: (@MainActor (Bool?) async -> Void)?
+    private var retryRecording: (@MainActor (SpeechLanguage, SpeechLanguage) async -> Void)?
+
+    public func discardDirectionRetry() {
+        directionRetry = nil
+        alternateVoiceSource = nil
+        retryRecording = nil
+        correctRecording = nil
+    }
+    public func correctDirection(speak: Bool? = nil) async {
+        guard isReady, !isBusy, unloading == nil, let correctRecording else { return }
+        await correctRecording(speak)
+    }
+
+    public struct Correction: Sendable {
+        let recording: UUID?
+        let translation: UUID?
+    }
+
+    public func retryDirection(_ source: SpeechLanguage) async {
+        guard !isBusy, let target = directionRetry?.other(than: source), let retryRecording else { return }
+        discardDirectionRetry()
+        await retryRecording(source, target)
+    }
     @Published public private(set) var isRecognitionReady = false
     @Published public private(set) var isPreparingRecognition = false
     @Published public private(set) var recognitionPreparationError: String?
@@ -215,9 +243,18 @@ public struct ConversationFields: Sendable {
 
     /// Load only the selected local voice. No synthesizer or player runs until
     /// translation has finished. The backend has one context shared by all modes.
-    public func prepareMicrophoneVoice(target: SpeechLanguage, speakResult: Bool) {
+    public func prepareMicrophoneVoice(target: SpeechLanguage, speakResult: Bool, pair: LanguagePair? = nil) {
         guard isReady, isRecognitionReady, speakResult, !memorySaving, !isBusy, unloading == nil else { return }
-        startVoicePreparation(target)
+        if let pair {
+            // In a conversation speakers often alternate. Warm just one lightweight
+            // voice. Only recognition chooses the actual direction and ensureVoice
+            // checks it again before any playback, including consecutive same-language turns.
+            let previous = voiceFields.resolvedSource
+            let likely = previous.flatMap { pair.other(than: $0) == voiceFields.resolvedTarget ? $0 : nil } ?? target
+            guard let url = files?.voice(likely),
+                  (files?.voiceModelIDs[likely] ?? url.lastPathComponent).hasPrefix("vits-piper-") else { return }
+            startVoicePreparation(likely)
+        } else { startVoicePreparation(target) }
     }
 
     private func startVoicePreparation(_ target: SpeechLanguage) {
@@ -466,7 +503,8 @@ public struct ConversationFields: Sendable {
     /// Keyboard input only. Recordings retain the voice result and history path.
     /// False means the caller should run its existing local translation path.
     public func runPlanText(_ text: String, source: SpeechLanguage?, target: SpeechLanguage,
-                            router: PlanRouter, speakResult: Bool = false) async -> Bool {
+                            router: PlanRouter, speakResult: Bool = false, pair: LanguagePair? = nil,
+                            chooseDirection: @escaping @MainActor () -> Void = {}) async -> Bool {
         guard router.enabled else { return false }
         guard !isBusy, unloading == nil, !Task.isCancelled else { return true }
         generation += 1
@@ -480,30 +518,39 @@ public struct ConversationFields: Sendable {
             defer { isBusy = false; stage = ""; active = nil }
             let start = now
             do {
-                guard let answer = try await router.run(.text(text), source: source, target: target) else {
+                let input = pair.map { PlanInput.pairedText(text, $0) } ?? .text(text)
+                guard let answer = try await router.run(input, source: source, target: target) else {
                     try check(id)
                     fallback = true
                     return
                 }
                 try check(id)
                 guard request == router.generation else { throw CancellationError() }
+                let destination: SpeechLanguage
+                if let pair {
+                    guard let other = pair.other(than: answer.language) else { throw PipelineError.textNeedsLanguage }
+                    destination = other
+                } else { destination = target }
                 translatedText = answer.translated
-                resolvedSource = answer.language; resolvedTarget = target
+                resolvedSource = answer.language; resolvedTarget = destination
                 currentFields.timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: now - start)
                 if let archive {
                     do {
-                        let entry = try await archive.save(original: text, translation: translatedText, source: answer.language, target: target)
+                        let entry = try await archive.save(original: text, translation: translatedText, source: answer.language, target: destination)
                         try check(id); lastHistoryID = entry
                     } catch is CancellationError { throw CancellationError() }
                     catch { if id == generation { archiveWarning = L10n.text("Не удалось сохранить историю: ") + error.localizedDescription } }
                 }
                 try check(id)
-                if speakResult, let files, files.voice(target) != nil {
+                if speakResult, let files, files.voice(destination) != nil {
                     var metric = PipelineBenchmark(source: answer.language, inputKind: "text", inputMode: "text",
                         audioSeconds: nil, thermalState: "unknown", memorySaving: memorySaving)
-                    try await speak(translatedText, target: target, id: id, files: files, metric: &metric, start: start, historyID: lastHistoryID)
+                    try await speak(translatedText, target: destination, id: id, files: files, metric: &metric, start: start, historyID: lastHistoryID)
                 }
             } catch is CancellationError { }
+            catch PipelineError.textNeedsLanguage where pair != nil {
+                if id == generation && request == router.generation && !Task.isCancelled { chooseDirection() }
+            }
             catch { if id == generation { self.error = error.localizedDescription } }
         }
         active = job
@@ -511,14 +558,20 @@ public struct ConversationFields: Sendable {
         return !fallback || generation != id || request != router.generation || Task.isCancelled
     }
     public func run(audio: CapturedAudio?, text: String = "", source requestedSource: SpeechLanguage?, target requestedTarget: SpeechLanguage? = nil, speakResult: Bool = true, inputMode: String, thermal: String, preview: RecordingPreviewResult? = nil, stoppedAt: Double? = nil, recordedSeconds: Double? = nil, processingMode: String = "after-stop", fallbackReason: String? = nil, verifyPreview: Bool = false, resultMode: ConversationMode? = nil, originalRecording: CapturedAudio? = nil,
-                    microphone: MicrophoneTranslation? = nil) async {
+                    microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, correcting: Correction? = nil) async {
         guard isReady, !isBusy, unloading == nil, let files else { return }
         generation += 1; let id = generation
+        if correcting == nil { discardDirectionRetry() }
+        guard pair == nil || (audio != nil && preview == nil && requestedSource == nil && microphone?.isCurrent != false) else { return }
         let displayParts = microphone == nil && showsTranslationPartials && files.translationModel == .index9B
         activeMode = resultMode ?? (audio == nil ? .text : .voice)
         let useFileRecords = experimentalIndex9BFileRecords && inputMode == "audio-file" &&
             activeMode == .voice && audio != nil && preview == nil && !verifyPreview && !speakResult
-        if activeMode == .voice { voiceRecording.clear(); voiceSpeechShareCache.clear(); hasOriginalRecording = false }
+        if activeMode == .voice {
+            if correcting == nil { voiceRecording.clear(); hasOriginalRecording = false }
+            voiceSpeechShareCache.clear()
+        }
+        currentFields.review = []
         currentFields.timing = nil; currentFields.partialTranslation = nil
         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
         let job = Task {
@@ -536,6 +589,7 @@ public struct ConversationFields: Sendable {
             var earlySpeech: RecordingPreviewSpeech?
             var streamedStart: StreamedSpeechStart?
             var earlyAudioHistoryID: UUID?
+            var recordingHistoryID: UUID?
             var newText = ""
             var validatedSpeech = verifyPreview ? nil : preview?.firstSpeech
             sourceText = verifyPreview ? "" : (preview?.sourceText ?? ""); translatedText = verifyPreview ? "" : (preview?.translatedText ?? "")
@@ -547,7 +601,7 @@ public struct ConversationFields: Sendable {
                 } else if files.translation == nil {
                     throw PlanFailure.noLocalModel
                 }
-                if activeMode == .voice, let recording = originalRecording {
+                if correcting == nil, activeMode == .voice, let recording = originalRecording {
                     do {
                         try await voiceRecording.replace(with: recording)
                         try check(id); hasOriginalRecording = true
@@ -577,7 +631,11 @@ public struct ConversationFields: Sendable {
                     try check(id); stage = requestedSource == nil ? L10n.text("Определяю язык и распознаю…") : L10n.text("Распознаю речь…")
                     if verifyPreview { stage = L10n.text("Проверяю распознанный текст…") }
                     let verificationStart = now
-                    let result = try await asr.transcribe(audio, language: source)
+                    let result: ASRResult
+                    do { result = try await asr.transcribe(audio, language: source) }
+                    catch PipelineError.unsupportedLanguage where pair != nil {
+                        throw PipelineError.textNeedsLanguage
+                    }
                     metric.recognitionModelID = result.engineID
                     try check(id)
                     source = source ?? result.language
@@ -590,16 +648,25 @@ public struct ConversationFields: Sendable {
                     if requestedSource == nil { source = TextLanguageDetection.detect(sourceText) }
                 }
                 guard let source else { throw PipelineError.textNeedsLanguage }
-                guard source.isEnabled, requestedTarget?.isEnabled != false else { throw PipelineError.modelLanguageUnavailable }
+                let target: SpeechLanguage
+                if let pair {
+                    guard let other = pair.other(than: source) else { throw PipelineError.textNeedsLanguage }
+                    target = other
+                } else {
+                    guard requestedTarget != nil || [SpeechLanguage.russian, .english].contains(source) else { throw PipelineError.textNeedsLanguage }
+                    target = requestedTarget ?? source.opposite
+                }
+                guard source.isEnabled, target.isEnabled else { throw PipelineError.modelLanguageUnavailable }
                 resolvedSource = source; metric.source = source
-                guard requestedTarget != nil || [SpeechLanguage.russian, .english].contains(source) else { throw PipelineError.textNeedsLanguage }
-                let target = requestedTarget ?? source.opposite
                 resolvedTarget = target; metric.target = target
                 // Silence must fail before Auto can swap (unload) the warm model, and a recognized recording is
                 // archived even when no installed model covers the detected pair.
                 guard !sourceText.isEmpty else { throw PipelineError.noSpeech }
-                if activeMode == .voice, let recording = voiceRecording.url, let archive {
-                    do { _ = try await archive.saveOriginalRecording(recording, text: sourceText, language: source) }
+                if pair != nil, speakResult, !memorySaving, thermal == "nominal" || thermal == "fair" {
+                    startVoicePreparation(target)
+                }
+                if correcting == nil, activeMode == .voice, let recording = voiceRecording.url, let archive {
+                    do { recordingHistoryID = try await archive.saveOriginalRecording(recording, text: sourceText, language: source) }
                     catch { archiveWarning = L10n.text("Не удалось сохранить запись оригинала: ") + error.localizedDescription }
                     try check(id)
                 }
@@ -653,7 +720,8 @@ public struct ConversationFields: Sendable {
                 try check(id); stage = L10n.text("Перевожу…")
                 translationProgress = displayParts || part.source.count >= 1000 ? TranslationWork(pieces: [part.source]).progress : nil
                 // The first finished sentence is spoken while the rest is generated; the text itself is unchanged.
-                if streamedStart == nil, speakResult, !memorySaving, earlySpeech == nil, translatedText.isEmpty, files.voice(target) != nil {
+                if files.translationModel != .voxNexus, streamedStart == nil, speakResult, !memorySaving,
+                       earlySpeech == nil, translatedText.isEmpty, files.voice(target) != nil {
                     streamedStart = StreamedSpeechStart()
                 }
                 let streaming = translatedText.isEmpty ? streamedStart : nil
@@ -725,7 +793,13 @@ public struct ConversationFields: Sendable {
                     recognitionEngineID: metric.recognitionModelID)
                 if let archive {
                     do {
-                        let entry = try await archive.save(original: sourceText, translation: translatedText, source: source, target: target)
+                        let entry: UUID?
+                    if let correcting, let history = archive as? TranslationHistory {
+                        entry = try await history.correctTurn(originalID: correcting.recording, translationID: correcting.translation,
+                            original: sourceText, translation: translatedText, source: source, target: target)
+                    } else {
+                        entry = try await archive.save(original: sourceText, translation: translatedText, source: source, target: target)
+                    }
                         try check(id); lastHistoryID = entry
                     } catch is CancellationError { throw CancellationError() }
                     catch { if id == generation { archiveWarning = L10n.text("Не удалось сохранить историю: ") + error.localizedDescription } }
@@ -735,6 +809,26 @@ public struct ConversationFields: Sendable {
                 if memorySaving, mtLoaded { await translator.unload(); mtLoaded = false }
                 try check(id)
                 if files.voice(target) == nil { speechNotice = target.hasVoice ? L10n.text("Скачайте голос в настройках, чтобы озвучить перевод.") : L10n.text("Для этого языка пока доступен перевод без озвучки.") }
+                if microphone == nil, files.translationModel == .voxNexus {
+                    currentFields.review = VoxReview.check(sourceText, translation: translatedText, source: source, target: target)
+                }
+                if correcting != nil { discardDirectionRetry() }
+                if pair != nil, activeMode == .voice, inputMode != "audio-file", let originalRecording {
+                    let prior = Correction(recording: recordingHistoryID, translation: lastHistoryID)
+                    alternateVoiceSource = target
+                    correctRecording = { [weak self] speak in
+                        guard let self, microphone?.isCurrent != false else { return }
+                        let previous = self.voiceFields
+                        await self.run(audio: originalRecording, source: target, target: source, speakResult: speak ?? speakResult,
+                            inputMode: inputMode, thermal: thermal, originalRecording: originalRecording,
+                            microphone: microphone, correcting: prior)
+                        if self.alternateVoiceSource != nil {
+                            let failure = self.voiceFields.error
+                            self.voiceFields = previous
+                            self.voiceFields.error = failure
+                        }
+                    }
+                }
                 if let streamedStart, streamedStart.started {
                     await streamedStart.finish(); try check(id)
                     if let prepared = streamedStart.speech {
@@ -752,7 +846,7 @@ public struct ConversationFields: Sendable {
                     do { try await archive.appendAudio(earlySpeech.pcm, to: entry) }
                     catch { await archive.abortAudio(entry); lastHistoryID = nil; archiveWarning = L10n.text("Озвучка не сохранена: ") + error.localizedDescription }
                 }
-                if speakResult, files.voice(target) != nil {
+                if speakResult, currentFields.review.isEmpty, files.voice(target) != nil {
                     let remaining = earlySpeech.map { String(translatedText.dropFirst($0.text.count)).trimmingCharacters(in: .whitespacesAndNewlines) } ?? translatedText
                     try await speak(remaining, target: target, id: id, files: files, metric: &metric, start: start, historyID: lastHistoryID,
                         cached: earlySpeech == nil ? validatedSpeech : nil, continuingPlayback: earlySpeech != nil, completedPrefix: earlySpeech?.pcm)
@@ -764,7 +858,18 @@ public struct ConversationFields: Sendable {
             } catch {
                 if let archive, let entry = earlyAudioHistoryID { await archive.abortAudio(entry) }
                 metric.status = id == generation ? "failed" : "cancelled"
-                if id == generation { self.error = error.localizedDescription }
+                if id == generation {
+                    if case PipelineError.textNeedsLanguage = error, let pair, let clip = originalRecording ?? audio {
+                        // Retain a single local recording for an explicit choice. Never send
+                        // an unrecognized language or an obsolete request to the network.
+                        directionRetry = pair
+                        retryRecording = { [weak self] from, to in
+                            guard microphone?.isCurrent != false else { return }
+                            await self?.run(audio: clip, source: from, target: to, speakResult: speakResult,
+                                inputMode: inputMode, thermal: thermal, originalRecording: originalRecording, microphone: microphone)
+                        }
+                    } else { self.error = error.localizedDescription }
+                }
             }
             if !recognitionNeeded { recognitionReleasePending = true }
             await releaseRecognitionIfRequested()
@@ -909,7 +1014,7 @@ public struct ConversationFields: Sendable {
         return try voiceSpeechShareCache.copy(text: voiceFields.translatedText, language: language, original: false, into: directory)
     }
     /// Call after cancellation/draining on exit; never removes recordings saved in history.
-    public func clearTemporarySpeech() { textSpeechShareCache.clear(); voiceSpeechShareCache.clear(); voiceRecording.clear(); hasOriginalRecording = false }
+    public func clearTemporarySpeech() { discardDirectionRetry(); textSpeechShareCache.clear(); voiceSpeechShareCache.clear(); voiceRecording.clear(); hasOriginalRecording = false }
     public func copyOriginalRecording(into directory: URL) throws -> URL? { try voiceRecording.copy(into: directory) }
     public func playOriginalRecording() async {
         guard !isBusy, unloading == nil, hasOriginalRecording else { return }
@@ -994,6 +1099,8 @@ public struct ConversationFields: Sendable {
         active = job; await job.value
     }
     public func cancel() {
+        // Stopping speech or cancelling a correction leaves the completed turn available.
+        if alternateVoiceSource == nil { discardDirectionRetry() }
         translationProgress = nil
         isSpeechPaused = false
         generation += 1
@@ -1015,6 +1122,7 @@ public struct ConversationFields: Sendable {
     }
     /// Clear both fields of one tab without touching the other tab, history or loaded models.
     public func clearFields(in mode: ConversationMode) {
+        if mode == .voice { discardDirectionRetry() }
         if activeMode == mode { cancel() }
         archivedSpeech[mode] = nil; archivedOriginalSpeech[mode] = nil
         switch mode {
@@ -1050,6 +1158,7 @@ public struct ConversationFields: Sendable {
     }
 
     public func unload() async {
+        discardDirectionRetry()
         recognitionReleasePending = false
         if let unloading { await unloading.value; return }
         cancel(); isReady = false
@@ -1136,7 +1245,7 @@ public extension ConversationPipeline {
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
                       requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool = false,
-                      microphone: MicrophoneTranslation? = nil) async {
+                      microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil) async {
         let id = generation
         if let microphone, !microphone.isCurrent || recordingPreview != nil {
             if recordingPreview != nil { cancel() }
@@ -1153,7 +1262,7 @@ public extension ConversationPipeline {
         await run(audio: verifying ? audio : CapturedAudio(samples: tail), source: source, target: target, speakResult: speakResult,
                   inputMode: inputMode, thermal: thermal, preview: prepared, stoppedAt: stoppedAt,
                   recordedSeconds: audio.durationSeconds, processingMode: preview == nil ? (requestedPreview ? "preview-fallback" : "after-stop") : (verifying ? "during-recording-verified" : "during-recording"),
-                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone)
+                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone, pair: pair)
     }
 }
 

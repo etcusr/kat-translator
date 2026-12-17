@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
@@ -41,5 +42,26 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                     Task { await model.memoryWarning() }
                 }
         }
+    }
+}
+
+struct OpenKatConversation: AppIntent {
+    static var title: LocalizedStringResource = "Conversation in Kat"
+    static var openAppWhenRun: Bool { true }
+    @available(iOS 26.0, *)
+    static var supportedModes: IntentModes { .foreground(.immediate) }
+
+    @MainActor func perform() async throws -> some IntentResult {
+        try Task.checkCancellation()
+        ConversationRequest.shared.open()
+        return .result()
+    }
+}
+
+struct KatShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: OpenKatConversation(),
+                    phrases: ["Start a conversation in \(.applicationName)"],
+                    shortTitle: "Conversation in Kat", systemImageName: "bubble.left.and.bubble.right")
     }
 }

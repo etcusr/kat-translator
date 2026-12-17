@@ -197,6 +197,9 @@ final class PlanTranslationTests: XCTestCase {
         let user = try XCTUnwrap((json["input"] as? [[String:Any]])?.first)
         let parts = try XCTUnwrap(user["content"] as? [[String:String]])
         XCTAssertEqual(parts.count,1)
+        let prompt = try XCTUnwrap(json["instructions"] as? String)
+        XCTAssertTrue(prompt.contains("each block independently"))
+        XCTAssertTrue(prompt.contains("every block into English (en)"))
         XCTAssertEqual(parts.first?["type"],"input_image")
         XCTAssertEqual(parts.first?["image_url"],"data:image/jpeg;base64,AQID")
     }
@@ -285,6 +288,48 @@ final class PlanTranslationTests: XCTestCase {
         }
         XCTAssertThrowsError(try PlanWire.result(partial + Data([10]) + limit, input: input, source: .english)) {
             XCTAssertEqual($0 as? PlanFailure, .limit)
+        }
+    }
+
+    func testPairedTextAsksOnceAndChecksSourceAndTarget() throws {
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        for (text, from, to) in [("Где вокзал?", "ru", "en"), ("Where is the station?", "en", "ru")] {
+            let input = PlanInput.pairedText(text, pair)
+            XCTAssertFalse(input.image)
+            let data = try PlanWire.request(input, source: nil, target: .english, model: "test")
+            let request = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String:Any])
+            let prompt = try XCTUnwrap(request["instructions"] as? String)
+            XCTAssertTrue(prompt.contains("from ru to en or from en to ru"))
+            XCTAssertFalse(prompt.contains(text))
+            XCTAssertEqual((request["input"] as? [Any])?.count, 1)
+            XCTAssertEqual(request["store"] as? Bool, false)
+            let body = #"{"language":"\#(from)","target":"\#(to)","blocks":[{"translation":"OK"}]}"#
+            let answer = try PlanWire.result(stream(body), input: input, source: nil)
+            XCTAssertEqual(answer.language.rawValue, from)
+            XCTAssertEqual(answer.blocks.first?.original, text)
+            for invalid in [body.replacingOccurrences(of: to, with: from), body.replacingOccurrences(of: from, with: "fr"),
+                            #"{"language":"und","target":"und","blocks":[]}"#] {
+                XCTAssertThrowsError(try PlanWire.result(stream(invalid), input: input, source: nil)) { error in
+                    guard case PipelineError.textNeedsLanguage = error else { return XCTFail("\(error)") }
+                }
+            }
+        }
+    }
+
+    func testPairImageValidatesBothLanguages() throws {
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let input = PlanInput.pairedJPEG(Data([1, 2]), pair)
+        XCTAssertTrue(input.image)
+        let wire = try PlanWire.request(input, source: nil, target: .english, model: "test")
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: wire) as? [String:Any])
+        let instructions = try XCTUnwrap(object["instructions"] as? String)
+        XCTAssertTrue(instructions.contains("from ru to en or from en to ru"))
+        XCTAssertFalse(instructions.contains("already in the target"))
+        let body = #"{"language":"en","target":"ru","blocks":[{"original":"Sign","translation":"Знак","box":[0.05,0.2,0.7,0.4]}]}"#
+        XCTAssertEqual(try PlanWire.result(stream(body), input: input, source: nil).language, .english)
+        for invalid in [body.replacingOccurrences(of: "ru", with: "en"), body.replacingOccurrences(of: "en", with: "fr"),
+                        body.replacingOccurrences(of: "target", with: "other")] {
+            XCTAssertThrowsError(try PlanWire.result(stream(invalid), input: input, source: nil))
         }
     }
 

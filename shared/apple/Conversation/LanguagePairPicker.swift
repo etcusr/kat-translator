@@ -13,16 +13,27 @@ struct LanguagePairPicker: View {
     var showsCaptions = true
     var singleLine = false
     var detectedSource: SpeechLanguage? = nil
+    var showsTwoWayToggle = true
+    private var offersTwoWay: Bool { app.offersTwoWay(selection, mode: mode) }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 languageMenu(source: true)
-                Button { selection.reverse() } label: {
+                Button {
+                    var value = selection
+                    value.reverse()
+                    if offersTwoWay { value.twoWay = false }
+                    selection = value
+                } label: {
                     Image(systemName: "arrow.left.arrow.right").font(.title3).padding(8)
                 }.accessibilityLabel(L10n.text("Поменять языки местами"))
                 languageMenu(source: false)
             }
-
+            if showsTwoWayToggle && offersTwoWay {
+                Toggle(L10n.text("Перевод в обе стороны"), isOn: $selection.twoWay)
+                    .font(.subheadline)
+                    .accessibilityIdentifier("language.twoWay")
+            }
         }
         .sheet(item: $side) { side in
             LanguageSearchSheet(selection: $selection, side: side, mode: mode, model: model, app: app, packages: packages)
@@ -34,7 +45,7 @@ struct LanguagePairPicker: View {
         return Button { side = source ? .source : .target } label: {
             VStack(alignment: .leading, spacing: 4) {
                 if !singleLine {
-                    Text(source ? L10n.text("С языка") : L10n.text("На язык"))
+                    Text(selection.twoWay && offersTwoWay ? L10n.text("Язык") : (source ? L10n.text("С языка") : L10n.text("На язык")))
                         .font(.caption).foregroundStyle(.secondary)
                         // Keep the label's space so scrolling never changes row height.
                         .opacity(showsCaptions ? 1 : 0)
@@ -43,18 +54,17 @@ struct LanguagePairPicker: View {
                 let title = detected.map { TranslationLanguage.name($0.rawValue) + " · " + L10n.text("Авто") }
                     ?? (automatic ? L10n.text("Авто") : TranslationLanguage.name(source ? selection.sourceID : selection.targetID))
                 HStack(spacing: 4) {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 4) {
-                            if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
-                            else if automatic { Image(systemName: "globe") }
-                            else { LanguageFlagBadge(languageID: source ? selection.sourceID : selection.targetID, compact: true) }
-                            Text(title).font(AppPlatform.languageFont).lineLimit(1)
-                        }.fixedSize(horizontal: true, vertical: false)
-                        Text(title).font(AppPlatform.languageFont).lineLimit(singleLine ? 1 : 2).minimumScaleFactor(0.78)
-                    }
-                    Image(systemName: "chevron.down").font(.caption2)
+                    // Long names may wrap or scale. Keep the flag at every width.
+                    if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
+                    else if automatic { Image(systemName: "globe").fixedSize() }
+                    else { LanguageFlagBadge(languageID: source ? selection.sourceID : selection.targetID, compact: true) }
+                    Text(title).font(AppPlatform.languageFont)
+                        .lineLimit(singleLine || !title.contains(" ") && title.count <= 10 ? 1 : 2)
+                        .allowsTightening(true).minimumScaleFactor(0.65)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Image(systemName: "chevron.down").font(.caption2).fixedSize()
                 }
-            }.frame(maxWidth: .infinity, alignment: .leading).padding(singleLine ? 8 : 12)
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 8).padding(.vertical, singleLine ? 8 : 12)
                 .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
         }.accessibilityLabel(source ? L10n.text("Выбрать исходный язык") : L10n.text("Выбрать язык перевода"))
             .accessibilityIdentifier(source ? "language.source" : "language.target")
@@ -393,5 +403,22 @@ private struct LanguageRowLayout: Layout {
         subviews[1].place(at: CGPoint(x: bounds.maxX - value.actions.width,
                                     y: bounds.minY + (value.inline ? (value.height - value.actions.height) / 2 : value.title.height)),
                           anchor: .topLeading, proposal: ProposedViewSize(value.actions))
+    }
+}
+
+struct DirectionChoice: View {
+    let pair: LanguagePair
+    let choose: (SpeechLanguage) -> Void
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(L10n.text("С какого языка перевести?")).font(.subheadline)
+            HStack {
+                ForEach([pair.first, pair.second], id: \.rawValue) { language in
+                    Button(TranslationLanguage.name(language.rawValue)) { choose(language) }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("direction." + language.rawValue)
+                }
+            }
+        }
     }
 }

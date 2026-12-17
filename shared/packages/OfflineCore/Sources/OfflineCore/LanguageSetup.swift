@@ -9,12 +9,20 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     public var speech: Bool
     /// Optional so setups saved before compact speech support decode unchanged.
     public var compactRecognition: Bool?
+    public var twoWay: Bool?
     public init(primaryID: String = "ru", targetIDs: [String] = ["en"], recognition: Bool = true, speech: Bool = true) {
         self.primaryID = primaryID; self.targetIDs = targetIDs; self.recognition = recognition; self.speech = speech
     }
     public var languages: [SpeechLanguage] {
         var seen = Set<String>()
         return ([primaryID] + targetIDs).filter { seen.insert($0).inserted }.compactMap(SpeechLanguage.init(rawValue:))
+    }
+    /// Keep the persisted order stable while planning both OPUS packages.
+    public var directions: [(SpeechLanguage, SpeechLanguage)] {
+        guard let primary = SpeechLanguage(rawValue: primaryID) else { return [] }
+        return languages.filter { $0 != primary }.flatMap { item in
+            twoWay == true ? [(primary, item), (item, primary)] : [(primary, item)]
+        }
     }
     public var isValid: Bool { SpeechLanguage(rawValue: primaryID) != nil && languages.count >= 2 && languages.allSatisfy { language in TranslationModel.selectable.contains { TranslationLanguage.details(language).connected(to: $0) } } }
     public var recommendedTranslation: TranslationModel { recommendedTranslation(strongDevice: false) }

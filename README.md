@@ -49,6 +49,7 @@ The examples use prepared text. The third screenshot shows the ChatGPT sign-in s
 - Original and translated audio playback, pause/speed controls, copying and system sharing.
 - Russian, English, Spanish and Turkish interfaces.
 - In the [direct Mac build](docs/macos/README.md), press **⌥1** for selected text, **⌥2** for a screen region or **⌥3** for clipboard text. Customize these shortcuts in Kat. On first use, Kat helps you allow selection access for the apps you choose.
+- In the [Mac 1.4.0 (92) test build](docs/macos/README.md), click a translated block on an image to read it at a larger size. In Voice, Whisper detects which language is being spoken within a supported pair.
 
 The main voice workflow processes a recording after it stops. Recognition previews do not imply verified simultaneous conversation translation. Speed, quality and features are not guaranteed to be identical across all three platforms.
 

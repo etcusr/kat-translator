@@ -1337,7 +1337,7 @@ final class MacUITests: XCTestCase {
         let importAudio = app.buttons["voice.import"]
         XCTAssertTrue(importAudio.exists)
         XCTAssertEqual((importAudio.frame.minX + record.frame.maxX) / 2, window.frame.midX, accuracy: 4)
-        XCTAssertEqual(importAudio.frame.size, record.frame.size)
+        XCTAssertLessThan(importAudio.frame.width, record.frame.width)
         XCTAssertGreaterThanOrEqual(record.frame.width, 80)
         XCTAssertLessThanOrEqual(record.frame.width, 144)
         XCTAssertLessThan(record.frame.maxY, window.frame.maxY - 80)
@@ -1354,7 +1354,9 @@ final class MacUITests: XCTestCase {
             corner.click(forDuration: 0.2, thenDragTo: corner.withOffset(CGVector(dx: before.width - desired.width, dy: before.height - desired.height)))
             XCTAssertEqual(window.frame.width, desired.width, accuracy: 3)
             XCTAssertEqual(window.frame.height, desired.height, accuracy: 3)
-            XCTAssertEqual(importAudio.frame.size, record.frame.size)
+            XCTAssertLessThan(importAudio.frame.width, record.frame.width)
+            XCTAssertGreaterThanOrEqual(importAudio.frame.width, 44)
+            XCTAssertEqual(importAudio.frame.height, importAudio.frame.width, accuracy: 1)
             XCTAssertEqual(importAudio.frame.midY, record.frame.midY, accuracy: 1)
             XCTAssertEqual((importAudio.frame.minX + record.frame.maxX) / 2, window.frame.midX, accuracy: 4)
         }

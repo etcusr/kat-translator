@@ -93,11 +93,7 @@ import ImageIO
 
 extension TranslationAccess {
     var onlineMicrophone: Bool {
-        #if os(iOS)
         self == .online
-        #else
-        false
-        #endif
     }
 
     var title: String {
@@ -133,13 +129,7 @@ struct ChatPlanSwitch: View {
     var setup = false
     var voice = false
 
-    private var includeAuto: Bool {
-        #if os(iOS)
-        true
-        #else
-        settings
-        #endif
-    }
+    private var includeAuto: Bool { true }
     private var accessID: String { setup ? "setup.access." : "translation.access." }
     private var signInOnApproval: Bool {
         #if os(iOS)
@@ -231,11 +221,7 @@ struct ChatPlanPanel: View {
             Section {
                 ChatPlanSwitch(settings: true)
                 Text(L10n.text("Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT."))
-                #if os(iOS)
                 Text(L10n.text("В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные."))
-                #else
-                Text(L10n.text("Голос и аудиофайлы во всех режимах обрабатываются на устройстве."))
-                #endif
             }
             Section {
                 Text(L10n.text("В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT."))

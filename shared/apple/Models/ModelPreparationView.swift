@@ -9,68 +9,95 @@ struct ModelPreparationView: View {
     let cancel: () -> Void
     var availableSize = CGSize(width: 420, height: 360)
     @Environment(\.dynamicTypeSize) private var typeSize
-    private var largeText: Bool { typeSize.isAccessibilitySize && availableSize.height < 550 }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var verification = ModelVerificationStatus.shared
+    @State private var longWait = false
 
-    private var panelWidth: CGFloat {
-        if availableSize.width < 600 { return max(0, availableSize.width - 48) }
-        return min(max(0, availableSize.width - 48), max(300, availableSize.width * 0.62), 900)
-    }
-    private var catWidth: CGFloat {
-        min(160, max(72, min(panelWidth * 0.18, availableSize.height * 0.25)))
+    private var compact: Bool { availableSize.height < 450 || typeSize.isAccessibilitySize }
+    private var sceneHeight: CGFloat {
+        min(max(0, availableSize.width - 56) * 9 / 16, min(242, availableSize.height * 0.30))
     }
 
     var body: some View {
-        VStack(spacing: max(18, catWidth * 0.16)) {
-            Text(checking ? L10n.text("Проверка моделей") : L10n.text("Подготовка моделей"))
-                .font(.system(size: max(20, min(26, catWidth * 0.17)), weight: .semibold))
-            if !largeText && availableSize.height >= (canCancel ? 380 : 290) {
-                WinterLoadingView(active: true, heightLimit: min(panelWidth * 0.54, availableSize.height * 0.49))
+        VStack(spacing: compact ? 12 : 20) {
+            if !typeSize.isAccessibilitySize || availableSize.height > 420 {
+                ZStack {
+                    if longWait && !compact && sceneHeight >= 130 {
+                        WinterLoadingView(active: true, heightLimit: sceneHeight)
+                            .transition(.opacity)
+                    } else {
+                        ZStack {
+                            Color.clear.frame(width: 0, height: 0).background {
+                                RadialGradient(colors: [KatTheme.accent.opacity(0.10), .clear],
+                                               center: .center, startRadius: 2, endRadius: compact ? 72 : 136)
+                                    .frame(width: 272, height: 272)
+                            }
+                            #if os(iOS)
+                            Image("KatLaunch").resizable().scaledToFit()
+                                .frame(width: compact ? 86 : 144, height: compact ? 86 : 144)
+                            #else
+                            Image(nsImage: NSApp.applicationIconImage).resizable().scaledToFit()
+                                .frame(width: compact ? 104 : 172, height: compact ? 104 : 172)
+                            #endif
+                        }
+                        .transition(.opacity)
+                    }
+                }
+                .frame(height: compact ? 92 : (longWait ? max(144, sceneHeight) : 144))
+                .accessibilityHidden(true)
             }
-            HStack(spacing: 10) {
-                PreparationSpinner().accessibilityHidden(true)
-                Text(status)
-                    .font(.system(size: max(15, min(19, catWidth * 0.12))))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("models.preparation")
-            }
-            if checking && verification.active {
-                Text(L10n.text("Проверка моделей обычно занимает около 30 секунд. При следующих запусках неизменённые файлы будут проверяться быстрее."))
-                    .font(.callout).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("models.firstVerificationHint")
+            VStack(spacing: compact ? 8 : 13) {
+                Text(verbatim: "Kat")
+                    .font(.system(size: compact ? 32 : 46, weight: .bold, design: .rounded))
+                    .tracking(-1.6).foregroundStyle(.white).accessibilityHidden(true)
+                HStack(spacing: 10) {
+                    PreparationWave().accessibilityHidden(true)
+                    Text(status.isEmpty ? L10n.text("Подготовка моделей") : status)
+                        .font(.subheadline.weight(.medium)).foregroundStyle(.white.opacity(0.78))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("models.preparation")
+                }
+                if checking && verification.active {
+                    Text(L10n.text("Проверка моделей обычно занимает около 30 секунд. При следующих запусках неизменённые файлы будут проверяться быстрее."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: 340).accessibilityIdentifier("models.firstVerificationHint")
+                }
             }
             if canCancel {
                 Button(role: .cancel, action: cancel) {
-                    Text(L10n.text("Отменить")).font(.system(size: 16))
-                        .frame(minWidth: 88, minHeight: 30)
-                }.buttonStyle(.bordered).controlSize(.large)
+                    Text(L10n.text("Отменить")).font(.subheadline.weight(.medium))
+                        .frame(minWidth: 108, minHeight: 44)
+                        .background(.white.opacity(0.085), in: Capsule())
+                }.buttonStyle(.plain).foregroundStyle(.white.opacity(0.88))
             }
-        }.multilineTextAlignment(.center).frame(width: panelWidth).padding(24)
-            .background(KatTheme.background)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: min(520, max(0, availableSize.width - 48)))
+        .padding(24)
+        .task {
+            // Decorate a long wait only. Finishing the load removes this view immediately.
+            do { try await Task.sleep(for: .milliseconds(1500)) } catch { return }
+            guard !Task.isCancelled else { return }
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.30)) { longWait = true }
+        }
     }
 }
 
-private struct PreparationSpinner: View {
+private struct PreparationWave: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var phase
-    @State private var spinning = false
 
     var body: some View {
-        if reduceMotion {
-            Image(systemName: "hourglass").foregroundStyle(.secondary)
-        } else {
-            Circle().trim(from: 0.08, to: 0.83)
-                .stroke(KatTheme.accent, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                .frame(width: 14, height: 14)
-                .rotationEffect(.degrees(spinning ? 360 : 0))
-                .onChange(of: phase, initial: true) { _, value in
-                    if value == .active {
-                        withAnimation(.linear(duration: 1).repeatForever(autoreverses: false)) { spinning = true }
-                    } else { spinning = false }
+        let paused = reduceMotion || phase != .active
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: paused)) { tick in
+            let time = paused ? 0 : tick.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 3) {
+                ForEach(0..<5, id: \.self) { i in
+                    let amplitude = 0.5 + 0.5 * sin(time * 5 + Double(i) * 0.95)
+                    Capsule().fill(KatTheme.accent).frame(width: 3, height: 5 + 13 * CGFloat(amplitude))
                 }
-                .onDisappear { spinning = false }
+            }.frame(height: 20)
         }
     }
 }

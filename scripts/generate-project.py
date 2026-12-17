@@ -19,7 +19,8 @@ def application_files():
     for folder in roots:
         for file in (root/folder).rglob('*'):
             parts = file.relative_to(root/folder).parts
-            if any(p in {'tests', 'widget', 'Config', 'Shared', 'build'} or p.endswith('.xcodeproj') for p in parts): continue
+            if any(p.startswith('.') for p in parts): continue
+            if any(p in {'tests', 'widget', 'TranslationProvider', 'Config', 'Shared', 'build'} or p.endswith('.xcodeproj') for p in parts): continue
             yield file
 for file in sorted(application_files()):
     if file.parent.name in {'CatWizard', 'LoadingAnimations'}: continue
@@ -100,13 +101,59 @@ objects[sources]['files'].append(obj('cat-drawing-app-build',isa='PBXBuildFile',
 objects[widget_sources]['files'] += [obj('cat-drawing-widget-build',isa='PBXBuildFile',fileRef=cat_ref),obj('cat-motion-widget-build',isa='PBXBuildFile',fileRef=cat_motion_ref)]
 widget_configs=[]
 for name in ['Debug','Release']:
-    widget_configs.append(obj('widget-config'+name,isa='XCBuildConfiguration',baseConfigurationReference=config,name=name,buildSettings={'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'app.kattranslator.downloads','INFOPLIST_FILE':'$(KAT_REPO_ROOT)/apps/ios/widget/Info.plist','GENERATE_INFOPLIST_FILE':'YES','MARKETING_VERSION':plistlib.loads((root/'apps/ios/Info.plist').read_bytes())['CFBundleShortVersionString'],'CURRENT_PROJECT_VERSION':plistlib.loads((root/'apps/ios/Info.plist').read_bytes())['CFBundleVersion'],'CODE_SIGN_STYLE':'Automatic','TARGETED_DEVICE_FAMILY':'1,2','SKIP_INSTALL':'YES','APPLICATION_EXTENSION_API_ONLY':'YES','SWIFT_ACTIVE_COMPILATION_CONDITIONS':'$(inherited) CAT_WIDGET','LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/Frameworks','@executable_path/../../Frameworks']}))
+    widget_configs.append(obj('widget-config'+name,isa='XCBuildConfiguration',baseConfigurationReference=config,name=name,buildSettings={'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'app.kattranslator.downloads','INFOPLIST_FILE':'$(KAT_REPO_ROOT)/apps/ios/widget/Info.plist','GENERATE_INFOPLIST_FILE':'YES','CODE_SIGN_STYLE':'Automatic','TARGETED_DEVICE_FAMILY':'1,2','SKIP_INSTALL':'YES','APPLICATION_EXTENSION_API_ONLY':'YES','SWIFT_ACTIVE_COMPILATION_CONDITIONS':'$(inherited) CAT_WIDGET','LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/Frameworks','@executable_path/../../Frameworks']}))
 widget_config_list=obj('widget-config-list',isa='XCConfigurationList',buildConfigurations=widget_configs,defaultConfigurationIsVisible='0',defaultConfigurationName='Release')
 widget_target=obj('widget-target',isa='PBXNativeTarget',buildConfigurationList=widget_config_list,buildPhases=[widget_sources],buildRules=[],dependencies=[],name='DownloadActivityExtension',productName='DownloadActivityExtension',productReference=widget_product,productType='com.apple.product-type.app-extension')
 objects[project]['targets'].append(widget_target)
 objects[target]['dependencies'].append(obj('widget-dependency',isa='PBXTargetDependency',target=widget_target))
 widget_embed=obj('widget-embed',isa='PBXCopyFilesBuildPhase',buildActionMask='2147483647',dstPath='',dstSubfolderSpec='13',files=[obj('widget-embed-build',isa='PBXBuildFile',fileRef=widget_product,settings={'ATTRIBUTES':['RemoveHeadersOnCopy']})],name='Embed App Extensions',runOnlyForDeploymentPostprocessing='0')
 objects[target]['buildPhases'].append(widget_embed)
+# The shared preamble also runs for Mac. Only iOS embeds the provider.
+def attach_translation_provider(host_info):
+    prefix = 'apps/ios/TranslationProvider/'
+    host_rights = prefix + 'Host.entitlements'
+    expected = plistlib.loads((root/'apps/ios/OfflineTranslator.entitlements').read_bytes())
+    expected['com.apple.developer.translation-app'] = True
+    if plistlib.loads((root/host_rights).read_bytes()) != expected:
+        raise SystemExit('Translation provider host entitlements must include the current app capabilities')
+    targetsettings['CODE_SIGN_ENTITLEMENTS'] = '$(KAT_REPO_ROOT)/' + host_rights
+    provider_name = 'KatTranslationProvider'
+    provider_product = obj('provider-product', isa='PBXFileReference',
+        explicitFileType='wrapper.extensionkit-extension', path=provider_name + '.appex', sourceTree='BUILT_PRODUCTS_DIR')
+    objects[products]['children'].append(provider_product)
+    provider_files = []
+    for path in [prefix + 'KatTranslationProvider.swift', 'shared/packages/OfflineCore/Sources/OfflineCore/L10n.swift']:
+        ref = obj('provider-file:' + path, isa='PBXFileReference', lastKnownFileType='sourcecode.swift',
+                  path=path, sourceTree='<group>')
+        objects[main]['children'].append(ref)
+        provider_files.append(obj('provider-build:' + path, isa='PBXBuildFile', fileRef=ref))
+    provider_sources = obj('provider-sources', isa='PBXSourcesBuildPhase', buildActionMask='2147483647',
+                           files=provider_files, runOnlyForDeploymentPostprocessing='0')
+    strings = obj('provider-strings', isa='PBXBuildFile', fileRef=uid('assets/bundled/Localizable.xcstrings'))
+    provider_resources = obj('provider-resources', isa='PBXResourcesBuildPhase', buildActionMask='2147483647',
+                             files=[strings], runOnlyForDeploymentPostprocessing='0')
+    provider_settings = {
+        'PRODUCT_NAME':'$(TARGET_NAME)', 'PRODUCT_BUNDLE_IDENTIFIER':'app.kattranslator.translation',
+        'IPHONEOS_DEPLOYMENT_TARGET':'18.4', 'INFOPLIST_FILE':'$(KAT_REPO_ROOT)/' + prefix + 'Info.plist',
+        'GENERATE_INFOPLIST_FILE':'YES', 'MARKETING_VERSION':host_info['CFBundleShortVersionString'],
+        'CURRENT_PROJECT_VERSION':host_info['CFBundleVersion'], 'CODE_SIGN_STYLE':'Automatic',
+        'TARGETED_DEVICE_FAMILY':'1,2', 'SKIP_INSTALL':'YES', 'APPLICATION_EXTENSION_API_ONLY':'YES',
+        'SUPPORTED_PLATFORMS':'iphoneos iphonesimulator', 'SUPPORTS_MACCATALYST':'NO',
+        'LD_RUNPATH_SEARCH_PATHS':['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']}
+    provider_configs = [obj('provider-config' + name, isa='XCBuildConfiguration', baseConfigurationReference=config,
+                            name=name, buildSettings=provider_settings) for name in ('Debug', 'Release')]
+    provider_config_list = obj('provider-config-list', isa='XCConfigurationList', buildConfigurations=provider_configs,
+                               defaultConfigurationIsVisible='0', defaultConfigurationName='Release')
+    provider = obj('provider-target', isa='PBXNativeTarget', buildConfigurationList=provider_config_list,
+                   buildPhases=[provider_sources,provider_resources], buildRules=[], dependencies=[], name=provider_name,
+                   productName=provider_name, productReference=provider_product, productType='com.apple.product-type.extensionkit-extension')
+    objects[project]['targets'].append(provider)
+    objects[target]['dependencies'].append(obj('provider-dependency', isa='PBXTargetDependency', target=provider))
+    provider_embed = obj('provider-embed-file', isa='PBXBuildFile', fileRef=provider_product,
+                         settings={'ATTRIBUTES':['RemoveHeadersOnCopy']})
+    objects[target]['buildPhases'].insert(objects[target]['buildPhases'].index(privacy_phase),obj('provider-embed', isa='PBXCopyFilesBuildPhase', buildActionMask='2147483647',
+        dstPath='$(EXTENSIONS_FOLDER_PATH)', dstSubfolderSpec='16', files=[provider_embed],
+        name='Embed ExtensionKit Extensions', runOnlyForDeploymentPostprocessing='0'))
 objects[target]['buildPhases'].append(identity_phase)
 # Download integration fixtures are explicitly excluded from normal builds.
 if os.environ.get("OT_DOWNLOAD_VALIDATION_BUILD") == "1":
@@ -185,6 +232,18 @@ def attach_tinyasr(configs, platforms):
         cfg['OTHER_LDFLAGS'].extend(['-ltinyasr', '-lz'])
 
 # WRITE_IOS_PROJECT
+# The app and every embedded extension must use the same release and build.
+# An isolated acceptance project may supply its own host plist in the repository.
+if os.environ.get('KAT_IOS_HOST_INFO_PLIST'):
+    host_plist = (root / os.environ['KAT_IOS_HOST_INFO_PLIST']).resolve().relative_to(root)
+    targetsettings['INFOPLIST_FILE'] = '$(KAT_REPO_ROOT)/' + str(host_plist)
+host_path = targetsettings['INFOPLIST_FILE'].removeprefix('$(KAT_REPO_ROOT)/')
+host_info = plistlib.loads((root/host_path).read_bytes())
+for key in widget_configs:
+    objects[key]['buildSettings'].update(MARKETING_VERSION=host_info['CFBundleShortVersionString'],
+                                         CURRENT_PROJECT_VERSION=host_info['CFBundleVersion'])
+if os.environ.get('KAT_SYSTEM_TRANSLATION', '1') == '1':
+    attach_translation_provider(host_info)
 attach_tinyasr([targetsettings], ['iphoneos', 'iphonesimulator'])
 # Only an explicitly prepared build gets the licensed packs. Keep them out of
 # the base download and the widget. Xcode creates the asset packs for App Store.

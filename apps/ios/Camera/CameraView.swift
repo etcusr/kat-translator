@@ -152,6 +152,7 @@ struct CameraView: View, Equatable {
         }
         .onChange(of:app.languages) { _,pair in
             if let source = pair.runtimeSource, let target = pair.runtimeTarget {
+                model.pair = pair.pair
                 model.automaticSource = pair.automaticActive(in: .camera)
                 if !model.automaticSource { model.source = source }
                 model.target = target
@@ -232,7 +233,14 @@ struct CameraView: View, Equatable {
             } else { Text(L10n.text("Разведите пальцы, чтобы увеличить снимок")).font(.caption2) }
             if !importer.busy, let shortcut = model.statusShortcut { packageHint(model.status, shortcut) }
             else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading) }
+            if model.needsDirection, let pair = model.pair {
+                DirectionChoice(pair: pair, choose: model.chooseDirection)
+            }
             if let error = importError ?? importer.error ?? model.error ?? translation.error { errorText(error).lineLimit(3) }
+            if model.frozen != nil, let finding = translation.review.first {
+                Label(finding.message, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange).font(.caption).lineLimit(2)
+            }
             if model.frozen != nil && model.readingOrderFallback {
                 Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения.")).font(.caption).lineLimit(2)
             }
@@ -267,7 +275,14 @@ struct CameraView: View, Equatable {
                     Spacer(minLength: 0)
                 } else { pictureActions }
             }
+            if model.needsDirection, let pair = model.pair {
+                DirectionChoice(pair: pair, choose: model.chooseDirection)
+            }
             if let error = importError ?? importer.error ?? model.error ?? translation.error { errorText(error).lineLimit(2) }
+            if model.frozen != nil, let finding = translation.review.first {
+                Label(finding.message, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange).font(.caption).lineLimit(2)
+            }
             if model.frozen != nil && model.readingOrderFallback {
                 Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения.")).font(.caption).lineLimit(2)
             }

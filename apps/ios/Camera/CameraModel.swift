@@ -10,6 +10,8 @@ import OfflineCore
     @Published var source: SpeechLanguage = .english
     @Published var target: SpeechLanguage = .russian
     @Published var automaticSource = false
+    @Published var pair: LanguagePair?
+    @Published private(set) var needsDirection = false
     @Published var readingOrder: ImageReadingOrder = .standard
     @Published private(set) var readingOrderFallback = false
     @Published private(set) var takingPhoto = false
@@ -84,7 +86,7 @@ import OfflineCore
     }
     private var router: PlanRouter { ChatAccount.shared.router }
     private var selectedGeneration: Int?
-    var needsOpenModel: Bool { !automaticSource && ((forceOpenOCR && packages.ocr(source) != nil) || !HybridOCR.supports(source)) }
+    var needsOpenModel: Bool { pair == nil && !automaticSource && ((forceOpenOCR && packages.ocr(source) != nil) || !HybridOCR.supports(source)) }
     var canSave: Bool { frozen != nil && translation.complete && !recognizing && error == nil && !translation.translated.isEmpty }
     var canCapture: Bool { active && frame != nil && frozen == nil && !takingPhoto }
     private var localModel: TranslationModel {
@@ -97,7 +99,7 @@ import OfflineCore
             if recognizing { return L10n.text("Распознаю текст…") }
             return router.notice ?? "ChatGPT"
         }
-        if (!automaticSource && !localModel.supports(source: source, target: target)) || !TranslationLanguage.details(target).connected(to: localModel) { return PipelineError.modelLanguageUnavailable.localizedDescription }
+        if (pair == nil && !automaticSource && !localModel.supports(source: source, target: target)) || !TranslationLanguage.details(target).connected(to: localModel) { return PipelineError.modelLanguageUnavailable.localizedDescription }
         if opening { return L10n.text("Готовлю перевод с камеры…") }
         if takingPhoto { return L10n.text("Снимаю…") }
         if needsOpenModel && packages.ocr(source) == nil { return L10n.text("Распознавание этого языка камерой пока не подключено. Используйте текстовый режим.") }
@@ -139,14 +141,24 @@ import OfflineCore
         if needsOpenModel && packages.ocr(source)?.installedURL == nil { return }
         recognize(image, signature: signature)
     }
-    private func recognize(_ image: CGImage, signature: [UInt8]) {
+    func chooseDirection(_ language: SpeechLanguage) {
+        guard needsDirection, let pair, pair.other(than: language) != nil,
+              let image = frozen?.cgImage, !recognizing, active else { return }
+        recognize(image, signature: frameSignature, forceSource: language)
+    }
+    private func recognize(_ image: CGImage, signature: [UInt8], forceSource: SpeechLanguage? = nil) {
         let online = router.enabled, request = router.generation
         guard !online || (frozen != nil && selectedGeneration == request) else { return }
-        let id = generation, sceneID = scene, language = source, destination = target, automatic = automaticSource
-        let force = !automatic && forceOpenOCR && packages.ocr(source) != nil, modelURL = automatic ? nil : packages.ocr(source)?.installedURL
+        needsDirection = false
+        let pair = pair, id = generation, sceneID = scene
+        let automatic = automaticSource || (pair != nil && forceSource == nil)
+        let language = forceSource ?? pair?.first ?? source
+        let initialTarget = pair?.other(than: language) ?? target
+        let force = !automatic && forceOpenOCR && packages.ocr(language) != nil, modelURL = automatic ? nil : packages.ocr(language)?.installedURL
         let order: ImageReadingOrder = frozen == nil ? .standard : readingOrder
         recognizing = true; error = nil; readingOrderFallback = false; lastOCR = ProcessInfo.processInfo.systemUptime
         ocrTask = Task {
+            var destination = initialTarget
             defer { recognizing = false; ocrTask = nil }
             do {
                 if online {
@@ -154,11 +166,15 @@ import OfflineCore
                     let jpeg = try await ChatImages.jpeg(image)
                     try Task.checkCancellation()
                     guard request == router.generation, active, id == generation, sceneID == scene else { return }
-                    let answer = try await router.run(.jpeg(jpeg), source: automatic ? nil : language, target: destination)
+                    let answer = try await router.run(automatic ? pair.map { .pairedJPEG(jpeg, $0) } ?? .jpeg(jpeg) : .jpeg(jpeg), source: automatic ? nil : language, target: destination)
                     try Task.checkCancellation()
                     guard request == router.generation, active, id == generation, sceneID == scene else { return }
                     if let answer {
-                        engine = "ChatGPT"; source = answer.language
+                        if let pair {
+                            guard let other = pair.other(than: answer.language) else { throw PipelineError.textNeedsLanguage }
+                            destination = other
+                        }
+                        engine = "ChatGPT"; source = answer.language; target = destination
                         translation.acceptPlanImage(answer, target: destination, seconds: ProcessInfo.processInfo.systemUptime - start)
                         return
                     }
@@ -169,20 +185,27 @@ import OfflineCore
                         guard active, id == generation, sceneID == scene, request == router.generation, translation.ready else { return }
                     }
                 }
-                guard automatic || localModel.supports(source: language, target: destination),
-                      TranslationLanguage.details(destination).connected(to: localModel) else { throw PipelineError.modelLanguageUnavailable }
+                guard pair != nil || ((automatic || localModel.supports(source: language, target: destination)) &&
+                      TranslationLanguage.details(destination).connected(to: localModel)) else { throw PipelineError.modelLanguageUnavailable }
                 let result = try await ocr.recognize(image, source: automatic ? nil : language, forceOpen: force, modelURL: modelURL, readingOrder: order)
                 try Task.checkCancellation()
-                guard id == generation, sceneID == scene, active, automatic == automaticSource, (automatic || language == source), destination == target else { return }
+                guard id == generation, sceneID == scene, active, pair == self.pair,
+                      pair != nil || (automatic == automaticSource && (automatic || language == source) && destination == target) else { return }
                 if frozen == nil, frame != nil, CameraOverlay.distance(signature,frameSignature) > 0.025 { return }
                 anchor = signature; engine = result.engine
                 readingOrderFallback = !result.blocks.isEmpty && result.appliedReadingOrder != order
                 if !result.blocks.isEmpty {
                     let resolved: SpeechLanguage
                     if automatic {
-                        guard let detected = TextLanguageDetection.detect(result.blocks.map(\.text).joined(separator: "\n")) else { throw PipelineError.textNeedsLanguage }
-                        resolved = detected; source = detected
+                        let text = result.blocks.map(\.text).joined(separator: "\n")
+                        guard let detected = pair == nil ? TextLanguageDetection.detect(text) : pair?.detect(text) else { throw PipelineError.textNeedsLanguage }
+                        resolved = detected
                     } else { resolved = language }
+                    if let pair {
+                        guard let other = pair.other(than: resolved) else { throw PipelineError.textNeedsLanguage }
+                        destination = other
+                    }
+                    source = resolved; target = destination
                     let choice = packages.modelForPair(source: resolved, target: destination)
                     guard choice.supports(source: resolved, target: destination) else { throw PipelineError.modelLanguageUnavailable }
                     if packages.routesByPair {
@@ -200,6 +223,8 @@ import OfflineCore
                     translation.submit(result.blocks, source: resolved, target: destination)
                 }
                 if frozen != nil && result.blocks.isEmpty { error = CameraError.noText.localizedDescription }
+            } catch PipelineError.textNeedsLanguage where pair != nil {
+                if id == generation, sceneID == scene, frozen != nil { needsDirection = true }
             } catch is CancellationError {} catch { if id == generation && sceneID == scene { self.error = error.localizedDescription } }
         }
     }
@@ -242,10 +267,11 @@ import OfflineCore
         recognize(image,signature:signature)
     }
     func changedOptions() async {
+        needsDirection = false
         scene += 1; let sceneID = scene; translation.clearScene(); overlay = nil; error = nil; message = nil; anchor = []
         ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
-        if packages.routesByPair && !router.enabled && !automaticSource && packages.readyURL(for: localModel, source: source, target: target) == nil {
+        if pair == nil && packages.routesByPair && !router.enabled && !automaticSource && packages.readyURL(for: localModel, source: source, target: target) == nil {
             error = missingTranslator
             return
         }
@@ -255,6 +281,7 @@ import OfflineCore
         recognize(frozen,signature:signature)
     }
     func resume() async {
+        needsDirection = false
         scene += 1; let sceneID = scene; ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
         frozen = nil; frame = nil; overlay = nil; error = nil; message = nil; anchor = []; readingOrderFallback = false; translation.clearScene()

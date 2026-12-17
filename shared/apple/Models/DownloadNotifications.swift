@@ -11,10 +11,25 @@ import OfflineCore
     // Inline setup already shows progress. Keep existing notification grants
     // but do not interrupt a download with a second, unrelated system prompt.
     @TaskLocal static var inlineSetup = false
-    private static var permissionRequest: Task<Void, Never>?
+    private(set) static var permissionRequest: Task<Void, Never>?
     static func started(_ id: String) {
         UserDefaults.standard.set(true, forKey: "downloadNotice." + id)
-        guard !inlineSetup, permissionRequest == nil, AppPlatform.isActive else { return }
+        #if os(iOS)
+        if !inlineSetup { requestIfNeeded() }
+        #endif
+    }
+
+    #if os(macOS)
+    static func canOfferNotifications() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
+    }
+    #endif
+
+    /// On Mac only the explicit action in Downloads requests alerts. Existing grants still work.
+    @discardableResult
+    static func requestIfNeeded() -> Task<Void, Never>? {
+        if let permissionRequest { return permissionRequest }
+        guard AppPlatform.isActive else { return nil }
         permissionRequest = Task {
             defer { permissionRequest = nil }
             let center = UNUserNotificationCenter.current()
@@ -24,6 +39,7 @@ import OfflineCore
             let readyItems = UserDefaults.standard.dictionary(forKey: "downloadReadyNotices") as? [String: String] ?? [:]
             for (id, title) in readyItems { await ready(id, title: title) }
         }
+        return permissionRequest
     }
     static func ready(_ id: String, title: String) async {
         let key = "downloadNotice." + id

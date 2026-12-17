@@ -215,8 +215,13 @@ public struct TranslationLanguage: Identifiable, Sendable {
 public struct LanguageSelection: Equatable, Sendable {
     public private(set) var sourceID: String
     public private(set) var targetID: String
+    public var twoWay: Bool
+    public var pair: LanguagePair? {
+        twoWay && !automaticRequested ? LanguagePair(runtimeSource, runtimeTarget) : nil
+    }
     public var automaticRequested: Bool
-    public init(sourceID: String = "ru", targetID: String = "en", automaticRequested: Bool = false) {
+    public init(sourceID: String = "ru", targetID: String = "en", automaticRequested: Bool = false, twoWay: Bool = false) {
+        self.twoWay = twoWay
         self.sourceID = sourceID == "zh-Hant" ? "zh" : sourceID; self.targetID = targetID == "zh-Hant" ? "zh" : targetID; self.automaticRequested = automaticRequested
     }
     // Explicit source and target are passed through every backend and archive entry.

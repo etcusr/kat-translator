@@ -253,6 +253,23 @@ private actor CameraMT: TranslationBackend {
         XCTAssertTrue(inputs.isEmpty)
         await session.close()
     }
+    func testVoxChecksOnlyCompletedLocalScenes() async {
+        let backend = CameraMT()
+        let session = ImageTranslationSession(backend: backend)
+        await session.prepare(URL(fileURLWithPath: "/fixture"), model: .voxNexus)
+        session.submit([block("Room 208")], source: .english, target: .russian)
+        XCTAssertTrue(session.review.isEmpty)
+        while !(await backend.waiting) { await Task.yield() }
+        await backend.finish()
+        await session.waitForIdle()
+        XCTAssertEqual(session.review, [.figures])
+        session.acceptPlanImage(.init(language: .english, blocks: session.translated), target: .russian, seconds: 1)
+        XCTAssertTrue(session.review.isEmpty)
+        session.clearScene()
+        XCTAssertTrue(session.review.isEmpty)
+        await session.close()
+    }
+
     func testCameraPassesSelectedModelAndCanSwitchAfterClosing() async {
         let backend = CameraMT(), url = URL(fileURLWithPath: "/fixture")
         let session = ImageTranslationSession(backend: backend)

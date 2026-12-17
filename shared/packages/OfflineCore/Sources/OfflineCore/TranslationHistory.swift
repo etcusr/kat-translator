@@ -213,6 +213,34 @@ public actor TranslationHistory: TranslationArchive {
         // An audio-only entry contains metadata, never the text; publish it once audio is complete.
         try persist(entries + [entry]); try prune(now: now, keepingPendingAudio: recordAudio ? id : nil); return id
     }
+    /// Correct the two entries for this turn atomically, retaining the original recording.
+    /// Never recreate deleted entries or add text to an audio-only record.
+    func correctTurn(originalID: UUID?, translationID: UUID?, original: String, translation: String,
+                     source: SpeechLanguage, target: SpeechLanguage) throws -> UUID? {
+        try load()
+        guard recordText || recordAudio else { return nil }
+        var next = entries
+        if recordAudio, recordText, let i = next.firstIndex(where: { $0.id == originalID && $0.kind == .originalRecording }) {
+            let item = next[i]
+            next[i] = HistoryEntry(id: item.id, createdAt: item.createdAt, source: source,
+                text: item.text.map { _ in HistoryText(original: original, translation: "") },
+                hasAudio: item.hasAudio, target: source, kind: .originalRecording)
+        }
+        var result: UUID?
+        if let i = next.firstIndex(where: { $0.id == translationID && $0.kind == .translation }) {
+            let item = next[i]
+            guard recordText || item.text == nil, recordAudio || !item.hasAudio else { return nil }
+            next[i] = HistoryEntry(id: item.id, createdAt: item.createdAt, source: source,
+                text: item.text.map { _ in HistoryText(original: original, translation: translation) },
+                hasAudio: false, target: target)
+            result = item.id
+        }
+        guard next != entries else { return result }
+        try persist(next)
+        if let result { try? FileManager.default.removeItem(at: audioURL(result)) }
+        return result
+    }
+
     public func setPolicy(_ value: HistoryPolicy, now: Date = Date()) throws {
         try load(); policy = value; try prune(now: now)
     }

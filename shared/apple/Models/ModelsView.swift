@@ -69,6 +69,10 @@ struct ModelsView: View {
     @State private var details: TranslationModel?
     @State private var importingTiny = false
     @State private var confirmTinyRemoval = false
+    #if os(macOS)
+    @State private var offerModelAlerts = false
+    @State private var requestingModelAlerts = false
+    #endif
     @State private var tinyPickerError: String?
     @State private var tinyTask: Task<Void, Never>?
     private let memory = ProcessInfo.processInfo.physicalMemory
@@ -360,6 +364,19 @@ struct ModelsView: View {
         Section {
             #if os(macOS)
             Text(L10n.text("После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета."))
+                .task { offerModelAlerts = await DownloadNotifications.canOfferNotifications() }
+            if offerModelAlerts {
+                Button(L10n.text("Уведомлять о готовности моделей…")) {
+                    requestingModelAlerts = true
+                    Task {
+                        await DownloadNotifications.requestIfNeeded()?.value
+                        offerModelAlerts = await DownloadNotifications.canOfferNotifications()
+                        requestingModelAlerts = false
+                    }
+                }
+                .disabled(requestingModelAlerts)
+                .accessibilityIdentifier("models.enableCompletionNotifications")
+            }
             #else
             Text(L10n.text("После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета."))
             #endif

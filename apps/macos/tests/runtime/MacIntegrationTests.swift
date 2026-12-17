@@ -1,5 +1,6 @@
 import XCTest
 import AppKit
+import CoreText
 import Carbon
 import ApplicationServices
 import Combine
@@ -9,6 +10,235 @@ import SwiftUI
 @testable import Kat_translator
 
 @MainActor final class MacIntegrationTests: XCTestCase {
+    func testOverlayFitsFinalLineAndLongWordsAtExportSize() throws {
+        for (text, width, height) in [
+            (String(repeating: "At the reception please show the reservation number. ", count: 8), 536, 166),
+            ("Đổi phòng lúc mười giờ.\n\nСмена номера в десять.", 310, 52),
+            (String(repeating: "朝食は午前七時からです。", count: 8), 191, 131),
+            (String(repeating: "1234567890", count: 6), 91, 13)
+        ] {
+            let rect = CGRect(x: 24, y: 38, width: width, height: height)
+            let label = try XCTUnwrap(MacOverlayLabel.fit(text, in: rect, color: .white))
+            let visible = CTFrameGetVisibleStringRange(label.frame)
+            XCTAssertEqual(visible.location, 0)
+            XCTAssertEqual(visible.length, text.split(whereSeparator: \.isWhitespace).joined(separator: " ").utf16.count)
+            XCTAssertLessThanOrEqual(label.ink.width, label.area.width)
+            XCTAssertLessThanOrEqual(label.ink.height, label.area.height)
+            if width == 536 { XCTAssertGreaterThan(label.size, 12) }
+        }
+        XCTAssertNil(MacOverlayLabel.fit("Test", in: .zero, color: .white))
+    }
+
+    private func imageFixture() -> NSImage {
+        NSImage(size: .init(width: 480, height: 640), flipped: false) { rect in
+            NSColor(deviceRed: 0.18, green: 0.21, blue: 0.24, alpha: 1).setFill()
+            rect.fill()
+            NSColor.white.setFill()
+            NSRect(x: 0, y: 0, width: 480, height: 320).fill()
+            let entries = [
+                ("Thông tin khách sạn", 0.06, 0.07, 27.0),
+                ("Quý khách vui lòng xuất trình hộ chiếu khi nhận phòng. Bữa sáng được phục vụ từ 7 giờ đến 10 giờ tại tầng hai. Vui lòng để chìa khóa tại quầy lễ tân khi trả phòng.", 0.2, 0.24, 21.0),
+                ("Airport shuttle", 0.56, 0.07, 27.0),
+                ("The next bus leaves at 10:30. Please wait near the entrance. Your luggage can be stored at reception until 6 pm.", 0.7, 0.19, 20.0),
+                ("Wi-Fi · Guest 24", 0.93, 0.035, 12.0)
+            ]
+            for (text, top, height, size) in entries {
+                (text as NSString).draw(in: CGRect(x: 24, y: (1 - top - height) * 640, width: 432, height: height * 640),
+                    withAttributes: [.font: NSFont.systemFont(ofSize: size, weight: .medium),
+                                     .foregroundColor: top < 0.5 ? NSColor.white : .black])
+            }
+            return true
+        }
+    }
+
+    func testImageToPrimaryUsesPixelsKeepsPairAndRequiresResubmission() async throws {
+        let defaults = UserDefaults.standard
+        let keys = ["macOnlineImageToPrimary", "macImageShowsOverlay", "languageSetup"]
+        let saved = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, saved) { defaults.set(value, forKey: key) } }
+        defaults.set(try JSONEncoder().encode(LanguageSetup(primaryID: "ru", targetIDs: ["en"])), forKey: "languageSetup")
+        defaults.set(true, forKey: "macImageShowsOverlay")
+        let body = #"""
+        {"language":"vi","blocks":[
+            {"original":"Thông tin khách sạn","translation":"Информация об отеле","box":[0.05,0.06,0.9,0.07]},
+            {"original":"Quý khách","translation":"При заселении покажите паспорт. Завтрак подают с 7 до 10 утра на втором этаже. При выезде оставьте ключ на стойке регистрации.","box":[0.05,0.2,0.9,0.24]},
+            {"original":"Airport shuttle","translation":"Автобус в аэропорт","box":[0.05,0.56,0.9,0.07]},
+            {"original":"The next bus","translation":"Следующий автобус отправится в 10:30. Подождите у входа. Багаж можно оставить на стойке регистрации до 18:00.","box":[0.05,0.7,0.9,0.19]},
+            {"original":"Wi-Fi","translation":"Wi-Fi · Guest 24","box":[0.05,0.93,0.32,0.035]}
+        ]}
+        """#
+        let output: [String: Any] = ["role": "assistant", "type": "message", "content": [["type": "output_text", "text": body]]]
+        let payload: [String: Any] = ["status": "completed", "output": [output]]
+        let json = try JSONSerialization.data(withJSONObject: ["type": "response.completed", "response": payload])
+        let data = Data("event: response.completed\r\ndata: ".utf8) + json + Data("\r\n\r\ndata: [DONE]\n".utf8)
+        let sends = expectation(description: "Only import and explicit resubmission send the image")
+        sends.expectedFulfillmentCount = 2
+        let router = PlanRouter(access: .online) { input, source, target in
+            guard case .jpeg(let bytes) = input else { throw PlanFailure.invalid }
+            XCTAssertEqual(Array(bytes.prefix(2)), [0xff, 0xd8])
+            XCTAssertNil(source)
+            XCTAssertEqual(target, .russian)
+            sends.fulfill()
+            return try PlanWire.result(data, input: input, source: source)
+        }
+        let app = AppModel()
+        let camera = CameraModel(packages: app.packages, backend: IntegrationMT(), router: router)
+        app.camera = camera
+        let selection = LanguageSelection(sourceID: "ru", targetID: "en", twoWay: true)
+        await camera.open(modelURL: nil)
+        camera.setPrimaryMode(true, selection: selection)
+        camera.importData(try XCTUnwrap(imageFixture().tiffRepresentation))
+        for _ in 0..<300 where camera.recognizing { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(camera.translation.complete, camera.error ?? "Image incomplete")
+        XCTAssertEqual(camera.source.rawValue, "vi")
+        XCTAssertEqual(camera.target, .russian)
+        XCTAssertEqual(camera.pair, selection.pair)
+        let blocks = camera.translation.translated
+        XCTAssertEqual(blocks.count, 5)
+        for k in [1.0, 3.0] {
+            let size = CGSize(width: 480 * k, height: 640 * k)
+            XCTAssertEqual(TranslatedImagePreview.block(at: CGPoint(x: 66 * k, y: 600 * k), size: size, blocks: blocks), 4)
+            XCTAssertNil(TranslatedImagePreview.block(at: .zero, size: size, blocks: blocks))
+        }
+        let result = try XCTUnwrap(camera.translatedImage()?.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        let palette = try XCTUnwrap(OverlayPalette(result))
+        let dark = palette.colors(for: try XCTUnwrap(blocks.first?.box))
+        XCTAssertEqual(dark.0.usingColorSpace(.deviceRGB)?.greenComponent ?? -1, 0.21, accuracy: 0.06)
+        XCTAssertEqual(dark.1, .white)
+        let light = palette.colors(for: try XCTUnwrap(blocks.last?.box))
+        XCTAssertEqual(light.1, .black)
+        if let location = ProcessInfo.processInfo.environment["KAT_MAC_LAYOUT_PREVIEW"] {
+            let png = try XCTUnwrap(NSBitmapImageRep(cgImage: result).representation(using: .png, properties: [:]))
+            try png.write(to: URL(fileURLWithPath: location).appendingPathComponent("export.png"))
+            try await snapshot(CameraView(app: app, expandTranslation: {}), name: "image", width: 1500, height: 900)
+            let preview = TranslatedImagePreview(image: try XCTUnwrap(camera.translatedImage()), blocks: blocks, zoom: .constant(1))
+            try await snapshot(preview, name: "preview", width: 480, height: 640, click: CGPoint(x: 66, y: 40))
+        }
+        router.select(.offline)
+        XCTAssertFalse(camera.detectsForPrimary)
+        router.select(.online)
+        camera.recognize()
+        XCTAssertTrue(camera.requiresNewSubmission)
+        XCTAssertFalse(camera.recognizing)
+        let manual = LanguageSelection(sourceID: "en", targetID: "fr")
+        camera.submitCurrentImage(manual)
+        for _ in 0..<300 where camera.recognizing { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(camera.translation.complete)
+        XCTAssertEqual(camera.source.rawValue, "vi")
+        await fulfillment(of: [sends], timeout: 1)
+        // The last detected result must not become the next offline direction.
+        router.select(.offline)
+        XCTAssertFalse(camera.configure(manual))
+        await camera.open(modelURL: FileManager.default.temporaryDirectory)
+        camera.importData(try XCTUnwrap(imageFixture().tiffRepresentation))
+        for _ in 0..<1000 where camera.recognizing { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(camera.source, .english)
+        XCTAssertEqual(camera.target, .french)
+        await camera.close()
+    }
+
+    private func snapshot<V: View>(_ view: V, name: String, width: CGFloat, height: CGFloat, click: CGPoint? = nil) async throws {
+        guard let location = ProcessInfo.processInfo.environment["KAT_MAC_LAYOUT_PREVIEW"] else { return }
+        let host = NSHostingView(rootView: view.frame(width: width, height: height).background(.black)
+            .tint(KatTheme.accent).preferredColorScheme(.dark))
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
+                              styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = host
+        window.center()
+        window.orderBack(nil)
+        defer { window.close() }
+        try await Task.sleep(for: .milliseconds(400))
+        host.layoutSubtreeIfNeeded()
+        let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        host.cacheDisplay(in: host.bounds, to: bitmap)
+        let data = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+        let directory = URL(fileURLWithPath: location)
+        try data.write(to: directory.appendingPathComponent(name + ".png"))
+        if let click {
+            // Events are delivered to this in-process fixture window only.
+            let previous = Set(NSApp.windows.filter(\.isVisible).map(ObjectIdentifier.init))
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                let event = try XCTUnwrap(NSEvent.mouseEvent(with: type, location: click, modifierFlags: [],
+                    timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                    context: nil, eventNumber: 1, clickCount: 1, pressure: 1))
+                window.sendEvent(event)
+            }
+            try await Task.sleep(for: .milliseconds(500))
+            let popover = try XCTUnwrap(NSApp.windows.first {
+                $0.isVisible && !previous.contains(ObjectIdentifier($0)) && $0.frame.width >= 420 &&
+                    String(describing: type(of: $0)).localizedCaseInsensitiveContains("popover")
+            }?.contentView)
+            let bitmap = try XCTUnwrap(popover.bitmapImageRepForCachingDisplay(in: popover.bounds))
+            popover.cacheDisplay(in: popover.bounds, to: bitmap)
+            let png = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+            try png.write(to: directory.appendingPathComponent("reader.png"))
+        }
+    }
+
+    func testWhisperDialogAlternatesFromLocalFixtures() async throws {
+        guard let path = ProcessInfo.processInfo.environment["KAT_MAC_DIALOG_SAMPLES"] else {
+            throw XCTSkip("Set KAT_MAC_DIALOG_SAMPLES to an isolated ru-date.wav / en-date.wav fixture folder")
+        }
+        let session = ConversationPipeline(asr: RoutedASRBackend(), translator: IntegrationMT(),
+            speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let app = AppModel(session: session)
+        try XCTSkipIf(app.chatAccount.router.enabled, "Requires offline test defaults")
+        await app.packages.restore()
+        let saved = app.languages
+        defer { app.languages = saved }
+        let selection = LanguageSelection(sourceID: "en", targetID: "ru", twoWay: true)
+        app.languages = selection
+        app.selectInputMode(.voice)
+        await app.load(resultMode: .voice)
+        await app.useDialogDetection(true)
+        XCTAssertEqual(app.voicePair, selection.pair)
+        for language in [SpeechLanguage.english, .russian] {
+            let url = URL(fileURLWithPath: path).appendingPathComponent(language.rawValue + "-date.wav")
+            await app.importAudioFile(url)
+            let result = session.voiceFields
+            XCTAssertFalse(result.sourceText.isEmpty, result.error ?? app.message ?? "No transcript")
+            XCTAssertEqual(result.resolvedSource, language)
+            XCTAssertEqual(result.resolvedTarget, selection.pair?.other(than: language))
+            XCTAssertEqual(app.languages, selection)
+        }
+        await session.unload()
+    }
+
+    func testDialogRecognitionOverrideDoesNotReplaceTinyPreference() async throws {
+        let session = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let app = AppModel(session: session)
+        await app.packages.restore()
+        try XCTSkipUnless(app.packages.whisper.installedURL != nil &&
+                          !app.packages.recognition.compactDirectories.isEmpty &&
+                          app.packages.requestedRecognition == .tinyASR, "Needs TinyASR ru/en and Whisper in the test profile")
+        let saved = app.languages
+        defer { app.languages = saved }
+        app.languages = LanguageSelection(sourceID: "en", targetID: "ru", twoWay: true)
+        app.selectInputMode(.voice)
+        await app.load(resultMode: .voice)
+        XCTAssertEqual(app.compactPair, app.languages.pair)
+        XCTAssertNil(app.voicePair)
+        XCTAssertEqual(app.microphoneSource, .english)
+        XCTAssertTrue(app.isVoiceReady)
+        try await snapshot(ConversationView(model: app), name: "manual", width: 1200, height: 720)
+        await app.useDialogDetection(true)
+        XCTAssertNil(app.compactPair)
+        XCTAssertEqual(app.voicePair, app.languages.pair)
+        XCTAssertNil(app.microphoneSource)
+        XCTAssertEqual(app.packages.requestedRecognition, .tinyASR)
+        XCTAssertTrue(app.isVoiceReady)
+        try await snapshot(ConversationView(model: app), name: "automatic", width: 1200, height: 720)
+        try await snapshot(ConversationView(model: app), name: "narrow", width: 780, height: 575)
+        await app.useDialogDetection(false)
+        XCTAssertEqual(app.compactPair, app.languages.pair)
+        await app.useDialogDetection(true)
+        app.languages.twoWay = false
+        XCTAssertNil(app.whisperDialog)
+        XCTAssertEqual(app.packages.requestedRecognition, .tinyASR)
+        await session.unload()
+    }
+
     /// A "download … in Models" hint names the exact package and its card; showing it downloads nothing.
     func testPackageHintLeadsToTheRoutedPackageAndCard() throws {
         let packages = PackageDownloadCoordinator.shared
@@ -27,6 +257,16 @@ import SwiftUI
         XCTAssertTrue(packages.files(for: .ocr(.japanese)).isEmpty)
         XCTAssertNil(packages.downloadProgress(for: .translation))
     }
+    func testMacDownloadDoesNotStartANotificationPermissionRequest() {
+        let id = UUID().uuidString
+        let key = "downloadNotice." + id
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        XCTAssertNil(DownloadNotifications.permissionRequest)
+        DownloadNotifications.started(id)
+        XCTAssertNil(DownloadNotifications.permissionRequest)
+        XCTAssertTrue(UserDefaults.standard.bool(forKey: key), "Existing grants still get a completion notice")
+    }
+
     func testDirectShortcutReadsOnlyCurrentSelectionAndRetriesAnUnreadyBrowser() async {
         var reads = 0
         var waits = 0
@@ -474,6 +714,71 @@ import SwiftUI
             model.integration.cancel()
         }
     }
+    func testTwoWaySelectionServiceAndImageKeepOriginalPair() async throws {
+        let session = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: session)
+        let saved = model.languages
+        let defaults = UserDefaults.standard
+        let oldPreference = defaults.object(forKey: "twoWayTranslation")
+        defer {
+            model.integration.cancel()
+            model.languages = saved
+            defaults.set(oldPreference, forKey: "twoWayTranslation")
+        }
+        try XCTSkipIf(model.chatAccount.router.enabled, "Requires offline test defaults")
+        await model.packages.restore()
+        let pair = LanguageSelection(sourceID: "ru", targetID: "en", twoWay: true)
+        model.languages = pair
+        model.selectInputMode(.text)
+        await session.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:],
+            translationModel: .voxNexus), memorySaving: false, resultMode: .text)
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        var error: NSString?
+        board.setString("Where is the nearest train station?", forType: .string)
+        model.integration.translateSelection(board, userData: nil, error: &error)
+        XCTAssertNil(error)
+        model.integration.activateRequestedText()
+        for _ in 0..<500 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(session.textFields.resolvedSource, .english)
+        XCTAssertEqual(session.textFields.resolvedTarget, .russian)
+        XCTAssertEqual(model.languages, pair)
+        model.integration.accept("Где находится ближайший вокзал?")
+        model.integration.activateRequestedText()
+        for _ in 0..<500 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(session.textFields.resolvedSource, .russian)
+        XCTAssertEqual(session.textFields.resolvedTarget, .english)
+        model.integration.accept("12345")
+        model.integration.activateRequestedText()
+        for _ in 0..<500 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(model.textLanguageChoice, "12345")
+        XCTAssertTrue(session.textFields.translatedText.isEmpty)
+        await model.translateText("12345", forceSource: .english)
+        XCTAssertEqual(session.textFields.resolvedTarget, .russian)
+        XCTAssertNil(model.textLanguageChoice)
+        model.camera = CameraModel(packages: model.packages, backend: IntegrationMT())
+        for (text, source) in [("The library opens at nine.", SpeechLanguage.english), ("Где находится ближайший вокзал?", .russian)] {
+            let picture = NSImage(size: NSSize(width: 1200, height: 250), flipped: false) { rect in
+                NSColor.white.setFill(); rect.fill()
+                (text as NSString).draw(at: NSPoint(x: 30, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 44), .foregroundColor: NSColor.black])
+                return true
+            }
+            model.requestScreenImage(try XCTUnwrap(picture.tiffRepresentation))
+            XCTAssertTrue(model.importingScreenImage)
+            model.activateRequestedScreenImage()
+            for _ in 0..<1200 where model.importingScreenImage || !model.camera.translation.complete {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            XCTAssertTrue(model.camera.translation.complete, model.camera.error ?? "Image incomplete")
+            XCTAssertEqual(model.camera.source, source)
+            XCTAssertEqual(model.camera.target, pair.pair?.other(than: source))
+            XCTAssertEqual(model.languages, pair)
+            XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
+        }
+        await model.closeCamera()
+        await session.unload()
+    }
+
     func testExternalTextFollowsMainTargetAcrossRequests() async throws {
         let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)

@@ -44,6 +44,32 @@ struct VoiceStageControls: View {
         24
         #endif
     }
+    private var manualPair: LanguagePair? {
+        model.reverseRecognitionShortcut == nil ? model.compactPair : nil
+    }
+    private var micDiameter: CGFloat {
+        manualPair == nil ? actionDiameter : min(actionDiameter, compact ? 42 : 86)
+    }
+    private func mic(reverse: Bool, language: SpeechLanguage?) -> some View {
+        let diameter = micDiameter
+        return VStack(spacing: 2) {
+            RecordButton(mode: recordingMode, enabled: !busy && model.isVoiceReady && model.voiceLanguageIssue == nil && (!model.onlineVoice || account.connected),
+                         recording: recorder.isRecording, starting: recorder.starting || model.preparingRecording,
+                         processing: session.isBusy && !recorder.isRecording || model.finishing || model.importingAudio,
+                         paused: recorder.isPaused, speaking: session.isSpeaking,
+                         diameter: diameter, stopSpeech: { model.cancel() },
+                         start: { Task { await model.beginRecording(reverse: reverse) } }, stop: { Task { await model.finishRecording() } })
+                .accessibilityIdentifier(reverse ? "voice.record.reverse" : "voice.record")
+                .help(recordingMode == .hold ? L10n.text("Удерживайте и говорите") : L10n.text("Нажмите для записи"))
+                .accessibilityHint(language.map { TranslationLanguage.name($0.rawValue) } ?? "")
+            if let language {
+                Text(TranslationLanguage.name(language.rawValue)).font(.caption)
+                    .lineLimit(1).minimumScaleFactor(0.7).frame(width: compact ? 70 : 106)
+            }
+        }
+        .opacity(language != nil && busy && model.recordingReverse != reverse ? 0.26 : 1)
+        .allowsHitTesting(language == nil || !busy || model.recordingReverse == reverse)
+    }
     private var needsTranslator: Bool {
         #if os(iOS)
         model.needsPairTranslation || model.languageIssue != nil
@@ -109,22 +135,20 @@ struct VoiceStageControls: View {
             } else {
                 HStack(spacing: actionSpacing) {
                     #if os(macOS)
-                    if !busy { audioImportButton }
+                    if !busy { audioImportButton.padding(.bottom, manualPair == nil ? 0 : 16) }
                     #endif
                 ZStack {
                     if recorder.isRecording && !model.finishing {
                         MicrophoneActivityBackdrop(activity: recorder.microphoneActivity,
                                                paused: recorder.isPaused, diameter: actionDiameter)
                     }
-                    RecordButton(mode: recordingMode, enabled: !busy && model.isVoiceReady && model.voiceLanguageIssue == nil && (!model.onlineVoice || account.connected),
-                                 recording: recorder.isRecording, starting: recorder.starting || model.preparingRecording,
-                                 processing: session.isBusy && !recorder.isRecording || model.finishing || model.importingAudio,
-                                 paused: recorder.isPaused, speaking: session.isSpeaking,
-                                 diameter: actionDiameter, stopSpeech: { model.cancel() },
-                                 start: { Task { await model.beginRecording() } }, stop: { Task { await model.finishRecording() } })
-                        .accessibilityIdentifier("voice.record")
-                        .help(recordingMode == .hold ? L10n.text("Удерживайте и говорите") : L10n.text("Нажмите для записи"))
-                }.frame(width: stageWidth, height: stageHeight)
+                    if let pair = manualPair {
+                        HStack(spacing: compact ? 12 : 24) {
+                            mic(reverse: false, language: pair.first)
+                            mic(reverse: true, language: pair.second)
+                        }
+                    } else { mic(reverse: false, language: nil) }
+                }.frame(width: manualPair == nil ? stageWidth : (compact ? 152 : 236), height: stageHeight)
                     .overlay(alignment: .trailing) {
                         if canPause {
                             Button {
@@ -142,6 +166,17 @@ struct VoiceStageControls: View {
                         }
                     }
                 }
+                #if os(macOS)
+                if !busy && !compact {
+                    dialogMicrophoneChoice
+                        .onChange(of: packages.whisper.installedURL) { _, url in
+                            guard url != nil, let requestedDialog, requestedDialog == model.languages.pair else { return }
+                            self.requestedDialog = nil
+                            Task { await model.useDialogDetection(true) }
+                        }
+                        .onChange(of: model.languages) { _,_ in requestedDialog = nil }
+                }
+                #endif
                 #if os(iOS)
                 if showTechnicalInfo && !busy {
                     Button(action: importAudio) {
@@ -177,15 +212,37 @@ struct VoiceStageControls: View {
             .frame(maxWidth: .infinity).padding(.horizontal, 24).padding(.vertical, compact ? 8 : 32)
     }
     #if os(macOS)
+    @State private var requestedDialog: LanguagePair?
+    @ViewBuilder private var dialogMicrophoneChoice: some View {
+        if let pair = model.languages.pair, pair.canDetectVoice, packages.effectiveRecognition == .tinyASR {
+            if packages.whisper.installedURL == nil {
+                InlineDownload(packages: packages, files: [packages.whisper],
+                    title: L10n.text("Определять язык автоматически") + " · Whisper",
+                    id: "voice.downloadWhisper", progressTitle: "Whisper") {
+                        requestedDialog = pair
+                        packages.start(.recognition(.whisper))
+                    }.frame(maxWidth: 420)
+            } else if model.compactPair != nil || model.whisperDialog == pair {
+                let single = model.whisperDialog == pair
+                Button {
+                    Task { await model.useDialogDetection(!single) }
+                } label: {
+                    Text(single ? L10n.text("Выбирать язык вручную") + " · TinyASR" :
+                            L10n.text("Определять язык автоматически") + " · Whisper")
+                }.accessibilityIdentifier("voice.dialogMicrophone")
+            }
+        }
+    }
     private var audioImportButton: some View {
-        Button(action: importAudio) {
+        let diameter = max(32, min(72, micDiameter * 0.67))
+        return Button(action: importAudio) {
             ZStack {
                 Circle().fill(KatTheme.accent.opacity(0.12))
-                Circle().stroke(KatTheme.accent, lineWidth: 2).padding(max(4, actionDiameter / 18))
+                Circle().stroke(KatTheme.accent, lineWidth: 2).padding(max(4, diameter / 18))
                 Image(systemName: "paperclip")
-                    .font(.system(size: actionDiameter * 0.32))
+                    .font(.system(size: diameter * 0.32))
                     .foregroundStyle(KatTheme.accent)
-            }.frame(width: actionDiameter, height: actionDiameter).contentShape(Circle())
+            }.frame(width: diameter, height: diameter).contentShape(Circle())
         }.buttonStyle(.plain)
             .disabled(model.voiceLanguageIssue != nil)
             .accessibilityLabel(L10n.text("Открыть аудиофайл"))

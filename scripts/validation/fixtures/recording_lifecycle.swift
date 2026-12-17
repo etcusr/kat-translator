@@ -3,6 +3,7 @@ import Combine
 
 struct CapturedAudio { var durationSeconds: Double = 10 }
 enum SpeechLanguage { case english }
+struct LanguagePair {}
 enum Mode { case voice }
 enum RecordingPreviewHint { case afterStop, thermal }
 // A capture keeps its original translation route across deferred processing.
@@ -31,7 +32,7 @@ final class DownloadBackgroundWork { func end() {} }
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
                       requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool,
-                      microphone: MicrophoneTranslation?) async {
+                      microphone: MicrophoneTranslation?, pair: LanguagePair?) async {
         lastMicrophone = microphone
         runs += 1
     }
@@ -49,6 +50,7 @@ final class DownloadBackgroundWork { func end() {} }
     var interactionID = 0
     var inputMode: Mode = .voice
     var capturedLanguage: SpeechLanguage? = .english, capturedTarget: SpeechLanguage = .english
+    var capturedPair: LanguagePair?
     var capturedMicrophone: MicrophoneTranslation?
     var previewHint: RecordingPreviewHint? = .afterStop
     var capturedAutomaticSpeech = false, capturedPreview = true, capturedVerification = false

@@ -40,6 +40,7 @@ public struct TranslatedImageBlock: Sendable {
     @Published public private(set) var working = false
     @Published public private(set) var error: String?
     @Published public private(set) var complete = false
+    @Published public private(set) var review: [VoxReview] = []
     @Published public private(set) var timing: TranslationTiming?
     private var scene = 0
     private var recognitionSeconds: Double?
@@ -75,6 +76,7 @@ public struct TranslatedImageBlock: Sendable {
         readyProgress.removeAll(); document = nil; error = nil
         self.source = answer.language; self.target = target
         blocks = answer.blocks.map { ImageTextBlock(text: $0.original, box: $0.box) }
+        review = []
         translated = answer.blocks
         timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: seconds)
         complete = true
@@ -96,6 +98,13 @@ public struct TranslatedImageBlock: Sendable {
             return TranslatedImageBlock(original: block.text, translation: text, box: block.box)
         }
         complete = !blocks.isEmpty && translated.count == blocks.count
+        // Compare corresponding boxes, so that a number moving to another label is noticed too.
+        if complete && model == .voxNexus {
+            let findings = Set(translated.flatMap {
+                VoxReview.check($0.original, translation: $0.translation, source: source, target: target)
+            })
+            review = VoxReview.allCases.filter { findings.contains($0) }
+        } else if !review.isEmpty { review = [] }
         timing = complete ? TranslationTiming(recognitionSeconds: recognitionSeconds, translationSeconds: translationSeconds) : nil
     }
     /// Parts are OCR blocks; backend chunks contribute only within their block's character weight.

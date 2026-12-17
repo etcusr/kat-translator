@@ -639,6 +639,197 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(log.filter { $0 == "play" }.count, 1)
     }
 
+    func testOnlinePairedTextDrivesSpeechHistoryAndChoice() async throws {
+        let calls = Calls()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls),
+                                           speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        let files = PipelineFiles(asr: nil, translation: nil, voices: [.russian: URL(fileURLWithPath: "/vits-piper-ru")])
+        await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let router = PlanRouter(access: .online) { input, source, _ in
+            guard case .pairedText(let text, let selected) = input, selected == pair, source == nil else {
+                throw PlanFailure.invalid
+            }
+            if text == "42" { throw PipelineError.textNeedsLanguage }
+            return PlanTranslation(language: .english, blocks: [.init(original: text, translation: "Без сахара.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        let handled = await pipeline.runPlanText("No sugar.", source: nil, target: .english,
+                                                 router: router, speakResult: true, pair: pair)
+        XCTAssertTrue(handled)
+        XCTAssertNil(pipeline.error)
+        XCTAssertEqual(pipeline.resolvedSource, .english)
+        XCTAssertEqual(pipeline.resolvedTarget, .russian)
+        let events = await calls.items
+        XCTAssertTrue(events.contains("loadTTS:ru"))
+        var choose = false
+        _ = await pipeline.runPlanText("42", source: nil, target: .english, router: router, pair: pair) { choose = true }
+        XCTAssertTrue(choose)
+        let entries = try await archive.list().filter { $0.kind == .translation }
+        XCTAssertEqual(entries.count, 1)
+        XCTAssertEqual(entries.first?.target, .russian)
+    }
+
+    func testCorrectionRespectsHistoryChangesSinceRecognition() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let history = TranslationHistory(root: root)
+        let id = try await history.save(original: "First", translation: "Первый", source: .english, target: .russian)
+        await history.setRecording(text: false, audio: true)
+        let disabled = try await history.correctTurn(originalID: nil, translationID: id, original: "Второй",
+            translation: "Second", source: .russian, target: .english)
+        XCTAssertNil(disabled)
+        let previous = try await history.list()
+        XCTAssertEqual(previous.first?.text?.original, "First")
+        try await history.removeAll()
+        await history.setRecording(text: true, audio: true)
+        let deleted = try await history.correctTurn(originalID: nil, translationID: id, original: "Второй",
+            translation: "Second", source: .russian, target: .english)
+        XCTAssertNil(deleted)
+        let end = try await history.list()
+        XCTAssertTrue(end.isEmpty)
+    }
+
+    func testVoxChecksDigitsTimeAddressesAndNegation() {
+        func issues(_ a: String, _ b: String) -> [VoxReview] {
+            VoxReview.check(a, translation: b, source: .russian, target: .english)
+        }
+        XCTAssertEqual(issues("Не раньше 09:30, 1 200,50 ₽", "Not before 9:30, 1,200.50 RUB"), [])
+        XCTAssertEqual(issues("В 09:30", "At 10:30"), [.figures])
+        XCTAssertEqual(issues("Два по 5 и 5", "Two for 5"), [.figures])
+        XCTAssertEqual(issues("Вход B12", "Entrance C12"), [.address])
+        XCTAssertEqual(issues("Не добавляйте сахар", "Add sugar"), [.negation])
+        XCTAssertEqual(issues("Не берите", "Don’t take it"), [])
+        XCTAssertEqual(VoxReview.check("Không có đường", translation: "С сахаром",
+                                       source: .lang_vi, target: .russian), [.negation])
+        XCTAssertEqual(issues("До дома 21", "To house 21"), [])
+        XCTAssertEqual(issues("Комната 206", "Room 206"), [])
+        XCTAssertEqual(issues("Дом 10А", "House 10A"), [])
+        XCTAssertEqual(issues("Терминал B-12", "Terminal B12"), [])
+        XCTAssertEqual(issues("1 200,5", "1,200.50"), [])
+        XCTAssertEqual(issues("Цена $50", "Price €50"), [.figures])
+        XCTAssertEqual(issues("Автобус 5", "Bus No. 5"), [])
+        XCTAssertEqual(VoxReview.check("Có xe buýt không?", translation: "Есть автобус?", source: .lang_vi, target: .russian), [])
+    }
+
+    func testCompletedTurnCanBeCorrectedOnlyOnceAndKeepsHistoryIdentity() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let files = PipelineFiles(asr: URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin"),
+            translation: FileManager.default.temporaryDirectory,
+            voices: [.russian: URL(fileURLWithPath: "/vits-piper-ru"), .english: URL(fileURLWithPath: "/vits-piper-en")],
+            translationModel: .voxNexus, recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: nil, resultMode: .voice)
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16_000))
+        await asr.detect(.english)
+        await asr.setText("Room 208")
+        await mt.setText("Комната 82")
+        await pipeline.run(audio: audio, source: nil, target: .english, speakResult: true,
+            inputMode: "toggle", thermal: "nominal", originalRecording: audio, pair: pair)
+        XCTAssertEqual(pipeline.alternateVoiceSource, .russian)
+        XCTAssertNil(pipeline.directionRetry)
+        XCTAssertEqual(pipeline.voiceFields.review, [.figures])
+        XCTAssertEqual(pipeline.samples.last?.ttsFragments, 0)
+        let previousID = pipeline.lastHistoryID
+        XCTAssertNotNil(previousID)
+        pipeline.cancel()
+        XCTAssertEqual(pipeline.alternateVoiceSource, .russian)
+        await asr.setText("Комната 208")
+        await mt.setText("Room 208")
+        await pipeline.correctDirection()
+        XCTAssertNil(pipeline.alternateVoiceSource)
+        XCTAssertEqual(pipeline.resolvedSource, .russian)
+        XCTAssertEqual(pipeline.resolvedTarget, .english)
+        XCTAssertEqual(pipeline.voiceFields.review, [])
+        XCTAssertEqual(pipeline.lastHistoryID, previousID)
+        let entries = try await archive.list()
+        XCTAssertEqual(entries.filter { $0.kind == .translation }.count, 1)
+        XCTAssertEqual(entries.first { $0.kind == .translation }?.source, .russian)
+        await pipeline.correctDirection()
+        let directions = await mt.directions
+        XCTAssertEqual(directions, ["en-ru", "ru-en"])
+        await pipeline.unload()
+    }
+
+    func testTwoWaySameSpeakerTwiceCorrectsSpeculativeVoiceAndArchivesDirection() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let files = PipelineFiles(asr: URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin"),
+            translation: FileManager.default.temporaryDirectory,
+            voices: [.russian: URL(fileURLWithPath: "/vits-piper-ru"), .english: URL(fileURLWithPath: "/vits-piper-en")],
+            translationModel: .voxNexus, recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: nil, resultMode: .voice)
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16_000))
+        for lang in [SpeechLanguage.english, .english, .russian] {
+            await asr.detect(lang)
+            await asr.setText(lang == .english ? "Do not add sugar" : "Не добавляйте сахар")
+            pipeline.prepareMicrophoneVoice(target: .english, speakResult: true, pair: pair)
+            await pipeline.runRecording(audio: audio, speechEnd: audio.samples.count, source: nil, target: .english,
+                speakResult: true, inputMode: "toggle", thermal: "nominal", stoppedAt: ProcessInfo.processInfo.systemUptime,
+                requestedPreview: false, fallbackReason: nil, pair: pair)
+            XCTAssertNil(pipeline.error)
+            XCTAssertEqual(pipeline.resolvedSource, lang)
+            XCTAssertEqual(pipeline.resolvedTarget, pair.other(than: lang))
+            let events = await calls.items
+            XCTAssertEqual(events.last { $0.hasPrefix("loadTTS:") }, lang == .english ? "loadTTS:ru" : "loadTTS:en")
+            let entries = try await archive.list().filter { $0.kind == .translation }
+            XCTAssertEqual(entries.first?.source, lang)
+            XCTAssertEqual(entries.first?.target, pair.other(than: lang))
+        }
+        let directions = await mt.directions
+        XCTAssertEqual(directions, ["en-ru", "en-ru", "ru-en"])
+        await pipeline.unload()
+    }
+
+    func testTwoWayVoiceDoesNotSendOutsidePairAndCanRetry() async throws {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let whisper = URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin")
+        let files = PipelineFiles(asr: whisper, translation: nil, voices: [.russian: URL(fileURLWithPath: "/ru")], recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: nil, resultMode: .voice)
+        let router = PlanRouter(access: .online) { input, source, target in
+            guard case .transcript(let text) = input else { throw PlanFailure.invalid }
+            XCTAssertEqual(source, .english)
+            XCTAssertEqual(target, .russian)
+            await calls.add("sent")
+            return PlanTranslation(language: .english, blocks: [.init(original: text, translation: "Без сахара.",
+                box: .init(x: 0, y: 0, width: 1, height: 1))])
+        }
+        let mic = try XCTUnwrap(MicrophoneTranslation(router: router))
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16_000))
+        await asr.setText("No sugar")
+        await asr.detect(.french)
+        await pipeline.run(audio: audio, source: nil, target: .english, inputMode: "toggle", thermal: "nominal", originalRecording: audio, microphone: mic, pair: pair)
+        XCTAssertEqual(pipeline.directionRetry, pair)
+        await pipeline.retryDirection(.french)
+        let before = await calls.items
+        XCTAssertFalse(before.contains("sent"))
+        await pipeline.retryDirection(.english)
+        XCTAssertNil(pipeline.directionRetry)
+        XCTAssertEqual(pipeline.resolvedTarget, .russian)
+        await asr.detect(.english)
+        await pipeline.run(audio: audio, source: nil, target: .english, inputMode: "toggle", thermal: "nominal", originalRecording: audio, microphone: mic, pair: pair)
+        XCTAssertEqual(pipeline.resolvedTarget, .russian)
+        XCTAssertEqual(pipeline.resolvedSource, .english)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "sent" }.count, 2)
+        XCTAssertTrue(after.contains("loadTTS:ru"))
+        XCTAssertFalse(after.contains("loadMT"))
+        await pipeline.unload()
+    }
+
     func testOnlineMicrophoneSwitchesFromTinyToExplicitWhisper() async throws {
         let calls = Calls(), asr = TestASR(calls)
         let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))

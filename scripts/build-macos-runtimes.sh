@@ -6,6 +6,11 @@ mkdir -p "$OUT"
 for ENGINE in whisper llama; do
   SOURCE="$ROOT/Dependencies/vendor/$ENGINE.cpp"
   BUILD="$OUT/$ENGINE"
+  if [ "$ENGINE" = whisper ]; then
+    SOURCE="$OUT/whisper-apple-source"
+    python3 "$ROOT/scripts/prepare-whisper-apple.py" "$SOURCE"
+    BUILD="$OUT/kat-whisper"
+  fi
   cmake -S "$SOURCE" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_OSX_SYSROOT="$(xcrun --sdk macosx --show-sdk-path)" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
     -DBUILD_SHARED_LIBS=OFF -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_BLAS=ON -DGGML_OPENMP=OFF -DGGML_NATIVE=OFF \

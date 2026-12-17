@@ -112,7 +112,7 @@ import OfflineCore
                 NSColor(calibratedRed: 0.78, green: 1, blue: 0.12, alpha: 1).setStroke()
                 let path = NSBezierPath(rect: rect); path.lineWidth = 2; path.stroke()
             }
-            let text = L10n.text("Выделите область для перевода. Правый клик — отмена.")
+            let text = L10n.text("Выделите область для перевода.")
             let attributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 18, weight: .medium), .foregroundColor: NSColor.white]
             (text as NSString).draw(at: NSPoint(x: 24, y: 28), withAttributes: attributes)
         }

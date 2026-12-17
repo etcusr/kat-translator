@@ -4,6 +4,30 @@ import Foundation
 /// are spelled out before synthesis when their grammatical form is known.
 /// Ambiguous abbreviations are preserved unless adjacent words resolve them.
 public enum RussianSpeechText {
+    static func isNegativeWord(_ word: String) -> Bool {
+        ["не", "нет", "без", "нельзя", "никогда", "никаких", "никто", "ничего"].contains(word)
+    }
+
+    /// Cyrillic lookalikes in house numbers, e.g. 10А / 10A.
+    static func normalizeAddressCode(_ code: String) -> String {
+        let equivalents = Dictionary(uniqueKeysWithValues: zip("АВЕКМНОРСТУХ", "ABEKMHOPCTYX"))
+        return String(code.map { equivalents[$0] ?? $0 })
+    }
+
+    /// Alternate transliteration used in building and room numbers.
+    static func transliteratedAddressCode(_ code: String) -> String {
+        normalizeAddressCode(code.replacingOccurrences(of: "B", with: "Б"))
+    }
+
+    // Vocabulary for comparing written quantities. Keep separate from UI copy and speech expansion.
+    static let addressPrefixes = ["дом", "номер", "выход", "терминал", "гейт", "рейс"]
+    static let currencySymbols = [
+        "доллар": "$", "доллара": "$", "долларов": "$", "евро": "€",
+        "руб": "₽", "рубль": "₽", "рубля": "₽", "рублей": "₽",
+        "донг": "₫", "донга": "₫", "донгов": "₫"
+    ]
+    static let unitSymbols = ["кг": "kg", "г": "g", "км": "km", "м": "m", "мл": "ml", "л": "l"]
+
     private enum Form {
         case masculine, genitive, dative, prepositional, instrumental, neuter
         case feminine, feminineAccusative, feminineOblique, plural, pluralGenitive, pluralInstrumental

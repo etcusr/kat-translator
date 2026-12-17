@@ -7,28 +7,36 @@ extension PackageDownloadCoordinator {
             includeExperimental: Psy2NativeAPI.bundledBinary != nil)
     }
 
-    /// Keep a manual engine choice independent of MT. In Auto use the same
-    /// compact plan that the wizard displayed, including multi-target plans.
-    var effectiveRecognition: RecognitionPreference {
-        let request = requestedRecognition
-        guard request == .automatic && autoTranslation else {
-            return TinyASRPack.preference(request, available: TinySpeech.available, translations: [selectedTranslation])
-        }
-        let setup = languageSetup
-        // Previously configured users keep working offline until they revisit setup.
-        if setup.compactRecognition == nil && whisper.installedURL != nil { return .automatic }
-        return TinyASRPack.preference(request, available: TinySpeech.available, translations: autoPlan(setup).models,
-                                      compactDevice: setup.compactRecognition == true && DeviceProbe.saved?.strong == false)
+    var prefersWhisper: Bool {
+        let probe = DeviceProbe.saved
+        return SpeechProfile.prefersWhisper(memory: ProcessInfo.processInfo.physicalMemory,
+            estimate: probe?.estimate9B, memorySaving: UserDefaults.standard.bool(forKey: "memorySaving"),
+            projectionGFLOPS: probe?.projectionGFLOPS)
     }
 
-    func recognitionPlan(_ setup: LanguageSetup, translations: [TranslationModel],
-                         requested: RecognitionPreference, automaticTranslation: Bool = false) -> LanguageSetup {
+    /// A translator change must not change the selected microphone. A previous
+    /// installation can keep working until a new setup has actually downloaded.
+    var effectiveRecognition: RecognitionPreference {
+        let request = requestedRecognition
+        guard request == .automatic else {
+            return request == .tinyASR && !TinySpeech.available ? .automatic : request
+        }
+        let setup = languageSetup
+        guard TinySpeech.available else { return .automatic }
+        if whisper.installedURL == nil, !recognition.compactDirectories.isEmpty,
+           setup.compactRecognition != false { return .tinyASR }
+        if whisper.installedURL != nil, recognition.compactDirectories.isEmpty,
+           setup.compactRecognition != true { return .automatic }
+        return useCompact(setup) ? .tinyASR : .automatic
+    }
+
+    private func useCompact(_ setup: LanguageSetup) -> Bool {
+        TinySpeech.available && (!prefersWhisper || setup.languages.contains { $0.whisperCode == nil })
+    }
+
+    func recognitionPlan(_ setup: LanguageSetup, requested: RecognitionPreference) -> LanguageSetup {
         var result = setup
-        // The small-device first-run plan also covers OPUS directions and other pairs.
-        result.compactRecognition = TinyASRPack.preference(
-            requested, available: TinySpeech.available, translations: translations,
-            compactDevice: automaticTranslation && DeviceProbe.saved?.strong == false
-        ) == .tinyASR
+        result.compactRecognition = requested == .automatic ? useCompact(setup) : (requested == .tinyASR && TinySpeech.available)
         return result
     }
 
@@ -118,6 +126,7 @@ extension PackageDownloadCoordinator {
     var activeDownloadSetup: LanguageSetup {
         var setup = languageSetup
         setup.compactRecognition = effectiveRecognition == .tinyASR
+        setup.twoWay = UserDefaults.standard.object(forKey: "twoWayTranslation") as? Bool ?? true
         setup.targetIDs += [UserDefaults.standard.string(forKey: "translationSource"), UserDefaults.standard.string(forKey: "translationTarget")].compactMap { $0 }
         return setup
     }
