@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · Russian to Thai on iPhone 17 Pro, iOS 27.3, Kat Test 88.** Four synthetic Russian recordings went through the offline voice pipeline with TinyASR, VoxNexus and Wayu. The hotel name in Latin letters and a breakfast question played automatically. A short question initially yielded no transcript and worked with 300 ms of silence added at the start of the test file. In the check-in example the name was lost and the clock time became a decimal number of minutes. The number check held automatic speech. Manual playback worked. For the three automatic results, the first audio reached the player 1.51–2.96 s after the end of input. The test used the built-in speaker and recorded playback completion. Microphone capture was outside the test.
+
 **20 December 2026 · Thai speech in development builds.** An unfamiliar name written with A–Z could stop Wayu from reading the entire translation. Kat now spells such names aloud in Thai and continues reading. The displayed text stays intact. The fix is installed in the separate iPhone test build 88 and has not been published.
 
 **20 December 2026 · Supertonic in development builds.** Android, iOS and macOS now split long translations into sentences at 1× and 1.25×. At 1.5× and 2× the previous behavior is unchanged. Playback started earlier in four of five Pixel samples, although total synthesis time increased. The Mac measurements showed no startup gain. [Pixel and Apple checks](benchmarks/supertonic-long-2026-12-20.md)
