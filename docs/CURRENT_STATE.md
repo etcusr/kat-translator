@@ -2,6 +2,10 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · Offline Russian to Thai, Kat Test 89.** TinyASR on Apple and Android now receives 300 ms of leading silence without delaying capture. On Apple devices, a short second pass can confirm a split Russian hotel name. VoxNexus prepares explicit hotel names and check-in times for Thai and keeps the number check. On iPhones with at least six active cores, 8 GB of memory and normal thermal conditions, Wayu can use four threads when power and memory saving are off.
+
+On a physical iPhone 17 Pro with iOS 27.3 all four original synthetic recordings played automatically. The hotel name and time survived check-in. The unchanged short question now worked. Time to the player on the same Thai passage went from 3.49 s to 2.55–2.58 s. An additional mixed word/digit time and four controls for ordinary prepositions passed. Unfamiliar names may be spelled letter by letter. These were file inputs, without a live microphone. Android checks used the native runtime on a Mac. The main iOS app and public builds are unchanged.
+
 **20 December 2026 · Russian to Thai on iPhone 17 Pro, iOS 27.3, Kat Test 88.** Four synthetic Russian recordings went through the offline voice pipeline with TinyASR, VoxNexus and Wayu. The hotel name in Latin letters and a breakfast question played automatically. A short question initially yielded no transcript and worked with 300 ms of silence added at the start of the test file. In the check-in example the name was lost and the clock time became a decimal number of minutes. The number check held automatic speech. Manual playback worked. For the three automatic results, the first audio reached the player 1.51–2.96 s after the end of input. The test used the built-in speaker and recorded playback completion. Microphone capture was outside the test.
 
 **20 December 2026 · Thai speech in development builds.** An unfamiliar name written with A–Z could stop Wayu from reading the entire translation. Kat now spells such names aloud in Thai and continues reading. The displayed text stays intact. The fix is installed in the separate iPhone test build 88 and has not been published.
