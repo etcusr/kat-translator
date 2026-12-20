@@ -56,7 +56,7 @@
     "sha256": "11324313957da3736f44e90257304d288864321a4dd376ed0cc35a54eacf9a33",
     "frontendSource": "shared/native/Wayu/wayu_frontend.py",
     "frontendDependencyLock": "shared/native/Wayu/dependencies.lock.json",
-    "runtimeAssetSHA256": "547609a23aea3673ddef70541b4aa02b6d4d31de16c0819627718491bc41402c",
+    "runtimeAssetSHA256": "5c010f2fcd695158abb1812d99d516189e566b64cd9e7014c14c91bd1fafbf73",
     "runtimeAssets": 1527,
     "nativeLibraries": {
       "libcrypto_python.so": "e13734377377603cda9c2ea6d6171fc4d639d8a0768050a8a22cdaa3b40f0ece",
@@ -64,7 +64,7 @@
       "libsqlite3_python.so": "e8c9c26012244a175013d17188a65300abedb946bd959b5b59fc19b63dfb92b9",
       "libssl_python.so": "c54e3be0d21c43d908b0891d8c8775785f4045c168d21105b7284f8895383944"
     },
-    "runtimeContentSHA256": "05a57980f50cc915f65aac317a0ffddb7bd7defef6d2ba481a633bbc9565a37c",
+    "runtimeContentSHA256": "fb79c7a06bb84546f32dc2999d35d62250d127d8326e0050ed477eaab4bd81c0",
     "tzdata": {
       "version": "2026.5",
       "url": "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl",

@@ -6,12 +6,44 @@ os.environ['PYTHAINLP_OFFLINE']='1'
 os.environ['PYTHAINLP_READ_ONLY']='1'
 os.environ['KOKORO_THAI_NO_RUST']='1'
 from kokoro_thai.g2p import ThaiG2P
-# Use Thai letter names for words outside the bundled English lexicon.
+# Use Thai letter names when neither a word nor a pronunciation is available.
 # A name or booking code must not cancel the rest of the utterance.
 _LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     "เอ บี ซี ดี อี เอฟ จี เอช ไอ เจ เค แอล เอ็ม "
     "เอ็น โอ พี คิว อาร์ เอส ที ยู วี ดับเบิลยู เอ็กซ์ วาย แซด"
 ).split()))
+
+
+# Conservative romanization for unknown names. Preserve dictionary entries,
+# abbreviations, code-like strings and words outside this small alphabet.
+_ROMAN = {
+    'zh': 'ʒ', 'sh': 'ʃ', 'ch': 'ʨ', 'kh': 'h', 'ts': 'ʦ',
+    'ya': 'ja', 'yu': 'ju', 'yo': 'jɔ', 'oo': 'uː', 'g': 'ɡ', 'o': 'ɔ',
+}
+
+
+def _name_sounds(word, vocab):
+    if not re.fullmatch(r'[A-Z][a-z]{3,24}', word):
+        return None
+    rest = re.sub(r'(?<=[bcdfghjklmnprstvz])y$', 'i', word.lower())
+    sounds = []
+    while rest:
+        key = rest[:2] if rest[:2] in _ROMAN else rest[0]
+        if key in ('c', 'q', 'w', 'x', 'y'):
+            return None
+        sounds.append(_ROMAN.get(key, key))
+        rest = rest[len(key):]
+    vowels = [i for i, unit in enumerate(sounds) if any(c in 'aiɔue' for c in unit)]
+    if not vowels:
+        return None
+    # Keep one closing consonant before clusters, e.g. sus.kiː.
+    for left, right in reversed(list(zip(vowels, vowels[1:]))):
+        if right > left + 1:
+            sounds.insert(left + (2 if right - left >= 3 else 1), '.')
+    if sounds[-1] in ('i', 'u'):
+        sounds[-1] += 'ː'
+    result = ''.join(sounds)
+    return result if all(c in vocab for c in result) else None
 
 
 class MobileThaiG2P(ThaiG2P):
@@ -33,7 +65,8 @@ class MobileThaiG2P(ThaiG2P):
             value=self._english.get(word) or self._english.get(word.lower())
             if isinstance(value,dict):value=value.get('DEFAULT')
             if not isinstance(value, str) or not value.strip() or any(c not in self.vocab for c in value):
-                value = ' '.join(self._letter(c) for c in word.upper() if c != "'")
+                value = _name_sounds(word, self.vocab) or ' '.join(
+                    self._letter(c) for c in word.upper() if c != "'")
             out.append(value)
         return ' '.join(out)
 _g2p=MobileThaiG2P()

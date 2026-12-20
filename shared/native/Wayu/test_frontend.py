@@ -15,6 +15,20 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(phonemes('เรียก Grab Zoqsky 20 หรือ 30 วัน'),
                          phonemes('เรียก Grab แซด โอ คิว เอส เค วาย 20 หรือ 30 วัน'))
 
+    def test_names_are_words_without_disturbing_clock_or_thai(self):
+        for name, spoken in [('Suski', 'sus.kiː'), ('Zokski', 'zɔk.skiː'),
+                             ('Zhasmin', 'ʒas.min'), ('Soosky', 'suːs.kiː'), ('Sokori', 'sɔ.kɔ.riː')]:
+            with self.subTest(name=name):
+                self.assertEqual(phonemes('โรงแรม ' + name + ' เวลา 18:35 น.'),
+                                 phonemes('โรงแรม') + ' ' + spoken + ' ' + phonemes('เวลา 18:35 น.'))
+        self.assertIn('sus.kiː zɔk.skiː', phonemes('โรงแรม Suski Zokski'))
+
+    def test_codes_and_initials_are_not_guessed_as_names(self):
+        self.assertEqual(phonemes('SUSKI'), phonemes('เอส ยู เอส เค ไอ'))
+        self.assertNotEqual(tokens('SUSKI'), tokens('Suski'))
+        self.assertIn(phonemes('12'), phonemes('ห้อง B12'))
+        self.assertEqual(phonemes('BKK'), phonemes('บี เค เค'))
+
     def test_spelling_is_case_insensitive_and_bounded(self):
         self.assertEqual(tokens('ZOQSKY'), tokens('zoqsky'))
         self.assertTrue(all(tokens(c)[1:-1] for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
