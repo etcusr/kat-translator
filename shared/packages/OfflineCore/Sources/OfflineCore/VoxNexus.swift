@@ -150,7 +150,8 @@ public actor VoxTranslationBackend: TranslationBackend {
         while let piece = work.current {
             try Task.checkCancellation()
             guard ticket == interruption.ticket() else { throw CancellationError() }
-            let input = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+            let raw = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+            let input = VoxThaiInput.prepare(raw, source: source, target: target)
             if input.isEmpty { work.completeCurrent(); progress(work.progress); continue }
             var output: UnsafeMutablePointer<CChar>?
             var seconds = 0.0

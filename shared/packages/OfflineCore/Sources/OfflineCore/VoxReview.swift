@@ -141,7 +141,10 @@ public enum VoxReview: String, Sendable, CaseIterable {
                              target: SpeechLanguage) -> [Self] {
         guard source != target, !original.isEmpty, !translation.isEmpty else { return [] }
         var result: [Self] = []
-        let input = normalized(original), output = normalized(translation)
+        // Compare explicit spoken clock times as times, never as decimal durations.
+        let thai = source == .russian && target == .thai
+        let input = normalized(thai ? VoxThaiInput.clockText(original) : original)
+        let output = normalized(translation)
         if figures(input) != figures(output) || conflict(currencies(input), currencies(output))
             || conflict(measurements(input), measurements(output)) {
             result.append(.figures)

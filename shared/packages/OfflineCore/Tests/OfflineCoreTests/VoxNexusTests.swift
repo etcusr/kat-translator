@@ -2,6 +2,30 @@ import XCTest
 @testable import OfflineCore
 
 final class VoxNexusTests: XCTestCase {
+    func testThaiHotelNamesAndClock() {
+        func input(_ text: String) -> String {
+            VoxThaiInput.prepare(text, source: .russian, target: .thai)
+        }
+        XCTAssertEqual(input("Буду в отеле Лотос в 18 часов 35 минут."), "Буду в отеле Lotos в 18:35.")
+        XCTAssertEqual(input("Моя гостиница называется Жасмин, покажите на карте."),
+                       "Моя гостиница называется Zhasmin, покажите на карте.")
+        XCTAssertEqual(input("Отель «Зелёный слон» и отель Сан Райз"), "Отель «Zelyonyy slon» и отель San Rayz")
+        XCTAssertEqual(input("В 8 часов 5 минут, до 23 часов 59 минут."), "В 8:05, до 23:59.")
+        XCTAssertEqual(input("Моя гостиница называется «Жасмин, я приеду в 18 часов пять минут»."),
+                       "Моя гостиница называется «Zhasmin», я приеду в 18:05.")
+        XCTAssertEqual(input("В восемь часов тридцать две минуты вечера"), "В 20:32")
+        XCTAssertEqual(input("В 12 часов одну минуту ночи"), "В 0:01")
+        for text in ["Отель с видом на море", "Отель с бассейном", "Отель Hilton в 18:35",
+                     "За 5 часов 20 минут", "На 5 часов 20 минут", "Через 8 часов 5 минут",
+                     "В 24 часа 09 минут", "К 11 часам 60 минут", "В 10 часов 60 минут",
+                     "В 8 часов сто минут", "Завтрак в отеле за 20 или 30 бат."] {
+            XCTAssertEqual(input(text), text)
+        }
+        let text = "Отель Якорь в 12 часов 15 минут"
+        XCTAssertEqual(VoxThaiInput.prepare(text, source: .russian, target: .lang_vi), text)
+        XCTAssertEqual(VoxThaiInput.prepare(text, source: .english, target: .thai), text)
+    }
+
     func testVoxPlanDefersIndexForMixedListsRegardlessOfLanguageOrder() {
         for targets in [["en", "fi", "kk"], ["fi", "kk", "en"]] {
             let mixed = LanguageSetup(primaryID: "ru", targetIDs: targets)

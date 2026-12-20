@@ -12,6 +12,18 @@ final class VoxReviewTests: XCTestCase {
         }
     }
 
+    func testSpokenRussianClockIsNotADecimalDuration() {
+        let text = "Через 20 или 30 дней в 18 часов 35 минут."
+        check(text, "ในอีก 20 หรือ 30 วัน เวลา 18:35 น.", .russian, .thai)
+        for bad in ["18.35 นาที", "18:53 น.", "18 น.", ""] {
+            check(text, "ในอีก 20 หรือ 30 วัน เวลา " + bad, .russian, .thai, .figures)
+        }
+        check(text, "ในอีก 20 หรือ 31 วัน เวลา 18:35 น.", .russian, .thai, .figures)
+        check("В 18 часов пять минут", "เวลา 18:05 น.", .russian, .thai)
+        check("В 18 часов пять минут", "เวลา 18:50 น.", .russian, .thai, .figures)
+        check("Через 5 часов 10 минут", "เวลา 05:10 น.", .russian, .thai, .figures)
+    }
+
     func testTimeOfDay() {
         check("Встречаемся в 19:45.", "Meet me at 7:45 pm.", .russian, .english)
         check("Начало в 08:15.", "It starts at 8:15 p.m.", .russian, .english, .figures)
