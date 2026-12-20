@@ -2,7 +2,9 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
-Thai speech uses the shared `shared/native/Wayu/wayu_frontend.py`. It looks up each English word in the offline dictionary first. For an unknown A–Z word or an unusable entry it passes Thai letter names through the same Thai phonemizer. This changes speech only. Unsupported scripts still raise an error, and the 500-token fragment limit still applies. Apple builds copy the adapter from source. Android verifies the packaged files against `Dependencies/android-media.lock.json`.
+Thai speech uses a shared dictionary in `shared/native/Wayu/wayu_frontend.py`. For an unfamiliar name matching `[A-Z][a-z]{3,24}`, Kat tries a conservative pronunciation. When the rule cannot handle a spelling or the model lacks a sound, Kat reads the Latin letters using Thai letter names. The original text stays intact. Names in arbitrary scripts may still be unsupported.
+
+Wayu remains the Thai default. MakHam downloads independently as `makham-female.bin`. Before MakHam inference, `WayuSpeechRuntime.c` remaps three tone IDs in one pass (7 → 169, 172 → 170, 169 → 172). Wayu keeps its original IDs. Both engines return mono audio at 24 kHz. [Thai voices on iPhone and Pixel](benchmarks/thai-voices-2026-12-20/integration.md).
 
 Apple setup and playback use `PackageDownloadCoordinator.selectedVoice`. Android uses `PackageVoiceDefaults.preferred` after the UI or download plan checks for an explicit choice. Without one, installed packages take priority, with Lessac preferred for English and Irina for Russian. Shared packages are counted once. Supertonic can start with one complete sentence in short replies. Android preloads Supertonic in the existing single-voice cache and shortens excess leading silence.
 

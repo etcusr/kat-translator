@@ -2,13 +2,14 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Android 0.6.1 (29) · Thai voices on iPhone and Pixel](benchmarks/thai-voices-2026-12-20/integration.md) · Wayu, MakHam · 20.12.2026
 - [Android 0.6.0 (28) release and Apple 1.5.0 submissions](publication/kat-1.5.0-2026-12-20.md) · iOS and iPadOS 87, Mac 96 · 20 December 2026
 - [Mac selection translation](macos/README.md) · ⌥1 in direct build 92 and the Brave check · 17 December 2026
 - [Kat 1.4.0 submission to Apple](publication/kat-apple-1.4.0-2026-12-15.md) · iOS and iPadOS 84, Mac 90
 
 - Android 0.5.1 (25) · [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md) · 16 December 2026
-- Android 0.6.0 (28) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+- Android 0.6.1 (29) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 - [Index conditional quality, 7 December](benchmarks/index-quality-integration-2026-12-07/README.md) — source integration and backend validation.
 

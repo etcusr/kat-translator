@@ -96,7 +96,7 @@ work. It is available as an experimental voice; even a short phrase can take
 over a minute, and this test does not establish native-speaker pronunciation
 quality for every catalog language.
 
-Wayu reuses the same C+ORT acoustic runtime and unchanged prepared Thai frontend
+Wayu and MakHam share a C and ONNX Runtime library and the Thai frontend
 (TLTK/PyThaiNLP/lexicon). `python3 scripts/android/setup-wayu.py` verifies the
 [official Python3.14.8 Android archive](https://www.python.org/downloads/release/python-3148/),
 then packages stdlib plus shared frontend as a14.1MB APK asset ZIP,1527 files.
@@ -116,7 +116,13 @@ The native Android frontend initializer replaces Apple's executable-path and
 framework include logic only. Rebuild the runtime after editing the shared
 adapter and verify the manifest before updating the content and ZIP hashes.
 `WayuDeviceTest` covers Thai and English phonemes, number and time normalization,
-Thai spelling for unfamiliar Latin names, and rejection of unsupported letters.
+pronunciation of unfamiliar Latin names, spelling of codes, and rejection of unsupported letters.
+
+MakHam uses `synthesizeMakham(runtimeDirectory, directory, text)` with a single
+`makham-female/makham-female.bin` file (82,719,650 bytes). Its female voice works independently
+of the four Wayu files. Both backends consult the dictionary before attempting
+a pronunciation for unfamiliar Latin names. Codes and uncertain combinations
+retain letter readings. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
 Device execution, real optional-voice synthesis, listening quality and memory
 endurance remain separate integration acceptance. Apple-only CoreML is not an
@@ -125,7 +131,7 @@ follows from compilation alone.
 
 ## Selective real-model acceptance
 
-`MediaPipelineTest` has separate `asr`, `piper`, `supertonic`, `ocr`, `wayu`,
+`MediaPipelineTest` has separate `asr`, `piper`, `supertonic`, `ocr`, `wayu`, `makham`,
 `omniVoice` methods for the root thermal runner. The class never starts downloads
 or changes preferences/history. It waits for PackageRepository's catalog hash
 verification, leases the exact package, and reports backend identity/output
@@ -138,7 +144,7 @@ Package paths are under Android external files `packages/`: single-file packages
 use `<id>.bin`, multipart/archive packages use `<id>/` with exact manifest names.
 Whisper ID is `whisper-large-v3-turbo-f16`; OCR IDs `ppocr-v5-det` and
 `ppocr-v5-english`; voices `vits-piper-en_US-lessac-medium`,
-`sherpa-onnx-supertonic-3-tts-int8-2026-05-11`, `wayu-prosody`,
+`sherpa-onnx-supertonic-3-tts-int8-2026-05-11`, `wayu-prosody`, `makham-female`,
 `omnivoice-q8-base`. Wayu renames its four downloaded files to the existing
 catalog's `wayu-prosody.bin`, `wayu-curves.bin`, `wayu-decoder.bin`,
 `wayu-styles.bin`; this is a filename mapping, no weight conversion.

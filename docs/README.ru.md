@@ -2,13 +2,14 @@
 
 [English](README.md) | **Русский**
 
+- [Android 0.6.1 (29) · Тайские голоса на iPhone и Pixel](benchmarks/thai-voices-2026-12-20/integration.ru.md) · Wayu, MakHam · 20.12.2026
 - [Публикация Android 0.6.0 (28) и отправка Apple 1.5.0 на проверку](publication/kat-1.5.0-2026-12-20.ru.md) · iOS и iPadOS 87, Mac 96 · 20 декабря 2026
 - [Перевод выделения на Mac](macos/README.ru.md) · ⌥1 в прямой сборке 92 и проверка в Brave · 17 декабря 2026
 - [Отправка Kat 1.4.0 на проверку Apple](publication/kat-apple-1.4.0-2026-12-15.ru.md) · iOS и iPadOS 84, Mac 90
 
 - Android 0.5.1 (25) · [Русский ↔ вьетнамский на Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.ru.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md) · 16 декабря 2026
-- Android 0.6.0 (28) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+- Android 0.6.1 (29) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 - [Условное качество Index, 7 декабря](benchmarks/index-quality-integration-2026-12-07/README.md) — интеграция исходников и проверки бэкендов.
 

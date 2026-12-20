@@ -1,12 +1,16 @@
-# Android 0.6.0 (28) · ARM64 · Android 12+
+# Android 0.6.1 (29) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
+
+TinyASR receives 300 ms of silence before speech without delaying recording. Supertonic can speak long translations sentence by sentence at 1× and 1.25×.
 
 Spoken translations start sooner. Kat suggests Irina for Russian and Lessac for English and remembers your manual choices. The bars around the microphone follow your voice. ChatGPT text translation now covers 151 languages and variants, including Balinese.
 
-Install the APK over the official 0.5.1 app. On every device, Auto prefers the built-in VoxNexus when it supports both languages. Other supported offline pairs require Index 9B, a separate download if you do not have it. Kat removes downloaded OPUS packages and changes OPUS selections to Auto. Your history, other models and voices stay on the device.
+Install the APK over the official 0.6.0 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
 [Version 0.5.1 on Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.md)
 
@@ -46,7 +50,7 @@ checks run without pauses. Controller history is
 
 The port is realistic. The proposal is **Kotlin + Jetpack Compose for Android, C/C++ via JNI for inference**, with shared model files, catalog and reference fixtures. The original baseline was ARM64 CPU; after comparing and fixing the Mali computations, the main Android mode is Vulkan GPU. Having a Tensor G4 does not mean an arbitrary GGUF model can use its TPU.
 
-Upstream Android support of a library confirms the porting path but not the speed, stability or compatibility of a specific Kat version. **Index, OPUS, Whisper, Piper, Supertonic, Wayu, OCR, camera and the full import → recognition → Index → speech → export flow were verified on the Pixel. OmniVoice was fixed and passed real synthesis; all 8 checks of the fixed menu and settings passed. Whisper and OmniVoice recognition/synthesis are still slow.** Further functional tests run without thermal pauses, separately from comparable performance measurements. Local JDK 17, SDK/NDK and ADB are installed in `.build/android-tools`. Pixel: Android 17 / API 37, 4 KB pages, about 16 GB RAM. Apple builds were verified after the migration at the previous stage. Original measurements: [description of the kept material](benchmarks/2026-10-11-pixel9pro-index-cpu/README.md).
+Upstream Android support of a library confirms the porting path but not the speed, stability or compatibility of a specific Kat version. **Index, OPUS, Whisper, Piper, Supertonic, Wayu, MakHam, OCR, camera and the full import → recognition → Index → speech → export flow were verified on the Pixel. OmniVoice was fixed and passed real synthesis; all 8 checks of the fixed menu and settings passed. Whisper and OmniVoice recognition/synthesis are still slow.** Further functional tests run without thermal pauses, separately from comparable performance measurements. Local JDK 17, SDK/NDK and ADB are installed in `.build/android-tools`. Pixel: Android 17 / API 37, 4 KB pages, about 16 GB RAM. Apple builds were verified after the migration at the previous stage. Original measurements: [description of the kept material](benchmarks/2026-10-11-pixel9pro-index-cpu/README.md).
 
 Project sources: the current sections of `docs/CURRENT_STATE.md`, `README.md`, the two Xcode project generators, `shared/native/`, `shared/packages/` and `assets/catalogs/`. Historical models from old reports are not part of the main Android set. At the time, the working tree had many uncommitted changes; the reorganization was done on top of the current tree, keeping the original snapshot and without discarding changes.
 
@@ -130,7 +134,7 @@ Core ML `.mlmodelc` is marked `apple-only`; a shared ONNX file is marked as a po
 | CTranslate2 `v4.6.0`, commit `617405f4b050e994e829d527da6caa0e0030afe7` | NDK + RUY, `WITH_ACCELERATE=OFF` | Second priority after Index. The current CMake is Apple-only. RUY in this commit contains INT8 and FLOAT GEMM; check the real attention GEMM/leading dimensions. Keep `mobile-cancel.patch` |
 | SentencePiece `v0.2.1`, commit `31646a467d2051eb904e0b45de3a73e91fe1c1e3` | C++17 static, no training/CLI | Needed for OPUS, not for GGUF Index whose tokenizer is inside the file |
 | OmniVoice `53e6c2066150802ad3cd4b655b31c696e78e0019` | Separate NDK runtime | Has a local cancellation patch. Currently OBJC, Metal, Accelerate and an Apple export list in CMake; a full port was not yet proven |
-| Wayu ONNX + Python G2P | ORT + an Android Python frontend or a native G2P port | ONNX alone does not solve Thai phonemization. `WayuFrontend.c` contains `mach-o/dyld.h` and Apple paths. First a Chaquopy probe with pinned tltk/pythainlp/dictionaries; no network resource downloads during speech |
+| Wayu and MakHam | ONNX Runtime and shared Thai text preparation | The APK contains Python and dictionaries. Acoustic models are separate downloads |
 | FluidAudio / Parakeet Ultra Core ML | Exclude this package from the Android catalog | Needs a different ONNX export and new measurements if the feature is needed; do not promise a conversion |
 | Apple Speech, Core ML, Metal, Accelerate | Whisper/sherpa, CPU/Vulkan, RUY | Apple APIs do not exist on Android; do not use system cloud ASR/TTS as a hidden fallback |
 | Vision / current HybridOCR | CameraX + a full ORT detector/recognizer OCR | The repository only has RU/EN recognizers; the detector is currently Vision. Add and pin an ONNX detector, preprocessing, NMS/boxes, orientation and CTC decode |
@@ -162,6 +166,7 @@ Sizes below come from the current code/manifests, in decimal MB/GB. This is **fi
 | Supertonic 3 INT8 | 128.77 MB | 145.32 MB; candidate for the main multilingual TTS after tests |
 | Meta Omnilingual 300M INT8 | 292.31 MB | 366.71 MB; extra ASR languages, not all 1600 automatically available in Kat's UI |
 | Wayu Thai | 331.72 MB | Three ONNX + voice packs; Python/runtime/data increase the total |
+| MakHam Thai | 82.72 MB | Single ONNX INT8 file, female voice |
 | OmniVoice Q8, base + codec | 945.28 MB | Two GGUF; a separate, complex porting branch |
 | RU/EN OCR recognizers | 15.70 MB | Needs an additional detector, whose size is not included yet |
 | fastText lid.176.ftz | Already bundled, 938 013 bytes | Small shared file; MIT for the code, CC BY-SA 3.0 for the model |

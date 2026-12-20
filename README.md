@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**20 December 2026 · [Android 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) is available.** Apple builds are prepared for iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96).
+**Published Android release 0.6.1 (29)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
-**Published Android release 0.6.0 (28)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
+
+**20 December 2026.** The iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96) submissions predate the Thai voice update.
 
 Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. Index 9B is an optional download for devices with enough memory.
 
@@ -20,7 +22,7 @@ On Android, rounded bars behind the record button follow microphone loudness as 
 
 On iPhone and iPad, Online respects your choice of speech recognizer. Select Whisper to keep using it when you switch translation modes. With automatic recognition, Online prefers TinyASR for supported fixed languages. Voice translation on Mac stays local.
 
-[iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.6.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.6.0/kat-translator-0.6.0-arm64.apk) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
+[iOS · iPhone & iPad](https://apps.apple.com/app/kat-translator/id6822496243?platform=iphone) · [macOS · Apple Silicon](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) · [Android · APK 0.6.0](https://github.com/etcusr/kat-translator/releases/download/android-v0.6.1/kat-translator-0.6.1-arm64.apk) · [Website](https://etcusr.github.io/kat-translator/) · [Current versions](docs/CURRENT_STATE.md) · [Documentation](docs/README.md)
 
 Apple settings bring models, voices and **Quick setup** together. Choose languages, install the packages you need and manage downloads in one place. Voice recording shows microphone activity behind the record button; original recordings and translated speech can be played and shared separately.
 

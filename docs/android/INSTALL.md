@@ -2,9 +2,11 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/download/android-v0.6.0/kat-translator-0.6.0-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0)
+[Download Kat 0.6.1 (29)](https://github.com/etcusr/kat-translator/releases/download/android-v0.6.1/kat-translator-0.6.1-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1)
 
-Install the APK over the official 0.5.1 app. On every device, Auto prefers the built-in VoxNexus when it supports both languages. Other supported offline pairs require Index 9B, a separate download if you do not have it. Kat removes downloaded OPUS packages and changes OPUS selections to Auto. Your history, other models and voices stay on the device.
+Install the APK over the official 0.6.0 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
+
+Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
 Requires Android 12 or later and 64-bit ARM. The APK is about 546 MB. Leave extra space for language and voice downloads.
 
@@ -20,4 +22,4 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`0d1ec4ae4080f828ea81b451d5105eea623e2a8e8ad65ea69da6d0e278565bb9`
+`1f6b6fbc5098f92849b3c499a5a8deb5964953aa1b829d404f2f6077288c6878`

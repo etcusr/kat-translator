@@ -2,6 +2,8 @@
 
 # Thai voices and foreign hotel names on iPhone, 2026-12-20
 
+[Wayu and MakHam integration checks on iPhone and Pixel](integration.md)
+
 A listening and synthesis experiment on iPhone 17 Pro, iOS 27.3, Kat Test 1.5.0 (89). No shipping voice, download, or routing changes.
 
 ## Listening results

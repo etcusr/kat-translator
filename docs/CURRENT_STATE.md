@@ -2,15 +2,15 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · [Android 0.6.1 (29) · Thai voices on iPhone and Pixel](benchmarks/thai-voices-2026-12-20/integration.md).** Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. Both voices worked on Pixel 9 Pro. Updating from 0.6.0 preserved all 1,140 package files. Four tests on iPhone 17 Pro covered TinyASR, VoxNexus and speech synthesis.
+
 **20 December 2026 · Offline Russian to Thai, Kat Test 89.** TinyASR on Apple and Android now receives 300 ms of leading silence without delaying capture. On Apple devices, a short second pass can confirm a split Russian hotel name. VoxNexus prepares explicit hotel names and check-in times for Thai and keeps the number check. On iPhones with at least six active cores, 8 GB of memory and normal thermal conditions, Wayu can use four threads when power and memory saving are off.
 
 On a physical iPhone 17 Pro with iOS 27.3 all four original synthetic recordings played automatically. The hotel name and time survived check-in. The unchanged short question now worked. Time to the player on the same Thai passage went from 3.49 s to 2.55–2.58 s. An additional mixed word/digit time and four controls for ordinary prepositions passed. Unfamiliar names may be spelled letter by letter. These were file inputs, without a live microphone. Android checks used the native runtime on a Mac. The main iOS app and public builds are unchanged.
 
 **20 December 2026 · Russian to Thai on iPhone 17 Pro, iOS 27.3, Kat Test 88.** Four synthetic Russian recordings went through the offline voice pipeline with TinyASR, VoxNexus and Wayu. The hotel name in Latin letters and a breakfast question played automatically. A short question initially yielded no transcript and worked with 300 ms of silence added at the start of the test file. In the check-in example the name was lost and the clock time became a decimal number of minutes. The number check held automatic speech. Manual playback worked. For the three automatic results, the first audio reached the player 1.51–2.96 s after the end of input. The test used the built-in speaker and recorded playback completion. Microphone capture was outside the test.
 
-**20 December 2026 · Thai speech in development builds.** An unfamiliar name written with A–Z could stop Wayu from reading the entire translation. Kat now spells such names aloud in Thai and continues reading. The displayed text stays intact. The fix is installed in the separate iPhone test build 88 and has not been published.
-
-**20 December 2026 · Supertonic in development builds.** Android, iOS and macOS now split long translations into sentences at 1× and 1.25×. At 1.5× and 2× the previous behavior is unchanged. Playback started earlier in four of five Pixel samples, although total synthesis time increased. The Mac measurements showed no startup gain. [Pixel and Apple checks](benchmarks/supertonic-long-2026-12-20.md)
+**20 December 2026 · Supertonic in Android 0.6.1 and Apple test builds.** Android, iOS and macOS now split long translations into sentences at 1× and 1.25×. At 1.5× and 2× the previous behavior is unchanged. Playback started earlier in four of five Pixel samples, although total synthesis time increased. The Mac measurements showed no startup gain. [Pixel and Apple checks](benchmarks/supertonic-long-2026-12-20.md)
 
 **20 December 2026 · macOS development build.** The colored Kat logo now fills the 20 pt menu bar item. Only the transparent Dock margins are removed. The Dock icon, menu size and actions are unchanged.
 
@@ -306,7 +306,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.6.0 / code28**, Release | Android 12+, arm64-v8a | [Published APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0). |
+| Android | **0.6.1 / code29**, Release | Android 12+, arm64-v8a | [Published APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1). |
 | iPhone | **1.5.0 / build87** | iOS/iPadOS 18+, iPhone/iPad ARM64 | [Waiting for Review](publication/kat-1.5.0-2026-12-20.md). Automatic release. |
 | Mac modern | **1.5.0 / build96** | macOS 27+, Apple Silicon | Release candidate. |
 | Mac App Store | **1.5.0 / build96** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-1.5.0-2026-12-20.md). Automatic release. |
