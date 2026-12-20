@@ -14,3 +14,5 @@ python3 "$PROJECT_DIR/scripts/prune-ios-python.py" --app "$CODESIGNING_FOLDER_PA
 PYTHON_VER=$(basename "$(dirname "$(find "$CODESIGNING_FOLDER_PATH/python/lib" -type d -name lib-dynload)")")
 process_dylibs Dependencies/build/wayu/Python.xcframework "python/lib/$PYTHON_VER/lib-dynload"
 rsync -a --delete --exclude '__pycache__' "$PROJECT_DIR/Dependencies/build/wayu/WayuPython/" "$CODESIGNING_FOLDER_PATH/WayuPython/"
+# Always take the speech adapter from this checkout, including incremental builds.
+cp "$PROJECT_DIR/shared/native/Wayu/wayu_frontend.py" "$CODESIGNING_FOLDER_PATH/WayuPython/wayu_frontend.py"

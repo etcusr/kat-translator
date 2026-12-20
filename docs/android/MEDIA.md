@@ -113,9 +113,10 @@ voice)`; default voice `m_elderly_deep`, all12 existing voices are exposed by
 Code cannot be supplied by a downloaded voice package. Embedded Python is
 initialized once for the process, while acoustic sessions unload per operation.
 The native Android frontend initializer replaces Apple's executable-path and
-framework include logic only. Host Python3.14 frontend fixtures6/6 pass; native
-arm64 optional engines compile. `WayuDeviceTest` verifies identical Thai/English
-phoneme IDs and number normalization on the actual embedded interpreter.
+framework include logic only. Rebuild the runtime after editing the shared
+adapter and verify the manifest before updating the content and ZIP hashes.
+`WayuDeviceTest` covers Thai and English phonemes, number and time normalization,
+Thai spelling for unfamiliar Latin names, and rejection of unsupported letters.
 
 Device execution, real optional-voice synthesis, listening quality and memory
 endurance remain separate integration acceptance. Apple-only CoreML is not an

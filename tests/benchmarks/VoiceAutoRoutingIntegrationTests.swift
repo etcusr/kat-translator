@@ -265,7 +265,8 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
         try await speech.load(directory: directory, language: .thai)
         let player = SpeechPlayer()
         defer { player.stop() }
-        for text in ["สวัสดีค่ะ สบายดีไหมคะ?", "ราคา 250 บาท", "เรียก Grab"] {
+        for text in ["สวัสดีค่ะ สบายดีไหมคะ?", "ราคา 250 บาท", "เรียก Grab",
+                     "เช็คอินที่โรงแรม Zoqsky เวลา 18:35 น.", "สวัสดี xyzqqzz"] {
             let start = Date()
             let pcm = try await speech.synthesize(text: text)
             XCTAssertEqual(pcm.sampleRate, 24000)
@@ -276,9 +277,9 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
             try await player.play(pcm)
         }
         do {
-            _ = try await speech.synthesize(text: "สวัสดี xyzqqzz")
-            XCTFail("Unknown English word must be rejected")
-        } catch { print("KAT_WAYU_UNKNOWN_WORD_REJECTED") }
+            _ = try await speech.synthesize(text: "สวัสดี Ж")
+            XCTFail("Unsupported letters must not be silently omitted")
+        } catch { print("KAT_WAYU_UNSUPPORTED_SCRIPT_REJECTED") }
         await speech.unload()
     }
     @MainActor func testRecognizedRussianTranslatesAndSpeaksThai() async throws {

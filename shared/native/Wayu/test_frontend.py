@@ -7,8 +7,21 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(phonemes('ราคา 250 บาท'), phonemes('ราคา สองร้อยห้าสิบ บาท'))
     def test_english_is_not_lost(self):
         self.assertIn('ɡɹˈæb', phonemes('เรียก Grab'))
-    def test_unknown_word_fails_instead_of_dropping(self):
-        with self.assertRaises(ValueError): phonemes('สวัสดี xyzqqzz')
+    def test_unknown_name_is_spelled_without_losing_surrounding_speech(self):
+        self.assertEqual(phonemes('ไป Zoqsky เวลา 18:35 น.'),
+                         phonemes('ไป แซด โอ คิว เอส เค วาย เวลา สิบแปดนาฬิกาสามสิบห้านาที'))
+        self.assertEqual(phonemes('สวัสดี xyzqqzz'),
+                         phonemes('สวัสดี เอ็กซ์ วาย แซด คิว คิว แซด แซด'))
+        self.assertEqual(phonemes('เรียก Grab Zoqsky 20 หรือ 30 วัน'),
+                         phonemes('เรียก Grab แซด โอ คิว เอส เค วาย 20 หรือ 30 วัน'))
+
+    def test_spelling_is_case_insensitive_and_bounded(self):
+        self.assertEqual(tokens('ZOQSKY'), tokens('zoqsky'))
+        self.assertTrue(all(tokens(c)[1:-1] for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
+        with self.assertRaises(OverflowError): tokens('z' * 180)
+
+    def test_unsupported_letters_are_not_silently_removed(self):
+        with self.assertRaises(ValueError): phonemes('สวัสดี Ж')
     def test_bounds(self):
         with self.assertRaises(ValueError): tokens('x'*2001)
     def test_sentinels(self):

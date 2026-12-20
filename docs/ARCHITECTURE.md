@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+Thai speech uses the shared `shared/native/Wayu/wayu_frontend.py`. It looks up each English word in the offline dictionary first. For an unknown A–Z word or an unusable entry it passes Thai letter names through the same Thai phonemizer. This changes speech only. Unsupported scripts still raise an error, and the 500-token fragment limit still applies. Apple builds copy the adapter from source. Android verifies the packaged files against `Dependencies/android-media.lock.json`.
+
 Apple setup and playback use `PackageDownloadCoordinator.selectedVoice`. Android uses `PackageVoiceDefaults.preferred` after the UI or download plan checks for an explicit choice. Without one, installed packages take priority, with Lessac preferred for English and Irina for Russian. Shared packages are counted once. Supertonic can start with one complete sentence in short replies. Android preloads Supertonic in the existing single-voice cache and shortens excess leading silence.
 
 **[Mac selection translation](macos/README.md) · 17 December 2026.** The direct build registers ⌥1 through Carbon. On macOS 27.3, the initial request targets the source app. If no system sheet appears, Kat opens Settings once and waits up to 90 seconds. On return it checks the process, focus and permission before reading the current selection. For delayed browser selections Kat retries after 60 ms and again 120 ms later. The Mac App Store variant of build 92 receives selections through a macOS Service. Clipboard translation is a separate command.

@@ -11,7 +11,8 @@ int main(int argc,char **argv){
     for(int i=0;i<256;i++)assert(isfinite(style[i]));
     assert(ot_wayu_frontend_tokens("ราคา 250 บาท",tokens,502)>5);
     assert(ot_wayu_frontend_tokens("เรียก Grab",tokens,502)>5);
-    assert(ot_wayu_frontend_tokens("xyzqqzz",tokens,502)==-1);
+    assert(ot_wayu_frontend_tokens("สวัสดี xyzqqzz",tokens,502)>5);
+    assert(ot_wayu_frontend_tokens("สวัสดี Ж",tokens,502)==-1);
     assert(ot_wayu_frontend_init(argv[1]));
     puts("Embedded frontend initialization, Thai/English/numbers, styles and rejection passed.");
 }

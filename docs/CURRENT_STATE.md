@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · Thai speech in development builds.** An unfamiliar name written with A–Z could stop Wayu from reading the entire translation. Kat now spells such names aloud in Thai and continues reading. The displayed text stays intact. The fix is installed in the separate iPhone test build 88 and has not been published.
+
 **20 December 2026 · Supertonic in development builds.** Android, iOS and macOS now split long translations into sentences at 1× and 1.25×. At 1.5× and 2× the previous behavior is unchanged. Playback started earlier in four of five Pixel samples, although total synthesis time increased. The Mac measurements showed no startup gain. [Pixel and Apple checks](benchmarks/supertonic-long-2026-12-20.md)
 
 **20 December 2026 · macOS development build.** The colored Kat logo now fills the 20 pt menu bar item. Only the transparent Dock margins are removed. The Dock icon, menu size and actions are unchanged.

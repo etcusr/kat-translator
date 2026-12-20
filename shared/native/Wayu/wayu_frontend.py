@@ -1,11 +1,28 @@
 """Offline Wayu frontend. Called with a string, never evaluated as Python code."""
 import os, json, re
+from functools import lru_cache
 from pathlib import Path
 os.environ['PYTHAINLP_OFFLINE']='1'
 os.environ['PYTHAINLP_READ_ONLY']='1'
 os.environ['KOKORO_THAI_NO_RUST']='1'
 from kokoro_thai.g2p import ThaiG2P
+# Use Thai letter names for words outside the bundled English lexicon.
+# A name or booking code must not cancel the rest of the utterance.
+_LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
+    "เอ บี ซี ดี อี เอฟ จี เอช ไอ เจ เค แอล เอ็ม "
+    "เอ็น โอ พี คิว อาร์ เอส ที ยู วี ดับเบิลยู เอ็กซ์ วาย แซด"
+).split()))
+
+
 class MobileThaiG2P(ThaiG2P):
+    @lru_cache(maxsize=26)
+    def _letter(self, letter):
+        drops = []
+        result = self._thai_to_tokens(_LETTERS[letter], drops).strip()
+        if drops or not result:
+            raise ValueError("Cannot pronounce letter")
+        return result
+
     # The Thai path is unchanged. Embedded English uses Misaki's shipped dictionary;
     # contextual POS disambiguation needs spaCy and is deliberately not claimed here.
     def _en_to_tokens(self, text, drops=None):
@@ -15,9 +32,8 @@ class MobileThaiG2P(ThaiG2P):
         for word in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text):
             value=self._english.get(word) or self._english.get(word.lower())
             if isinstance(value,dict):value=value.get('DEFAULT')
-            if not isinstance(value,str) or not value:
-                raise ValueError('English word has no pronunciation: '+word)
-            if any(c not in self.vocab for c in value):raise ValueError('Invalid English phoneme')
+            if not isinstance(value, str) or not value.strip() or any(c not in self.vocab for c in value):
+                value = ' '.join(self._letter(c) for c in word.upper() if c != "'")
             out.append(value)
         return ' '.join(out)
 _g2p=MobileThaiG2P()

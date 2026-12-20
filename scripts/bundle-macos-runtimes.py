@@ -46,6 +46,7 @@ if store_sandbox:
  for stale in ('libssl.3.dylib','libcrypto.3.dylib'):
   if (fw/stale).exists(): (fw/stale).unlink()
 copytree(root/'Dependencies/build/wayu/WayuPython',res/'WayuPython')
+shutil.copy2(root/'shared/native/Wayu/wayu_frontend.py',res/'WayuPython/wayu_frontend.py')
 index_source=root/'Dependencies/build'/mac_profile['runtime']/'IndexPython'
 if not index_source.is_dir(): raise RuntimeError('Prepare verified Index runtime inputs: see docs/macos/README.md#verified-index-runtime-inputs')
 copytree(index_source,res/'IndexPython')

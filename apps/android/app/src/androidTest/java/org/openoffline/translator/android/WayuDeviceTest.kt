@@ -20,8 +20,12 @@ class WayuDeviceTest {
     @Test fun numericNormalizationMatchesSpokenThai() {
         assertArrayEquals(WayuAssets.tokens(context,"ราคา สองร้อยห้าสิบ บาท"),WayuAssets.tokens(context,"ราคา 250 บาท"))
     }
-    @Test fun unknownEnglishFailsWithoutDroppingWords() {
-        val error=assertThrows(IllegalStateException::class.java){WayuAssets.tokens(context,"สวัสดี xyzqqzz")}
+    @Test fun unknownLatinNameIsSpelledInThai() {
+        assertArrayEquals(WayuAssets.tokens(context,"ไป แซด โอ คิว เอส เค วาย เวลา 18:35 น."),
+                          WayuAssets.tokens(context,"ไป Zoqsky เวลา 18:35 น."))
+    }
+    @Test fun unsupportedLettersFailWithoutDroppingWords() {
+        val error=assertThrows(IllegalStateException::class.java){WayuAssets.tokens(context,"สวัสดี Ж")}
         assertTrue("Initialization failures must not masquerade as valid word rejection",error.message.orEmpty().contains("without dropping words"))
     }
 }
