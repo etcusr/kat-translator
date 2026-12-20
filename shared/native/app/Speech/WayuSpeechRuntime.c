@@ -21,13 +21,17 @@ void ot_wayu_free(void *handle) {
     if(c->env)c->api->ReleaseEnv(c->env);free(c);
 }
 void *ot_wayu_load(const char *prosody,const char *curves,const char *decoder) {
+    return ot_wayu_load_with_threads(prosody,curves,decoder,2);
+}
+void *ot_wayu_load_with_threads(const char *prosody,const char *curves,const char *decoder,int threads) {
+    if (threads != 2 && threads != 4) return NULL;
     if (!ot_prepare_inference_privacy()) return NULL;
     Wayu *c=calloc(1,sizeof(*c));if(!c)return NULL;
     c->api=OrtGetApiBase()->GetApi(17);if(!c->api){free(c);return NULL;}
     OrtSessionOptions *opt=NULL;
     if(!ok(c,c->api->CreateEnv(ORT_LOGGING_LEVEL_ERROR,"wayu",&c->env)) ||
        !ok(c,c->api->DisableTelemetryEvents(c->env)) || !ok(c,c->api->CreateSessionOptions(&opt)) ||
-       !ok(c,c->api->SetIntraOpNumThreads(opt,2)) || !ok(c,c->api->SetInterOpNumThreads(opt,1)) ||
+       !ok(c,c->api->SetIntraOpNumThreads(opt,threads)) || !ok(c,c->api->SetInterOpNumThreads(opt,1)) ||
        !ok(c,c->api->DisableCpuMemArena(opt)) ||
        !ok(c,c->api->CreateCpuMemoryInfo(OrtArenaAllocator,OrtMemTypeDefault,&c->memory)))goto fail;
     const char *paths[]={prosody,curves,decoder};

@@ -36,8 +36,20 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                 guard ot_wayu_frontend_init(Bundle.main.resourcePath ?? Bundle.main.bundlePath) != 0 else { c.resume(throwing: PipelineError.modelLoad); return }
                 self.wayuVoice = WayuVoice(rawValue: String(fragment.dropFirst(5))) ?? WayuVoice.defaultVoice
                 self.wayuDirectory = directory
-                self.wayuContext = ot_wayu_load(directory.appendingPathComponent("wayu-prosody.bin").path,
-                    directory.appendingPathComponent("wayu-curves.bin").path, directory.appendingPathComponent("wayu-decoder.bin").path)
+                // Only widen the ORT worker pool on capable phones with thermal headroom.
+                var threads: Int32 = 2
+                #if os(iOS) && !targetEnvironment(simulator)
+                let device = ProcessInfo.processInfo
+                if device.activeProcessorCount >= 6, device.physicalMemory >= 8_000_000_000,
+                   device.thermalState == .nominal, !device.isLowPowerModeEnabled,
+                   !UserDefaults.standard.bool(forKey: "memorySaving") {
+                    threads = 4
+                }
+                #endif
+                self.wayuContext = ot_wayu_load_with_threads(
+                    directory.appendingPathComponent("wayu-prosody.bin").path,
+                    directory.appendingPathComponent("wayu-curves.bin").path,
+                    directory.appendingPathComponent("wayu-decoder.bin").path, threads)
                 if self.wayuContext == nil { c.resume(throwing: PipelineError.modelLoad) } else { c.resume() }
                 return
             }
