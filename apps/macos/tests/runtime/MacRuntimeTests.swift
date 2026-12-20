@@ -8,6 +8,33 @@ import OfflineCore
 @testable import Kat_translator
 
 final class MacRuntimeTests: XCTestCase {
+    @MainActor func testMenuBarIconFillsItsSlotWithoutDockPadding() throws {
+        let icon = KatMacApp.menuBarIcon
+        XCTAssertEqual(icon.size, NSSize(width: 20, height: 20))
+        XCTAssertFalse(icon.isTemplate)
+        for scale in [1, 2] {
+            let pixels = 20 * scale
+            let bitmap = try XCTUnwrap(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels,
+                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+                bytesPerRow: 0, bitsPerPixel: 0))
+            bitmap.size = icon.size
+            let context = try XCTUnwrap(NSGraphicsContext(bitmapImageRep: bitmap))
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = context
+            icon.draw(in: NSRect(origin: .zero, size: icon.size))
+            NSGraphicsContext.restoreGraphicsState()
+            let columns = (0..<pixels).filter { x in
+                (0..<pixels).contains { y in
+                    guard let c = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB) else { return false }
+                    return c.alphaComponent > 0.45 && c.greenComponent > 0.28 && c.greenComponent > c.blueComponent * 1.25
+                }
+            }
+            let width = try XCTUnwrap(columns.last) - XCTUnwrap(columns.first) + 1
+            XCTAssertGreaterThanOrEqual(width, 14 * scale)
+            XCTAssertLessThan(width, pixels)
+        }
+    }
+
     @MainActor func testDownloadConsentAndCancellation() async throws {
         let suite = "download-consent-tests-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

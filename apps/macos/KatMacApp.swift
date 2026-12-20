@@ -40,15 +40,23 @@ import OfflineCore
     @StateObject private var model: AppModel
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
-    private static let menuBarIcon: NSImage = {
-        let icon = Bundle.main.url(forResource: "KatIcon", withExtension: "icns")
-            .flatMap { NSImage(contentsOf: $0) }
-            ?? NSImage(named: NSImage.applicationIconName)
-            ?? NSImage(size: NSSize(width: 20, height: 20))
-        // MenuBarExtra uses the image's intrinsic size; keep the original logo colors.
-        icon.size = NSSize(width: 20, height: 20)
-        icon.isTemplate = false
-        return icon
+    static let menuBarIcon: NSImage = {
+        let size = NSSize(width: 20, height: 20)
+        guard let url = Bundle.main.url(forResource: "KatIcon", withExtension: "icns"),
+              let artwork = NSImage(contentsOf: url) else {
+            let fallback = NSImage(named: NSImage.applicationIconName)?.copy() as? NSImage
+            fallback?.size = size
+            return fallback ?? NSImage(size: size)
+        }
+        // render-kat-mark.swift reserves 100 of 1024 units per side for the Dock.
+        // Fill the existing menu item with the rounded tile, keeping its original colors.
+        let inset = artwork.size.width * 100 / 1024
+        let tile = NSRect(origin: .zero, size: artwork.size).insetBy(dx: inset, dy: inset)
+        return NSImage(size: size, flipped: false) { rect in
+            artwork.draw(in: rect, from: tile, operation: .sourceOver, fraction: 1,
+                         respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high.rawValue])
+            return true
+        }
     }()
     nonisolated static var isHostingTests: Bool {
         let environment = ProcessInfo.processInfo.environment

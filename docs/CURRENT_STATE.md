@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · macOS development build.** The colored Kat logo now fills the 20 pt menu bar item. Only the transparent Dock margins are removed. The Dock icon, menu size and actions are unchanged.
+
 **20 December 2026 · [Android 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) is available.** iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96) were submitted to App Review. Both showed **Waiting for Review** with automatic release after approval. [Release report](publication/kat-1.5.0-2026-12-20.md). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
 
 On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
