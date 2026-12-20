@@ -2,6 +2,10 @@ import Foundation
 import OfflineCore
 
 extension ModelCatalog {
+    static let makhamVoice = ModelDescriptor(id: "makham-female", title: L10n.text("Тайский · MakHam · женский"),
+        remoteURL: URL(string: "https://huggingface.co/pythainlp/MakHamTTS/resolve/cd812941e8848bffe0dcc9182720ba7cc8ddd13e/fastthaig2p_single_model/makham_female_thai_int8.onnx")!,
+        byteCount: 82719650, sha256: "b9faf2d859e4320e636ca369fb8f764bcc87e7bbec1270e132e405781ecf80b4")
+
     static let wayuVoice = ModelDescriptor(id: "wayu-prosody", title: L10n.text("Тайский · Wayu Kokoro"),
         remoteURL: URL(string: "https://huggingface.co/kunato/wayu-kokoro-thai-v1/resolve/50d7f60e41ac118e5bb92b0ba52c30bb7830103c/onnx/prosody_fp32.onnx")!,
         byteCount: 78259639, sha256: "cab0963ab960a43e12cb2b2a232fd712bd5c0b369e86ad0c18090b81aa4eee35")

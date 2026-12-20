@@ -156,7 +156,10 @@ class PackageLanguageSetupTest {
         val voices = catalog().filter { it.category == PackageCategory.VOICE && it.unavailableReason == null }
         val languages = voices.flatMap { it.languages }.toSet()
         assertTrue(languages.size >= 100)
-        for (language in languages - setOf("ru", "en")) {
+        val thai = voices.filter { it.supports("th") }
+        assertEquals(setOf("wayu", "makham"), thai.map { it.backend }.toSet())
+        assertEquals("wayu", PackageVoiceDefaults.preferred(thai, "th")?.backend)
+        for (language in languages - setOf("ru", "en", "th")) {
             val options = voices.filter { it.supports(language) }
             assertEquals(language, options.single(), PackageVoiceDefaults.preferred(options, language))
         }

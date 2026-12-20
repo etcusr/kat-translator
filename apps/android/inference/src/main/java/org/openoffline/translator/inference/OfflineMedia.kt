@@ -289,6 +289,12 @@ class OfflineMedia : AutoCloseable {
         lastSpeechTiming=SpeechSynthesisTiming(timing[0],timing[1],timing[2],timing[3])
         SpeechAudio(samples, rate[0])
     }
+    @Synchronized fun synthesizeMakham(runtimeDirectory: String, directory: String, text: String): SpeechAudio = operation { flag ->
+        require(text.isNotBlank() && text.length <= 2000)
+        file(File(directory, "makham-female.bin").path)
+        val audio = MediaNative.wayu(utf8(runtimeDirectory), utf8(directory), utf8(text), utf8("makham-female"), flag)
+        SpeechAudio(audio ?: throw CancellationException(), 24000)
+    }
     @Synchronized fun synthesizeWayu(runtimeDirectory: String, directory: String, text: String, voice: String = "m_elderly_deep"): SpeechAudio = operation { f ->
         require(text.isNotBlank() && text.length <= 2000)
         require(voice in wayuVoices) { "Unknown Wayu voice" }

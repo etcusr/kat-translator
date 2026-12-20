@@ -166,7 +166,17 @@ class PackageSafetyTest {
         assertEquals(2, catalog.single { it.id == "mms-tts-ban-onnx" }.parts.size)
         assertTrue(catalog.any { it.backend == "ocr-detector" && it.unavailableReason == null })
         assertEquals(150, catalog.single { it.id == PackageCatalog.INDEX_ID }.languages.size)
-        assertNull(catalog.single { it.backend == "wayu" }.unavailableReason)
+        val wayu = catalog.single { it.backend == "wayu" }
+        assertNull(wayu.unavailableReason)
+        assertEquals(4, wayu.parts.size)
+        val makham = catalog.single { it.backend == "makham" }
+        assertEquals("makham-female.bin", makham.parts.single().path)
+        assertEquals(82719650L, makham.downloadBytes)
+        assertEquals(setOf("th"), makham.languages)
+        val thai = listOf(makham, wayu)
+        assertEquals(wayu, PackageVoiceDefaults.preferred(thai, "th"))
+        assertEquals(makham, PackageVoiceDefaults.preferred(thai, "th") { it == makham })
+        assertEquals(wayu, PackageVoiceDefaults.preferred(thai, "th") { true })
         assertNull(catalog.single { it.backend == "omnivoice" }.unavailableReason)
     }
 

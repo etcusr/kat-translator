@@ -31,11 +31,17 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
         # Language names are data for bilingual search. L10n owns plural lookup.
         if path.name in {'LanguageSelection.swift', 'L10n.swift', 'ASRComparisonProbe.swift',
                          'RecordingPreviewProbe.swift', 'RussianSpeechText.swift', 'WhisperDateTimeRepair.swift',
-                         'IndexQualityPreparation.swift'}:
+                         'IndexQualityPreparation.swift', 'VoxThaiInput.swift'}:
             # Developer fixtures and language-processing vocabulary are not interface copy.
             continue
         source = path.read_text()
         for start, end, key, raw, args in module.literals(source):
+            # The hotel-name check compares ASR tokens, including Russian prepositions.
+            if path.name == 'TinySpeechBackend.swift' and (
+                source[:start].endswith('prefix.text == ') or
+                ('.contains(' in source[end:].split('\n', 1)[0] and '.text.lowercased()' in source[end:].split('\n', 1)[0])
+            ):
+                continue
             if not source[:start].endswith('L10n.text('): errors.append(f'{path}: unlocalized {raw}')
             if key not in ui: errors.append(f'{path}: missing key {key}')
 if len(sys.argv) > 1:

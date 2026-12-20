@@ -39,6 +39,8 @@ def inventory(overrides):
         elif identity in manifests:
             directory=overrides.get(identity,ROOT/'.build/verified-voices'/identity)
             packages[identity]=[(directory/f['path'],f['path'],f['byteCount'],f['sha256']) for f in manifests[identity]['files']]
+    makham=load('android-capabilities.json')['makham']
+    packages['makham-female']=[(overrides.get('makham-female',ROOT/'model-store/downloads/makham')/'makham_female_thai_int8.onnx',makham['path'],makham['byteCount'],makham['sha256'])]
     wayu=load('android-capabilities.json')['wayu']
     wayu_names={'wayu-prosody.bin':'prosody_fp32.onnx','wayu-curves.bin':'curves_fp32.onnx','wayu-decoder.bin':'decoder_fp32.onnx','wayu-styles.bin':'voicepacks.npz'}
     directory=overrides.get('wayu-prosody',ROOT/'model-store/downloads/wayu')

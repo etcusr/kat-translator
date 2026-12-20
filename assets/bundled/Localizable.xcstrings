@@ -4326,32 +4326,32 @@
         }
       }
     },
-    "12 голосов в одном пакете. Для тайского текста; редкие английские имена могут не озвучиваться.": {
+    "12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам.": {
       "comment": "UI. App/Speech/VoiceSettingsView.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "12 voices in one package. For Thai text; uncommon English names may not be spoken."
+            "value": "12 voices. Unfamiliar names in Latin script have approximate pronunciations. Codes and difficult spellings are read letter by letter."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "12 голосов в одном пакете. Для тайского текста; редкие английские имена могут не озвучиваться."
+            "value": "12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "12 voces en un paquete. Para texto en tailandés; puede que no se pronuncien nombres ingleses poco habituales."
+            "value": "12 voces. Los nombres desconocidos en alfabeto latino se pronuncian de forma aproximada. Los códigos y las combinaciones difíciles se deletrean."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tek pakette 12 ses. Tayca metinler içindir; nadir İngilizce adlar seslendirilemeyebilir."
+            "value": "12 ses. Latin harfli yabancı adların telaffuzu yaklaşık olabilir. Kodlar ve zor birleşimler harf harf okunur."
           }
         }
       }
@@ -5095,32 +5095,32 @@
         }
       }
     },
-    "Wayu не смог прочитать часть текста. Попробуйте записать иностранные имена тайскими буквами. Перевод сохранён.": {
+    "Не удалось озвучить часть тайского текста. Перевод сохранён.": {
       "comment": "UI. App/Speech/SherpaSpeechBackend.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wayu could not read part of the text. Try spelling foreign names in Thai. The translation has been kept."
+            "value": "Part of the Thai text could not be read aloud. The translation has been kept."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wayu не смог прочитать часть текста. Попробуйте записать иностранные имена тайскими буквами. Перевод сохранён."
+            "value": "Не удалось озвучить часть тайского текста. Перевод сохранён."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wayu no ha podido leer parte del texto. Pruebe a escribir los nombres extranjeros en tailandés. La traducción se ha conservado."
+            "value": "No se ha podido leer parte del texto en tailandés. Se ha conservado la traducción."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wayu metnin bir bölümünü okuyamadı. Yabancı adları Tayca yazmayı deneyin. Çeviri korundu."
+            "value": "Tayca metnin bir bölümü okunamadı. Çeviri korundu."
           }
         }
       }
@@ -20454,6 +20454,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Standart macOS düzenleme komutları her zamanki gibi çalışır. Shift+Enter yeni satır ekler."
+          }
+        }
+      }
+    },
+    "Тайский · MakHam · женский": {
+      "comment": "UI. App/Models/WayuCatalog.swift, App/Models/WayuCatalog.swift, App/Models/WayuCatalog.swift, App/Models/WayuCatalog.swift",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thai · MakHam · Female"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тайский · MakHam · женский"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailandés · MakHam · Femenina"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tayca · MakHam · Kadın"
           }
         }
       }

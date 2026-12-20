@@ -9,7 +9,7 @@
 #include "../../Wayu/WayuSourceParameters.h"
 // Adapted from kunato/wayu-kokoro-thai-v1 (50d7f60), Apache-2.0.
 // Phase accumulation uses double precision as required by the reference exporter.
-typedef struct { const OrtApi *api; OrtEnv *env; OrtSession *sessions[3]; OrtMemoryInfo *memory; } Wayu;
+typedef struct { const OrtApi *api; OrtEnv *env; OrtSession *sessions[3]; OrtMemoryInfo *memory; int single; } Wayu;
 static int ok(Wayu *c, OrtStatus *s) {
     if(!s)return 1;
     fprintf(stderr,"Wayu: %s\n",c->api->GetErrorMessage(s));c->api->ReleaseStatus(s);return 0;
@@ -20,10 +20,18 @@ void ot_wayu_free(void *handle) {
     if(c->memory)c->api->ReleaseMemoryInfo(c->memory);
     if(c->env)c->api->ReleaseEnv(c->env);free(c);
 }
+static void *load_thai(const char *const *paths, int n, int threads);
+void *ot_makham_load(const char *model, int threads) {
+    return model ? load_thai(&model, 1, threads) : NULL;
+}
 void *ot_wayu_load(const char *prosody,const char *curves,const char *decoder) {
     return ot_wayu_load_with_threads(prosody,curves,decoder,2);
 }
 void *ot_wayu_load_with_threads(const char *prosody,const char *curves,const char *decoder,int threads) {
+    const char *paths[] = {prosody, curves, decoder};
+    return load_thai(paths, 3, threads);
+}
+static void *load_thai(const char *const *paths, int n, int threads) {
     if (threads != 2 && threads != 4) return NULL;
     if (!ot_prepare_inference_privacy()) return NULL;
     Wayu *c=calloc(1,sizeof(*c));if(!c)return NULL;
@@ -34,8 +42,8 @@ void *ot_wayu_load_with_threads(const char *prosody,const char *curves,const cha
        !ok(c,c->api->SetIntraOpNumThreads(opt,threads)) || !ok(c,c->api->SetInterOpNumThreads(opt,1)) ||
        !ok(c,c->api->DisableCpuMemArena(opt)) ||
        !ok(c,c->api->CreateCpuMemoryInfo(OrtArenaAllocator,OrtMemTypeDefault,&c->memory)))goto fail;
-    const char *paths[]={prosody,curves,decoder};
-    for(int i=0;i<3;i++)if(!ok(c,c->api->CreateSession(c->env,paths[i],opt,&c->sessions[i])))goto fail;
+    c->single = n == 1;
+    for(int i=0;i<n;i++)if(!ok(c,c->api->CreateSession(c->env,paths[i],opt,&c->sessions[i])))goto fail;
     c->api->ReleaseSessionOptions(opt);return c;
 fail:
     if(opt)c->api->ReleaseSessionOptions(opt);ot_wayu_free(c);return NULL;
@@ -51,6 +59,62 @@ static int shape(Wayu *c,OrtValue *v,int64_t *dims,size_t rank,ONNXTensorElement
     c->api->ReleaseTensorTypeAndShapeInfo(i);return valid;
 }
 static void *data(Wayu *c,OrtValue *v) {void *p=NULL;if(!ok(c,c->api->GetTensorMutableData(v,&p)))return NULL;return p;}
+// Wayu and the pinned MakHam female graph use the same segment IDs.
+// Three Thai tones have different labels. Map them exactly once, in parallel:
+// low (˩ -> ↓), high (↗ -> ↑), rising (↓ -> ↗). Mid/falling are identical.
+static int64_t makham_id(int64_t id) {
+    switch (id) {
+        case 7:   return 169;
+        case 172: return 170;
+        case 169: return 172;
+        default:  return id;
+    }
+}
+
+float *ot_makham_generate(void *handle, const int64_t *tokens, int count,
+                          int *sample_count, void *flag) {
+    if (sample_count) *sample_count = 0;
+    Wayu *c = handle;
+    if (!c || !c->single || !tokens || !sample_count || count < 3 || count > 502 || wt_abort(flag)) return NULL;
+    int64_t ids[502];
+    for (int i = 0; i < count; ++i) {
+        if (tokens[i] < 0 || tokens[i] >= 178) return NULL;
+        ids[i] = makham_id(tokens[i]);
+    }
+    const int64_t input_shape[] = {1, count}, speed_shape[] = {1};
+    const char *names[] = {"input_ids", "speed"}, *outputs[] = {"waveform"};
+    float speed = 1.0f, *result = NULL;
+    OrtValue *wave = NULL;
+    OrtValue *in[] = {
+        tensor(c, ids, count * sizeof(*ids), input_shape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64),
+        tensor(c, &speed, sizeof(speed), speed_shape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT)
+    };
+    int64_t dims[2];
+    if (!in[0] || !in[1] || !ok(c, c->api->Run(c->sessions[0], NULL, names,
+            (const OrtValue *const *)in, 2, outputs, 1, &wave)) || wt_abort(flag)) goto done;
+    if (!wave || !shape(c, wave, dims, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) ||
+        dims[0] != 1 || dims[1] < 1) goto done;
+    if (dims[1] > 24000 * 40) { *sample_count = -2; goto done; }
+    const float *pcm = data(c, wave);
+    if (!pcm) goto done;
+    float peak = 0;
+    for (int i = 0; i < dims[1]; ++i) {
+        if (!isfinite(pcm[i])) goto done;
+        peak = fmaxf(peak, fabsf(pcm[i]));
+    }
+    if (peak < 0.00005f || wt_abort(flag)) goto done;
+    result = malloc(dims[1] * sizeof(*result));
+    if (result) {
+        const float gain = 0.9f / peak;
+        for (int i = 0; i < dims[1]; ++i) result[i] = pcm[i] * gain;
+        *sample_count = (int)dims[1];
+    }
+done:
+    if (wave) c->api->ReleaseValue(wave);
+    for (int i = 0; i < 2; ++i) if (in[i]) c->api->ReleaseValue(in[i]);
+    return result;
+}
+
 static double uniform(uint64_t *s) {*s^=*s>>12;*s^=*s<<25;*s^=*s>>27;return (((*s*UINT64_C(2685821657736338717))>>11)+0.5)/9007199254740992.0;}
 float *ot_wayu_harmonic(const float *f0,int frames,int noise_enabled) {
     if(!f0 || frames<1 || frames>3200)return NULL;
@@ -91,7 +155,7 @@ float *ot_wayu_harmonic(const float *f0,int frames,int noise_enabled) {
 void ot_wayu_audio_free(float *p){free(p);}
 float *ot_wayu_generate(void *handle,const int64_t *tokens,int count,const float *style,int *sample_count,void *flag) {
     if(sample_count)*sample_count=0;
-    Wayu *c=handle;if(!c||!tokens||!style||!sample_count||count<3||count>502||wt_abort(flag))return NULL;
+    Wayu *c=handle;if(!c||c->single||!tokens||!style||!sample_count||count<3||count>502||wt_abort(flag))return NULL;
     for(int i=0;i<count;i++)if(tokens[i]<0||tokens[i]>=178)return NULL;
     for(int i=0;i<256;i++)if(!isfinite(style[i]))return NULL;
     OrtValue *in[3]={0},*pros[3]={0},*cur[2]={0},*en_v=NULL,*asr_v=NULL,*har_v=NULL,*acou_v=NULL,*wav=NULL;

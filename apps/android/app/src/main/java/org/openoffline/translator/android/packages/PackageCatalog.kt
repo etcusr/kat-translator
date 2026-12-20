@@ -149,6 +149,10 @@ object PackageCatalog {
         packages += OfflinePackage("wayu-prosody", "Тайский · Wayu Kokoro", PackageCategory.VOICE, "wayu", setOf("th"), PackageKind.FILES,
             wayuParts, wayuParts.map { PackageEntry(it.path, it.byteCount, it.sha256) }, license = "Apache-2.0",
             sourceURL = "https://huggingface.co/kunato/wayu-kokoro-thai-v1")
+        val makham = part(capabilities.getJSONObject("makham"))
+        packages += OfflinePackage("makham-female", "Тайский · MakHam · женский", PackageCategory.VOICE, "makham", setOf("th"), PackageKind.FILES,
+            listOf(makham), listOf(PackageEntry(makham.path, makham.byteCount, makham.sha256)), license = "Apache-2.0",
+            sourceURL = "https://huggingface.co/pythainlp/MakHamTTS")
         for (recognizer in JSONArray(read("recognition-packages.json")).objects()) {
             val parts = recognizer.getJSONArray("parts").objects().map { part(it) }
             packages += OfflinePackage(recognizer.getString("id"), recognizer.getString("title"), PackageCategory.RECOGNITION, "coreml", ultraLanguages,

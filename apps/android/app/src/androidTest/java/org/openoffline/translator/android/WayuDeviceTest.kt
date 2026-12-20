@@ -20,7 +20,13 @@ class WayuDeviceTest {
     @Test fun numericNormalizationMatchesSpokenThai() {
         assertArrayEquals(WayuAssets.tokens(context,"ราคา สองร้อยห้าสิบ บาท"),WayuAssets.tokens(context,"ราคา 250 บาท"))
     }
-    @Test fun unknownLatinNameIsSpelledInThai() {
+    @Test fun romanizedNamesAreSpokenAsWordsAndCodesStaySeparate() {
+        val phrase = WayuAssets.tokens(context,"โรงแรม Suski เวลา 18:35 น.")
+        assertTrue(phrase.size < WayuAssets.tokens(context,"โรงแรม SUSKI เวลา 18:35 น.").size)
+        assertArrayEquals(WayuAssets.tokens(context,"เอส ยู เอส เค ไอ"),WayuAssets.tokens(context,"SUSKI"))
+        assertTrue(WayuAssets.tokens(context,"ห้อง B12").size > WayuAssets.tokens(context,"ห้อง B").size)
+    }
+    @Test fun ambiguousLatinNameIsSpelledInThai() {
         assertArrayEquals(WayuAssets.tokens(context,"ไป แซด โอ คิว เอส เค วาย เวลา 18:35 น."),
                           WayuAssets.tokens(context,"ไป Zoqsky เวลา 18:35 น."))
     }

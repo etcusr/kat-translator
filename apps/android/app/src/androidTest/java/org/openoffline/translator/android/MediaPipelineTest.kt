@@ -42,6 +42,7 @@ class MediaPipelineTest {
                 engine.synthesizePiper(File(directory,model).path,File(directory,tokens).path,File(directory,"espeak-ng-data").takeIf{it.isDirectory}?.path?:"",text)}
             "supertonic"->engine.synthesizeSupertonic(directory.path,text,pack.runtimeLanguage(language))
             "omnivoice"->engine.synthesizeOmniVoice(directory.path,text,pack.runtimeLanguage(language))
+            "makham"->engine.synthesizeMakham(WayuAssets.prepare(context),directory.path,text)
             "wayu"->engine.synthesizeWayu(WayuAssets.prepare(context),directory.path,text,"m_elderly_deep")
             else->error("Unsupported exact backend ${pack.backend}")
         }}}
@@ -56,7 +57,8 @@ class MediaPipelineTest {
     }
     @Test fun piper(){voice("vits-piper-en_US-lessac-medium","Hello. Thank you.","en")}
     @Test fun supertonic(){voice("sherpa-onnx-supertonic-3-tts-int8-2026-05-11","Hello. Thank you.","en")}
-    @Test fun wayu(){voice("wayu-prosody","ขอบคุณครับ","th")}
+    @Test fun wayu(){voice("wayu-prosody","เช็คอินที่โรงแรม Suski เวลา 18:35 น.","th")}
+    @Test fun makham(){voice("makham-female","เช็คอินที่โรงแรม Suski เวลา 18:35 น.","th")}
     @Test fun omniVoice(){voice("omnivoice-q8-base","Terima kasih.","ms")}
     @Test fun asr(){
         val id="whisper-large-v3-turbo-f16";val model=path(id)

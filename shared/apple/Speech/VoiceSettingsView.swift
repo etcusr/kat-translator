@@ -198,7 +198,9 @@ private struct VoiceChoiceRow: View {
             }
             if item === packages.wayuVoice {
                 Link("Wayu Kokoro · Apache 2.0", destination: URL(string: "https://huggingface.co/kunato/wayu-kokoro-thai-v1/tree/50d7f60e41ac118e5bb92b0ba52c30bb7830103c")!).font(.caption)
-                Text(L10n.text("12 голосов в одном пакете. Для тайского текста; редкие английские имена могут не озвучиваться.")).font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам.")).font(.caption).foregroundStyle(.secondary)
+            } else if item === packages.makhamVoice {
+                Link("PyThaiNLP · MakHam · Apache 2.0", destination: URL(string: "https://huggingface.co/pythainlp/MakHamTTS")!).font(.caption)
             } else if let definition = AdditionalVoiceCatalog.catalog.package(containing: item.model.id) {
                 Link(L10n.text("Источник и условия голоса"), destination: definition.sourceURL).font(.caption)
                 Text(definition.license).font(.caption).foregroundStyle(.secondary)

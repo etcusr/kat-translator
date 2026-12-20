@@ -32,7 +32,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
             if let context = self.context { SherpaOnnxDestroyOfflineTts(context); self.context = nil }
             if let wayu = self.wayuContext { ot_wayu_free(wayu); self.wayuContext = nil }
             self.wayuDirectory = nil; self.mmsTokens = nil
-            if language == .thai, let fragment = directory.fragment, fragment.hasPrefix("wayu:") {
+            if language == .thai, let fragment = directory.fragment, fragment.hasPrefix("wayu:") || fragment == "makham" {
                 guard ot_wayu_frontend_init(Bundle.main.resourcePath ?? Bundle.main.bundlePath) != 0 else { c.resume(throwing: PipelineError.modelLoad); return }
                 self.wayuVoice = WayuVoice(rawValue: String(fragment.dropFirst(5))) ?? WayuVoice.defaultVoice
                 self.wayuDirectory = directory
@@ -46,10 +46,14 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                     threads = 4
                 }
                 #endif
-                self.wayuContext = ot_wayu_load_with_threads(
-                    directory.appendingPathComponent("wayu-prosody.bin").path,
-                    directory.appendingPathComponent("wayu-curves.bin").path,
-                    directory.appendingPathComponent("wayu-decoder.bin").path, threads)
+                if fragment == "makham" {
+                    self.wayuContext = ot_makham_load(directory.appendingPathComponent("makham-female.bin").path, threads)
+                } else {
+                    self.wayuContext = ot_wayu_load_with_threads(
+                        directory.appendingPathComponent("wayu-prosody.bin").path,
+                        directory.appendingPathComponent("wayu-curves.bin").path,
+                        directory.appendingPathComponent("wayu-decoder.bin").path, threads)
+                }
                 if self.wayuContext == nil { c.resume(throwing: PipelineError.modelLoad) } else { c.resume() }
                 return
             }
@@ -118,11 +122,17 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                         var tokens = [Int64](repeating: 0, count: 502)
                         let length = ot_wayu_frontend_tokens(text, &tokens, Int32(tokens.count))
                         guard length > 2 else { throw length == -2 ? PipelineError.tooLong : WayuSpeechError.pronunciation }
-                        var style = [Float](repeating: 0, count: 256)
-                        guard ot_wayu_frontend_style(directory.appendingPathComponent("wayu-styles.bin").path, self.wayuVoice.rawValue, length - 2, &style) != 0 else { throw PipelineError.modelLoad }
                         guard !flag.cancelled else { throw CancellationError() }
                         var count: Int32 = 0
-                        let output = ot_wayu_generate(wayu, &tokens, length, &style, &count, UnsafeMutableRawPointer(flag.pointer))
+                        let output: UnsafeMutablePointer<Float>?
+                        if directory.fragment == "makham" {
+                            output = ot_makham_generate(wayu, &tokens, length, &count, UnsafeMutableRawPointer(flag.pointer))
+                        } else {
+                            var style = [Float](repeating: 0, count: 256)
+                            guard ot_wayu_frontend_style(directory.appendingPathComponent("wayu-styles.bin").path, self.wayuVoice.rawValue, length - 2, &style) != 0 else { throw PipelineError.modelLoad }
+                            guard !flag.cancelled else { throw CancellationError() }
+                            output = ot_wayu_generate(wayu, &tokens, length, &style, &count, UnsafeMutableRawPointer(flag.pointer))
+                        }
                         guard let output else {
                             if flag.cancelled { throw CancellationError() }
                             throw count == -2 ? PipelineError.tooLong : PipelineError.invalidAudio
@@ -171,7 +181,7 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
 
 private enum WayuSpeechError: LocalizedError {
     case pronunciation
-    var errorDescription: String? { L10n.text("Wayu не смог прочитать часть текста. Попробуйте записать иностранные имена тайскими буквами. Перевод сохранён.") }
+    var errorDescription: String? { L10n.text("Не удалось озвучить часть тайского текста. Перевод сохранён.") }
 }
 
 /// A local, opt-in Pocket voice. All returned PCM (including Piper fallback)

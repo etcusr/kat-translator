@@ -154,6 +154,7 @@ import OfflineCore
     let lessacVoice = ModelDownloader(model: ModelCatalog.lessacVoice)
     let supertonicVoice = ModelDownloader(model: ModelCatalog.supertonicVoice)
     let chineseVoice = ModelDownloader(model: ModelCatalog.chineseVoice)
+    let makhamVoice = ModelDownloader(model: ModelCatalog.makhamVoice)
     let wayuVoice = ModelDownloader(model: ModelCatalog.wayuVoice)
     let wayuCurves = ModelDownloader(model: ModelCatalog.wayuCurves)
     let wayuDecoder = ModelDownloader(model: ModelCatalog.wayuDecoder)
@@ -173,7 +174,7 @@ import OfflineCore
         return []
         #endif
     }
-    var downloaders: [ModelDownloader] { [whisper, omnilingual, balineseVoice, balineseTokens] + translationDownloaders + [russianVoice, englishVoice, irinaVoice, lessacVoice, supertonicVoice, chineseVoice, wayuVoice, wayuCurves, wayuDecoder, wayuStyles, ocrRussian, ocrEnglish] + additionalVoices + recognition.downloaders + validationDownloaders }
+    var downloaders: [ModelDownloader] { [whisper, omnilingual, balineseVoice, balineseTokens] + translationDownloaders + [russianVoice, englishVoice, irinaVoice, lessacVoice, supertonicVoice, chineseVoice, wayuVoice, wayuCurves, wayuDecoder, wayuStyles, makhamVoice, ocrRussian, ocrEnglish] + additionalVoices + recognition.downloaders + validationDownloaders }
     var requiredDownloaders: [ModelDownloader] { translationFiles(selectedTranslation) }
     func voices(_ language: SpeechLanguage) -> [ModelDownloader] {
         let additional = AdditionalVoiceCatalog.catalog.voices(language: language.rawValue).compactMap { definition in
@@ -184,7 +185,7 @@ import OfflineCore
         case .russian: return [irinaVoice, russianVoice, supertonicVoice] + additional
         case .english: return [lessacVoice, englishVoice, supertonicVoice] + additional
         case .chinese: return [chineseVoice] + additional
-        case .thai: return [wayuVoice] + additional
+        case .thai: return [wayuVoice, makhamVoice] + additional
         case .lang_ban: return [balineseVoice] + additional
         default:
             let supertonicLanguages: Set<String> = ["ar", "de", "es", "fr", "hi", "it", "ja", "ko", "pt", "tr", "nl", "pl", "ro", "sv", "vi", "id", "cs", "el", "da", "hu", "fi", "sk", "bg", "lt", "sl", "et", "lv", "hr"]
@@ -194,6 +195,11 @@ import OfflineCore
     var selectedVoiceDirectories: [SpeechLanguage: URL] {
         Dictionary(uniqueKeysWithValues: SpeechLanguage.allCases.filter(\.hasVoice).compactMap { language in
             voiceDirectories[selectedVoice(language).model.id].flatMap { directory -> (SpeechLanguage, URL)? in
+                if selectedVoice(language) === makhamVoice {
+                    guard var url = URLComponents(url: directory, resolvingAgainstBaseURL: false) else { return nil }
+                    url.fragment = "makham"
+                    return url.url.map { (language, $0) }
+                }
                 if selectedVoice(language) === wayuVoice {
                     var url = URLComponents(url: directory, resolvingAgainstBaseURL: false)!
                     url.fragment = "wayu:" + WayuVoice.selected.rawValue
@@ -320,7 +326,7 @@ import OfflineCore
             return recognition.directories[definition.id] != nil
         }
         let owner = packageOwner(item).model.id
-        if manifests[owner] != nil || wayuComponents.contains(where: { $0 === item }) { return voiceDirectories[owner] != nil }
+        if item === makhamVoice || manifests[owner] != nil || wayuComponents.contains(where: { $0 === item }) { return voiceDirectories[owner] != nil }
         return true
     }
     func canSpeak(_ language: SpeechLanguage) -> Bool { language.hasVoice && voiceDirectories[selectedVoice(language).model.id] != nil }
@@ -455,6 +461,13 @@ import OfflineCore
             return
         }
         let id = downloader.model.id
+        if downloader === makhamVoice {
+            guard let file = downloader.installedURL, voiceDirectories[id] == nil else { return }
+            voiceDirectories[id] = file.deletingLastPathComponent()
+            Task { DownloadLiveActivity.changed()
+                await DownloadNotifications.ready(id, title: downloader.model.title) }
+            return
+        }
         if wayuComponents.contains(where: { $0 === downloader }) {
             if wayuComponents.allSatisfy({ $0.installedURL != nil }), let directory = wayuVoice.installedURL?.deletingLastPathComponent() {
                 for item in wayuComponents { voiceDirectories[item.model.id] = directory }
@@ -595,7 +608,7 @@ import OfflineCore
     }
     func pauseVoiceDownloads() async {
         voiceQueueTask?.cancel(); await voiceQueueTask?.value
-        for item in ([russianVoice, englishVoice, irinaVoice, lessacVoice, supertonicVoice, chineseVoice] + wayuComponents + balineseComponents + additionalVoices) where item.state.phase == .downloading {
+        for item in ([russianVoice, englishVoice, irinaVoice, lessacVoice, supertonicVoice, chineseVoice, makhamVoice] + wayuComponents + balineseComponents + additionalVoices) where item.state.phase == .downloading {
             await item.pause()
         }
     }
@@ -684,7 +697,7 @@ import OfflineCore
             catch { errors[id] = error.localizedDescription; return }
         }
         // cancel resets phase, so deleting the stored file uses the store directly.
-        do { try await downloader.removeStorage() }
+        do { try await downloader.removeStorage(); voiceDirectories[id] = nil }
         catch { errors[id] = error.localizedDescription }
         await downloader.clearInstalledReference()
     }

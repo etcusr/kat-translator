@@ -130,6 +130,8 @@ object PackageVoiceDefaults {
         val preferred = when (language) {
             "ru" -> options.firstOrNull { it.id == RUSSIAN }
             "en" -> options.firstOrNull { it.id == ENGLISH }
+            "th" -> options.firstOrNull { it.id == "wayu-prosody" }
+                ?: options.firstOrNull { it.id == "makham-female" }
             else -> null
         }
         // The small language-specific voices start faster than the shared synthesizer.

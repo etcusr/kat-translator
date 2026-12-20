@@ -187,13 +187,14 @@ import org.openoffline.translator.inference.OfflineMedia
         if(pack.sourceURL.isNotEmpty())TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(pack.sourceURL)))}) { Text(when {
             voiceLanguage==null -> tr("О модели и лицензии")
             pack.backend=="wayu" -> "Wayu Kokoro · Apache 2.0"
+                pack.backend=="makham" -> "PyThaiNLP · MakHam · Apache 2.0"
             pack.backend=="supertonic" -> "Supertonic 3 · OpenRAIL-M"
             pack.id=="mms-tts-ban-onnx" -> "Meta MMS · CC BY-NC 4.0"
             pack.id=="vits-piper-zh_CN-huayan-medium" -> tr("Huayan · условия исходных данных не указаны")
             else -> tr("Источник и условия голоса")
         }) }
         if(pack.license.isNotEmpty())Note(pack.license)
-        if(voiceLanguage!=null && pack.backend=="wayu")Note(tr("12 голосов в одном пакете. Для тайского текста; редкие английские имена могут не озвучиваться."))
+        if(voiceLanguage!=null && pack.backend=="wayu")Note(tr("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам."))
         if(voiceLanguage!=null && pack.backend=="omnivoice")Note(tr("Общий пакет OmniVoice скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Даже короткая фраза может обрабатываться больше минуты.","The shared OmniVoice package downloads once. It uses more memory and time than lightweight voices; quality depends on the language. Even a short phrase may take more than a minute."))
         if(voiceLanguage=="ban") {
             TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://huggingface.co/willwade/mms-tts-multilingual-models-onnx")))}) { Text(tr("Преобразование в ONNX: Will Wade")) }
