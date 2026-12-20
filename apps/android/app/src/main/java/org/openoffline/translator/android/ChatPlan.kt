@@ -132,6 +132,11 @@ internal object PlanWire {
             part.put("type","input_text").put("text",text)
             instruction+="""Use exactly one block: {$example,"blocks":[{"translation":"..."}]}."""
         }
+        // Include names for uncommon codes and script variants such as ban and hi-Latn.
+        val codes = if (pair == null) listOf(from, to) else listOf(pair.first, pair.second)
+        for (code in codes.distinct().filter { it.length > 2 }) {
+            TranslationLanguages.byId[code]?.let { instruction += " $code means ${it.english}." }
+        }
         val message=JSONObject().put("role","user").put("content",JSONArray().put(part))
         return JSONObject().put("model",model).put("store",false).put("stream",true)
             .put("instructions",instruction).put("input",JSONArray().put(message)).toString()

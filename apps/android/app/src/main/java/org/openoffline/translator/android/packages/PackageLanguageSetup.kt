@@ -17,51 +17,32 @@ data class PackageLanguageSetup(
     fun plan(
         catalog: List<OfflinePackage>,
         selectedVoices: Map<String, String> = emptyMap(),
-        translationId: String = PackageCatalog.DEFAULT_TRANSLATION_ID,
+        translationId: String = AUTO_COMPACT,
         installedIDs: Set<String> = emptySet(),
         recognitionChoice: String = "automatic",
         onlineOnly: Boolean = false,
         automaticRecognition: Boolean = recognitionChoice == "automatic",
     ): PackageSetupPlan {
         val selected = linkedMapOf<String, OfflinePackage>()
-        val available = catalog.filter { (!it.importOnly && it.unavailableReason == null) || it.id in installedIDs }
+        val available = catalog.filter { it.unavailableReason == null || it.id in installedIDs }
         fun byId(id: String) = available.firstOrNull { it.id == id && it.category == PackageCategory.TRANSLATION }
         val explicit = byId(translationId)
         val missingTranslation = mutableListOf<String>()
         // The plan is valid when some translation package exists for the setup.
         val translation: OfflinePackage?
-        fun opusFor(pairs: List<Pair<String, String>>): List<Pair<String, String>> {
-            // Every OPUS model is one direction; a pair needs both. Returns pairs OPUS cannot cover.
-            val uncovered = mutableListOf<Pair<String, String>>()
-            for ((a, b) in pairs) {
-                val routes = listOf(a to b, b to a).map { (x, y) -> (PackageCatalog.opusRoute(available, x, y) { it.id in installedIDs } ?: PackageCatalog.opusRoute(available, x, y))?.first }
-                if (routes.any { it == null }) uncovered += a to b else routes.forEach { selected[it!!.id] = it }
-            }
-            return uncovered
-        }
         when {
             onlineOnly -> translation = null
-            translationId == AUTO_STRONG -> {
-                translation = byId(PackageCatalog.INDEX_ID)?.also { selected[it.id] = it }
-                missingTranslation += languages.filter { translation?.supports(it) != true }
-            }
-            translationId == AUTO_COMPACT || explicit?.backend=="vox" -> {
-                // Use bundled VoxNexus, then OPUS pairs, and request Index only for uncovered languages.
+            translationId == AUTO_STRONG || translationId == AUTO_COMPACT || explicit?.backend=="vox" -> {
                 val vox = byId(PackageCatalog.VOX_ID)
-                val uncovered = opusFor(pairs.filterNot { (a, b) ->
+                val uncovered = pairs.filterNot { (a, b) ->
                     val covered = vox != null && vox.supports(a) && vox.supports(b)
                     if (covered) selected[vox!!.id] = vox
                     covered
-                })
+                }
                 val fallback = byId(PackageCatalog.INDEX_ID)
                 if (uncovered.isNotEmpty()) fallback?.let { selected[it.id] = it }
                 missingTranslation += uncovered.flatMap { listOf(it.first, it.second) }.filter { fallback?.supports(it) != true }
                 translation = selected.values.firstOrNull { it.category == PackageCategory.TRANSLATION }
-            }
-            explicit?.backend == "opus" -> {
-                translation = explicit
-                missingTranslation += opusFor(pairs).map { it.second }
-                if (missingTranslation.isNotEmpty() || targetIds.isEmpty()) selected.putIfAbsent(explicit.id, explicit)
             }
             else -> {
                 translation = explicit
@@ -80,7 +61,8 @@ data class PackageLanguageSetup(
             }
             if (speech) {
                 val candidates = available.filter { it.category == PackageCategory.VOICE && it.supports(language) }
-                val voice = candidates.firstOrNull { it.id == selectedVoices[language] } ?: PackageVoiceDefaults.preferred(candidates, language)
+                val voice = candidates.firstOrNull { it.id == selectedVoices[language] }
+                    ?: PackageVoiceDefaults.preferred(candidates, language) { it.id in installedIDs }
                 if (voice == null) missingSpeech += language else selected[voice.id] = voice
             }
         }
@@ -89,7 +71,7 @@ data class PackageLanguageSetup(
     }
 
     companion object {
-        /** Automatic translation: Index 9B on strong devices, VoxNexus or OPUS first on others. */
+        /** Both profiles prefer VoxNexus. The distinction still matters to speech recognition. */
         const val AUTO_STRONG = "auto:strong"
         const val AUTO_COMPACT = "auto:compact"
     }
@@ -134,9 +116,23 @@ object PackageVoiceDownloads {
     }
 }
 
-/** Default voice when the user has not chosen one: Irina for Russian, otherwise the catalog order. */
+/** Prefer an installed voice until the default is ready, so upgrades keep working offline. */
 object PackageVoiceDefaults {
+    const val ENGLISH = "vits-piper-en_US-lessac-medium"
     const val RUSSIAN = "vits-piper-ru_RU-irina-medium"
-    fun preferred(candidates: List<OfflinePackage>, language: String): OfflinePackage? =
-        candidates.firstOrNull { language == "ru" && it.id == RUSSIAN } ?: candidates.firstOrNull()
+
+    fun preferred(
+        candidates: List<OfflinePackage>,
+        language: String,
+        installed: (OfflinePackage) -> Boolean = { false },
+    ): OfflinePackage? {
+        val options = candidates.filter(installed).ifEmpty { candidates }
+        val preferred = when (language) {
+            "ru" -> options.firstOrNull { it.id == RUSSIAN }
+            "en" -> options.firstOrNull { it.id == ENGLISH }
+            else -> null
+        }
+        // The small language-specific voices start faster than the shared synthesizer.
+        return preferred ?: options.firstOrNull { it.backend == "piper" } ?: options.firstOrNull()
+    }
 }

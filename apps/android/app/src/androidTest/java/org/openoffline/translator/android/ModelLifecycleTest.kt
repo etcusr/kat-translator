@@ -18,7 +18,7 @@ class ModelLifecycleTest {
     private fun setup() {
         ui.runOnIdle {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
-            state.selectTranslation("opus");state.changeMemorySaving(false);state.mode="voice"
+            state.selectTranslation("vox");state.changeMemorySaving(false);state.mode="voice"
             state.setHistory(false);state.changeRecordAudio(false);state.changeRecordImages(false)
             state.chooseLanguage("en",false);state.chooseLanguage("ru",true);state.changeAutomaticSpeech(false)
         }
@@ -33,28 +33,28 @@ class ModelLifecycleTest {
         setup()
         ui.onNodeWithTag("voice.prepare").performClick()
         ui.waitUntil(30_000) { !state.busy }
-        ui.runOnIdle { assertNull(state.error);assertTrue(state.modelReady);assertFalse(state.ready);assertEquals(1,state.opusLoadCount);assertEquals(1,state.opusWeightLoadCount) }
+        ui.runOnIdle { assertNull(state.error);assertTrue(state.modelReady);assertEquals("vox",state.effectiveModel);assertEquals(1,state.voxLoadCount) }
         ui.onNodeWithTag("voice.prepare").assertDoesNotExist()
         translate("Поезд отправляется завтра в 10:30.")
-        ui.runOnIdle { assertEquals(1,state.opusWeightLoadCount);state.readText(false) }
+        ui.runOnIdle { assertEquals(1,state.voxLoadCount);state.readText(false) }
         ui.waitUntil(30_000) { !state.busy }
         ui.runOnIdle { assertNull(state.error);assertTrue(state.modelReady);state.stopPlayback() }
         translate("Спасибо за помощь.")
         ui.runOnIdle {
-            assertEquals("Both context and weights must remain loaded",1,state.opusLoadCount)
-            assertEquals(1,state.opusWeightLoadCount);state.unload()
+            assertEquals("Both context and weights must remain loaded",1,state.voxLoadCount)
+            assertEquals(1,state.voxLoadCount);state.unload()
         }
         ui.waitUntil(5_000) { !state.modelReady }
         translate("Доброе утро.")
-        ui.runOnIdle { assertEquals(2,state.opusLoadCount);assertEquals(2,state.opusWeightLoadCount);state.changeMemorySaving(true) }
+        ui.runOnIdle { assertEquals(2,state.voxLoadCount);state.changeMemorySaving(true) }
         ui.waitUntil(5_000) { !state.modelReady }
         translate("До свидания.")
-        ui.runOnIdle { assertFalse("Memory saving must still release weights",state.modelReady);assertEquals(3,state.opusLoadCount) }
+        ui.runOnIdle { assertFalse("Memory saving must still release weights",state.modelReady);assertEquals(3,state.voxLoadCount) }
     }
     @Test fun automaticPreparationOnlyRunsOnceAfterRestoreAndCanBeDisabled() {
         setup()
         ui.runOnIdle { assertFalse(state.modelReady);state.tryAutomaticPrepare();assertFalse(state.busy);state.changeAutomaticLoad(true) }
         ui.waitUntil(30_000) { !state.busy }
-        ui.runOnIdle { assertTrue(state.modelReady);assertNull(state.error);state.tryAutomaticPrepare();assertFalse(state.busy);assertEquals(1,state.opusWeightLoadCount) }
+        ui.runOnIdle { assertTrue(state.modelReady);assertNull(state.error);state.tryAutomaticPrepare();assertFalse(state.busy);assertEquals(1,state.voxLoadCount) }
     }
 }

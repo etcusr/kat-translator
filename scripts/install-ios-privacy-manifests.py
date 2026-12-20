@@ -13,10 +13,10 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_ROOT = ROOT / 'Dependencies/privacy/ios'
-FRAMEWORKS = ('Python', 'TranslationRuntime', 'OmniVoiceRuntime', 'OpusRuntime')
+FRAMEWORKS = ('Python', 'TranslationRuntime', 'OmniVoiceRuntime')
 # These Kat-built CMake frameworks target iOS18 in their Mach-O load commands,
 # but CMake's default framework plist omits the App Store-required metadata.
-OWN_MINIMUM_IOS = {'OmniVoiceRuntime': '18.0', 'OpusRuntime': '18.0'}
+OWN_MINIMUM_IOS = {'OmniVoiceRuntime': '18.0'}
 
 
 def install(app, *, identity, runner=subprocess.run):

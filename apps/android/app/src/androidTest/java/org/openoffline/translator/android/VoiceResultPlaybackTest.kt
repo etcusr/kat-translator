@@ -7,7 +7,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 
-/** Real OPUS -> Piper playback; does not record or save test history. */
+/** Real VoxNexus -> Piper playback; does not record or save test history. */
 class VoiceResultPlaybackTest {
     private val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
@@ -38,7 +38,7 @@ class VoiceResultPlaybackTest {
         val state=state()
         try {
             ui.runOnIdle {
-                state.selectTranslation("opus")
+                state.selectTranslation("vox")
                 state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
                 state.selectVoice("en","vits-piper-en_US-ljspeech-high")
                 state.changeAutomaticSpeech(true);state.setPlaybackSpeed(1f)

@@ -32,7 +32,6 @@ static inline bool kat_tiny_inflate(const void *src, size_t count, void *dst, si
 #include "../../native/app/Speech/WayuFrontend.h"
 
 #include <OmniVoiceRuntime/omnivoice.h>
-#include <OpusRuntime/OpusRuntime.h>
 
 #if defined(OT_MACOS)
 #include "../../native/app/Translation/MLXRuntime.h"

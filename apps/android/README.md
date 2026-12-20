@@ -10,7 +10,7 @@ Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings 
 
 ## Build and verify
 
-Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media and OPUS libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally.
+Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally.
 
 ```sh
 source scripts/android/env.sh

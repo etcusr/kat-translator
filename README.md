@@ -2,13 +2,19 @@
 
 **English** | [Русский](README.ru.md)
 
-**Android 0.5.1 (25)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+**20 December 2026 · Release candidates.** Android 0.6.0 (28), iOS and iPadOS 1.5.0 (87), macOS 1.5.0 (96).
 
-Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. OPUS covers individual directions. Index 9B is an optional download for devices with enough memory.
+**Published Android release 0.5.1 (25)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. Index 9B is an optional download for devices with enough memory.
+
+Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
 
 Translate speech, text and words in photos on **iPhone, iPad, Apple silicon Mac and ARM64 Android**. Download the models and voices you need before a trip. Offline translation works without an account.
 
-**Kat 1.3.1 on iPhone, iPad and Mac.** On less powerful devices, Auto prioritizes VoxNexus for 31 languages. Choose it on any device to skip the initial Index download. For Finnish, four separate [OPUS](https://github.com/etcusr/kat-translator/releases/tag/opus-fi-ct2-int8-v1) packages cover both directions with English and Russian. This update removes Index 2B and its downloaded files. Ukrainian is no longer selectable. Existing translation history is preserved.
+**20 December 2026 · Development builds.** Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use. ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage.
+
+On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
 
 **Kat for iOS and macOS** supports optional ChatGPT translation. It requires internet access, an eligible account and permission to send content. Availability depends on your region and plan limits. [Build Kat 1.3.0](docs/publication/apple-1.3.0-build.md).
 
@@ -57,27 +63,31 @@ The experimental Apple phrase-preview path uses speech pauses, timestamped sente
 
 ## Models and platform differences
 
+**Economy speech recognition for iPhone and Mac.** Choose tinyasr in language setup or under Models → Speech recognition. Kat downloads only the packs needed for those languages. Choose the spoken language explicitly with tinyasr. Automatic language detection needs Whisper. Speech recognition, translation and playback have separate settings.
+
+Before generating the Apple project on Apple Silicon, run `rustup target add --toolchain stable aarch64-apple-ios aarch64-apple-ios-sim` and `python3 scripts/build-tinyasr.py`. The script verifies source hashes, compiles the library and prepares the shared speech detector. Builds without the prepared library retain the previous routes. [Terms](docs/LICENSING.md)
+
+**Speech recognition on Android.** During first-run setup, Auto uses tinyasr on devices with the compact profile. Choose Settings → Speech recognition → Economy mode · tinyasr to select it explicitly. The same 33 language packs download separately. A single 33.4 MB pack covers RU/EN/UK. Existing setups retain their selection. (Russian).
+
+**Offline voice on iPhone and Mac.** With automatic playback on, Kat starts loading the installed voice while you speak. This skips early loading when the device is hot or memory saving is on. The voice screen can prepare VoxNexus and tinyasr together. For iPhone builds run `bash scripts/build-vox-runtime.sh iphoneos` with the Metal toolchain and iOS 26 or newer SDK. The framework includes compiled Metal libraries for iOS 18 and an additional tensor library for compatible hardware on iOS 26 or newer. (Russian).
+
+**VoxNexus MT 0.6B Q4_0.** The 362.85 MB model ships as an on-demand resource for iOS and is included in prepared Mac builds and Android builds with `-PkatVox=true`. The license, NOTICE and Gemma terms including section 3.2 are available offline. Check names, numbers and dates.
+
 | Stage | iPhone | Mac, modern release | Android |
 |---|---|---|---|
 | Index-Translate 9B | llama.cpp / Metal, Q4_K_M, MTP2 | MLX 4bit + MTP2 | llama.cpp / Vulkan, Q4_K_M, MTP; Mali-G715 profile |
-| VoxNexus MT 0.6B | Q4_0 | Q4_0 | Q4_0 in APK |
-| OPUS Big, EN↔RU/BE (+ UK on Android) | CTranslate2 CPU INT8 | separate Python / PyTorch Metal FP16 worker; scalar RU↔EN beam3, other scalar/ready beam5 | CTranslate2 CPU INT8 |
-| OPUS directions from the catalog | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 | CTranslate2 CPU INT8 |
+| VoxNexus MT 0.6B | Q4_0 / Metal | Q4_0 / Metal | Q4_0 in APK |
 | Auto ASR | Whisper Q8 / Metal; Meta for additional languages | Whisper F16 / Metal; Meta for additional languages | Device and language routing with TinyASR, Whisper Q8, GigaAM or Parakeet |
 | OCR | Apple Vision + local OCR routing | Apple Vision + local OCR routing | bundled ML Kit for supported scripts; PP-OCR for Russian |
 | Initial MT selection | Auto | Auto | Auto |
 
 On iOS, initial language setup recommends Whisper large-v3-turbo Q8 (874.2 MB) for Whisper-supported languages. Existing installations download this new asset once; old F16 files, other models, settings and history are retained. With technical information enabled, Voice exposes **Open audio file** for diagnostic recognition/translation using the existing automatic-speech switch. The native Whisper runtime uses Metal without Core ML.
 
-**Apple.** On powerful devices Auto prefers Index 9B. With manual VoxNexus or Auto on less powerful devices, Kat looks for an installed OPUS package for the requested direction or Index 9B for pairs outside VoxNexus. If neither is installed, Kat offers an available package for that pair or Index 9B. The user starts the download. Index 9B supports 149 languages and needs substantial memory. A saved 2B selection switches to Auto on upgrade.
+OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation.
 
-Mac `macos15-26` is a separate retained release with Index MLX+MTP2 and the earlier CPU OPUS implementation. It has not received GPU OPUS, Index 2B, the new directions, Auto translation or later interface changes from the modern release. [Versions, operating systems and verification limits](docs/CURRENT_STATE.md).
-
-Index uses a fixed 2048-token context window with up to 1536 input tokens; the response uses the remaining space. Budget estimation and splitting guard against overflow. Experimental context memory and window selection have been removed. OPUS has separate limits and splitting. [Preflight](docs/benchmarks/translation-preflight/README.md) · [OPUS](docs/IMPLEMENTATION-opus-big.md).
+Index reserves space for the response inside its 2,048-token window. Input is split when necessary. [Preflight](docs/benchmarks/translation-preflight/README.md).
 
 **E06 native directions on Mac:** the prepared CT2 cache now retains up to two catalog directions. In a separate hosted application comparison, full request time fell by 52.1–53.4% on the fixed alternating EN↔ES turns, with −1.79% control drift and byte-identical answers. The second direction increased sampled app footprint by about265 MiB. Explicit unload, bounded eviction and cancellation/recovery passed; injected pressure tests do not establish OS event delivery. iOS retains capacity one. Full Voice, device and update acceptance remains E11. [Evidence](docs/benchmarks/translation-e06-residency-2026-12-01/README.md).
-
-**E05 OPUS batching, modern Mac:** Text and image OCR translate segments that are already ready, in groups of up to eight for PyTorch Big and two for native CPU catalog directions. Each group has a 960-token input budget, with at most 480 input tokens and 512 output tokens per segment; EOS and individual retry remain required. There is no queue waiting for more requests. Voice, Quick and audio import keep scalar translation, and iOS uses the serial fallback. Seven hosted Mac tests passed with installed test weights; they establish functional integration, not error-free translation quality or physical-iPhone acceptance. This research did not install a production app or publish a release. [E05 results and limits](docs/benchmarks/translation-e05-batch-2026-12-01/README.md).
 
 ## Repository layout
 

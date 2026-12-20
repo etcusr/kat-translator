@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Real product path: the same saved recording flows through system ASR and OPUS. */
+/** Real product path: the same saved recording flows through system ASR and VoxNexus. */
 @RunWith(AndroidJUnit4::class)
 class SystemVoiceFlowTest {
     val ui=createAndroidComposeRule<MainActivity>()
@@ -32,7 +32,7 @@ class SystemVoiceFlowTest {
                 state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
                 state.mode="voice";state.setHistory(false);state.changeRecordAudio(false)
                 state.changeAutomaticSpeech(false);state.changeRecognitionPreference("system")
-                state.selectTranslation("opus");state.mode="text";state.chooseLanguage("en",false);state.chooseLanguage("ru",true);state.chooseLanguage(source,true);state.mode="voice"
+                state.selectTranslation("vox");state.mode="text";state.chooseLanguage("en",false);state.chooseLanguage("ru",true);state.chooseLanguage(source,true);state.mode="voice"
                 assertEquals("ru",state.currentSource)
             }
             ui.waitUntil(30_000) { state.packages.restored.value }
@@ -45,10 +45,10 @@ class SystemVoiceFlowTest {
                 assertTrue("The beginning must survive language detection: ${state.input}",state.input.contains("здравствуйте",true))
                 assertTrue(state.input,state.input.contains("поезд",true))
                 assertTrue(state.output,state.output.contains("train",true))
-                assertTrue(state.hasOriginalAudio);assertFalse(state.ready)
+                assertTrue(state.hasOriginalAudio);assertEquals("vox",state.effectiveModel)
             }
             ui.onNodeWithTag("text.translation.text").performScrollTo().assertIsDisplayed()
-            inst.sendStatus(0,Bundle().apply { putString("stream","\nSYSTEM_VOICE source=$source completeASR+OPUS=${SystemClock.elapsedRealtime()-started}ms input=${state.input} output=${state.output}\n") })
+            inst.sendStatus(0,Bundle().apply { putString("stream","\nSYSTEM_VOICE source=$source completeASR+VoxNexus=${SystemClock.elapsedRealtime()-started}ms input=${state.input} output=${state.output}\n") })
         } finally { fixture.delete() }
     }
 }

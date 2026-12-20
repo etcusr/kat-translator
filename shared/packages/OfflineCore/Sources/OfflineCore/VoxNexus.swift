@@ -7,23 +7,9 @@ public enum VoxNexus {
     public static let languages = Set("ar bn cs de en es fa fr gu he hi id it ja km ko mr ms my nl pl pt ru ta te th tl tr ur vi zh".split(separator: " ").map(String.init))
     public static let bytes: Int64 = 362_850_848
     public static let digest = "8e5bb02399d158d5d4ddf0f9a705115b60d8c2af4f301de43d2bcea7e2b9cd97"
-    /// In compact Auto and manual Vox, use the same choice for display,
-    /// download and inference. A package for the opposite direction cannot count.
-    public static func modelForPair(source: SpeechLanguage?, target: SpeechLanguage,
-                                    directionInstalled: Bool = false, directionHosted: Bool = false,
-                                    installed: (TranslationModel) -> Bool) -> TranslationModel? {
-        guard target.isEnabled, source?.isEnabled != false else { return nil }
-        let language = source ?? target
-        if TranslationModel.voxNexus.supports(source: language, target: target) { return .voxNexus }
-        if directionInstalled { return .opusDirections }
-        if source != nil && TranslationModel.opusBig.supports(source: language, target: target) {
-            if installed(.opusBig) { return .opusBig }
-        }
-        let index = TranslationModel.index9B.supports(source: language, target: target)
-        if index && installed(.index9B) { return .index9B }
-        if directionHosted { return .opusDirections }
-        if source != nil && TranslationModel.opusBig.supports(source: language, target: target) { return .opusBig }
-        return index ? .index9B : nil
+    /// Keep Vox for supported pairs. Offer Index for the rest of the offline catalog.
+    public static func modelForPair(source: SpeechLanguage?, target: SpeechLanguage) -> TranslationModel? {
+        TranslationModel.selectable.first { $0.supports(source: source ?? target, target: target) }
     }
 
     public static func coversAny(_ setup: LanguageSetup) -> Bool {
@@ -45,18 +31,14 @@ public enum VoxNexus {
     }
 }
 
-/// Models that come from an optional, first-party asset pack. The signed bundle
-/// advertises packs only if they were prepared for this build.
-public enum CompactTranslation {
-    public static let tinyMemoryLimit: UInt64 = 4_500_000_000
-    public static func preferred(source: SpeechLanguage, target: SpeechLanguage, strongDevice: Bool,
-                                 memory: UInt64, available: (TranslationModel) -> Bool) -> TranslationModel? {
-        guard source != target else { return nil }
-        if strongDevice && TranslationModel.index9B.supports(source: source, target: target) { return .index9B }
-        if TranslationModel.voxNexus.supports(source: source, target: target) && available(.voxNexus) { return .voxNexus }
-        if memory < tinyMemoryLimit && TranslationModel.opusTiny.supports(source: source, target: target)
-            && available(.opusTiny) { return .opusTiny }
-        return nil
+/// Auto considers only supported pairs and models that are already installed.
+public enum AutoTranslation {
+    public static let preferenceKey = "translationAuto"
+    // Keep the existing call signature. The device probe estimates performance,
+    // but no longer changes translation priority.
+    public static func resolve(source: SpeechLanguage, target: SpeechLanguage, strongDevice _: Bool = false,
+                               installed: (TranslationModel) -> Bool) -> TranslationModel? {
+        return TranslationModel.selectable.first { $0.supports(source: source, target: target) && installed($0) }
     }
 }
 

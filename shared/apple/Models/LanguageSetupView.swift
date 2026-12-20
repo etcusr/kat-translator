@@ -58,7 +58,7 @@ struct LanguageSetupView: View {
     private var options: [TranslationModel] {
         guard let source = SpeechLanguage(rawValue: setup.primaryID) else { return [] }
         return TranslationModel.selectable.filter { item in
-            guard item != .opusDirections, packages.availableForSetup(item), packages.accepts(item) else { return false }
+            guard packages.availableForSetup(item), packages.accepts(item) else { return false }
             if item == .voxNexus { return true }
             return setup.languages.filter { $0 != source }.allSatisfy {
                 item.supports(source: source, target: $0) && item.supports(source: $0, target: source)
@@ -67,10 +67,10 @@ struct LanguageSetupView: View {
     }
     private var manual: TranslationModel? { draft.flatMap { options.contains($0) ? $0 : nil } }
     private var automatic: Bool { manual == nil }
-    private var choice: TranslationModel { manual ?? autoPlan.models.first ?? .opusDirections }
-    private var planned: [TranslationModel] { automatic ? autoPlan.models : [choice] }
+    private var choice: TranslationModel { manual ?? autoPlan.first ?? .index9B }
+    private var planned: [TranslationModel] { automatic ? autoPlan : [choice] }
     private var termsAccepted: Bool { planned.allSatisfy { packages.accepts($0) } }
-    private var autoPlan: (models: [TranslationModel], directions: [OpusDirectionPackage]) { packages.autoPlan(downloadScope) }
+    private var autoPlan: [TranslationModel] { packages.autoPlan(downloadScope) }
     private var bytes: Int64 { packages.setupBytes(plan, model: choice, automatic: automatic) }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
@@ -270,11 +270,8 @@ struct LanguageSetupView: View {
                     ForEach(options) { item in Text(item.title).tag(Optional(item)) }
                 }.disabled(started || applying).accessibilityIdentifier("setup.translation.picker")
                 if automatic {
-                    ForEach(autoPlan.models) { item in
+                    ForEach(autoPlan) { item in
                         SizeRow(L10n.text("Перевод") + " · " + item.title, size(packages.translationBytes(item)), identifier: "setup.translation.model")
-                    }
-                    ForEach(autoPlan.directions) { item in
-                        SizeRow(L10n.text("Перевод") + " · OPUS " + item.route.direction, size(item.route.bytes))
                     }
                 } else {
                 SizeRow(L10n.text("Перевод") + " · " + choice.title, size(packages.translationBytes(choice)))
@@ -283,7 +280,7 @@ struct LanguageSetupView: View {
                     .accessibilityValue(choice.title)
                 }
                 if choice == .voxNexus && (!automatic || packages.autoPrefersVox) {
-                    Text(L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B."))
+                    Text(L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("setup.vox.fallback")
                 }
@@ -322,7 +319,7 @@ struct LanguageSetupView: View {
                 Text(ModelAdvice.recommendation(choice, memory: ProcessInfo.processInfo.physicalMemory)).font(AppPlatform.panelCaption).foregroundStyle(.orange)
             }
             #if os(iOS)
-            if planned.contains(.voxNexus) || planned.contains(.opusTiny) {
+            if planned.contains(.voxNexus) {
                 Text(L10n.text("Встроенные пакеты загружаются, пока приложение открыто."))
                     .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             } else {
@@ -391,7 +388,7 @@ struct LanguageSetupView: View {
         #endif
     }
     private var profileSummary: String {
-        let local = (planned.map(\.title) + (automatic && !autoPlan.directions.isEmpty ? ["OPUS"] : []))
+        let local = planned.map(\.title)
         let online = chatRouter.access.onlineMicrophone
         var labels = online ? ["ChatGPT"] : local
         if plan.recognition || online {
@@ -438,7 +435,7 @@ struct LanguageSetupView: View {
     private var deviceCheck: some View {
         let running = probing || probe == nil
         let actions = [L10n.text("Проверяю, сколько памяти доступно и как быстро устройство читает данные."), L10n.text("Проверяю, с какой скоростью устройство сможет переводить без интернета."), L10n.text("Сравниваю нагрузку при распознавании речи. Микрофон не используется.")]
-        let hints = [L10n.text("Скорость чтения и объём памяти помогают подобрать размер модели."), L10n.text("По скорости вычислений выбираю переводчик для работы без интернета."), L10n.text("По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется.")]
+        let hints = [L10n.text("Скорость чтения и объём памяти помогают подобрать размер модели."), L10n.text("Оцениваю скорость перевода. Модель подбирается для каждой пары языков."), L10n.text("По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется.")]
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: "pawprint.fill").foregroundStyle(KatTheme.accent)

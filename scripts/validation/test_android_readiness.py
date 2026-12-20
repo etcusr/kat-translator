@@ -71,7 +71,7 @@ class SourceContracts(unittest.TestCase):
                  "shared/packages/OfflineCore/Sources/OfflineCore/ModelStore.swift",
                  "Dependencies/runtime.lock.json", "Dependencies/whisper.lock.json"]
         paths += ["assets/catalogs/" + name + ".json" for name in
-                  ["voice-manifests", "additional-voices", "recognition-packages", "opus-package"]]
+                  ["voice-manifests", "additional-voices", "recognition-packages"]]
         for name in paths:
             target = root / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +83,7 @@ class SourceContracts(unittest.TestCase):
         self.assertGreater(report["verified_manifest_entries"], 7000)
         self.assertEqual(report["primary_translation"], "index-translate-9b-q4km")
         self.assertFalse(report["android_inference_verified"])
-        self.assertEqual(report["default_translation"], "opus-mt-big-en-zle-int8")
+        self.assertEqual(report["default_translation"], "auto")
 
     def test_descriptor_parser_reads_pinned_index(self):
         value = read_descriptor(ROOT / "shared/packages/OfflineCore/Sources/OfflineCore/SharedModelAssets.swift", "indexTranslation")
@@ -121,7 +121,7 @@ class SourceContracts(unittest.TestCase):
             data["default_translation"] = "index-translate-9b-q4km"
             path.write_text(json.dumps(data))
             errors, _ = check_repository(root)
-            self.assertIn("Android default translation must be validated OPUS Big", errors)
+            self.assertIn("Android default translation must be Auto", errors)
 
     def test_changed_source_digest_is_detected(self):
         with tempfile.TemporaryDirectory() as folder:

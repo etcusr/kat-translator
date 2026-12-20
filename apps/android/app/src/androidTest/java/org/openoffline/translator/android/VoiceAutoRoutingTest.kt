@@ -1,5 +1,7 @@
 package org.openoffline.translator.android
 
+import org.openoffline.translator.android.packages.PackageCatalog
+
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
@@ -42,12 +44,12 @@ class VoiceAutoRoutingTest {
             assertTrue(state.hasOriginalAudio); assertTrue(state.hasTranslatedAudio)
             val field = TranslatorState::class.java.getDeclaredField("translationResources").apply { isAccessible = true }
             val resources = field.get(state) as TranslationResources<*, *>
-            if (language == "ru") {
-                assertNotNull(resources.opus); assertNotNull(resources.opusLease)
+            if (language in PackageCatalog.voxLanguages) {
+                assertNotNull(resources.vox); assertNotNull(resources.voxLease)
                 assertNull(resources.index); assertNull(resources.indexLease)
             } else {
                 assertNotNull(resources.index); assertNotNull(resources.indexLease)
-                assertNull(resources.opus); assertNull(resources.opusLease)
+                assertNull(resources.vox); assertNull(resources.voxLease)
             }
             report("KAT_PIXEL_VOICE_RESULT $language ${state.recognitionBackend} ${state.input} => ${state.output}")
         }
@@ -64,7 +66,7 @@ class VoiceAutoRoutingTest {
                 ui.waitUntil(30_000) { !state.playing }
             } finally { file.delete() }
         }
-        ui.runOnIdle { state.unload() }; ui.waitUntil(30_000) { !state.ready && !state.opusReady }
+        ui.runOnIdle { state.unload() }; ui.waitUntil(30_000) { !state.modelReady }
     }
     @Test fun microphoneSpeechSwitchesRealAsrAndAutoTranslation() {
         org.junit.Assume.assumeTrue("Opt-in coordinated peer speaker", InstrumentationRegistry.getArguments().getString("voicePeer") == "1")
@@ -82,7 +84,7 @@ class VoiceAutoRoutingTest {
             check(state, language)
             ui.waitUntil(30_000) { !state.playing }
         }
-        ui.runOnIdle { state.unload() }; ui.waitUntil(30_000) { !state.ready && !state.opusReady }
+        ui.runOnIdle { state.unload() }; ui.waitUntil(30_000) { !state.modelReady }
     }
 }
 

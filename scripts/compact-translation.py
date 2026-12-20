@@ -13,13 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT/'Dependencies/build'
 PACKS = BUILD/'compact-translation'
 VOX = 'VoxNexus-MT-0.6B-Q4_0.gguf'
-TINY = 'Kat-OPUS-Tiny-RU-EN.tar.bz2'
 PINNED = {
     VOX: '8e5bb02399d158d5d4ddf0f9a705115b60d8c2af4f301de43d2bcea7e2b9cd97',
     'LICENSE': 'e7dfddce21a6631b28db9f4641e9e57adda3ec77d8f7fad17dc2d7b0b4a36370',
     'GEMMA_TERMS': '8f14717ad1cb6e783cae8dc238640e5e15315ca0cbccba58dd96cc8da5b117a8',
     'NOTICE': '5d65145c1310e96fc41de454f509c698d6b7562f7dae5c7ff3ffa0f6cf553d8a',
-    TINY: 'e77457e8d0a34637988b4385443de0c16e3429076678c45d801b17d32d045211',
 }
 
 
@@ -34,17 +32,17 @@ def verify(file, name):
         raise ValueError(f'Unexpected SHA-256 for {name}')
 
 
-def prepare(folder, tiny):
+def prepare(folder):
     PACKS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=PACKS) as tmp:
         for name in PINNED:
-            src = tiny if name == TINY else folder/name
+            src = folder/name
             staged = Path(tmp)/name
             shutil.copyfile(src, staged)
             verify(staged, name)
         for name in PINNED:
             os.replace(Path(tmp)/name, PACKS/name)
-    print('Verified both archives and all three legal files')
+    print('Verified the VoxNexus model and all three legal files')
 
 
 def bundle(app, sdk):
@@ -93,8 +91,7 @@ def bundle(app, sdk):
         shutil.copyfile(engine/source, resources/target)
     if mac:
         # Standalone builds have no App Store on-demand resource service.
-        for name in (TINY, VOX):
-            shutil.copyfile(PACKS/name, resources/name)
+        shutil.copyfile(PACKS/VOX, resources/VOX)
     (resources/'KatCompact.plist').write_bytes(plistlib.dumps({'delivery':'bundle' if mac else 'on-demand', 'version':1}))
 
 
@@ -103,12 +100,11 @@ if __name__ == '__main__':
     sub = parser.add_subparsers(dest='operation', required=True)
     prep = sub.add_parser('prepare')
     prep.add_argument('folder', type=Path)
-    prep.add_argument('tiny', type=Path)
     embed = sub.add_parser('bundle')
     embed.add_argument('app', type=Path)
     embed.add_argument('sdk')
     args = parser.parse_args()
     if args.operation == 'prepare':
-        prepare(args.folder, args.tiny)
+        prepare(args.folder)
     else:
         bundle(args.app, args.sdk)

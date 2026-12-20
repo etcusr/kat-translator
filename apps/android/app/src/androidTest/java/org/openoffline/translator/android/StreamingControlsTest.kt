@@ -54,7 +54,7 @@ class StreamingControlsTest {
             state.mode="voice";state.setHistory(false);state.changeRecordAudio(false)
             state.changeMemorySaving(false);state.changeAutomaticSpeech(false)
             state.selectRecognition("whisper-large-v3-turbo-q8_0")
-            state.selectTranslation("opus");state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
+            state.selectTranslation("vox");state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
         }
         ui.waitUntil(180_000) { state.packages.restored.value && !state.busy }
         try {

@@ -22,8 +22,7 @@ private final class ArticleProgress: @unchecked Sendable {
 
 /// Explicitly opt-in. Uses the shipping translator, installed weights and unmodified limits.
 final class ArticleDeviceBenchmarkTests: XCTestCase {
-    /// Opt-in (KAT_COMPACT_ROUTING=1): device probe, Index 2B and OPUS direction packages through
-    /// RoutedTranslationBackend. Files are copied beforehand into Documents/kat-bench.
+    /// Opt-in (KAT_COMPACT_ROUTING=1). Place the VoxNexus GGUF in Documents/kat-bench.
     func testCompactRoutingOnDevice() async throws {
         guard ProcessInfo.processInfo.environment["KAT_COMPACT_ROUTING"] == "1" else { throw XCTSkip("Opt-in compact routing") }
         let bench = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("kat-bench")
@@ -31,10 +30,9 @@ final class ArticleDeviceBenchmarkTests: XCTestCase {
         let probe = await DeviceProbe.run()
         lines.append("probe \(probe)")
         let router = RoutedTranslationBackend()
-        try await router.load(modelURL: bench.appendingPathComponent("Index-Translate-2B.Q4_K_M.gguf"), model: .index2B)
+        try await router.load(modelURL: bench.appendingPathComponent(VoxNexus.filename), model: .voxNexus)
         let english = try await router.translate(text: "Поезд до Казани отправится завтра в 07:45.", source: .russian, target: .english)
-        lines.append("2b \(english.processingSeconds) \(english.text)")
-        try await router.load(modelURL: bench.appendingPathComponent("opus"), model: .opusDirections)
+        lines.append("vox \(english.processingSeconds) \(english.text)")
         let german = try await router.translate(text: "Поезд до Казани отправится завтра в 07:45.", source: .russian, target: .german)
         lines.append("ru-de \(german.processingSeconds) \(german.text)")
         let russian = try await router.translate(text: "Der Zug nach Kasan fährt morgen um 07:45 ab.", source: .german, target: .russian)

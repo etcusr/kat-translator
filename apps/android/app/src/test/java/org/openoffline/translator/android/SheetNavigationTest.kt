@@ -16,8 +16,6 @@ class SheetNavigationTest {
     }
     @Test fun setupAndImageReaderReturnToTheirOwners() {
         assertEquals(SheetNavigation.Destination("models",emptyList()),SheetNavigation.close("setup",listOf("models"),false))
-        assertEquals(SheetNavigation.Destination("models",emptyList()),SheetNavigation.close("opusDirections",listOf("models"),false))
-        assertEquals(SheetNavigation.Destination("models",emptyList()),SheetNavigation.close("opusDirections",listOf("models"),true))
         assertEquals(SheetNavigation.Destination("history",emptyList()),SheetNavigation.close("historyImage",listOf("history"),false))
     }
     @Test fun settingsDestinationsHaveStepwiseBackAndRootDone() {

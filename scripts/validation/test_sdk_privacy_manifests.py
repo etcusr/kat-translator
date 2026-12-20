@@ -51,14 +51,11 @@ class SDKPrivacyTests(unittest.TestCase):
         self.assertEqual(list(self.app.rglob('PrivacyInfo.xcprivacy')), [target])
         self.assertTrue(plistlib.loads(target.read_bytes())['NSPrivacyTracking'])
 
-    def test_mac_layout_and_signing_after_manifest(self):
+    def test_mac_layout_and_codeless_resource_signatures(self):
         paths = ['Contents/MacOS/Kat translator', 'Contents/Frameworks/libonnxruntime.dylib',
                  'Contents/Frameworks/libsherpa-onnx-c-api.dylib',
-                 'Contents/Frameworks/OpusRuntime.framework/Versions/A/OpusRuntime',
                  'Contents/Resources/IndexPython/google/_upb/_message.abi3.so',
                  'Contents/Resources/IndexPython/sentencepiece/_sentencepiece.test.so',
-                 'Contents/Resources/OpusPython/sentencepiece/_sentencepiece.test.so',
-                 'Contents/Resources/OpusPython/torch/lib/libtorch_cpu.dylib',
                  'Contents/Resources/FluidAudio_FluidAudio.bundle/Contents/Info.plist']
         for name in paths:
             p = self.app / name
@@ -72,14 +69,11 @@ class SDKPrivacyTests(unittest.TestCase):
         # An existing Kat app manifest is replaceable during incremental builds.
         old_app_manifest = self.app / 'Contents/Resources/PrivacyInfo.xcprivacy'
         old_app_manifest.write_bytes((ROOT / 'Dependencies/privacy/macos/NoCollection.xcprivacy').read_bytes())
-        def sign(command, **kwargs):
-            bundle = Path(command[-1])
-            self.assertTrue((bundle / 'Versions/A/Resources/PrivacyInfo.xcprivacy').exists())
-        runner = Mock(side_effect=sign)
+        runner = Mock()
         self.module.install(self.app, 'macos', identity='test', runner=runner)
-        self.assertEqual(runner.call_count, 1)
+        runner.assert_not_called()
         self.assertFalse(signature.exists(), 'Adding a resource must not leave a stale bundle signature')
-        self.assertEqual(len(list(self.app.rglob('PrivacyInfo.xcprivacy'))), 8)
+        self.assertEqual(len(list(self.app.rglob('PrivacyInfo.xcprivacy'))), 6)
         for p in self.app.rglob('PrivacyInfo.xcprivacy'):
             data = plistlib.loads(p.read_bytes())
             self.assertEqual(data['NSPrivacyAccessedAPITypes'], [])
@@ -98,9 +92,6 @@ class SDKPrivacyTests(unittest.TestCase):
                                     for x in data['NSPrivacyCollectedDataTypes']))
             else:
                 self.assertEqual(data['NSPrivacyCollectedDataTypes'], [])
-        runner.side_effect = RuntimeError('signing failed')
-        with self.assertRaises(RuntimeError):
-            self.module.install(self.app, 'macos', identity='test', runner=runner)
 
 
 if __name__ == '__main__':

@@ -10,6 +10,41 @@ import SwiftUI
 @testable import Kat_translator
 
 @MainActor final class MacIntegrationTests: XCTestCase {
+    func testEnglishVoiceDefaultAndSharedSetupPackage() {
+        let packages = PackageDownloadCoordinator.shared
+        let defaults = UserDefaults.standard
+        for (language, preferred) in [(SpeechLanguage.english, packages.lessacVoice), (.russian, packages.irinaVoice)] {
+            let key = "voice." + language.rawValue
+            let saved = defaults.object(forKey: key)
+            defer { defaults.set(saved, forKey: key) }
+            defaults.removeObject(forKey: key)
+            XCTAssertTrue(packages.voices(language).first === preferred)
+            let current = packages.selectedVoice(language)
+            if packages.canSelectVoice(preferred) || !packages.canSelectVoice(current) {
+                XCTAssertTrue(current === preferred)
+            }
+            let setup = LanguageSetup(primaryID: language.rawValue, targetIDs: ["de"])
+            XCTAssertTrue(packages.setupVoices(setup).first === current)
+            if language == .russian {
+                defaults.set(packages.russianVoice.model.id, forKey: key)
+                XCTAssertTrue(packages.selectedVoice(language) === packages.russianVoice)
+                XCTAssertTrue(packages.setupVoices(setup).first === packages.russianVoice)
+                defaults.removeObject(forKey: key)
+                XCTAssertTrue(packages.selectedVoice(language) === current)
+            }
+            defaults.set(packages.supertonicVoice.model.id, forKey: key)
+            XCTAssertTrue(packages.selectedVoice(language) === packages.supertonicVoice)
+            let planned = packages.setupVoices(setup)
+            XCTAssertTrue(planned.first === packages.supertonicVoice)
+            XCTAssertEqual(planned.map { $0.model.id }.count, Set(planned.map { $0.model.id }).count)
+        }
+        for language in SpeechLanguage.allCases where language.hasVoice && language != .english && language != .russian {
+            let options = packages.voices(language)
+            XCTAssertEqual(options.count, 1, language.rawValue)
+            XCTAssertTrue(packages.selectedVoice(language) === options.first)
+        }
+    }
+
     func testOverlayFitsFinalLineAndLongWordsAtExportSize() throws {
         for (text, width, height) in [
             (String(repeating: "At the reception please show the reservation number. ", count: 8), 536, 166),
@@ -638,37 +673,26 @@ import SwiftUI
         packages.setAutoTranslation(true)
         XCTAssertTrue(packages.autoPrefersVox)
         XCTAssertTrue(packages.recommends(.voxNexus))
-        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])).models, [.voxNexus])
+        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])), [.voxNexus])
         XCTAssertEqual(packages.resolvedTranslation(source: .russian, target: .english), .voxNexus)
         XCTAssertNil(packages.translationURL(for: .index2B))
         XCTAssertTrue(packages.translationFiles(.index2B).isEmpty)
         XCTAssertFalse(packages.downloaders.contains { $0.model.id == RetiredTranslationModels.index2BID })
-        XCTAssertFalse(OpusDirectionRoutes.languages.contains("uk"))
-        XCTAssertNil(OpusDirectionRoutes.route("uk", "fi"))
-        XCTAssertNil(OpusDirectionRoutes.route("fi", "uk"))
-        XCTAssertEqual(OpusDirectionRoutes.all.filter(\.hosted).count, 14)
-        XCTAssertEqual(OpusDirectionRoutes.languages.count, 34)
-        for (src, dst, name) in [("ru","fi","zle-fi"),("fi","ru","fi-zle"),("fi","en","fi-en"),("en","fi","en-fi")] {
-            let from = try XCTUnwrap(SpeechLanguage(rawValue: src)), to = try XCTUnwrap(SpeechLanguage(rawValue: dst))
-            let pack = try XCTUnwrap(packages.direction(from, to))
-            XCTAssertEqual(pack.route.direction, name)
-            XCTAssertTrue(pack.route.hosted)
-            XCTAssertEqual(pack.route.parts.count, 5)
-            XCTAssertTrue(pack.route.parts.allSatisfy {
-                $0.remoteURL.absoluteString == "https://github.com/etcusr/kat-translator/releases/download/opus-fi-ct2-int8-v1/" + $0.path.replacingOccurrences(of: "/", with: "-")
-            })
-            let reuseIndex = pack.directory == nil && packages.translationURL(for: .index9B) != nil
-            let expected: TranslationModel = reuseIndex ? .index9B : .opusDirections
-            XCTAssertEqual(packages.modelForPair(source: from, target: to), expected)
-            let plan = packages.autoPlan(LanguageSetup(primaryID: src, targetIDs: [dst]))
-            XCTAssertEqual(plan.models, reuseIndex ? [.index9B] : [])
-            XCTAssertEqual(plan.directions.map(\.id), reuseIndex ? [] : [pack.id])
-            if reuseIndex || pack.directory != nil {
-                XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(from, to).model, expected)
-            } else {
-                XCTAssertThrowsError(try XCTUnwrap(packages.translationResolver)(from, to))
-            }
+        XCTAssertFalse(packages.downloaders.contains { RetiredTranslationModels.isLegacyPackage($0.model.id) })
+        for retired in [TranslationModel.opusTiny, .opusDirections, .opusBig] {
+            packages.selectTranslation(retired)
+            XCTAssertFalse(packages.accepts(retired))
+            XCTAssertNil(packages.translationURL(for: retired))
+            XCTAssertTrue(packages.translationFiles(retired).isEmpty)
+            XCTAssertEqual(packages.translationBytes(retired), 0)
         }
+        for (src, dst) in [("ru","fi"),("fi","ru"),("fi","en"),("en","fi")] {
+            let from = try XCTUnwrap(SpeechLanguage(rawValue: src)), to = try XCTUnwrap(SpeechLanguage(rawValue: dst))
+            XCTAssertEqual(packages.modelForPair(source: from, target: to), .index9B)
+            XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: src, targetIDs: [dst])), [.index9B])
+            XCTAssertEqual(packages.readyURL(for: .index9B, source: from, target: to), packages.translationURL(for: .index9B))
+        }
+        XCTAssertNil(packages.readyURL(for: .index9B, source: nil, target: .lang_ban))
         XCTAssertEqual(packages.modelForPair(source: .russian, target: .lang_kk), .index9B)
         XCTAssertEqual(try XCTUnwrap(packages.translationResolver)(.english, .russian).model, .voxNexus)
         packages.setAutoTranslation(false)
@@ -684,12 +708,17 @@ import SwiftUI
         defaults.set(try JSONEncoder().encode(DeviceProbeResult(cpuGbps: 100, gpuGbps: 200, estimate9B: 20, strong: true)), forKey: key)
         XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .voxNexus)
         packages.setAutoTranslation(true)
-        if packages.strongDevice {
-            XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])).models, [.index9B])
-            if packages.translationURL(for: .index9B) != nil {
-                XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .index9B)
-            }
-        }
+        XCTAssertTrue(packages.autoPrefersVox)
+        XCTAssertTrue(packages.recommends(.voxNexus, source: .russian, target: .english))
+        XCTAssertTrue(packages.recommends(.index9B, source: .russian, target: .lang_fi))
+        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi", "en"])), [.voxNexus])
+        XCTAssertEqual(packages.autoPlan(LanguageSetup(primaryID: "ru", targetIDs: ["fi"])), [.index9B])
+        XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .voxNexus)
+        XCTAssertEqual(packages.modelForPair(source: nil, target: .english), .voxNexus)
+        XCTAssertEqual(packages.modelForPair(source: .lang_fi, target: .english), .index9B)
+        packages.setAutoTranslation(false)
+        packages.selectTranslation(.index9B)
+        XCTAssertEqual(packages.modelForPair(source: .russian, target: .english), .index9B)
     }
 
     func testExternalTextIgnoresLegacyShortcutLanguage() {
@@ -1175,134 +1204,6 @@ import SwiftUI
         XCTAssertNotNil(UserDefaults.standard.object(forKey: "automaticModelLoad"))
         XCTAssertFalse(UserDefaults.standard.bool(forKey: "automaticModelLoad"))
     }
-    // Audit 22.10 (B29): stopping the OPUS worker is bounded, also when the worker ignores SIGTERM.
-    func testOpusWorkerStopIsBoundedAndKills() throws {
-        for script in ["exec sleep 30", "trap '' TERM; exec sleep 30"] {
-            let process = Process()
-            process.executableURL = URL(fileURLWithPath: "/bin/sh")
-            process.arguments = ["-c", script]
-            try process.run()
-            usleep(300_000)
-            let start = ProcessInfo.processInfo.systemUptime
-            OpusGPUTranslationBackend.stop(process, grace: 0.5)
-            XCTAssertLessThan(ProcessInfo.processInfo.systemUptime - start, 5, script)
-            XCTAssertEqual(kill(process.processIdentifier, 0), -1, script)
-        }
-    }
-    // Audit 22.10 (B25): cancel stops the request inside the OPUS worker and keeps the warm worker;
-    // a worker that ignores cancel is killed after the grace period and replaced on the next request.
-
-    func testOpusReadyBatchWireRetryCancellationAndReuse() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("kat-opus-ready-" + UUID().uuidString)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: folder) }
-        let script = folder.appendingPathComponent("fake_opus_ready.py")
-        try """
-        import sys, time
-        import opus_gpu
-        class Fake:
-            stopped = staticmethod(lambda: False)
-            seen = {}
-            def count(self, request):
-                return {"code": 0, "count": 480 if request["text"].lstrip().startswith("Large") else 3}
-            def run(self, request):
-                return {"code": 2} if self.stopped() else {"code": 0, "text": "ok " + request["text"], "device": "mps:0"}
-            def run_batch(self, request):
-                texts = request["texts"]
-                assert 1 <= len(texts) <= 8
-                assert sum(480 if text.startswith("Large") else 3 for text in texts) <= 960
-                if texts == ["bad-count"]:
-                    return {"code": 0, "items": []}
-                end = time.monotonic() + 20
-                while "slow" in texts and not self.stopped() and time.monotonic() < end:
-                    time.sleep(0.01)
-                if self.stopped():
-                    return {"code": 2}
-                rows = []
-                for text in texts:
-                    self.seen[text] = self.seen.get(text, 0) + 1
-                    if text in ("Kept sentence.", "Last paragraph.", "Other block."):
-                        assert self.seen[text] == 1, "Successful neighbours must not be generated twice"
-                    rows.append({"code": 1} if text == "Retry words." else {"code": 0, "text": "ok " + text})
-                return {"code": 0, "items": rows}
-        opus_gpu.serve(Fake(), sys.stdin.buffer, sys.stdout)
-        """.write(to: script, atomically: true, encoding: .utf8)
-        let backend = OpusGPUTranslationBackend(script: script)
-        try await backend.load(modelURL: folder)
-        let pid = try XCTUnwrap(backend.workerProcessIdentifier)
-        let result = try await backend.translateReady(texts: ["Retry words. Kept sentence.\n\nLast paragraph.", "Other block."],
-            source: .english, target: .russian, progress: { _, _ in }, completed: { _, _ in })
-        XCTAssertEqual(result.items.count, 2)
-        XCTAssertTrue(result.items[0].text.hasSuffix("ok Kept sentence.\n\nok Last paragraph."))
-        XCTAssertEqual(result.items[0].fragments, 4)
-        XCTAssertEqual(result.items[1].text, "ok Other block.")
-        let budget = try await backend.translateReady(texts: ["Large one.", "Large two.", "Large three."],
-            source: .english, target: .russian, progress: { _, _ in }, completed: { _, _ in })
-        XCTAssertEqual(budget.items.map(\.text), ["ok Large one.", "ok Large two.", "ok Large three."])
-        do {
-            _ = try await backend.translateReady(texts: ["bad-count"], source: .english, target: .russian,
-                progress: { _, _ in }, completed: { _, _ in })
-            XCTFail("Malformed item count was accepted")
-        } catch PipelineError.inference {} catch { XCTFail("Wrong protocol error: \(error)") }
-        let slow = Task { try await backend.translateReady(texts: ["slow", "Neighbour."], source: .english, target: .russian,
-            progress: { _, _ in }, completed: { _, _ in }) }
-        try await Task.sleep(nanoseconds: 300_000_000); slow.cancel()
-        do { _ = try await slow.value; XCTFail("Batch cancellation ignored") }
-        catch is CancellationError {} catch { XCTFail("Wrong cancellation: \(error)") }
-        XCTAssertEqual(backend.workerProcessIdentifier, pid, "A cancelled batch must leave a synchronized worker reusable")
-        let scalar = try await backend.translate(text: "Again.", source: .english, target: .russian)
-        XCTAssertEqual(scalar.text, "ok Again.")
-        let next = try await backend.translateReady(texts: ["Ready again."], source: .english, target: .russian,
-            progress: { _, _ in }, completed: { _, _ in })
-        XCTAssertEqual(next.items.first?.text, "ok Ready again.")
-        XCTAssertEqual(backend.workerProcessIdentifier, pid)
-        await backend.unload()
-        XCTAssertNil(backend.workerProcessIdentifier)
-    }
-
-    func testOpusCancellationKeepsWarmWorker() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("kat-opus-" + UUID().uuidString)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: folder) }
-        let script = folder.appendingPathComponent("fake_opus.py")
-        try """
-        import sys, time
-        import opus_gpu  # the bundled worker protocol, with a model-free engine
-        class Fake:
-            stopped = staticmethod(lambda: False)
-            def count(self, request): return {"code": 0, "count": 3}
-            def run(self, request):
-                end = time.monotonic() + 20
-                while request["text"] == "slow" and not self.stopped() and time.monotonic() < end: time.sleep(0.01)
-                while request["text"] == "stuck" and time.monotonic() < end: time.sleep(0.01)
-                return {"code": 2} if self.stopped() else {"code": 0, "text": "ok " + request["text"], "device": "mps:0"}
-        opus_gpu.serve(Fake(), sys.stdin.buffer, sys.stdout)
-        """.write(to: script, atomically: true, encoding: .utf8)
-        let backend = OpusGPUTranslationBackend(script: script)
-        try await backend.load(modelURL: folder)
-        let first = try await backend.translate(text: "Hello.", source: .english, target: .russian)
-        XCTAssertEqual(first.text, "ok Hello.")
-        let pid = try XCTUnwrap(backend.workerProcessIdentifier)
-        func cancelled(_ text: String) async throws -> TimeInterval {
-            let task = Task { try await backend.translate(text: text, source: .english, target: .russian) }
-            try await Task.sleep(nanoseconds: 500_000_000)
-            let start = ProcessInfo.processInfo.systemUptime; task.cancel()
-            do { _ = try await task.value; XCTFail("Cancellation ignored") } catch is CancellationError {} catch { XCTFail("Wrong cancellation: \(error)") }
-            return ProcessInfo.processInfo.systemUptime - start
-        }
-        let slow = try await cancelled("slow"); XCTAssertLessThan(slow, 1)
-        XCTAssertEqual(backend.workerProcessIdentifier, pid)
-        let again = try await backend.translate(text: "Bye.", source: .english, target: .russian)
-        XCTAssertEqual(again.text, "ok Bye.")
-        XCTAssertEqual(backend.workerProcessIdentifier, pid)
-        let stuck = try await cancelled("stuck"); XCTAssertLessThan(stuck, OpusGPUTranslationBackend.cancelGrace + 4)
-        XCTAssertEqual(kill(pid, 0), -1)
-        let replaced = try await backend.translate(text: "Again.", source: .english, target: .russian)
-        XCTAssertEqual(replaced.text, "ok Again.")
-        XCTAssertNotEqual(backend.workerProcessIdentifier, pid)
-        await backend.unload()
-        XCTAssertNil(backend.workerProcessIdentifier)
-    }
     // Audit 22.10 (iOS M1): a scene activation while the retention slider passes "1 day" must not prune;
     // only limits confirmed by closing the settings apply.
     @MainActor func testHistoryRetentionAppliesOnlyConfirmedLimits() async throws {
@@ -1329,27 +1230,6 @@ import SwiftUI
         XCTAssertFalse(DeviceProbe.shouldSave(cpuGbps: -1, gpuGbps: 100, hasGPU: true))
         XCTAssertTrue(DeviceProbe.shouldSave(cpuGbps: 60, gpuGbps: 100, hasGPU: true))
         XCTAssertTrue(DeviceProbe.shouldSave(cpuGbps: 60, gpuGbps: -1, hasGPU: false))
-    }
-    // Audit 22.10 (iOS M12): OPUS direction routing now runs on the backend queue; keep its outcomes.
-    func testOpusDirectionRoutingOnQueue() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("kat-opus-routes-" + UUID().uuidString)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let backend = OpusTranslationBackend()
-        try await backend.load(modelURL: root, model: .opusDirections)
-        let same = try await backend.translate(text: "Hello.", source: .english, target: .english)
-        XCTAssertEqual(same.text, "Hello.")
-        let readySame = try await backend.translateReady(texts: ["Hello.", "Again."], source: .english, target: .english,
-            progress: { _, _ in }, completed: { _, _ in })
-        XCTAssertEqual(readySame.items.map(\.text), ["Hello.", "Again."])
-        do {
-            _ = try await backend.translateReady(texts: ["Hello."], source: .english, target: .russian,
-                progress: { _, _ in }, completed: { _, _ in })
-            XCTFail("No installed direction for a ready request")
-        } catch PipelineError.modelLanguageUnavailable {} catch { XCTFail("Wrong ready routing error: \(error)") }
-        do { _ = try await backend.translate(text: "Hello.", source: .english, target: .russian); XCTFail("No installed direction") }
-        catch PipelineError.modelLanguageUnavailable {} catch { XCTFail("Wrong error: \(error)") }
-        await backend.unload()
     }
     // Audit 22.10 (iOS M7): conversion falling ~0.9 s behind (preview Whisper and MT on the CPU) must not fail the recording.
     func testRecordingSinkToleratesConversionBacklog() async throws {

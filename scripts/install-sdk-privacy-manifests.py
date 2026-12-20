@@ -33,8 +33,7 @@ def plan(platform):
         'ONNXRuntime': [frameworks + 'libonnxruntime.dylib'],
         'SherpaOnnx': [frameworks + 'libsherpa-onnx-c-api.dylib'],
         'Protobuf': [resources + 'IndexPython/google/_upb/_message*.so'],
-        'SentencePiece': [resources + runtime + '/sentencepiece/_sentencepiece*.so' for runtime in ('IndexPython', 'OpusPython')],
-        'PyTorch': [resources + 'OpusPython/torch/lib/libtorch_cpu.dylib'],
+        'SentencePiece': [resources + 'IndexPython/sentencepiece/_sentencepiece*.so'],
     }
     return [
         (inputs, resources + name + 'Privacy.bundle/Contents/Resources/PrivacyInfo.xcprivacy',
@@ -42,8 +41,6 @@ def plan(platform):
         for name, inputs in sdks.items()
     ] + [
         (['Contents/MacOS/Kat translator'], resources + 'PrivacyInfo.xcprivacy', 'macos/App.xcprivacy', None),
-        ([frameworks + 'OpusRuntime.framework/Versions/A/OpusRuntime'],
-         frameworks + 'OpusRuntime.framework/Versions/A/Resources/PrivacyInfo.xcprivacy', 'macos/NoCollection.xcprivacy', None),
         ([resources + 'FluidAudio_FluidAudio.bundle/Contents/Info.plist'],
          resources + 'FluidAudio_FluidAudio.bundle/Contents/Resources/PrivacyInfo.xcprivacy', 'macos/NoCollection.xcprivacy', None),
     ]
@@ -98,12 +95,6 @@ def install(app, platform, *, identity, runner=subprocess.run):
         target.write_bytes(data)
     for signature in stale_resource_signatures:
         shutil.rmtree(signature)
-    if platform == 'macos' and identity is not None:
-        framework = app / 'Contents/Frameworks/OpusRuntime.framework'
-        runner(['/usr/bin/codesign', '--force', '--sign', identity,
-                *shlex.split(os.environ.get('OTHER_CODE_SIGN_FLAGS', '')),
-                '--timestamp=none', '--preserve-metadata=identifier,entitlements,flags',
-                '--generate-entitlement-der', str(framework)], check=True)
 
 
 def main():

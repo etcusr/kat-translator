@@ -7,6 +7,18 @@ import kotlin.math.tanh
 /** Same active-RMS gain and soft peak limit as shared OfflineCore.SpeechLoudness.
  * Call only on playback/export PCM; recognition must keep the original samples. */
 object SpeechLoudness {
+    /** Shorten only consecutive very quiet frames before the first sound. Preserve
+     * an 80 ms guard and every sample after it, including natural pauses. */
+    fun trimLeadingSilence(audio: SpeechAudio): SpeechAudio {
+        val frame = maxOf(1, audio.sampleRate / 50)
+        val guard = frame * 4
+        val samples = audio.samples
+        val first = samples.indexOfFirst { abs(it) >= .0015f }
+        if (first < 0) return audio
+        val cut = (first / frame) * frame - guard
+        return if (cut <= 0) audio else SpeechAudio(samples.copyOfRange(cut, samples.size), audio.sampleRate)
+    }
+
     fun gain(samples: FloatArray, sampleRate: Int, maximumGain:Double=4.0): Double? {
         if(sampleRate<=0 || samples.isEmpty() || samples.any { !it.isFinite() })return null
         val window=maxOf(1,sampleRate/50)

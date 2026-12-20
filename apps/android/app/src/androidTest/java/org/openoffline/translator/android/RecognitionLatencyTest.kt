@@ -30,7 +30,7 @@ class RecognitionLatencyTest {
             state.changeMemorySaving(false)
             state.changeAutomaticSpeech(false);state.changeRecognitionPreference("whisper")
             state.selectRecognition(model)
-            state.selectTranslation("opus");state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
+            state.selectTranslation("vox");state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
         }
         ui.waitUntil(180_000) { state.packages.restored.value && !state.busy }
         try {

@@ -227,23 +227,21 @@ struct PairTranslationDownload: View {
         let pair = LanguageSetup(primaryID: source.rawValue, targetIDs: [target.rawValue], recognition: false, speech: false)
         let selected = packages.modelForPair(source: source, target: target)
         let automatic = packages.autoTranslation
-        let direction = selected == .opusDirections ? packages.direction(source, target) : nil
-        let files = direction?.downloaders ?? packages.translationFiles(selected)
+        let files = packages.translationFiles(selected)
         let accepted = packages.accepts(selected)
-        let assembling = (selected == .opusBig && packages.opus.installing) || direction?.installing == true
         VStack(alignment: .leading, spacing: 8) {
             if files.isEmpty || !pair.isValid || !selected.supports(source: source, target: target)
                 || !accepted {
                 Button(L10n.text("Выбрать языки"), action: configure).buttonStyle(.bordered)
             } else {
                 if selected == .voxNexus { VoxNoticeView() }
-                let name = direction == nil ? selected.title : "OPUS · " + source.rawValue.uppercased() + " → " + target.rawValue.uppercased()
+                let name = selected.title
                 let title = L10n.text("Скачать") + " " + name
                 if selected == .index9B && !packages.strongDevice {
                     Text(ModelMemoryAdvice.approximateRAM(.index9B)).font(.caption).foregroundStyle(.secondary)
                 }
                 InlineDownload(packages: packages, files: files, title: title,
-                               id: "download.translation", progressTitle: L10n.text("Загрузка модели перевода"), assembling: assembling, blocked: !accepted) {
+                               id: "download.translation", progressTitle: L10n.text("Загрузка модели перевода"), blocked: !accepted) {
                     packages.startPairTranslation(pair, selected: selected, automatic: automatic)
                 }
             }

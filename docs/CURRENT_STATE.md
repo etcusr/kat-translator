@@ -2,6 +2,12 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**20 December 2026 · Release candidates.** Android 0.6.0 (28), iOS and iPadOS 1.5.0 (87), macOS 1.5.0 (96). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
+
+On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
+
+**20 December 2026 · Development builds.** Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use. OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation. ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage. Older release and benchmark notes below describe their original builds.
+
 **17 December 2026 · [Mac selection translation](macos/README.md).** Direct build 1.4.0 (92) registers ⌥1 in Kat. It requests the foreground app’s accessibility role before reading the selection. On macOS 27.3, a live test started with permission removed. Kat opened access settings and translated the selection from Brave after approval. The separate sandboxed 92 experiment uses a macOS Service whose shortcut depends on the source app. Store package 1.4.0 (90) is unchanged.
 
 **16 December 2026 · [Mac test build](macos/README.md).** Image brings the original and translation closer together, checks the last line when fitting text, enlarges a block on click and offers direct ChatGPT image translation into the primary language. Voice groups both checkboxes and offers a switch from TinyASR to single-microphone Whisper detection on the recording screen. The prepared Apple packages are unchanged.
@@ -288,10 +294,10 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.5.1 / code25**, Release | Android 12+, arm64-v8a | [Signed APK](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1), bundled VoxNexus. [Install](android/INSTALL.md). |
-| iPhone | **1.3.1 / build82** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Submitted for review. Previous version 1.3.0 (80). |
-| Mac modern | **0.7.0 / build69** | macOS 27+, Apple Silicon | DMG/ZIP and in-place installation passed; signing identity and 2,133 file paths/sizes retained, 30 history media files byte-identical. Only window-frame preference changed. Not published. |
-| Mac App Store | **1.3.1 / build86** | macOS 27+, Apple Silicon, sandbox | Submitted for review. Previous version 1.3.0 (83). |
+| Android | **0.6.0 / code28**, Release | Android 12+, arm64-v8a | Release candidate. |
+| iPhone | **1.5.0 / build87** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Release candidate. |
+| Mac modern | **1.5.0 / build96** | macOS 27+, Apple Silicon | Release candidate. |
+| Mac App Store | **1.5.0 / build96** | macOS 27+, Apple Silicon, sandbox | Release candidate. |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
 
 Historical 18 October package/installation snapshot (superseded by the table above): Android code21 with the later Whisper Q8 option is installed on Pixel. The installed Mac application received the Image fixes on 18 October, retaining version 0.6.7 (60). Current modern and compatible DMG/ZIP packages are 0.6.8 (61); verification and hashes are in the [package report](publication/mac-direct-2026-10-18.md).
@@ -310,16 +316,12 @@ Historical pre-submission snapshot: the iOS/Mac builds had been uploaded to App 
 ### Translation and initial setup
 
 - **"Auto" is the initial translation choice on all three platforms.** A saved manual choice is kept. The device check before choosing languages takes about 3–5 s and measures CPU/Metal or Vulkan GPU without downloading models; the result is a 9B speed estimate, not a translation measurement. Thermal headroom: 0.7 on phones, 1.0 on Mac. Powerful-device threshold: RAM ≥11.5 GB and an estimate of ≥6 tok/s on iPhone, ≥8 on Mac/Android.
-- During translation "Auto" chooses among the installed models: powerful device → Index 9B, then 2B; others → OPUS for a supported pair, then 2B and 9B. Apple first checks the legacy EN package, then the separate directions. The model is resolved after the actual language of the text/speech is detected (including preview); the Auto language list is not limited by the current engine. With a manual choice there is no automatic model substitution. Sources: `TranslatorState.resolveModel`, `AutoTranslation.resolve`, `PackageDownloadCoordinator`.
-- "Your languages" builds the MT/ASR/TTS plan and the total size. For a powerful device 9B is planned; for others an available OPUS for the selected pairs, otherwise 2B. Android supports several own languages; Apple one own language plus translation languages. Details: [Android Auto](android/benchmarks/2026-10-13-auto-translation/README.md), [Apple](benchmarks/apple-device-check-2026-10-13/README.md).
-- **Index 2B is integrated on iPhone, Mac and Android.** The official Q4_K_M, 1 312 164 352 bytes: Metal on Apple, Vulkan on Android. On Mac it is a separate llama.cpp backend, not MLX 9B. On Android MTP is enabled only for 9B. 2B is faster on the tested examples but behind 9B in quality; full language acceptance is not complete.
-- **OPUS-MT Big — 54 directions** in the `opus-direction-packages.json` catalog (35 languages). These are model packages: one group package can serve several pairs. The 54 OPUS directions run via CTranslate2 CPU INT8 on all platforms. The legacy EN↔RU/UK/BE package uses a separate PyTorch Metal FP16 worker on modern Mac and CT2 CPU on phones.
-- The short coverage label EN ↔ ~30 languages means the union of English partners in both directions, not a promise of both directions for each language. Exact routes are defined by the catalog; PT→EN is missing, EN↔KO and RU→Serbian Latin are excluded. 10 directions are downloadable; the remaining 44 require manual installation until hosting is available. With several routes the first installed one is chosen, so a missing bg-en does not block an installed zls-en. Direct pairs without English are already implemented; there is no hidden pivot. [Directions](android/benchmarks/2026-10-13-opus-directions/README.md).
-- The "OPUS directions" menu on all platforms: search, direction selection, status/size, total size and one download button. The Apple button uses the shared network confirmation with the size, including re-allowed cellular downloads. Android setup takes already installed manual directions into account; an Auto switch between OPUS/Index releases the previous context and lease. Identical source/target languages bypass MT. The pair packages from Android 0.3.9 were replaced with direction packages; the old report describes only that stage.
+- Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use.
+- ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage.
 
 ### Android · October 2026
 
-- Compose: text, voice, camera, history, downloads, playback and sharing of the original/TTS. Index 9B — GGUF Vulkan/MTP, Index 2B — GGUF Vulkan without MTP, OPUS — CT2 CPU INT8. `PackageCatalog.DEFAULT_TRANSLATION_BACKEND="opus"` is a legacy constant; the current initial setting `auto` comes from `TranslatorState`.
+- Compose handles text, voice, camera, history, downloads and playback. The translation engines are VoxNexus and Index 9B with GGUF Vulkan/MTP.
 - The CPU part of ggml is built for ARMv8.2 dotprod/FP16; `index_jni` checks HWCAP before starting. i8mm is not enabled. This is not an acceleration of the Vulkan path. The Mali-G715 Q6 optimizations are kept; specific measurements refer to [release 0.3.7](android/benchmarks/2026-10-12-mali-q6-kernels/README.md).
 - ASR Auto by the explicitly chosen language: Russian → GigaAM v3; the other 24 languages of the 25-language Parakeet catalog → Parakeet TDT v3. A missing required package is offered for download; a manual choice takes priority. The earlier ASR check covers RU/EN; the latest voice run also verified DE/Parakeet, including the microphone. This is not an acceptance of all 25 languages. Other languages keep separate on-device/Whisper/Meta paths; there is no cloud fallback. PCM import into the system service requires Android 13+.
 - Voice and camera use an explicit language; "Auto" in the ASR settings chooses an engine, it does not detect an unknown spoken language. After ASR, Auto MT receives the language of the result and chooses an installed model. Text auto-detection remains.
@@ -334,10 +336,8 @@ Result of the overnight fixes; details are in the test reports and the [layout](
 
 - **Fonts.**
   - In the Voice tab the original and the translation use the same size (`AppPlatform.voiceTextFont`, iOS 0.5.9).
-  - The "Your languages" and "OPUS directions" screens use only shared AppPlatform styles.
+  - The language setup screen uses shared AppPlatform styles.
   - Android statuses use one size (`Status`).
-- **OPUS caption.** "35 languages via OPUS directions · this package: English ↔ Russian, Ukrainian, Belarusian" instead of "4 languages" (all platforms). The intro text of "Models" on iPhone and Mac talks about Index 2B / 9B and OPUS directions, as on Android.
-- **OPUS directions menu on iPhone and Mac** (`OpusDirectionsView`; iOS 0.5.10, Mac 0.6.3): search, per-direction checkboxes, total size, one "Download" button. Same as Android 0.4.1.
 - **Alignment.**
   - Android: text buttons in cards start at the text edge (`GroupActionPadding`).
   - Apple, "Your languages":
@@ -350,17 +350,16 @@ Result of the overnight fixes; details are in the test reports and the [layout](
 - **Automated checks.**
   - Static (`scripts/validation`, part of the regular run):
     - `test_ui_typography.py` — shared font for original and translation, only AppPlatform styles on panel screens;
-    - `test_docs_app_parity.py` — numbers in the app texts and in `CURRENT_STATE` / `ARCHITECTURE` (English and Russian versions) are compared with the catalogs (OPUS languages and directions, Index, Ultra, Omnilingual and Supertonic languages), and the version table with Gradle and Info.plist.
+    - `test_docs_app_parity.py` checks model coverage, versions and the removal of retired assets.
   - Layout UI tests (without starting model downloads):
     - Android `UiLayoutAuditTest` — "Models", "Your languages", "Settings", units;
-    - iOS `testPanelScreensAlignLineStarts` — line starts, button widths, toggle edge by pixels, sizes at the right edge, units, bottom bar; plus `testOpusDirectionsSelectionShowsTotal`;
+    - iOS `testPanelScreensAlignLineStarts` checks language setup alignment.
     - Mac `testLanguageSetupAlignsLineStartsAndActions` — line starts, button widths, sizes at the right edge.
   - According to the 13.10 layout report the checks passed on Pixel, iPhone and Mac; the final repeat after restoring the Xcode account — 3 iOS and 2 Mac UI tests. The layout tests were not repeated in the later Auto/OPUS run. iOS limitation: a shift inside a row is not visible in standard `List`s.
 
 ### Mac and iPhone
 
-- Index 9B: Mac — MLX 4-bit + MTP2 (8 files, 5 243 376 219 bytes); iPhone — GGUF/Metal + MTP2. Index 2B and the new OPUS directions run on separate paths described above.
-- Legacy Mac OPUS EN package: a separate Python worker, PyTorch Metal FP16, beam 5; GPU package 965 472 092 bytes. Six directions, cancellation/reuse and the Index regression were checked in the Mac 54 report. This does not describe the runtime of the new directions.
+- Index 9B uses MLX 4-bit + MTP2 on Mac (8 files, 5,243,376,219 bytes) and GGUF/Metal + MTP2 on iPhone.
 - The shared SettingsView saves values immediately; deleting history for changed limits is postponed until settings are closed.
 - **Code audit fixes, 22 Oct (on `main`, not released yet; checked by automated tests and partly on iPhone 17 Pro in the separate Kat Audit Lab copy):** a recording interrupted by backgrounding, a call or Siri is kept and processed on return; camera pictures in history and Share are JPEG 0.9 (Mac screen captures stay PNG); large Photos images (130+ MB) open from a file and are downsampled; the camera no longer re-renders on every download progress tick; the data root with History is no longer excluded from backups; Mac OPUS GPU keeps both directions loaded and cancels without restarting its worker. Full list, red/green and limits: [audit plan (RU)](maintenance/audit-fix-plan-2026-10-22.md).
 - The compatible **Mac 53 / macos15-26** keeps Index 9B MLX+MTP2 and the earlier OPUS CPU. It does not contain Index 2B, the new directions, translation "Auto" or the later UI changes of the modern release. It uses the same 9B package; the weights do not need to be downloaded again.
@@ -382,7 +381,7 @@ Result of the overnight fixes; details are in the test reports and the [layout](
 1. Physical macOS 15–26; a lower OS deployment target alone does not prove all features.
 2. General quality of all ASR/MT/TTS/OCR languages, quality of long conversations, actual suitability of each voice. Model licenses differ; being in the catalog does not mean suitability for any way of publishing.
 3. Full Android/iOS functional and visual identity; the full microphone/ticker preview → native path on Android, the whole MMS/language set and real network foreground-service transfers. Compare the older open items of the [matrix](android/FEATURE_PARITY.md) with later reports.
-4. A physical Android device with 16 KB pages, weaker devices and minimum RAM for OPUS. Pixel checks were done on a 9 Pro / API 37 / 16 GB / 4 KB pages.
+4. Physical Android devices with 16 KB pages and low-memory devices. The earlier Pixel 9 Pro checks used API 37, 16 GB and 4 KB pages.
 5. Index 2B on Android: in-app network download, full multilingual acceptance against 9B (only spot probes were done), devices without Tensor G4. Devices without ARMv8.2 dotprod/FP16 get a clear Index error instead of a crash — not tested on such a device.
 6. Final store/release builds, publisher/contacts, final materials and publication. [Preparation kit](publication/2026-10-12/README.md).
 

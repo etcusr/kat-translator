@@ -31,7 +31,6 @@ class TinySpeechRoutingTest {
         assertEquals(packs.map { it.id }.toSet(), all.speechIds().toSet())
         assertEquals(33, all.speechIds().size)
         for (pack in packs) {
-            assertFalse(pack.importOnly)
             assertEquals(PackageKind.FILE, pack.kind)
             val payload = pack.parts.single()
             assertTrue(payload.remoteURL.contains("/${TinySpeechPack.fromId(pack.id).modelRevision}/models/"))
@@ -74,8 +73,7 @@ class TinySpeechRoutingTest {
     }
 
     @Test fun automaticManualAndLegacySelectionsStayDistinct() {
-        val explicit = setup.copy(targetIds = listOf("en")).plan(catalog, translationId = PackageCatalog.TINY_ID,
-            installedIDs = setOf(PackageCatalog.TINY_ID))
+        val explicit = setup.copy(targetIds = listOf("en")).plan(catalog + PackageCatalog.voxPackage, translationId = PackageCatalog.VOX_ID)
         assertTrue(explicit.isValid)
         assertEquals(listOf(east), explicit.speechIds())
         assertEquals(classic, setup.plan(catalog, translationId = PackageLanguageSetup.AUTO_STRONG).speechIds().toSet())

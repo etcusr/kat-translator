@@ -62,7 +62,7 @@ final class TinyASRTests: XCTestCase {
         XCTAssertNil(TinyASRPack.pack(for: nil))
     }
     func testAutomaticAndExplicitSelection() {
-        for mt in [TranslationModel.voxNexus, .opusTiny] {
+        for mt in [TranslationModel.voxNexus] {
             XCTAssertEqual(TinyASRPack.preference(.automatic, available: true, translations: [mt]), .tinyASR)
             XCTAssertEqual(TinyASRPack.preference(.whisper, available: true, translations: [mt]), .whisper)
             XCTAssertEqual(TinyASRPack.preference(.ultra, available: true, translations: [mt]), .ultra)
@@ -96,7 +96,7 @@ final class TinyASRTests: XCTestCase {
         XCTAssertEqual(try files.recognitionURL(for: .lang_ca), classic)
         XCTAssertEqual(try files.recognitionURL(for: .japanese), folders[TinyASRPack.japanese.id])
         XCTAssertEqual(try files.recognitionURL(for: .lang_ban), omni)
-        let swapped = files.replacingTranslation(.init(model: .opusTiny, url: classic))
+        let swapped = files.replacingTranslation(.init(model: .voxNexus, url: classic))
         for pack in TinyASRPack.allCases {
             for language in pack.languages where language != .english {
                 XCTAssertEqual(try swapped.recognitionURL(for: language), folders[pack.id])

@@ -17,7 +17,7 @@ class AutoRoutingRegressionTest {
     private val ui = createAndroidComposeRule<MainActivity>()
     @get:Rule val environment = UiTestEnvironment.wrap(ui)
 
-    @Test fun autoSwitchesNativeOwnershipPassesSameLanguageAndUsesManualDirections() {
+    @Test fun autoSwitchesNativeOwnershipPassesSameLanguageAndSelectsVoxForCoveredPairs() {
         lateinit var state: TranslatorState
         ui.runOnIdle {
             state = ViewModelProvider(ui.activity)[TranslatorState::class.java]
@@ -32,7 +32,7 @@ class AutoRoutingRegressionTest {
             assertNotNull(state.packages.installedPath(PackageCatalog.INDEX_ID))
             val plan = state.setupPlan(PackageLanguageSetup("ru", listOf("de"), false, false))
             assertTrue(plan.isValid)
-            assertEquals(setOf("opus-tc-big-zle-de-int8", "opus-tc-big-de-zle-int8"), plan.ids.toSet())
+            assertEquals(setOf(PackageCatalog.VOX_ID), plan.ids.toSet())
         }
         fun run(text: String, source: String, target: String, expected: String, index: Boolean) {
             ui.runOnIdle { state.chooseLanguage(source, true); state.chooseLanguage(target, false) }
@@ -47,15 +47,15 @@ class AutoRoutingRegressionTest {
                 val resources = field.get(state) as TranslationResources<*, *>
                 if (index) {
                     assertNotNull(resources.index); assertNotNull(resources.indexLease)
-                    assertNull(resources.opus); assertNull(resources.opusLease)
+                    assertNull(resources.vox); assertNull(resources.voxLease)
                 } else {
-                    assertNotNull(resources.opus); assertNotNull(resources.opusLease)
+                    assertNotNull(resources.vox); assertNotNull(resources.voxLease)
                     assertNull(resources.index); assertNull(resources.indexLease)
                 }
             }
         }
         run("Поезд отправляется завтра в 10:30.", "ru", "en", "train", false)
-        run("Der Zug fährt morgen um 10:30 ab.", "de", "en", "train", true)
+        run("Juna lähtee huomenna klo 10.30.", "fi", "en", "train", true)
         run("Поезд отправляется завтра в 10:30.", "ru", "en", "train", false)
         ui.runOnIdle { state.chooseLanguage("auto", true); state.chooseLanguage("en", false) }
         val unchanged = "The train leaves tomorrow at 10:30."
@@ -65,6 +65,6 @@ class AutoRoutingRegressionTest {
         ui.runOnIdle { assertNull(state.error); assertEquals("en", state.detectedSource); assertEquals(unchanged, state.output) }
         run("Поезд отправляется завтра в 10:30.", "ru", "de", "Zug", false)
         ui.runOnIdle { state.unload() }
-        ui.waitUntil(30_000) { !state.ready && !state.opusReady }
+        ui.waitUntil(30_000) { !state.modelReady }
     }
 }

@@ -98,11 +98,13 @@ struct LanguageSearchSheet: View {
         if !next.insert(id).inserted { next.remove(id) }
         favoriteIDs = next.sorted().joined(separator: ",")
     }
+    private var online: Bool { mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled }
     private var independentOfLocalModel: Bool {
-        packages.autoTranslation || packages.prefersVox || (mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled)
+        packages.autoTranslation || packages.prefersVox || online
     }
     private var matches: [TranslationLanguage] {
-        TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel).filter { $0.matches(query) }.sorted {
+        let languages = online ? TranslationLanguage.online : TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel)
+        return languages.filter { $0.matches(query) }.sorted {
             $0.displayName.compare($1.displayName, options: [.caseInsensitive], locale: L10n.locale) == .orderedAscending
         }
     }
@@ -121,17 +123,14 @@ struct LanguageSearchSheet: View {
         return code.supportsRecognition || compactPack(code) != nil
     }
     private func limitation(_ language: TranslationLanguage) -> String? {
-        if mode != .voice && ChatAccount.shared.router.enabled { return nil }
+        if mode != .voice && online { return nil }
         guard independentOfLocalModel || language.connected(to: model) else { return L10n.text("Не подключён для этой модели") }
         var candidate = selection
         if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
-        if packages.prefersVox, !(mode == .voice && app.onlineVoice), let target = candidate.runtimeTarget,
+        if packages.prefersVox, !online, let target = candidate.runtimeTarget,
            VoxNexus.modelForPair(source: candidate.automaticRequested ? nil : candidate.runtimeSource,
-                                  target: target, installed: { _ in false }) == nil {
+                                  target: target) == nil {
             return L10n.text("Не подключён для этой модели")
-        }
-        if !independentOfLocalModel && model == .opusBig && !candidate.automaticRequested && !candidate.connected(to: model) {
-            return L10n.text("Для OPUS выберите английский на одной из сторон")
         }
         guard let source = resultingSource(language) else { return nil }
         if mode == .voice && !source.supportsRecognition && compactPack(source) == nil { return L10n.text("Голосовой ввод недоступен · используйте текст") }
@@ -226,9 +225,9 @@ struct LanguageSearchSheet: View {
                 }
                 Section {
                     VStack(alignment: .leading, spacing: 10) {
-                        if !(mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled) {
-                            Text(model.title + L10n.text(" · в текстовом режиме: \(TranslationLanguage.supported(by: model).count)")).font(AppPlatform.panelFootnote)
-                        }
+                        let count = online ? TranslationLanguage.online.count : TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel).count
+                        let label = online ? "ChatGPT" : independentOfLocalModel ? L10n.text("Офлайн") : model.title
+                        Text(label + L10n.text(" · в текстовом режиме: \(count)")).font(AppPlatform.panelFootnote)
                         Button {
                             withAnimation(.easeInOut(duration: 0.15)) { showIconLegend.toggle() }
                         } label: {

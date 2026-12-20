@@ -9,13 +9,38 @@ struct PreparedSpeech: Sendable {
     private var parts: [String]
     private var index = 0
     private let speech: any SpeechSynthesisBackend
-    init(text: String, speech: any SpeechSynthesisBackend) throws {
+    init(text: String, speech: any SpeechSynthesisBackend, startWithSentence: Bool = false) throws {
         self.speech = speech
+        if startWithSentence, let opening = Self.openingSentences(text) {
+            parts = opening
+            return
+        }
         parts = try TextSegments.split(text) { $0.count <= 180 }
         if let first = parts.first, first.count > 90 {
             parts.replaceSubrange(0...0, with: try TextSegments.split(first) { $0.count <= 90 })
         }
     }
+    // Supertonic returns one buffer per call. Leave enough speech in the first
+    // sentence to play while the next one is rendered. Never cut inside a word.
+    static func openingSentences(_ text: String) -> [String]? {
+        guard text.utf16.count <= 180, text.count <= 90 else { return nil }
+        var cut: String.Index?
+        text.enumerateSubstrings(in: text.startIndex..<text.endIndex, options: [.bySentences, .substringNotRequired]) {
+            _, _, range, stop in
+            cut = range.upperBound
+            stop = true
+        }
+        guard let cut, cut < text.endIndex else { return nil }
+        let first = text[..<cut].trimmingCharacters(in: .whitespacesAndNewlines)
+        let rest = text[cut...].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard first.count >= 12, rest.count >= 4, rest.count <= first.count,
+              let last = first.last, ".!?。！？।".contains(last) else { return nil }
+        if last == ".", let word = first.split(whereSeparator: { $0.isWhitespace }).last,
+           word.count <= 2 || (word.count == 3 && word.first?.isUppercase == true) ||
+           word.dropLast().contains(".") || rest.first?.isLowercase == true { return nil }
+        return [String(text[..<cut]), String(text[cut...])]
+    }
+
     func next() async throws -> PreparedSpeech? {
         let start = ProcessInfo.processInfo.systemUptime
         while index < parts.count {

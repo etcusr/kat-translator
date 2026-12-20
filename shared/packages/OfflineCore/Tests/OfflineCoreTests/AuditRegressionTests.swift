@@ -22,14 +22,16 @@ final class AuditRegressionTests: XCTestCase {
         XCTAssertLessThan(counted, text.count * 40, "tokenizer work grows quadratically with text length")
     }
 
-    // B2: on a strong device Auto must still use an installed OPUS model when no Index model exists.
-    func testAutoOnStrongDeviceFallsBackToInstalledOpus() {
-        func resolve(_ s: SpeechLanguage, _ t: SpeechLanguage, installed: Set<TranslationModel>, direction: Bool = false) -> TranslationModel? {
-            AutoTranslation.resolve(source: s, target: t, strongDevice: true, installed: { installed.contains($0) }, directionInstalled: { _, _ in direction })
+    // B2: Auto must prefer installed VoxNexus on supported pairs even on strong devices.
+    func testAutoOnStrongDevicePrefersInstalledVox() {
+        func resolve(_ s: SpeechLanguage, _ t: SpeechLanguage, installed: Set<TranslationModel>) -> TranslationModel? {
+            AutoTranslation.resolve(source: s, target: t, strongDevice: true, installed: { installed.contains($0) })
         }
-        XCTAssertEqual(resolve(.russian, .english, installed: [.opusBig]), .opusBig)
-        XCTAssertEqual(resolve(.russian, .german, installed: [], direction: true), .opusDirections)
-        XCTAssertEqual(resolve(.russian, .english, installed: [.opusBig, .index9B]), .index9B)
+        XCTAssertEqual(resolve(.russian, .english, installed: [.voxNexus]), .voxNexus)
+        XCTAssertEqual(resolve(.russian, .english, installed: [.voxNexus, .index9B]), .voxNexus)
+        XCTAssertEqual(resolve(.russian, .english, installed: [.index9B]), .index9B)
+        XCTAssertEqual(resolve(.russian, .lang_fi, installed: [.voxNexus, .index9B]), .index9B)
+        XCTAssertNil(resolve(.russian, .lang_fi, installed: [.voxNexus]))
         XCTAssertNil(resolve(.russian, .japanese, installed: []))
     }
 

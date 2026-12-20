@@ -37,33 +37,6 @@ final class MacRuntimeTests: XCTestCase {
         request.cancel(); request.didDismiss()
         XCTAssertEqual(started, 1)
     }
-    @MainActor func testOpusDirectionDownloadsRequireConsentForTheirCombinedSize() async throws {
-        let suite = "opus-download-consent-" + UUID().uuidString
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let settings = DownloadAccessSettings(defaults: defaults)
-        let directions = OpusDirectionPackages()
-        let routes = Array(OpusDirectionRoutes.all.filter(\.hosted).prefix(2))
-        XCTAssertEqual(routes.count, 2)
-        let selected = Set(routes.map(\.packageID))
-        let pending = OpusDirectionsView.pending(selected, directions)
-        let items = pending.flatMap(\.downloaders).map(\.downloadAccessItem)
-        for allowed in [false, true] {
-            settings.allowCellular = allowed
-            let request = DownloadRequest(network: DownloadNetworkMonitor(fixedState: .cellular), settings: settings)
-            var started = 0
-            await request.request(items) { started += 1 }
-            XCTAssertEqual(request.prompt?.maximumBytes, routes.reduce(0) { $0 + $1.bytes })
-            XCTAssertEqual(started, 0)
-            request.cancel(); request.didDismiss()
-            XCTAssertEqual(started, 0)
-            await request.request(items) { started += 1 }
-            request.confirm(allowCellular: true)
-            XCTAssertEqual(started, 0)
-            request.didDismiss()
-            XCTAssertEqual(started, 1)
-        }
-    }
     /// Opt-in: real network download, SHA-256 check and install inside the running app's storage
     /// (the sandbox container in the Mac App Store configuration).
     @MainActor func testRealDownloadInstallsIntoAppStorage() async throws {
@@ -444,24 +417,24 @@ final class MacRuntimeTests: XCTestCase {
         try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         return file
     }
-    @MainActor func testAutomaticDetectedTextSwitchesRealOpusAndIndexModels() async throws {
-        guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else { throw XCTSkip("Opt-in installed OPUS and Index models") }
+    @MainActor func testAutomaticDetectedTextSwitchesRealVoxAndIndexModels() async throws {
+        guard ProcessInfo.processInfo.environment["KAT_AUTO_ROUTING_INTEGRATION"] == "1" else { throw XCTSkip("Opt-in installed VoxNexus and Index models") }
         let packages = PackageDownloadCoordinator.shared
         await packages.restore()
-        let opus = try XCTUnwrap(packages.translationURL(for: .opusBig))
+        let vox = try XCTUnwrap(packages.translationURL(for: .voxNexus))
         let index = try XCTUnwrap(packages.translationURL(for: .index9B))
         let pipeline = ConversationPipeline(asr: VoiceCardTestASR(), translator: RoutedTranslationBackend(),
             speech: VoiceCardTestSpeech(), player: VoiceCardTestPlayer())
-        await pipeline.prepare(PipelineFiles(asr: nil, translation: opus, voices: [:], translationModel: .opusBig,
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: vox, voices: [:], translationModel: .voxNexus,
             translationResolver: { source, target in
                 let model = try XCTUnwrap(AutoTranslation.resolve(source: source, target: target, strongDevice: false,
-                    installed: { [.opusBig, .index9B].contains($0) }, directionInstalled: { _, _ in false }))
-                return TranslationInstallation(model: model, url: model == .opusBig ? opus : index)
+                    installed: { [.voxNexus, .index9B].contains($0) }))
+                return TranslationInstallation(model: model, url: model == .voxNexus ? vox : index)
             }), memorySaving: false)
         XCTAssertTrue(pipeline.isReady, pipeline.error ?? "Preparation failed")
         for (text, language, expectedModel) in [
-            ("Der Zug nach Berlin fährt morgen um 07:45 ab.", SpeechLanguage.german, TranslationModel.index9B),
-            ("Поезд до Москвы отправится завтра в 07:45.", .russian, .opusBig)
+            ("Juna Berliiniin lähtee huomenna klo 07:45.", SpeechLanguage.lang_fi, TranslationModel.index9B),
+            ("Поезд до Москвы отправится завтра в 07:45.", .russian, .voxNexus)
         ] {
             await pipeline.run(audio: nil, text: text, source: nil, target: .english, speakResult: false, inputMode: "test", thermal: "nominal")
             XCTAssertNil(pipeline.error)

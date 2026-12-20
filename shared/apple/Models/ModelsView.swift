@@ -67,14 +67,10 @@ struct ModelsView: View {
     @ObservedObject private var downloadAccess = DownloadAccessSettings.shared
     @AppStorage("recognitionPreference") private var recognitionPreference: RecognitionPreference = .automatic
     @State private var details: TranslationModel?
-    @State private var importingTiny = false
-    @State private var confirmTinyRemoval = false
     #if os(macOS)
     @State private var offerModelAlerts = false
     @State private var requestingModelAlerts = false
     #endif
-    @State private var tinyPickerError: String?
-    @State private var tinyTask: Task<Void, Never>?
     private let memory = ProcessInfo.processInfo.physicalMemory
     var body: some View {
         ScrollViewReader { proxy in
@@ -92,28 +88,6 @@ struct ModelsView: View {
                 }
         }.navigationTitle(category.title).katInlineTitle()
             .disabled(coordinator.cancellingBatch)
-                .fileImporter(isPresented: $importingTiny, allowedContentTypes: [.data]) { result in
-                    switch result {
-                    case .success(let url):
-                        tinyPickerError = nil
-                        tinyTask = Task { await coordinator.importTiny(url); tinyTask = nil }
-                    case .failure(let error):
-                        if (error as? CocoaError)?.code != .userCancelled { tinyPickerError = error.localizedDescription }
-                    }
-                }
-                .alert(L10n.text("Удалить OPUS Tiny?"), isPresented: $confirmTinyRemoval) {
-                    Button(L10n.text("Удалить"), role: .destructive) {
-                        Task {
-                            guard !session.isBusy, !model.changingTranslation else { return }
-                            if coordinator.selectedTranslation == .opusTiny {
-                                await model.closeCamera()
-                                await model.unload()
-                            }
-                            await coordinator.removeTiny()
-                        }
-                    }
-                    Button(L10n.text("Отмена"), role: .cancel) {}
-                }
                 .sheet(item: $details) { choice in
                     NavigationStack {
                         List {
@@ -137,19 +111,8 @@ struct ModelsView: View {
                                     .accessibilityValue("\(TranslationLanguage.supported(by: choice).count)")
                                 Text(L10n.text("Заявлено авторами: ") + ModelAdvice.languages(choice))
                                 Text(choice == .qwen9B ? L10n.text("Это общий языковой охват Qwen, а не подтверждение одинакового качества перевода на всех языках.") : L10n.text("Качество зависит от языка и текста. Число языков само по себе не означает лучший перевод."))
-                                if choice != .opusBig && choice != .opusTiny {
-                                    Text(L10n.text("В меню приложения пока \(TranslationLanguage.supported(by: choice).count) языков. Список зависит от выбранной модели. Для Qwen новые направления доступны для пробного перевода. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста."))
-                                }
-                                Link(L10n.text("Источник: описание модели"), destination: choice.modelCardURL)
-                                if choice == .opusTiny {
-                                    Text("Helsinki-NLP · Apache-2.0")
-                                    Link("OPUS Tiny · RU → EN", destination: URL(string: "https://huggingface.co/Helsinki-NLP/opus-mt_tiny_rus-eng")!)
-                                }
-                                if choice == .opusBig {
-                                    Text("Helsinki-NLP · CC BY 4.0")
-                                    Link("OPUS-MT · ZLE → EN", destination: URL(string: "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-zle-en")!)
-                                    Link(L10n.text("Источник компактных файлов"), destination: URL(string: "https://huggingface.co/crash-sv/scribe-translate-ct2/tree/366ea5f4bd2bc417a7430006408a0c6cd72a9f91")!)
-                                }
+                                Text(L10n.text("В меню приложения пока \(TranslationLanguage.supported(by: choice).count) языков. Список зависит от выбранной модели. Для Qwen новые направления доступны для пробного перевода. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста."))
+                                if let url = choice.modelCardURL { Link(L10n.text("Источник: описание модели"), destination: url) }
                             }
                             KatPanelSection(L10n.text("Память и скачивание")) {
                                 Text(ModelMemoryAdvice.approximateRAM(choice))
@@ -174,23 +137,17 @@ struct ModelsView: View {
                     HStack { Text(L10n.text("Авто")).font(AppPlatform.panelHeading); Spacer(minLength: 4)
                         if coordinator.autoTranslation { Image(systemName: "checkmark.circle.fill") } }
                     Text(coordinator.autoPrefersVox
-                         ? L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B.")
-                         : coordinator.strongDevice ? L10n.text("Мощное устройство: Index 9B для всех языков.")
-                         : L10n.text("Автовыбор учитывает пару языков, память и установленные модели."))
+                         ? L10n.text("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT.")
+                         : L10n.text("Автовыбор учитывает пару языков и установленные модели."))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                     Label(L10n.text("Рекомендуется"), systemImage: "checkmark.seal.fill").font(AppPlatform.panelCaption).foregroundStyle(.tint)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }.buttonStyle(.plain).accessibilityIdentifier("model.select.auto")
                 .disabled(session.isBusy || model.changingTranslation || !coordinator.restored)
-            // Direction packages are chosen per pair by Auto; they are not a manual model.
-            ForEach(TranslationModel.selectable.filter { $0 != .opusDirections && ($0 != .voxNexus || CompactPack.voxAvailable) }) { choice in
+            ForEach(TranslationModel.selectable.filter { coordinator.availableForSetup($0) }) { choice in
                 HStack(alignment: .top, spacing: 8) {
                     Button {
-                        if choice == .opusTiny && coordinator.tinyDirectory == nil && !CompactPack.available {
-                            importingTiny = true
-                        } else {
-                            Task { await model.selectTranslation(choice) }
-                        }
+                        Task { await model.selectTranslation(choice) }
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             HStack {
@@ -198,15 +155,10 @@ struct ModelsView: View {
                                 Spacer(minLength: 4)
                                 if !coordinator.autoTranslation && coordinator.selectedTranslation == choice { Image(systemName: "checkmark.circle.fill") }
                             }
-                            if choice == .opusTiny {
-                                Text(ModelAdvice.languages(choice) + " · " + L10n.bytes(OpusTiny.installedBytes))
-                                    .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                            } else {
-                                Text(L10n.bytes(coordinator.translationBytes(choice)) + L10n.text(" скачать · заявлено: ") + ModelAdvice.languages(choice))
-                                    .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                                Text(ModelMemoryAdvice.approximateRAM(choice)).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                            }
-                            if !coordinator.autoTranslation && coordinator.recommends(choice) {
+                            Text(L10n.bytes(coordinator.translationBytes(choice)) + L10n.text(" скачать · заявлено: ") + ModelAdvice.languages(choice))
+                                .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                            Text(ModelMemoryAdvice.approximateRAM(choice)).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                            if !coordinator.autoTranslation && coordinator.recommends(choice, source: model.languages.runtimeSource, target: model.languages.runtimeTarget) {
                                 Label(L10n.text("Рекомендуется для вашего устройства"), systemImage: "checkmark.seal.fill")
                                     .font(AppPlatform.panelCaption).foregroundStyle(.tint)
                                     .accessibilityIdentifier("model.recommended." + choice.rawValue)
@@ -218,37 +170,23 @@ struct ModelsView: View {
                     }.buttonStyle(.plain)
                         .accessibilityIdentifier("model.select." + choice.rawValue)
                         .accessibilityValue(coordinator.selectedTranslation == choice ? L10n.text("Выбрана") : L10n.text("Не выбрана"))
-                        .disabled(session.isBusy || model.changingTranslation || !coordinator.restored || coordinator.managingTiny)
+                        .disabled(session.isBusy || model.changingTranslation || !coordinator.restored)
                     Button { details = choice } label: {
                         Image(systemName: "info.circle").frame(width: 44, height: 44)
                     }.buttonStyle(.borderless)
                         .accessibilityLabel(L10n.text("Подробнее о ") + choice.title)
                         .accessibilityIdentifier("model.info." + choice.rawValue)
                 }.padding(.vertical, 4)
-                if choice == .opusTiny && !CompactPack.available { tinyControls }
                 if choice == .voxNexus { VoxNoticeView() }
             }
             Text(L10n.text("Число языков заявлено авторами моделей. Для выбранной модели в приложении доступны \(TranslationLanguage.supported(by: coordinator.selectedTranslation).count); озвучка и камера имеют отдельные ограничения."))
                 .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
-            Link(L10n.text("О модели и лицензии"), destination: coordinator.selectedTranslation.modelCardURL)
+            if let url = coordinator.selectedTranslation.modelCardURL { Link(L10n.text("О модели и лицензии"), destination: url) }
             Button(L10n.text("Выгрузить из памяти")) { Task { await model.unload() } }
                 .disabled(!session.isReady || session.isBusy || model.changingTranslation)
                 .accessibilityIdentifier("model.unload").katStableAction()
             Text(L10n.text("Выбор другой модели освобождает память предыдущей. Скачанные файлы остаются на телефоне; удалить их можно отдельной кнопкой ниже."))
                 .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
-        }
-        OpusPackageRow(package: coordinator.opus, coordinator: coordinator, remove: {
-            await model.closeCamera(); await model.unload(); await coordinator.pauseAll(); await coordinator.opus.remove()
-        })
-        KatPanelSection(L10n.text("OPUS · направления перевода")) {
-            let installed = coordinator.opusDirections.packages.filter { $0.directory != nil }.count
-            Text(L10n.text("Установлено \(installed) из \(coordinator.opusDirections.packages.count)"))
-                .accessibilityIdentifier("opus.directions.summary")
-            Text(L10n.text("Отдельные модели для пар языков без английского пакета. В режиме «Авто» нужные направления добавляются при настройке языков."))
-                .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-            NavigationLink(L10n.text("Выбрать направления")) {
-                OpusDirectionsView(coordinator: coordinator, directions: coordinator.opusDirections)
-            }.accessibilityIdentifier("opus.directions.open")
         }
         #if os(macOS)
         MacIndexPackageRow(package: coordinator.indexMLX, coordinator: coordinator, remove: {
@@ -264,37 +202,8 @@ struct ModelsView: View {
         #endif
     }
     private var compactDownloaders: [ModelDownloader] {
-        (CompactPack.voxAvailable ? [coordinator.vox] : []) + (CompactPack.available ? [coordinator.tiny] : [])
+        CompactPack.voxAvailable ? [coordinator.vox] : []
     }
-    @ViewBuilder private var tinyControls: some View {
-        if coordinator.managingTiny {
-            HStack {
-                ProgressView()
-                Text(L10n.text("Проверяю пакет OPUS Tiny…"))
-                if tinyTask != nil {
-                    Button(L10n.text("Отмена")) { tinyTask?.cancel() }.buttonStyle(.borderless)
-                }
-            }
-        } else if coordinator.tinyDirectory == nil && !CompactPack.available {
-            Text(OpusTiny.filename + " · " + L10n.bytes(OpusTiny.archiveBytes))
-                .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-            Button(L10n.text("Импортировать OPUS Tiny")) { importingTiny = true }
-                .disabled(!coordinator.restored || session.isBusy || model.changingTranslation)
-                .accessibilityIdentifier("model.import.opusTiny")
-        } else {
-            HStack {
-                Label(L10n.text("Пакет проверен"), systemImage: "checkmark.shield")
-                    .accessibilityIdentifier("model.installed." + TranslationModel.opusTiny.rawValue)
-                Spacer()
-                Button(L10n.text("Удалить"), role: .destructive) { confirmTinyRemoval = true }
-                    .buttonStyle(.borderless).accessibilityIdentifier("model.remove.opusTiny")
-            }.disabled(session.isBusy || model.changingTranslation)
-        }
-        if let message = tinyPickerError ?? coordinator.tinyError {
-            Text(message).foregroundStyle(.red)
-        }
-    }
-
     @ViewBuilder private var recognitionSections: some View {
         Section {
             ForEach(RecognitionPreference.available(includeExperimental: Psy2NativeAPI.bundledBinary != nil, includeTinyASR: TinySpeech.available), id: \.self) { choice in
@@ -328,7 +237,7 @@ struct ModelsView: View {
         }
         KatPanelSection(L10n.text("Распознавание речи")) {
             if TinySpeech.available {
-                Text(L10n.text("С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."))
+                Text(L10n.text("С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."))
                     .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
                 Text(L10n.text("tinyasr распознаёт речь после паузы. Для автоопределения языка нужен Whisper."))
                     .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
@@ -382,7 +291,7 @@ struct ModelsView: View {
             #endif
             Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $downloadAccess.allowCellular)
                 .accessibilityIdentifier("models.allowCellular")
-            if coordinator.autoTranslation ? coordinator.autoPlan(coordinator.activeDownloadSetup).models.contains(.voxNexus) : coordinator.selectedTranslation == .voxNexus && CompactPack.voxAvailable {
+            if coordinator.autoTranslation ? coordinator.autoPlan(coordinator.activeDownloadSetup).contains(.voxNexus) : coordinator.selectedTranslation == .voxNexus && CompactPack.voxAvailable {
                 VoxNoticeView()
             }
             if !coordinator.restored { CatPreparationProgressView(label: L10n.text("Проверяю модели…")) }
@@ -390,9 +299,6 @@ struct ModelsView: View {
                 let progress = coordinator.setupProgress(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
                 CatDownloadProgressView(value: Double(progress.received), total: Double(progress.total), isActive: progress.status == .downloading)
                 Button(L10n.text("Приостановить скачивание")) { Task { await coordinator.pauseAll() } }
-            } else if !coordinator.autoTranslation, coordinator.selectedTranslation == .opusTiny, coordinator.tinyDirectory == nil && !CompactPack.available {
-                Button(L10n.text("Импортировать OPUS Tiny")) { importingTiny = true }
-                    .disabled(coordinator.managingTiny || session.isBusy || model.changingTranslation)
             } else if !coordinator.setupReady(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation) {
                 let bytes = coordinator.setupBytes(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
                 DownloadButton(L10n.text("Скачать модели · ") + L10n.bytes(bytes), items: coordinator.setupDownloadFiles(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)) {
@@ -548,31 +454,28 @@ enum ModelAdvice {
     static func languages(_ model: TranslationModel) -> String {
         switch model {
         case .voxNexus: return L10n.text("31 язык")
-        case .opusTiny: return "RU ↔ EN"
-        case .opusBig: return L10n.text("34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский")
         case .gemma4B: return L10n.text("55 языков")
         case .index9B: return L10n.text("149 языков")
-        case .index2B: return ""
-        case .opusDirections: return L10n.text("Отдельные направления OPUS")
+        case .index2B, .opusBig, .opusTiny, .opusDirections: return ""
         case .qwen9B: return L10n.text("201 язык и диалект")
         case .mil4B, .mil12B: return L10n.text("46 языков и вариантов")
         }
     }
     static func startingPoint(memory: UInt64) -> String {
         if CompactPack.voxAvailable {
-            return L10n.text("VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков.")
+            return L10n.text("VoxNexus для 31 языка и Index 9B для 149 языков.")
         }
-        return L10n.text("Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления.")
+        return L10n.text("Index 9B поддерживает 149 языков.")
     }
     static func recommendation(_ model: TranslationModel, memory: UInt64) -> String {
         switch model {
-        case .voxNexus: return L10n.text("Быстрый перевод на устройствах с ограниченной памятью.")
-        case .opusTiny: return L10n.text("Для коротких фраз. Возможны ошибки в смысле, числах и времени.")
-        case .opusBig, .opusDirections: return L10n.text("Компактный офлайн-переводчик · меньше загрузка и расход памяти")
-        case .index2B: return ""
+        case .voxNexus: return L10n.text("Быстрый перевод для поддерживаемых пар на любом устройстве.")
+        case .index2B, .opusBig, .opusTiny, .opusDirections: return ""
         case .mil12B: return L10n.text("Не рекомендуется для iPhone")
-        case .index9B: return memory >= 10_500_000_000 ? L10n.text("Начните с этой модели") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать OPUS Big")
-        case .qwen9B: return memory >= 10_500_000_000 ? L10n.text("Альтернатива Index · сравните качество") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать OPUS Big")
+        case .index9B:
+            if CompactPack.voxAvailable { return L10n.text("Для остальных языковых пар или ручного выбора.") }
+            return L10n.text("Index 9B поддерживает 149 языков.")
+        case .qwen9B: return memory >= 10_500_000_000 ? L10n.text("Альтернатива Index · сравните качество") : L10n.text("Много памяти · для поддерживаемых пар можно выбрать VoxNexus")
         case .gemma4B: return memory < 6_000_000_000 ? L10n.text("Компактная · запас памяти ограничен") : L10n.text("Компактная · меньше расход памяти")
         case .mil4B: return memory < 6_000_000_000 ? L10n.text("Компактная · запас памяти ограничен") : L10n.text("Компактная альтернатива · для сравнения")
         }
@@ -580,16 +483,13 @@ enum ModelAdvice {
     static func explanation(_ model: TranslationModel, memory: UInt64) -> String {
         switch model {
         case .voxNexus: return L10n.text("VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты.")
-        case .opusTiny: return L10n.text("OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти.")
-        case .opusBig, .opusDirections:
-            return L10n.text("Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B.")
-        case .index2B: return ""
+        case .index2B, .opusBig, .opusTiny, .opusDirections: return ""
         case .mil12B:
             return L10n.text("При использовании MiLMMT-46 12B на iPhone 17 Pro iOS закрывала приложение из-за нехватки памяти. Для повседневного перевода выберите Index 9B или Qwen 9B. На других устройствах устойчивость 12B не подтверждена.")
         case .index9B, .qwen9B:
             return memory >= 10_500_000_000
                 ? L10n.text("На iPhone 17 Pro эти модели уже выполняли переводы. Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках.")
-                : L10n.text("Эта модель требует много памяти. Для поддерживаемых языковых пар OPUS Big расходует меньше памяти; работоспособность Index на этом устройстве не подтверждена.")
+                : L10n.text("Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus.")
         case .gemma4B, .mil4B:
             return L10n.text("Более лёгкий вариант, если 9B не помещается или работает медленно. В наших пробах компактные модели допускали смысловые ошибки; меньший расход памяти не означает то же качество.")
         }

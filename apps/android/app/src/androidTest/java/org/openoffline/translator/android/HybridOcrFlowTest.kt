@@ -18,8 +18,8 @@ class HybridOcrFlowTest {
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
 
-    @Test fun englishPhotoUsesBundledMlKitAndTranslatesWithOpus()=photo("en","ru","HELLO WORLD","мир","Google ML Kit")
-    @Test fun russianPhotoUsesOpenOcrAndTranslatesWithOpus()=photo("ru","en","ПРИВЕТ МИР","world","PP-OCR")
+    @Test fun englishPhotoUsesBundledMlKitAndTranslatesWithVox()=photo("en","ru","HELLO WORLD","мир","Google ML Kit")
+    @Test fun russianPhotoUsesOpenOcrAndTranslatesWithVox()=photo("ru","en","ПРИВЕТ МИР","world","PP-OCR")
 
     private fun photo(source:String,target:String,text:String,expected:String,backend:String) {
         val bitmap=Bitmap.createBitmap(1000,300,Bitmap.Config.ARGB_8888).apply {
@@ -30,7 +30,7 @@ class HybridOcrFlowTest {
             ui.runOnIdle {
                 state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
                 state.mode="text";state.setHistory(false);state.changeRecordImages(false);state.changeAutomaticSpeech(false)
-                state.selectTranslation("opus");state.chooseLanguage(target,false);state.chooseLanguage(source,true)
+                state.selectTranslation("vox");state.chooseLanguage(target,false);state.chooseLanguage(source,true)
                 state.mode="camera"
             }
             ui.waitUntil(30_000) { state.packages.restored.value }
@@ -42,13 +42,13 @@ class HybridOcrFlowTest {
                 assertTrue(state.cameraNotice.orEmpty(),state.cameraNotice.orEmpty().contains(backend))
                 assertTrue(state.output,state.output.contains(expected,true))
                 assertTrue(state.ocrBlocks.isNotEmpty());assertEquals(state.ocrBlocks.size,state.translatedBlocks.size)
-                assertFalse("OPUS must not allocate Index",state.ready)
+                assertEquals("vox", state.effectiveModel)
                 assertSame(bitmap,state.image)
                 assertNotNull(state.timing?.recognition);assertNotNull(state.timing?.translation);assertNull(state.timing?.synthesis)
                 assertTrue(state.timing!!.total>=state.timing!!.recognition!!+state.timing!!.translation!!)
             }
             ui.onNodeWithTag("camera.frozen").assertIsDisplayed()
-            InstrumentationRegistry.getInstrumentation().sendStatus(0,Bundle().apply { putString("stream","\nHYBRID_OCR source=$source backend=$backend photo+OPUS=${SystemClock.elapsedRealtime()-start}ms output=${state.output}\n") })
+            InstrumentationRegistry.getInstrumentation().sendStatus(0,Bundle().apply { putString("stream","\nHYBRID_OCR source=$source backend=$backend photo+VoxNexus=${SystemClock.elapsedRealtime()-start}ms output=${state.output}\n") })
         } finally { ui.runOnIdle { state.resumeCamera();state.mode="text" };bitmap.recycle() }
     }
     @Test fun cameraAndSpeechHaveExplicitSourceWhileTextCanDetectLanguage() {

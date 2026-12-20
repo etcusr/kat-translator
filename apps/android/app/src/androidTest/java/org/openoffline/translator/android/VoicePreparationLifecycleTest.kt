@@ -16,7 +16,7 @@ class VoicePreparationLifecycleTest {
         ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java] }
         ui.waitUntil(30_000) { state.packages.restored.value && !state.busy }
         ui.runOnIdle {
-            state.selectTranslation("opus");state.changeMemorySaving(false)
+            state.selectTranslation("vox");state.changeMemorySaving(false)
             state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
             state.selectRecognition(recognizer);state.mode="voice"
         }
@@ -30,15 +30,15 @@ class VoicePreparationLifecycleTest {
         var loads=0;var translationLoads=0
         ui.runOnIdle {
             assertNull(state.error);assertTrue(state.voiceReady);assertEquals("i8mm",state.recognitionRuntime)
-            loads=state.recognitionLoads;translationLoads=state.opusLoadCount
+            loads=state.recognitionLoads;translationLoads=state.voxLoadCount
         }
         ui.onNodeWithTag("voice.record").assertExists()
         ui.onNodeWithTag("mode.text").performClick()
         ui.waitUntil(20_000) { state.recognitionRuntime==null }
-        ui.runOnIdle { assertFalse(state.recognitionReady);assertTrue(state.modelReady);assertEquals(translationLoads,state.opusLoadCount) }
+        ui.runOnIdle { assertFalse(state.recognitionReady);assertTrue(state.modelReady);assertEquals(translationLoads,state.voxLoadCount) }
         ui.onNodeWithTag("mode.voice").performClick()
         ui.waitUntil(60_000) { !state.busy && state.voiceReady }
-        ui.runOnIdle { assertEquals(loads+1,state.recognitionLoads);assertEquals(translationLoads,state.opusLoadCount);state.mode="camera" }
+        ui.runOnIdle { assertEquals(loads+1,state.recognitionLoads);assertEquals(translationLoads,state.voxLoadCount);state.mode="camera" }
         ui.waitUntil(20_000) { state.recognitionRuntime==null }
         ui.runOnIdle { assertFalse(state.recognitionReady);assertTrue(state.modelReady);state.mode="voice" }
         ui.waitUntil(60_000) { !state.busy && state.voiceReady }
@@ -46,12 +46,12 @@ class VoicePreparationLifecycleTest {
         ui.waitUntil(20_000) { state.recognitionRuntime==null }
         ui.onNodeWithTag("voice.record").assertDoesNotExist()
         ui.runOnIdle {
-            assertTrue(state.modelReady);assertFalse(state.recognitionReady);assertEquals(translationLoads,state.opusLoadCount)
+            assertTrue(state.modelReady);assertFalse(state.recognitionReady);assertEquals(translationLoads,state.voxLoadCount)
             state.prepare();state.mode="text";state.mode="voice"
             assertFalse(state.voiceReady)
         }
         ui.waitUntil(90_000) { !state.busy && state.voiceReady }
-        ui.runOnIdle { assertEquals(translationLoads,state.opusLoadCount);assertEquals("i8mm",state.recognitionRuntime) }
+        ui.runOnIdle { assertEquals(translationLoads,state.voxLoadCount);assertEquals("i8mm",state.recognitionRuntime) }
     }
     @Test fun missingSelectedRecognizerNeverShowsMicrophone() {
         setup("missing-recognizer")

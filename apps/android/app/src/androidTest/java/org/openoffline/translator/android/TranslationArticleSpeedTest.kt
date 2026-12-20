@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Same articles through the real text controls for any installed backend.
- * -e backend opus|vox|index, -e partner en|de|fr|es, -e ruFile / -e partnerFile (under /data/local/tmp), -e passes N. */
+ * -e backend vox|index, -e partner en|de|fr|es, -e ruFile / -e partnerFile (under /data/local/tmp), -e passes N. */
 @RunWith(AndroidJUnit4::class)
 class TranslationArticleSpeedTest {
     val ui=createAndroidComposeRule<MainActivity>()
@@ -29,7 +29,7 @@ class TranslationArticleSpeedTest {
 
     @Test fun articlesThroughTextControls() {
         val args=InstrumentationRegistry.getArguments()
-        val backend=args.getString("backend","opus")!!
+        val backend=args.getString("backend","vox")!!
         val passes=args.getString("passes","2")!!.toInt()
         val partner=args.getString("partner","en")!!
         val cases=listOfNotNull(args.getString("ruFile")?.let { Triple("ru-$partner",read(it),"ru" to partner) },

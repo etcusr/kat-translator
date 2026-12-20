@@ -11,16 +11,14 @@ case "$GROUP" in
   ui) TESTS=(WorkspaceNavigationTest ProductInteractionTest SettingsParityTest MenuNavigationTest LauncherIconTest) ;;
   contracts) TESTS=(WayuDeviceTest MediaLanguageDeviceTest AudioImportTest) ;;
   media) TESTS=('MediaPipelineTest#piper' 'MediaPipelineTest#supertonic' 'MediaPipelineTest#wayu' 'MediaPipelineTest#omniVoice' 'MediaPipelineTest#asr' 'MediaPipelineTest#ocr') ;;
-  opus) TESTS=(OpusDeviceTest) ;;
   downloads) TESTS=(PackageDownloadServiceTest) ;;
   transfers) TESTS=(packages.PackageRepositoryLifecycleTest) ;;
   camera) TESTS=(camera.CameraPixelsDeviceTest camera.LiveCameraDeviceTest) ;;
   voice) TESTS=(VoiceImportFlowTest) ;;
   cancel) TESTS=(ProcessingCancellationTest SpeechCancellationTest) ;;
   recording) TESTS=(RecordingControlsTest HoldRecordingGestureTest) ;;
-  default) TESTS=(OpusDefaultFlowTest) ;;
   photo) TESTS=(FrozenPhotoFlowTest) ;;
-  *) echo 'Usage: test-parity.sh {ui|contracts|media|opus|downloads|transfers|camera|voice|cancel|recording|default|photo}' >&2; exit 2 ;;
+  *) echo 'Usage: test-parity.sh {ui|contracts|media|downloads|transfers|camera|voice|cancel|recording|photo}' >&2; exit 2 ;;
 esac
 APP=org.openoffline.translator.android
 OUT="$KAT_ROOT/.build/android-parity-device/${GROUP}-$(date +%Y%m%d-%H%M%S)"

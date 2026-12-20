@@ -6,7 +6,6 @@ These manifests describe Kat's pinned iOS runtime configuration. They are instal
 
 | Framework | Declaration | Evidence and scope |
 |---|---|---|
-| OpusRuntime | No required-reason API entries | Repackages SentencePiece with Abseil/Protobuf-lite; no matching API imports in the shipped framework. |
 | Python 3.13.14 (Python-Apple-support 3.13-b14) | FileTimestamp `C617.1`; SystemBootTime `35F9.1` | CPython file metadata/imports inside the app container; monotonic clock for runtime timers and elapsed intervals. Kat initializes an isolated interpreter with bundled module paths in `shared/native/app/Speech/WayuFrontend.c`, and calls the packaged Wayu frontend. |
 | TranslationRuntime | FileTimestamp `C617.1` | The linked cpp-httplib object contains `FileStat`/mmap and server file helpers using `stat`/`fstat`. Disassembly identifies those callers; this does **not** show a running HTTP server. Kat uses local model files through its translation adapter. The declaration restricts file metadata use to the app container. |
 | OmniVoiceRuntime | FileTimestamp `C617.1` | `gguf-weights.h::gf_load` calls `fstat` to get model size before mmap. Disassembly confirms calls from codec/TTS loading. Models are in the app container. |
@@ -35,4 +34,4 @@ Validation: `python3 -m unittest discover -s scripts/validation -p 'test_ios_*.p
 
 ONNX Runtime, Sherpa and FluidAudio declarations are installed separately by `install-sdk-privacy-manifests.py`; OfflineCore carries its own SwiftPM resource. See the [cross-platform SDK map and telemetry guard](../README.md). The latest iOS package has nine manifests, including the app.
 
-The packaging installer also fills missing `MinimumOSVersion=18.0` in Kat-built OmniVoiceRuntime and OpusRuntime before re-signing. Their actual Mach-O deployment targets were checked as 18.0. Existing non-empty metadata is preserved. Before upload, run `python3 scripts/validation/check_ios_framework_metadata.py /path/to/exported.app` to compare all embedded frameworks with their binary targets and the app minimum.
+The packaging installer also fills missing `MinimumOSVersion=18.0` in Kat-built OmniVoiceRuntime before re-signing. Its actual Mach-O deployment target was checked as 18.0. Existing non-empty metadata is preserved. Before upload, run `python3 scripts/validation/check_ios_framework_metadata.py /path/to/exported.app` to compare all embedded frameworks with their binary targets and the app minimum.

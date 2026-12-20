@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 def segments(text):
-    # Same boundaries as Android OpusSegments, retaining all original characters.
+    # Sentence boundaries retaining all original characters.
     rx=r'[.!?]["”»]?(\s+)(?=[A-ZА-ЯЁІЇЄҐЎ"“«])|(\n\s*\n)'
     cuts=[0]+[m.start(1) if m.group(1) else m.start(2) for m in re.finditer(rx,text)]+[len(text)]
     return [text[a:b] for a,b in zip(cuts,cuts[1:]) if b>a]

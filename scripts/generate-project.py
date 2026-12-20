@@ -43,7 +43,7 @@ product=obj('product',isa='PBXFileReference',explicitFileType='wrapper.applicati
 framework=obj('whisper',isa='PBXFileReference',lastKnownFileType='wrapper.xcframework',path='Dependencies/build/whisper.xcframework',sourceTree='<group>')
 fwbuild=obj('fwbuild',isa='PBXBuildFile',fileRef=framework)
 extra_frameworks=[]; extra_builds=[]; embedded=[]
-for name,path,dynamic in [('TranslationRuntime','translation/TranslationRuntime.xcframework',True),('SherpaOnnxC','speech/sherpa-onnx.xcframework',False),('onnxruntime','speech/onnxruntime.xcframework',False),('Python','wayu/Python.xcframework',True),('OmniVoiceRuntime','omnivoice/OmniVoiceRuntime.xcframework',True),('OpusRuntime','opus/OpusRuntime.xcframework',True)]:
+for name,path,dynamic in [('TranslationRuntime','translation/TranslationRuntime.xcframework',True),('SherpaOnnxC','speech/sherpa-onnx.xcframework',False),('onnxruntime','speech/onnxruntime.xcframework',False),('Python','wayu/Python.xcframework',True),('OmniVoiceRuntime','omnivoice/OmniVoiceRuntime.xcframework',True)]:
     ref=obj(name,isa='PBXFileReference',lastKnownFileType='wrapper.xcframework',path='Dependencies/build/'+path,sourceTree='<group>')
     extra_frameworks.append(ref)
     extra_builds.append(obj('link:'+name,isa='PBXBuildFile',fileRef=ref))
@@ -175,9 +175,6 @@ ui_ref=obj('ui-source',isa='PBXFileReference',lastKnownFileType='sourcecode.swif
 ui_product=obj('ui-product',isa='PBXFileReference',explicitFileType='wrapper.cfbundle',path='TranslatorUITests.xctest',sourceTree='BUILT_PRODUCTS_DIR')
 objects[main]['children'].append(ui_ref); objects[products]['children'].append(ui_product)
 ui_sources=obj('ui-sources',isa='PBXSourcesBuildPhase',buildActionMask='2147483647',files=[obj('ui-build',isa='PBXBuildFile',fileRef=ui_ref)],runOnlyForDeploymentPostprocessing='0')
-opus_ui_ref=obj('opus-ui-source',isa='PBXFileReference',lastKnownFileType='sourcecode.swift',path='shared/apple/tests/OpusUITests.swift',sourceTree='<group>')
-objects[main]['children'].append(opus_ui_ref)
-objects[ui_sources]['files'].append(obj('opus-ui-build',isa='PBXBuildFile',fileRef=opus_ui_ref))
 ui_configs=[]
 for name in ['Debug','Release']:
     ui_configs.append(obj('ui-config'+name,isa='XCBuildConfiguration',baseConfigurationReference=config,name=name,buildSettings={'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'app.kattranslator.uitests','GENERATE_INFOPLIST_FILE':'YES','CODE_SIGN_STYLE':'Automatic','TARGETED_DEVICE_FAMILY':'1,2','TEST_TARGET_NAME':'OfflineTranslator','SWIFT_VERSION':'5.0'}))
@@ -249,8 +246,7 @@ attach_tinyasr([targetsettings], ['iphoneos', 'iphonesimulator'])
 # the base download and the widget. Xcode creates the asset packs for App Store.
 packs = root/'Dependencies/build/compact-translation'
 if (packs/'NOTICE').is_file():
-    for tag, filename in [('kat-vox-06b', 'VoxNexus-MT-0.6B-Q4_0.gguf'),
-                          ('kat-opus-tiny', 'Kat-OPUS-Tiny-RU-EN.tar.bz2')]:
+    for tag, filename in [('kat-vox-06b', 'VoxNexus-MT-0.6B-Q4_0.gguf')]:
         if not (packs/filename).is_file():
             raise SystemExit('Incomplete compact packages. Run scripts/compact-translation.py prepare')
         ref = obj(tag, isa='PBXFileReference', lastKnownFileType='file', path=(packs/filename).relative_to(root).as_posix(), sourceTree='<group>')

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_at": "2026-12-16",
-  "default_translation": "opus-mt-big-en-zle-int8",
+  "default_translation": "auto",
   "primary_translation": "index-translate-9b-q4km",
   "acceptance_device": "Google Pixel 9 Pro",
   "android_inference_verified": false,

@@ -80,7 +80,7 @@ class GigaSpeechTest {
         ui.runOnIdle {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
             state.mode="voice";state.setHistory(false);state.changeRecordAudio(false);state.changeAutomaticSpeech(false)
-            state.changeRecognitionPreference("automatic");state.selectTranslation("opus")
+            state.changeRecognitionPreference("automatic");state.selectTranslation("vox")
             state.mode="text";state.chooseLanguage("ru",true);state.chooseLanguage("en",false);state.mode="voice"
         }
         ui.waitUntil(30000) { state.packages.restored.value }

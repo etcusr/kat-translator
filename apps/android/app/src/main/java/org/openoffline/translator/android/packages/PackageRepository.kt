@@ -62,7 +62,12 @@ class PackageRepository internal constructor(
 
     init { executor.execute {
         val start=System.nanoTime()
-        try { catalog.forEach { if (!closed) restore(it) } } finally {
+        try {
+            if (!closed && !RetiredOpus.removeFrom(packagesRoot)) {
+                android.util.Log.w("PackageRepository", "Retired package cleanup will be retried on next restore")
+            }
+            catalog.forEach { if (!closed) restore(it) }
+        } finally {
             restorationSeconds=(System.nanoTime()-start)/1e9
             mutableRestored.value = !closed
         }
@@ -91,7 +96,7 @@ class PackageRepository internal constructor(
     fun cancelAll() = states.value.filterValues { it.busy || it.phase == PackagePhase.PAUSED }.keys.forEach(::cancel)
     /** Upper bound for confirmation: the server may reject a resume and resend a part. */
     fun maximumDownloadBytes(ids: Collection<String>): Long = ids.distinct().mapNotNull(byId::get)
-        .filter { !it.importOnly && it.id != PackageCatalog.VOX_ID && installedPath(it.id) == null && states.value[it.id]?.busy != true }
+        .filter { it.id != PackageCatalog.VOX_ID && installedPath(it.id) == null && states.value[it.id]?.busy != true }
         .filter { pack -> pack.parts.any { partFile(pack, it).length() != it.byteCount } }
         .sumOf { it.downloadBytes }
 
@@ -217,8 +222,6 @@ class PackageRepository internal constructor(
             state(pack, PackagePhase.DOWNLOADING, completed + file.length())
             if (pack.id == PackageCatalog.VOX_ID) {
                 copyBundle(file, operation::check)
-            } else if (pack.importOnly) {
-                check(file.isFile && file.length() == part.byteCount) { "Установите OPUS Tiny из файла в разделе «Модели»." }
             } else operation.transfer.download(part, file, operation::check) { state(pack, PackagePhase.DOWNLOADING, completed + it) }
             state(pack, PackagePhase.VERIFYING, completed + part.byteCount)
             try { PackageIntegrity.verify(file, part.byteCount, part.sha256, operation::check) }

@@ -222,7 +222,7 @@ import OfflineCore
     var usesTinyMicrophone: Bool {
         recognitionPreference == .tinyASR && TinyASRPack.pack(for: microphoneSource) != nil
     }
-    /// The user's preference stays VoxNexus while an unsupported pair uses OPUS or Index 9B.
+    /// The user's preference stays VoxNexus while an unsupported pair uses Index 9B.
     private var initialSource: SpeechLanguage? {
         guard !languages.automaticRequested else { return nil }
         if let pair = languages.pair, packages.routesByPair,
@@ -461,7 +461,6 @@ import OfflineCore
     }
     func selectTranslation(_ selected: TranslationModel, keepAuto: Bool = false) async {
         guard !isShuttingDown, TranslationModel.selectable.contains(selected) else { return }
-        guard selected != .opusTiny || (packages.availableForSetup(.opusTiny) && !packages.managingTiny) else { return }
         guard selected != .voxNexus || packages.availableForSetup(.voxNexus) else { return }
         guard !changingTranslation, !session.isBusy, !finishing, !importingAudio, !recorder.isRecording, !recorder.starting else { return }
         let wasAuto = packages.autoTranslation

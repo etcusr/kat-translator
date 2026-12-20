@@ -54,24 +54,6 @@ private actor CameraMT: TranslationBackend {
 }
 @MainActor final class ImageTranslationTests: XCTestCase {
 
-    func testOpusReadyBlocksPreserveBoxesAndChargeBatchTimeOnce() async {
-        let backend = CameraMT(); await backend.finish(); await backend.setReadySeconds(0.5)
-        let session = ImageTranslationSession(backend: RetainedTranslationBackend(base: backend))
-        await session.prepare(URL(fileURLWithPath: "/fixture"), model: .opusBig)
-        let first = block("First paragraph. Still the same block.")
-        let second = block("Second block.", x: 0.5)
-        let repeated = ImageTextBlock(text: first.text, box: .init(x: 0, y: 0.5, width: 0.4, height: 0.1))
-        session.submit([first, second, repeated], source: .english, target: .russian)
-        await session.waitForIdle()
-        let requests = await backend.readyInputs
-        XCTAssertEqual(requests, [[first.text, second.text]], "Ready OCR uses the existing block boundaries and one copy of a cache key")
-        XCTAssertEqual(session.translated.map(\.original), [first.text, second.text, repeated.text])
-        XCTAssertEqual(session.translated.map(\.box), [first.box, second.box, repeated.box])
-        XCTAssertEqual(session.translated.map(\.translation), ["translated " + first.text, "translated " + second.text, "translated " + first.text])
-        XCTAssertEqual(session.timing?.translationSeconds, 0.5, "Shared batch time is charged once, not once per box")
-        XCTAssertTrue(session.complete)
-        await session.close()
-    }
 
     func testDocumentContextAcrossBlocksAndNoCacheFromDifferentScene() async throws {
         let backend = CameraMT(); await backend.finish()
@@ -101,7 +83,7 @@ private actor CameraMT: TranslationBackend {
     }
 
     func testWholeImageProgressSurvivesLocalChunkResetsAndCachedBlocks() async throws {
-        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+        for model in [TranslationModel.index9B, .voxNexus] {
             let backend = CameraMT(); await backend.holdRequests()
             let session = ImageTranslationSession(backend: backend)
             await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
@@ -303,7 +285,7 @@ private actor CameraMT: TranslationBackend {
         ImageTextBlock(text: text, box: ImageTextBox(x: x, y: 0.2, width: 0.4, height: 0.1))
     }
     func testLatestSceneNeverGetsOldLabelsAndRepeatedTextUsesCache() async {
-        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+        for model in [TranslationModel.index9B, .voxNexus] {
             let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
             await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
             session.submit([block("old")], source: .english)
@@ -331,7 +313,7 @@ private actor CameraMT: TranslationBackend {
         XCTAssertTrue(session.complete)
     }
     func testCloseWaitsForNativeWorkAndDoesNotPublishItsResult() async {
-        for model in [TranslationModel.index9B, .opusBig, .opusDirections] {
+        for model in [TranslationModel.index9B, .voxNexus] {
             let backend = CameraMT(); let session = ImageTranslationSession(backend: backend)
             await session.prepare(URL(fileURLWithPath: "/fixture"), model: model)
             session.submit([block("old")], source: .english)

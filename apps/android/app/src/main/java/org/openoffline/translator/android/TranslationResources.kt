@@ -4,11 +4,11 @@ package org.openoffline.translator.android
 internal class TranslationResources<I : AutoCloseable, O : AutoCloseable> : AutoCloseable {
     @Volatile var index: I? = null
     var indexLease: AutoCloseable? = null
-    @Volatile var opus: O? = null
-    var opusLease: AutoCloseable? = null
-    fun useIndex() { opus?.close(); opus = null; opusLease?.close(); opusLease = null }
-    fun useOpus() { index?.close(); index = null; indexLease?.close(); indexLease = null }
-    override fun close() { useIndex(); useOpus() }
+    @Volatile var vox: O? = null
+    var voxLease: AutoCloseable? = null
+    fun useIndex() { vox?.close(); vox = null; voxLease?.close(); voxLease = null }
+    fun useVox() { index?.close(); index = null; indexLease?.close(); indexLease = null }
+    override fun close() { useIndex(); useVox() }
 }
 
 internal object TranslationRouting {

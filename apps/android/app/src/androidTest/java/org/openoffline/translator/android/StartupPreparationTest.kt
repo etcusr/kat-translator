@@ -13,8 +13,8 @@ import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class StartupPreparationTest {
-    private val startupModel=InstrumentationRegistry.getArguments().getString("katStartupModel","opus")
-        .also { require(it=="opus" || it=="vox") }
+    private val startupModel=InstrumentationRegistry.getArguments().getString("katStartupModel","vox")
+        .also { require(it=="index" || it=="vox") }
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(RuleChain.outerRule(object:ExternalResource() {
         override fun before() { check(InstrumentationRegistry.getInstrumentation().targetContext.getSharedPreferences("kat",0).edit()
@@ -31,9 +31,8 @@ class StartupPreparationTest {
             assertNull(state.error)
             assertEquals(startupModel,state.effectiveModel)
             assertTrue(state.modelReady)
-            val opusLoads=if(startupModel=="opus")1 else 0
-            assertEquals(opusLoads,state.opusLoadCount)
-            assertEquals(opusLoads,state.opusWeightLoadCount)
+            val voxLoads=if(startupModel=="vox")1 else 0
+            assertEquals(voxLoads,state.voxLoadCount)
         }
         ui.onNodeWithTag("voice.prepare").assertDoesNotExist()
         ui.runOnUiThread { ui.activity.setContent { Processing(state,checkingPackages=true) } }

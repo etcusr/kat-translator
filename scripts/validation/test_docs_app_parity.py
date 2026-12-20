@@ -19,20 +19,9 @@ DOCS_RU = [ROOT / "docs/CURRENT_STATE.ru.md", ROOT / "docs/ARCHITECTURE.ru.md"]
 
 
 def facts():
-    directions = json.loads((CATALOGS / "opus-direction-packages.json").read_text())
     capabilities = json.loads((CATALOGS / "android-capabilities.json").read_text())
-    languages = {lang for d in directions for lang in d["sources"] + d["targets"]}
-    english = {t for d in directions if "en" in d["sources"] for t in d["targets"]} | \
-              {s for d in directions if "en" in d["targets"] for s in d["sources"]}
-    hosted = sum("HOSTING-PENDING" not in d["parts"][0]["remoteURL"] for d in directions)
     return {
-        "opus languages": len(languages),
-        "apple opus languages": len(languages - {"uk"}),
         "apple index languages": len(set(capabilities["index"]) - {"uk"}),
-        "opus directions": len(directions),
-        "opus hosted": hosted,
-        "opus manual": len(directions) - hosted,
-        "opus english partners": len(english - {"en"}),
         "index languages": len(capabilities["index"]),
         "ultra languages": len(capabilities["ultra"]),
         "omnilingual languages": len(capabilities["omnilingual"]),
@@ -56,23 +45,11 @@ def app_code():
 
 # (fact, pattern, where): where is "app" (strings), "code", "docs" (Russian) or "docs_en".
 CLAIMS = [
-    ("apple opus languages", r"(\d+) языка через направления OPUS", "apple"),
     ("apple index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "apple"),
-    ("opus languages", r"(\d+) языков через направления OPUS", "app"),
-    ("opus english partners", r"EN ↔ ~(\d+) язык", "docs"),
-    ("opus directions", r"(\d+) OPUS-направлени", "docs"),
-    ("opus directions", r"OPUS-MT Big — (\d+) направлени", "docs"),
-    ("opus hosted", r"скачиваются (\d+) направлени", "docs"),
-    ("opus manual", r"остальные (\d+) — ручная установка", "docs"),
-    ("opus english partners", r"EN ↔ ~(\d+) languages", "docs_en"),
-    ("opus directions", r"(\d+) OPUS directions", "docs_en"),
-    ("opus directions", r"OPUS-MT Big — (\d+) directions", "docs_en"),
-    ("opus hosted", r"(\d+) directions are downloadable", "docs_en"),
-    ("opus manual", r"the remaining (\d+) require manual installation", "docs_en"),
     ("index languages", r"Index[^.\n\"]{0,30}?(\d+) язык", "android"),
     ("apple index languages", r"^(\d+) языков(?: ·|\.)", "apple"),
     ("apple index languages", r'case \.index9B: return L10n\.text\("(\d+) языков"\)', "code"),
-    ("index languages", r'else tr\("(\d+) языков"\)', "code"),
+    ("index languages", r'\+tr\("(\d+) языков"\)', "code"),
     ("ultra languages", r"Ultra поддерживает (\d+) язык", "app"),
     ("omnilingual languages", r"Omnilingual добавляет голосовой ввод для (\d+) язык", "app"),
     ("supertonic languages", r"Supertonic[^.\n\"]{0,40}?(\d+) язык", "app"),
@@ -94,14 +71,18 @@ class DocsAppParityTests(unittest.TestCase):
                 self.assertTrue(found, f"no text matches {pattern!r} in {where}; update the claim")
                 self.assertEqual(set(found), {values[fact]}, f"{fact}: catalog has {values[fact]}")
 
-    def test_default_android_opus_package_description(self):
-        # The detail sheet lists the languages of this pack separately from the entire catalog.
-        source = (ANDROID / "org/openoffline/translator/android/packages/PackageCatalog.kt").read_text()
-        match = re.search(r'OfflinePackage\("opus-mt-big-en-zle-int8".*?setOf\(([^)]+)\)', source)
-        self.assertIsNotNone(match)
-        self.assertEqual(set(re.findall(r'"([a-z]+)"', match.group(1))), {"en", "ru", "uk", "be"})
-        self.assertTrue(any("этот пакет: английский ↔ русский, украинский, белорусский" in s
-                            for s in app_strings()))
+    def test_translation_catalog_not_tied_to_retired_packages(self):
+        self.assertFalse(list(CATALOGS.glob("opus*.json")))
+        self.assertFalse(any("opus" in literal.lower() for literal in app_strings()))
+        core = ROOT / "shared/packages/OfflineCore/Sources/OfflineCore"
+        catalog = (core / "LanguageSelection.swift").read_text()
+        android = json.loads((CATALOGS / "android-capabilities.json").read_text())["index"]
+        apple = set(re.findall(r'\.init\(id: "([^"]+)"', catalog)) - {"uk", "zh-Hant"}
+        self.assertEqual(apple, (set(android) - {"uk"}) | {"ban"})
+        for project in ("ios/OfflineTranslator", "macos/KatTranslatorMac"):
+            self.assertNotIn("opus", (ROOT / f"apps/{project}.xcodeproj/project.pbxproj").read_text().lower())
+        for script in ("generate-project.py", "generate-macos-project.py", "bundle-macos-runtimes.py", "compact-translation.py"):
+            self.assertNotIn("opus", (ROOT / "scripts" / script).read_text().lower())
 
     def test_current_state_versions_match_builds(self):
         gradle = (ROOT / "apps/android/app/build.gradle.kts").read_text()

@@ -4,6 +4,25 @@ import OfflineCore
 extension PackageDownloadCoordinator {
     func removeRetiredTranslationModels() async {
         let defaults = UserDefaults.standard
+        // A previous release may have migrated the selection without reclaiming disk space.
+        // Retry on failure. Only reconnect to an OPUS session that had a pending transfer.
+        do {
+            let root = ModelDownloader.root
+            let pending = try await Task.detached(priority: .utility) { try RetiredOpus.pendingTransfers(root: root) }.value
+            for transfer in pending {
+                let configuration = URLSessionConfiguration.background(withIdentifier: ModelDownloader.sessionID + "." + transfer.id)
+                let session = URLSession(configuration: configuration, delegate: RetiredDownloadDelegate(), delegateQueue: nil)
+                for task in await session.allTasks { task.cancel() }
+                // Return paused data to URLSession for disposal without resuming the download.
+                if let data = transfer.resumeData, !data.isEmpty {
+                    session.downloadTask(withResumeData: data).cancel()
+                }
+                session.invalidateAndCancel()
+            }
+            try await Task.detached(priority: .utility) { try RetiredOpus.removeFiles(root: root) }.value
+        } catch {
+            reportRetiredTranslationError(error)
+        }
         let indexKey = "removedIndexTranslate2BV1"
         if !defaults.bool(forKey: indexKey) {
             let identifier = ModelDownloader.sessionID + "." + RetiredTranslationModels.index2BID

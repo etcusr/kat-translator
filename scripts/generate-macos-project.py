@@ -42,7 +42,7 @@ for p in sorted((root/'apps/macos').rglob('*')):
  phase=ns['sources'] if p.suffix=='.swift' else ns['resources']
  objects[phase]['files'].append(obj('macbuild:'+rel,isa='PBXBuildFile',fileRef=ref))
 frameworks=[]
-for name,path in [('Whisper','macos/libwhisper.a'),('Translation','macos/libTranslationRuntime.dylib'),('Sherpa','speech-macos/sherpa-onnx.xcframework'),('Onnx','macos/libonnxruntime.dylib'),('Python','macos/libpython3.11.dylib'),('Omni','omnivoice/OmniVoiceRuntime.xcframework'),('Opus','opus/OpusRuntime.xcframework')]:
+for name,path in [('Whisper','macos/libwhisper.a'),('Translation','macos/libTranslationRuntime.dylib'),('Sherpa','speech-macos/sherpa-onnx.xcframework'),('Onnx','macos/libonnxruntime.dylib'),('Python','macos/libpython3.11.dylib'),('Omni','omnivoice/OmniVoiceRuntime.xcframework')]:
  if name=='Python':path=mac_profile['python'].removeprefix('Dependencies/build/')+'/lib/libpython3.11.dylib'
  ref=obj('macfw:'+name,isa='PBXFileReference',lastKnownFileType='wrapper.xcframework' if path.endswith('.xcframework') else 'archive.ar' if path.endswith('.a') else 'compiled.mach-o.dylib',path='Dependencies/build/'+path,sourceTree='<group>')
  objects[ns['main']]['children'].append(ref);frameworks.append(obj('maclink:'+name,isa='PBXBuildFile',fileRef=ref))
@@ -86,7 +86,6 @@ test_targets=[]
 for name,folder,kind in [('MacRuntimeTests','runtime','unit-test'),('MacUITests','ui','ui-testing')]:
  refs=[]
  test_files = sorted((root/'apps/macos/tests'/folder).glob('*.swift'))
- if name == 'MacUITests': test_files.append(root/'shared/apple/tests/OpusUITests.swift')
  if name == 'MacRuntimeTests': test_files.append(root/'tests/benchmarks/VoiceOriginalIntegrationTests.swift')
  if name == 'MacRuntimeTests' and os.environ.get('KAT_ARTICLE_BENCHMARK_BUILD') == '1':
   test_files.append(root/'tests/benchmarks/ArticleDeviceBenchmarkTests.swift')

@@ -14,7 +14,7 @@ APPLE = ROOT / "shared/apple"
 ANDROID = ROOT / "apps/android/app/src/main/java"
 CONTENT_ID = re.compile(r'"(\w+)\.(?:original|translation|source|target)\.text"')
 # Screens whose every font comes from AppPlatform; extend as other screens are cleaned up.
-PANEL_SCREENS = ["Models/LanguageSetupView.swift", "Models/OpusDirectionsView.swift"]
+PANEL_SCREENS = ["Models/LanguageSetupView.swift"]
 FONT = re.compile(r"\.font\((AppPlatform\.\w+)\)")
 
 

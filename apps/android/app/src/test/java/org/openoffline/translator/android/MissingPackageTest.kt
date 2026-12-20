@@ -7,10 +7,10 @@ import java.io.File
 
 class MissingPackageTest {
     @Test fun retiredSelectionReturnsToAutoAndKeepsSupportedManualChoices() {
-        for (old in listOf("index2b", "index-translate-2b-q4km", null, "")) {
+        for (old in listOf("index2b", "index-translate-2b-q4km", "tiny", "opus", "opus-tc-big-directions", null, "")) {
             assertEquals(AUTO_TRANSLATION, supportedTranslation(old))
         }
-        for (current in listOf("auto", "index", "vox", "tiny", "opus")) {
+        for (current in listOf("auto", "index", "vox")) {
             assertEquals(current, supportedTranslation(current))
         }
     }
@@ -21,12 +21,32 @@ class MissingPackageTest {
         val path=File("installed")
         assertSame(path,requirePackagePath("any",path) { "unused" })
     }
-    @Test fun translationHintDownloadsThePairPackage() {
-        assertEquals(PackageCatalog.INDEX_ID,translationPackageFor("index",null))
-        assertNull(translationPackageFor("index2b","opus-route"))
-        assertEquals("opus-mt-de-en",translationPackageFor("opus","opus-mt-de-en"))
-        assertEquals(PackageCatalog.INDEX_ID,translationPackageFor("opus",null))
-        assertNull(translationPackageFor("unknown",null))
+    @Test fun translationHintOnlyOffersCurrentModels() {
+        assertEquals(PackageCatalog.INDEX_ID, translationPackageFor("index"))
+        assertEquals(PackageCatalog.VOX_ID, translationPackageFor("vox"))
+        for (old in listOf("index2b", "opus", "tiny", "unknown")) assertNull(translationPackageFor(old))
+    }
+    @Test fun onlineSelectionDoesNotRequireLocalWeights() {
+        val online = TranslationLanguages.choices(true)
+        assertEquals(151, online.size)
+        assertEquals(online.size, TranslationLanguages.byId.size)
+        assertEquals(setOf("ban"), (online - TranslationLanguages.choices(false).toSet()).map { it.id }.toSet())
+    }
+    @Test fun translationChoiceDependsOnThePairAndAvailability() {
+        val offline = TranslationLanguages.choices(false)
+        assertEquals(150, offline.size)
+        val languages = PackageCatalog.voxLanguages
+        for (from in offline) for (to in offline) if (from != to) {
+            val covered = from.id in languages && to.id in languages
+            val expected = if (covered) "vox" else "index"
+            assertEquals(expected, TranslationLanguages.resolveOffline(from.id, to.id, AUTO_TRANSLATION) { true })
+            assertEquals("index", TranslationLanguages.resolveOffline(from.id, to.id, "index") { true })
+            assertEquals("index", TranslationLanguages.resolveOffline(from.id, to.id, AUTO_TRANSLATION) { it == "index" })
+            assertEquals(if (covered) "vox" else null,
+                TranslationLanguages.resolveOffline(from.id, to.id, AUTO_TRANSLATION) { it == "vox" })
+        }
+        assertNull(TranslationLanguages.resolveOffline("ru", "en", AUTO_TRANSLATION) { false })
+        assertNull(TranslationLanguages.resolveOffline("ru", "ban", AUTO_TRANSLATION) { true })
     }
     @Test fun noticeActionsAreLocalized() {
         assertEquals("Download",UiStrings.text("Скачать",language="en"))

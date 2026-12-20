@@ -34,7 +34,7 @@ class PrivacyPackagingTests(unittest.TestCase):
             self.assertIn('test-identity', command)
         runner = Mock(side_effect=sign)
         self.module.install(self.app, identity='test-identity', runner=runner)
-        self.assertEqual(runner.call_count, 4)
+        self.assertEqual(runner.call_count, 3)
 
     def test_unsigned_and_repeat_install(self):
         runner = Mock()
@@ -47,14 +47,14 @@ class PrivacyPackagingTests(unittest.TestCase):
     def test_own_framework_minimum_ios_is_set_before_signing(self):
         def sign(command, **kwargs):
             bundle = Path(command[-1])
-            if bundle.stem in ('OpusRuntime', 'OmniVoiceRuntime'):
+            if bundle.stem == 'OmniVoiceRuntime':
                 info = plistlib.loads((bundle / 'Info.plist').read_bytes())
                 self.assertEqual(info['MinimumOSVersion'], '18.0')
         self.module.install(self.app, identity='test-identity', runner=sign)
 
     def test_existing_higher_framework_minimum_is_preserved(self):
-        p = self.app / 'Frameworks/OpusRuntime.framework/Info.plist'
-        p.write_bytes(plistlib.dumps({'CFBundleExecutable': 'OpusRuntime', 'MinimumOSVersion': '19.0'}))
+        p = self.app / 'Frameworks/OmniVoiceRuntime.framework/Info.plist'
+        p.write_bytes(plistlib.dumps({'CFBundleExecutable': 'OmniVoiceRuntime', 'MinimumOSVersion': '19.0'}))
         self.module.install(self.app, identity=None)
         self.assertEqual(plistlib.loads(p.read_bytes())['MinimumOSVersion'], '19.0')
 
@@ -79,7 +79,7 @@ class PrivacyPackagingTests(unittest.TestCase):
             self.assertFalse(data['NSPrivacyTracking'])
             self.assertEqual(data['NSPrivacyCollectedDataTypes'], [])
             reasons = {entry['NSPrivacyAccessedAPIType']: entry['NSPrivacyAccessedAPITypeReasons'] for entry in data['NSPrivacyAccessedAPITypes']}
-            expected = {} if name == 'OpusRuntime' else {'NSPrivacyAccessedAPICategoryFileTimestamp': ['C617.1']}
+            expected = {'NSPrivacyAccessedAPICategoryFileTimestamp': ['C617.1']}
             if name == 'Python':
                 expected['NSPrivacyAccessedAPICategorySystemBootTime'] = ['35F9.1']
             self.assertEqual(reasons, expected)

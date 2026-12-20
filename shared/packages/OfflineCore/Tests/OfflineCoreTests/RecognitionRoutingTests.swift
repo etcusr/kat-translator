@@ -148,7 +148,7 @@ final class ModelMemoryAdviceTests: XCTestCase {
         XCTAssertFalse(ModelMemoryAdvice.recommended(.mil12B, physicalMemory: 24_000_000_000))
         XCTAssertFalse(ModelMemoryAdvice.recommended(.qwen9B, physicalMemory: 8_000_000_000))
         XCTAssertFalse(ModelMemoryAdvice.recommended(.gemma4B, physicalMemory: 7_600_000_000))
-        XCTAssertTrue(ModelMemoryAdvice.recommended(.opusBig, physicalMemory: 7_600_000_000))
+        XCTAssertFalse(ModelMemoryAdvice.recommended(.opusBig, physicalMemory: 7_600_000_000))
         XCTAssertFalse(ModelMemoryAdvice.recommended(.gemma4B, physicalMemory: 4_000_000_000))
     }
 }

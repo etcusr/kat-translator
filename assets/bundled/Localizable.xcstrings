@@ -1074,35 +1074,6 @@
         }
       }
     },
-    "По скорости вычислений выбираю переводчик для работы без интернета.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "По скорости вычислений выбираю переводчик для работы без интернета."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Processing speed helps choose a translator for offline use."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La velocidad de cálculo ayuda a elegir un traductor sin conexión."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İşlem hızı çevrimdışı çevirmenin seçiminde kullanılır."
-          }
-        }
-      }
-    },
     "Перевод в обе стороны": {
       "extractionState": "manual",
       "localizations": {
@@ -3778,34 +3749,6 @@
         }
       }
     },
-    "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With OPUS Tiny or VoxNexus, Auto uses tinyasr for supported languages and Whisper or Meta for other languages."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con OPUS Tiny o VoxNexus, el modo automático elige tinyasr para los idiomas compatibles y Whisper o Meta para los demás."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomatik mod, OPUS Tiny veya VoxNexus ile desteklenen dillerde tinyasr, diğer dillerde Whisper veya Meta kullanır."
-          }
-        }
-      }
-    },
     "Условия VoxNexus и Gemma": {
       "localizations": {
         "ru": {
@@ -3890,34 +3833,6 @@
         }
       }
     },
-    "Быстрый перевод на устройствах с ограниченной памятью.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Быстрый перевод на устройствах с ограниченной памятью."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fast translation on devices with limited memory."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traducción rápida en dispositivos con memoria limitada."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınırlı belleğe sahip cihazlarda hızlı çeviri."
-          }
-        }
-      }
-    },
     "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты.": {
       "localizations": {
         "ru": {
@@ -3942,62 +3857,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "VoxNexus 31 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin."
-          }
-        }
-      }
-    },
-    "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny uses the least memory and only supports Russian and English."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny es el que menos memoria usa y solo admite ruso e inglés."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny en az belleği kullanır ve yalnızca Rusça ile İngilizceyi destekler."
-          }
-        }
-      }
-    },
-    "Автовыбор учитывает пару языков, память и установленные модели.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Автовыбор учитывает пару языков, память и установленные модели."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auto considers the language pair, memory and installed models."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La selección automática tiene en cuenta el par de idiomas, la memoria y los modelos instalados."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomatik seçim dil çiftini, belleği ve yüklü modelleri dikkate alır."
           }
         }
       }
@@ -4086,62 +3945,6 @@
         }
       }
     },
-    "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import the package and select OPUS Tiny. Russian and English only. Auto never selects Tiny."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importa el paquete y elige OPUS Tiny. Solo ruso e inglés. El modo automático nunca selecciona Tiny."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paketi içe aktarın ve OPUS Tiny’yi seçin. Yalnızca Rusça ve İngilizce. Otomatik mod Tiny’yi seçmez."
-          }
-        }
-      }
-    },
-    "Не удалось установить OPUS Tiny. Проверьте файл и свободное место.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось установить OPUS Tiny. Проверьте файл и свободное место."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not install OPUS Tiny. Check the file and available storage."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo instalar OPUS Tiny. Comprueba el archivo y el espacio disponible."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny yüklenemedi. Dosyayı ve boş alanı kontrol edin."
-          }
-        }
-      }
-    },
     "Пакет проверен": {
       "localizations": {
         "ru": {
@@ -4166,146 +3969,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket doğrulandı"
-          }
-        }
-      }
-    },
-    "Проверяю пакет OPUS Tiny…": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверяю пакет OPUS Tiny…"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifying the OPUS Tiny package…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verificando el paquete de OPUS Tiny…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny paketi doğrulanıyor…"
-          }
-        }
-      }
-    },
-    "Импортировать OPUS Tiny": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Импортировать OPUS Tiny"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import OPUS Tiny"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar OPUS Tiny"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny’yi içe aktar"
-          }
-        }
-      }
-    },
-    "Удалить OPUS Tiny?": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить OPUS Tiny?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove OPUS Tiny?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Eliminar OPUS Tiny?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny silinsin mi?"
-          }
-        }
-      }
-    },
-    "Для OPUS Tiny выберите русский и английский.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для OPUS Tiny выберите русский и английский."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select Russian and English for OPUS Tiny."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige ruso e inglés para OPUS Tiny."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS Tiny için Rusça ve İngilizceyi seçin."
-          }
-        }
-      }
-    },
-    "Установите OPUS Tiny из файла в разделе «Модели».": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Установите OPUS Tiny из файла в разделе «Модели»."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import the OPUS Tiny file in Models."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importa el archivo de OPUS Tiny en Modelos."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modeller bölümünde OPUS Tiny dosyasını içe aktarın."
           }
         }
       }
@@ -4749,36 +4412,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "201 dil ve lehçe"
-          }
-        }
-      }
-    },
-    "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский": {
-      "comment": "OPUS optional translation model.",
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "34 languages across OPUS directions · this pack: English ↔ Russian, Belarusian"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "34 idiomas en las direcciones de OPUS · este paquete: inglés ↔ ruso, bielorruso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS yönlerinde 34 dil · bu paket: İngilizce ↔ Rusça, Belarusça"
           }
         }
       }
@@ -5787,7 +5420,6 @@
       }
     },
     "Английский ↔ русский и белорусский. Обе модели входят в один пакет.": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -8049,36 +7681,6 @@
         }
       }
     },
-    "Для OPUS выберите английский на одной из сторон": {
-      "comment": "OPUS optional translation model.",
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для OPUS выберите английский на одной из сторон"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For OPUS, choose English on one side"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para OPUS, elija inglés en uno de los lados"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS için dillerden biri İngilizce olmalıdır"
-          }
-        }
-      }
-    },
     "Для OmniVoice сейчас недостаточно памяти. Выберите более лёгкий голос или закройте другие приложения.": {
       "localizations": {
         "en": {
@@ -10257,7 +9859,6 @@
       }
     },
     "Источник компактных файлов": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -10733,7 +10334,6 @@
       }
     },
     "Компактный офлайн-переводчик · меньше загрузка и расход памяти": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -10852,7 +10452,6 @@
       }
     },
     "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B.": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -10882,7 +10481,6 @@
       }
     },
     "Меньше расход памяти, чем у моделей 4B–9B": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -10937,34 +10535,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ses değiştiriliyor…"
-          }
-        }
-      }
-    },
-    "Много памяти · для поддерживаемых пар можно выбрать OPUS Big": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Много памяти · для поддерживаемых пар можно выбрать OPUS Big"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "High memory use · consider OPUS Big for supported pairs"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uso elevado de memoria · considere OPUS Big para los pares compatibles"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yüksek bellek kullanımı · desteklenen dil çiftleri için OPUS Big'i değerlendirin"
           }
         }
       }
@@ -15754,7 +15324,6 @@
       }
     },
     "Перед удалением активная обработка остановится. Пакет можно скачать снова.": {
-      "comment": "OPUS optional translation model.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -22512,34 +22081,6 @@
         }
       }
     },
-    "Эта модель требует много памяти. Для поддерживаемых языковых пар OPUS Big расходует меньше памяти; работоспособность Index на этом устройстве не подтверждена.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Эта модель требует много памяти. Для поддерживаемых языковых пар OPUS Big расходует меньше памяти; работоспособность Index на этом устройстве не подтверждена."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This model uses a lot of memory. OPUS Big uses less for supported language pairs; Index has not been validated on this device."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este modelo usa mucha memoria. OPUS Big usa menos para los pares compatibles; Index no se ha validado en este dispositivo."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu model çok bellek kullanır. Desteklenen dil çiftlerinde OPUS Big daha az kullanır; Index bu cihazda doğrulanmadı."
-          }
-        }
-      }
-    },
     "Эта пара языков не подключена для выбранной модели. Выберите другую модель или языки.": {
       "comment": "UI. Packages/OfflineCore/Sources/OfflineCore/SpeechBackends.swift",
       "extractionState": "manual",
@@ -23146,34 +22687,6 @@
         }
       }
     },
-    "Мощное устройство: Index 9B для всех языков.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Мощное устройство: Index 9B для всех языков."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powerful device: Index 9B for all languages."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dispositivo potente: Index 9B para todos los idiomas."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Güçlü cihaz: tüm diller için Index 9B."
-          }
-        }
-      }
-    },
     "Рекомендуется": {
       "localizations": {
         "ru": {
@@ -23198,34 +22711,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önerilen"
-          }
-        }
-      }
-    },
-    "Отдельные направления OPUS": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отдельные направления OPUS"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Separate OPUS directions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direcciones OPUS independientes"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayrı OPUS yönleri"
           }
         }
       }
@@ -23286,38 +22771,7 @@
         }
       }
     },
-    "OPUS · направления перевода": {
-      "comment": "OPUS direction packages screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS · направления перевода"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS · translation directions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS · direcciones de traducción"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS · çeviri yönleri"
-          }
-        }
-      }
-    },
     "Установлено %@ из %@": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23347,7 +22801,6 @@
       }
     },
     "Отдельные модели для пар языков без английского пакета. В режиме «Авто» нужные направления добавляются при настройке языков.": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23377,7 +22830,6 @@
       }
     },
     "Выбрать направления": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23406,38 +22858,7 @@
         }
       }
     },
-    "Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар.": {
-      "comment": "OPUS direction packages screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select the directions you need. Each direction is a separate OPUS model of about 240 MB; one model can serve several pairs."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seleccione las direcciones necesarias. Cada dirección es un modelo OPUS de unos 240 MB; un modelo puede servir para varios pares."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gerekli yönleri seçin. Her yön yaklaşık 240 MB'lık ayrı bir OPUS modelidir; bir model birden fazla dil çiftine hizmet edebilir."
-          }
-        }
-      }
-    },
     "Скачивание направлений…": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23467,7 +22888,6 @@
       }
     },
     "К загрузке: ": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23497,7 +22917,6 @@
       }
     },
     "моделей: ": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23527,7 +22946,6 @@
       }
     },
     "Часть направлений пока устанавливается только вручную.": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23556,38 +22974,7 @@
         }
       }
     },
-    "Направления OPUS": {
-      "comment": "OPUS direction packages screen.",
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Направления OPUS"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS directions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direcciones OPUS"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OPUS yönleri"
-          }
-        }
-      }
-    },
     "установлено": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23617,7 +23004,6 @@
       }
     },
     "скачивается": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23647,7 +23033,6 @@
       }
     },
     "вручную": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23677,7 +23062,6 @@
       }
     },
     "Выбрано": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23707,7 +23091,6 @@
       }
     },
     "Не выбрано": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -23737,7 +23120,6 @@
       }
     },
     "нет модели": {
-      "comment": "OPUS direction packages screen.",
       "extractionState": "manual",
       "localizations": {
         "ru": {
@@ -25111,87 +24493,318 @@
         }
       }
     },
-    "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B.": {
+    "Index 9B поддерживает 149 языков.": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kat uses VoxNexus for supported pairs. Other pairs use an installed OPUS model or Index 9B. If neither is installed, Kat offers an OPUS download for that direction when available, or Index 9B."
-          }
-        },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B."
+            "value": "Index 9B поддерживает 149 языков."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index 9B supports 149 languages."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat usa VoxNexus para los pares compatibles. Para los demás usa OPUS o Index 9B si están instalados. Si faltan, ofrece descargar OPUS para esa dirección cuando esté disponible o Index 9B."
+            "value": "Index 9B admite 149 idiomas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat desteklenen dil çiftlerinde VoxNexus kullanır. Diğer çiftlerde yüklü OPUS veya Index 9B kullanılır. İkisi de yüklü değilse Kat varsa o yön için OPUS indirmeyi, yoksa Index 9B indirmeyi önerir."
+            "value": "Index 9B 149 dili destekler."
           }
         }
       }
     },
-    "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков.": {
+    "VoxNexus для 31 языка и Index 9B для 149 языков.": {
+      "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков."
+            "value": "VoxNexus для 31 языка и Index 9B для 149 языков."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus supports 31 languages, OPUS Tiny supports Russian and English, OPUS Big offers individual directions, and Index 9B supports 149 languages."
+            "value": "VoxNexus covers 31 languages and Index 9B covers 149."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus admite 31 idiomas, OPUS Tiny admite ruso e inglés, OPUS Big ofrece direcciones individuales e Index 9B admite 149 idiomas."
+            "value": "VoxNexus admite 31 idiomas e Index 9B admite 149."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus 31 dili, OPUS Tiny Rusça ve İngilizceyi, OPUS Big belirli çeviri yönlerini ve Index 9B 149 dili destekler."
+            "value": "VoxNexus 31 dili, Index 9B ise 149 dili destekler."
           }
         }
       }
     },
-    "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления.": {
+    "Автовыбор учитывает пару языков и установленные модели.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления."
+            "value": "Автовыбор учитывает пару языков и установленные модели."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B supports 149 languages. OPUS Big offers separate downloads by direction."
+            "value": "Auto considers the language pair and installed models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B admite 149 idiomas. OPUS Big permite descargar cada dirección por separado."
+            "value": "La selección automática tiene en cuenta el par de idiomas y los modelos instalados."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B 149 dili destekler. OPUS Big için her çeviri yönünü ayrı indirebilirsiniz."
+            "value": "Otomatik seçim dil çiftini ve yüklü modelleri dikkate alır."
+          }
+        }
+      }
+    },
+    "Быстрый перевод для поддерживаемых пар на любом устройстве.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый перевод для поддерживаемых пар на любом устройстве."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast translation for supported language pairs on any device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción rápida para pares de idiomas compatibles en cualquier dispositivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm cihazlarda desteklenen dil çiftleri için hızlı çeviri."
+          }
+        }
+      }
+    },
+    "Для остальных языковых пар или ручного выбора.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для остальных языковых пар или ручного выбора."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For other language pairs or when selected manually."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para otros pares de idiomas o para la selección manual."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer dil çiftleri veya elle seçim için."
+          }
+        }
+      }
+    },
+    "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat uses VoxNexus for supported pairs. Other pairs require Index 9B or online translation with ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat usa VoxNexus para los pares compatibles. Los demás requieren Index 9B o traducción en línea con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat desteklenen dil çiftleri için VoxNexus kullanır. Diğer çiftler için Index 9B veya ChatGPT ile çevrimiçi çeviri gerekir."
+          }
+        }
+      }
+    },
+    "Для этой пары доступен только онлайн-перевод через ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этой пары доступен только онлайн-перевод через ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This pair is only available online with ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este par solo está disponible en línea con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dil çifti yalnızca ChatGPT ile çevrimiçi olarak kullanılabilir."
+          }
+        }
+      }
+    },
+    "Много памяти · для поддерживаемых пар можно выбрать VoxNexus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Много памяти · для поддерживаемых пар можно выбрать VoxNexus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High memory use · choose VoxNexus for supported pairs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso elevado de memoria · elige VoxNexus para los pares compatibles"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek bellek kullanımı · desteklenen dil çiftleri için VoxNexus seçilebilir"
+          }
+        }
+      }
+    },
+    "Оцениваю скорость перевода. Модель подбирается для каждой пары языков.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцениваю скорость перевода. Модель подбирается для каждой пары языков."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimating translation speed. Kat chooses a model for each language pair."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando la velocidad de traducción. Kat elige un modelo para cada par de idiomas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri hızı tahmin ediliyor. Kat her dil çifti için bir model seçer."
+          }
+        }
+      }
+    },
+    "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With VoxNexus, Auto uses tinyasr for supported languages and Whisper or Meta for the rest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con VoxNexus, el modo automático usa tinyasr para los idiomas compatibles y Whisper o Meta para los demás."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ile otomatik mod desteklenen dillerde tinyasr, diğerlerinde Whisper veya Meta kullanır."
+          }
+        }
+      }
+    },
+    "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model requires a lot of memory. You can choose VoxNexus for supported languages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este modelo requiere mucha memoria. Puedes elegir VoxNexus para los idiomas compatibles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu model çok fazla bellek gerektirir. Desteklenen diller için VoxNexus seçebilirsiniz."
           }
         }
       }

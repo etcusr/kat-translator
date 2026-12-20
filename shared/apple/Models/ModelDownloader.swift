@@ -6,14 +6,13 @@ import OfflineCore
 /// Keep receipts stable if a future version changes delivery channels.
 enum CompactPack: String {
     case vox = "kat-vox-06b"
-    case tiny = "kat-opus-tiny"
-    var model: TranslationModel { self == .vox ? .voxNexus : .opusTiny }
-    var filename: String { self == .vox ? VoxNexus.filename : OpusTiny.filename }
+    var model: TranslationModel { .voxNexus }
+    var filename: String { VoxNexus.filename }
     var descriptor: ModelDescriptor {
         ModelDescriptor(id: model.rawValue, title: model.title,
                         remoteURL: URL(string: "kat-pack://" + rawValue)!,
-                        byteCount: self == .vox ? VoxNexus.bytes : OpusTiny.archiveBytes,
-                        sha256: self == .vox ? VoxNexus.digest : OpusTiny.archiveDigest)
+                        byteCount: VoxNexus.bytes,
+                        sha256: VoxNexus.digest)
     }
     static let available = Bundle.main.url(forResource: "KatCompact", withExtension: "plist") != nil
     static var voxAvailable: Bool { available && VoxNexus.binary != nil && terms != nil }
@@ -50,7 +49,6 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     @Published private(set) var allowCellular = false
     private var cellularObserver: AnyCancellable?
     private var taskAllowsCellular: Bool?
-    private lazy var tinyPackages = PackageStore(root: Self.root.appendingPathComponent("TranslationPackages"))
     var compactPack: CompactPack? {
         guard model.remoteURL.scheme == "kat-pack", let name = model.remoteURL.host else { return nil }
         return CompactPack(rawValue: name)
@@ -176,8 +174,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         }
         isManaging = true
         do {
-            if compactPack == .tiny { installedURL = try await OpusTiny.installed(in: tinyPackages) }
-            else { installedURL = try await store.installedURL(for: model) }
+            installedURL = try await store.installedURL(for: model)
             if installedURL != nil { state.phase = .installed; state.error = nil }
             else if [.downloading, .checking, .installed].contains(state.phase) {
                 state.phase = FileManager.default.fileExists(atPath: resumeURL.path) ? .paused : .restartRequired
@@ -199,7 +196,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         do {
             try checkSpace()
             if let pack = compactPack {
-                guard CompactPack.available, pack != .vox || CompactPack.voxAvailable else { throw PipelineError.modelLoad }
+                guard CompactPack.voxAvailable else { throw PipelineError.modelLoad }
                 state.start()
                 persist()
                 let ticket = state.generation
@@ -359,8 +356,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         installedURL = nil; state.cancel(); persist()
     }
     func removeStorage() async throws {
-        if compactPack == .tiny { try await OpusTiny.remove(from: tinyPackages) }
-        else { try await store.remove(model) }
+        try await store.remove(model)
     }
     func remove() async {
         guard !isManaging, state.phase == .installed else { return }
@@ -399,13 +395,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
                 }
             }
             do {
-                let installed: URL
-                if compactPack == .tiny {
-                    defer { try? FileManager.default.removeItem(at: url) }
-                    installed = try await OpusTiny.install(url, in: tinyPackages)
-                } else {
-                    installed = try await store.verifyAndInstall(stagingURL: url, model: model)
-                }
+                let installed = try await store.verifyAndInstall(stagingURL: url, model: model)
                 guard generation == state.generation, !Task.isCancelled else { return }
                 installedURL = installed; state.verified(generation: generation)
                 if TranslationModel(rawValue: model.id) != nil || model.id == ModelDescriptor.turbo.id {

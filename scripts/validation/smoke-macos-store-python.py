@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Opt-in engine smoke test of packaged Store Python; no app install or downloads.
 
-The inherited-sandbox helper cannot be launched from an ordinary shell. A temporary
-copy loses only its signing entitlements; all libraries, modules and model files
-are read from the supplied app/model directories. This is not sandbox/UI acceptance.
+Use a matching local Python 3.11 executable with the packaged libraries and modules.
 """
 import argparse
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 
@@ -17,6 +14,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--app', required=True, type=Path)
 parser.add_argument('--models', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
+parser.add_argument('--python', type=Path, default=Path(__file__).resolve().parents[2] /
+                    'Dependencies/build/macos-store-python/3.11.17-no-tls-v1/python/bin/python3.11')
 args = parser.parse_args()
 contents = args.app.resolve() / 'Contents'
 resources = contents / 'Resources'
@@ -43,28 +42,13 @@ assert partials and partials[-1] == text
 engine.close()
 result = dict(text=text, firstTokenSeconds=first, partials=len(partials), mtp=2)
 '''),
-    'opus': (['OpusPython'], '''
-from opus_gpu import Engine
-engine = Engine(str(models / 'opus-mt-big-gpu-fp16'))
-outputs = []
-for source, target, text, expected in [
-    ('ru', 'en', 'Я хотел бы забронировать номер в отеле.', 'hotel'),
-    ('en', 'ru', 'I would like to book a hotel room.', 'номер')]:
-    value = engine.run(dict(source=source, target=target, text=text))
-    assert value['code'] == 0 and expected in value['text'].lower(), value
-    assert value['device'] == 'mps:0' and value['precision'] == 'float16'
-    outputs.append(value)
-result = dict(outputs=outputs)
-'''),
 }
 results = {}
 with tempfile.TemporaryDirectory(prefix='kat-store-runtime-') as directory:
     root = Path(directory)
     (root / 'MacOS').mkdir()
     (root / 'Frameworks').symlink_to(contents / 'Frameworks', target_is_directory=True)
-    helper = root / 'MacOS/OpusPython'
-    shutil.copy2(contents / 'MacOS/OpusPython', helper)
-    subprocess.run(['codesign', '--force', '--sign', '-', str(helper)], check=True, capture_output=True)
+    helper = Path(args.python).resolve()
     for name, (paths, body) in checks.items():
         env = dict(os.environ, PYTHONHOME=str(resources / 'python'),
                    PYTHONPATH=os.pathsep.join(str(resources / path) for path in paths),
@@ -83,5 +67,5 @@ with tempfile.TemporaryDirectory(prefix='kat-store-runtime-') as directory:
         results[name] = json.loads(lines[-1])
         print(name + ': passed', flush=True)
 args.output.parent.mkdir(parents=True, exist_ok=True)
-args.output.write_text(json.dumps(dict(scope='engine-only; temporary helper signature, archive unchanged',
+args.output.write_text(json.dumps(dict(scope='engine-only; local Python interpreter, archive unchanged',
                                      results=results), ensure_ascii=False, indent=2) + '\n')

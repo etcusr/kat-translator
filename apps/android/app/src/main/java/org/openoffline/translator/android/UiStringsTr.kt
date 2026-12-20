@@ -36,8 +36,6 @@ internal object UiStringsTr {
         "150 языков · максимальное качество · требует больше памяти и времени" to "150 dil · en yüksek kalite · daha fazla bellek ve süre gerektirir",
         "201 язык и диалект" to "201 dil ve lehçe",
         "31 язык" to "31 dil",
-        "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский" to "OPUS yönlerinde 34 dil · bu paket: İngilizce ↔ Rusça, Belarusça",
-        "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский" to "OPUS yönlerinde 35 dil. Bu paket İngilizce ↔ Rusça, Ukraynaca ve Belarusçayı kapsar.",
         "46 языков и вариантов" to "46 dil ve varyant",
         "55 языков" to "55 dil",
         "Android — на устройстве" to "Android — cihazda",
@@ -55,7 +53,8 @@ internal object UiStringsTr {
         "Footprint — память, которую macOS учитывает за приложением. Резидентная RAM также включает страницы файлов моделей; часть из них может быть общей или освобождаться системой. Эти значения не складываются. macOS не предоставляет приложению фиксированный лимит RAM." to "Footprint, macOS'un uygulamaya atfettiği bellektir. Yerleşik RAM, model dosyalarının sayfalarını da içerir; bunların bir kısmı paylaşılabilir veya sistem tarafından geri alınabilir. Bu değerleri toplamayın. macOS, uygulama başına sabit bir RAM sınırı belirtmez.",
         "Huayan · условия исходных данных не указаны" to "Huayan · kaynak verilerin koşulları belirtilmemiş",
         "ID сборки" to "Derleme kimliği",
-        "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления." to "Index 9B 149 dili destekler. OPUS Big için her çeviri yönünü ayrı indirebilirsiniz.",
+        "Index 9B поддерживает 149 языков." to "Index 9B 149 dili destekler.",
+        "Index 9B поддерживает 150 языков." to "Index 9B 150 dili destekler.",
         "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом." to "Kat, isteğiniz üzerine bir tanılama raporu oluşturur. Rapor teknik bilgileri ve model sürümlerini içerir. Çeviri metinleri ve ses kayıtları rapora eklenmez. Raporu kiminle paylaşacağınızı siz seçersiniz.",
         "Mac не успевает обработать запись. Попробуйте снова." to "Mac kaydı zamanında işleyemedi. Yeniden deneyin.",
         "Meta Omnilingual · дополнительная речь" to "Meta Omnilingual · ek konuşma tanıma",
@@ -68,9 +67,6 @@ internal object UiStringsTr {
         "OCR-пакет недоступен." to "OCR paketi kullanılamıyor.",
         "OCR: Google ML Kit · на устройстве" to "OCR: Google ML Kit · cihazda",
         "OCR: PP-OCR · на устройстве" to "OCR: PP-OCR · cihazda",
-        "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти." to "OPUS Tiny en az belleği kullanır ve yalnızca Rusça ile İngilizceyi destekler.",
-        "OPUS · направления перевода" to "OPUS · çeviri yönleri",
-        "OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B." to "OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın.",
         "Parakeet Ultra использует Apple CoreML и недоступен на Android." to "Parakeet Ultra, Apple CoreML gerektirir ve Android'de kullanılamaz.",
         "Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac." to "Pocket: desteklenmeyen ifadeler yüklü bir İngilizce Piper sesiyle okunur. LJ Speech veya Lessac gereklidir.",
         "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "Powered by VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)",
@@ -88,7 +84,7 @@ internal object UiStringsTr {
         "Ultra поддерживает 25 языков, включая русский и английский. Для остальных выберите Авто или Whisper." to "Ultra, Rusça ve İngilizce dahil 25 dili destekler. Diğer diller için Otomatik veya Whisper'ı seçin.",
         "VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)",
         "VoxNexus встроен в приложение. Проверяйте имена, числа и даты." to "VoxNexus uygulamaya dahildir. Adları, sayıları ve tarihleri kontrol edin.",
-        "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков." to "VoxNexus 31 dili, OPUS Tiny Rusça ve İngilizceyi, OPUS Big belirli çeviri yönlerini ve Index 9B 149 dili destekler.",
+        "VoxNexus для 31 языка и Index 9B для 149 языков." to "VoxNexus 31 dili, Index 9B ise 149 dili destekler.",
         "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты." to "VoxNexus 31 dil arasında çeviri yapar. Sayıları, adları ve tarihleri kontrol edin.",
         "Wayu не смог прочитать часть текста. Попробуйте записать иностранные имена тайскими буквами. Перевод сохранён." to "Wayu metnin bir bölümünü okuyamadı. Yabancı adları Tayca yazmayı deneyin. Çeviri korundu.",
         "Whisper (классический)" to "Whisper (klasik)",
@@ -99,7 +95,7 @@ internal object UiStringsTr {
         "Авто выбирает распознаватель по языку. В ручном режиме используется только выбранный движок; его пакет нужно скачать в разделе моделей. Выбор применяется со следующей записи и не меняет модель перевода." to "Otomatik, dile göre bir tanıma motoru seçer. Elle seçimde yalnızca seçilen motor kullanılır; paketini Modeller'den indirin. Değişiklikler sonraki kayıtta uygulanır ve çeviri modelini değiştirmez.",
         "Авто недоступно для этой пары" to "Bu dil çifti için Otomatik kullanılamıyor",
         "Авто: обычный Whisper для поддерживаемых им языков, включая русский и английский; Meta — для дополнительных. Ultra доступен вручную в настройках. Скачиваются только пакеты для выбранных языков." to "Otomatik: Rusça ve İngilizce dahil desteklenen diller için klasik Whisper; ek diller için Meta. Ultra, Ayarlar'dan elle seçilebilir. Yalnızca seçtiğiniz dillerin paketleri indirilir.",
-        "Автовыбор учитывает пару языков, память и установленные модели." to "Otomatik seçim dil çiftini, belleği ve yüklü modelleri dikkate alır.",
+        "Автовыбор учитывает пару языков и установленные модели." to "Otomatik seçim dil çiftini ve yüklü modelleri dikkate alır.",
         "Автоматически озвучивать" to "Otomatik seslendir",
         "Автоматический словарь терминов" to "Otomatik terim sözlüğü",
         "Автонаправление для речи доступно с Whisper." to "Whisper ile konuşma dili otomatik algılanır.",
@@ -116,12 +112,12 @@ internal object UiStringsTr {
         "Аудиофайл пустой или слишком короткий." to "Ses dosyası boş veya çok kısa.",
         "Аудиофайл слишком длинный. Максимальная длительность — %@ мин." to "Ses dosyası çok uzun. En fazla: %@ dk.",
         "Балийский" to "Bali dili",
-    )
-    private fun part1() = mapOf(
         "Балийский · словарь голоса" to "Bali dili · ses sözlüğü",
         "Балийский голос · Meta MMS" to "Bali dilinde ses · Meta MMS",
         "Без ограничения" to "Sınırsız",
         "Без озвучки: " to "Ses bulunmuyor: ",
+    )
+    private fun part1() = mapOf(
         "Без распознавания: " to "Konuşma tanıma yok: ",
         "Без скачивания моделей и записи звука" to "Model indirilmez ve ses kaydedilmez",
         "Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках." to "Uzun metinler, diğer uygulamalar ve ses işleme bellek kullanımını artırabilir. İhtiyacınız olan dillerde kaliteyi değerlendirin.",
@@ -131,7 +127,7 @@ internal object UiStringsTr {
         "Будут удалены готовые и незавершённые файлы этой загрузки. Ранее установленные модели и голоса сохранятся." to "Bu indirme grubundaki tamamlanmış ve tamamlanmamış dosyalar silinecek. Önceden yüklenen modeller ve sesler korunacak.",
         "Быстрая настройка" to "Hızlı kurulum",
         "Быстрый перевод" to "Hızlı çeviri",
-        "Быстрый перевод на устройствах с ограниченной памятью." to "Sınırlı belleğe sahip cihazlarda hızlı çeviri.",
+        "Быстрый перевод для поддерживаемых пар на любом устройстве." to "Tüm cihazlarda desteklenen dil çiftleri için hızlı çeviri.",
         "В ChatGPT отправляется только текст речи." to "ChatGPT’ye yalnızca konuşma metni gönderilir.",
         "В RAM, включая файлы" to "Dosyalar dahil yerleşik RAM",
         "В буфере обмена нет изображения." to "Panoda görüntü yok.",
@@ -218,12 +214,12 @@ internal object UiStringsTr {
         "Голоса: " to "Sesler: ",
         "Голосовой ввод недоступен · используйте текст" to "Sesli giriş kullanılamıyor · metin kullanın",
         "Голосовой ввод этого языка пока недоступен. Используйте текстовый режим." to "Bu dil için sesli giriş henüz kullanılamıyor. Metin modunu kullanın.",
-    )
-    private fun part2() = mapOf(
         "Голосовой пакет повреждён или неполон. Скачайте его заново." to "Ses paketi bozuk veya eksik. Yeniden indirin.",
         "Горячие клавиши" to "Klavye kısayolları",
         "Готов" to "Hazır",
         "Готов к переводу" to "Çeviriye hazır",
+    )
+    private fun part2() = mapOf(
         "Готовить перевод законченных фраз заранее. Озвучка начнётся после остановки. На Android пока для Whisper с Index без экономии памяти; возможны ошибки на стыках фраз." to "Tamamlanan cümlelerin çevirisini önceden hazırlar. Seslendirme kayıt durunca başlar. Android'de bellek tasarrufu kapalıyken Whisper ve Index gerekir; cümle sınırlarında hatalar olabilir.",
         "Готовлю озвучку…" to "Ses hazırlanıyor…",
         "Готовлю перевод с камеры…" to "Kamera çevirisi hazırlanıyor…",
@@ -236,8 +232,6 @@ internal object UiStringsTr {
         "Диагностика" to "Tanılama",
         "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться»." to "Tanılama raporu isteğiniz üzerine oluşturulur; metin veya ses içermeden performans ölçümlerini ve model sürümlerini içerir. Raporlar, çeviriler ve oluşturulan sesler yalnızca Paylaş işlemini seçtiğinizde paylaşılır.",
         "Длинная незаконченная фраза будет обработана после остановки." to "Uzun ve tamamlanmamış cümle kayıt durduktan sonra işlenecek.",
-        "Для OPUS Tiny выберите русский и английский." to "OPUS Tiny için Rusça ve İngilizceyi seçin.",
-        "Для OPUS выберите английский на одной из сторон" to "OPUS için dillerden biri İngilizce olmalıdır",
         "Для OmniVoice сейчас недостаточно памяти. Выберите более лёгкий голос или закройте другие приложения." to "Şu anda OmniVoice için yeterli bellek yok. Daha hafif bir ses seçin veya diğer uygulamaları kapatın.",
         "Для выбранного языка нет доступной озвучки. Выберите другой голос в настройках." to "Bu dil için ses yok. Ayarlar'dan başka bir ses seçin.",
         "Для выбранного языка нужен %@. Скачать распознавание — нажмите здесь." to "Bu dil için %@ gerekiyor. Tanıma modelini indirmek için buraya dokunun.",
@@ -248,10 +242,9 @@ internal object UiStringsTr {
         "Для нескольких языков может хватить одного пакета tinyasr. Для остальных языков мастер добавит другие модели." to "Tek bir tinyasr paketi birkaç dili destekleyebilir. Kurulum, diğer diller için ek modeller seçer.",
         "Для озвучки оригинала выберите язык." to "Orijinali seslendirmek için kaynak dili seçin.",
         "Для озвучки скачайте голос в настройках. Перевод доступен без него." to "Çevirileri dinlemek için Ayarlar'dan bir ses indirin. Metin çevirisi ses olmadan da kullanılabilir.",
+        "Для остальных языковых пар или ручного выбора." to "Diğer dil çiftleri veya elle seçim için.",
         "Для перевода области экрана разрешите запись экрана в настройках macOS." to "Bir ekran alanını çevirmek için macOS ayarlarından Ekran Kaydı izni verin.",
-        "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B." to "Kat desteklenen dil çiftlerinde VoxNexus kullanır. Diğer çiftlerde yüklü OPUS veya Index 9B kullanılır. İkisi de yüklü değilse Kat varsa o yön için OPUS indirmeyi, yoksa Index 9B indirmeyi önerir.",
-        "Для поддерживаемых пар на Android рекомендуется OPUS Big. Index доступен для других языков." to "Android'de desteklenen dil çiftleri için OPUS Big önerilir. Diğer diller için Index kullanılabilir.",
-        "Для поддерживаемых языков доступен встроенный VoxNexus. OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B." to "Desteklenen dillerde VoxNexus yerleşiktir. OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın.",
+        "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT." to "Kat desteklenen dil çiftleri için VoxNexus kullanır. Diğer çiftler için Index 9B veya ChatGPT ile çevrimiçi çeviri gerekir.",
         "Для поддерживаемых языков используется автоматически: латиница, китайский, японский, корейский и деванагари. Отдельная загрузка не нужна." to "Desteklenen yazı sistemleri için otomatik kullanılır: Latin, Çince, Japonca, Korece ve Devanagari. Ek indirme gerekmez.",
         "Для работы без сети скачайте модель перевода." to "Çevrimdışı çalışmak için bir çeviri modeli indirin.",
         "Для разговора скачайте распознавание речи. Для текста и снимков достаточно войти в ChatGPT." to "Sohbet için konuşma tanımayı indirin. Metin ve görseller için ChatGPT’ye giriş yapmanız yeterli.",
@@ -259,10 +252,8 @@ internal object UiStringsTr {
         "Для этого режима нужен открытый OCR-пакет. Скачайте его в настройках распознавания." to "Bu mod açık kaynaklı bir OCR paketi gerektirir. Tanıma ayarlarından indirin.",
         "Для этого языка используется встроенное офлайн-распознавание. Открытый OCR-пакет пока не подключён." to "Bu dil yerleşik çevrimdışı metin tanımayı kullanır. Açık kaynaklı bir OCR paketi henüz yok.",
         "Для этого языка пока доступен перевод без озвучки." to "Bu dil için şimdilik yalnızca metin çevirisi kullanılabilir.",
-        "Для этой пары доступен компактный пакет OPUS. Если для других направлений потребуется Index 9B, вы увидите размер до скачивания." to "Bu çift için küçük bir OPUS paketi var. Başka bir çift için Index 9B gerekirse boyutunu indirmeden önce görebilirsiniz.",
+        "Для этой пары доступен только онлайн-перевод через ChatGPT." to "Bu dil çifti yalnızca ChatGPT ile çevrimiçi olarak kullanılabilir.",
         "Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку»." to "Bu dil çifti için çeviri modeli yüklü değil. Dil ayarlarını açın.",
-        "Для этой пары нет модели OPUS · выберите Index" to "Bu dil çifti için OPUS modeli yok · Index kullanın",
-        "Для этой пары языков нет модели OPUS. Выберите другую пару или Index." to "Bu dil çiftini kapsayan OPUS modeli yok. Başka bir dil çifti veya Index seçin.",
         "До готовности текста: %@" to "Metin hazır olana kadar geçen süre: %@",
         "До запуска озвучки" to "Oynatma başlayana kadar",
         "Добавьте ⌘, ⌃ или ⌥, чтобы не мешать вводу текста." to "Yazmayı engellememek için ⌘, ⌃ veya ⌥ ekleyin.",
@@ -320,8 +311,6 @@ internal object UiStringsTr {
         "Запись остановится по лимиту или после выбранной паузы без речи. Настройки сохраняются сразу и действуют со следующей записи." to "Kayıt, süre sınırında veya seçilen sessizlik süresinden sonra durur. Değişiklikler hemen kaydedilir ve sonraki kayda uygulanır.",
         "Запись прервана. Нажмите кнопку, чтобы начать снова." to "Kayıt kesildi. Yeniden başlatmak için dokunun.",
         "Запись речи" to "Ses kaydı",
-    )
-    private fun part3() = mapOf(
         "Запись слишком короткая. Попробуйте ещё раз." to "Kayıt çok kısa. Yeniden deneyin.",
         "Запросить доступ к «%@»…" to "“%@” için erişim iste…",
         "Запуск озвучки измеряется программно; физическая задержка динамика отдельно не измерена." to "Oynatma başlangıcı yazılımla ölçülür; hoparlörün fiziksel gecikmesi ayrıca ölçülmez.",
@@ -331,6 +320,8 @@ internal object UiStringsTr {
         "Здесь показаны голосовые и текстовые переводы за текущий запуск приложения. Переводы изображений в эти замеры не входят." to "Bu uygulama oturumundaki ses ve metin çevirileri burada gösterilir. Görüntü çevirileri dahil değildir.",
         "Здесь появится перевод" to "Çeviri burada görünecek",
         "Здесь появится распознанный текст" to "Tanınan metin burada görünecek",
+    )
+    private fun part3() = mapOf(
         "Из других приложений" to "Diğer uygulamalardan",
         "Избранные" to "Favoriler",
         "Избранный" to "Favori",
@@ -341,11 +332,9 @@ internal object UiStringsTr {
         "Изображения с переводом" to "Çevrilmiş görüntüler",
         "Импорт" to "İçe aktar",
         "Импорт файла" to "Dosya içe aktarılıyor",
-        "Импортировать OPUS Tiny" to "OPUS Tiny’yi içe aktar",
         "Импортировать пакет" to "Paketi içe aktar",
         "Импортировать скачанный файл…" to "İndirilen dosyayı içe aktar…",
         "Импортируйте локальный проверенный пакет Psy2. Автоматической загрузки нет." to "Doğrulanmış yerel bir Psy2 paketi içe aktarın. Otomatik indirme yoktur.",
-        "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется." to "Paketi içe aktarın ve OPUS Tiny’yi seçin. Yalnızca Rusça ve İngilizce. Otomatik mod Tiny’yi seçmez.",
         "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета." to "İnternet, modelleri ve sesleri indirmek için kullanılır. İndirme sunucuları IP adresiniz ve istenen dosyanın adı gibi standart bağlantı verilerini alır. Çeviri içeriğiniz bu sunuculara gönderilmez. Gerekli paketler indirildikten sonra çeviri çevrimdışı çalışır.",
         "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются." to "Model ve ses indirmek, ChatGPT’ye giriş yapmak ve çevrimiçi çeviri için internet gerekir. İndirme sunucuları IP adresinizi ve dosya adını alır. Çevirdiğiniz metin ve görüntüler bu sunuculara gönderilmez.",
         "Интерфейс" to "Arayüz",
@@ -396,7 +385,7 @@ internal object UiStringsTr {
         "Меньше расход памяти, чем у моделей 4B–9B" to "4B–9B modellerinden daha az bellek kullanır",
         "Меняю голос…" to "Ses değiştiriliyor…",
         "Микрофон занят. Завершите звонок или голосовой сеанс и повторите запись." to "Mikrofon meşgul. Aramayı veya sesli oturumu sonlandırıp tekrar kayıt yapın.",
-        "Много памяти · для поддерживаемых пар можно выбрать OPUS Big" to "Yüksek bellek kullanımı · desteklenen dil çiftleri için OPUS Big'i değerlendirin",
+        "Много памяти · для поддерживаемых пар можно выбрать VoxNexus" to "Yüksek bellek kullanımı · desteklenen dil çiftleri için VoxNexus seçilebilir",
         "Много памяти · лучше начать с 4B" to "Yüksek bellek gereksinimi · 4B ile başlayın",
         "Мобильный интернет для OCR" to "OCR için mobil veri",
         "Модели" to "Modeller",
@@ -419,11 +408,7 @@ internal object UiStringsTr {
         "Можно свернуть окно: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей." to "Pencereyi küçültebilirsiniz; indirme devam eder. Modeller hazır olduğunda haber almak için bildirimlere izin verin.",
         "Можно свернуть приложение: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей. Не закрывайте приложение смахиванием из списка недавних." to "İndirmeler sürerken uygulamadan çıkabilirsiniz. Modeller hazır olduğunda haber almak için bildirimlere izin verin. Uygulama değiştiriciden uygulamayı zorla kapatmayın.",
         "Мои языки" to "Dillerim",
-        "Мощное устройство%@: перевод — Index 9B, одна модель на все языки." to "Güçlü cihaz%@: Index 9B tüm dilleri çevirir.",
-        "Мощное устройство: Index 9B для всех языков." to "Güçlü cihaz: tüm diller için Index 9B.",
         "Мужской · высокий" to "Erkek · tiz",
-    )
-    private fun part4() = mapOf(
         "Мужской · глубокий" to "Erkek · derin",
         "Мужской · молодой" to "Erkek · genç",
         "Мужской · тёплый" to "Erkek · sıcak",
@@ -432,12 +417,13 @@ internal object UiStringsTr {
         "На изображении" to "Görsel üzerinde",
         "На основной язык" to "Ana dile",
         "На паузе" to "Duraklatıldı",
-        "На слабых устройствах и с OPUS Tiny режим «Авто» выбирает tinyasr для поддерживаемых языков. Обычный режим использует GigaAM для русского, Parakeet v2 для английского и Whisper для остальных поддерживаемых языков." to "Daha düşük performanslı cihazlarda ve OPUS Tiny ile Otomatik mod, desteklenen dillerde tinyasr kullanır. Standart mod Rusça için GigaAM, İngilizce için Parakeet v2, desteklenen diğer diller için Whisper kullanır.",
         "На этом устройстве" to "Bu cihazda",
         "На язык" to "Hedef",
         "Наведите камеру на текст" to "Kamerayı metne doğrultun",
         "Наведите камеру на текст и нажмите «Снять». После перевода зафиксированного кадра его можно сохранить или отправить. Обработка выполняется на iPhone." to "Kamerayı metne doğrultup Çek'e dokunun. Fotoğraf çevrildikten sonra kaydedebilir veya paylaşabilirsiniz. İşleme iPhone'unuzda yapılır.",
         "Нажатие" to "Dokun",
+    )
+    private fun part4() = mapOf(
         "Нажать для старта / остановки" to "Başlatmak / durdurmak için dokunun",
         "Нажмите «+» в списке доступа и выберите Kat translator." to "Erişim listesinde + düğmesini tıklayıp Kat translator’ı seçin.",
         "Нажмите «Choose Apps» и разрешите доступ к «%@»." to "“Uygulamaları Seç”i tıklayıp “%@” için erişime izin verin.",
@@ -450,7 +436,6 @@ internal object UiStringsTr {
         "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана." to "Kestirmeye basın ve metnin çevresini sürükleyerek seçin. Görüntüyü almak için ekran kaydı izni gerekir.",
         "Назад" to "Geri",
         "Название или код языка" to "Dil adı veya kodu",
-        "Направления OPUS" to "OPUS yönleri",
         "Настроить в macOS…" to "macOS’te ayarla…",
         "Настроить языки и загрузку" to "Dilleri ve indirmeleri ayarla",
         "Настройки" to "Ayarlar",
@@ -511,7 +496,6 @@ internal object UiStringsTr {
         "Не удалось сохранить состояние загрузки: %@" to "İndirme ilerlemesi kaydedilemedi: %@",
         "Не удалось удалить пакет" to "Paket silinemedi",
         "Не удалось удалить старый тайский голос: %@" to "Eski Tayca ses silinemedi: %@",
-        "Не удалось установить OPUS Tiny. Проверьте файл и свободное место." to "OPUS Tiny yüklenemedi. Dosyayı ve boş alanı kontrol edin.",
         "Не удалось установить пакет" to "Paket yüklenemedi",
         "Не удалять по возрасту" to "Süreye göre silme",
         "Не установлено" to "Yüklü değil",
@@ -524,8 +508,6 @@ internal object UiStringsTr {
         "Недостаточно свободного места. Нужно ещё %@ МБ" to "Boş alan yetersiz. %@ MB daha gerekiyor",
         "Недоступно" to "Kullanılamıyor",
         "Неизвестный файл в архиве" to "Arşivde bilinmeyen dosya",
-    )
-    private fun part5() = mapOf(
         "Некорректный идентификатор модели." to "Geçersiz model kimliği.",
         "Неполный пакет" to "Paket eksik",
         "Нет адреса перенаправления" to "Yönlendirme adresi eksik",
@@ -542,6 +524,8 @@ internal object UiStringsTr {
         "О модели и лицензии" to "Model ve lisans",
         "О приложении" to "Hakkında",
         "Обрабатывать во время записи" to "Kayıt sırasında işle",
+    )
+    private fun part5() = mapOf(
         "Обрабатываю фразу…" to "Cümle işleniyor…",
         "Обработано %@ из %@ символов оригинала" to "Kaynak metnin %@ / %@ karakteri işlendi",
         "Обработка на устройстве" to "Cihazda işleme",
@@ -595,7 +579,6 @@ internal object UiStringsTr {
         "Остановка после тишины" to "Sessizlikten sonra durdur",
         "Ответ больше ожидаемого файла" to "Yanıt beklenen dosya boyutunu aşıyor",
         "Отдельные модели для пар языков без английского пакета. В режиме «Авто» нужные направления добавляются при настройке языков." to "İngilizce paketi dışındaki dil çiftleri için ayrı modeller. Otomatik modda, dil ayarları yapılırken gerekli yönler eklenir.",
-        "Отдельные направления OPUS" to "Ayrı OPUS yönleri",
         "Отключение сохранения не мешает озвучке. Ранее сохранённые аудиофайлы останутся. При включённом сохранении аудио сохраняются и исходные записи речи." to "Kaydetmeyi kapatmak oynatmayı kapatmaz. Daha önce kaydedilmiş sesler kullanılabilir kalır. Ses kaydetme açıkken orijinal konuşma kayıtları da kaydedilir.",
         "Отключение сохранения не мешает озвучке. Ранее сохранённые аудиофайлы останутся. Сохраняются озвучка и исходная запись микрофона." to "Kaydetmeyi kapatmak seslendirmeyi engellemez. Mevcut ses dosyaları korunur. Sentezlenen ses ve orijinal mikrofon kaydı kaydedilir.",
         "Отключено" to "Kapalı",
@@ -619,17 +602,15 @@ internal object UiStringsTr {
         "Отменить скачивание" to "İndirmeyi iptal et",
         "Отменить текущую загрузку?" to "Bu indirme grubu iptal edilsin mi?",
         "Отменяю…" to "İptal ediliyor…",
-        "Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар." to "Gerekli yönleri seçin. Her yön yaklaşık 240 MB'lık ayrı bir OPUS modelidir; bir model birden fazla dil çiftine hizmet edebilir.",
         "Отчёт и измерения" to "Rapor ve ölçümler",
         "Офлайн" to "Çevrimdışı",
         "Офлайн и восстановление" to "Çevrimdışı kullanım ve kurtarma",
         "Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT." to "Çevrimdışı mod cihazı kullanır. Otomatik mod önce ChatGPT’yi dener, bağlantı kesilirse veya sınıra ulaşırsanız indirilen modele geçer. Çevrimiçi mod yalnızca ChatGPT’yi kullanır.",
         "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы." to "Çevrimdışı çeviriler, konuşma ve ses dosyaları cihazda işlenir. Kat geliştiricisi çevirilerinizi almaz.",
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем Android после скачивания нужных пакетов." to "Çevrimdışı ses, metin ve görüntü çevirmeni. Gerekli paketler indirildikten sonra yapay zekâ modelleri Android cihazınızda çalışır.",
-    )
-    private fun part6() = mapOf(
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем iPhone после скачивания нужных пакетов." to "Çevrimdışı ses, metin ve görüntü çevirmeni. Gerekli paketler indirildikten sonra yapay zekâ modelleri iPhone'unuzda çalışır.",
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем устройстве после скачивания нужных пакетов." to "Çevrimdışı ses, metin ve görüntü çevirmeni. Gerekli paketleri indirdikten sonra yapay zekâ modelleri cihazınızda çalışır.",
+        "Оцениваю скорость перевода. Модель подбирается для каждой пары языков." to "Çeviri hızı tahmin ediliyor. Kat her dil çifti için bir model seçer.",
         "Очистить всю историю?" to "Tüm geçmiş temizlensin mi?",
         "Очистить изображение" to "Görüntüyü temizle",
         "Очистить историю" to "Geçmişi temizle",
@@ -639,13 +620,14 @@ internal object UiStringsTr {
         "Ошибка" to "Hata",
         "Ошибка обработки" to "İşleme başarısız",
         "Ошибка обработки записи. Попробуйте снова." to "Kayıt işlenemedi. Yeniden deneyin.",
-        "Ошибка перевода OPUS." to "OPUS çevirisi başarısız.",
         "Пакет Core ML предназначен для Apple. На Android используйте Whisper" to "Bu Core ML paketi Apple içindir. Android’de Whisper kullanın",
         "Пакет изменяется" to "Paket değiştiriliyor",
         "Пакет можно снова импортировать из файла." to "Paketi dosyadan tekrar içe aktarabilirsiniz.",
         "Пакет не установлен" to "Paket yüklü değil",
         "Пакет проверен" to "Paket doğrulandı",
         "Пакет проверен и установлен" to "Paket doğrulandı ve yüklendi",
+    )
+    private fun part6() = mapOf(
         "Пакетов: " to "Paketler: ",
         "Пакеты для перевода готовы" to "Çeviri paketleri hazır",
         "Память" to "Bellek",
@@ -687,7 +669,6 @@ internal object UiStringsTr {
         "Пик footprint за время просмотра" to "Görüntüleme sırasında en yüksek footprint",
         "Пик учёта iOS в просмотре" to "Bu görünümde iOS hesabına göre en yüksek değer",
         "По объёму RAM можно пробовать 9B. Начните с Index; Qwen — альтернатива для сравнения." to "RAM kapasiteniz 9B'yi denemeye uygundur. Index ile başlayın; Qwen karşılaştırma için bir alternatiftir.",
-        "По скорости вычислений выбираю переводчик для работы без интернета." to "İşlem hızı çevrimdışı çevirmenin seçiminde kullanılır.",
         "По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется." to "Konuşma işleme hızı Whisper veya TinyASR seçiminde kullanılır. Elle yaptığınız seçim korunur.",
         "По умолчанию используется Apple Vision, если он поддерживает язык. Открытый OCR-пакет нужен для неподдерживаемого языка или проверки резервной модели." to "Dil destekleniyorsa Apple Vision kullanılır. Desteklenmeyen bir dil veya alternatif tanıma motorunu denemek için açık kaynaklı OCR paketini indirin.",
         "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»." to "Saptanmış kısayol ⌥1. Klavye Kestirmeleri → Servisler → Metin → Translate in Kat translator bölümünden değiştirebilirsiniz.",
@@ -728,8 +709,6 @@ internal object UiStringsTr {
         "Подходящая модель ChatGPT недоступна." to "Uygun bir ChatGPT modeli bulunamadı.",
         "Позже" to "Daha sonra",
         "Поиск языка" to "Dil bul",
-    )
-    private fun part7() = mapOf(
         "Показать загрузку" to "İndirmeyi göster",
         "Показать полностью" to "Metnin tamamını göster",
         "Показывать диагностику" to "Tanılamayı göster",
@@ -749,6 +728,8 @@ internal object UiStringsTr {
         "Предварительная обработка приостановлена: устройство нагрелось." to "Cihaz ısındığı için ön işleme duraklatıldı.",
         "Предварительная подготовка" to "İlk hazırlık",
         "Предварительный перевод" to "Taslak çeviri",
+    )
+    private fun part7() = mapOf(
         "Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую." to "Önceki otomatik yükleme tamamlanmadı. Modeli elle hazırlayın veya başka bir model seçin.",
         "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти." to "Önceki başlatma yarıda kesildi. Kat modelleri yeniden hazırlarken daha az bellek kullanacak.",
         "Преобразование в ONNX: Will Wade" to "ONNX dönüşümü: Will Wade",
@@ -787,7 +768,6 @@ internal object UiStringsTr {
         "Проверять текст после записи" to "Kayıttan sonra metni doğrula",
         "Проверяю голос…" to "Ses doğrulanıyor…",
         "Проверяю модели…" to "Modeller doğrulanıyor…",
-        "Проверяю пакет OPUS Tiny…" to "OPUS Tiny paketi doğrulanıyor…",
         "Проверяю пакет…" to "Paket doğrulanıyor…",
         "Проверяю память и графический процессор, 3–5 секунд. Ничего не скачивается." to "Bellek ve GPU kontrol ediliyor, 3–5 saniye. Hiçbir şey indirilmiyor.",
         "Проверяю распознанный текст…" to "Tanınan metin doğrulanıyor…",
@@ -830,8 +810,6 @@ internal object UiStringsTr {
         "Разрешить отправку в OpenAI?" to "OpenAI’a içerik gönderilsin mi?",
         "Разрешить отправку текста речи в ChatGPT" to "Konuşma metnini ChatGPT’ye göndermeye izin ver",
         "Разрешить…" to "İzin ver…",
-    )
-    private fun part8() = mapOf(
         "Распаковка и проверка…" to "Arşiv açılıyor ve doğrulanıyor…",
         "Распознавание" to "Tanıma",
         "Распознавание завершилось с ошибкой %@." to "Konuşma tanıma şu hatayla başarısız oldu: %@.",
@@ -852,6 +830,8 @@ internal object UiStringsTr {
         "Распознаю текст…" to "Metin tanınıyor…",
         "Расширенный список для пробного перевода. Качество новых языков на телефоне ещё не проверено, включая балийский." to "Çeviri denemeleri için genişletilmiş liste. Bali dili dahil yeni dillerin telefondaki kalitesi doğrulanmadı.",
         "Режим «Для каждого языка» выбирает GigaAM для русского, Parakeet для английского и Whisper для остальных языков." to "Dile göre modunda Rusça için GigaAM, İngilizce için Parakeet ve diğer diller için Whisper kullanılır.",
+    )
+    private fun part8() = mapOf(
         "Режим перевода" to "Çeviri modu",
         "Результат создают ИИ-модели: возможны ошибки, пропуски, добавления и искажение смысла, чисел или имён. Качество зависит от языка, модели, шума и исходного текста. Мы не гарантируем точность или пригодность перевода для конкретной цели. Проверяйте важную информацию по оригиналу, особенно когда ошибка может повлиять на здоровье, безопасность или обязательства." to "Yapay zekâ modelleri sonuç üretirken hata yapabilir, içerik atlayabilir veya ekleyebilir; anlamı, sayıları ya da adları değiştirebilir. Kalite dile, modele, gürültüye ve kaynak metne bağlıdır. Çevirinin doğruluğunu veya belirli bir amaca uygunluğunu garanti etmiyoruz. Özellikle bir hatanın sağlık, güvenlik veya yükümlülükleri etkileyebileceği durumlarda önemli bilgileri orijinalle karşılaştırın.",
         "Рекомендация предварительная: учитывает общий объём RAM и наши проверки, но не гарантирует стабильность при любой нагрузке. На непроверенном устройстве начните с короткой фразы." to "Bu ön öneri toplam RAM'e ve testlerimize dayanır. Her yük altında kararlılığı garanti etmez. Test edilmemiş bir cihazda kısa bir cümleyle başlayın.",
@@ -872,7 +852,7 @@ internal object UiStringsTr {
         "Русский — PP-OCR. Установите русский пакет и быстрый поиск текста mobile. Движок выбирается по исходному языку." to "Rusça PP-OCR kullanır. Rusça paketi ve hızlı mobile metin algılayıcısını yükleyin. Motoru kaynak dil belirler.",
         "Ручное направление · авто неактивно" to "Elle seçilen yön · otomatik kapalı",
         "Ручной режим: %@ → %@. Автоопределение доступно в голосовом и текстовом режимах для поддерживаемых пар." to "Elle seçim: %@ → %@. Desteklenen dil çiftleri için ses ve metin modlarında otomatik algılama kullanılabilir.",
-        "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta." to "Otomatik mod, OPUS Tiny veya VoxNexus ile desteklenen dillerde tinyasr, diğer dillerde Whisper veya Meta kullanır.",
+        "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta." to "VoxNexus ile otomatik mod desteklenen dillerde tinyasr, diğerlerinde Whisper veya Meta kullanır.",
         "С какого языка перевести?" to "Kaynak dil hangisi?",
         "С языка" to "Kaynak",
         "Сборка" to "Derleme",
@@ -932,8 +912,6 @@ internal object UiStringsTr {
         "Слишком много файлов в архиве" to "Arşivde çok fazla dosya",
         "Слушаю…" to "Dinleniyor…",
         "Слышу звук" to "Ses algılandı",
-    )
-    private fun part9() = mapOf(
         "Слышу речь" to "Konuşma algılandı",
         "Сменить направление" to "Yönü değiştir",
         "Сначала выделите текст в другом приложении." to "Önce başka bir uygulamada metin seçin.",
@@ -954,6 +932,8 @@ internal object UiStringsTr {
         "Сохранить настройки хранения" to "Saklama ayarlarını kaydet",
         "Сохранить перевод…" to "Çeviriyi kaydet…",
         "Сохранить файл…" to "Dosyayı kaydet…",
+    )
+    private fun part9() = mapOf(
         "Сохранять аудио переводов" to "Çeviri seslerini kaydet",
         "Сохранять изображения с переводом" to "Çevrilmiş görüntüleri kaydet",
         "Сохранять текст переводов" to "Çeviri metinlerini kaydet",
@@ -991,7 +971,6 @@ internal object UiStringsTr {
         "Увеличить" to "Yakınlaştır",
         "Увеличить изображение" to "Görseli büyüt",
         "Удалить" to "Sil",
-        "Удалить OPUS Tiny?" to "OPUS Tiny silinsin mi?",
         "Удалить весь текст и аудио" to "Tüm metin ve sesleri sil",
         "Удалить все сохранённые переводы и аудиофайлы. Настройки сохранения останутся прежними." to "Kaydedilmiş tüm çevirileri ve ses dosyalarını sil. Kaydetme tercihleriniz değişmez.",
         "Удалить все сохранённые переводы, аудиофайлы и изображения. Настройки сохранения останутся прежними." to "Kaydedilmiş tüm çevirileri, ses dosyalarını ve görüntüleri sil. Kaydetme ayarları değişmez.",
@@ -1017,7 +996,6 @@ internal object UiStringsTr {
         "Установите %@ в разделе «Модели»." to "Modeller'den %@ yükleyin.",
         "Установите Index в разделе «Модели»." to "Modeller'den Index'i yükleyin.",
         "Установите OCR-пакет в разделе «Модели»." to "Modeller'den bir OCR paketi yükleyin.",
-        "Установите OPUS Tiny из файла в разделе «Модели»." to "Modeller bölümünde OPUS Tiny dosyasını içe aktarın.",
         "Установите выбранную модель в разделе «Модели» или выберите другую." to "Seçili modeli Modeller'den yükleyin veya başka bir model seçin.",
         "Установите модель поиска текста OCR в разделе «Модели»." to "Modeller'den OCR metin algılayıcısını yükleyin.",
         "Установка" to "Yükleniyor",
@@ -1034,8 +1012,6 @@ internal object UiStringsTr {
         "Файл не соответствует SHA-256 пакета" to "Dosya paketin SHA-256 değeriyle eşleşmiyor",
         "Файл скачан не полностью" to "Dosya eksik",
         "Файл скачан не полностью. Попробуйте скачать модель заново." to "Dosya tamamen indirilmedi. Modeli yeniden indirin.",
-    )
-    private fun part10() = mapOf(
         "Фрагмент слишком длинный для модели. Перевод не был обрезан — разделите реплику." to "Bu bölüm model için çok uzun. Çeviri kesilmedi; cümleyi daha küçük parçalara bölün.",
         "Хранение в днях" to "Saklama süresi (gün)",
         "Хранилище" to "Depolama",
@@ -1058,12 +1034,14 @@ internal object UiStringsTr {
         "Экономия памяти" to "Bellek tasarrufu",
         "Экономный режим" to "Tasarruf modu",
         "Экономный режим · tinyasr" to "Tasarruf modu · tinyasr",
+    )
+    private fun part10() = mapOf(
         "Экспериментально" to "Deneysel",
         "Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка." to "Latin harfli metinler ve ticari olmayan kullanım için deneysel Bali dili sesi. Telaffuz henüz ana dili konuşuru tarafından incelenmedi.",
         "Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка." to "Deneysel ses. Sentez test edildi; telaffuz henüz ana dili konuşuru tarafından incelenmedi.",
         "Экспортировать отчёт" to "Raporu dışa aktar",
         "Эта запись уже удалена из истории." to "Bu kayıt geçmişten zaten silinmiş.",
-        "Эта модель требует много памяти. Для поддерживаемых языковых пар OPUS Big расходует меньше памяти; работоспособность Index на этом устройстве не подтверждена." to "Bu model çok bellek kullanır. Desteklenen dil çiftlerinde OPUS Big daha az kullanır; Index bu cihazda doğrulanmadı.",
+        "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus." to "Bu model çok fazla bellek gerektirir. Desteklenen diller için VoxNexus seçebilirsiniz.",
         "Эта пара языков не подключена для выбранной модели. Выберите другую модель или языки." to "Bu dil çifti seçili modelde kullanılamıyor. Başka bir model veya dil çifti seçin.",
         "Это действие нельзя отменить." to "Bu işlem geri alınamaz.",
         "Это общий языковой охват Qwen, а не подтверждение одинакового качества перевода на всех языках." to "Bu, Qwen'in genel dil kapsamıdır; her dilde aynı çeviri kalitesini garanti etmez.",

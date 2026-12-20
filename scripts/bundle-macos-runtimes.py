@@ -15,7 +15,7 @@ except (RuntimeError, OSError, ValueError, KeyError) as error:
 contents=Path(sys.argv[1]); fw=contents/'Frameworks';res=contents/'Resources'
 fw.mkdir(parents=True,exist_ok=True);res.mkdir(parents=True,exist_ok=True)
 # Mac App Store build (sandboxed): ship no TLS/crypto libraries. Downloads use URLSession,
-# Index/OPUS workers load local files only (index_mlx.py stubs ssl for import-time use).
+# The Index worker loads local files only (index_mlx.py stubs ssl for import-time use).
 STORE_OMIT_DYNLOAD=('_ssl','_hashlib')
 STORE_OMIT_INDEX=('hf_xet',)
 def copyfile(a,b):
@@ -73,23 +73,7 @@ for row in json.loads((glossary/'files.json').read_text()):
  target.parent.mkdir(parents=True,exist_ok=True)
  copyfile(source,target)
 
-opus_source=root/'Dependencies/build/opus-gpu/OpusPython'
-if not opus_source.is_dir(): raise RuntimeError('Prepare OPUS GPU runtime: python3 scripts/prepare-opus-gpu.py')
-copytree(opus_source,res/'OpusPython')
-# Store validation requires every executable to be sandboxed. protoc is never run, so the
-# store build omits it; `import torch` requires torch_shm_manager to exist, so it stays and is
-# signed like the helper (sandbox + inherit).
-shm_manager=res/'OpusPython/torch/bin/torch_shm_manager'
-if store_sandbox:
- for tool in (res/'OpusPython/torch/bin').glob('protoc*'): tool.unlink()
-shutil.copy2(root/'shared/native/OpusGPU/opus_gpu.py',res/'OpusPython/opus_gpu.py')
-helper_source=py/'bin/python3.11'
-framework_executable=py/'Resources/Python.app/Contents/MacOS/Python'
-if framework_executable.exists(): helper_source=framework_executable
-helper=contents/'MacOS/OpusPython'
-copyfile(helper_source,helper)
 subprocess.run(['rsync','-a',str(root/'Dependencies/build/omnivoice/OmniVoiceRuntime.xcframework/macos-arm64/OmniVoiceRuntime.framework')+'/',str(fw/'OmniVoiceRuntime.framework')+'/'],check=True)
-subprocess.run(['rsync','-a',str(root/'Dependencies/build/opus/OpusRuntime.xcframework/macos-arm64/OpusRuntime.framework')+'/',str(fw/'OpusRuntime.framework')+'/'],check=True)
 inputs=[(root/'Dependencies/build/macos/libTranslationRuntime.dylib','libTranslationRuntime.dylib'),(root/'Dependencies/build/speech-macos/sherpa-onnx.xcframework/macos-arm64_x86_64/libsherpa-onnx-c-api.dylib','libsherpa-onnx-c-api.dylib'),(root/'.build/wayu-env/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.1.30.0.dylib','libonnxruntime.dylib'),(py_library,'libpython3.11.dylib')]
 queue=[];known={}
 for src,name in inputs:
@@ -101,14 +85,6 @@ for source in index_source.rglob('*'):
  if source.is_file() and source.suffix in {'.so','.dylib'}:
   queue.append((source,res/'IndexPython'/source.relative_to(index_source)))
 queue += [(fw/'OmniVoiceRuntime.framework/OmniVoiceRuntime',fw/'OmniVoiceRuntime.framework/OmniVoiceRuntime')]
-queue += [(fw/'OpusRuntime.framework/OpusRuntime',fw/'OpusRuntime.framework/OpusRuntime')]
-queue.append((helper_source,helper))
-for source in opus_source.rglob('*'):
- if store_sandbox and source.relative_to(opus_source).parts[:2] == ('torch','bin') and source.name.startswith('protoc'): continue
- if source.is_file():
-  with source.open('rb') as stream: magic=stream.read(4)
-  if magic in {bytes.fromhex(x) for x in ('cffaedfe','feedfacf','cafebabe','bebafeca')}:
-   queue.append((source,res/'OpusPython'/source.relative_to(opus_source)))
 seen=set()
 while queue:
  src,dst=queue.pop(0)
@@ -117,8 +93,6 @@ while queue:
  subprocess.run(['codesign','--remove-signature',str(dst)],capture_output=True)
  # Native MLX wheels/kernels must resolve only from this app, not the lab or Homebrew.
  commands=subprocess.check_output(['otool','-l',str(dst)],text=True)
- if dst == helper and '@executable_path/../Frameworks' not in commands:
-  subprocess.run(['install_name_tool','-add_rpath','@executable_path/../Frameworks',str(dst)],check=True)
  if len(subprocess.check_output(['lipo','-archs',str(dst)],text=True).split()) > 1:
   thin=str(dst)+'.arm64'; subprocess.run(['lipo',str(dst),'-thin','arm64','-output',thin],check=True); os.replace(thin,dst)
  import re
@@ -147,19 +121,13 @@ while queue:
   subprocess.run(['install_name_tool','-change',dep,'@rpath/'+name,str(dst)],check=True)
  # Original ONNX install name is versioned; consumers and library use stable bundle name.
  if dst.name=='libonnxruntime.dylib': subprocess.run(['install_name_tool','-id','@rpath/libonnxruntime.dylib',str(dst)],check=True)
- # A sandboxed store app may only contain executables that inherit its sandbox.
- helper_entitlements=['--entitlements',str(root/'apps/macos/KatMacHelper.entitlements')] if dst in (helper,shm_manager) and store_sandbox else []
- subprocess.run(['codesign','--force','--sign',os.environ.get('EXPANDED_CODE_SIGN_IDENTITY') or '-',*helper_entitlements,str(dst)],check=True,capture_output=True)
+ subprocess.run(['codesign','--force','--sign',os.environ.get('EXPANDED_CODE_SIGN_IDENTITY') or '-',str(dst)],check=True,capture_output=True)
 subprocess.run(['codesign','--force','--sign',os.environ.get('EXPANDED_CODE_SIGN_IDENTITY') or '-',str(fw/'OmniVoiceRuntime.framework')],check=True,capture_output=True)
-subprocess.run(['codesign','--force','--sign',os.environ.get('EXPANDED_CODE_SIGN_IDENTITY') or '-',str(fw/'OpusRuntime.framework')],check=True,capture_output=True)
 
-# Precompile every bundled Python tree once at build time. The embedded interpreter and the OPUS
-# helper never write bytecode, so without this every launch recompiled the stdlib, mlx_lm, torch and
-# transformers from source. checked-hash .pyc files are validated against their source at import,
-# so a stale file is never used; they are sealed by the app signature like other resources.
+# Precompile the embedded Python trees with checked-hash invalidation.
 compile_env=dict(os.environ, PYTHONHOME=str(py), PYTHONNOUSERSITE='1')
 compiled=subprocess.run([str(py/'bin/python3.11'),'-S','-m','compileall','-q','-j0','--invalidation-mode','checked-hash',
-  str(res/'python/lib/python3.11'),str(res/'IndexPython'),str(res/'WayuPython'),str(res/'OpusPython')],
+  str(res/'python/lib/python3.11'),str(res/'IndexPython'),str(res/'WayuPython')],
   env=compile_env,capture_output=True,text=True)
 # Third-party trees contain a few intentionally invalid test/template files; report, do not fail.
 if compiled.returncode: print('compileall: some files were skipped\n'+compiled.stdout[-2000:]+compiled.stderr[-2000:])

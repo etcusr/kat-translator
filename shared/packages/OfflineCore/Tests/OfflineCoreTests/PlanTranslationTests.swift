@@ -9,6 +9,21 @@ final class PlanTranslationTests: XCTestCase {
         return Data("event: response.completed\r\ndata: ".utf8) + json + Data("\r\n\r\ndata: [DONE]\n".utf8)
     }
 
+    func testEveryOnlineLanguageCanBeRequestedWithoutLocalModels() throws {
+        for item in TranslationLanguage.online {
+            let language = try XCTUnwrap(SpeechLanguage(rawValue: item.id))
+            let peer: SpeechLanguage = language == .russian ? .english : .russian
+            for (source, target) in [(language, peer), (peer, language)] {
+                let wire = try PlanWire.request(.text("Hello"), source: source, target: target, model: "test")
+                let body = try XCTUnwrap(JSONSerialization.jsonObject(with: wire) as? [String: Any])
+                let instructions = try XCTUnwrap(body["instructions"] as? String)
+                XCTAssertTrue(instructions.contains("from \(source.rawValue) to "))
+                XCTAssertTrue(instructions.contains(TranslationLanguage.details(target).englishName))
+                if item.id.count > 2 { XCTAssertTrue(instructions.contains(item.englishName)) }
+            }
+        }
+    }
+
     func testQuickChoiceAndConsentTransitions() {
         for mode in TranslationAccess.allCases {
             XCTAssertTrue(mode.quickChoices.contains(mode))

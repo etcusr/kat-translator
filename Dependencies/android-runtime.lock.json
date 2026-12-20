@@ -45,15 +45,5 @@
     "maliG715SingleTokenMMVQ": false,
     "maliG715PrefillIntegerDotProduct": true
   },
-  "controlBackend": "cpu",
-  "opus": {
-    "ctranslate2Commit": "617405f4b050e994e829d527da6caa0e0030afe7",
-    "sentencepieceCommit": "31646a467d2051eb904e0b45de3a73e91fe1c1e3",
-    "backend": "ruy-int8-float32",
-    "sharedRuntime": "shared/native/OpusRuntime",
-    "androidAdaptations": [
-      "generated thread_pool.cpp excludes optional pthread affinity",
-      "PIC static libraries linked into JNI"
-    ]
-  }
+  "controlBackend": "cpu"
 }

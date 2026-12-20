@@ -32,7 +32,7 @@ class OriginalRecordingActionsTest {
             ui.runOnIdle {
                 state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
                 state.mode="voice";state.setHistory(false);state.changeRecordAudio(false);state.changeAutomaticSpeech(false)
-                state.selectTranslation("opus");state.chooseLanguage("en",false);state.chooseLanguage("ru",true)
+                state.selectTranslation("vox");state.chooseLanguage("en",false);state.chooseLanguage("ru",true)
                 state.changeRecognitionPreference("automatic")
             }
             ui.waitUntil(30_000) { state.packages.restored.value }

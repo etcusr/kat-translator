@@ -29,7 +29,7 @@ enum TranslationAccess: CaseIterable {{
 enum RecognitionPreference: CaseIterable {{
     case automatic, whisper, ultra, tinyASR, psy2Metal, psy2Split
 }}
-enum TranslationModel {{ case index9B, opusTiny, voxNexus }}
+enum TranslationModel {{ case index9B, voxNexus }}
 enum TinySpeech {{ static var available = true }}
 struct LanguageSetup {{
     struct Lang {{ var whisperCode: String? = "ru" }}
@@ -67,7 +67,7 @@ for (quality, available) in [(true,true), (true,false), (false,true), (false,fal
     for access in TranslationAccess.allCases {{
         let online = access == .online
         precondition(access.onlineMicrophone == online)
-        for mt in [TranslationModel.index9B, .opusTiny, .voxNexus] {{
+        for mt in [TranslationModel.index9B, .voxNexus] {{
             for automaticMT in [false, true] {{
                 for choice in RecognitionPreference.allCases {{
                     let packages = Packages(requestedRecognition: choice, selectedTranslation: mt,

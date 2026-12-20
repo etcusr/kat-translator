@@ -136,7 +136,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             check(consent.content)
             val result=chat.translate(original,bitmap,if(pair!=null)"auto" else from,to,pair)
             checkCancelled()
-            require(result.source in IndexLanguages.byId)
+            require(result.source in TranslationLanguages.byId)
             addTiming(ProcessingStage.TRANSLATION,(System.nanoTime()-started)/1e9)
             ui { if(!cancelled.get())chatNotice="ChatGPT" }
             return result
@@ -146,7 +146,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val issue=(e as? PlanException)?.issue ?: PlanIssue.INVALID
             val connected=chat.connected()
             val message=explain(issue)
-            val fallback=planMode==PlanMode.AUTOMATIC && issue.fallback
+            val fallback = planMode == PlanMode.AUTOMATIC && issue.fallback &&
+                TranslationLanguages.canUseOffline(from, to, pair)
             ui { chatConnected=connected;chatNotice=if(fallback)text("Офлайн")+" · "+message else message }
             if(!fallback)throw IllegalStateException(message)
             if(!installed)throw IllegalStateException(text("Для работы без сети скачайте модель перевода."))
@@ -154,26 +155,22 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
     }
 
-    private val translationResources = TranslationResources<IndexEngine, OpusEngine>()
+    private val translationResources = TranslationResources<IndexEngine, VoxEngine>()
     private var engine:IndexEngine?
         get()=translationResources.index
         set(value) { translationResources.index=value }
-    private var opus:OpusEngine?
-        get()=translationResources.opus
-        set(value) { translationResources.opus=value }
+    internal var voxLoadCount = 0; private set
+    private var vox: VoxEngine?
+        get() = translationResources.vox
+        set(value) { translationResources.vox = value }
+    private var voxLease: AutoCloseable?
+        get() = translationResources.voxLease
+        set(value) { translationResources.voxLease = value }
     private var indexLease:AutoCloseable?
         get()=translationResources.indexLease
         set(value) { translationResources.indexLease=value }
-    private var opusLease:AutoCloseable?
-        get()=translationResources.opusLease
-        set(value) { translationResources.opusLease=value }
-    internal var opusLoadCount=0; private set
-    internal var opusWeightLoadCount=0; private set
-    private var opusDirection:String?=null
-    var opusReady by mutableStateOf(false); private set
     val modelReady get()=when(effectiveModel) {
         "vox" -> ready && vox != null
-        "opus","tiny" -> opusReady
         else -> ready && vox == null
     }
     private val recognitionPreparation=RecognitionPreparation()
@@ -225,7 +222,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun compactRecognition(choice: String) = policy(choice) == RecognitionRouting.ECONOMY
     fun setupPlan(setup: PackageLanguageSetup = languageSetup, choice: String = setupRecognizer) =
-        setup.plan(packages.catalog, IndexLanguages.all.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap(),
+        setup.plan(packages.catalog, TranslationLanguages.online.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap(),
             translationPlanId, installedIDs = packages.catalog.filter { packages.installedPath(it.id) != null }.map { it.id }.toSet(),
             recognitionChoice = policy(choice), onlineOnly = onlineVoice, automaticRecognition = choice=="automatic")
     fun voiceDownloadPlan()=PackageVoiceDownloads.plan(packages.catalog,IndexLanguages.all.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap())
@@ -302,37 +299,25 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     var ready by mutableStateOf(false); private set
     private fun modelInstalled(model:String)=when(model) {
         "vox" -> packages.installedPath(PackageCatalog.VOX_ID)!=null
-        "tiny" -> packages.installedPath(PackageCatalog.TINY_ID)!=null
-        "opus" -> packages.catalog.any { it.opusRoutes.isNotEmpty() && packages.installedPath(it.id)!=null }
         "index" -> modelFile.isFile
         else -> false
     }
-    val installed get()=if(translationModel==AUTO_TRANSLATION)listOf("vox","index","opus").any(::modelInstalled) else modelInstalled(translationModel)
-    /** Device class from the one-second memory probe: "strong" prefers Index 9B, "weak" prefers OPUS. */
+    val installed get()=if(translationModel==AUTO_TRANSLATION)listOf("vox","index").any(::modelInstalled) else modelInstalled(translationModel)
+    /** Device class from the memory probe. */
     var deviceClass by mutableStateOf(prefs.getString("deviceClass",null)); private set
     var deviceBandwidth by mutableStateOf(prefs.getFloat("deviceBandwidthGbps",0f)); private set
     val strongDevice get()=deviceClass=="strong"
-    /** Auto picks per language pair from installed models; explicit choices are used as is. */
-    fun resolveModel(from:String,to:String):String? {
-        if (translationModel != AUTO_TRANSLATION && translationModel != "vox") return translationModel
-        val supportsVox = from in PackageCatalog.voxLanguages && to in PackageCatalog.voxLanguages
-        val opusRoute=PackageCatalog.opusRoute(packages.catalog,from,to) { packages.installedPath(it.id)!=null }?.first
-        val order=when {
-            translationModel=="vox" -> listOf("vox","opus","index")
-            strongDevice -> listOf("index","vox","opus")
-            else -> listOf("vox","opus","index")
-        }
-        return order.firstOrNull { when(it) {
-            "opus" -> opusRoute!=null
-            "vox" -> supportsVox && modelInstalled("vox")
-            else -> modelInstalled(it)
-        } }
-    }
+    fun resolveModel(from:String,to:String):String? =
+        TranslationLanguages.resolveOffline(from, to, translationModel, ::modelInstalled)
     private val pairSource get()=if(currentSource=="auto")manualSource else currentSource
     val resolvedPairModel:String? get()=resolveModel(pairSource,target)
-    val effectiveModel:String get()=resolvedPairModel ?: if(translationModel==AUTO_TRANSLATION)(if(strongDevice)"index" else "opus") else translationModel
+    val effectiveModel:String get() = resolvedPairModel ?: if (
+        (translationModel == "vox" || translationModel == AUTO_TRANSLATION) &&
+        TranslationLanguages.coversVox(pairSource, target) &&
+        packages.catalog.any { it.id == PackageCatalog.VOX_ID }
+    ) "vox" else "index"
     val indexModel get()=effectiveModel in PackageCatalog.INDEX_MODELS
-    private fun packageIdFor(model:String)=if(model=="vox")PackageCatalog.VOX_ID else if(model=="tiny")PackageCatalog.TINY_ID else PackageCatalog.INDEX_MODELS[model]?.second ?: OpusEngine.PACKAGE_ID
+    private fun packageIdFor(model:String) = checkNotNull(translationPackageFor(model))
     private var engineModel:String?=null
     val mtpActive get()=effectiveModel=="index" && mtp
     var status by mutableStateOf(""); private set
@@ -364,7 +349,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     var interfaceLanguage by mutableStateOf(prefs.getString("interfaceLanguage","system")!!); private set
     val uiLanguage get()=UiStrings.language(interfaceLanguage, android.os.LocaleList.getDefault().let { list -> (0 until list.size()).map { list[it].toLanguageTag() } })
     fun text(ru:String,en:String?=null,vararg args:Any?)=UiStrings.text(ru,en,uiLanguage,*args)
-    fun languageName(id:String)=IndexLanguages.byId[id]?.let { UiStrings.languageName(id,it.russian,it.english,uiLanguage) } ?: id
+    fun languageName(id:String)=TranslationLanguages.byId[id]?.let { UiStrings.languageName(id,it.russian,it.english,uiLanguage) } ?: id
     var favorites by mutableStateOf(prefs.getStringSet("favoriteLanguages",setOf("ru","en"))!!.toSet()); private set
     var recordHistory by mutableStateOf(prefs.getBoolean("historyRecordText",true)); private set
     var recordAudio by mutableStateOf(prefs.getBoolean("historyRecordAudio",true)); private set
@@ -410,7 +395,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     var recording by mutableStateOf(false); private set
     var recordingPaused by mutableStateOf(false); private set
     var recordingMillis by mutableLongStateOf(0); private set
-    var level by mutableFloatStateOf(0f); private set
+    internal var microphoneActivity by mutableStateOf(MicrophoneActivity.quiet); private set
+    internal fun activeMicrophone(id: String?) = recording && (id == null || id == activeRecordingSource)
     var playing by mutableStateOf(false); private set
     var playbackPaused by mutableStateOf(false); private set
     var playingFile by mutableStateOf<String?>(null); private set
@@ -526,13 +512,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun changeRecordImages(v:Boolean) { recordImages=v;bool("historyRecordImages",v) }
     fun selectTranslation(value:String) {
         if (supportedTranslation(value) != value) return
-        if(busy || recording || value==translationModel || (value=="tiny" && !modelInstalled(value)))return
+        if(busy || recording || value==translationModel)return
         translationModel=value
         missingPackage=null
         automaticLoadAttempted=false
         prefs.edit {
             putString("translationModel", value)
-            if (value == "tiny") putBoolean("setup.asrPolicy", true)
         }
         unload()
     }
@@ -648,14 +633,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         check(hash.digest().joinToString("") { "%02x".format(it) }==spec.getString("sha256")) { text("Проверка Index не пройдена. Установите модель заново.","Index verification failed. Reinstall the model.") }
         if(file==modelFile)prefs.edit().putString("verifiedModel",stamp).apply()
     }
-    @Volatile private var vox: VoxEngine? = null
-    private var voxLease: AutoCloseable? = null
-    private fun releaseVox() {
-        vox?.close();vox=null;voxLease?.close();voxLease=null
-    }
     private fun releaseTranslation() {
-        releaseVox();translationResources.close();engineModel=null;opusDirection=null
-        ui { ready=false;opusReady=false }
+        translationResources.close();engineModel=null
+        ui { ready=false }
     }
     private fun ensureVox(): VoxEngine {
         vox?.let { return it }
@@ -665,7 +645,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         try {
             val model=measure(ProcessingStage.MODEL_LOAD) { VoxEngine(path.path) }
             if(cancelled.get() || closed.get()) { model.close();checkCancelled() }
-            vox=model;voxLease=lease
+            vox=model;voxLease=lease;voxLoadCount++
             ui { ready=true;preparingModel=false }
             return model
         } catch(e:Throwable) { lease.close(); throw e }
@@ -698,7 +678,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         return result.toString()
     }
     private fun ensureEngine(model:String=effectiveModel):IndexEngine {
-        releaseVox();translationResources.useIndex();opusDirection=null;ui { opusReady=false }
+        translationResources.useIndex()
         engine?.let { if(engineModel==model)return it;it.close();engine=null;indexLease?.close();indexLease=null;ui { ready=false } }
         ui { preparingModel=true;status=text("Проверка модели…","Checking model…") }
         require(model=="index")
@@ -726,13 +706,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 if(voice && onlineVoice) {
                     releaseTranslation()
                 } else {
-                    if(model=="tiny" && !modelInstalled(model))error(text("Установите OPUS Tiny из файла в разделе «Модели»."))
+                    if (!TranslationLanguages.canUseOffline(pairSource, target))
+                        error(text("Для этой пары доступен только онлайн-перевод через ChatGPT."))
                     if(!modelInstalled(model))throw MissingPackageException(text("Установите выбранную модель в разделе «Модели» или выберите другую.","Install the selected model in Models or choose another one."),
-                        listOfNotNull(translationPackageFor(model,PackageCatalog.opusRoute(packages.catalog,pairSource,target)?.first?.id)))
+                        listOfNotNull(translationPackageFor(model)))
                     when {
                         voice && memorySaving -> releaseTranslation()
                         model=="vox" -> ensureVox()
-                        model=="opus" || model=="tiny" -> ensureOpus(pairSource,target,preparing=true,tiny=model=="tiny")
                         else -> ensureEngine(model)
                     }
                 }
@@ -751,42 +731,11 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             }
         }
     }
-    private fun ensureOpus(from:String,to:String,preparing:Boolean=false,tiny:Boolean=false):Pair<OpusEngine,OpusRoute?> {
-        // Each OPUS model direction is its own package. Preparation for a pair without an installed
-        // package keeps the English package warm; translation itself reports the missing package.
-        val usable=if(tiny) {
-            check(modelInstalled("tiny")) { text("Установите OPUS Tiny из файла в разделе «Модели».") }
-            PackageCatalog.tinyRoute(packages.catalog,from,to)
-                ?: error(text("Для OPUS Tiny выберите русский и английский."))
-        } else {
-            PackageCatalog.opusRoute(packages.catalog,from,to) { packages.installedPath(it.id)!=null }
-                ?: if(preparing)null else PackageCatalog.opusRoute(packages.catalog,from,to)
-        }
-        val packageId=usable?.first?.id ?: OpusEngine.PACKAGE_ID
-        releaseVox();translationResources.useOpus();engineModel=null;ui { ready=false }
-        var runtime=opus?.takeIf { it.packageId==packageId }
-        if(runtime==null) {
-            val title=packages.catalog.firstOrNull { it.id==packageId }?.title ?: "OPUS"
-            val path=requirePackagePath(packageId,packages.installedPath(packageId)) { text("Установите %@ в разделе «Модели».", "Install %@ in Models.", (title)) }
-            releaseTranslation();checkCancelled()
-            ui { preparingModel=true;verificationProgress=null;status=text("Загрузка модели…","Loading model…") }
-            val lease=packages.acquire(packageId)
-            val loaded=try { OpusEngine.open(path.path,packageId) } catch(e:Exception) { lease.close();throw e }
-            if(cancelled.get() || closed.get()) { loaded.close();lease.close();checkCancelled() }
-            opus=loaded;opusLease=lease;opusLoadCount++;runtime=loaded
-        }
-        val route=usable?.second
-        if(route!=null && opusDirection!=route.direction) {
-            ui { preparingModel=true;opusReady=false;status=text("Загрузка модели…","Loading model…") }
-            measure(ProcessingStage.MODEL_LOAD) { runtime.prepare(route) };checkCancelled();opusDirection=route.direction;opusWeightLoadCount++
-        }
-        ui { opusReady=true;preparingModel=false }
-        return runtime to route
-    }
     private fun translateParts(text:String,language:String,from:String=currentSource,progress:((String)->Unit)?=null):String {
+        if (!TranslationLanguages.canUseOffline(from, language))
+            error(text("Для этой пары доступен только онлайн-перевод через ChatGPT."))
         val model=resolveModel(from,language) ?: error(text("Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку».","No translation model is installed for this pair. Open language setup."))
         if(model=="vox")return translateVox(text,from,language,progress)
-        if(model=="opus" || model=="tiny")return translateOpus(text,from,language,tiny=model=="tiny")
         val runtime=ensureEngine(model);checkCancelled();ui { status=this.text("Подготовка текста…","Preparing text…") }
         // The narrow quality profile applies only to the whole logical input.
         // Count the actual prepared content (including constraints) for the reserve.
@@ -884,30 +833,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         checkCancelled()
         if(recordAudio)speech?.let { if(historyId==null || !appendHistorySpeech(historyId,it))archive(original,translated,resolved ?: from,language,workspace,it) }
     }
-    private fun translateOpus(content:String,from:String,to:String,tiny:Boolean):String {
-        if(!tiny)require(PackageCatalog.opusRoute(packages.catalog,from,to)!=null) { text("Для этой пары языков нет модели OPUS. Выберите другую пару или Index.","No OPUS model covers this language pair. Select another pair or Index.") }
-        val (runtime,found)=ensureOpus(from,to,tiny=tiny)
-        val maxTokens=if(tiny)PackageCatalog.TINY_MAX_TOKENS else OpusEngine.MAX_INPUT_TOKENS
-        val route=checkNotNull(found)
-        val start=System.nanoTime()
-        return try {
-                val parts=OpusSegments.split(content) { checkCancelled();runtime.tokens(it,route)<=maxTokens }
-                ui { segmentCount=parts.size;segmentIndex=0;firstToken=null }
-                fun run(part:String):String { checkCancelled();return when(val result=runtime.translate(part,route)) {
-                    is TranslationResult.Success->result.text
-                    TranslationResult.Limit->{ val (a,b)=OpusSegments.bisect(part);run(a)+" "+run(b) }
-                    TranslationResult.Cancelled->error(text("Отменено","Cancelled"))
-                    else->error(text("Ошибка перевода OPUS.","OPUS translation failed."))
-                } }
-                parts.mapIndexed { index,part -> ui { segmentIndex=index+1;status=text("Перевожу","Translating")+" · ${index+1}/${parts.size}" };run(part) }.joinToString(" ")
-            } finally { addTiming(ProcessingStage.TRANSLATION,(System.nanoTime()-start)/1e9) }
-    }
     private fun detectLanguage(text:String):String?=try {
         val manager=getApplication<Application>().getSystemService(android.view.textclassifier.TextClassificationManager::class.java)
         val result=manager.textClassifier.detectLanguage(android.view.textclassifier.TextLanguage.Request.Builder(text.take(10000)).build())
         if(result.localeHypothesisCount>0 && result.getConfidenceScore(result.getLocale(0))>=.5f)result.getLocale(0).language.takeIf { it in IndexLanguages.byId } else null
     } catch(_:Exception) { null }
-    fun cancel() { recognitionPreparation.cancelDeferred();if(busy) { stopPlayback();cancelled.set(true);chat.cancel();status=text("Отменяю…","Cancelling…");systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();opus?.cancel();vox?.cancel();media.cancel() } }
+    fun cancel() { recognitionPreparation.cancelDeferred();if(busy) { stopPlayback();cancelled.set(true);chat.cancel();status=text("Отменяю…","Cancelling…");systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();vox?.cancel();media.cancel() } }
     private fun releaseRecognition(invalidate:Boolean=true) {
         if(invalidate)recognitionPreparation.invalidate(clearDeferred=false)
         media.releaseRecognition();systemSpeech.releasePrepared()
@@ -968,11 +899,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         audioRevision
         prefs.getString("voice.$language",null)?.let { return it }
         val voices=packages.catalog.filter { it.category==PackageCategory.VOICE && it.unavailableReason==null && it.supports(language) }
-        // Irina is the default Russian voice; without an explicit choice an already installed earlier default is kept.
-        val preferred=voices.sortedBy { if(language=="ru" && it.id==PackageVoiceDefaults.RUSSIAN) 0 else 1 }
         val installed=packages.states.value
-        return (preferred.firstOrNull()?.takeIf { installed[it.id]?.phase==PackagePhase.INSTALLED }
-            ?: preferred.firstOrNull { installed[it.id]?.phase==PackagePhase.INSTALLED } ?: preferred.firstOrNull())?.id
+        return PackageVoiceDefaults.preferred(voices, language) { installed[it.id]?.phase == PackagePhase.INSTALLED }?.id
     }
     fun selectVoice(language:String,id:String) { if(selectedVoice(language)!=id)worker.execute { media.releaseSpeech() };missingVoice=null;stopPlayback();translatedAudio.clear();prefs.edit().putString("voice.$language",id).apply();audioRevision++ }
     fun selectedRecognition():String? { audioRevision;return prefs.getString("recognitionModel",null) }
@@ -989,11 +917,16 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun findFile(root:File,predicate:(File)->Boolean):File=root.walkTopDown().firstOrNull { it.isFile && predicate(it) } ?: error(text("В пакете отсутствует нужный файл.","Required file is missing from the package."))
     private fun preloadVoice(language:String):java.util.concurrent.Future<*> {
         val selected=selectedVoice(language)
-        val pack=packages.catalog.firstOrNull { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null && it.backend in setOf("piper","vits","mms") }
+        val pack=packages.catalog.firstOrNull { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null && it.backend in setOf("piper","vits","mms","supertonic") }
         val path=pack?.let { packages.installedPath(it.id) }
         return voiceLoader.submit {
             try {
                 if(pack!=null && path!=null && !cancelled.get() && !closed.get())packages.acquire(pack.id).use {
+                    if(pack.backend=="supertonic") {
+                        val config=findFile(path) { it.name=="tts.json" }
+                        if(!cancelled.get() && !closed.get())media.preloadSupertonic(config.parent!!)
+                        return@use
+                    }
                     val model=findFile(path) { it.extension=="onnx" && !it.name.contains("encoder") }
                     val tokens=findFile(path) { it.name=="tokens.txt" }
                     val data=if(pack.backend=="mms")"" else path.walkTopDown().firstOrNull { it.isDirectory && it.name=="espeak-ng-data" }?.path ?: bundledEspeak().path
@@ -1006,7 +939,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val selected=selectedVoice(language)
         return packages.catalog.any { it.id==selected && it.category==PackageCategory.VOICE && it.supports(language) && it.unavailableReason==null && it.backend in setOf("piper","vits","mms","supertonic") }
     }
-    private fun synthesizeAndPlay(text:String,language:String,key:String):SpeechAudio=synthesizeAndPlay(sequenceOf(text),language,key,true)
+    private fun synthesizeAndPlay(text:String,language:String,key:String):SpeechAudio {
+        val id = selectedVoice(language)
+        val split = if(speed <= 1.25f && packages.catalog.any { it.id == id && it.backend == "supertonic" })
+            SentenceFeed.openingSentences(text, language) else null
+        return if(split == null) synthesizeAndPlay(sequenceOf(text),language,key,true)
+            else synthesizeAndPlay(split.asSequence(),language,key,true,startSeconds=2)
+    }
     /** [texts] may block until the next translated sentence exists; all pieces form one utterance. */
     private fun synthesizeAndPlay(texts:Sequence<String>,language:String,key:String,showStatus:Boolean,startSeconds:Int=4):SpeechAudio {
         val epoch=playbackEpoch.get()
@@ -1046,9 +985,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         return packages.acquire(pack.id).use {
             val normalizer=StreamingSpeechLoudness()
             val chunks=mutableListOf<SpeechAudio>()
+            var firstChunk = true
             fun deliver(raw:SpeechAudio) {
                 checkCancelled()
-                normalizer.accept(raw)?.let { chunks+=it;onChunk(it) }
+                val pcm = if(firstChunk && pack.backend == "supertonic") SpeechLoudness.trimLeadingSilence(raw) else raw
+                firstChunk = false
+                normalizer.accept(pcm)?.let { chunks+=it;onChunk(it) }
             }
             for(part in texts.flatMap { TextSegments.split(it) { piece -> piece.length<=1500 } }) {
                 checkCancelled()
@@ -1163,7 +1105,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private val ticker=object:Runnable { override fun run() {
         if(!recording)return
         val now=System.currentTimeMillis();val interval=if(lastRecordingTick==0L)0L else now-lastRecordingTick;lastRecordingTick=now
-        recordingMillis=recorder.elapsedMillis;level=recorder.rms
+        recordingMillis=recorder.elapsedMillis
+        if (!recordingPaused) {
+            val age = android.os.SystemClock.elapsedRealtime() - recorder.rmsMeasuredAtMillis
+            val speech = recorder.speechDetected && recorder.lastSpeechMillis == recordingMillis
+            microphoneActivity = microphoneActivity.sample(recorder.rms, speech, age)
+        }
         recorder.failure?.let { discardRecording();error=it;return }
         if(!recorder.isRecording) { finishRecording();return }
         if(!recordingPaused) { quietMillis=if(recorder.speechDetected)maxOf(0L,recordingMillis-recorder.lastSpeechMillis) else quietMillis+interval
@@ -1203,6 +1150,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             activeRecordingSource=if(reverse)target else currentSource
             activeRecordingTarget=if(reverse)currentSource else target
             activeRecordingSpeak=automaticSpeech
+            microphoneActivity = MicrophoneActivity.quiet
             recorder.start();recording=true;recordingPaused=false;recordingMillis=0
             if (automaticSpeech && !memorySaving && retainMediaModels() &&
                 getApplication<Application>().getSystemService(android.os.PowerManager::class.java).currentThermalStatus<android.os.PowerManager.THERMAL_STATUS_SEVERE) {
@@ -1225,7 +1173,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             main.post(ticker)
         } catch(e:Exception) { error=e.message }
     }
-    fun pauseRecording() { if(!recording)return;if(recordingPaused)recorder.resume() else recorder.pause();recordingPaused=!recordingPaused;lastRecordingTick=0 }
+    fun pauseRecording() {
+        if (!recording) return
+        if (recordingPaused) recorder.resume() else recorder.pause()
+        microphoneActivity = MicrophoneActivity.quiet
+        recordingPaused = !recordingPaused
+        lastRecordingTick = 0
+    }
     private fun offerRecordingPreview() {
         val session=recordingPreview ?: return
         if(previewProcessing)return
@@ -1265,14 +1219,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun discardRecording() {
         main.removeCallbacks(ticker);recordingPreview?.cancel();recordingPreview=null;cancelled.set(true)
-        systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();media.cancel();recorder.stop();recording=false;recordingPaused=false;recordingMillis=0;previewMessage=null
+        systemSpeech.cancel();mlKitOcr.cancel();engine?.cancel();media.cancel();recorder.stop();microphoneActivity=MicrophoneActivity.quiet;recording=false;recordingPaused=false;recordingMillis=0;previewMessage=null
         inputs["voice"]="";outputs["voice"]=""
     }
     fun finishRecording() {
         if(!recording)return
         main.removeCallbacks(ticker)
         val speechEnd=(recorder.lastSpeechMillis*16).toInt()
-        val samples=recorder.stop();recording=false;recordingPaused=false
+        val samples=recorder.stop();microphoneActivity=MicrophoneActivity.quiet;recording=false;recordingPaused=false
         val session=recordingPreview
         if(samples.size<4000) { session?.cancel();recordingPreview=null;error=text("Запись слишком короткая. Попробуйте ещё раз.","Recording is too short. Try again.");return }
         originalAudio=SpeechAudio(samples,16000);audioRevision++
@@ -1493,14 +1447,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun cameraDistance(a:IntArray,b:IntArray)=a.indices.sumOf { kotlin.math.abs(a[it]-b[it]) }.toFloat()/(255*a.size)
     fun stopLiveCamera() {
         cameraEpoch.incrementAndGet();liveCameraOverlay=null;cameraAnchor=null;latestCameraSignature=null
-        if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();opus?.cancel();media.cancel() }
+        if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();media.cancel() }
     }
     fun receiveCameraFrame(frame:org.openoffline.translator.android.camera.CameraFrame,isCurrent:()->Boolean) {
         if(planEnabled || closed.get() || mode!="camera" || image!=null || busy || recording || !isCurrent()) { frame.close();return }
         val signature=cameraSignature(frame.bitmap);latestCameraSignature=signature
         if(cameraAnchor?.let { cameraDistance(it,signature)>.025f }==true) {
             cameraEpoch.incrementAndGet();liveCameraOverlay=null;cameraAnchor=signature
-            if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();opus?.cancel();media.cancel() }
+            if(liveCameraProcessing) { mlKitOcr.cancel();engine?.cancel();vox?.cancel();media.cancel() }
         }
         if(liveCameraProcessing) { frame.close();return }
         cameraAnchor=signature;val epoch=cameraEpoch.get();val from=cameraSource;val fixedTarget=target;val pair=dialog
@@ -1773,7 +1727,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
     }
     private fun saveHistory() { val rows=JSONArray();history.forEach { rows.put(JSONObject().put("id",it.id).put("original",it.original).put("translated",it.translated).put("target",it.target).put("time",it.time).put("source",it.source).put("kind",it.kind).put("audio",it.audio ?: "").put("image",it.image ?: "").put("originalAudio",it.originalAudio ?: "")) };prefs.edit().putString("history",rows.toString()).apply() }
-    val translationRuntimeLabel get()=(if(translationModel==AUTO_TRANSLATION)"Авто · " else "")+when(effectiveModel) { "vox" -> "VoxNexus · 0.6B · Q4_0";"tiny" -> "OPUS Tiny · INT8 · CPU";"opus" -> "OPUS-MT · INT8 · CPU";else -> "Index-Translate 9B · Q4_K_M · Vulkan" }
+    val translationRuntimeLabel get()=(if(translationModel==AUTO_TRANSLATION)"Авто · " else "")+when(effectiveModel) { "vox" -> "VoxNexus · 0.6B · Q4_0";else -> "Index-Translate 9B · Q4_K_M · Vulkan" }
     fun diagnostics():String {
         val info=ActivityManager.MemoryInfo();(getApplication<Application>().getSystemService(Application.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
         return "Kat translator Android\n${translationRuntimeLabel}\nMTP: $mtpActive\nPackage check: ${packages.restorationSeconds} s (${packages.startupCachedPackages} cached, ${packages.startupFullVerifications} full checks)\nPreparation: ${preparationSeconds ?: "—"} s\nWorkspace: $mode\nRecognition: ${timing?.recognition ?: "—"} s\nTranslation: ${seconds ?: "—"} s\nSpeech synthesis: ${timing?.synthesis ?: "—"} s\nModel load: ${timing?.modelLoad ?: "—"} s\nTotal processing (excludes recording/playback): ${timing?.total ?: "—"} s\nFirst token: ${firstToken ?: "—"} s\nRAM free: ${info.availMem/1024/1024} MiB / ${info.totalMem/1024/1024} MiB\nStorage free: ${archiveDir.usableSpace/1024/1024} MiB\nAndroid: ${android.os.Build.VERSION.RELEASE}\nDevice: ${android.os.Build.MODEL}"
@@ -1790,5 +1744,5 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         stopPlayback()
         trimMemory()
     }
-    override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);recorder.stop();player.stop();filePlayer?.release();engine?.cancel();opus?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
+    override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);recorder.stop();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
 }

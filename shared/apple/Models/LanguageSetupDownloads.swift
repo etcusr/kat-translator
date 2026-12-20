@@ -61,13 +61,12 @@ extension PackageDownloadCoordinator {
     func setupTranslationFiles(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> [ModelDownloader] {
         guard automatic ?? autoTranslation else { return translationURL(for: model) != nil ? [] : translationFiles(model) }
         let plan = autoPlan(setup)
-        return plan.models.flatMap { translationURL(for: $0) != nil ? [] : translationFiles($0) }
-            + plan.directions.filter { $0.directory == nil }.flatMap(\.downloaders)
+        return plan.flatMap { translationURL(for: $0) != nil ? [] : translationFiles($0) }
     }
     func setupTranslationReady(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Bool {
         guard automatic ?? autoTranslation else { return translationURL(for: model) != nil }
         let plan = autoPlan(setup)
-        return plan.models.allSatisfy { translationURL(for: $0) != nil } && plan.directions.allSatisfy { $0.directory != nil }
+        return plan.allSatisfy { translationURL(for: $0) != nil }
     }
     func recognitionIDs(for setup: LanguageSetup) -> Set<String> {
         setup.recognitionIDs(installed: Set(recognition.directories.keys))

@@ -78,15 +78,11 @@ if service.get("NSKeyEquivalent", {}).get("default") != "~1" or "public.utf8-pla
 if find "$APP" -name '*.xctest' | grep -q .; then echo "xctest bundle in archive" >&2; exit 1; fi
 codesign --verify --deep --strict "$APP"
 codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q app-sandbox || { echo "App is not sandboxed" >&2; exit 1; }
-SHM="$APP/Contents/Resources/OpusPython/torch/bin/torch_shm_manager"
-for helper in "$APP/Contents/MacOS/OpusPython" "$SHM"; do
-  codesign -d --entitlements - --xml "$helper" 2>/dev/null | grep -q security.inherit || { echo "Helper lacks inherited sandbox: $helper" >&2; exit 1; }
-done
-# Apple rejects any executable without the sandbox entitlement; only the app and sandboxed helpers may remain.
-EXTRA=$(find "$APP" -type f -exec file {} + | grep 'Mach-O 64-bit executable' | cut -d: -f1 | grep -v -e '/Contents/MacOS/Kat translator$' -e '/Contents/MacOS/OpusPython$' -e '/torch/bin/torch_shm_manager$' || true)
+# Only the main application should be executable.
+EXTRA=$(find "$APP" -type f -exec file {} + | grep 'Mach-O 64-bit executable' | cut -d: -f1 | grep -v -e '/Contents/MacOS/Kat translator$' || true)
 [ -z "$EXTRA" ] || { echo "Unexpected executables: $EXTRA" >&2; exit 1; }
 # Nested signatures outside standard locations keep the development certificate (ITMS-90284).
-SIGNED_RESOURCES=$(find "$APP/Contents/Resources" -path '*/_CodeSignature' -prune -print | grep -v '/Contents/Resources/OpusPython/' || true)
+SIGNED_RESOURCES=$(find "$APP/Contents/Resources" -path '*/_CodeSignature' -prune -print || true)
 [ -z "$SIGNED_RESOURCES" ] || { echo "Signed bundles in Resources: $SIGNED_RESOURCES" >&2; exit 1; }
 DUPLICATE_ID=$(for plist in "$APP"/Contents/Resources/*.bundle/Contents/Info.plist; do [ -f "$plist" ] && /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist"; done | grep -Fx "$BUNDLE_ID" || true)
 [ -z "$DUPLICATE_ID" ] || { echo "A resource bundle reuses the app bundle ID $BUNDLE_ID" >&2; exit 1; }

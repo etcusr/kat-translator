@@ -33,7 +33,7 @@ class SpeechCancellationTest {
                 state.mode="voice";state.setHistory(false);state.changeRecordAudio(false)
                 state.changeAutomaticSpeech(false);state.changeRecognitionPreference("whisper")
                 state.selectRecognition(model)
-                state.selectTranslation("opus");state.chooseLanguage("en",true);state.chooseLanguage("ru",false)
+                state.selectTranslation("vox");state.chooseLanguage("en",true);state.chooseLanguage("ru",false)
             }
             ui.waitUntil(30_000) { state.packages.restored.value }
             ui.runOnUiThread { state.importAudio(Uri.fromFile(fixture)) }
@@ -54,7 +54,7 @@ class SpeechCancellationTest {
             ui.onNodeWithTag("text.translate").assertIsDisplayed().performClick()
             ui.waitUntil(60_000) { !state.busy }
             ui.runOnIdle { assertNull(state.error);assertTrue(state.output,state.output.contains("завтра",true)) }
-            instrumentation.sendStatus(0,Bundle().apply { putString("stream","\nASR cancel-to-idle=${elapsed}ms; no partial text; subsequent OPUS completed\n") })
+            instrumentation.sendStatus(0,Bundle().apply { putString("stream","\nASR cancel-to-idle=${elapsed}ms; no partial text; subsequent VoxNexus completed\n") })
         } finally {
             if(::state.isInitialized)ui.runOnUiThread { state.cancel() }
             fixture.delete()

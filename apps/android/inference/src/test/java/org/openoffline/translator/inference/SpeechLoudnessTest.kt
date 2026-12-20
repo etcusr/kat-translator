@@ -5,6 +5,22 @@ import org.junit.Test
 import kotlin.math.abs
 
 class SpeechLoudnessTest {
+    @Test fun leadingPaddingLeavesGuardAndPreservesAllSpeechAndLaterPauses() {
+        val speech = floatArrayOf(.0015f, .01f, -.3f) + FloatArray(1100) + floatArrayOf(-.002f, .3f)
+        val source = FloatArray(517) { .0004f } + speech
+        val raw = SpeechAudio(source.copyOf(), 16000)
+        assertSame(raw, SpeechLoudness.trimLeadingSilence(raw))
+        val input = SpeechAudio(FloatArray(8000) + source, 16000)
+        val output = SpeechLoudness.trimLeadingSilence(input)
+        val guard = output.samples.size - speech.size
+        assertTrue(guard in 1280 until 1600)
+        assertArrayEquals(speech, output.samples.copyOfRange(guard, output.samples.size), 0f)
+        assertEquals(input.sampleRate, output.sampleRate)
+        assertArrayEquals(FloatArray(8000) + source, input.samples, 0f)
+        val quiet = SpeechAudio(FloatArray(8000) { .0002f }, 16000)
+        assertSame(quiet, SpeechLoudness.trimLeadingSilence(quiet))
+    }
+
     @Test fun quietSpeechUsesTheSameBoundedGainAsAppleWithoutMutatingRecognitionInput() {
         val raw=FloatArray(1600) { if(it%2==0).02f else -.02f }
         val original=raw.copyOf()

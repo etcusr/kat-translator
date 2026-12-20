@@ -17,7 +17,7 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
         var seen = Set<String>()
         return ([primaryID] + targetIDs).filter { seen.insert($0).inserted }.compactMap(SpeechLanguage.init(rawValue:))
     }
-    /// Keep the persisted order stable while planning both OPUS packages.
+    /// Keep the persisted order stable when planning both directions.
     public var directions: [(SpeechLanguage, SpeechLanguage)] {
         guard let primary = SpeechLanguage(rawValue: primaryID) else { return [] }
         return languages.filter { $0 != primary }.flatMap { item in
@@ -27,8 +27,8 @@ public struct LanguageSetup: Codable, Equatable, Sendable {
     public var isValid: Bool { SpeechLanguage(rawValue: primaryID) != nil && languages.count >= 2 && languages.allSatisfy { language in TranslationModel.selectable.contains { TranslationLanguage.details(language).connected(to: $0) } } }
     public var recommendedTranslation: TranslationModel { recommendedTranslation(strongDevice: false) }
     /// The coordinator refines this baseline with package availability for each direction.
-    public func recommendedTranslation(strongDevice: Bool) -> TranslationModel {
-        if !strongDevice && isValid && VoxNexus.coversAny(self) { return .voxNexus }
+    public func recommendedTranslation(strongDevice _: Bool) -> TranslationModel {
+        if isValid && VoxNexus.coversAny(self) { return .voxNexus }
         return .index9B
     }
     public var recognitionIDs: Set<String> { recognitionIDs(installed: []) }

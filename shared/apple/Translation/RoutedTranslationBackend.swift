@@ -3,13 +3,9 @@ import OfflineCore
 
 /// Model choice selects one engine; switching always releases every native context first.
 /// Index 9B uses MLX on Mac and GGUF/Metal on iPhone.
-/// OPUS: the English package (GPU worker on Mac, CTranslate2 on iPhone) and the direction
-/// packages (CTranslate2 on both).
 final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     private let llama: any TranslationBackend
     private let vox: any TranslationBackend
-    private let opus: any TranslationBackend
-    private let directions: any TranslationBackend
     private let lock = NSLock()
     private var model: TranslationModel = .index9B
     #if os(macOS)
@@ -21,33 +17,28 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
     #endif
     #if os(macOS)
     private static func indexBackend() -> any TranslationBackend { MLXTranslationBackend() }
-    private static func opusBackend() -> any TranslationBackend { OpusGPUTranslationBackend() }
     #else
     private static func indexBackend() -> any TranslationBackend { LlamaTranslationBackend() }
-    private static func opusBackend() -> any TranslationBackend { OpusTranslationBackend() }
     #endif
-    init(llama: (any TranslationBackend)? = nil, opus: (any TranslationBackend)? = nil, opusDirections: (any TranslationBackend)? = nil) {
+    init(llama: (any TranslationBackend)? = nil) {
         #if os(macOS)
         self.llama = RetainedTranslationBackend(base: llama ?? Self.indexBackend(), idleSeconds: Self.idleSeconds)
-        self.opus = RetainedTranslationBackend(base: opus ?? Self.opusBackend(), idleSeconds: Self.idleSeconds)
         vox = RetainedTranslationBackend(base: VoxTranslationBackend(), idleSeconds: Self.idleSeconds)
-        directions = RetainedTranslationBackend(base: opusDirections ?? OpusTranslationBackend(directionCapacity: 2), idleSeconds: Self.idleSeconds)
         residencyObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: nil) { [weak self] _ in
             guard let self else { return }
             let seconds = Self.idleSeconds
-            Task { for backend in [self.llama, self.vox, self.opus, self.directions] {
+            Task { for backend in [self.llama, self.vox] {
                 await (backend as? RetainedTranslationBackend)?.setIdleTimeout(seconds)
             } }
         }
         #else
-        self.llama = llama ?? Self.indexBackend(); self.opus = opus ?? Self.opusBackend()
+        self.llama = llama ?? Self.indexBackend()
         #if targetEnvironment(simulator)
         // The simulator's Metal backend can load the GGUF but fail every inference.
         vox = VoxTranslationBackend(useMetal: false)
         #else
         vox = VoxTranslationBackend()
         #endif
-        directions = opusDirections ?? OpusTranslationBackend()
         #endif
     }
     deinit {
@@ -60,8 +51,6 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         switch model {
         case .voxNexus: return vox
-        case .opusBig: return opus
-        case .opusDirections, .opusTiny: return directions
         default: return llama
         }
     }
@@ -94,6 +83,6 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
                         completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {
         try await active.translateReady(texts: texts, source: source, target: target, progress: progress, completed: completed)
     }
-    func cancel() { vox.cancel(); llama.cancel(); opus.cancel(); directions.cancel() }
-    func unload() async { cancel(); await vox.unload(); await llama.unload(); await opus.unload(); await directions.unload() }
+    func cancel() { vox.cancel(); llama.cancel() }
+    func unload() async { cancel(); await vox.unload(); await llama.unload() }
 }

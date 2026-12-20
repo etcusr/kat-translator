@@ -167,13 +167,6 @@ final class MacUITests: XCTestCase {
         XCTAssertTrue(app.textFields["setup.search.targets"].waitForExistence(timeout: 30))
         shot("4-languages")
         app.buttons["setup.close"].click()
-        let opus = app.buttons["opus.directions.open"]
-        let sheet = app.sheets.firstMatch
-        for _ in 0..<15 where !(opus.exists && opus.isHittable) { sheet.scroll(byDeltaX: 0, deltaY: -200) }
-        if opus.exists && opus.isHittable {
-            opus.click()
-            if app.textFields["opus.search"].waitForExistence(timeout: 10) { shot("5-opus-directions") }
-        }
     }
 
     /// Read-only audit of the language setup panel (the screen reported as uneven on Mac).

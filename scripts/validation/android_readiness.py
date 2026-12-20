@@ -66,7 +66,7 @@ def read_descriptor(path, symbol):
 
 def check_repository(root):
     errors = []
-    report = {"default_translation": "opus-mt-big-en-zle-int8",
+    report = {"default_translation": "auto",
               "primary_translation": "index-translate-9b-q4km",
               "android_inference_verified": False, "verified_manifest_entries": 0}
     try:
@@ -74,7 +74,7 @@ def check_repository(root):
         if contract["primary_translation"] != report["primary_translation"]:
             errors.append("primary translation must remain Index 9B")
         if contract.get("default_translation") != report["default_translation"]:
-            errors.append("Android default translation must be validated OPUS Big")
+            errors.append("Android default translation must be Auto")
         for model in contract["models"]:
             actual = read_descriptor(root / model["source"], model["symbol"])
             if actual != model["asset"]:
@@ -100,10 +100,6 @@ def check_repository(root):
                 errors.extend(f"{name}/{package['id']}: {e}"
                               for e in check_files(files, require_url=require_url))
                 report["verified_manifest_entries"] += len(files)
-        files = json.loads((root / "assets/catalogs/opus-package.json").read_text())
-        errors.extend(check_files(files, require_url=True))
-        report["verified_manifest_entries"] += len(files)
-        report["opus_download_bytes"] = sum(f["byteCount"] for f in files)
         recognition = json.loads((root / "assets/catalogs/recognition-packages.json").read_text())
         report["apple_only_packages"] = [p["id"] for p in recognition
             if any(".mlmodelc/" in f["path"] for f in p["parts"])]

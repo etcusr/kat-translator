@@ -127,6 +127,17 @@ class OfflineMedia : AutoCloseable {
         check(!closed);val m=file(model);val t=file(tokens);val d=utf8(dataDir)
         piperCache.acquire(identity(model,tokens,dataDir)) { MediaNative.piperCreate(m,t,d) }
     }
+    private fun supertonicHandle(directory: String): Long {
+        check(!closed)
+        val config = File(directory, "tts.json")
+        require(config.isFile) { "Install the Supertonic voice package" }
+        return piperCache.acquire("supertonic:" + identity(config.path)) {
+            MediaNative.supertonicCreate(utf8(directory))
+        }
+    }
+    @Synchronized fun preloadSupertonic(directory: String) {
+        supertonicHandle(directory)
+    }
     private var nemoHandle=0L
     private var nemoKey=""
     @Synchronized fun releaseRecognition() {
@@ -268,11 +279,9 @@ class OfflineMedia : AutoCloseable {
     }
     @Synchronized fun synthesizeSupertonic(directory: String, text: String, language: String): SpeechAudio = operation { f ->
         require(text.isNotBlank() && text.length <= 20000)
-        require(File(directory, "tts.json").isFile) { "Install the Supertonic voice package" }
         val rate = IntArray(1);val timing=DoubleArray(4);lastSpeechTiming=null
-        // Kept in the single speech cache (with Piper) so sentence-by-sentence speech loads the model once.
-        val started=System.nanoTime();val model=utf8(directory)
-        val handle=piperCache.acquire("supertonic:"+identity(File(directory,"tts.json").path)) { MediaNative.supertonicCreate(model) }
+        val started=System.nanoTime()
+        val handle=supertonicHandle(directory)
         val load=(System.nanoTime()-started)/1e9
         checkCancellation()
         val samples = MediaNative.supertonicRun(handle, utf8(text), utf8(language), f, rate, timing) ?: throw CancellationException()

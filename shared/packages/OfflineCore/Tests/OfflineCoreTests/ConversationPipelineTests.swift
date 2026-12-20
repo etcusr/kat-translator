@@ -481,7 +481,7 @@ private actor StreamingMT: TranslationBackend {
     private func onlineFiles() -> PipelineFiles {
         let east = TinyASRPack.east
         return PipelineFiles(asr: files.asr, translation: nil, voices: files.voices,
-            translationModel: .opusTiny, recognitionPreference: .tinyASR,
+            translationModel: .voxNexus, recognitionPreference: .tinyASR,
             compactASR: [east.id: URL(fileURLWithPath: "/packs/" + east.id)],
             translationResolver: { _, _ in XCTFail("Unexpected local translation"); throw PlanFailure.noLocalModel })
     }
@@ -1996,7 +1996,7 @@ private actor StreamingMT: TranslationBackend {
         let calls = Calls(); let asr = TestASR(calls); let mt = TestMT(calls)
         await asr.detect(.german); await asr.setText("Guten Morgen")
         let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
-        let automatic = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .opusBig,
+        let automatic = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .voxNexus,
             translationResolver: { source, target in
                 XCTAssertEqual(source, .german); XCTAssertEqual(target, .english)
                 return TranslationInstallation(model: .index9B, url: URL(fileURLWithPath: "/compact"))
@@ -2007,7 +2007,7 @@ private actor StreamingMT: TranslationBackend {
         await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: nil, target: .english, speakResult: false, inputMode: "voice", thermal: "nominal")
         XCTAssertNil(pipeline.error)
         let models = await mt.loadedModels
-        XCTAssertEqual(models, [.opusBig, .index9B])
+        XCTAssertEqual(models, [.voxNexus, .index9B])
         let events = await calls.items
         XCTAssertLessThan(try XCTUnwrap(events.firstIndex(of: "unloadMT")), try XCTUnwrap(events.firstIndex(of: "loadMT")))
         XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.index9B.rawValue)
@@ -2017,7 +2017,7 @@ private actor StreamingMT: TranslationBackend {
         let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
         let initial = PipelineFiles(asr: files.asr, translation: URL(fileURLWithPath: "/vox"), voices: [:],
             translationModel: .voxNexus, translationResolver: { source, target in
-                guard let choice = VoxNexus.modelForPair(source: source, target: target, installed: { $0 == .index9B })
+                guard let choice = VoxNexus.modelForPair(source: source, target: target)
                 else { throw PipelineError.modelLanguageUnavailable }
                 return TranslationInstallation(model: choice, url: URL(fileURLWithPath: choice == .voxNexus ? "/vox" : "/index"))
             })
@@ -2039,26 +2039,26 @@ private actor StreamingMT: TranslationBackend {
     func testAutomaticModelResolvesAfterTextDetectionAndSwitchesBack() async {
         let calls = Calls(); let mt = TestMT(calls)
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
-        await pipeline.prepare(PipelineFiles(asr: nil, translation: files.translation, voices: [:], translationModel: .opusBig,
-            translationResolver: { source, _ in TranslationInstallation(model: source == .german ? .index9B : .opusBig,
-                url: URL(fileURLWithPath: source == .german ? "/compact" : "/opus")) }), memorySaving: false)
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: files.translation, voices: [:], translationModel: .voxNexus,
+            translationResolver: { source, _ in TranslationInstallation(model: source == .german ? .index9B : .voxNexus,
+                url: URL(fileURLWithPath: source == .german ? "/compact" : "/vox")) }), memorySaving: false)
         await pipeline.run(audio: nil, text: "Guten Morgen, wo befindet sich der Bahnhof?", source: nil, target: .english, speakResult: false, inputMode: "text", thermal: "nominal")
         XCTAssertNil(pipeline.error); XCTAssertEqual(pipeline.resolvedSource, .german)
         await pipeline.run(audio: nil, text: "Где находится железнодорожный вокзал?", source: nil, target: .english, speakResult: false, inputMode: "text", thermal: "nominal")
         XCTAssertNil(pipeline.error)
         let models = await mt.loadedModels
-        XCTAssertEqual(models, [.opusBig, .index9B, .opusBig])
+        XCTAssertEqual(models, [.voxNexus, .index9B, .voxNexus])
     }
     func testDisablingAutoKeepsThePreparedManualModel() async {
         let calls = Calls(); let mt = TestMT(calls)
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
-        await pipeline.prepare(PipelineFiles(asr: nil, translation: files.translation, voices: [:], translationModel: .opusBig,
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: files.translation, voices: [:], translationModel: .voxNexus,
             translationResolver: { _, _ in XCTFail("Manual mode must not resolve another model"); return TranslationInstallation(model: .index9B, url: try XCTUnwrap(self.files.translation)) }), memorySaving: false)
         pipeline.updateTranslationResolver(nil)
-        await pipeline.run(audio: nil, text: "Guten Morgen", source: .german, target: .english, speakResult: false, inputMode: "text", thermal: "nominal")
+        await pipeline.run(audio: nil, text: "Hyvää huomenta", source: .lang_fi, target: .english, speakResult: false, inputMode: "text", thermal: "nominal")
         XCTAssertEqual(pipeline.error, PipelineError.modelLanguageUnavailable.localizedDescription)
         let models = await mt.loadedModels
-        XCTAssertEqual(models, [.opusBig])
+        XCTAssertEqual(models, [.voxNexus])
     }
     func testAutomaticPreviewResolvesTheDetectedPairAndKeepsItsModelForFinalization() async throws {
         let calls = Calls(); let asr = TestASR(calls); let mt = TestMT(calls)
@@ -2108,47 +2108,6 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(pipeline.translatedText, "Do not add sugar")
     }
 
-    func testOpusTextUsesReadyWorkWhileVoiceAndQuickStayScalar() async {
-        let profiles: [(TranslationModel, SpeechLanguage)] = [(.opusBig, .english), (.opusDirections, .german)]
-        for (model, target) in profiles {
-            let calls = Calls(); let mt = TestMT(calls)
-            let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
-            let opus = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: model)
-            await pipeline.prepare(opus, memorySaving: false, resultMode: .text)
-            XCTAssertTrue(pipeline.isReady)
-            XCTAssertNil(pipeline.error)
-            if !model.supports(source: .russian, target: target) {
-                // SwiftPM has no app direction catalog. Keep the real availability guard enabled;
-                // the fresh Mac app test supplies that catalog and exercises native RU↔DE.
-                XCTAssertEqual(model, .opusDirections)
-                XCTAssertTrue(OpusDirectionRoutes.all.isEmpty, "A populated app catalog must support the RU-DE fixture")
-                await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
-                    speakResult: false, inputMode: "text", thermal: "nominal")
-                XCTAssertEqual(pipeline.error, PipelineError.modelLanguageUnavailable.localizedDescription)
-                let ready = await mt.readyInputs, scalar = await mt.translatedInputs
-                XCTAssertTrue(ready.isEmpty); XCTAssertTrue(scalar.isEmpty)
-                await pipeline.unload()
-                continue
-            }
-            await pipeline.run(audio: nil, text: "Первое предложение. Второе предложение.", source: .russian, target: target,
-                speakResult: false, inputMode: "text", thermal: "nominal")
-            XCTAssertNil(pipeline.error)
-            let textCalls = await mt.readyInputs
-            XCTAssertEqual(textCalls, [["Первое предложение. Второе предложение."]])
-            XCTAssertEqual(pipeline.fields(for: .text).translatedText, TestMT.result.text)
-            await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, target: target,
-                speakResult: false, inputMode: "audio-file", thermal: "nominal")
-            XCTAssertNil(pipeline.error)
-            await pipeline.run(audio: nil, text: "Быстрая реплика.", source: .russian, target: target,
-                speakResult: false, inputMode: "quick", thermal: "nominal", resultMode: .quick)
-            XCTAssertNil(pipeline.error)
-            let afterVoiceAndQuick = await mt.readyInputs
-            XCTAssertEqual(afterVoiceAndQuick, textCalls, "Voice/audio import/Quick must never collect ready batches")
-            let inputs = await mt.translatedInputs
-            XCTAssertEqual(inputs.count, 3)
-            await pipeline.unload()
-        }
-    }
 
     func testTypedTextSkipsRecognition() async {
         let calls = Calls()
@@ -2624,7 +2583,7 @@ extension ConversationPipelineTests {
         let calls = Calls(); let asr = TestASR(calls); let mt = TestMT(calls)
         await asr.detect(.german); await asr.setText("")
         let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
-        let automatic = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .opusBig,
+        let automatic = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .voxNexus,
             translationResolver: { _, _ in TranslationInstallation(model: .index2B, url: URL(fileURLWithPath: "/compact")) })
         await pipeline.prepare(automatic, memorySaving: false)
         await calls.reset()

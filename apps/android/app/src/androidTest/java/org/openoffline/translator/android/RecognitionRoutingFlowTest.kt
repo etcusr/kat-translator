@@ -33,7 +33,7 @@ class RecognitionRoutingFlowTest {
         ui.runOnIdle {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
             state.mode="voice";state.setHistory(false);state.changeRecordAudio(false);state.changeAutomaticSpeech(false)
-            state.changeRecognitionPreference("automatic");state.selectTranslation("opus")
+            state.changeRecognitionPreference("automatic");state.selectTranslation("vox")
         }
         ui.waitUntil(30000) { state.packages.restored.value }
         for(language in listOf("en","ru","en")) {

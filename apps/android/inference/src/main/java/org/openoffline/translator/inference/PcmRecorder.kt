@@ -15,6 +15,7 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
     @Volatile var isRecording = false; private set
     @Volatile var isPaused = false; private set
     @Volatile var rms = 0f; private set
+    @Volatile var rmsMeasuredAtMillis = 0L; private set
     @Volatile var elapsedMillis = 0L; private set
     @Volatile var failure: String? = null; private set
     private var recorder: AudioRecord? = null
@@ -39,7 +40,7 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
         val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,maxOf(minimum*2,4096))
         if(record.state != AudioRecord.STATE_INITIALIZED) { record.release(); error("Microphone initialization failed") }
         speechDetected=false;lastSpeechMillis=0
-        synchronized(sampleLock){output = PcmBuffer()};lastSamples=FloatArray(0);failure=null;elapsedMillis=0;isPaused=false;rms=0f
+        synchronized(sampleLock){output = PcmBuffer()};lastSamples=FloatArray(0);failure=null;elapsedMillis=0;isPaused=false;rms=0f;rmsMeasuredAtMillis=0L
         try { record.startRecording() } catch(e:Exception) { record.release();throw e }
         recorder=record;running.set(true);isRecording=true
         worker=Thread({
@@ -57,6 +58,7 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
                         for(i in 0 until n){val v=buffer[i].toInt();output.write(v and 255);output.write((v shr 8) and 255);energy += (v/32768.0)*(v/32768.0)}
                         rms=sqrt(energy/n).toFloat();elapsedMillis=output.size()/32L
                         if(vad!=0L && MediaNative.vadAccept(vad,FloatArray(n){buffer[it]/32768f})){speechDetected=true;lastSpeechMillis=elapsedMillis}
+                        rmsMeasuredAtMillis=android.os.SystemClock.elapsedRealtime()
                         if(elapsedMillis>=30*60*1000L)running.set(false)
                     }
                 }
@@ -64,7 +66,7 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
             finally { if(vad!=0L)MediaNative.vadFree(vad);try{record.stop()}catch(_:IllegalStateException){};isRecording=false;rms=0f }
         },"kat-audio-record").also{it.start()}
     }
-    fun pause(){synchronized(sampleLock){isPaused=true;rms=0f}}
+    fun pause(){synchronized(sampleLock){isPaused=true;rms=0f;rmsMeasuredAtMillis=0L}}
     fun resume(){synchronized(sampleLock){isPaused=false}}
     /** Captured audio so far; pauses were never added to the buffer. */
     val sampleCount:Int get()=synchronized(sampleLock){output.size()/2}

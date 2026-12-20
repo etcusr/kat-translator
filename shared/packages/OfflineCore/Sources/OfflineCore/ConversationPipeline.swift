@@ -765,13 +765,7 @@ public struct ConversationFields: Sendable {
                     }
                 }
                 let result: TranslationResult
-                if audio == nil, activeMode == .text, [.opusBig, .opusTiny, .opusDirections].contains(files.translationModel) {
-                    let ready = try await translator.translateReady(texts: [part.source], source: source, target: target,
-                        progress: { _, update in reportProgress(update) }, completed: { _, _ in })
-                    guard ready.items.count == 1, let item = ready.items.first else { throw PipelineError.inference }
-                    result = TranslationResult(text: item.text, firstTokenSeconds: nil,
-                        processingSeconds: ready.processingSeconds, fragments: item.fragments)
-                } else if useFileRecords, files.translationModel == .index9B,
+                if useFileRecords, files.translationModel == .index9B,
                           source == .english, target == .russian,
                           let pieces = FileRecordPlan.split(part.source) {
                     result = try await translateFileRecords(pieces, source: source, target: target, id: id,
@@ -938,7 +932,9 @@ public struct ConversationFields: Sendable {
         try check(id)
         let validCache = cached.flatMap { text.hasPrefix($0.text) ? $0 : nil }
         let remaining = validCache.map { String(text.dropFirst($0.text.count)).trimmingCharacters(in: .whitespacesAndNewlines) } ?? text
-        let producer = try SpeechPreparation(text: remaining, speech: speech)
+        let voiceID = files.voiceModelIDs[target] ?? voice.lastPathComponent
+        let firstSentence = !continuingPlayback && validCache == nil && voiceID == SharedModelAssets.supertonicVoice.id
+        let producer = try SpeechPreparation(text: remaining, speech: speech, startWithSentence: firstSentence)
         var savingID = historyID
         let shareCache: TextSpeechShareCache? = activeMode == .text ? textSpeechShareCache : activeMode == .voice ? voiceSpeechShareCache : nil
         do {

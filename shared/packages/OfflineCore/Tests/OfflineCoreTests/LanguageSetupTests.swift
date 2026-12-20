@@ -2,19 +2,10 @@ import XCTest
 @testable import OfflineCore
 
 final class LanguageSetupTests: XCTestCase {
-    func testAutomaticPickerKeepsLanguagesOutsideTheCurrentlyLoadedOpusModel() {
-        let ids = TranslationLanguage.selectable(for: .opusBig, automatic: true).map(\.id)
-        XCTAssertTrue(ids.contains("ja")); XCTAssertTrue(ids.contains("de"))
-        XCTAssertFalse(TranslationLanguage.selectable(for: .opusBig, automatic: false).map(\.id).contains("ja"))
-    }
-    func testInstalledGroupRouteWinsOverMissingSpecificRoute() throws {
-        let data = Data("""
-        [{"id":"specific","direction":"bg-en","sources":["bg"],"targets":["en"],"markers":{},"parts":[]},
-         {"id":"group","direction":"zls-en","sources":["bg","hr"],"targets":["en"],"markers":{},"parts":[]}]
-        """.utf8)
-        let routes = try OpusDirectionRoutes.decode(data)
-        XCTAssertEqual(OpusDirectionRoutes.route("bg", "en", in: routes, available: { $0.packageID == "group" })?.packageID, "group")
-        XCTAssertNil(OpusDirectionRoutes.route("bg", "en", in: routes, available: { _ in false }))
+    func testAutomaticPickerKeepsLanguagesOutsideTheCurrentlyLoadedVoxModel() {
+        let ids = TranslationLanguage.selectable(for: .voxNexus, automatic: true).map(\.id)
+        XCTAssertTrue(ids.contains("fi")); XCTAssertTrue(ids.contains("de"))
+        XCTAssertFalse(TranslationLanguage.selectable(for: .voxNexus, automatic: false).map(\.id).contains("fi"))
     }
     func testEnglishRussianOnlyNeedsClassicWhisper() {
         let plan = LanguageSetup(primaryID: "ru", targetIDs: ["en"])
@@ -36,11 +27,11 @@ final class LanguageSetupTests: XCTestCase {
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "en", "ru"]).recommendedTranslation, .voxNexus)
     }
     func testMixedLanguagesDeferOtherModels() {
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ja"]).recommendedTranslation, .voxNexus)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "fi"]).recommendedTranslation, .voxNexus)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "uk"]).recommendedTranslation, .index9B)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en", "ban"]).recommendedTranslation, .index9B)
         XCTAssertNotEqual(LanguageSetup(primaryID: "ru", targetIDs: []).recommendedTranslation, .voxNexus)
-        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: true), .index9B)
+        XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: true), .voxNexus)
         XCTAssertEqual(LanguageSetup(primaryID: "ru", targetIDs: ["en"]).recommendedTranslation(strongDevice: false), .voxNexus)
         XCTAssertEqual(TranslationModel.restoredSelection(nil), .index9B)
         XCTAssertEqual(TranslationModel.restoredSelection(TranslationModel.qwen9B.rawValue), .index9B)
@@ -49,9 +40,9 @@ final class LanguageSetupTests: XCTestCase {
         var plan = LanguageSetup(primaryID: "ru", targetIDs: ["en"])
         plan.targetIDs.append("th")
         XCTAssertEqual(plan.recognitionIDs, [ModelDescriptor.turbo.id])
-        plan.targetIDs += ["ja", "th"]
+        plan.targetIDs += ["fi", "th"]
         XCTAssertEqual(plan.recognitionIDs.count, 1)
-        XCTAssertEqual(LanguageSetup(primaryID: "th", targetIDs: ["ja"]).recognitionIDs, [ModelDescriptor.turbo.id])
+        XCTAssertEqual(LanguageSetup(primaryID: "th", targetIDs: ["fi"]).recognitionIDs, [ModelDescriptor.turbo.id])
     }
     func testSharedAndInstalledFilesAreNotCountedTwice() {
         let files = [DownloadRequirement(id: "shared", bytes: 100, installed: false),
@@ -66,15 +57,14 @@ final class LanguageSetupTests: XCTestCase {
         XCTAssertEqual(try files.recognitionURL(for: nil), ultra)
         XCTAssertThrowsError(try files.recognitionURL(for: .thai))
     }
-    func testAutoTranslationFollowsDeviceAndInstalledModels() {
-        let all: Set<TranslationModel> = [.opusBig, .index2B, .index9B]
-        func resolve(_ s: SpeechLanguage, _ t: SpeechLanguage, strong: Bool, installed: Set<TranslationModel>, direction: Bool = false) -> TranslationModel? {
-            AutoTranslation.resolve(source: s, target: t, strongDevice: strong, installed: { installed.contains($0) }, directionInstalled: { _, _ in direction })
+    func testAutoTranslationFollowsPairAndInstalledModels() {
+        let all: Set<TranslationModel> = [.voxNexus, .index2B, .index9B]
+        func resolve(_ s: SpeechLanguage, _ t: SpeechLanguage, strong: Bool, installed: Set<TranslationModel>) -> TranslationModel? {
+            AutoTranslation.resolve(source: s, target: t, strongDevice: strong, installed: { installed.contains($0) })
         }
-        XCTAssertEqual(resolve(.russian, .english, strong: true, installed: all), .index9B)
-        XCTAssertEqual(resolve(.russian, .english, strong: false, installed: all), .opusBig)
-        XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: all), .index9B)
-        XCTAssertEqual(resolve(.russian, .german, strong: false, installed: all, direction: true), .opusDirections)
+        XCTAssertEqual(resolve(.russian, .english, strong: true, installed: all), .voxNexus)
+        XCTAssertEqual(resolve(.russian, .english, strong: false, installed: all), .voxNexus)
+        XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: all), .voxNexus)
         XCTAssertEqual(resolve(.russian, .japanese, strong: false, installed: [.index9B]), .index9B)
         XCTAssertNil(resolve(.russian, .japanese, strong: false, installed: []))
     }

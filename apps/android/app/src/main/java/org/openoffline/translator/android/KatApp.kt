@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -53,7 +54,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
-import org.openoffline.translator.inference.IndexLanguages
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.android.packages.*
 import java.io.File
@@ -69,8 +69,8 @@ private val LabelStyle=TextStyle(fontSize=17.sp)
 private val LocalGroupBackground=compositionLocalOf { Grouped }
 internal val LocalUiLanguage=compositionLocalOf { "en" }
 @Composable internal fun tr(ru:String,en:String?=null,vararg args:Any?)=UiStrings.text(ru,en,LocalUiLanguage.current,*args)
-@Composable internal fun languageName(id:String)=IndexLanguages.byId[id]?.let { UiStrings.languageName(it.id,it.russian,it.english,LocalUiLanguage.current) } ?: tr("Авто","Auto")
-private fun flag(id:String)=IndexLanguages.byId[id]?.flag ?: "◎"
+@Composable internal fun languageName(id:String)=TranslationLanguages.byId[id]?.let { UiStrings.languageName(it.id,it.russian,it.english,LocalUiLanguage.current) } ?: tr("Авто","Auto")
+private fun flag(id:String)=TranslationLanguages.byId[id]?.flag ?: "◎"
 private fun countCharacters(text:String):Int { val iterator=BreakIterator.getCharacterInstance();iterator.setText(text);var n=0;while(iterator.next()!=BreakIterator.DONE)n++;return n }
 private fun copy(context:Context,text:String) { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Kat translator",text)) }
 private fun share(context:Context,text:String) { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type="text/plain";putExtra(Intent.EXTRA_TEXT,text) },null)) }
@@ -176,7 +176,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     Column(Modifier.fillMaxWidth().testTag("sheet.header")) {
                         Row(Modifier.fillMaxWidth().padding(start=20.dp,end=16.dp,top=8.dp,bottom=8.dp).heightIn(min=44.dp),verticalAlignment=Alignment.CenterVertically) {
                             if(sheetStack.isNotEmpty() && !isReader && !isImageReader)TextButton(onClick={closeSheet(back=true)},modifier=Modifier.testTag("sheet.back")) { Text("‹ "+tr("Назад","Back")) }
-                            if(!largeTitle)Text(if(sheet=="opusDirections")tr("Направления OPUS","OPUS directions") else if(sheet.startsWith("modelLanguages:"))tr("Доступные языки") else if(sheet.startsWith("voices:"))tr("Голоса") else if(sheet.startsWith("modelInfo:"))state.packages.catalog.firstOrNull { it.id==sheet.substringAfter(':') }?.title ?: title else title,fontWeight=FontWeight.SemiBold,fontSize=17.sp,modifier=Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+                            if(!largeTitle)Text(if(sheet.startsWith("modelLanguages:"))tr("Доступные языки") else if(sheet.startsWith("voices:"))tr("Голоса") else if(sheet.startsWith("modelInfo:"))state.packages.catalog.firstOrNull { it.id==sheet.substringAfter(':') }?.title ?: title else title,fontWeight=FontWeight.SemiBold,fontSize=17.sp,modifier=Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
                             if(isReader)GlyphButton("copy",tr("Скопировать","Copy"),"reader.copy") { copy(context,if(readerLive) { if(sheet=="original")state.input else state.output } else reader) }
                             TextButton(onClick={closeSheet()},modifier=Modifier.clip(CircleShape).background(Color.White.copy(alpha=.07f)).border(1.dp,Color.White.copy(alpha=.1f),CircleShape).testTag("sheet.close"),contentPadding=PaddingValues(horizontal=18.dp,vertical=6.dp)) { Text(if(isSetup)tr("Позже") else if(isReader)tr("Свернуть","Close") else tr("Готово"),fontSize=17.sp) }
                         }
@@ -192,7 +192,6 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     else if(sheet.startsWith("voices:"))VoiceSettingsSheet(state,sheet.substringAfter(':'))
                     else if(sheet=="setup")LanguageSetupSheet(state) { state.markSetupCompleted();closeSheet() }
                     else if(sheet=="ocrModels")OcrModelsSheet(state)
-                    else if(sheet=="opusDirections")OpusDirectionsSheet(state)
                     else if(sheet=="historyImage")HistoryImage(state.historyFile(historyImage),Modifier.weight(1f))
                     else if(sheet.startsWith("modelInfo:"))ModelDetailsSheet(state,sheet.substringAfter(':'),::open)
                     else if(sheet.startsWith("modelLanguages:"))ModelLanguagesSheet(state,sheet.substringAfter(':'))
@@ -314,12 +313,20 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         val label=if(state.recording)tr("Остановить запись","Stop recording") else tr("Начать запись","Start recording")
         @Composable fun microphoneButton(id:String?) {
         val other=id!=null && id==pair?.second
-        Column(horizontalAlignment=Alignment.CenterHorizontally) {
-        Box(Modifier.size(if(id==null)116.dp else 92.dp).testTag(if(id==null)"voice.record" else "voice.record.$id").semantics {
+        val activity = if (state.activeMicrophone(id)) state.microphoneActivity else null
+        val description = if (activity == null) null else when {
+            state.recordingPaused -> tr("Запись на паузе")
+            activity.speechDetected -> tr("Слышу речь")
+            activity.levels.last() > .08f -> tr("Слышу звук")
+            else -> tr("Тихо")
+        }
+        // In two-button mode the inactive button must stay above the active waveform.
+        Column(Modifier.zIndex(if (activity == null) 1f else 0f), horizontalAlignment=Alignment.CenterHorizontally) {
+        Box(Modifier.size(if(id==null)144.dp else 92.dp).testTag(if(id==null)"voice.record" else "voice.record.$id").semantics {
             contentDescription=if(id==null)label else label+" · "+state.languageName(id)
+            if (description != null) stateDescription = description
             role=Role.Button;onClick { if(state.recording)state.finishRecording() else begin(other=other);true }
         }
-            .background(KatAccent.copy(alpha=.08f),CircleShape).border(2.dp,KatAccent,CircleShape)
             .then(if(state.recordingMode=="hold")Modifier.pointerInteropFilter(holdTouchOwner) { event ->
                 // Raw Android actions retain CANCEL, which Compose pointer changes can
                 // represent as an up. Own the stream so scrolling cannot cancel a hold.
@@ -336,7 +343,9 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                 true
             } else Modifier.pointerInput(state.recordingMode,id) {
                 detectTapGestures(onTap={ if(state.recording)state.finishRecording() else begin(other=other) })
-            }),contentAlignment=Alignment.Center) { KatIcon(if(state.recording)"clear" else "mic",KatAccent,Modifier.size(42.dp)) }
+            }),contentAlignment=Alignment.Center) {
+                RecordingButtonFace(state.recording, state.recordingPaused, activity, Modifier.matchParentSize())
+            }
         if(id!=null)Text(languageName(id),color=KatAccent,maxLines=2)
         }
         }
@@ -347,7 +356,6 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         Text(if(state.recording)"%02d:%02d".format(state.recordingMillis/60000,state.recordingMillis/1000%60) else if(state.recordingMode=="hold")tr("Удерживать для записи") else tr("Нажать для старта / остановки"),fontSize=15.sp,color=Muted)
         }
         if(state.recording) {
-            LinearProgressIndicator(progress={ (state.level*8).coerceIn(0f,1f) },modifier=Modifier.fillMaxWidth())
             Row { TextButton(onClick=state::pauseRecording) { Text(if(state.recordingPaused)tr("Продолжить","Resume") else tr("Пауза","Pause")) };TextButton(onClick=state::finishRecording) { Text(tr("Перевести")) };TextButton(onClick=state::discardRecording) { Text(tr("Отменить")) } }
         } else TextButton(onClick={audioImport.launch(arrayOf("audio/*"))},modifier=Modifier.testTag("voice.import")) { Text(tr("Открыть аудиофайл…","Open audio file…")) }
         if(!microphone.granted && microphone.asked)PermissionAccessNotice(tr("микрофону","microphone"),microphone,"voice.permission")
@@ -487,12 +495,8 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     val states by state.packages.states.collectAsState()
     val restored by state.packages.restored.collectAsState()
     val catalog=state.packages.catalog
-    val supported=when(state.translationModel) {
-        "tiny" -> PackageCatalog.TINY_LANGUAGES
-        "opus" -> PackageCatalog.opusLanguages(catalog)
-        else -> IndexLanguages.byId.keys
-    }
-    val rows=IndexLanguages.all.filter { it.id in supported }.sortedBy { state.languageName(it.id) }
+    val online = if (state.mode == "voice") state.onlineVoice else state.planEnabled
+    val rows = TranslationLanguages.choices(online).sortedBy { state.languageName(it.id) }
     val matches=rows.filter { query.isBlank() || it.id.contains(query,true) || it.russian.contains(query,true) || it.english.contains(query,true) || state.languageName(it.id).contains(query,true) }
     val favoriteRows=matches.filter { it.id in state.favorites }
     val favoriteTitle=tr("Избранные");val allTitle=tr("Все языки")
@@ -509,7 +513,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
             }
             item {
                 Column(Modifier.fillMaxWidth().background(Grouped,RoundedCornerShape(12.dp)).padding(12.dp)) {
-                    Note(translationChoiceName(state.translationModel)+tr(" · в текстовом режиме: %@", " · text mode: %@", (rows.size)))
+                    Note((if(online)"ChatGPT" else translationChoiceName(state.translationModel))+tr(" · в текстовом режиме: %@", " · text mode: %@", (rows.size)))
                     TextButton(contentPadding=GroupActionPadding,onClick={legend=!legend},modifier=Modifier.testTag("language.legend")) { Text((if(legend)"⌄ " else "› ")+tr("О значках и поддержке языков")) }
                     if(legend) {
                         LanguageLegendRow("mic",tr("Распознавание речи поддерживается"),"recognition")
@@ -531,9 +535,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
                     val voice=catalog.firstOrNull { it.id==state.selectedVoice(id) && it.unavailableReason==null }
                     val voiceReady=voice!=null && states[voice.id]?.phase==PackagePhase.INSTALLED
                     val candidateSource=if(source)id else state.currentSource
-                    val candidateTarget=if(source)state.target else id
                     val limitation=when {
-                        !state.planEnabled && state.translationModel=="opus" && candidateSource!="auto" && candidateSource!=candidateTarget && PackageCatalog.opusRoute(catalog,candidateSource,candidateTarget)==null -> tr("Для этой пары нет модели OPUS · выберите Index","No OPUS model for this pair · use Index")
                         state.mode=="voice" && candidateSource!="auto" && catalog.none { it.category==PackageCategory.RECOGNITION && it.unavailableReason==null && it.supports(candidateSource) } -> tr("Голосовой ввод недоступен · используйте текст")
                         !state.planEnabled && state.mode=="camera" && candidateSource!="auto" && OcrRouting.mlKitScript(candidateSource)==null && catalog.none { it.category==PackageCategory.OCR && it.backend=="ocr" && it.supports(candidateSource) } -> tr("Камера не распознаёт · используйте текст")
                         else -> null
@@ -647,8 +649,6 @@ private const val settingsPrefix = "settings."
 @Composable internal fun translationChoiceName(choice: String): String = when (choice) {
     AUTO_TRANSLATION -> tr("Авто")
     "index" -> "Index 9B"
-    "opus" -> "OPUS-MT Big"
-    "tiny" -> "OPUS Tiny"
     "vox" -> "VoxNexus"
     else -> choice
 }

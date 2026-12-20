@@ -36,8 +36,6 @@ internal object UiStringsEs {
         "150 языков · максимальное качество · требует больше памяти и времени" to "150 idiomas · máxima calidad · usa más memoria y tiempo",
         "201 язык и диалект" to "201 idiomas y dialectos",
         "31 язык" to "31 idiomas",
-        "34 языка через направления OPUS · этот пакет: английский ↔ русский, белорусский" to "34 idiomas en las direcciones de OPUS · este paquete: inglés ↔ ruso, bielorruso",
-        "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский" to "35 idiomas entre todos los pares OPUS. Este paquete incluye inglés ↔ ruso, ucraniano y bielorruso.",
         "46 языков и вариантов" to "46 idiomas y variantes",
         "55 языков" to "55 idiomas",
         "Android — на устройстве" to "Android — en el dispositivo",
@@ -55,7 +53,8 @@ internal object UiStringsEs {
         "Footprint — память, которую macOS учитывает за приложением. Резидентная RAM также включает страницы файлов моделей; часть из них может быть общей или освобождаться системой. Эти значения не складываются. macOS не предоставляет приложению фиксированный лимит RAM." to "Footprint es la memoria que macOS atribuye a la app. La RAM residente también incluye páginas de archivos de modelos; algunas pueden compartirse o ser recuperadas por el sistema. No sume estos valores. macOS no establece un límite fijo de RAM por app.",
         "Huayan · условия исходных данных не указаны" to "Huayan · condiciones de los datos de origen sin especificar",
         "ID сборки" to "ID de compilación",
-        "Index 9B поддерживает 149 языков. Для OPUS Big можно скачать отдельные направления." to "Index 9B admite 149 idiomas. OPUS Big permite descargar cada dirección por separado.",
+        "Index 9B поддерживает 149 языков." to "Index 9B admite 149 idiomas.",
+        "Index 9B поддерживает 150 языков." to "Index 9B admite 150 idiomas.",
         "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом." to "Kat genera un informe de diagnóstico cuando lo solicitas. Incluye datos técnicos y versiones de los modelos, sin el texto de las traducciones ni el audio. Tú eliges con quién compartirlo.",
         "Mac не успевает обработать запись. Попробуйте снова." to "El Mac no ha podido procesar la grabación a tiempo. Inténtelo de nuevo.",
         "Meta Omnilingual · дополнительная речь" to "Meta Omnilingual · reconocimiento de voz adicional",
@@ -68,9 +67,6 @@ internal object UiStringsEs {
         "OCR-пакет недоступен." to "Paquete OCR no disponible.",
         "OCR: Google ML Kit · на устройстве" to "OCR: Google ML Kit · en el dispositivo",
         "OCR: PP-OCR · на устройстве" to "OCR: PP-OCR · en el dispositivo",
-        "OPUS Tiny работает только для русского и английского. Занимает меньше всего памяти." to "OPUS Tiny es el que menos memoria usa y solo admite ruso e inglés.",
-        "OPUS · направления перевода" to "OPUS · direcciones de traducción",
-        "OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B." to "Descarga OPUS por dirección o usa Index 9B para otros pares.",
         "Parakeet Ultra использует Apple CoreML и недоступен на Android." to "Parakeet Ultra requiere Apple CoreML y no está disponible en Android.",
         "Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac." to "Pocket: las frases no compatibles se leen con una voz inglesa Piper instalada. Se requiere LJ Speech o Lessac.",
         "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "Powered by VoxNexus · Se aplican las restricciones de uso de Gemma (§ 3.2)",
@@ -88,7 +84,7 @@ internal object UiStringsEs {
         "Ultra поддерживает 25 языков, включая русский и английский. Для остальных выберите Авто или Whisper." to "Ultra admite 25 idiomas, incluidos ruso e inglés. Para otros idiomas, elija Auto o Whisper.",
         "VoxNexus · Действуют ограничения Gemma (§ 3.2)" to "VoxNexus · Se aplican las restricciones de Gemma (§ 3.2)",
         "VoxNexus встроен в приложение. Проверяйте имена, числа и даты." to "VoxNexus está integrado. Comprueba los nombres, las cifras y las fechas.",
-        "VoxNexus для 31 языка, OPUS Tiny для русского и английского, OPUS Big для отдельных направлений и Index 9B для 149 языков." to "VoxNexus admite 31 idiomas, OPUS Tiny admite ruso e inglés, OPUS Big ofrece direcciones individuales e Index 9B admite 149 idiomas.",
+        "VoxNexus для 31 языка и Index 9B для 149 языков." to "VoxNexus admite 31 idiomas e Index 9B admite 149.",
         "VoxNexus переводит между 31 языком. Проверяйте числа, имена и даты." to "VoxNexus traduce entre 31 idiomas. Comprueba los números, nombres y fechas.",
         "Wayu не смог прочитать часть текста. Попробуйте записать иностранные имена тайскими буквами. Перевод сохранён." to "Wayu no ha podido leer parte del texto. Pruebe a escribir los nombres extranjeros en tailandés. La traducción se ha conservado.",
         "Whisper (классический)" to "Whisper (clásico)",
@@ -99,7 +95,7 @@ internal object UiStringsEs {
         "Авто выбирает распознаватель по языку. В ручном режиме используется только выбранный движок; его пакет нужно скачать в разделе моделей. Выбор применяется со следующей записи и не меняет модель перевода." to "Auto selecciona un reconocedor según el idioma. El modo manual usa solo el motor elegido; descargue su paquete en Modelos. Los cambios se aplican a la siguiente grabación y no cambian el modelo de traducción.",
         "Авто недоступно для этой пары" to "Auto no está disponible para este par",
         "Авто: обычный Whisper для поддерживаемых им языков, включая русский и английский; Meta — для дополнительных. Ultra доступен вручную в настройках. Скачиваются только пакеты для выбранных языков." to "Auto: Whisper clásico para los idiomas que admite, incluidos ruso e inglés; Meta para los adicionales. Ultra se puede elegir manualmente en Ajustes. Solo se descargan los paquetes de los idiomas elegidos.",
-        "Автовыбор учитывает пару языков, память и установленные модели." to "La selección automática tiene en cuenta el par de idiomas, la memoria y los modelos instalados.",
+        "Автовыбор учитывает пару языков и установленные модели." to "La selección automática tiene en cuenta el par de idiomas y los modelos instalados.",
         "Автоматически озвучивать" to "Leer automáticamente",
         "Автоматический словарь терминов" to "Glosario automático de términos",
         "Автонаправление для речи доступно с Whisper." to "La detección automática del idioma hablado está disponible con Whisper.",
@@ -116,12 +112,12 @@ internal object UiStringsEs {
         "Аудиофайл пустой или слишком короткий." to "El archivo de audio está vacío o es demasiado corto.",
         "Аудиофайл слишком длинный. Максимальная длительность — %@ мин." to "El archivo de audio es demasiado largo. Duración máxima: %@ min.",
         "Балийский" to "Balinés",
-    )
-    private fun part1() = mapOf(
         "Балийский · словарь голоса" to "Balinés · vocabulario de voz",
         "Балийский голос · Meta MMS" to "Voz balinesa · Meta MMS",
         "Без ограничения" to "Sin límite",
         "Без озвучки: " to "Sin voz disponible: ",
+    )
+    private fun part1() = mapOf(
         "Без распознавания: " to "Sin reconocimiento de voz: ",
         "Без скачивания моделей и записи звука" to "Sin descargar modelos ni grabar audio",
         "Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках." to "Los textos largos, otras apps y el procesamiento de voz pueden aumentar el uso de memoria. Evalúe la calidad en los idiomas que necesite.",
@@ -131,7 +127,7 @@ internal object UiStringsEs {
         "Будут удалены готовые и незавершённые файлы этой загрузки. Ранее установленные модели и голоса сохранятся." to "Se eliminarán los archivos completos e incompletos de esta descarga. Se conservarán los modelos y las voces instalados anteriormente.",
         "Быстрая настройка" to "Configuración rápida",
         "Быстрый перевод" to "Traducción rápida",
-        "Быстрый перевод на устройствах с ограниченной памятью." to "Traducción rápida en dispositivos con memoria limitada.",
+        "Быстрый перевод для поддерживаемых пар на любом устройстве." to "Traducción rápida para pares de idiomas compatibles en cualquier dispositivo.",
         "В ChatGPT отправляется только текст речи." to "Solo se envía la transcripción a ChatGPT.",
         "В RAM, включая файлы" to "RAM residente, incluidos archivos",
         "В буфере обмена нет изображения." to "El portapapeles no contiene ninguna imagen.",
@@ -218,12 +214,12 @@ internal object UiStringsEs {
         "Голоса: " to "Voces: ",
         "Голосовой ввод недоступен · используйте текст" to "Entrada de voz no disponible · use texto",
         "Голосовой ввод этого языка пока недоступен. Используйте текстовый режим." to "La entrada de voz aún no está disponible para este idioma. Use el modo de texto.",
-    )
-    private fun part2() = mapOf(
         "Голосовой пакет повреждён или неполон. Скачайте его заново." to "El paquete de voz está dañado o incompleto. Descárguelo de nuevo.",
         "Горячие клавиши" to "Atajos de teclado",
         "Готов" to "Listo",
         "Готов к переводу" to "Listo para traducir",
+    )
+    private fun part2() = mapOf(
         "Готовить перевод законченных фраз заранее. Озвучка начнётся после остановки. На Android пока для Whisper с Index без экономии памяти; возможны ошибки на стыках фраз." to "Prepara la traducción de frases completas. La voz empieza al detener la grabación. En Android requiere Whisper e Index con el ahorro de memoria desactivado; puede haber errores entre frases.",
         "Готовлю озвучку…" to "Preparando voz…",
         "Готовлю перевод с камеры…" to "Preparando traducción de cámara…",
@@ -236,8 +232,6 @@ internal object UiStringsEs {
         "Диагностика" to "Diagnóstico",
         "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться»." to "El informe de diagnóstico se crea a petición suya e incluye métricas de rendimiento y versiones de modelos, sin texto ni audio. Los informes, traducciones y voces generadas solo se comparten al elegir una acción Compartir.",
         "Длинная незаконченная фраза будет обработана после остановки." to "La frase larga sin terminar se procesará al detener la grabación.",
-        "Для OPUS Tiny выберите русский и английский." to "Elige ruso e inglés para OPUS Tiny.",
-        "Для OPUS выберите английский на одной из сторон" to "Para OPUS, elija inglés en uno de los lados",
         "Для OmniVoice сейчас недостаточно памяти. Выберите более лёгкий голос или закройте другие приложения." to "Ahora mismo no hay memoria suficiente para OmniVoice. Elija una voz más ligera o cierre otras apps.",
         "Для выбранного языка нет доступной озвучки. Выберите другой голос в настройках." to "No hay voz disponible para este idioma. Elija otra voz en Ajustes.",
         "Для выбранного языка нужен %@. Скачать распознавание — нажмите здесь." to "Este idioma necesita %@. Toque aquí para descargar el reconocimiento.",
@@ -248,10 +242,9 @@ internal object UiStringsEs {
         "Для нескольких языков может хватить одного пакета tinyasr. Для остальных языков мастер добавит другие модели." to "Un paquete de tinyasr puede abarcar varios idiomas. El asistente añade otros modelos para los demás idiomas.",
         "Для озвучки оригинала выберите язык." to "Elija el idioma de origen para leer el original.",
         "Для озвучки скачайте голос в настройках. Перевод доступен без него." to "Descargue una voz en Ajustes para escuchar las traducciones. La traducción de texto funciona sin ella.",
+        "Для остальных языковых пар или ручного выбора." to "Para otros pares de idiomas o para la selección manual.",
         "Для перевода области экрана разрешите запись экрана в настройках macOS." to "Permita la Grabación de pantalla en los ajustes de macOS para traducir un área de pantalla.",
-        "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных использует установленный OPUS или Index 9B. Если их нет, Kat предложит скачать OPUS для нужного направления, когда оно доступно, или Index 9B." to "Kat usa VoxNexus para los pares compatibles. Para los demás usa OPUS o Index 9B si están instalados. Si faltan, ofrece descargar OPUS para esa dirección cuando esté disponible o Index 9B.",
-        "Для поддерживаемых пар на Android рекомендуется OPUS Big. Index доступен для других языков." to "En Android, se recomienda OPUS Big para los pares compatibles. Index está disponible para otros idiomas.",
-        "Для поддерживаемых языков доступен встроенный VoxNexus. OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B." to "VoxNexus viene incluido para los idiomas compatibles. Descarga OPUS por dirección o usa Index 9B para otros pares.",
+        "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT." to "Kat usa VoxNexus para los pares compatibles. Los demás requieren Index 9B o traducción en línea con ChatGPT.",
         "Для поддерживаемых языков используется автоматически: латиница, китайский, японский, корейский и деванагари. Отдельная загрузка не нужна." to "Se usa automáticamente para las escrituras compatibles: latina, china, japonesa, coreana y devanagari. No necesita descarga adicional.",
         "Для работы без сети скачайте модель перевода." to "Descarga un modelo de traducción para trabajar sin conexión.",
         "Для разговора скачайте распознавание речи. Для текста и снимков достаточно войти в ChatGPT." to "Descarga el reconocimiento de voz para conversar. Para texto e imágenes, basta con iniciar sesión en ChatGPT.",
@@ -259,10 +252,8 @@ internal object UiStringsEs {
         "Для этого режима нужен открытый OCR-пакет. Скачайте его в настройках распознавания." to "Este modo necesita un paquete OCR de código abierto. Descárguelo en los ajustes de reconocimiento.",
         "Для этого языка используется встроенное офлайн-распознавание. Открытый OCR-пакет пока не подключён." to "Este idioma usa el reconocimiento de texto integrado sin conexión. Aún no hay un paquete OCR de código abierto disponible.",
         "Для этого языка пока доступен перевод без озвучки." to "Por ahora, para este idioma solo está disponible la traducción de texto.",
-        "Для этой пары доступен компактный пакет OPUS. Если для других направлений потребуется Index 9B, вы увидите размер до скачивания." to "Este par tiene un paquete OPUS compacto. Si otro par necesita Index 9B, verás su tamaño antes de descargarlo.",
+        "Для этой пары доступен только онлайн-перевод через ChatGPT." to "Este par solo está disponible en línea con ChatGPT.",
         "Для этой пары не установлена модель перевода. Откройте «Настроить языки и загрузку»." to "No hay un modelo instalado para este par. Abra la configuración de idiomas.",
-        "Для этой пары нет модели OPUS · выберите Index" to "No hay modelo OPUS para este par · use Index",
-        "Для этой пары языков нет модели OPUS. Выберите другую пару или Index." to "Ningún modelo OPUS cubre este par de idiomas. Elija otro par o Index.",
         "До готовности текста: %@" to "Tiempo hasta el texto: %@",
         "До запуска озвучки" to "Hasta que empiece la reproducción",
         "Добавьте ⌘, ⌃ или ⌥, чтобы не мешать вводу текста." to "Añada ⌘, ⌃ o ⌥ para no interferir al escribir.",
@@ -320,8 +311,6 @@ internal object UiStringsEs {
         "Запись остановится по лимиту или после выбранной паузы без речи. Настройки сохраняются сразу и действуют со следующей записи." to "La grabación se detiene al alcanzar el límite de tiempo o el intervalo de silencio elegido. Los cambios se guardan al instante y se aplican a la siguiente grabación.",
         "Запись прервана. Нажмите кнопку, чтобы начать снова." to "La grabación se ha interrumpido. Toque para empezar de nuevo.",
         "Запись речи" to "Grabación de voz",
-    )
-    private fun part3() = mapOf(
         "Запись слишком короткая. Попробуйте ещё раз." to "La grabación es demasiado corta. Inténtelo de nuevo.",
         "Запросить доступ к «%@»…" to "Solicitar acceso a «%@»…",
         "Запуск озвучки измеряется программно; физическая задержка динамика отдельно не измерена." to "El inicio de reproducción se mide por software; la latencia física del altavoz no se mide por separado.",
@@ -331,6 +320,8 @@ internal object UiStringsEs {
         "Здесь показаны голосовые и текстовые переводы за текущий запуск приложения. Переводы изображений в эти замеры не входят." to "Aquí se muestran las traducciones de voz y texto de esta sesión. No incluye las traducciones de imágenes.",
         "Здесь появится перевод" to "La traducción aparecerá aquí",
         "Здесь появится распознанный текст" to "El texto reconocido aparecerá aquí",
+    )
+    private fun part3() = mapOf(
         "Из других приложений" to "Desde otras apps",
         "Избранные" to "Favoritos",
         "Избранный" to "Favorito",
@@ -341,11 +332,9 @@ internal object UiStringsEs {
         "Изображения с переводом" to "Imágenes traducidas",
         "Импорт" to "Importar",
         "Импорт файла" to "Importando archivo",
-        "Импортировать OPUS Tiny" to "Importar OPUS Tiny",
         "Импортировать пакет" to "Importar paquete",
         "Импортировать скачанный файл…" to "Importar archivo descargado…",
         "Импортируйте локальный проверенный пакет Psy2. Автоматической загрузки нет." to "Importa un paquete local de Psy2 verificado. No hay descarga automática.",
-        "Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется." to "Importa el paquete y elige OPUS Tiny. Solo ruso e inglés. El modo automático nunca selecciona Tiny.",
         "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета." to "Internet se usa para descargar modelos y voces. Los servidores de descarga reciben datos de conexión habituales, como la dirección IP y el nombre del archivo solicitado. No reciben el contenido de sus traducciones. La traducción funciona sin conexión tras descargar los paquetes necesarios.",
         "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются." to "Necesitas internet para descargar modelos y voces, iniciar sesión en ChatGPT y traducir en línea. Los servidores de descarga reciben tu dirección IP y el nombre del archivo solicitado. No reciben los textos ni las imágenes que traduces.",
         "Интерфейс" to "Interfaz",
@@ -396,7 +385,7 @@ internal object UiStringsEs {
         "Меньше расход памяти, чем у моделей 4B–9B" to "Usa menos memoria que los modelos 4B–9B",
         "Меняю голос…" to "Cambiando voz…",
         "Микрофон занят. Завершите звонок или голосовой сеанс и повторите запись." to "El micrófono está ocupado. Termina la llamada o la sesión de voz y vuelve a grabar.",
-        "Много памяти · для поддерживаемых пар можно выбрать OPUS Big" to "Uso elevado de memoria · considere OPUS Big para los pares compatibles",
+        "Много памяти · для поддерживаемых пар можно выбрать VoxNexus" to "Uso elevado de memoria · elige VoxNexus para los pares compatibles",
         "Много памяти · лучше начать с 4B" to "Uso intensivo de memoria · empiece con 4B",
         "Мобильный интернет для OCR" to "Datos móviles para OCR",
         "Модели" to "Modelos",
@@ -419,11 +408,7 @@ internal object UiStringsEs {
         "Можно свернуть окно: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей." to "Puede minimizar la ventana: la descarga continúa. Permita las notificaciones para saber cuándo están listos los modelos.",
         "Можно свернуть приложение: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей. Не закрывайте приложение смахиванием из списка недавних." to "Puede salir de la app mientras continúan las descargas. Permita las notificaciones para saber cuándo están listos los modelos. No fuerce el cierre de la app desde el selector de aplicaciones.",
         "Мои языки" to "Mis idiomas",
-        "Мощное устройство%@: перевод — Index 9B, одна модель на все языки." to "Dispositivo potente%@: Index 9B traduce todos los idiomas.",
-        "Мощное устройство: Index 9B для всех языков." to "Dispositivo potente: Index 9B para todos los idiomas.",
         "Мужской · высокий" to "Masculina · aguda",
-    )
-    private fun part4() = mapOf(
         "Мужской · глубокий" to "Masculina · profunda",
         "Мужской · молодой" to "Masculina · joven",
         "Мужской · тёплый" to "Masculina · cálida",
@@ -432,12 +417,13 @@ internal object UiStringsEs {
         "На изображении" to "En la imagen",
         "На основной язык" to "Al idioma principal",
         "На паузе" to "En pausa",
-        "На слабых устройствах и с OPUS Tiny режим «Авто» выбирает tinyasr для поддерживаемых языков. Обычный режим использует GigaAM для русского, Parakeet v2 для английского и Whisper для остальных поддерживаемых языков." to "En dispositivos menos potentes y con OPUS Tiny, Automático usa tinyasr para los idiomas compatibles. El modo estándar usa GigaAM para ruso, Parakeet v2 para inglés y Whisper para el resto de los idiomas compatibles.",
         "На этом устройстве" to "En este dispositivo",
         "На язык" to "A",
         "Наведите камеру на текст" to "Apunte la cámara al texto",
         "Наведите камеру на текст и нажмите «Снять». После перевода зафиксированного кадра его можно сохранить или отправить. Обработка выполняется на iPhone." to "Apunte la cámara al texto y pulse Capturar. Una vez traducida la foto, puede guardarla o compartirla. El procesamiento se realiza en su iPhone.",
         "Нажатие" to "Tocar",
+    )
+    private fun part4() = mapOf(
         "Нажать для старта / остановки" to "Tocar para iniciar / detener",
         "Нажмите «+» в списке доступа и выберите Kat translator." to "Pulsa + en la lista de acceso y selecciona Kat translator.",
         "Нажмите «Choose Apps» и разрешите доступ к «%@»." to "Pulsa «Elegir apps» y permite el acceso a «%@».",
@@ -450,7 +436,6 @@ internal object UiStringsEs {
         "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана." to "Pulsa el atajo y arrastra para rodear el texto. La captura requiere permiso para grabar la pantalla.",
         "Назад" to "Atrás",
         "Название или код языка" to "Nombre o código del idioma",
-        "Направления OPUS" to "Direcciones OPUS",
         "Настроить в macOS…" to "Configurar en macOS…",
         "Настроить языки и загрузку" to "Configurar idiomas y descargas",
         "Настройки" to "Ajustes",
@@ -511,7 +496,6 @@ internal object UiStringsEs {
         "Не удалось сохранить состояние загрузки: %@" to "No se ha podido guardar el progreso de descarga: %@",
         "Не удалось удалить пакет" to "No se ha podido eliminar el paquete",
         "Не удалось удалить старый тайский голос: %@" to "No se ha podido eliminar la voz tailandesa anterior: %@",
-        "Не удалось установить OPUS Tiny. Проверьте файл и свободное место." to "No se pudo instalar OPUS Tiny. Comprueba el archivo y el espacio disponible.",
         "Не удалось установить пакет" to "No se ha podido instalar el paquete",
         "Не удалять по возрасту" to "No eliminar por antigüedad",
         "Не установлено" to "No instalado",
@@ -524,8 +508,6 @@ internal object UiStringsEs {
         "Недостаточно свободного места. Нужно ещё %@ МБ" to "Espacio insuficiente. Se necesitan %@ MB más",
         "Недоступно" to "No disponible",
         "Неизвестный файл в архиве" to "Archivo desconocido en el archivo comprimido",
-    )
-    private fun part5() = mapOf(
         "Некорректный идентификатор модели." to "Identificador de modelo no válido.",
         "Неполный пакет" to "Paquete incompleto",
         "Нет адреса перенаправления" to "Falta la dirección de redirección",
@@ -542,6 +524,8 @@ internal object UiStringsEs {
         "О модели и лицензии" to "Modelo y licencia",
         "О приложении" to "Acerca de",
         "Обрабатывать во время записи" to "Procesar durante la grabación",
+    )
+    private fun part5() = mapOf(
         "Обрабатываю фразу…" to "Procesando frase…",
         "Обработано %@ из %@ символов оригинала" to "Procesados %@ de %@ caracteres del original",
         "Обработка на устройстве" to "Procesamiento en el dispositivo",
@@ -595,7 +579,6 @@ internal object UiStringsEs {
         "Остановка после тишины" to "Detener tras un silencio",
         "Ответ больше ожидаемого файла" to "La respuesta supera el tamaño esperado del archivo",
         "Отдельные модели для пар языков без английского пакета. В режиме «Авто» нужные направления добавляются при настройке языков." to "Modelos independientes para pares de idiomas fuera del paquete inglés. En modo Auto se añaden las direcciones necesarias al configurar los idiomas.",
-        "Отдельные направления OPUS" to "Direcciones OPUS independientes",
         "Отключение сохранения не мешает озвучке. Ранее сохранённые аудиофайлы останутся. При включённом сохранении аудио сохраняются и исходные записи речи." to "Desactivar el guardado no impide la reproducción. El audio guardado anteriormente sigue disponible. Al activar el guardado de audio, también se guardan las grabaciones de voz originales.",
         "Отключение сохранения не мешает озвучке. Ранее сохранённые аудиофайлы останутся. Сохраняются озвучка и исходная запись микрофона." to "Desactivar el guardado no impide la voz. El audio existente se conserva. Se guardan la voz sintetizada y la grabación original del micrófono.",
         "Отключено" to "Desactivado",
@@ -619,17 +602,15 @@ internal object UiStringsEs {
         "Отменить скачивание" to "Cancelar descarga",
         "Отменить текущую загрузку?" to "¿Cancelar esta descarga?",
         "Отменяю…" to "Cancelando…",
-        "Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар." to "Seleccione las direcciones necesarias. Cada dirección es un modelo OPUS de unos 240 MB; un modelo puede servir para varios pares.",
         "Отчёт и измерения" to "Informe y mediciones",
         "Офлайн" to "Sin conexión",
         "Офлайн и восстановление" to "Uso sin conexión y recuperación",
         "Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT." to "Sin conexión usa el dispositivo. Automático prueba primero ChatGPT y pasa a un modelo descargado si falla la conexión o llegas al límite. En línea solo usa ChatGPT.",
         "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы." to "Las traducciones sin conexión, la voz y los archivos de audio se procesan en tu dispositivo. El desarrollador de Kat no recibe tus traducciones.",
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем Android после скачивания нужных пакетов." to "Traductor de voz, texto e imágenes sin conexión. Los modelos de IA funcionan en su Android tras descargar los paquetes necesarios.",
-    )
-    private fun part6() = mapOf(
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем iPhone после скачивания нужных пакетов." to "Traductor de voz, texto e imágenes sin conexión. Los modelos de IA funcionan en su iPhone tras descargar los paquetes necesarios.",
         "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем устройстве после скачивания нужных пакетов." to "Traductor de voz, texto e imágenes sin conexión. Los modelos de IA funcionan en tu dispositivo tras descargar los paquetes necesarios.",
+        "Оцениваю скорость перевода. Модель подбирается для каждой пары языков." to "Calculando la velocidad de traducción. Kat elige un modelo para cada par de idiomas.",
         "Очистить всю историю?" to "¿Borrar todo el historial?",
         "Очистить изображение" to "Borrar imagen",
         "Очистить историю" to "Borrar historial",
@@ -639,13 +620,14 @@ internal object UiStringsEs {
         "Ошибка" to "Error",
         "Ошибка обработки" to "Error de procesamiento",
         "Ошибка обработки записи. Попробуйте снова." to "No se ha podido procesar la grabación. Inténtelo de nuevo.",
-        "Ошибка перевода OPUS." to "La traducción OPUS ha fallado.",
         "Пакет Core ML предназначен для Apple. На Android используйте Whisper" to "Este paquete Core ML requiere Apple. Use Whisper en Android",
         "Пакет изменяется" to "El paquete se está modificando",
         "Пакет можно снова импортировать из файла." to "Puedes volver a importar el paquete desde el archivo.",
         "Пакет не установлен" to "El paquete no está instalado",
         "Пакет проверен" to "Paquete verificado",
         "Пакет проверен и установлен" to "Paquete verificado e instalado",
+    )
+    private fun part6() = mapOf(
         "Пакетов: " to "Paquetes: ",
         "Пакеты для перевода готовы" to "Paquetes de traducción listos",
         "Память" to "Memoria",
@@ -687,7 +669,6 @@ internal object UiStringsEs {
         "Пик footprint за время просмотра" to "Pico de footprint durante la consulta",
         "Пик учёта iOS в просмотре" to "Pico según iOS en esta vista",
         "По объёму RAM можно пробовать 9B. Начните с Index; Qwen — альтернатива для сравнения." to "Su RAM permite probar 9B. Empiece con Index; Qwen es una alternativa para comparar.",
-        "По скорости вычислений выбираю переводчик для работы без интернета." to "La velocidad de cálculo ayuda a elegir un traductor sin conexión.",
         "По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется." to "La velocidad de procesamiento de voz ayuda a elegir entre Whisper y TinyASR. Se conserva tu elección manual.",
         "По умолчанию используется Apple Vision, если он поддерживает язык. Открытый OCR-пакет нужен для неподдерживаемого языка или проверки резервной модели." to "Se usa Apple Vision cuando admite el idioma. Descargue el paquete OCR de código abierto para un idioma no compatible o para probar el reconocedor alternativo.",
         "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»." to "Por omisión ⌥1. Puedes cambiarlo en Funciones rápidas de teclado → Servicios → Texto → Translate in Kat translator.",
@@ -728,8 +709,6 @@ internal object UiStringsEs {
         "Подходящая модель ChatGPT недоступна." to "No hay ningún modelo de ChatGPT compatible.",
         "Позже" to "Más tarde",
         "Поиск языка" to "Buscar un idioma",
-    )
-    private fun part7() = mapOf(
         "Показать загрузку" to "Ver la descarga",
         "Показать полностью" to "Mostrar texto completo",
         "Показывать диагностику" to "Mostrar diagnóstico",
@@ -749,6 +728,8 @@ internal object UiStringsEs {
         "Предварительная обработка приостановлена: устройство нагрелось." to "Vista previa en pausa por calentamiento del dispositivo.",
         "Предварительная подготовка" to "Preparación inicial",
         "Предварительный перевод" to "Borrador de traducción",
+    )
+    private fun part7() = mapOf(
         "Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую." to "La carga automática anterior no terminó. Prepare el modelo manualmente o elija otro.",
         "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти." to "Se interrumpió el inicio anterior. Kat usará menos memoria al volver a preparar los modelos.",
         "Преобразование в ONNX: Will Wade" to "Conversión a ONNX: Will Wade",
@@ -787,7 +768,6 @@ internal object UiStringsEs {
         "Проверять текст после записи" to "Verificar texto tras grabar",
         "Проверяю голос…" to "Verificando voz…",
         "Проверяю модели…" to "Verificando modelos…",
-        "Проверяю пакет OPUS Tiny…" to "Verificando el paquete de OPUS Tiny…",
         "Проверяю пакет…" to "Verificando paquete…",
         "Проверяю память и графический процессор, 3–5 секунд. Ничего не скачивается." to "Comprobando memoria y GPU, 3–5 segundos. No se descarga nada.",
         "Проверяю распознанный текст…" to "Verificando texto reconocido…",
@@ -830,8 +810,6 @@ internal object UiStringsEs {
         "Разрешить отправку в OpenAI?" to "¿Permitir el envío a OpenAI?",
         "Разрешить отправку текста речи в ChatGPT" to "Permitir el envío de transcripciones a ChatGPT",
         "Разрешить…" to "Permitir…",
-    )
-    private fun part8() = mapOf(
         "Распаковка и проверка…" to "Descomprimiendo y verificando…",
         "Распознавание" to "Reconocimiento",
         "Распознавание завершилось с ошибкой %@." to "El reconocimiento de voz ha fallado con el error %@.",
@@ -852,6 +830,8 @@ internal object UiStringsEs {
         "Распознаю текст…" to "Reconociendo texto…",
         "Расширенный список для пробного перевода. Качество новых языков на телефоне ещё не проверено, включая балийский." to "Lista ampliada para probar traducciones. No se ha verificado la calidad en el teléfono para los nuevos idiomas, incluido el balinés.",
         "Режим «Для каждого языка» выбирает GigaAM для русского, Parakeet для английского и Whisper для остальных языков." to "Por idioma usa GigaAM para ruso, Parakeet para inglés y Whisper para los demás idiomas.",
+    )
+    private fun part8() = mapOf(
         "Режим перевода" to "Modo de traducción",
         "Результат создают ИИ-модели: возможны ошибки, пропуски, добавления и искажение смысла, чисел или имён. Качество зависит от языка, модели, шума и исходного текста. Мы не гарантируем точность или пригодность перевода для конкретной цели. Проверяйте важную информацию по оригиналу, особенно когда ошибка может повлиять на здоровье, безопасность или обязательства." to "Los modelos de IA generan el resultado y pueden cometer errores, omitir o añadir contenido, o cambiar el significado, cifras o nombres. La calidad depende del idioma, modelo, ruido y texto original. No garantizamos la precisión ni la idoneidad para un fin concreto. Compruebe la información importante con el original, especialmente si un error puede afectar a la salud, la seguridad o las obligaciones.",
         "Рекомендация предварительная: учитывает общий объём RAM и наши проверки, но не гарантирует стабильность при любой нагрузке. На непроверенном устройстве начните с короткой фразы." to "Esta recomendación es preliminar y se basa en la RAM total y nuestras pruebas. No garantiza estabilidad con cualquier carga. En un dispositivo no probado, empiece con una frase corta.",
@@ -872,7 +852,7 @@ internal object UiStringsEs {
         "Русский — PP-OCR. Установите русский пакет и быстрый поиск текста mobile. Движок выбирается по исходному языку." to "El ruso usa PP-OCR. Instale el paquete ruso y el detector de texto rápido mobile. El idioma de origen determina el motor.",
         "Ручное направление · авто неактивно" to "Dirección manual · auto desactivado",
         "Ручной режим: %@ → %@. Автоопределение доступно в голосовом и текстовом режимах для поддерживаемых пар." to "Modo manual: %@ → %@. La detección automática está disponible para pares compatibles en los modos de voz y texto.",
-        "С OPUS Tiny и VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta." to "Con OPUS Tiny o VoxNexus, el modo automático elige tinyasr para los idiomas compatibles y Whisper o Meta para los demás.",
+        "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta." to "Con VoxNexus, el modo automático usa tinyasr para los idiomas compatibles y Whisper o Meta para los demás.",
         "С какого языка перевести?" to "¿En qué idioma está el original?",
         "С языка" to "De",
         "Сборка" to "Compilación",
@@ -932,8 +912,6 @@ internal object UiStringsEs {
         "Слишком много файлов в архиве" to "Demasiados archivos en el archivo comprimido",
         "Слушаю…" to "Escuchando…",
         "Слышу звук" to "Sonido detectado",
-    )
-    private fun part9() = mapOf(
         "Слышу речь" to "Voz detectada",
         "Сменить направление" to "Invertir dirección",
         "Сначала выделите текст в другом приложении." to "Primero seleccione texto en otra app.",
@@ -954,6 +932,8 @@ internal object UiStringsEs {
         "Сохранить настройки хранения" to "Guardar ajustes de conservación",
         "Сохранить перевод…" to "Guardar traducción…",
         "Сохранить файл…" to "Guardar archivo…",
+    )
+    private fun part9() = mapOf(
         "Сохранять аудио переводов" to "Guardar audio de traducciones",
         "Сохранять изображения с переводом" to "Guardar imágenes traducidas",
         "Сохранять текст переводов" to "Guardar texto de traducciones",
@@ -991,7 +971,6 @@ internal object UiStringsEs {
         "Увеличить" to "Ampliar",
         "Увеличить изображение" to "Ampliar la imagen",
         "Удалить" to "Eliminar",
-        "Удалить OPUS Tiny?" to "¿Eliminar OPUS Tiny?",
         "Удалить весь текст и аудио" to "Eliminar todo el texto y audio",
         "Удалить все сохранённые переводы и аудиофайлы. Настройки сохранения останутся прежними." to "Eliminar todas las traducciones y archivos de audio guardados. Sus preferencias de guardado no cambiarán.",
         "Удалить все сохранённые переводы, аудиофайлы и изображения. Настройки сохранения останутся прежними." to "Eliminar todas las traducciones, archivos de audio e imágenes guardados. Los ajustes de guardado no cambiarán.",
@@ -1017,7 +996,6 @@ internal object UiStringsEs {
         "Установите %@ в разделе «Модели»." to "Instale %@ desde Modelos.",
         "Установите Index в разделе «Модели»." to "Instale Index desde Modelos.",
         "Установите OCR-пакет в разделе «Модели»." to "Instale un paquete OCR desde Modelos.",
-        "Установите OPUS Tiny из файла в разделе «Модели»." to "Importa el archivo de OPUS Tiny en Modelos.",
         "Установите выбранную модель в разделе «Модели» или выберите другую." to "Instale el modelo elegido desde Modelos o elija otro.",
         "Установите модель поиска текста OCR в разделе «Модели»." to "Instale el detector de texto OCR desde Modelos.",
         "Установка" to "Instalando",
@@ -1034,8 +1012,6 @@ internal object UiStringsEs {
         "Файл не соответствует SHA-256 пакета" to "El archivo no coincide con el SHA-256 del paquete",
         "Файл скачан не полностью" to "El archivo está incompleto",
         "Файл скачан не полностью. Попробуйте скачать модель заново." to "El archivo no se ha descargado por completo. Descargue el modelo de nuevo.",
-    )
-    private fun part10() = mapOf(
         "Фрагмент слишком длинный для модели. Перевод не был обрезан — разделите реплику." to "Este fragmento es demasiado largo para el modelo. No se ha recortado la traducción; divida la frase en partes más pequeñas.",
         "Хранение в днях" to "Conservación en días",
         "Хранилище" to "Almacenamiento",
@@ -1058,12 +1034,14 @@ internal object UiStringsEs {
         "Экономия памяти" to "Ahorro de memoria",
         "Экономный режим" to "Modo de ahorro",
         "Экономный режим · tinyasr" to "Modo de ahorro · tinyasr",
+    )
+    private fun part10() = mapOf(
         "Экспериментально" to "Experimental",
         "Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка." to "Voz balinesa experimental para texto en alfabeto latino y uso no comercial. La pronunciación aún no ha sido revisada por un hablante nativo.",
         "Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка." to "Voz experimental. Síntesis probada; la pronunciación aún no ha sido revisada por un hablante nativo.",
         "Экспортировать отчёт" to "Exportar informe",
         "Эта запись уже удалена из истории." to "Esta entrada ya se ha eliminado del historial.",
-        "Эта модель требует много памяти. Для поддерживаемых языковых пар OPUS Big расходует меньше памяти; работоспособность Index на этом устройстве не подтверждена." to "Este modelo usa mucha memoria. OPUS Big usa menos para los pares compatibles; Index no se ha validado en este dispositivo.",
+        "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus." to "Este modelo requiere mucha memoria. Puedes elegir VoxNexus para los idiomas compatibles.",
         "Эта пара языков не подключена для выбранной модели. Выберите другую модель или языки." to "Este par de idiomas no está disponible para el modelo elegido. Elija otro modelo o par de idiomas.",
         "Это действие нельзя отменить." to "Esta acción no se puede deshacer.",
         "Это общий языковой охват Qwen, а не подтверждение одинакового качества перевода на всех языках." to "Este es el alcance lingüístico general de Qwen, no una garantía de igual calidad en todos los idiomas.",

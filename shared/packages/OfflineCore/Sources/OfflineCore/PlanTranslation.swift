@@ -214,6 +214,15 @@ public enum PlanWire {
             Return empty blocks if no text is visible. Do not invent text or describe the image.
             """
         }
+        // A short code can be ambiguous, especially for language and script variants.
+        let languages: [SpeechLanguage]
+        switch input {
+        case .pairedText(_, let pair), .pairedJPEG(_, let pair): languages = [pair.first, pair.second]
+        default: languages = [source].compactMap { $0 }
+        }
+        for language in languages where language.rawValue.count > 2 {
+            instructions += "\n\(language.rawValue) means \(TranslationLanguage.details(language).englishName)."
+        }
         let message: [String: Any] = ["role":"user", "content":[part]]
         var request: [String:Any] = [
             "model": model, "store": false, "stream": true, "instructions": instructions, "input": [message]

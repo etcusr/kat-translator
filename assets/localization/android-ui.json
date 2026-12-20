@@ -89,11 +89,6 @@
     "es": " (estimación de Index 9B: ~%.0f tokens/s)",
     "tr": " (Index 9B tahmini: ~%.0f belirteç/sn)"
   },
-  "Мощное устройство%@: перевод — Index 9B, одна модель на все языки.": {
-    "en": "Powerful device%@: Index 9B translates all languages.",
-    "es": "Dispositivo potente%@: Index 9B traduce todos los idiomas.",
-    "tr": "Güçlü cihaz%@: Index 9B tüm dilleri çevirir."
-  },
   "всего: ": {
     "en": "total: ",
     "es": "total: ",
@@ -103,11 +98,6 @@
     "en": "My languages",
     "es": "Mis idiomas",
     "tr": "Dillerim"
-  },
-  "Для поддерживаемых пар на Android рекомендуется OPUS Big. Index доступен для других языков.": {
-    "en": "OPUS Big is recommended for supported pairs on Android. Index is available for other languages.",
-    "es": "En Android, se recomienda OPUS Big para los pares compatibles. Index está disponible para otros idiomas.",
-    "tr": "Android'de desteklenen dil çiftleri için OPUS Big önerilir. Diğer diller için Index kullanılabilir."
   },
   "Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках.": {
     "en": "Longer text, other apps and speech processing can increase memory use. Assess quality in the languages you need.",
@@ -289,11 +279,6 @@
     "es": "Total",
     "tr": "Toplam"
   },
-  "Для этой пары нет модели OPUS · выберите Index": {
-    "en": "No OPUS model for this pair · use Index",
-    "es": "No hay modelo OPUS para este par · use Index",
-    "tr": "Bu dil çifti için OPUS modeli yok · Index kullanın"
-  },
   "с": {
     "en": "s",
     "es": "s",
@@ -453,16 +438,6 @@
     "en": "Preparing translation…",
     "es": "Preparando traducción…",
     "tr": "Çeviri hazırlanıyor…"
-  },
-  "Для этой пары языков нет модели OPUS. Выберите другую пару или Index.": {
-    "en": "No OPUS model covers this language pair. Select another pair or Index.",
-    "es": "Ningún modelo OPUS cubre este par de idiomas. Elija otro par o Index.",
-    "tr": "Bu dil çiftini kapsayan OPUS modeli yok. Başka bir dil çifti veya Index seçin."
-  },
-  "Ошибка перевода OPUS.": {
-    "en": "OPUS translation failed.",
-    "es": "La traducción OPUS ha fallado.",
-    "tr": "OPUS çevirisi başarısız."
   },
   "Отменяю…": {
     "en": "Cancelling…",
@@ -914,11 +889,6 @@
     "es": "Descargando %@ · %@%",
     "tr": "%@ indiriliyor · %@%"
   },
-  "На слабых устройствах и с OPUS Tiny режим «Авто» выбирает tinyasr для поддерживаемых языков. Обычный режим использует GigaAM для русского, Parakeet v2 для английского и Whisper для остальных поддерживаемых языков.": {
-    "en": "On less powerful devices and with OPUS Tiny, Auto uses tinyasr for supported languages. Standard uses GigaAM for Russian, Parakeet v2 for English and Whisper for the other supported languages.",
-    "es": "En dispositivos menos potentes y con OPUS Tiny, Automático usa tinyasr para los idiomas compatibles. El modo estándar usa GigaAM para ruso, Parakeet v2 para inglés y Whisper para el resto de los idiomas compatibles.",
-    "tr": "Daha düşük performanslı cihazlarda ve OPUS Tiny ile Otomatik mod, desteklenen dillerde tinyasr kullanır. Standart mod Rusça için GigaAM, İngilizce için Parakeet v2, desteklenen diğer diller için Whisper kullanır."
-  },
   "Обычное распознавание": {
     "en": "Standard recognition",
     "es": "Reconocimiento estándar",
@@ -954,25 +924,10 @@
     "es": "Idioma",
     "tr": "Dil"
   },
-  "Для поддерживаемых языков доступен встроенный VoxNexus. OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B.": {
-    "en": "VoxNexus is built in for supported languages. Download OPUS by direction or use Index 9B for other pairs.",
-    "es": "VoxNexus viene incluido para los idiomas compatibles. Descarga OPUS por dirección o usa Index 9B para otros pares.",
-    "tr": "Desteklenen dillerde VoxNexus yerleşiktir. OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın."
-  },
-  "Для этой пары доступен компактный пакет OPUS. Если для других направлений потребуется Index 9B, вы увидите размер до скачивания.": {
-    "en": "A compact OPUS package is available for this pair. If another pair needs Index 9B, you can review its size before downloading.",
-    "es": "Este par tiene un paquete OPUS compacto. Si otro par necesita Index 9B, verás su tamaño antes de descargarlo.",
-    "tr": "Bu çift için küçük bir OPUS paketi var. Başka bir çift için Index 9B gerekirse boyutunu indirmeden önce görebilirsiniz."
-  },
   "Одна модель Index 9B для 150 языков. Для работы требуется больше памяти.": {
     "en": "One Index 9B model covers 150 languages. It needs more memory.",
     "es": "Un modelo Index 9B cubre 150 idiomas. Necesita más memoria.",
     "tr": "Tek bir Index 9B modeli 150 dili destekler. Daha fazla bellek gerektirir."
-  },
-  "OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B.": {
-    "en": "Download OPUS by direction or use Index 9B for other pairs.",
-    "es": "Descarga OPUS por dirección o usa Index 9B para otros pares.",
-    "tr": "OPUS paketlerini yöne göre indirin veya diğer çiftler için Index 9B kullanın."
   },
   "В план входит Index 9B. Для работы модели рекомендуется не менее 12 ГБ оперативной памяти.": {
     "en": "This plan includes Index 9B. At least 12 GB of RAM is recommended.",
@@ -998,11 +953,6 @@
     "en": "Memory size and read speed help choose a model that fits.",
     "es": "La capacidad y la velocidad de lectura de la memoria ayudan a elegir el tamaño del modelo.",
     "tr": "Bellek kapasitesi ve okuma hızı uygun model boyutunu belirlemeye yardımcı olur."
-  },
-  "По скорости вычислений выбираю переводчик для работы без интернета.": {
-    "en": "Processing speed helps choose a translator for offline use.",
-    "es": "La velocidad de cálculo ayuda a elegir un traductor sin conexión.",
-    "tr": "İşlem hızı çevrimdışı çevirmenin seçiminde kullanılır."
   },
   "Подробнее": {
     "en": "Learn more",
@@ -1079,11 +1029,6 @@
     "es": "150 idiomas",
     "tr": "150 dil"
   },
-  "35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский": {
-    "en": "35 languages across OPUS pairs. This pack covers English ↔ Russian, Ukrainian and Belarusian.",
-    "es": "35 idiomas entre todos los pares OPUS. Este paquete incluye inglés ↔ ruso, ucraniano y bielorruso.",
-    "tr": "OPUS yönlerinde 35 dil. Bu paket İngilizce ↔ Rusça, Ukraynaca ve Belarusçayı kapsar."
-  },
   "Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.": {
     "en": "Smaller download and lower memory use. Translate offline between English and Russian, Ukrainian or Belarusian. Index may handle complex texts better.",
     "es": "Descarga más pequeña y menor consumo de memoria. Traduce sin conexión entre inglés y ruso, ucraniano o bielorruso. Index puede ofrecer mejores resultados con textos complejos.",
@@ -1098,5 +1043,10 @@
     "en": "Check the amount, currency, weight or time against the original.",
     "es": "Comprueba el importe, la moneda, el peso o la hora en el original.",
     "tr": "Tutarı, para birimini, ağırlığı veya saati aslıyla karşılaştırın."
+  },
+  "Index 9B поддерживает 150 языков.": {
+    "en": "Index 9B supports 150 languages.",
+    "es": "Index 9B admite 150 idiomas.",
+    "tr": "Index 9B 150 dili destekler."
   }
 }

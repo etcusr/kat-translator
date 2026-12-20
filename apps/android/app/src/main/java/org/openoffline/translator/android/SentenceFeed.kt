@@ -1,5 +1,7 @@
 package org.openoffline.translator.android
 
+import java.text.BreakIterator
+import java.util.Locale
 import java.util.concurrent.LinkedBlockingQueue
 
 /** Hands finished sentences of a growing translation to speech while the model keeps writing.
@@ -36,6 +38,25 @@ internal class SentenceFeed(private val minimum: Int = 12) {
     companion object {
         private const val TERMINAL = ".!?…。！？"
         private const val CLOSING = ")]»\"'”’"
+        /** A complete response with a long enough opening to cover the next synthesis.
+         * Streaming translations already have their own sentence queue. */
+        fun openingSentences(text: String, language: String): List<String>? {
+            if (text.length !in 16..90) return null
+            val sentences = BreakIterator.getSentenceInstance(Locale.forLanguageTag(language))
+            sentences.setText(text)
+            val cut = sentences.next()
+            if (cut !in 1 until text.length) return null
+            val first = text.substring(0, cut).trim()
+            val rest = text.substring(cut).trim()
+            if (first.length < 12 || rest.length !in 4..first.length || first.last() !in ".!?。！？।") return null
+            if (first.last() == '.') {
+                val word = first.takeLastWhile { !it.isWhitespace() }
+                if (word.length <= 2 || (word.length == 3 && word.first().isUpperCase()) ||
+                    '.' in word.dropLast(1) || rest.first().isLowerCase()) return null
+            }
+            return listOf(first, rest)
+        }
+
         internal fun lastBoundary(text: String, from: Int): Int {
             var result = -1
             for (index in from until text.length) {

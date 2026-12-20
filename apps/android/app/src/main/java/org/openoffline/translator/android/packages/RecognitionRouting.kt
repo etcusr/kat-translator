@@ -23,8 +23,7 @@ object RecognitionRouting {
     }
 
     fun economy(request: String, translationId: String) = request == ECONOMY ||
-        (request == "automatic" && (translationId == PackageLanguageSetup.AUTO_COMPACT ||
-            translationId == PackageCatalog.TINY_ID))
+        (request == "automatic" && (translationId == PackageLanguageSetup.AUTO_COMPACT || translationId == PackageCatalog.VOX_ID))
 
     fun resolveId(language: String, request: String, translationId: String, languages: List<String>,
                   installed: Set<String>): String? {

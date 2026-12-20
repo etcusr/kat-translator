@@ -385,15 +385,15 @@ final class TranslatorUITests: XCTestCase {
         }
     }
 
-    /// Exercise the compact-device Auto policy using installed OPUS and Index, without
+    /// Exercise the compact-device Auto policy using installed VoxNexus and Index, without
     /// changing the saved device probe: the launch-domain value hides it for this process.
-    @MainActor func testAutoOpusPickerAndDetectedTextSwitchingOnPhone() throws {
+    @MainActor func testAutoVoxPickerAndDetectedTextSwitchingOnPhone() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
             "-appInterfaceLanguage", "en", "-deviceProbeResult", "",
-            "-selectedTranslationModel", "opus-mt-big-en-zle-int8", "-translationSource", "ru", "-translationTarget", "en",
+            "-selectedTranslationModel", "voxnexus-mt-06b-q4-0", "-translationSource", "ru", "-translationTarget", "en",
             "-automaticLanguage", "YES", "-automaticSpeechText", "NO", "-memorySaving", "NO",
             "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-historyRecordImages", "NO"]
         app.launch(); defer { app.terminate() }
@@ -411,17 +411,17 @@ final class TranslatorUITests: XCTestCase {
             app.buttons["sheet.done"].tap()
         }
         XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 120))
-        selectedModel(["opus-mt-big-en-zle-int8"], enableAuto: true)
+        selectedModel(["voxnexus-mt-06b-q4-0"], enableAuto: true)
         XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 30))
         app.buttons["language.target"].tap()
         let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 10)); search.tap(); search.typeText("Japanese")
-        let japanese = app.buttons["language.option.ja"]
-        XCTAssertTrue(japanese.waitForExistence(timeout: 10)); XCTAssertTrue(japanese.isEnabled)
-        let picker = XCTAttachment(screenshot: app.screenshot()); picker.name = "auto-opus-allows-japanese"; picker.lifetime = .keepAlways; add(picker)
+        XCTAssertTrue(search.waitForExistence(timeout: 10)); search.tap(); search.typeText("Finnish")
+        let finnish = app.buttons["language.option.fi"]
+        XCTAssertTrue(finnish.waitForExistence(timeout: 10)); XCTAssertTrue(finnish.isEnabled)
+        let picker = XCTAttachment(screenshot: app.screenshot()); picker.name = "auto-vox-allows-finnish"; picker.lifetime = .keepAlways; add(picker)
         endLanguageSearch(app); app.buttons["language.close"].tap()
-        let cases = [("Der Zug nach Berlin fährt morgen um 07:45 ab.", ["index-translate-9b-q4km", "voxnexus-mt-06b-q4-0"]),
-                     ("Поезд до Москвы отправится завтра в 07:45.", ["opus-mt-big-en-zle-int8"])]
+        let cases = [("Juna Berliiniin lähtee huomenna klo 07:45.", ["index-translate-9b-q4km"]),
+                     ("Поезд до Москвы отправится завтра в 07:45.", ["voxnexus-mt-06b-q4-0"])]
         for (text, models) in cases {
             let editor = app.textViews["Original text"]
             XCTAssertTrue(editor.waitForExistence(timeout: 15))
@@ -546,48 +546,48 @@ final class TranslatorUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         defer { app.terminate() }
-        for (model, count) in [("index-translate-9b-q4km", 150)] {
-            app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-selectedTranslationModel", model, "-translationSource", "ru", "-translationTarget", "en", "-favoriteTranslationLanguages", "ban,id,ru,uk"]
-            app.launch()
-            XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 60))
-            app.buttons["language.target"].tap()
-            XCTAssertTrue(app.buttons["language.option.ru"].waitForExistence(timeout: 10))
-            XCTAssertEqual(app.buttons["language.option.ban"].exists, count == 152, "Unsupported favorites must be hidden")
-            XCTAssertEqual(app.buttons["language.option.id"].exists, count != 14)
-            XCTAssertEqual(app.buttons["language.option.uk"].exists, count == 150 || count == 152)
-            let search = app.searchFields.firstMatch
-            search.tap(); search.typeText("Balinese")
-            if count == 152 { XCTAssertTrue(app.buttons["language.option.ban"].waitForExistence(timeout: 5)) }
-            else {
-                XCTAssertTrue(app.staticTexts["Language not found"].waitForExistence(timeout: 5))
-                XCTAssertFalse(app.buttons["language.option.ban"].exists)
-            }
-            endLanguageSearch(app)
-            app.buttons["language.close"].tap()
-            app.buttons["Models"].firstMatch.tap()
-            let info = app.buttons["model.info." + model]
-            for _ in 0..<5 { if info.isHittable { break }; app.swipeUp() }
-            XCTAssertTrue(info.waitForExistence(timeout: 10)); info.tap()
-            let link = app.buttons["model.languages.open"]
-            XCTAssertTrue(link.waitForExistence(timeout: 10))
-            XCTAssertEqual(link.value as? String, String(count))
-            link.tap()
-            XCTAssertTrue(app.staticTexts["model.languages.count"].waitForExistence(timeout: 10))
-            XCTAssertEqual(app.staticTexts["model.languages.count"].label, "Translation languages in the app: \(count)")
-            let listShot = XCTAttachment(screenshot: app.screenshot())
-            listShot.name = "model-languages-list-" + model; listShot.lifetime = .keepAlways; add(listShot)
-            let infoSearch = app.textFields["model.languages.search"]
-            infoSearch.tap(); infoSearch.typeText("Balinese")
-            let row = app.descendants(matching: .any).matching(identifier: "model.languages.row.ban").firstMatch
-            if count == 152 { XCTAssertTrue(row.waitForExistence(timeout: 5)) }
-            else { XCTAssertTrue(app.staticTexts["Language not found"].waitForExistence(timeout: 5)); XCTAssertFalse(row.exists) }
-            let shot = XCTAttachment(screenshot: app.screenshot())
-            shot.name = "model-languages-" + model; shot.lifetime = .keepAlways; add(shot)
-            app.buttons["model.info.close"].tap()
-            app.buttons["sheet.done"].tap()
-            XCTAssertEqual(app.buttons["language.target"].value as? String, "en")
-            app.terminate()
+        let model = "index-translate-9b-q4km"
+        let count = 149
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-selectedTranslationModel", model, "-translationSource", "ru", "-translationTarget", "en", "-favoriteTranslationLanguages", "ban,id,ru,uk"]
+        app.launch()
+        XCTAssertTrue(app.buttons["language.target"].waitForExistence(timeout: 60))
+        app.buttons["language.target"].tap()
+        XCTAssertTrue(app.buttons["language.option.ru"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["language.option.ban"].exists, "Online-only favorites must be hidden offline")
+        XCTAssertTrue(app.buttons["language.option.id"].exists)
+        XCTAssertFalse(app.buttons["language.option.uk"].exists, "The Apple catalog excludes Ukrainian")
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeText("Balinese")
+        XCTAssertTrue(app.staticTexts["Language not found"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["language.option.ban"].exists)
+        endLanguageSearch(app)
+        app.buttons["language.close"].tap()
+        for button in ["Settings", "settings.category.models", "settings.category.translationModels"] {
+            let item = app.buttons[button].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 10), button)
+            item.tap()
         }
+        let info = app.buttons["model.info." + model]
+        for _ in 0..<5 { if info.isHittable { break }; app.swipeUp() }
+        XCTAssertTrue(info.waitForExistence(timeout: 10)); info.tap()
+        let link = app.buttons["model.languages.open"]
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        XCTAssertEqual(link.value as? String, String(count))
+        link.tap()
+        XCTAssertTrue(app.staticTexts["model.languages.count"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["model.languages.count"].label, "Translation languages in the app: \(count)")
+        let listShot = XCTAttachment(screenshot: app.screenshot())
+        listShot.name = "model-languages-list-" + model; listShot.lifetime = .keepAlways; add(listShot)
+        let infoSearch = app.textFields["model.languages.search"]
+        infoSearch.tap(); infoSearch.typeText("Balinese")
+        let row = app.descendants(matching: .any).matching(identifier: "model.languages.row.ban").firstMatch
+        XCTAssertTrue(app.staticTexts["Language not found"].waitForExistence(timeout: 5))
+        XCTAssertFalse(row.exists)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "model-languages-" + model; shot.lifetime = .keepAlways; add(shot)
+        app.buttons["model.info.close"].tap()
+        app.buttons["sheet.done"].tap()
+        XCTAssertEqual(app.buttons["language.target"].value as? String, "en")
     }
     @MainActor func testCenteredProcessingOverlayCancelsAndRevealsResult() throws {
         continueAfterFailure = false
@@ -698,13 +698,16 @@ final class TranslatorUITests: XCTestCase {
     @MainActor func testInAppInterfaceLanguage() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-automaticModelLoad", "NO", "-AppleLanguages", "(en)"]
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate(); app.launchArguments = []; app.launch() }
         let settings = app.buttons.matching(NSPredicate(format: "label == 'Settings' OR label == 'Настройки'")).firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 60))
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: settings)], timeout: 90), .completed)
         settings.tap()
+        let interface = app.buttons["settings.category.interface"]
+        XCTAssertTrue(interface.waitForExistence(timeout: 10))
+        interface.tap()
         let picker = app.buttons["settings.interfaceLanguage"]
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         let original = picker.value as? String ?? "System default"
@@ -714,21 +717,27 @@ final class TranslatorUITests: XCTestCase {
             options.element(boundBy: options.count - 1).tap()
         }
         choose("Russian", "Русский")
-        XCTAssertTrue(app.staticTexts["Управление записью"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Интерфейс"].waitForExistence(timeout: 5))
         let russian = XCTAttachment(screenshot: app.screenshot()); russian.name = "settings-russian"; russian.lifetime = .keepAlways; add(russian)
         choose("English", "English")
-        XCTAssertTrue(app.staticTexts["Recording controls"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Interface"].waitForExistence(timeout: 5))
         if original == "Russian" || original == "Русский" { choose("Russian", "Русский") }
         else if original != "English" { choose("System default", "Как в системе") }
     }
     @MainActor func testSettingsRecordingMenuAndCopyVersion() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-automaticModelLoad", "NO", "-AppleLanguages", "(en)"]
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate(); app.launchArguments = []; app.launch() }
         let settings = app.buttons.matching(NSPredicate(format: "label == 'Settings' OR label == 'Настройки'")).firstMatch
-        XCTAssertTrue(settings.waitForExistence(timeout: 60)); settings.tap()
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 60), .completed)
+        settings.tap()
+        let recording = app.buttons["settings.category.recording"]
+        XCTAssertTrue(recording.waitForExistence(timeout: 10))
+        recording.tap()
         let mode = app.buttons["settings.recordingMode"]
         XCTAssertTrue(mode.waitForExistence(timeout: 10))
         mode.tap()
@@ -738,10 +747,23 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertTrue(toggle.exists)
         // Close the menu without modifying the current recording mode.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+        let done = app.buttons["sheet.done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)], timeout: 15), .completed)
+        settings.tap()
+        let about = app.buttons["settings.category.about"]
+        XCTAssertTrue(about.waitForExistence(timeout: 10))
+        about.tap()
         let copy = app.buttons["settings.copyVersion"]
         for _ in 0..<12 { if copy.isHittable { break }; app.swipeUp() }
         XCTAssertTrue(copy.isHittable)
-        XCTAssertNotNil((copy.value as? String)?.range(of: "ios-[0-9a-f]{16}", options: .regularExpression))
+        #if targetEnvironment(simulator)
+        let buildPrefix = "sim"
+        #else
+        let buildPrefix = "ios"
+        #endif
+        XCTAssertNotNil((copy.value as? String)?.range(of: buildPrefix + "-[0-9a-f]{16}", options: .regularExpression))
         copy.tap()
         let copied = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Copied' OR value == 'Скопировано'"), object: copy)
         XCTAssertEqual(XCTWaiter.wait(for: [copied], timeout: 2), .completed)
@@ -751,7 +773,7 @@ final class TranslatorUITests: XCTestCase {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ru)", "-automaticModelLoad", "NO"]
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "ru", "-AppleLanguages", "(ru)", "-automaticModelLoad", "NO"]
         defer { app.terminate(); app.launchArguments = []; app.launch() }
         app.launch()
         let settings = app.buttons["Настройки"]
@@ -760,9 +782,12 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 90), .completed)
         let main = XCTAttachment(screenshot: app.screenshot()); main.name = "neon-main"; main.lifetime = .keepAlways; add(main)
         settings.tap()
+        for id in ["settings.category.models", "settings.category.recognitionModels"] {
+            let item = app.buttons[id]
+            XCTAssertTrue(item.waitForExistence(timeout: 10), id)
+            item.tap()
+        }
         let first = app.buttons["settings.recognition.whisper"]
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
-            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.48)), withVelocity: .slow, thenHoldForDuration: 0.3)
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["settings.recognition.whisperKit"].exists)
         XCTAssertFalse(app.buttons["settings.recognition.apple"].exists)
@@ -910,19 +935,21 @@ final class TranslatorUITests: XCTestCase {
         let app = XCUIApplication()
         defer { app.terminate(); app.launchArguments = []; app.launch() }
         for english in [false, true] {
-            app.launchArguments = ["-AppleLanguages", english ? "(en)" : "(ru)", "-automaticModelLoad", "NO", "-translationSource", "ru", "-translationTarget", "en"]
+            app.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", english ? "en" : "ru", "-AppleLanguages", english ? "(en)" : "(ru)", "-automaticModelLoad", "NO", "-translationSource", "ru", "-translationTarget", "en"]
             app.launch()
-            // The in-app interface language can override -AppleLanguages.
-            let models = app.buttons.matching(NSPredicate(format: "label IN %@", ["Модели", "Models"])).firstMatch
-            XCTAssertTrue(models.waitForExistence(timeout: 120)); models.tap()
-            let setup = app.buttons["models.languageSetup"]
+            let settings = app.buttons[english ? "Settings" : "Настройки"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 60))
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 60), .completed)
+            settings.tap()
+            let setup = app.buttons["settings.setup"]
             XCTAssertTrue(setup.waitForExistence(timeout: 10)); setup.tap()
             XCTAssertTrue(app.textFields["setup.search.targets"].waitForExistence(timeout: 10))
             let voice = app.switches["setup.recognition"]
             XCTAssertEqual(voice.value as? String, "1")
             XCTAssertEqual(app.switches["setup.speech"].value as? String, "1")
             let search = app.textFields["setup.search.targets"]
-            search.tap(); search.typeText("th")
+            search.tap(); search.typeText(english ? "Thai" : "th")
             let thai = app.buttons["setup.target.th"]
             XCTAssertTrue(thai.waitForExistence(timeout: 5)); thai.tap()
             app.swipeUp()
@@ -1036,43 +1063,6 @@ final class TranslatorUITests: XCTestCase {
         if let last, bar.exists, last.frame.maxY > bar.frame.minY { problems.insert("setup: bottom bar covers «\(last.label.prefix(40))»") }
         if panel.exists, bar.exists, panel.frame.maxY > bar.frame.minY { problems.insert("setup: bottom bar covers the models card") }
         XCTAssertTrue(problems.isEmpty, problems.sorted().joined(separator: "\n"))
-    }
-    /// Opens the OPUS directions screen, selects one hosted direction and checks the total;
-    /// nothing is downloaded and the selection is not saved.
-    @MainActor func testOpusDirectionsSelectionShowsTotal() throws {
-        continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication()
-        defer { app.terminate(); app.launchArguments = []; app.launch() }
-        app.launchArguments = ["-automaticModelLoad", "NO"]
-        app.launch()
-        // The in-app interface language may override the system one.
-        let models = app.buttons.matching(NSPredicate(format: "label IN %@", ["Модели", "Models"])).firstMatch
-        XCTAssertTrue(models.waitForExistence(timeout: 120)); models.tap()
-        let open = app.buttons["opus.directions.open"]
-        XCTAssertTrue(app.buttons["models.languageSetup"].waitForExistence(timeout: 10))
-        // The list is lazy: the row exists only after scrolling to it.
-        // Frame check, not isHittable: an off-screen row has no activation point and throws.
-        let window = app.windows.firstMatch.frame
-        func onScreen() -> Bool { open.exists && open.frame.minY > window.minY + 100 && open.frame.maxY < window.maxY - 80 }
-        for _ in 0..<12 where !onScreen() { app.swipeUp() }
-        XCTAssertTrue(onScreen()); open.tap()
-        let total = app.staticTexts["opus.total"]
-        XCTAssertTrue(total.waitForExistence(timeout: 10))
-        XCTAssertTrue(total.label.hasSuffix(": 0"), total.label)
-        let search = app.textFields["opus.search"]
-        search.tap(); search.typeText("de")
-        let direction = app.buttons["opus.direction.de-ru"]
-        XCTAssertTrue(direction.waitForExistence(timeout: 5))
-        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "opus-directions"; shot.lifetime = .keepAlways; add(shot)
-        guard direction.isEnabled else { return } // already installed
-        let before = direction.value as? String
-        direction.tap()
-        XCTAssertTrue(total.label.hasSuffix(": 1"), total.label)
-        XCTAssertNotEqual(direction.value as? String, before)
-        let selected = XCTAttachment(screenshot: app.screenshot()); selected.name = "opus-directions-selected"; selected.lifetime = .keepAlways; add(selected)
-        direction.tap()
-        XCTAssertTrue(total.label.hasSuffix(": 0"), total.label)
     }
     @MainActor func testHybridRecognitionPackagesAreReadyInBothUILanguages() throws {
         continueAfterFailure = false
@@ -2075,18 +2065,18 @@ final class TranslatorUITests: XCTestCase {
             return
         }
         app.buttons["Модели"].tap()
-        let gemma = app.buttons["model.select.opus-mt-big-en-zle-int8"]
-        for _ in 0..<4 { if gemma.isHittable { break }; app.swipeUp() }
-        gemma.tap()
-        expectation(for: NSPredicate(format: "value == %@", "Выбрана"), evaluatedWith: gemma)
+        let vox = app.buttons["model.select.voxnexus-mt-06b-q4-0"]
+        for _ in 0..<4 { if vox.isHittable { break }; app.swipeUp() }
+        vox.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Выбрана"), evaluatedWith: vox)
         waitForExpectations(timeout: 10)
         app.buttons["Готово"].tap()
-        XCTAssertTrue(app.staticTexts["model.current"].label.contains("OPUS Big"))
+        XCTAssertTrue(app.staticTexts["model.current"].label.contains("VoxNexus"))
         app.terminate()
         app.launchEnvironment = [:]; app.launchArguments = []
         app.launch()
         XCTAssertTrue(app.staticTexts["model.current"].waitForExistence(timeout: 120))
-        XCTAssertTrue(app.staticTexts["model.current"].label.contains("OPUS Big"))
+        XCTAssertTrue(app.staticTexts["model.current"].label.contains("VoxNexus"))
     }
 
     @MainActor func testHistoryRecordingSettingsPersistAndClearCanBeCancelled() throws {

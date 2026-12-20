@@ -29,7 +29,7 @@ class HistoryWorkspacesTest {
             state=ViewModelProvider(ui.activity)[TranslatorState::class.java];existing=state.history.map { it.id }.toSet()
             state.setHistoryLimits(0,0);state.setMediaLimits("audio",0,0);state.setMediaLimits("image",0,0)
             state.setHistory(true);state.changeRecordAudio(true);state.changeRecordImages(true)
-            state.selectTranslation("opus");state.chooseLanguage("en",false);state.chooseLanguage("ru",true)
+            state.selectTranslation("vox");state.chooseLanguage("en",false);state.chooseLanguage("ru",true)
             state.mode="voice";state.changeAutomaticSpeech(false);state.changeRecognitionPreference("automatic")
         }
         ui.waitUntil(30_000) { state.packages.restored.value }

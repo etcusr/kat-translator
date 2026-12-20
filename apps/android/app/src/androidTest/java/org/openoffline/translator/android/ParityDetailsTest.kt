@@ -33,13 +33,13 @@ class ParityDetailsTest {
         ui.onNodeWithTag("text.share.source").assertIsNotEnabled()
         screenshot("parity-voice-results.png")
     }
-    @Test fun loadedOpusCanBeUnloadedFromModelsMenu() {
+    @Test fun loadedVoxCanBeUnloadedFromModelsMenu() {
         lateinit var state:TranslatorState
-        ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java];state.selectTranslation("opus");state.chooseLanguage("ru",true);state.chooseLanguage("en",false) }
+        ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java];state.selectTranslation("vox");state.chooseLanguage("ru",true);state.chooseLanguage("en",false) }
         ui.waitUntil(30_000) { state.packages.restored.value }
         ui.runOnIdle { state.prepare() }
         ui.waitUntil(30_000) { !state.busy }
-        ui.runOnIdle { assertTrue(state.modelReady);assertFalse(state.ready) }
+        ui.runOnIdle { assertTrue(state.modelReady);assertEquals("vox",state.effectiveModel) }
         ui.openModels()
         ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag("model.unload"))
         ui.onNodeWithTag("model.unload").assertIsEnabled().performClick()

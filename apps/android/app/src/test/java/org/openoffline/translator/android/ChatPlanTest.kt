@@ -38,6 +38,23 @@ class ChatPlanTest {
         }
     }
 
+    @Test fun everyOnlineLanguageCanBeRequestedWithoutLocalModels() {
+        for (language in TranslationLanguages.online) {
+            val peer = if (language.id == "ru") "en" else "ru"
+            for ((from,to) in listOf(peer to language.id, language.id to peer)) {
+                val data = JSONObject(PlanWire.request("test", from, to, "Hello", null))
+                val instructions = data.getString("instructions")
+                assertTrue(instructions.contains("from $from to $to."))
+                if (language.id.length > 2) assertTrue(instructions.contains(language.english))
+            }
+        }
+        assertFalse(TranslationLanguages.canUseOffline("ban", "en"))
+        assertFalse(TranslationLanguages.canUseOffline("auto", "en", DialogPair("ban","en")))
+        assertTrue(TranslationLanguages.canUseOffline("auto", "fi"))
+        val request = JSONObject(PlanWire.request("test", "auto", "en", "Hello", null, DialogPair("ban","en")))
+        assertTrue(request.getString("instructions").contains("Balinese"))
+    }
+
     @Test fun separateImageAndTextRequests() {
         val catalog="""{"models":[{"slug":"a","visibility":"hide"},{"slug":"t","visibility":"list","input_modalities":["text"]},{"slug":"i","visibility":"list","input_modalities":["image"]}]}"""
         assertEquals("t",PlanWire.model(catalog,false))

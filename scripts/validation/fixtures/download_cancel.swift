@@ -15,8 +15,8 @@ final class Session {
  func downloadTask(withResumeData data: Data) -> DownloadTask { resumed = data; return disposed }
 }
 actor Store {
- var removals = 0
- func remove(_ model: String) { removals += 1 }
+ private(set) var removals = 0
+ func remove(_ model: String) throws { removals += 1 }
 }
 @MainActor final class Downloader {
  var isManaging = false
@@ -25,6 +25,7 @@ actor Store {
  var storedTaskID: Int?
  var verification: Task<Void,Never>?
  var verificationDrained = false
+ var packTask: Task<Void,Never>?
  var installedURL: URL?
  var session: Session? = Session()
  var preparationFails = false
@@ -43,8 +44,6 @@ actor Store {
  }
  func stagingURL(generation: Int) -> URL { root.appendingPathComponent("staging-\(generation)") }
  func persist() {}
- func stopPack() async {}
- func removeStorage() async throws { await store.remove(model) }
  // PRODUCTION_CANCEL
 }
 @main struct Probe {
@@ -62,6 +61,8 @@ actor Store {
   precondition(item.preparationAttempts == 0)
   precondition(!FileManager.default.fileExists(atPath: item.resumeURL.path))
   precondition(item.state.generation == 6)
+  let emptyRemovals = await item.store.removals
+  precondition(emptyRemovals == 1)
   print("PASS: cancel disposes paused transfer")
 
   let checking = Downloader(root)
@@ -99,5 +100,12 @@ actor Store {
   precondition(task.cancelled && active.currentTask == nil)
   precondition(active.preparationAttempts == 0 && installedRemovals == 0)
   print("PASS: active cancellation preserves installed model")
+  let installed = Downloader(root)
+  installed.installedURL = root.appendingPathComponent("VoxNexus.gguf")
+  installed.packTask = Task { precondition(Task.isCancelled) }
+  await installed.cancel()
+  let packRemovals = await installed.store.removals
+  precondition(installed.packTask == nil && packRemovals == 0)
+  print("PASS: cancel keeps installed assets")
  }
 }

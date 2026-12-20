@@ -20,10 +20,6 @@ data class PackageStatus(
     val busy: Boolean get() = phase in setOf(PackagePhase.QUEUED, PackagePhase.DOWNLOADING, PackagePhase.VERIFYING, PackagePhase.INSTALLING)
 }
 
-data class OpusRouteSpec(val direction: String, val sources: Set<String>, val targets: Set<String>, val markers: Map<String, String>) {
-    fun covers(source: String, target: String) = source != target && source in sources && target in targets
-    fun route(target: String) = org.openoffline.translator.inference.OpusRoute(direction, markers[target] ?: "")
-}
 data class PackagePart(val id: String, val path: String, val remoteURL: String, val byteCount: Long, val sha256: String)
 data class PackageEntry(val path: String, val byteCount: Long, val sha256: String)
 data class OfflinePackage(
@@ -42,15 +38,11 @@ data class OfflinePackage(
     val runtimeLanguages: Map<String, String> = emptyMap(),
     val metadataSuffix: String? = null,
     val tokens: String? = null,
-    /** OPUS model directories in this package and the language pairs each one translates. */
-    val opusRoutes: List<OpusRouteSpec> = emptyList(),
 ) {
-    val importOnly: Boolean get() = id == PackageCatalog.TINY_ID
     val downloadBytes: Long get() = parts.sumOf { it.byteCount }
     val expandedBytes: Long get() = files.sumOf { it.byteCount }
     val unavailableReasonEnglish: String? get() = if (unavailableReason == null) null else when (backend) {
         "coreml" -> "This Core ML package requires Apple. Use Whisper on Android"
-        "opus" -> "Downloading this pair is not available yet; install the files manually"
         "wayu" -> "The Wayu engine is not available on Android yet"
         "omnivoice" -> "The OmniVoice engine is not available on Android yet"
         else -> unavailableReason
@@ -61,12 +53,6 @@ data class OfflinePackage(
 
 /** The JSON assets are the same physical catalogs packaged by the Apple apps. */
 object PackageCatalog {
-    const val TINY_ID = "opus-mt-tiny-en-ru-int8"
-    const val TINY_FILENAME = "Kat-OPUS-Tiny-RU-EN.tar.bz2"
-    const val TINY_MAX_TOKENS = 255
-    val TINY_LANGUAGES = setOf("en", "ru")
-    const val DEFAULT_TRANSLATION_BACKEND = "opus"
-    const val DEFAULT_TRANSLATION_ID = "opus-mt-big-en-zle-int8"
     const val INDEX_ID = "index-translate-9b-q4km"
     const val INDEX_FILENAME = "Index-Translate-9B.Q4_K_M.gguf"
     val INDEX_MODELS = mapOf("index" to Triple("indexTranslation", INDEX_ID, INDEX_FILENAME))
@@ -163,30 +149,6 @@ object PackageCatalog {
         packages += OfflinePackage("wayu-prosody", "Тайский · Wayu Kokoro", PackageCategory.VOICE, "wayu", setOf("th"), PackageKind.FILES,
             wayuParts, wayuParts.map { PackageEntry(it.path, it.byteCount, it.sha256) }, license = "Apache-2.0",
             sourceURL = "https://huggingface.co/kunato/wayu-kokoro-thai-v1")
-        val tiny = JSONObject(read("opus-tiny.json"))
-        require(tiny.getString("id") == TINY_ID && tiny.getString("archiveRoot") == TINY_ID)
-        val tinyFiles = tiny.getJSONArray("files").objects().map(::entry)
-        require(tinyFiles.size == 12)
-        packages += OfflinePackage(TINY_ID, "OPUS Tiny · RU ↔ EN", PackageCategory.TRANSLATION, "tiny", TINY_LANGUAGES,
-            PackageKind.ARCHIVE, listOf(PackagePart(TINY_ID, TINY_FILENAME, "", tiny.getLong("byteCount"), tiny.getString("sha256"))),
-            tinyFiles, license = "Helsinki-NLP · Apache-2.0",
-            sourceURL = "https://huggingface.co/Helsinki-NLP/opus-mt_tiny_eng-rus")
-        val opus = JSONArray(read("opus-package.json")).objects().map { part(it) }
-        packages += OfflinePackage("opus-mt-big-en-zle-int8", "OPUS-MT Big · EN ↔ RU / UK / BE", PackageCategory.TRANSLATION, "opus", setOf("en", "ru", "uk", "be"),
-            PackageKind.FILES, opus, opus.map { PackageEntry(it.path, it.byteCount, it.sha256) }, license = "CC-BY-4.0",
-            sourceURL = "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-zle",
-            opusRoutes = listOf(OpusRouteSpec("en-zle", setOf("en"), SLAVIC, mapOf("ru" to ">>rus<<", "uk" to ">>ukr<<", "be" to ">>bel<<")),
-                OpusRouteSpec("zle-en", SLAVIC, setOf("en"), emptyMap())))
-        // One package per OPUS-MT model direction; catalog order is routing priority after English.
-        for (item in JSONArray(read("opus-direction-packages.json")).objects()) {
-            val parts = item.getJSONArray("parts").objects().map { part(it) }
-            val route = OpusRouteSpec(item.getString("direction"), item.getJSONArray("sources").strings().toSet(),
-                item.getJSONArray("targets").strings().toSet(), item.getJSONObject("markers").stringMap())
-            packages += OfflinePackage(item.getString("id"), "OPUS-MT Big · " + opusTitle(route), PackageCategory.TRANSLATION, "opus",
-                route.sources + route.targets, PackageKind.FILES, parts, parts.map { PackageEntry(it.path, it.byteCount, it.sha256) },
-                license = item.getString("license"), sourceURL = item.getString("sourceURL"), opusRoutes = listOf(route),
-                unavailableReason = if (parts.any { "HOSTING-PENDING" in it.remoteURL }) "Скачивание этого направления пока недоступно; установите файлы вручную" else null)
-        }
         for (recognizer in JSONArray(read("recognition-packages.json")).objects()) {
             val parts = recognizer.getJSONArray("parts").objects().map { part(it) }
             packages += OfflinePackage(recognizer.getString("id"), recognizer.getString("title"), PackageCategory.RECOGNITION, "coreml", ultraLanguages,
@@ -218,25 +180,6 @@ object PackageCatalog {
         return packages
     }
 
-    private val SLAVIC = setOf("ru", "uk", "be")
-    private fun opusTitle(route: OpusRouteSpec): String {
-        fun side(languages: Set<String>) = languages.sorted().joinToString(" / ") { it.uppercase() }
-        return side(route.sources) + " → " + side(route.targets)
-    }
-    /** Tiny is opt-in. Keep both of its marker-free directions out of OPUS Big and Auto. */
-    fun tinyRoute(catalog: List<OfflinePackage>, source: String, target: String): Pair<OfflinePackage, org.openoffline.translator.inference.OpusRoute>? {
-        if (source == target || source !in TINY_LANGUAGES || target !in TINY_LANGUAGES) return null
-        val pack = catalog.firstOrNull { it.id == TINY_ID } ?: return null
-        return pack to org.openoffline.translator.inference.OpusRoute("$source-$target", "")
-    }
-
-    /** First OPUS package (catalog order) that translates [source] to [target], with its route. */
-    fun opusRoute(catalog: List<OfflinePackage>, source: String, target: String, available: (OfflinePackage) -> Boolean = { true }): Pair<OfflinePackage, org.openoffline.translator.inference.OpusRoute>? {
-        for (pack in catalog) for (spec in pack.opusRoutes) if (spec.covers(source, target) && available(pack)) return pack to spec.route(target)
-        return null
-    }
-    fun opusLanguages(catalog: List<OfflinePackage>): Set<String> = catalog.flatMap { pack -> pack.opusRoutes.flatMap { it.sources + it.targets } }.toSet()
-
     internal fun validate(pack: OfflinePackage) {
         require(pack.id.matches(Regex("[A-Za-z0-9_-]+")) && pack.parts.isNotEmpty() && pack.files.isNotEmpty())
         require(PackageIntegrity.safePath(pack.archiveRoot))
@@ -245,8 +188,7 @@ object PackageCatalog {
         require(pack.files.map { it.path }.distinct().size == pack.files.size)
         pack.parts.forEach {
             require(it.id.matches(Regex("[A-Za-z0-9_-]+")) && PackageIntegrity.safePath(it.path))
-            if (pack.importOnly) require(it.remoteURL.isEmpty())
-            else require(URI(it.remoteURL).scheme == "https" && URI(it.remoteURL).host != null)
+            require(URI(it.remoteURL).scheme == "https" && URI(it.remoteURL).host != null)
             require(it.byteCount > 0 && it.sha256.matches(Regex("[0-9a-f]{64}")))
         }
         pack.files.forEach { require(PackageIntegrity.safePath(it.path) && it.path != "receipt.json" && it.byteCount >= 0 && it.sha256.matches(Regex("[0-9a-f]{64}"))) }

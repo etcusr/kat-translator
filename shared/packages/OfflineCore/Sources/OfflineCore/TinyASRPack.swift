@@ -147,6 +147,6 @@ public enum TinyASRPack: String, CaseIterable, Sendable {
         if value == .tinyASR && !available { return .automatic }
         guard value == .automatic, available else { return value }
         if compactDevice { return .tinyASR }
-        return translations.contains(where: { $0 == .opusTiny || $0 == .voxNexus }) ? .tinyASR : .automatic
+        return translations.contains(.voxNexus) ? .tinyASR : .automatic
     }
 }

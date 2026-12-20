@@ -93,7 +93,7 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
     @MainActor private func fixture(_ language: String) throws -> CapturedAudio {
         try AudioFileImport.read(try XCTUnwrap(Bundle.main.url(forResource: "sherpa-onnx-supertonic-3-tts-int8-2026-05-11-" + language, withExtension: "m4a")))
     }
-    @MainActor private func prepare(_ initial: TranslationModel = .opusBig) async throws -> ConversationPipeline {
+    @MainActor private func prepare(_ initial: TranslationModel = .voxNexus) async throws -> ConversationPipeline {
         let defaults = UserDefaults.standard
         // A process-local override exercises compact Auto; never overwrite the saved probe.
         var arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
@@ -191,9 +191,9 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
         XCTAssertNotNil(interruptionError, "Interrupted audio must not report successful completion")
         try await player.play(SpeechPCM(samples: [Float](repeating: 0.01, count: 4800), sampleRate: 24000))
     }
-    @MainActor func testAfterStopDetectsLanguageAndSwitchesAutoModels() async throws {
+    @MainActor func testAfterStopDetectsLanguageAndResolvesAutoModel() async throws {
         let pipeline = try await prepare()
-        for (language, model) in [(SpeechLanguage.russian, TranslationModel.opusBig), (.german, .index9B), (.russian, .opusBig)] {
+        for (language, model) in [(SpeechLanguage.russian, TranslationModel.voxNexus), (.german, .voxNexus), (.russian, .voxNexus)] {
             print("KAT_HOST_STATE", UIApplication.shared.applicationState.rawValue, "autoload", UserDefaults.standard.bool(forKey: "automaticModelLoad"))
             let audio = try fixture(language.rawValue)
             logAudioState("auto-\(language.rawValue)-before")
@@ -220,7 +220,7 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
         await pipeline.runRecording(audio: audio, speechEnd: audio.samples.count, source: nil, target: .english,
             speakResult: false, inputMode: "synthetic-preview", thermal: "nominal", stoppedAt: ProcessInfo.processInfo.systemUptime,
             requestedPreview: true, fallbackReason: nil)
-        check(pipeline, .russian, .opusBig)
+        check(pipeline, .russian, .voxNexus)
         XCTAssertGreaterThan(pipeline.samples.last?.previewBlocks ?? 0, 0)
         XCTAssertEqual(pipeline.samples.last?.processingMode, "during-recording")
         await pipeline.unload(); pipeline.clearTemporarySpeech()
@@ -295,7 +295,7 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
         XCTAssertNil(pipeline.voiceFields.error)
         XCTAssertEqual(pipeline.voiceFields.resolvedSource, .russian)
         XCTAssertEqual(pipeline.voiceFields.resolvedTarget, .thai)
-        XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.index9B.rawValue)
+        XCTAssertEqual(pipeline.samples.last?.translationModelID, TranslationModel.voxNexus.rawValue)
         XCTAssertTrue(pipeline.voiceFields.sourceText.localizedCaseInsensitiveContains("поезд"))
         XCTAssertTrue(pipeline.voiceFields.translatedText.unicodeScalars.contains { (0x0E00...0x0E7F).contains($0.value) })
         XCTAssertTrue(pipeline.hasVoiceTranslationSpeech, pipeline.voiceFields.speechNotice ?? "Missing Thai TTS")
@@ -303,10 +303,10 @@ final class VoiceAutoRoutingIntegrationTests: XCTestCase {
         print("KAT_THAI_PIPELINE_PASS", pipeline.voiceFields.translatedText)
         await pipeline.unload(); pipeline.clearTemporarySpeech()
     }
-    @MainActor func testMicrophoneDetectsPeerSpeechAndSwitchesAutoModels() async throws {
+    @MainActor func testMicrophoneDetectsPeerSpeechAndResolvesAutoModel() async throws {
         let pipeline = try await prepare()
         let recorder = AudioRecorder(); recorderToCancel = recorder
-        for (language, model) in [(SpeechLanguage.german, TranslationModel.index9B), (.russian, .opusBig)] {
+        for (language, model) in [(SpeechLanguage.german, TranslationModel.voxNexus), (.russian, .voxNexus)] {
             await pipeline.preloadRecognition(source: nil)
             try await recorder.start(silenceSeconds: 60, limitMinutes: 1)
             print("KAT_IPHONE_MIC_READY", language.rawValue); fflush(stdout)

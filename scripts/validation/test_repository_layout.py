@@ -15,7 +15,7 @@ class RepositoryLayoutTests(unittest.TestCase):
                 self.assertTrue((ROOT / name).is_file(), name)
 
     def test_catalogs_and_voices_have_one_source(self):
-        for name in ["voice-manifests.json", "additional-voices.json", "opus-package.json",
+        for name in ["voice-manifests.json", "additional-voices.json",
                      "recognition-packages.json"]:
             self.assertTrue((ROOT / "assets/catalogs" / name).is_file(), name)
             self.assertFalse(any(p for p in (ROOT / "apps").rglob(name) if not any(v in {"build", ".gradle", ".cxx"} for v in p.parts)), name)

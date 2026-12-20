@@ -22,11 +22,8 @@ public struct TranslationLanguage: Identifiable, Sendable {
         guard available else { return false }
         switch model {
         case .voxNexus: return VoxNexus.languages.contains(id)
-        case .opusTiny: return id == "ru" || id == "en"
-        case .opusBig: return ["en", "ru", "be"].contains(id)
         case .index9B: return indexName != nil
-        case .index2B: return false
-        case .opusDirections: return OpusDirectionRoutes.languages.contains(id)
+        case .index2B, .opusBig, .opusTiny, .opusDirections: return false
         case .qwen9B: return true // Expanded manual trials; not a claim of verified translation quality.
         case .mil4B, .mil12B: return mil
         case .gemma4B: return Set(["ru", "en", "zh", "de", "fr", "es", "ja", "ko", "pt", "ar", "it", "tr", "hi", "th"]).contains(id)
@@ -38,6 +35,8 @@ public struct TranslationLanguage: Identifiable, Sendable {
             $0.range(of: q, options: [.caseInsensitive, .diacriticInsensitive], locale: L10n.locale) != nil
         }
     }
+    /// ChatGPT gets the language name directly. Local model files are irrelevant.
+    public static let online = catalog.filter(\.available)
     /// Auto must not inherit the language restrictions of the currently loaded engine.
     public static func selectable(for model: TranslationModel, automatic: Bool) -> [TranslationLanguage] {
         automatic ? catalog.filter { item in item.available && TranslationModel.selectable.contains { item.connected(to: $0) } } : supported(by: model)

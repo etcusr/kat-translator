@@ -98,8 +98,6 @@ import org.openoffline.translator.inference.OfflineMedia
                     else if(progress.busy) {
                         CatProgress(progress.fraction)
                         TextButton(contentPadding=GroupActionPadding,onClick={state.packages.catalog.filter { states[it.id]?.busy==true }.forEach { state.packages.pause(it.id) }}) { Text(tr("Приостановить скачивание")) }
-                    } else if(state.translationModel=="tiny" && states[PackageCatalog.TINY_ID]?.phase!=PackagePhase.INSTALLED) {
-                        Note(tr("Установите OPUS Tiny из файла в разделе «Модели»."))
                     } else if(!progress.ready)TextButton(contentPadding=GroupActionPadding,onClick={download(plan.ids)},enabled=plan.isValid,modifier=Modifier.testTag("models.downloadAll")) { Text(tr("Скачать модели · ")+bytes(progress.remainingBytes)) }
                     else Status(tr("Пакеты для перевода готовы"))
                     ErrorText(state)
@@ -122,20 +120,17 @@ import org.openoffline.translator.inference.OfflineMedia
                         }
                         if (automatic) KatIcon("check")
                     }
-                    // OPUS pair packages share one selectable OPUS entry; they are listed for download below.
-                    catalog.filter { it.category==PackageCategory.TRANSLATION && (it.backend!="opus" || it.id==PackageCatalog.DEFAULT_TRANSLATION_ID) }.sortedBy { when(it.backend) { "vox" -> 0; "opus" -> 1;else -> 2 } }.forEach { pack ->
+                    catalog.filter { it.category==PackageCategory.TRANSLATION }.sortedBy { it.backend!="vox" }.forEach { pack ->
                         val chosen = state.translationModel == pack.backend
-                        val available = pack.unavailableReason == null && restored && !state.busy &&
-                            (!pack.importOnly || states[pack.id]?.phase == PackagePhase.INSTALLED)
+                        val available = pack.unavailableReason == null && restored && !state.busy
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f).heightIn(min = 48.dp)
                                 .selectable(chosen, enabled = available, role = Role.RadioButton) {
                                     state.selectTranslation(pack.backend)
                                 }.testTag("model.select.${pack.id}")) {
-                                Text(if(pack.importOnly)tr("Экономный режим")+" · "+pack.title else tr(pack.title),fontWeight=FontWeight.SemiBold,modifier=Modifier.testTag(if(pack.backend in PackageCatalog.INDEX_MODELS)"model.${pack.backend}" else "model.${pack.id}"))
+                                Text(tr(pack.title),fontWeight=FontWeight.SemiBold,modifier=Modifier.testTag(if(pack.backend in PackageCatalog.INDEX_MODELS)"model.${pack.backend}" else "model.${pack.id}"))
                                 Note(bytes(pack.downloadBytes)+" · "+languageCount(pack.languages.size))
-                                if(pack.backend=="vox" || pack.backend=="tiny") Note(if(pack.backend=="vox")tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты.") else tr("Для коротких фраз. Возможны ошибки в смысле, числах и времени."))
-                                if(pack.importOnly)Note(tr("Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется."))
+                                if(pack.backend=="vox") Note(tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты."))
                                 pack.unavailableReason?.let { Note(tr(it,pack.unavailableReasonEnglish)) }
                             }
                             if (chosen) KatIcon("check")
@@ -148,22 +143,13 @@ import org.openoffline.translator.inference.OfflineMedia
                     TextButton(contentPadding=GroupActionPadding,onClick=state::unload,enabled=state.modelReady && !state.busy,modifier=Modifier.testTag("model.unload")) { Text(tr("Выгрузить из памяти")) }
                     SettingsHelp("models") {
                         Note(tr("Модели выполняют перевод на Android. После скачивания сеть для перевода не нужна.","Models translate on Android. Translation needs no network after downloading."))
-                        Note(if (catalog.any { it.backend == "vox" }) tr("Для поддерживаемых языков доступен встроенный VoxNexus. OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B.") else tr("OPUS загружается для отдельных направлений. Для остальных пар можно скачать Index 9B."))
+                        if (catalog.any { it.backend == "vox" }) Note(tr("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."))
                         Note(tr("Число языков заявлено авторами моделей. Озвучка и камера имеют отдельные ограничения.","Language coverage is reported by model authors. Speech and camera have separate limitations."))
                         Note(tr("Выбор другой модели освобождает память предыдущей. Скачанные файлы остаются на телефоне; удалить их можно отдельной кнопкой ниже."))
                     }
                 }
             }
-            items(catalog.filter { it.importOnly },key={it.id}) { PackagePanel(state,it,states[it.id],download) }
-            item {
-                val directions=catalog.filter { it.opusRoutes.isNotEmpty() && it.id!=PackageCatalog.DEFAULT_TRANSLATION_ID }
-                Group(tr("OPUS · направления перевода","OPUS · translation directions")) {
-                    Note(tr("Установлено %@ из %@ направлений. Выберите нужные языки и скачайте их одной кнопкой.", "%@ of %@ directions installed. Choose languages and download them with one button.", (directions.count { states[it.id]?.phase==PackagePhase.INSTALLED }), (directions.size)))
-                    TextButton(contentPadding=GroupActionPadding,onClick={navigate("opusDirections")},modifier=Modifier.testTag("models.opusDirections")) { Text(tr("Выбрать направления","Choose directions")) }
-                }
-            }
-            // Direction packages are managed in their own sheet; the English OPUS package stays here.
-            items(listOf("opus","index").flatMap { backend -> catalog.filter { it.backend==backend && (backend!="opus" || it.id==PackageCatalog.DEFAULT_TRANSLATION_ID) } },key={it.id}) { PackagePanel(state,it,states[it.id],download) }
+            items(catalog.filter { it.backend=="index" },key={it.id}) { PackagePanel(state,it,states[it.id],download) }
         }
         item {
             Column(Modifier.testTag("models.speech")) {
@@ -192,8 +178,7 @@ import org.openoffline.translator.inference.OfflineMedia
     }
     Group(if(voiceLanguage==null)tr(pack.title) else "") {
         if(voiceLanguage!=null)Text(tr(pack.title),fontWeight=FontWeight.SemiBold)
-        if(pack.importOnly)Note(PackageCatalog.TINY_FILENAME)
-        SettingRow(if(pack.importOnly)tr("Файл модели") else tr("Загрузка","Download"),bytes(pack.downloadBytes))
+        SettingRow(tr("Загрузка","Download"),bytes(pack.downloadBytes))
         if(voiceLanguage!=null) {
             if(pack.backend=="wayu")MenuSetting(tr("Голос Wayu"),state.wayuVoice,OfflineMedia.wayuVoices.map { it to it.replace('_',' ') },"voices.wayu.speaker",state::selectWayu)
             state.previewId(pack,voiceLanguage)?.let { id -> TextButton(onClick={state.playPreview(id)},modifier=Modifier.testTag("voices.preview.$voiceLanguage.${pack.id}")) { Text(if(state.playingFile==id)tr("Остановить образец") else tr("Послушать образец")) } }
@@ -230,14 +215,13 @@ import org.openoffline.translator.inference.OfflineMedia
                 if(voiceLanguage!=null)TextButton(contentPadding=GroupActionPadding,onClick={state.selectVoice(voiceLanguage,pack.id)},enabled=state.selectedVoice(voiceLanguage)!=pack.id,modifier=Modifier.testTag("voice.$voiceLanguage.${pack.id}.select")) { Text(tr("Использовать этот голос")) }
                 TextButton(contentPadding=GroupActionPadding,onClick={remove=true},modifier=Modifier.testTag("models.remove.${pack.id}")) { Text(if(voiceLanguage!=null)tr("Удалить голос") else tr("Удалить"),color=Color(0xFFFF6961)) }
             } else if(status?.busy==true)TextButton(contentPadding=GroupActionPadding,onClick={state.packages.pause(pack.id)}) { Text(tr("Пауза")) }
-            else if(!pack.importOnly)TextButton(contentPadding=GroupActionPadding,onClick={download(listOf(pack.id))},enabled=restored && !state.busy,modifier=Modifier.testTag(if(voiceLanguage!=null)"voices.download.${pack.id}" else "models.download.${pack.id}")) { Text(if(status?.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else if(voiceLanguage!=null)tr("Скачать голос") else tr("Скачать")) }
+            else TextButton(contentPadding=GroupActionPadding,onClick={download(listOf(pack.id))},enabled=restored && !state.busy,modifier=Modifier.testTag(if(voiceLanguage!=null)"voices.download.${pack.id}" else "models.download.${pack.id}")) { Text(if(status?.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else if(voiceLanguage!=null)tr("Скачать голос") else tr("Скачать")) }
             if(status?.busy==true || status?.phase==PackagePhase.PAUSED)TextButton(contentPadding=GroupActionPadding,onClick={state.packages.cancel(pack.id)}) { Text(tr("Отменить скачивание")) }
-            if(status?.busy!=true && voiceLanguage==null && (!pack.importOnly || (restored && !state.busy && status?.phase!=PackagePhase.INSTALLED)))TextButton(contentPadding=GroupActionPadding,onClick={importer.launch(arrayOf("*/*"))},modifier=Modifier.testTag(if(pack.backend=="index")"models.import" else "models.import.${pack.id}")) { Text(if(pack.importOnly)tr("Импортировать OPUS Tiny") else tr("Импорт","Import")) }
+            if(status?.busy!=true && voiceLanguage==null)TextButton(contentPadding=GroupActionPadding,onClick={importer.launch(arrayOf("*/*"))},modifier=Modifier.testTag(if(pack.backend=="index")"models.import" else "models.import.${pack.id}")) { Text(tr("Импорт","Import")) }
         }
     }
     if(remove)AlertDialog(onDismissRequest={remove=false},title={Text(if(voiceLanguage!=null)tr("Удалить голос?") else tr("Удалить пакет?"))},text={Text(if(voiceLanguage!=null)
         (if(pack.languages.size>1)tr("Общий пакет удалится для всех использующих его языков. ") else "")+tr("Голос можно скачать снова. После удаления выбранного голоса озвучка будет недоступна, пока вы не скачаете его или не выберете другой.")
-        else if(pack.importOnly)tr("Пакет можно снова импортировать из файла.")
         else tr("Перед удалением активная обработка остановится. Пакет можно скачать снова."))},confirmButton={TextButton(onClick={state.removePackage(pack.id);remove=false}) { Text(tr("Удалить")) }},dismissButton={TextButton(onClick={remove=false}) { Text(tr("Отмена","Cancel")) }})
 }
 @Composable internal fun VoiceSettingsSheet(state:TranslatorState,initialLanguage:String?=null) {
@@ -282,7 +266,7 @@ import org.openoffline.translator.inference.OfflineMedia
     val step=state.deviceStage.ordinal
     val names=listOf(tr("Память"),tr("Перевод"),tr("Речь"))
     val details=listOf(tr("Скорость чтения и объём памяти помогают подобрать размер модели."),
-        tr("По скорости вычислений выбираю переводчик для работы без интернета."),
+        tr("Оцениваю скорость перевода. Модель подбирается для каждой пары языков."),
         tr("По скорости обработки речи выбираю между Whisper и TinyASR. Ручной выбор сохраняется."))
     val actions=listOf(tr("Проверяю, сколько памяти доступно и как быстро устройство читает данные."),
         tr("Проверяю, с какой скоростью устройство сможет переводить без интернета."),
@@ -338,7 +322,6 @@ import org.openoffline.translator.inference.OfflineMedia
             val models=plan.packages.filter { it.category==PackageCategory.TRANSLATION || it.category==PackageCategory.RECOGNITION }
                 .map { when(it.backend) {
                     "vox" -> "VoxNexus"
-                    "opus" -> "OPUS"
                     "index" -> "Index 9B"
                     "whisper" -> "Whisper"
                     "tinyasr" -> "TinyASR"
@@ -387,8 +370,8 @@ import org.openoffline.translator.inference.OfflineMedia
             ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=!started && !state.busy,tag="setup.twoWay",action=state::changeTwoWay)
             Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 val compact = setup.recognition && state.compactRecognition(recognizer)
-                SetupLanguageColumn(true,setup,!started,compact,Modifier.weight(1f)) { setup=it }
-                SetupLanguageColumn(false,setup,!started,compact,Modifier.weight(1f)) { setup=it }
+                SetupLanguageColumn(true,setup,!started,compact,state.planEnabled,Modifier.weight(1f)) { setup=it }
+                SetupLanguageColumn(false,setup,!started,compact,state.planEnabled,Modifier.weight(1f)) { setup=it }
             }
             ToggleRow(tr("Распознавание речи"),setup.recognition,enabled=!started,tag="setup.recognition") { setup=setup.copy(recognition=it) }
             if (setup.recognition && !started) {
@@ -411,23 +394,27 @@ import org.openoffline.translator.inference.OfflineMedia
             Group(tr("Нужные модели")) {
                 plan.packages.forEach { pack -> SettingRow(if(pack.category==PackageCategory.TRANSLATION)tr("Перевод")+" · "+tr(pack.title) else tr(pack.title),bytes(pack.downloadBytes)) }
                 if(state.onlineVoice) Note(tr("Речь распознаётся на устройстве. В ChatGPT отправляется только текст."))
-                else if(plan.packages.any { it.backend=="vox" })Note(tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты."))
-                else if (plan.packages.any { it.backend == "index" } && !state.strongDevice) Note(tr("В план входит Index 9B. Для работы модели рекомендуется не менее 12 ГБ оперативной памяти."))
-                else if(selectedTranslation==AUTO_TRANSLATION)Note(state.estimatedIndexSpeed().let { speed ->
-                    val estimate=speed?.let { tr(" (оценка Index 9B: ~%.0f ток/с)".format(it)," (Index 9B estimate: ~%.0f tokens/s)".format(it)) } ?: ""
-                    if(state.strongDevice)tr("Мощное устройство%@: перевод — Index 9B, одна модель на все языки.", "Powerful device%@: Index 9B translates all languages.", (estimate))
-                    else tr("Для этой пары доступен компактный пакет OPUS. Если для других направлений потребуется Index 9B, вы увидите размер до скачивания.")
-                })
+                else if(plan.packages.any { it.backend=="vox" }) {
+                    Note(tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты."))
+                    if(plan.packages.any { it.backend=="index" })
+                        Note(tr("Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."))
+                }
+                else if(selectedTranslation==AUTO_TRANSLATION) Note(tr("Index 9B поддерживает 150 языков."))
                 else Note(when(selectedTranslation) {
-                    "opus" -> tr("Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.")
                     "index" -> tr("Одна модель Index 9B для 150 языков. Для работы требуется больше памяти.")
                     "vox" -> tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты.")
-                    else -> tr("Экономный режим")+" · OPUS Tiny"
+                    else -> tr("Авто")
                 })
+                if (!state.onlineVoice && plan.packages.any { it.backend=="index" }) {
+                    if (!state.strongDevice) Note(tr("В план входит Index 9B. Для работы модели рекомендуется не менее 12 ГБ оперативной памяти."))
+                    if (state.showTechnical) state.estimatedIndexSpeed()?.let { speed ->
+                        Note(tr(" (оценка Index 9B: ~%.0f ток/с)".format(speed), " (Index 9B estimate: ~%.0f tokens/s)".format(speed)))
+                    }
+                }
                 if(plan.missingRecognition.isNotEmpty())Note(tr("Без распознавания: ")+plan.missingRecognition.map { languageName(it) }.joinToString(", "))
                 if(plan.missingSpeech.isNotEmpty())Note(tr("Без озвучки: ")+plan.missingSpeech.map { languageName(it) }.joinToString(", "))
             }
-            if(selectedTranslation!=AUTO_TRANSLATION)Note(when(selectedTranslation) { "opus" -> tr("Меньше расход памяти, чем у моделей 4B–9B");"index" -> tr("RAM телефона: от 12 ГБ (ориентир)");else -> tr("Меньше памяти, чем у 9B","Uses less memory than 9B") })
+            if(selectedTranslation!=AUTO_TRANSLATION)Note(if(selectedTranslation=="index")tr("RAM телефона: от 12 ГБ (ориентир)") else tr("Меньше расход памяти, чем у моделей 4B–9B"))
             Note(tr("Можно свернуть приложение: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей. Не закрывайте приложение смахиванием из списка недавних."))
             if(started)Text(when { progress.busy -> tr("Скачиваю выбранные пакеты…");progress.ready -> tr("Пакеты для перевода готовы");else -> tr("Загрузка не завершена. Проверьте подключение и продолжите скачивание.") },color=if(progress.ready)KatAccent else Muted)
             ErrorText(state)
@@ -455,14 +442,14 @@ import org.openoffline.translator.inference.OfflineMedia
         }
     }
 }
-@Composable private fun SetupLanguageColumn(primary:Boolean,setup:PackageLanguageSetup,enabled:Boolean,compact:Boolean,modifier:Modifier,change:(PackageLanguageSetup)->Unit) {
+@Composable private fun SetupLanguageColumn(primary:Boolean,setup:PackageLanguageSetup,enabled:Boolean,compact:Boolean,online:Boolean,modifier:Modifier,change:(PackageLanguageSetup)->Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val focus=androidx.compose.ui.platform.LocalFocusManager.current
     val uiLanguage=LocalUiLanguage.current
     Column(modifier,verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text(if(primary)tr("Мои языки","My languages") else tr("Языки перевода"),fontWeight=FontWeight.SemiBold,fontSize=15.sp)
         BasicTextField(query,{query=it},singleLine=true,enabled=enabled,textStyle=TextStyle(color=Color.White,fontSize=15.sp),modifier=Modifier.fillMaxWidth().background(Grouped).padding(10.dp).testTag(if(primary)"setup.search.primary" else "setup.search.targets"),decorationBox={inner -> if(query.isEmpty())Text(tr("Поиск языка"),color=Muted,fontSize=14.sp);inner() })
-        val rows=IndexLanguages.all.filter { (primary || it.id !in setup.primaryIds) && languageMatches(it,query,uiLanguage) }
+        val rows=TranslationLanguages.choices(online).filter { (primary || it.id !in setup.primaryIds) && languageMatches(it,query,uiLanguage) }
         LazyColumn(Modifier.height(230.dp)) {
             items(rows,key={it.id}) { language ->
                 val selected=if(primary)language.id in setup.primaryIds else language.id in setup.targetIds
@@ -501,30 +488,20 @@ import org.openoffline.translator.inference.OfflineMedia
                 Note(tr("VoxNexus встроен в приложение. Проверяйте имена, числа и даты."))
                 Note(pack.license)
             } else {
-            Note(if(pack.importOnly)tr("Для коротких фраз. Возможны ошибки в смысле, числах и времени.") else if(pack.backend=="opus")tr("Компактный офлайн-переводчик · меньше загрузка и расход памяти") else tr("Для поддерживаемых пар на Android рекомендуется OPUS Big. Index доступен для других языков.","OPUS Big is recommended for supported pairs on Android. Index is available for other languages."))
-            Note(if(pack.importOnly)tr("Импортируйте пакет и выберите OPUS Tiny. Работает только для русского и английского. Автоматический выбор не меняется.") else if(pack.backend=="opus")tr("Меньше объём загрузки и расход памяти. Перевод без интернета с английского на русский, украинский и белорусский и обратно. Качество сложных текстов может уступать Index.") else tr("Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках.","Longer text, other apps and speech processing can increase memory use. Assess quality in the languages you need."))
+            Note(tr("Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках.","Longer text, other apps and speech processing can increase memory use. Assess quality in the languages you need."))
             }
         } }
         item { Group(tr("Языки и качество")) {
             Row(Modifier.fillMaxWidth().clickable { navigate("modelLanguages:${pack.id}") }.padding(vertical=12.dp).testTag("model.languages.open"),verticalAlignment=Alignment.CenterVertically) {
                 Text(tr("Доступные языки"),modifier=Modifier.weight(1f));Text(pack.languages.size.toString(),color=Muted);Text("  ›",color=Muted)
             }
-            if(pack.backend!="vox")Note(tr("Заявлено авторами: ")+if(pack.backend=="opus" && pack.id==PackageCatalog.DEFAULT_TRANSLATION_ID)tr("35 языков через направления OPUS · этот пакет: английский ↔ русский, украинский, белорусский") else if(pack.backend=="opus")pack.title.substringAfter("· ") else tr("150 языков"))
+            if(pack.backend=="index")Note(tr("Заявлено авторами: ")+tr("150 языков"))
             Note(tr("Качество зависит от языка и текста. Число языков само по себе не означает лучший перевод."))
-            if(pack.backend!="opus")Note(tr("Список зависит от выбранной модели. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста.","The list depends on the selected model. Speech needs separate recognition and voice models; the camera needs text recognition."))
+            Note(tr("Список зависит от выбранной модели. Для речи нужны отдельные модели распознавания и голоса; для камеры — распознавание текста.","The list depends on the selected model. Speech needs separate recognition and voice models; the camera needs text recognition."))
             if(pack.sourceURL.isNotBlank())TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(pack.sourceURL)))}) { Text(tr("Источник: описание модели")) }
-            if(pack.importOnly) {
-                Note(pack.license)
-                TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,"https://huggingface.co/Helsinki-NLP/opus-mt_tiny_rus-eng".toUri()))}) { Text("OPUS Tiny · RU → EN") }
-            }
-            if(pack.backend=="opus") {
-                Note("Helsinki-NLP · CC BY 4.0")
-                TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-zle-en")))}) { Text("OPUS-MT · ZLE → EN") }
-                TextButton(contentPadding=GroupActionPadding,onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://huggingface.co/crash-sv/scribe-translate-ct2/tree/366ea5f4bd2bc417a7430006408a0c6cd72a9f91")))}) { Text(tr("Источник компактных файлов")) }
-            }
         } }
         item { Group(tr("Память и скачивание")) {
-            Note(when(pack.backend) { "tiny","opus","vox" -> tr("Меньше расход памяти, чем у моделей 4B–9B");else -> tr("RAM телефона: от 12 ГБ (ориентир)") })
+            Note(when(pack.backend) { "vox" -> tr("Меньше расход памяти, чем у моделей 4B–9B");else -> tr("RAM телефона: от 12 ГБ (ориентир)") })
             SettingRow(tr("Файл модели"),bytes(pack.downloadBytes))
             Note(tr("Размер файла — место в хранилище, а не расход RAM. При работе нужна дополнительная память для перевода, распознавания и озвучки. Общая RAM телефона не равна лимиту приложения."))
             Note(tr("Рекомендация предварительная: учитывает общий объём RAM и наши проверки, но не гарантирует стабильность при любой нагрузке. На непроверенном устройстве начните с короткой фразы."))
@@ -564,68 +541,4 @@ private fun languageMatches(language:org.openoffline.translator.inference.IndexL
     fun normalize(value:String)=java.text.Normalizer.normalize(value,java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"),"").lowercase(java.util.Locale.ROOT)
     val match=normalize(query.trim())
     return listOf(language.id,language.russian,language.english,nativeLanguageName(language),UiStrings.languageName(language.id,language.russian,language.english,uiLanguage)).any { normalize(it).contains(match) }
-}
-/** One row per language pair; each checkbox is a direction backed by one OPUS model package.
- * Group models serve several pairs, so selecting a direction can satisfy others too. */
-private data class OpusDirectionRow(val a:String,val b:String,val forward:OfflinePackage?,val backward:OfflinePackage?)
-@Composable internal fun OpusDirectionsSheet(state:TranslatorState) {
-    val states by state.packages.states.collectAsState()
-    val restored by state.packages.restored.collectAsState()
-    val download=rememberPackageDownload(state)
-    val catalog=state.packages.catalog
-    var query by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf(listOf<String>()) }
-    val rows=remember(catalog) {
-        val languages=PackageCatalog.opusLanguages(catalog).filter { it in IndexLanguages.byId }
-        val pairs=mutableListOf<OpusDirectionRow>()
-        for(a in languages) for(b in languages) if(a<b) {
-            val forward=PackageCatalog.opusRoute(catalog,a,b)?.first;val backward=PackageCatalog.opusRoute(catalog,b,a)?.first
-            if(forward!=null || backward!=null)pairs+=OpusDirectionRow(a,b,forward,backward)
-        }
-        // Russian and English pairs first, then by language name.
-        pairs.sortedWith(compareBy<OpusDirectionRow>({ if("ru" in setOf(it.a,it.b)) 0 else if("en" in setOf(it.a,it.b)) 1 else 2 },{ IndexLanguages.byId[if(it.a=="ru"||it.a=="en")it.b else it.a]?.russian }))
-    }
-    fun installed(pack:OfflinePackage)=states[pack.id]?.phase==PackagePhase.INSTALLED
-    val pending=selected.mapNotNull { id -> catalog.firstOrNull { it.id==id } }.filter { !installed(it) && it.unavailableReason==null }
-    val total=pending.sumOf { it.downloadBytes }
-    val busy=catalog.any { it.opusRoutes.isNotEmpty() && states[it.id]?.busy==true }
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Note(tr("Отметьте нужные направления. Каждое направление — отдельная модель OPUS около 240 МБ; одна модель может обслуживать несколько пар.","Select the directions you need. Each direction is a separate OPUS model of about 240 MB; one model can serve several pairs."))
-            BasicTextField(query,{query=it},singleLine=true,textStyle=TextStyle(color=Color.White,fontSize=15.sp),modifier=Modifier.fillMaxWidth().background(Grouped).padding(10.dp).testTag("opus.search"),decorationBox={inner -> if(query.isEmpty())Text(tr("Поиск языка","Search language"),color=Muted,fontSize=14.sp);inner() })
-        }
-        val visible=rows.filter { row -> query.isBlank() || listOf(row.a,row.b).any { id -> IndexLanguages.byId[id]?.let { it.russian.contains(query,true) || it.english.contains(query,true) || state.languageName(it.id).contains(query,true) } == true } }
-        LazyColumn(Modifier.weight(1f).testTag("opus.directions"),contentPadding=PaddingValues(horizontal=20.dp)) {
-            items(visible,key={"${it.a}-${it.b}"}) { row ->
-                Column(Modifier.fillMaxWidth().padding(vertical=6.dp)) {
-                    Text(languageName(row.a)+" ↔ "+languageName(row.b),fontWeight=FontWeight.SemiBold,fontSize=15.sp)
-                    for((from,to,pack) in listOf(Triple(row.a,row.b,row.forward),Triple(row.b,row.a,row.backward))) {
-                        if(pack==null) { Note(languageName(from)+" → "+languageName(to)+" · "+tr("нет модели","no model"));continue }
-                        val done=installed(pack)
-                        val checked=done || pack.id in selected
-                        Row(Modifier.fillMaxWidth().heightIn(min=40.dp).clickable(enabled=restored && !done && pack.unavailableReason==null) {
-                            selected=if(pack.id in selected)selected-pack.id else selected+pack.id
-                        }.testTag("opus.direction.$from-$to"),verticalAlignment=Alignment.CenterVertically) {
-                            Text(if(checked)"☑" else "☐",color=if(checked)KatAccent else Muted,fontSize=18.sp)
-                            Spacer(Modifier.width(10.dp))
-                            Text(languageName(from)+" → "+languageName(to),modifier=Modifier.weight(1f),fontSize=14.sp)
-                            Text(when {
-                                done -> tr("установлено","installed")
-                                states[pack.id]?.busy==true -> phaseName(states[pack.id]!!.phase)
-                                pack.unavailableReason!=null -> tr("вручную","manual")
-                                else -> bytes(pack.downloadBytes)
-                            },color=if(done)KatAccent else Muted,fontSize=12.sp)
-                        }
-                    }
-                }
-                HorizontalDivider(color=Grouped)
-            }
-        }
-        Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            if(busy)CatProgress()
-            Text(tr("К загрузке: ","To download: ")+bytes(total)+" · "+tr("моделей: ","models: ")+pending.size,modifier=Modifier.testTag("opus.total"))
-            if(selected.any { id -> catalog.firstOrNull { it.id==id }?.unavailableReason!=null })Note(tr("Часть направлений пока устанавливается только вручную.","Some directions can only be installed manually for now."))
-            Pill(tr("Скачать","Download"),"opus.download",restored && pending.isNotEmpty() && !busy) { download(pending.map { it.id });selected=emptyList() }
-        }
-    }
 }

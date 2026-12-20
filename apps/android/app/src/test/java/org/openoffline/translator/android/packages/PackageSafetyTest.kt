@@ -165,8 +165,7 @@ class PackageSafetyTest {
         assertTrue(catalog.filter { it.backend == "coreml" }.all { it.unavailableReason != null })
         assertEquals(2, catalog.single { it.id == "mms-tts-ban-onnx" }.parts.size)
         assertTrue(catalog.any { it.backend == "ocr-detector" && it.unavailableReason == null })
-        assertEquals(setOf("en", "ru", "uk", "be"), catalog.single { it.id == PackageCatalog.DEFAULT_TRANSLATION_ID }.languages)
-        assertNull(catalog.single { it.id == PackageCatalog.DEFAULT_TRANSLATION_ID }.unavailableReason)
+        assertEquals(150, catalog.single { it.id == PackageCatalog.INDEX_ID }.languages.size)
         assertNull(catalog.single { it.backend == "wayu" }.unavailableReason)
         assertNull(catalog.single { it.backend == "omnivoice" }.unavailableReason)
     }
