@@ -992,7 +992,11 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 firstChunk = false
                 normalizer.accept(pcm)?.let { chunks+=it;onChunk(it) }
             }
-            for(part in texts.flatMap { TextSegments.split(it) { piece -> piece.length<=1500 } }) {
+            // Keep a live translation lazy. Only split text the translation path has released.
+            val speechParts = if (pack.backend == "supertonic" && speed <= 1.25f)
+                texts.flatMap { SentenceFeed.supertonicParts(it, language, opening = firstChunk) }.map { it.trim() }.filter { it.isNotEmpty() }
+            else texts
+            for(part in speechParts.flatMap { TextSegments.split(it) { piece -> piece.length<=1500 } }) {
                 checkCancelled()
                 val spoken=if(language=="ru" && pack.backend !in setOf("omnivoice","wayu"))RussianSpeechText.expandOrdinals(part) else part
                 if(pack.backend in setOf("omnivoice","wayu"))media.releaseSpeech()

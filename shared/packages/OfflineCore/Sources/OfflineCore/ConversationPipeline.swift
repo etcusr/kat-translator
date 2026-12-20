@@ -933,8 +933,11 @@ public struct ConversationFields: Sendable {
         let validCache = cached.flatMap { text.hasPrefix($0.text) ? $0 : nil }
         let remaining = validCache.map { String(text.dropFirst($0.text.count)).trimmingCharacters(in: .whitespacesAndNewlines) } ?? text
         let voiceID = files.voiceModelIDs[target] ?? voice.lastPathComponent
-        let firstSentence = !continuingPlayback && validCache == nil && voiceID == SharedModelAssets.supertonicVoice.id
-        let producer = try SpeechPreparation(text: remaining, speech: speech, startWithSentence: firstSentence)
+        // A preview or a streamed prefix has already been consumed. Only plan the unspoken tail.
+        // At higher playback speeds the next long sentence may not be ready in time.
+        let bySentence = voiceID == SharedModelAssets.supertonicVoice.id &&
+            (remaining.utf16.count > 90 ? playbackSpeed.rawValue <= 1.25 : !continuingPlayback && validCache == nil)
+        let producer = try SpeechPreparation(text: remaining, speech: speech, startWithSentence: bySentence)
         var savingID = historyID
         let shareCache: TextSpeechShareCache? = activeMode == .text ? textSpeechShareCache : activeMode == .voice ? voiceSpeechShareCache : nil
         do {

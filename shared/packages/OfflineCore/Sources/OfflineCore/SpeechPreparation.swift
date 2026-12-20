@@ -9,15 +9,18 @@ struct PreparedSpeech: Sendable {
     private var parts: [String]
     private var index = 0
     private let speech: any SpeechSynthesisBackend
+    private let preferSentences: Bool
     init(text: String, speech: any SpeechSynthesisBackend, startWithSentence: Bool = false) throws {
         self.speech = speech
+        self.preferSentences = !startWithSentence
         if startWithSentence, let opening = Self.openingSentences(text) {
             parts = opening
             return
         }
-        parts = try TextSegments.split(text) { $0.count <= 180 }
+        let sentences = startWithSentence ? Self.supertonicParts(text) : [text]
+        parts = try sentences.flatMap { try TextSegments.split($0, preferSentences: !startWithSentence) { $0.count <= 180 } }
         if let first = parts.first, first.count > 90 {
-            parts.replaceSubrange(0...0, with: try TextSegments.split(first) { $0.count <= 90 })
+            parts.replaceSubrange(0...0, with: try TextSegments.split(first, preferSentences: preferSentences) { $0.count <= 90 })
         }
     }
     // Supertonic returns one buffer per call. Leave enough speech in the first
@@ -41,6 +44,31 @@ struct PreparedSpeech: Sendable {
         return [String(text[..<cut]), String(text[cut...])]
     }
 
+    // Keep the ranges in the original string so that cached prefixes, punctuation and
+    // whitespace survive intact. Group short greetings with the following sentence.
+    static func supertonicParts(_ text: String) -> [String] {
+        guard text.utf16.count > 90 else { return [text] }
+        var result: [String] = []
+        var start = text.startIndex
+        text.enumerateSubstrings(in: text.startIndex..<text.endIndex, options: [.bySentences, .substringNotRequired]) {
+            _, _, range, _ in
+            let end = range.upperBound
+            guard end < text.endIndex, text[end...].prefix(4).count == 4 else { return }
+            let sentence = text[range].trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let last = sentence.last(where: { !")]»\"'”’」』）".contains($0) }),
+                  ".!?。！？؟।".contains(last) else { return }
+            let minimum = "。！？".contains(last) ? 12 : 28
+            guard text[start..<end].prefix(minimum).count == minimum else { return }
+            if last == ".", let word = sentence.split(whereSeparator: { $0.isWhitespace }).last,
+               word.count <= 2 || (word.count == 3 && word.first?.isUppercase == true) ||
+               word.dropLast().contains(".") || text[end].isLowercase { return }
+            result.append(String(text[start..<end]))
+            start = end
+        }
+        result.append(String(text[start...]))
+        return result
+    }
+
     func next() async throws -> PreparedSpeech? {
         let start = ProcessInfo.processInfo.systemUptime
         while index < parts.count {
@@ -50,7 +78,7 @@ struct PreparedSpeech: Sendable {
             let pcm: SpeechPCM
             do { pcm = try await speech.synthesize(text: text) }
             catch PipelineError.tooLong {
-                let split = try TextSegments.bisect(parts[index]); parts.replaceSubrange(index...index, with: [split.0, split.1]); continue
+                let split = try TextSegments.bisect(parts[index], preferSentences: preferSentences); parts.replaceSubrange(index...index, with: [split.0, split.1]); continue
             }
             try Task.checkCancellation()
             guard pcm.sampleRate > 0, !pcm.samples.isEmpty, pcm.samples.allSatisfy(\.isFinite), pcm.samples.count <= pcm.sampleRate * 60 else { throw PipelineError.invalidAudio }

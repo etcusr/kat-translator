@@ -22,6 +22,41 @@ class SentenceFeedTest {
             assertNull(text, SentenceFeed.openingSentences(text, "en"))
     }
 
+    @Test fun supertonicKeepsTheOriginalTextAcrossScripts() {
+        val examples = listOf(
+            "es" to "Hola. El autobús sale de la estación principal a las diez.  ¿Puedo dejar aquí las maletas hasta mañana?\nNos vemos en la entrada del hotel.",
+            "de" to "Wir treffen uns morgen direkt vor dem Bahnhof. Wir können das Gepäck an der Rezeption lassen. Der Zug fährt erst am Abend.",
+            "ar" to "هل يمكننا ترك الحقائب في الفندق حتى المساء؟ هل تفتحون الباب قبل الساعة السابعة صباحا؟ سنعود إلى الفندق قبل منتصف الليل.",
+            "ja" to "明日の朝は早いのでホテルの前で待ち合わせましょう。駅までの道を教えていただけますか？朝食を食べてから商店街を散歩したいと思います。午後には博物館を見学して駅まで歩いて行く予定です。最後に切符を受け取ります。"
+        )
+        for ((language, text) in examples) {
+            val parts = SentenceFeed.supertonicParts(text, language)
+            assertTrue(language, parts.size >= 2)
+            assertEquals(text, parts.joinToString(""))
+            assertTrue(parts.none { it.isBlank() })
+        }
+    }
+
+    @Test fun supertonicProtectsNumbersAbbreviationsAndAnUnevenOpening() {
+        val text = "Please arrange an appointment with Dr. Smith at 10.30 tomorrow morning. " +
+            "He asked us to bring 12.50 dollars. The taxi will arrive at the western entrance."
+        val parts = SentenceFeed.supertonicParts(text, "en")
+        assertTrue(parts.size > 1)
+        assertTrue(parts.first().contains("Dr. Smith at 10.30"))
+        assertTrue(parts.any { "12.50" in it })
+        assertEquals(text, parts.joinToString(""))
+        val short = "Please wait by the station gate. "
+        val long = "A large blue coach will arrive in front of the main ticket office after breakfast tomorrow. "
+        val tail = "We will come down and meet you there."
+        assertEquals(listOf(short + long, tail), SentenceFeed.supertonicParts(short + long + tail, "en"))
+        // A later stream update already has audio playing. It must not be re-grouped.
+        val next = SentenceFeed.supertonicParts(short + long + tail, "en", opening = false)
+        assertEquals(listOf(short, long, tail), next)
+        assertEquals(listOf("a".repeat(90)), SentenceFeed.supertonicParts("a".repeat(90), "en"))
+        val one = "Please bring all your luggage to the information desk before leaving the station for the afternoon"
+        assertEquals(listOf(one), SentenceFeed.supertonicParts(one, "en"))
+    }
+
     @Test fun finishedSentencesConcatenateToFinalText() {
         val feed = SentenceFeed()
         val final = "Today the weather is nice. We will walk in the park, then eat. Tomorrow — the museum."

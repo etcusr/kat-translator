@@ -18,6 +18,36 @@ final class SpeechSilenceLimiterTests: XCTestCase {
         }
     }
 
+    @MainActor func testLongSupertonicSpeechPreservesAllSentenceRanges() async throws {
+        for text in [
+            "Hola. El autobús sale de la estación principal a las diez.  ¿Puedo dejar aquí las maletas hasta mañana?\nNos vemos en la entrada del hotel.",
+            "Wir treffen uns morgen direkt vor dem Bahnhof. Wir können das Gepäck an der Rezeption lassen. Der Zug fährt erst am Abend.",
+            "هل يمكننا ترك الحقائب في الفندق حتى المساء؟ هل تفتحون الباب قبل الساعة السابعة صباحا؟ سنعود إلى الفندق قبل منتصف الليل.",
+            "明日の朝は早いのでホテルの前で待ち合わせましょう。駅までの道を教えていただけますか？朝食を食べてから商店街を散歩したいと思います。午後には博物館を見学して駅まで歩いて行く予定です。最後に切符を受け取ります。",
+            "Please wait at the entrance for Dr. Smith at 10.30 tomorrow morning.  “Leave the cases at reception!” We will meet you after lunch."
+        ] {
+            let parts = SpeechPreparation.supertonicParts(text)
+            XCTAssertGreaterThan(parts.count, 1, text)
+            XCTAssertEqual(parts.joined(), text)
+            XCTAssertTrue(parts.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+            if text.contains("Dr.") { XCTAssertTrue(parts[0].contains("Dr. Smith at 10.30")) }
+        }
+    }
+
+    @MainActor func testSupertonicFallbackKeepsDecimalsAndDoesNotLoseTheTail() async throws {
+        let text = "The total amount that we have agreed to pay is 10.30 dollars and should be sent to the hotel reception tomorrow. " +
+            "The driver will wait for us at the side entrance. We have to be ready before eight."
+        let backend = SentenceSpeechRecorder()
+        let producer = try SpeechPreparation(text: text, speech: backend, startWithSentence: true)
+        var received: [String] = []
+        while let part = try await producer.next() { received.append(part.text) }
+        let spoken = await backend.texts
+        XCTAssertEqual(spoken, received)
+        XCTAssertTrue(spoken.contains { $0.contains("10.30") })
+        XCTAssertEqual(spoken.joined(separator: " "), text)
+        XCTAssertTrue(spoken.allSatisfy { $0.count <= 180 })
+    }
+
     func testLongPauseBecomesOneSecondWithoutLosingSpeech() {
         let source = [Float](repeating: 0.4, count: 1000) + [Float](repeating: 0, count: 3000) + [Float](repeating: -0.4, count: 1000)
         let result = SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000))
@@ -33,4 +63,15 @@ final class SpeechSilenceLimiterTests: XCTestCase {
         let source = [Float](repeating: 0, count: 2000) + [Float](repeating: 0.2, count: 1000) + [Float](repeating: 0, count: 2000)
         XCTAssertEqual(SpeechSilenceLimiter.compact(SpeechPCM(samples: source, sampleRate: 1000)).samples.count, 1160)
     }
+}
+
+private actor SentenceSpeechRecorder: SpeechSynthesisBackend {
+    private(set) var texts: [String] = []
+    func load(directory: URL, language: SpeechLanguage) async throws {}
+    func synthesize(text: String) async throws -> SpeechPCM {
+        texts.append(text)
+        return SpeechPCM(samples: [0.2, 0.1], sampleRate: 22050)
+    }
+    nonisolated func cancel() {}
+    func unload() async {}
 }

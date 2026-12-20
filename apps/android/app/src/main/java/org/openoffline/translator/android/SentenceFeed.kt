@@ -57,6 +57,44 @@ internal class SentenceFeed(private val minimum: Int = 12) {
             return listOf(first, rest)
         }
 
+        /** A single update (including the last Vox result) may contain a whole paragraph.
+         * Use the locale's sentence boundaries without changing any source characters. */
+        fun supertonicParts(text: String, language: String, opening: Boolean = true): List<String> {
+            if (text.length <= 90) return listOf(text)
+            val iterator = BreakIterator.getSentenceInstance(Locale.forLanguageTag(language))
+            // Some Java sentence iterators miss Arabic question marks and danda.
+            // These one-code-unit substitutions are only for locating boundaries.
+            iterator.setText(text.replace('؟', '?').replace('।', '!'))
+            val parts = mutableListOf<String>()
+            var start = 0
+            val minimum = if (language == "ja") 12 else 28
+            var previous = 0
+            var end = iterator.next()
+            while (end != BreakIterator.DONE && end < text.length) {
+                val sentence = text.substring(previous, end).trimEnd()
+                val closing = sentence.trimEnd { it in CLOSING || it in "」』）" }
+                val word = closing.takeLastWhile { !it.isWhitespace() }
+                val abbreviation = closing.endsWith('.') && (word.length <= 2 ||
+                    (word.length == 3 && word.first().isUpperCase()) || '.' in word.dropLast(1) ||
+                    text[end].isLowerCase())
+                if (end - start >= minimum && text.length - end >= 4 &&
+                    closing.lastOrNull()?.let { it in ".!?。！？؟।" } == true && !abbreviation) {
+                    parts += text.substring(start, end)
+                    start = end
+                }
+                previous = end
+                end = iterator.next()
+            }
+            parts += text.substring(start)
+            // A short opening can drain before the next, longer sentence is rendered.
+            // Keep the first two together if the second is over 20% longer.
+            if (opening && parts.size >= 2 && parts[1].length * 5 > parts[0].length * 6) {
+                val second = parts.removeAt(1)
+                parts[0] += second
+            }
+            return parts
+        }
+
         internal fun lastBoundary(text: String, from: Int): Int {
             var result = -1
             for (index in from until text.length) {
