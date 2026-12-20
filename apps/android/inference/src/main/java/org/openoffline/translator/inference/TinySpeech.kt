@@ -82,6 +82,13 @@ enum class TinySpeechPack(val slug: String, val bytes: Long, val expandedBytes: 
     }
 }
 
+// Supply a 300 ms VAD lead-in at 16 kHz without waiting or editing the recording.
+internal fun tinySpeechInput(samples: FloatArray, compactEnglish: Boolean): FloatArray {
+    val silence = 4800
+    val tail = if (compactEnglish && samples.size <= 30 * 16000) silence else 0
+    return FloatArray(silence + samples.size + tail).also { samples.copyInto(it, destinationOffset = silence) }
+}
+
 private object TinyNative {
     init { System.loadLibrary("kat_media") }
     external fun load(path: String, expandedBytes: Int, vad: ByteArray): Long
@@ -135,7 +142,7 @@ internal class TinySpeech : AutoCloseable {
         require(language in pack.languages && samples.isNotEmpty())
         val model = prepare(pack, path, detector, guard)
         val compactEnglish = pack == TinySpeechPack.EAST && language == "en"
-        val pcm = if (compactEnglish && samples.size <= 30 * 16000) samples.copyOf(samples.size + 4800) else samples
+        val pcm = tinySpeechInput(samples, compactEnglish)
         val file = TinyNative.begin(model, pcm, pack.decoderCode(language), if (compactEnglish) 3 else 4)
         check(file != 0L) { "Could not start tinyasr" }
         val text = StringBuilder()

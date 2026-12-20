@@ -85,7 +85,12 @@ private final class TinyCancellation: @unchecked Sendable {
 }
 
 actor TinySpeechBackend: ASRBackend {
-    private struct Word: Decodable { let text: String; let join: Bool? }
+    private struct Word: Decodable {
+        var text: String
+        let join: Bool?
+        let start: Double?
+        let end: Double?
+    }
     private var model: TinyModel?
     private nonisolated let cancellation = TinyCancellation()
 
@@ -107,37 +112,78 @@ actor TinySpeechBackend: ASRBackend {
             throw PipelineError.recognitionUnavailable
         }
         guard !audio.samples.isEmpty else { throw AudioError.invalidFormat }
-        // The small English decoder in this pack benefits from a definite endpoint.
-        // Supply silence as PCM without sleeping or making a second copy of long imports.
         let compactEnglish = language == .english && model.pack == .east
-        var samples = audio.samples
-        if compactEnglish && samples.count <= 30 * 16_000 {
-            samples.append(contentsOf: repeatElement(Float.zero, count: 4_800))
-        }
+        let samples = TinyASRPack.decoderSamples(audio.samples, compactEnglish: compactEnglish)
         let beam: UInt32 = compactEnglish ? 3 : 4
-        let handle = samples.withUnsafeBufferPointer { pcm in
-            tinyasr_file_new(model.pointer, pcm.baseAddress, pcm.count, code, beam)
-        }
-        guard let handle else { throw PipelineError.modelLoad }
-        defer { tinyasr_file_free(handle) }
-        guard let actual = tinyasr_file_lang(handle), String(cString: actual) == code else {
-            throw PipelineError.recognitionUnavailable
-        }
-        let decoder = JSONDecoder()
-        var text = ""
-        while let result = tinyasr_file_next(handle) {
+        func decode(_ input: [Float]) throws -> [Word] {
             try cancellation.check(token)
-            let json = Data(bytes: result, count: strlen(result))
-            let block = try decoder.decode([Word].self, from: json)
-            for word in block {
-                if !text.isEmpty && word.join != true { text.append(" ") }
-                text.append(word.text)
+            let handle = input.withUnsafeBufferPointer { pcm in
+                tinyasr_file_new(model.pointer, pcm.baseAddress, pcm.count, code, beam)
             }
+            guard let handle else { throw PipelineError.modelLoad }
+            defer { withExtendedLifetime(input) { tinyasr_file_free(handle) } }
+            guard let actual = tinyasr_file_lang(handle), String(cString: actual) == code else {
+                throw PipelineError.recognitionUnavailable
+            }
+            let decoder = JSONDecoder()
+            var words = [Word]()
+            while let result = tinyasr_file_next(handle) {
+                try cancellation.check(token)
+                let json = Data(bytes: result, count: strlen(result))
+                words += try decoder.decode([Word].self, from: json)
+            }
+            return words
+        }
+        var words = try decode(samples)
+        if language == .russian {
+            confirmSplitName(in: &words, samples: samples, decode: decode)
         }
         try cancellation.check(token)
+        var text = ""
+        for word in words {
+            if !text.isEmpty && word.join != true { text.append(" ") }
+            text.append(word.text)
+        }
         return ASRResult(text: text.trimmingCharacters(in: .whitespacesAndNewlines),
                          language: language, processingSeconds: ProcessInfo.processInfo.systemUptime - start,
                          engineID: model.pack.id)
+    }
+
+    // Recheck at most one ambiguous hotel name. A real preposition ("с видом")
+    // must not be joined just because the words have no pause between them.
+    private func confirmSplitName(in words: inout [Word], samples: [Float],
+                                  decode: ([Float]) throws -> [Word]) {
+        guard words.count >= 3 else { return }
+        for i in 0..<(words.count - 2) {
+            let hotel = words[i], prefix = words[i + 1], rest = words[i + 2]
+            guard ["отель", "отеле", "отеля", "гостиницу", "гостинице"].contains(hotel.text.lowercased()),
+                  prefix.text == "с", rest.text.count >= 3, rest.text.allSatisfy({ $0.isLowercase }),
+                  let begin = hotel.start, let end = rest.end, let split = prefix.end, let next = rest.start,
+                  abs(next - split) <= 0.04, begin >= 0, end > begin, end - begin <= 2,
+                  end <= Double(samples.count) / 16_000 else { continue }
+            // Keep the preceding short preposition intact. Cutting through it
+            // changes token boundaries even with the same decoder settings.
+            var from = begin
+            if i > 0, ["в", "к", "из", "у", "до"].contains(words[i - 1].text.lowercased()),
+               let previous = words[i - 1].start, previous >= 0, previous < begin, begin - previous <= 0.5 {
+                from = previous
+            }
+            let lo = Int((from * 16_000).rounded())
+            let hi = min(samples.count, Int((end * 16_000).rounded()) + 16_000)
+            let pad = [Float](repeating: 0, count: TinyASRPack.leadSamples)
+            let excerpt = pad + Array(samples[lo..<hi]) + pad
+            let candidate = prefix.text.uppercased() + rest.text
+            guard let second = try? decode(excerpt) else { return }
+            let tokens = second.map { $0.text.trimmingCharacters(in: .punctuationCharacters) }
+                .filter { !$0.isEmpty }
+            guard zip(tokens, tokens.dropFirst()).contains(where: { lhs, rhs in
+                lhs.lowercased() == hotel.text.lowercased() && rhs == candidate
+            }) else { return }
+            // Never take a number or other words from the truncated excerpt.
+            words[i + 1].text = candidate
+            words.remove(at: i + 2)
+            return
+        }
     }
 }
 #endif

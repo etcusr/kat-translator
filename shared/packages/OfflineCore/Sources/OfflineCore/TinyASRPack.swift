@@ -150,3 +150,18 @@ public enum TinyASRPack: String, CaseIterable, Sendable {
         return translations.contains(.voxNexus) ? .tinyASR : .automatic
     }
 }
+
+extension TinyASRPack {
+    /// Give the endpoint detector 300 ms of silence before the first sound.
+    /// The lead-in is internal to the decoder. Never add it to the saved recording.
+    public static let leadSamples = 4_800
+    public static func decoderSamples(_ samples: [Float], compactEnglish: Bool) -> [Float] {
+        let tail = compactEnglish && samples.count <= 30 * 16_000 ? leadSamples : 0
+        var pcm = [Float]()
+        pcm.reserveCapacity(leadSamples + samples.count + tail)
+        pcm.append(contentsOf: repeatElement(Float.zero, count: leadSamples))
+        pcm.append(contentsOf: samples)
+        pcm.append(contentsOf: repeatElement(Float.zero, count: tail))
+        return pcm
+    }
+}

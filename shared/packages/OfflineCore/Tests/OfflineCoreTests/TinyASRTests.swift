@@ -3,6 +3,20 @@ import XCTest
 @testable import OfflineCore
 
 final class TinyASRTests: XCTestCase {
+    func testDecoderLeadAndEnglishEndpoint() {
+        let original: [Float] = [0.25, -0.75]
+        let pcm = TinyASRPack.decoderSamples(original, compactEnglish: false)
+        XCTAssertEqual(pcm.count, 4_802)
+        XCTAssertTrue(pcm.prefix(4_800).allSatisfy { $0 == 0 })
+        XCTAssertEqual(Array(pcm.dropFirst(4_800)), original)
+        let compact = TinyASRPack.decoderSamples(original, compactEnglish: true)
+        XCTAssertEqual(compact.count, 9_602)
+        XCTAssertTrue(compact.starts(with: pcm))
+        XCTAssertTrue(compact.suffix(4_800).allSatisfy { $0 == 0 })
+        let long = [Float](repeating: 0.5, count: 480_001)
+        XCTAssertEqual(TinyASRPack.decoderSamples(long, compactEnglish: true).count, 484_801)
+    }
+
     func testPlanDeDuplicatesAndKeepsFallbacks() throws {
         let data = Data(#"{"primaryID":"ru","targetIDs":["en"],"recognition":true,"speech":true}"#.utf8)
         var plan = try JSONDecoder().decode(LanguageSetup.self, from: data)

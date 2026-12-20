@@ -9,6 +9,19 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 class TinySpeechTest {
+    @Test fun leadingSilenceAndCompactEnglishEndpoint() {
+        val audio = floatArrayOf(0.75f, -0.5f)
+        val padded = tinySpeechInput(audio, false)
+        assertEquals(4802, padded.size)
+        assertTrue(padded.take(4800).all { it == 0f })
+        assertArrayEquals(audio, padded.copyOfRange(4800, 4802), 0f)
+        val english = tinySpeechInput(audio, true)
+        assertEquals(9602, english.size)
+        assertEquals(-0.5f, english[4801], 0f)
+        assertTrue(english.takeLast(4800).all { it == 0f })
+        assertEquals(480001 + 4800, tinySpeechInput(FloatArray(480001), true).size)
+    }
+
     @Test fun rejectsWrongLanguageAndMissingModelBeforeNativeCall() {
         TinySpeech().use { speech ->
             assertThrows(IllegalArgumentException::class.java) {
