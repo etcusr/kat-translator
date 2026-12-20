@@ -2,6 +2,8 @@
 
 [English](README.md) | **Русский**
 
+**20 декабря 2026 · [Mac App Store 1.5.0 (96)](../publication/kat-1.5.0-2026-12-20.ru.md).** Версия отправлена на проверку. При подаче статус был **Waiting for Review**. После одобрения Apple выпустит обновление автоматически. На момент отправки текущей версией была 1.4.1 (93).
+
 [Android 0.5.0 и кандидаты Apple 1.4.0](../publication/kat-2026-12-16.ru.md)
 
 Сборка 1.4.0 (90) для Mac App Store [отправлена на проверку Apple](../publication/kat-apple-1.4.0-2026-12-15.ru.md). Публичная версия доступна в [Mac App Store](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac).

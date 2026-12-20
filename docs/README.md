@@ -2,6 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Android 0.6.0 (28) release and Apple 1.5.0 submissions](publication/kat-1.5.0-2026-12-20.md) · iOS and iPadOS 87, Mac 96 · 20 December 2026
 - [Mac selection translation](macos/README.md) · ⌥1 in direct build 92 and the Brave check · 17 December 2026
 - [Kat 1.4.0 submission to Apple](publication/kat-apple-1.4.0-2026-12-15.md) · iOS and iPadOS 84, Mac 90
 

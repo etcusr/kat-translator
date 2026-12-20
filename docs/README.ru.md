@@ -2,6 +2,7 @@
 
 [English](README.md) | **Русский**
 
+- [Публикация Android 0.6.0 (28) и отправка Apple 1.5.0 на проверку](publication/kat-1.5.0-2026-12-20.ru.md) · iOS и iPadOS 87, Mac 96 · 20 декабря 2026
 - [Перевод выделения на Mac](macos/README.ru.md) · ⌥1 в прямой сборке 92 и проверка в Brave · 17 декабря 2026
 - [Отправка Kat 1.4.0 на проверку Apple](publication/kat-apple-1.4.0-2026-12-15.ru.md) · iOS и iPadOS 84, Mac 90
 

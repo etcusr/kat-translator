@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**20 December 2026 · [Android 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) is available.** Apple builds are prepared for iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
+**20 December 2026 · [Android 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) is available.** iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96) were submitted to App Review. Both showed **Waiting for Review** with automatic release after approval. [Release report](publication/kat-1.5.0-2026-12-20.md). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
 
 On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
 
@@ -295,9 +295,9 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.6.0 / code28**, Release | Android 12+, arm64-v8a | [Published APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0). |
-| iPhone | **1.5.0 / build87** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Release candidate. |
+| iPhone | **1.5.0 / build87** | iOS/iPadOS 18+, iPhone/iPad ARM64 | [Waiting for Review](publication/kat-1.5.0-2026-12-20.md). Automatic release. |
 | Mac modern | **1.5.0 / build96** | macOS 27+, Apple Silicon | Release candidate. |
-| Mac App Store | **1.5.0 / build96** | macOS 27+, Apple Silicon, sandbox | Release candidate. |
+| Mac App Store | **1.5.0 / build96** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-1.5.0-2026-12-20.md). Automatic release. |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
 
 Historical 18 October package/installation snapshot (superseded by the table above): Android code21 with the later Whisper Q8 option is installed on Pixel. The installed Mac application received the Image fixes on 18 October, retaining version 0.6.7 (60). Current modern and compatible DMG/ZIP packages are 0.6.8 (61); verification and hashes are in the [package report](publication/mac-direct-2026-10-18.md).
