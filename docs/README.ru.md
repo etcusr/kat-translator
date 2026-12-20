@@ -7,7 +7,7 @@
 
 - Android 0.5.1 (25) · [Русский ↔ вьетнамский на Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.ru.md) · VoxNexus, TinyASR, GigaAM, Whisper
 - [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md) · 16 декабря 2026
-- [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+- Android 0.6.0 (28) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 - [Условное качество Index, 7 декабря](benchmarks/index-quality-integration-2026-12-07/README.md) — интеграция исходников и проверки бэкендов.
 

@@ -1,14 +1,18 @@
-# Android 0.5.1 (25) · ARM64 · Android 12+
+# Android 0.6.0 (28) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.5.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
-For offline Russian and Vietnamese, VoxNexus now gets clearer questions from speech and more consistent times, weights and prices. If Kat detects a mismatch in a number or currency, it prompts you to check the original and pauses automatic playback for that result. You can still play it manually. No additional download is required. [Russian ↔ Vietnamese on Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.md).
+Spoken translations start sooner. Kat suggests Irina for Russian and Lessac for English and remembers your manual choices. The bars around the microphone follow your voice. ChatGPT text translation now covers 151 languages and variants, including Balinese.
+
+Install the APK over the official 0.5.1 app. On every device, Auto prefers the built-in VoxNexus when it supports both languages. Other supported offline pairs require Index 9B, a separate download if you do not have it. Kat removes downloaded OPUS packages and changes OPUS selections to Auto. Your history, other models and voices stay on the device.
+
+[Version 0.5.1 on Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.md)
 
 [Install](INSTALL.md) · [Build](../../apps/android/README.md) · [Device checks](DEFERRED_PARITY.md)
 
-Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. OPUS covers individual directions. Index 9B is an optional download for devices with enough memory.
+Choose a language pair on first launch. A short device check recommends speech recognition and translation separately. Tap a stage to see what Kat is testing. Use Settings → Models to change the recommendation or download more languages. The release includes VoxNexus MT 0.6B for 31 languages. Index 9B is an optional download for devices with enough memory.
 
 Offline is the default. In Auto, voice stays local. Text and selected images can use ChatGPT and fall back to an installed model. With separate permission, Online can share the final microphone transcript. An online image request includes the entire image. Imported recordings and speech output remain local. Switching to Offline preserves consent. You can revoke it separately from signing out.
 

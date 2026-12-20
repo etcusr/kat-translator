@@ -2,11 +2,11 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**20 December 2026 · Release candidates.** Android 0.6.0 (28), iOS and iPadOS 1.5.0 (87), macOS 1.5.0 (96). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
+**20 December 2026 · [Android 0.6.0 (28)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0) is available.** Apple builds are prepared for iOS and iPadOS 1.5.0 (87) and macOS 1.5.0 (96). Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual choice. If the recommended voice is missing, Kat uses an installed voice for that language.
 
 On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
 
-**20 December 2026 · Development builds.** Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use. OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation. ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage. Older release and benchmark notes below describe their original builds.
+**20 December 2026 · Model selection.** Kat offers VoxNexus (31 languages, when bundled) and Index 9B (149 languages on Apple and 150 on Android). Auto recommends VoxNexus on every device when both languages are covered and the build includes it. Other offline pairs use Index 9B. Auto can keep using an installed Index when VoxNexus is missing. Manually selecting Index keeps it in use. OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation. ChatGPT text translation offers 150 languages and variants on Apple and 151 on Android. Balinese is online only. Ukrainian remains available on Android. Choose online mode explicitly and sign in to use it without downloading a translation model. Speech recognition, OCR and playback have separate coverage. Older release and benchmark notes below describe their original builds.
 
 **17 December 2026 · [Mac selection translation](macos/README.md).** Direct build 1.4.0 (92) registers ⌥1 in Kat. It requests the foreground app’s accessibility role before reading the selection. On macOS 27.3, a live test started with permission removed. Kat opened access settings and translated the selection from Brave after approval. The separate sandboxed 92 experiment uses a macOS Service whose shortcut depends on the source app. Store package 1.4.0 (90) is unchanged.
 
@@ -294,7 +294,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.6.0 / code28**, Release | Android 12+, arm64-v8a | Release candidate. |
+| Android | **0.6.0 / code28**, Release | Android 12+, arm64-v8a | [Published APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.0). |
 | iPhone | **1.5.0 / build87** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Release candidate. |
 | Mac modern | **1.5.0 / build96** | macOS 27+, Apple Silicon | Release candidate. |
 | Mac App Store | **1.5.0 / build96** | macOS 27+, Apple Silicon, sandbox | Release candidate. |
