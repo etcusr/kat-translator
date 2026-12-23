@@ -2,7 +2,7 @@
 
 [English](README.md) | **Русский**
 
-**Выпуск 23 декабря — [что нового](docs/publication/kat-1.6.0-2026-12-23.ru.md).** Android 0.7.0 (30) и macOS Direct 1.6.0 (132) опубликованы. Магазинные сборки Apple 1.6.0 (132) отправлены на App Review (Waiting for Review), но ещё не доступны в App Store.
+**Выпуск 23 декабря — [что нового](docs/publication/kat-1.6.0-2026-12-23.ru.md).** Android 0.7.0 (30) и macOS Direct 1.6.0 (132) опубликованы. iOS/iPadOS 1.6.0 (132) и Mac App Store 1.6.0 (134) повторно отправлены на App Review (Waiting for Review) со снимками всех четырёх локализаций; ещё не доступны в App Store. Mac Direct 134 подписана и передана на нотариализацию.
 
 **Android 0.7.0 (30)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
