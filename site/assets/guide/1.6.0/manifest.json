@@ -1,0 +1,168 @@
+{
+  "version": "1.6.0",
+  "sourceCommit": "be7ef8d3",
+  "date": "2026-12-23",
+  "note": "Mac: prepared synthetic UI states rendered from the current shipping view. iOS: actual isolated simulator captures 22 December; not build 132 acceptance. Short silent illustrated walkthroughs, not footage of live translation or timing measurements. No personal data.",
+  "assets": [
+    {
+      "path": "assets/guide/1.6.0/en-quick-dictation.png",
+      "sha256": "981e0c70ba28f1849d3b8d1dd19b610f43fbf03fabaacfa5604292bf4c4838a1",
+      "bytes": 47664
+    },
+    {
+      "path": "assets/guide/1.6.0/en-quick-input.png",
+      "sha256": "0d77cab997101362eaecb7b4fc6e81036d8a8d8c311ba7296c5d747bb13d287a",
+      "bytes": 49462
+    },
+    {
+      "path": "assets/guide/1.6.0/en-quick-result.png",
+      "sha256": "0c61b84a877921f6cfc08f5d548458a91e336b6104d7a4cfe4c715aaa8203480",
+      "bytes": 55087
+    },
+    {
+      "path": "assets/guide/1.6.0/en-quick-stream.png",
+      "sha256": "f55858693a9523fc5699dc91c447c3824d5bd2e9d6f49409390d8590fc02bf3b",
+      "bytes": 47260
+    },
+    {
+      "path": "assets/guide/1.6.0/en-quick-typed.png",
+      "sha256": "ef29f4bb1377b6039cd96523f168cea9c1283fbc446bb5d2fa7de46ddc2222ce",
+      "bytes": 55074
+    },
+    {
+      "path": "assets/guide/1.6.0/es-quick-dictation.png",
+      "sha256": "d97c6a3385f06d4627c5ae58506dec0bdb9c4db88d1727b174a03c61973b5a28",
+      "bytes": 47450
+    },
+    {
+      "path": "assets/guide/1.6.0/es-quick-input.png",
+      "sha256": "91bba5759ed97f2042b6fb22819182629689ffe723fb80ec1eb0b8c1893c077c",
+      "bytes": 49190
+    },
+    {
+      "path": "assets/guide/1.6.0/es-quick-result.png",
+      "sha256": "e7b57117c299ebd91e3a7c7ab854d7e5525194ebdab135b1e569c118ae95c057",
+      "bytes": 53621
+    },
+    {
+      "path": "assets/guide/1.6.0/es-quick-stream.png",
+      "sha256": "4e8a1cf9e2a868d81d0554c173e52959433e0aae185012df4b2034bdb051ba2a",
+      "bytes": 46552
+    },
+    {
+      "path": "assets/guide/1.6.0/es-quick-typed.png",
+      "sha256": "4c768241982aa34766e971353b6eda563aabc85694234cfe853a1629ba8f92c4",
+      "bytes": 53206
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-guide-en-poster.jpg",
+      "sha256": "c365432f331c4467135ac77187bdb820d6cdc57c3eb60d07d8711dc9526c71e4",
+      "bytes": 227040
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-guide-en.mp4",
+      "sha256": "1b10895609a59fc3f5e35fad1684a2aea08d04dbaf9d7b9c0858d7187d30f414",
+      "bytes": 962669
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-guide-ru-poster.jpg",
+      "sha256": "9c2d4ffd7395b591484b4b3f6d170df9411c2145b31d809c5dd8cc24f3c4df29",
+      "bytes": 251306
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-guide-ru.mp4",
+      "sha256": "a9aebab4a1d59eafee48111faaaed9b219963b0b4383f7ad5a40825114a1d5f8",
+      "bytes": 1044328
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-screen-result.png",
+      "sha256": "f8fe1958d07f6226a6fc8489d4c7529e5ead848fa6788b381bc6c5329c9722c6",
+      "bytes": 115023
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-screen-setup.png",
+      "sha256": "a434c01f2ef7e67e7bb0e7dfd044bc775d8184edd956922542473ae78587b012",
+      "bytes": 255368
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-shortcuts-actions.png",
+      "sha256": "91565e60f5ed33c2f028a5e1bbc920dacce14f3f86736ccbc411ba53ca218486",
+      "bytes": 117058
+    },
+    {
+      "path": "assets/guide/1.6.0/ios-shortcuts-help.png",
+      "sha256": "331b780bd6926a234458090be2b4acebd88f2f1c6d87e19fd2814cea83c3ab21",
+      "bytes": 448645
+    },
+    {
+      "path": "assets/guide/1.6.0/mac-guide-en-poster.jpg",
+      "sha256": "e4ddcfdab5ca94b64a0f2c9375b4e0de749c361861ca83cc40d1c43150fcc696",
+      "bytes": 194639
+    },
+    {
+      "path": "assets/guide/1.6.0/mac-guide-en.mp4",
+      "sha256": "15957cc8c01cde64ad2d91e35480fc3cb974b8409b1f803e6f40c12c3f9c62cf",
+      "bytes": 890851
+    },
+    {
+      "path": "assets/guide/1.6.0/mac-guide-ru-poster.jpg",
+      "sha256": "c689853a44d5456fa53c14b0bb13f37d90b5bb6f6a5e7c532d61401cb00fd3af",
+      "bytes": 204600
+    },
+    {
+      "path": "assets/guide/1.6.0/mac-guide-ru.mp4",
+      "sha256": "ddedc8139b9d5c87705ac2c3f7ee9cbcc05fbe888329edf68cbde0dd2126886b",
+      "bytes": 949314
+    },
+    {
+      "path": "assets/guide/1.6.0/ru-quick-dictation.png",
+      "sha256": "76f62ab662d223513956bd97a03d4addf4ae11c73f8640dc249b678cb57df58d",
+      "bytes": 47843
+    },
+    {
+      "path": "assets/guide/1.6.0/ru-quick-input.png",
+      "sha256": "1616e292d2fcb6ccf09d03af3edb0b958f31b559d296a0dbe8855c96a4662f10",
+      "bytes": 49582
+    },
+    {
+      "path": "assets/guide/1.6.0/ru-quick-result.png",
+      "sha256": "50a3ecd2319c8ef6b3b6c5f8d0391457b0cccaac8277558170bf9e4fc415ab2e",
+      "bytes": 54736
+    },
+    {
+      "path": "assets/guide/1.6.0/ru-quick-stream.png",
+      "sha256": "4a2ca9dbff73f310509a105e468cb6418b35826c5b732c04501e01da28ab641f",
+      "bytes": 47971
+    },
+    {
+      "path": "assets/guide/1.6.0/ru-quick-typed.png",
+      "sha256": "631bbd904e401e77a7a8eefedd7114026d63d13cefdd99d3da7f66a6a1258b98",
+      "bytes": 54773
+    },
+    {
+      "path": "assets/guide/1.6.0/tr-quick-dictation.png",
+      "sha256": "5f66c33ebd1871d3bff776f40eeb2d3eeeedf85b90c58ce226e6813092b07c68",
+      "bytes": 47905
+    },
+    {
+      "path": "assets/guide/1.6.0/tr-quick-input.png",
+      "sha256": "80b1640fe76ee852628ccd6ef723d579e70d7f99cd71fc6a42a6763b928c52ef",
+      "bytes": 49952
+    },
+    {
+      "path": "assets/guide/1.6.0/tr-quick-result.png",
+      "sha256": "32ac2cacc0f7988294a4daad4ce0979d872ecd630545c71c2151f10e78c83779",
+      "bytes": 55685
+    },
+    {
+      "path": "assets/guide/1.6.0/tr-quick-stream.png",
+      "sha256": "7406204ace674af8afacf4d0aec48f102b896041e010ab237bfe418ac5be00e6",
+      "bytes": 47665
+    },
+    {
+      "path": "assets/guide/1.6.0/tr-quick-typed.png",
+      "sha256": "282357f90853c893fe7412ca6472505dd70a5ede308c46b663623927a9f72448",
+      "bytes": 55053
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.guide-page{--lime:#cefa33;background:#0a0b09}
+.guide-page header,.guide-page main,.guide-page footer{max-width:1120px;margin:auto;padding:24px}
+.guide-page header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid #293022}
+.guide-page .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:23px}
+.guide-page .brand img{border-radius:8px}.guide-page nav{display:flex;flex-wrap:wrap;gap:14px}
+.guide-page main{padding-block:58px}.guide-page h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.05em;margin:0 0 18px}
+.guide-page h2{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px}
+.guide-page h3{margin:0 0 8px;font-size:1.2rem}.guide-page .lead{max-width:760px;color:var(--muted);font-size:1.16rem}
+.guide-page .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--lime);font-weight:750}
+.guide-page section{margin:70px 0}.guide-page .video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #3b4432;background:#15180f;margin:18px 0 10px}
+.guide-page .caption{font-size:.88rem;color:var(--muted);margin:8px 0 20px}
+.guide-page .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.guide-page .step{border:1px solid #363e2e;border-radius:16px;padding:20px;background:#151812;min-width:0}
+.guide-page .step p{margin:0 0 12px;color:#d4d8cb}.guide-page figure{margin:12px 0 0}.guide-page figure img{display:block;width:100%;height:auto;border-radius:10px;background:#0b0b09}
+.guide-page .phone figure img{max-width:270px;margin:auto}.guide-page figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.guide-page .note{padding:16px;border-left:3px solid var(--lime);background:#161c10;color:#d2dbc8;margin:18px 0}
+.guide-page footer{border-top:1px solid #293022}.guide-page a[aria-current=page]{font-weight:750;text-decoration:none}
+@media(max-width:670px){.guide-page main{padding:30px 18px}.guide-page section{margin:45px 0}.guide-page .steps{grid-template-columns:1fr}.guide-page header,.guide-page footer{padding:18px}}
