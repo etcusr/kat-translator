@@ -88,11 +88,16 @@ class PairSurfaceTest {
                     assertEquals(selected,state.input)
                     assertTrue(state.output.isEmpty())
                 }
+                compose.onNodeWithTag("text.source.input").assertTextEquals(selected)
+                compose.openModels()
+                compose.onNodeWithTag("models.languageSetup").performClick()
                 compose.onNodeWithTag("setup.twoWay").assertExists()
                 compose.onNodeWithTag("setup.stage.2").performClick()
                 compose.onNodeWithTag("setup.recommendation").assertExists()
                 compose.onNodeWithTag("setup.stage.2").performClick()
                 compose.onNodeWithTag("setup.done").performClick()
+                compose.onNodeWithTag("models.list").assertIsDisplayed()
+                compose.onNodeWithTag("sheet.close").performClick()
                 compose.onNodeWithTag("translation.access.online").performClick()
                 compose.onNodeWithTag("plan.cancel").performClick()
                 read {

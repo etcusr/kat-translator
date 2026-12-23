@@ -23,10 +23,10 @@ class PackageRepository internal constructor(
     context: Context,
     rootOverride: File?,
     catalogOverride: List<OfflinePackage>?,
-    private val transferFactory: () -> ResumableDownload,
+    private val transferFactory: (Boolean) -> ResumableDownload,
 ) : Closeable {
-    constructor(context: Context) : this(context, null, null, {
-        val allowCellular = DownloadAccess.allowCellular(context)
+    constructor(context: Context) : this(context, null, null, { allowMetered ->
+        val allowCellular = allowMetered && DownloadAccess.allowCellular(context)
         ResumableDownload(
             openConnection = { DownloadAccess.openConnection(context, it, allowCellular) },
             checkNetwork = { DownloadAccess.requireNetwork(context, allowCellular) },
@@ -91,7 +91,7 @@ class PackageRepository internal constructor(
         return Closeable { synchronized(this) { if (!released) { leases[id] = ((leases[id] ?: 1) - 1).coerceAtLeast(0); released = true } } }
     }
 
-    fun start(id: String) = enqueue(id) { pack, operation -> install(pack, operation) }
+    fun start(id: String, allowMetered: Boolean = false) = enqueue(id, allowMetered = allowMetered) { pack, operation -> install(pack, operation) }
     fun pauseAll() = states.value.filterValues { it.busy }.keys.forEach(::pause)
     fun cancelAll() = states.value.filterValues { it.busy || it.phase == PackagePhase.PAUSED }.keys.forEach(::cancel)
     /** Upper bound for confirmation: the server may reject a resume and resend a part. */
@@ -101,10 +101,12 @@ class PackageRepository internal constructor(
         .sumOf { it.downloadBytes }
 
     /** Conservative batch preflight; each package checks again immediately before installation. */
-    fun checkSpace(ids: Collection<String>) {
+    internal fun spaceWarning(ids: Collection<String>): String? {
         val selected = ids.distinct().map { requireNotNull(byId[it]) { "Unknown package: $it" } }.filter { installedPath(it.id) == null }
-        val needed = selected.sumOf { spaceRequired(it) }
-        check(root.usableSpace >= needed + 128L * 1024 * 1024) { "Недостаточно свободного места. Нужно ещё ${needed / 1048576} МБ" }
+        return spaceWarning(selected.sumOf { spaceRequired(it) })
+    }
+    fun checkSpace(ids: Collection<String>) {
+        spaceWarning(ids)?.let { error(it) }
     }
     @Synchronized fun pause(id: String) { operations[id]?.let {
         it.stop = PackagePhase.PAUSED; it.transfer.disconnect()
@@ -176,7 +178,7 @@ class PackageRepository internal constructor(
         }
     }
 
-    @Synchronized private fun enqueue(id: String, allowUnavailable: Boolean = false, action: (OfflinePackage, Operation) -> Unit) {
+    @Synchronized private fun enqueue(id: String, allowUnavailable: Boolean = false, allowMetered: Boolean = false, action: (OfflinePackage, Operation) -> Unit) {
         if (closed) return
         val pack = byId[id] ?: return
         // A resume may arrive while the previous HTTP socket/verification is unwinding.
@@ -185,7 +187,7 @@ class PackageRepository internal constructor(
         if (!allowUnavailable && pack.unavailableReason != null) {
             state(pack, PackagePhase.ERROR, message = pack.unavailableReason); return
         }
-        val operation = Operation(transferFactory())
+        val operation = Operation(transferFactory(allowMetered))
         operations[id] = operation
         state(pack, PackagePhase.QUEUED, downloaded(pack))
         executor.execute {
@@ -300,9 +302,25 @@ class PackageRepository internal constructor(
         }
     }
 
+    private fun restoreBundledVox(pack:OfflinePackage) {
+        check(pack.id == PackageCatalog.VOX_ID)
+        // The entire replacement needs staging space, even with partial downloads.
+        spaceWarning(pack.downloadBytes)?.let { error(it) }
+        state(pack, PackagePhase.INSTALLING)
+        val temp = File(stagingRoot, pack.id)
+        val check = { if (closed) throw DownloadStopped() }
+        try {
+            copyBundle(temp, check)
+            val part = pack.parts.single()
+            PackageIntegrity.verify(temp, part.byteCount, part.sha256, check)
+            check()
+            publishFile(pack, temp)
+        } finally { temp.delete() }
+    }
+
     private fun copyBundle(file: File, check: () -> Unit) {
         app.assets.open("vox/" + PackageCatalog.VOX_FILE).use { input ->
-            file.outputStream().use { output ->
+            FileOutputStream(file).use { output ->
                 val buffer = ByteArray(256 * 1024)
                 while (true) {
                     check()
@@ -310,6 +328,7 @@ class PackageRepository internal constructor(
                     if (count < 0) break
                     output.write(buffer, 0, count)
                 }
+                output.fd.sync()
             }
         }
     }
@@ -319,18 +338,10 @@ class PackageRepository internal constructor(
             val final = target(pack)
             val backup = File(packagesRoot, ".backup-${pack.id}")
             if (!final.exists() && backup.exists()) atomicMove(backup, final)
-            if (!final.exists() && pack.id == PackageCatalog.VOX_ID) {
-                ensureSpace(pack)
-                state(pack, PackagePhase.INSTALLING)
-                val temp = File(stagingRoot, pack.id)
-                val check = { if (closed) throw DownloadStopped() }
-                try {
-                    copyBundle(temp, check)
-                    val part = pack.parts.single()
-                    PackageIntegrity.verify(temp, part.byteCount, part.sha256, check)
-                    check()
-                    publishFile(pack, temp)
-                } finally { temp.delete() }
+            if (pack.id == PackageCatalog.VOX_ID &&
+                (!final.exists() || (final.isFile && final.length() != pack.parts.single().byteCount))) {
+                // Keep any incomplete old file until the pinned bundled replacement is verified.
+                restoreBundledVox(pack)
             }
             if (!final.exists()) {
                 if (downloaded(pack) > 0) state(pack, PackagePhase.PAUSED, downloaded(pack))
@@ -342,8 +353,14 @@ class PackageRepository internal constructor(
                 startupFullVerifications++
                 state(pack, PackagePhase.VERIFYING, pack.downloadBytes)
                 val check = { if (closed) throw DownloadStopped() }
-                if (pack.kind == PackageKind.FILE) PackageIntegrity.verify(final, pack.parts.single().byteCount, pack.parts.single().sha256, check)
-                else PackageIntegrity.verifyDirectory(final, pack.files, check)
+                if (pack.kind == PackageKind.FILE) {
+                    try {
+                        PackageIntegrity.verify(final, pack.parts.single().byteCount, pack.parts.single().sha256, check)
+                    } catch (error:PackageIntegrityException) {
+                        if (pack.id != PackageCatalog.VOX_ID) throw error
+                        restoreBundledVox(pack)
+                    }
+                } else PackageIntegrity.verifyDirectory(final, pack.files, check)
                 saveReceipt(pack)
             } else startupCachedPackages++
             verifiedPaths[pack.id] = final
@@ -354,9 +371,17 @@ class PackageRepository internal constructor(
     }
 
     private fun ensureSpace(pack: OfflinePackage) {
-        val needed = spaceRequired(pack)
-        check(root.usableSpace >= needed + 128L * 1024 * 1024) { "Недостаточно свободного места. Нужно ещё ${needed / 1048576} МБ" }
+        spaceWarning(spaceRequired(pack))?.let { error(it) }
     }
+
+    private fun spaceWarning(needed: Long): String? {
+        val missing = needed + 128L * 1024 * 1024 - root.usableSpace
+        if (missing <= 0) return null
+        // Match the decimal MB shown in setup. Even one byte short must not read as 0 MB.
+        val megabytes = (missing - 1) / 1_000_000 + 1
+        return "Недостаточно свободного места. Нужно ещё ${megabytes} МБ"
+    }
+
     private fun spaceRequired(pack: OfflinePackage): Long {
         val remaining = pack.parts.sumOf { (it.byteCount - partFile(pack, it).length()).coerceAtLeast(0) }
         val expanded = if (pack.kind == PackageKind.FILE) 0L else pack.expandedBytes

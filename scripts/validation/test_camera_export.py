@@ -44,7 +44,9 @@ struct CGImage: Sendable { let width: CGFloat = 100; let height: CGFloat = 100 }
 enum CameraError: Error { case image }
 enum CameraOverlay {
     static let photoQuality = 0.9
-    static func render(size: CGSize, blocks: [TranslatedImageBlock]) -> UIImage { UIImage(blocks: blocks.map(\.text)) }
+    static func render(size: CGSize, blocks: [TranslatedImageBlock], screenshot: CGImage?) -> UIImage {
+        UIImage(blocks: (screenshot == nil ? [] : ["screen"]) + blocks.map(\.text))
+    }
     static func composite(_ image: CGImage, overlay: UIImage) -> UIImage { overlay }
 }
 @MainActor final class Translation {
@@ -52,6 +54,7 @@ enum CameraOverlay {
     var translated = [TranslatedImageBlock(text: "first"), TranslatedImageBlock(text: "last")]
 }
 @MainActor final class CameraModelProbe {
+    var isSharedScreen = false
     var frame: CGImage? = CGImage()
     var frozen: UIImage? = UIImage(blocks: [])
     var overlay: UIImage? = UIImage(blocks: ["first"])
@@ -65,6 +68,9 @@ enum CameraOverlay {
         let model = CameraModelProbe()
         var results: [String: Any] = [:]
         results["stalePreviewExport"] = try await model.renderedPicture().blocks
+        model.isSharedScreen = true
+        results["screenExport"] = try await model.renderedPicture().blocks
+        model.isSharedScreen = false
         let sharedFile = try await model.sharePicture()
         defer { try? FileManager.default.removeItem(at: sharedFile) }
         results["sharedBlocks"] = try JSONDecoder().decode([String].self, from: Data(contentsOf: sharedFile))
@@ -97,6 +103,9 @@ enum CameraOverlay {
 
     def test_export_uses_final_blocks_while_preview_is_stale(self):
         self.assertEqual(self.results['stalePreviewExport'], ['first', 'last'])
+
+    def test_only_shared_screen_passes_the_frame_to_overlay(self):
+        self.assertEqual(self.results['screenExport'], ['screen', 'first', 'last'])
 
     def test_sharing_uses_the_same_final_blocks(self):
         self.assertEqual(self.results['sharedBlocks'], ['first', 'last'])

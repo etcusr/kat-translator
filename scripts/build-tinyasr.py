@@ -37,10 +37,6 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             if args.source and (args.source / name).is_file():
                 data = (args.source / name).read_bytes()
-                # The bundled source has three relative test paths. Upstream downloads retain their original pin.
-                if name == "src/tinypar.rs" and hashlib.sha256(data).hexdigest() == "ddce1450246224b00e5b5d692a493f694e89ffd3c00fe3c0d81157603223aae4":
-                    dest.write_bytes(data)
-                    return
             else:
                 url = SILERO_LICENSE if name == "SILERO-LICENSE" else SOURCE + name
                 with urllib.request.urlopen(url, timeout=60) as response:

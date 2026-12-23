@@ -1,0 +1,17 @@
+1084 883 100
+Tea 72 165
+Bread 604 165
+Bread 72 265
+Rice 604 265
+Rice 72 365
+Tea 604 365
+Milk 72 465
+Tea 604 465
+Coffee 72 565
+Milk 604 565
+Water 72 665
+Coffee 604 665
+Milk 72 765
+Coffee 604 765
+Milk 72 865
+Tea 604 865

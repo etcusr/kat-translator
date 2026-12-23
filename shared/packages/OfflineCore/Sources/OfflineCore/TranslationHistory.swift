@@ -134,28 +134,29 @@ public actor TranslationHistory: TranslationArchive {
         try load()
         return entries.filter { ($0.text != nil || $0.hasAudio || $0.hasImage) && (!$0.isOriginalAudio || $0.hasAudio) }.sorted { $0.createdAt > $1.createdAt }
     }
-    /// Commit a rendered translation and its text together. The source file is never modified.
-    public func saveImage(_ png: Data, original: String, translation: String, source: SpeechLanguage, target: SpeechLanguage) throws -> UUID? {
-        guard recordImages || recordText else { return nil }
+    /// Commit a translated image and/or text. A text-only result needs no rendered data.
+    /// Honor the latest recording setting; never mark an absent image as saved.
+    public func saveImage(_ png: Data?, original: String, translation: String, source: SpeechLanguage, target: SpeechLanguage) throws -> UUID? {
+        let image = recordImages ? png : nil
+        guard image != nil || recordText else { return nil }
         try load()
         let id = UUID()
-        let decoded = CGImageSourceCreateWithData(png as CFData, nil)
-        let type = decoded.flatMap { CGImageSourceGetType($0) as String? }
-        let url = imageURL(id, extension: type == "public.jpeg" ? "jpg" : "png")
-        if recordImages {
-            guard png.count <= 50 * 1024 * 1024, let decoded, type == "public.png" || type == "public.jpeg",
+        var savedURL: URL?
+        if let image {
+            guard image.count <= 50 * 1024 * 1024,
+                  let decoded = CGImageSourceCreateWithData(image as CFData, nil),
+                  let type = CGImageSourceGetType(decoded) as String?,
+                  type == "public.png" || type == "public.jpeg",
                   CGImageSourceCreateImageAtIndex(decoded, 0, nil) != nil else { throw HistoryError.corrupt }
-            #if os(iOS)
-            try png.write(to: url, options: [.atomic, .completeFileProtection])
-            #else
-            try png.write(to: url, options: .atomic)
-            #endif
+            let url = imageURL(id, extension: type == "public.jpeg" ? "jpg" : "png")
+            try writeProtected(image, to: url)
+            savedURL = url
         }
         let entry = HistoryEntry(id: id, createdAt: Date(), source: source,
             text: recordText ? HistoryText(original: original, translation: translation) : nil,
-            hasAudio: false, target: target, kind: .imageTranslation, hasImage: recordImages)
+            hasAudio: false, target: target, kind: .imageTranslation, hasImage: savedURL != nil)
         do { try persist(entries + [entry]) }
-        catch { if recordImages { try? FileManager.default.removeItem(at: url) }; throw error }
+        catch { if let savedURL { try? FileManager.default.removeItem(at: savedURL) }; throw error }
         try prune()
         return id
     }

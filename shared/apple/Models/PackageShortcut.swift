@@ -137,12 +137,18 @@ struct InlineDownload: View {
     let start: () -> Void
     @State private var spaceError: String?
 
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    #endif
+
     var body: some View {
         let missing = files.filter { !packages.downloadReady($0) }
         let running = assembling || missing.contains {
             $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase)
         }
-        let bytes = DownloadAccessItem.maximumDownloadBytes(missing.map(\.downloadAccessItem))
+        let networkBytes = DownloadAccessItem.maximumDownloadBytes(missing.map(\.downloadAccessItem))
+        let localBytes = missing.filter { $0.compactPack?.bundledURL != nil }.reduce(Int64(0)) { $0 + $1.model.byteCount }
+        let bytes = networkBytes > 0 ? networkBytes : localBytes
         let detail = spaceError ?? missing.compactMap { $0.state.error ?? packages.errors[$0.model.id] }.first
         let failed = detail != nil || missing.contains { packages.downloadPackageFailed($0) }
         VStack(alignment: .leading, spacing: 6) {
@@ -168,16 +174,39 @@ struct InlineDownload: View {
                     spaceError = nil
                     DownloadNotifications.$inlineSetup.withValue(true) { start() }
                 } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: failed ? "arrow.clockwise" : "arrow.down.circle")
-                        Text(title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
-                        Spacer(minLength: 0)
-                        if bytes > 0 { Text(L10n.bytes(bytes)).font(.caption).monospacedDigit().fixedSize() }
-                    }.frame(maxWidth: .infinity, minHeight: 34)
-                }.buttonStyle(.bordered).disabled(!packages.restored || files.isEmpty || blocked)
+                    let symbol = failed ? "arrow.clockwise" : "arrow.down.circle"
+                    #if os(iOS)
+                    if typeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(title).font(.subheadline.weight(.semibold))
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                            HStack {
+                                Image(systemName: symbol)
+                                if bytes > 0 { Text(L10n.bytes(bytes)).monospacedDigit() }
+                            }.font(.caption)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    } else { inlineLabel(symbol: symbol, bytes: bytes) }
+                    #else
+                    inlineLabel(symbol: symbol, bytes: bytes)
+                    #endif
+                }.buttonStyle(.bordered)
+                    #if os(iOS)
+                    .buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 16) : .automatic)
+                    #endif
+                    .disabled(!packages.restored || files.isEmpty || blocked)
                     .accessibilityIdentifier(id)
             }
         }.onChange(of: files.map { $0.model.id }) { _,_ in spaceError = nil }
+    }
+
+    private func inlineLabel(symbol: String, bytes: Int64) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: symbol)
+            Text(title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            if bytes > 0 { Text(L10n.bytes(bytes)).font(.caption).monospacedDigit().fixedSize() }
+        }.frame(maxWidth: .infinity, minHeight: 34)
     }
 }
 
@@ -236,7 +265,8 @@ struct PairTranslationDownload: View {
             } else {
                 if selected == .voxNexus { VoxNoticeView() }
                 let name = selected.title
-                let title = L10n.text("Скачать") + " " + name
+                let local = files.contains { $0.compactPack?.bundledURL != nil }
+                let title = (local ? L10n.text("Подготовить") : L10n.text("Скачать")) + " " + name
                 if selected == .index9B && !packages.strongDevice {
                     Text(ModelMemoryAdvice.approximateRAM(.index9B)).font(.caption).foregroundStyle(.secondary)
                 }

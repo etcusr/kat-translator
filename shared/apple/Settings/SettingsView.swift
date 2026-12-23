@@ -52,17 +52,16 @@ struct SettingsView: View {
             List {
                 Section {
                     Button { showLanguageSetup = true } label: {
-                        SettingsCategoryLabel(title: L10n.text("Быстрая настройка"), symbol: "wand.and.stars", color: .indigo)
+                        SettingsCategoryLabel(title: L10n.text("Быстрая настройка"), symbol: "wand.and.stars", color: .indigo, showsChevron: true)
                     }
-                    #if os(iOS)
-                    .buttonStyle(.automatic)
-                    #else
                     .buttonStyle(.plain)
-                    #endif
                     .accessibilityIdentifier("settings.setup")
                     category(.models)
                     ChatPlanLink()
                 }
+                #if os(iOS)
+                ScreenShortcutSection()
+                #endif
                 Section {
                     category(.recording)
                     category(.interface)
@@ -89,7 +88,7 @@ struct SettingsView: View {
         .katFullScreenCover(isPresented: $showLanguageSetup) { LanguageSetupView(model: model) }
         .onChange(of: requestedPath) { _, route in path = route }
         .environment(\.locale, L10n.locale)
-        .katSheetClose(identifier: "settings.close", maxWidth: 860) { dismiss() }
+        .katSheetClose(identifier: "settings.close", maxWidth: 860, maxHeight: 720) { dismiss() }
         .onDisappear { if !showLanguageSetup { saveRetention() } }
     }
 
@@ -110,7 +109,7 @@ struct SettingsView: View {
                     category(.voices)
                 }
                 Section { category(.downloads) }
-            }.katSettingsList()
+            }.katSettingsList(title: page.title)
         case .translationModels, .recognitionModels, .downloads:
             ModelsView(coordinator: model.packages, session: model.session, model: model,
                        category: page == .translationModels ? .translation : page == .recognitionModels ? .recognition : .downloads,
@@ -141,15 +140,15 @@ struct SettingsView: View {
                     Picker(L10n.text("Кнопка микрофона"), selection: $mode) {
                         Text(L10n.text("Удерживать для записи")).tag(RecordingMode.hold)
                         Text(L10n.text("Нажать для старта / остановки")).tag(RecordingMode.toggle)
-                    }.katRecordingPicker().accessibilityIdentifier("settings.recordingMode")
-                    LabeledContent(L10n.text("Остановка после тишины"), value: L10n.text("\(Int(silenceSeconds)) с"))
+                    }.katRecordingPicker().font(AppPlatform.settingsRowFont).accessibilityIdentifier("settings.recordingMode")
+                    LabeledContent(L10n.text("Остановка после тишины"), value: L10n.text("\(Int(silenceSeconds)) с")).font(AppPlatform.settingsRowFont)
                     Slider(value: $silenceSeconds, in: 1...30, step: 1).accessibilityLabel(L10n.text("Тишина до остановки записи в секундах"))
                     Stepper(value: $limitMinutes, in: 1...RecordingPolicy.maximumMinutes, step: 1) {
                         LabeledContent(L10n.text("Лимит записи"), value: L10n.text("\(RecordingPolicy.limitSeconds(minutes: limitMinutes) / 60) мин"))
                             .accessibilityElement(children: .ignore).accessibilityLabel(L10n.text("Лимит записи"))
                             .accessibilityValue(L10n.text("\(RecordingPolicy.limitSeconds(minutes: limitMinutes) / 60) мин"))
                             .accessibilityIdentifier("recording.limit.value")
-                    }.accessibilityIdentifier("recording.limit.stepper")
+                    }.font(AppPlatform.settingsRowFont).accessibilityIdentifier("recording.limit.stepper")
                 } header: {
                     SettingsSectionHeader(L10n.text("Управление записью"))
                 } footer: {
@@ -158,7 +157,7 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Toggle(L10n.text("Исправлять дату и время"), isOn: $dateTimeRepair)
+                    Toggle(L10n.text("Исправлять дату и время"), isOn: $dateTimeRepair).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.whisperDateTimeRepair")
                 } footer: {
                     Text(L10n.text("Whisper повторно проверяет неоднозначные дату и время в русской речи. Может увеличить ожидание."))
@@ -176,10 +175,10 @@ struct SettingsView: View {
                         Text("English").tag("en")
                         Text("Español").tag("es")
                         Text("Türkçe").tag("tr")
-                    }.pickerStyle(.menu).accessibilityIdentifier("settings.interfaceLanguage")
+                    }.pickerStyle(.menu).font(AppPlatform.settingsRowFont).accessibilityIdentifier("settings.interfaceLanguage")
                 }
                 Section {
-                    Toggle(L10n.text("Показывать диагностику"), isOn: $showTechnicalInfo)
+                    Toggle(L10n.text("Показывать диагностику"), isOn: $showTechnicalInfo).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.showTechnicalInfo")
                 } header: {
                     SettingsSectionHeader(L10n.text("Интерфейс"))
@@ -193,14 +192,14 @@ struct SettingsView: View {
     private var memorySettings: some View {
         Form {
                 Section {
-                    Toggle(L10n.text("Загружать модель при запуске"), isOn: $automaticModelLoad)
+                    Toggle(L10n.text("Загружать модель при запуске"), isOn: $automaticModelLoad).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.automaticModelLoad")
                     #if os(macOS)
                     Stepper(value: $translationIdleMinutes, in: 1...60, step: 1) {
                         LabeledContent(L10n.text("Выгружать переводчик после простоя"), value: L10n.text("\(Int(translationIdleMinutes)) мин"))
-                    }.accessibilityIdentifier("settings.translationIdleMinutes").disabled(memorySaving)
+                    }.font(AppPlatform.settingsRowFont).accessibilityIdentifier("settings.translationIdleMinutes").disabled(memorySaving)
                     #endif
-                    Toggle(L10n.text("Экономия памяти"), isOn: $memorySaving)
+                    Toggle(L10n.text("Экономия памяти"), isOn: $memorySaving).font(AppPlatform.settingsRowFont)
                         .onChange(of: memorySaving) { _, _ in Task { await model.unload() } }
                 } header: {
                     SettingsSectionHeader(L10n.text("Память"))
@@ -220,10 +219,10 @@ struct SettingsView: View {
     private var historySettings: some View {
         Form {
                 Section {
-                    Toggle(L10n.text("Сохранять текст переводов"), isOn: $recordText).accessibilityIdentifier("history.recordText")
+                    Toggle(L10n.text("Сохранять текст переводов"), isOn: $recordText).font(AppPlatform.settingsRowFont).accessibilityIdentifier("history.recordText")
                         .onChange(of: recordText) { _, _ in Task { await model.history.applyRecordingSettings() } }
                     countPicker(L10n.text("Хранить переводов"), value: $textCount)
-                    Text(textDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(textDays)))
+                    Text(textDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(textDays))).font(AppPlatform.settingsRowFont)
                     Slider(value: $textDays, in: 0...365, step: 1).accessibilityLabel(L10n.text("Срок хранения текста в днях"))
                 } header: {
                     SettingsSectionHeader(L10n.text("Текстовая история"))
@@ -233,10 +232,10 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Toggle(L10n.text("Сохранять аудио переводов"), isOn: $recordAudio).accessibilityIdentifier("history.recordAudio")
+                    Toggle(L10n.text("Сохранять аудио переводов"), isOn: $recordAudio).font(AppPlatform.settingsRowFont).accessibilityIdentifier("history.recordAudio")
                         .onChange(of: recordAudio) { _, _ in Task { await model.history.applyRecordingSettings() } }
                     countPicker(L10n.text("Хранить аудиофайлов"), value: $audioCount)
-                    Text(audioDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(audioDays)))
+                    Text(audioDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(audioDays))).font(AppPlatform.settingsRowFont)
                     Slider(value: $audioDays, in: 0...365, step: 1).accessibilityLabel(L10n.text("Срок хранения аудио в днях"))
                 } header: {
                     SettingsSectionHeader(L10n.text("Озвученные переводы"))
@@ -246,10 +245,10 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Toggle(L10n.text("Сохранять изображения с переводом"), isOn: $recordImages).accessibilityIdentifier("history.recordImages")
+                    Toggle(L10n.text("Сохранять изображения с переводом"), isOn: $recordImages).font(AppPlatform.settingsRowFont).accessibilityIdentifier("history.recordImages")
                         .onChange(of: recordImages) { _, _ in Task { await model.history.applyRecordingSettings() } }
                     countPicker(L10n.text("Хранить изображений"), value: $imageCount)
-                    Text(imageDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(imageDays)))
+                    Text(imageDays == 0 ? L10n.text("Не удалять по возрасту") : L10n.retentionDays(Int(imageDays))).font(AppPlatform.settingsRowFont)
                     Slider(value: $imageDays, in: 0...365, step: 1).accessibilityLabel(L10n.text("Срок хранения изображений в днях"))
                 } header: {
                     SettingsSectionHeader(L10n.text("Изображения с переводом"))
@@ -287,14 +286,14 @@ struct SettingsView: View {
         Form {
             #if os(macOS)
                 Section {
-                    Toggle(L10n.text("Переводить по частям"), isOn: $experimentalChunks)
+                    Toggle(L10n.text("Переводить по частям"), isOn: $experimentalChunks).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.translationChunks")
                         .onChange(of: experimentalChunks) { _, enabled in model.session.showsTranslationPartials = enabled }
                     Text(L10n.text("Только Index 9B. Первые части могут появляться раньше, но контекст между ними может теряться, а полный перевод — занимать больше времени. Применяется к следующему переводу."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section {
-                    Toggle(L10n.text("Автоматический словарь терминов"), isOn: $experimentalGlossary)
+                    Toggle(L10n.text("Автоматический словарь терминов"), isOn: $experimentalGlossary).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.translationGlossary")
                 } header: {
                     SettingsSectionHeader(L10n.text("Экспериментально"))
@@ -303,10 +302,10 @@ struct SettingsView: View {
                 }
             #endif
                 Section {
-                    Toggle(L10n.text("Переводить во время записи"), isOn: $preprocessing)
+                    Toggle(L10n.text("Переводить во время записи"), isOn: $preprocessing).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("settings.recordingPreprocessing")
                     if preprocessing {
-                        Toggle(L10n.text("Проверять текст после записи"), isOn: $verification)
+                        Toggle(L10n.text("Проверять текст после записи"), isOn: $verification).font(AppPlatform.settingsRowFont)
                             .accessibilityIdentifier("settings.recordingPreviewVerification")
                     }
                 } header: {
@@ -363,7 +362,7 @@ struct SettingsView: View {
                             Text(identifier).monospaced().textSelection(.disabled)
                         }.accessibilityIdentifier("settings.buildID")
                     }
-                }.foregroundStyle(.primary)
+                }.font(AppPlatform.settingsRowFont).foregroundStyle(.primary)
                 Image(systemName: versionCopied ? "checkmark" : "doc.on.doc").foregroundStyle(KatTheme.accent)
             }.frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
         }.buttonStyle(.plain)
@@ -378,7 +377,7 @@ struct SettingsView: View {
     @ViewBuilder private func countPicker(_ title: String, value: Binding<Int>) -> some View {
         #if os(macOS)
         HStack(spacing: 12) {
-            Text(title).fixedSize(horizontal: false, vertical: true)
+            Text(title).font(AppPlatform.settingsRowFont).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 16)
             TextField(title, value: value, format: .number)
                 .labelsHidden().textFieldStyle(.roundedBorder)
@@ -390,10 +389,10 @@ struct SettingsView: View {
         #else
         VStack(alignment: .leading) {
             HStack {
-                Text(title); Spacer()
+                Text(title).font(AppPlatform.settingsRowFont); Spacer()
                 TextField(title, value: value, format: .number).katNumberInput().multilineTextAlignment(.trailing).frame(width: 80)
             }
-            Stepper(value.wrappedValue == 0 ? L10n.text("Без ограничения") : L10n.text("Последние \(value.wrappedValue)"), value: value, in: 0...10000)
+            Stepper(value.wrappedValue == 0 ? L10n.text("Без ограничения") : L10n.text("Последние \(value.wrappedValue)"), value: value, in: 0...10000).font(AppPlatform.settingsRowFont)
         }
         #endif
     }

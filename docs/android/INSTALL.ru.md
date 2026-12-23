@@ -23,3 +23,41 @@ Wayu остаётся основным тайским голосом. Kat ста
 SHA-256
 
 `1f6b6fbc5098f92849b3c499a5a8deb5964953aa1b829d404f2f6077288c6878`
+
+## Воспроизведение на Apple Silicon
+
+```bash
+python3 scripts/android/setup-tools.py
+python3 scripts/android/setup-vulkan-tools.py
+rustup target add --toolchain stable aarch64-linux-android
+bash scripts/android/setup-media.sh
+bash scripts/android/setup-opus.sh
+bash scripts/android/setup-omnivoice.sh
+python3 scripts/android/setup-wayu.py
+scripts/android/build.sh
+source scripts/android/env.sh
+export ANDROID_SERIAL=<serial-from-adb-devices>
+scripts/android/test-parity.sh ui
+scripts/android/test-parity.sh opus
+```
+
+Инструменты хранятся локально в `.build/android-tools`. Версии закреплены
+в `Dependencies/android-runtime.lock.json`; shaderc/headers проверяются по
+SHA-256 в setup-скрипте, Maven — в `gradle/verification-metadata.xml`.
+Vulkan собирается NDK с локальным современным host shader compiler.
+Патч применяется к копии исходника в build-каталоге; общий vendor не меняется.
+
+Device-тесты требуют авторизованный телефон и реальную модель; отсутствие
+модели считается ошибкой. Они проверяют токенизатор/Unicode, направления,
+повторные GPU-запросы, лимиты, отмену с новым запросом, перезагрузку движка,
+экраны, поворот и сохранение истории. Не запускай одновременно с ручным
+переводом: instrumentation управляет процессом Kat.
+
+Профилировка: `bash scripts/android/profile-index.sh <новая-метка> -e profile gpu`.
+Для обычного замера времени убери `profile gpu`: GPU timestamps добавляют
+синхронизацию и искажают задержку. `-e corpus true` включает пять разных
+текстов. Для отдельного текста: `-e corpus true -e corpusOnly true -e corpusCase medium-en-ru`.
+`-e stockPrefill true` возвращает обработку входа0.2.1; `-e stockMmvq true` восстанавливает прежнее ядро для A/B-сравнения.
+
+Это тестовая Debug-сборка. Публичный подписанный release ещё не подготовлен;
+Debug signing key не является ключом будущего выпуска.

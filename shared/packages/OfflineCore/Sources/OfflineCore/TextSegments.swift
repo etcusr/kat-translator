@@ -20,9 +20,34 @@ public enum TextSegments {
         guard characters.count > 1 else { throw PipelineError.tooLong }
         let middle = characters.count / 2
         let candidates = (1..<characters.count).filter { abs($0 - middle) <= max(1, characters.count / 4) }
-        let sentences = candidates.filter { preferSentences && ".!?\n。！？".contains(characters[$0 - 1]) }
+        func digit(_ i: Int) -> Bool {
+            guard characters.indices.contains(i), characters[i].unicodeScalars.count == 1,
+                  let scalar = characters[i].unicodeScalars.first else { return false }
+            return CharacterSet.decimalDigits.contains(scalar)
+        }
+        // A decimal/grouping separator between digits is not the end of a
+        // sentence. Also avoid cutting a numeric token in the no-space fallback
+        // when there is a nearby alternative (e.g. Chinese text).
+        func numericInterior(_ i: Int) -> Bool {
+            let left = characters[i - 1], right = characters[i]
+            return (digit(i - 1) && digit(i))
+                || (".,".contains(left) && digit(i - 2) && digit(i))
+                || (".,".contains(right) && digit(i - 1) && digit(i + 1))
+        }
+        let sentences = candidates.filter { preferSentences && ".!?\n。！？".contains(characters[$0 - 1]) && !numericInterior($0) }
         let words = candidates.filter { characters[$0 - 1].isWhitespace }
-        let cut = (sentences.isEmpty ? words : sentences).min { abs($0 - middle) < abs($1 - middle) } ?? middle
+        // If a decimal point was the only apparent sentence boundary, keep
+        // close to that original context boundary, preferably at a complete
+        // clause after the amount/unit. Ordinary sentence cuts are unchanged.
+        let blockedPoint = preferSentences && sentences.isEmpty
+            ? candidates.filter { characters[$0 - 1] == "." && numericInterior($0) }
+                .min { abs($0 - middle) < abs($1 - middle) } : nil
+        let nearbyClause = blockedPoint.flatMap { anchor in
+            candidates.filter { abs($0 - anchor) <= 64 && ";；".contains(characters[$0 - 1]) }
+                .min { abs($0 - anchor) < abs($1 - anchor) }
+        }
+        let preferred = sentences.isEmpty ? (words.isEmpty ? candidates.filter { !numericInterior($0) } : words) : sentences
+        let cut = nearbyClause ?? preferred.min { abs($0 - middle) < abs($1 - middle) } ?? middle
         let index = text.index(text.startIndex, offsetBy: cut)
         return (String(text[..<index]), String(text[index...]))
     }

@@ -24,8 +24,17 @@ import kotlin.math.*
             when(name) {
                 "history" -> { drawCircle(color,9f,Offset(12f,12f),style=stroke); path(12f,6f,12f,12f,16f,12f) }
                 "settings" -> { drawCircle(color,4f,Offset(12f,12f),style=stroke); drawCircle(color,8f,Offset(12f,12f),style=stroke); for(i in 0..7) { val a=i*PI/4;line((12+8*cos(a)).toFloat(),(12+8*sin(a)).toFloat(),(12+11*cos(a)).toFloat(),(12+11*sin(a)).toFloat()) } }
+                "setup" -> {
+                    path(2f,19f,15f,6f,18f,9f,5f,22f,2f,19f)
+                    line(12f,9f,15f,12f)
+                    line(6f,3f,6f,9f); line(3f,6f,9f,6f)
+                    line(19f,14f,19f,20f); line(16f,17f,22f,17f)
+                    line(20f,2f,20f,5f); line(18.5f,3.5f,21.5f,3.5f)
+                }
                 "models" -> { path(2f,7f,12f,2f,22f,7f,12f,12f,2f,7f); path(2f,12f,12f,17f,22f,12f); path(2f,17f,12f,22f,22f,17f) }
                 "swap" -> { path(7f,3f,2f,8f,21f,8f); path(17f,21f,22f,16f,3f,16f) }
+                "tone" -> { path(2f,20f,8f,4f,14f,20f);line(4.5f,14f,11.5f,14f);line(15f,10f,22f,10f);line(18.5f,10f,18.5f,20f) }
+                "download" -> { line(12f,3f,12f,15f);path(7f,10f,12f,15f,17f,10f);path(4f,16f,4f,21f,20f,21f,20f,16f) }
                 "down" -> path(6f,9f,12f,15f,18f,9f)
                 "next" -> path(9f,5f,16f,12f,9f,19f)
                 "back" -> path(15f,5f,8f,12f,15f,19f)

@@ -1,5 +1,8 @@
 import SwiftUI
 import OfflineCore
+#if os(macOS)
+import AppKit
+#endif
 
 struct LanguagePairPicker: View {
     @Binding var selection: LanguageSelection
@@ -8,6 +11,9 @@ struct LanguagePairPicker: View {
     let app: AppModel
     @ObservedObject var packages: PackageDownloadCoordinator
     @State private var side: LanguageSide?
+    #if os(macOS)
+    @Environment(\.katLanguageOverlay) private var overlay
+    #endif
     var compact = false
     var showsDetails = true
     var showsCaptions = true
@@ -15,23 +21,45 @@ struct LanguagePairPicker: View {
     var detectedSource: SpeechLanguage? = nil
     var showsTwoWayToggle = true
     private var offersTwoWay: Bool { app.offersTwoWay(selection, mode: mode) }
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    #endif
+    private var stacked: Bool {
+        #if os(iOS)
+        typeSize.isAccessibilitySize && !singleLine
+        #else
+        false
+        #endif
+    }
+    private var swapButton: some View {
+        Button {
+            var value = selection
+            value.reverse()
+            if offersTwoWay { value.twoWay = false }
+            selection = value
+        } label: {
+            Image(systemName: stacked ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
+                .font(stacked ? .system(size: 24) : .title3).padding(stacked ? 10 : 8)
+        }.accessibilityLabel(L10n.text("Поменять языки местами"))
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                languageMenu(source: true)
-                Button {
-                    var value = selection
-                    value.reverse()
-                    if offersTwoWay { value.twoWay = false }
-                    selection = value
-                } label: {
-                    Image(systemName: "arrow.left.arrow.right").font(.title3).padding(8)
-                }.accessibilityLabel(L10n.text("Поменять языки местами"))
-                languageMenu(source: false)
+                if stacked {
+                    VStack(spacing: 8) {
+                        languageMenu(source: true)
+                        languageMenu(source: false)
+                    }
+                    swapButton
+                } else {
+                    languageMenu(source: true)
+                    swapButton
+                    languageMenu(source: false)
+                }
             }
             if showsTwoWayToggle && offersTwoWay {
                 Toggle(L10n.text("Перевод в обе стороны"), isOn: $selection.twoWay)
-                    .font(.subheadline)
+                    .font(AppPlatform.settingsRowFont)
                     .accessibilityIdentifier("language.twoWay")
             }
         }
@@ -39,10 +67,20 @@ struct LanguagePairPicker: View {
             LanguageSearchSheet(selection: $selection, side: side, mode: mode, model: model, app: app, packages: packages)
         }
     }
+    private func openPicker(_ side: LanguageSide) {
+        #if os(macOS)
+        if let overlay {
+            overlay.present(AnyView(LanguageSearchSheet(selection: $selection, side: side, mode: mode,
+                model: model, app: app, packages: packages, dismissOverride: { [weak overlay] in overlay?.dismiss() })))
+            return
+        }
+        #endif
+        self.side = side
+    }
     private func languageMenu(source: Bool) -> some View {
         let automatic = source && selection.automaticActive(in: mode)
         let detected = automatic ? detectedSource : nil
-        return Button { side = source ? .source : .target } label: {
+        return Button { openPicker(source ? .source : .target) } label: {
             VStack(alignment: .leading, spacing: 4) {
                 if !singleLine {
                     Text(selection.twoWay && offersTwoWay ? L10n.text("Язык") : (source ? L10n.text("С языка") : L10n.text("На язык")))
@@ -59,10 +97,11 @@ struct LanguagePairPicker: View {
                     else if automatic { Image(systemName: "globe").fixedSize() }
                     else { LanguageFlagBadge(languageID: source ? selection.sourceID : selection.targetID, compact: true) }
                     Text(title).font(AppPlatform.languageFont)
-                        .lineLimit(singleLine || !title.contains(" ") && title.count <= 10 ? 1 : 2)
+                        .lineLimit(stacked ? nil : (singleLine || !title.contains(" ") && title.count <= 10 ? 1 : 2))
                         .allowsTightening(true).minimumScaleFactor(0.65)
                         .fixedSize(horizontal: false, vertical: true)
-                    Image(systemName: "chevron.down").font(.caption2).fixedSize()
+                    Image(systemName: "chevron.down")
+                        .font(stacked ? .system(size: 18) : .caption2).fixedSize()
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 8).padding(.vertical, singleLine ? 8 : 12)
                 .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
@@ -77,6 +116,93 @@ enum LanguageSide: String, Identifiable {
     var id: String { rawValue }
 }
 
+/// The catalog and labels are immutable for this interface-language/model key.
+@MainActor enum LanguagePickerCatalogCache {
+    enum Catalog: Hashable { case online, automatic, fixed(TranslationModel) }
+    struct Key: Hashable {
+        let interfaceLanguage: String
+        let catalog: Catalog
+    }
+    private static var indexes: [Key: LanguageSearchIndex] = [:]
+    private static var setupIndexes: [String: LanguageSearchIndex] = [:]
+    private static var voiceIndexes: [String: LanguageSearchIndex] = [:]
+    static func voiceIndex(interfaceLanguage: String) -> LanguageSearchIndex {
+        if let index = voiceIndexes[interfaceLanguage] { return index }
+        let languages = SpeechLanguage.allCases.filter(\.hasVoice).map(TranslationLanguage.details)
+        let index = LanguageSearchIndex(languages: languages, interfaceLanguage: interfaceLanguage, order: .localizedExact)
+        voiceIndexes[interfaceLanguage] = index
+        return index
+    }
+    static func setupIndex(interfaceLanguage: String) -> LanguageSearchIndex {
+        if let index = setupIndexes[interfaceLanguage] { return index }
+        let languages = TranslationLanguage.catalog.filter { item in
+            item.available && TranslationModel.selectable.contains(where: { item.connected(to: $0) })
+        }
+        let index = LanguageSearchIndex(languages: languages, interfaceLanguage: interfaceLanguage, order: .catalog)
+        setupIndexes[interfaceLanguage] = index
+        return index
+    }
+    static func index(model: TranslationModel, automatic: Bool, online: Bool, interfaceLanguage: String) -> LanguageSearchIndex {
+        let catalog: Catalog = online ? .online : automatic ? .automatic : .fixed(model)
+        let key = Key(interfaceLanguage: interfaceLanguage, catalog: catalog)
+        if let index = indexes[key] { return index }
+        let languages = online ? TranslationLanguage.online : TranslationLanguage.selectable(for: model, automatic: automatic)
+        let index = LanguageSearchIndex(languages: languages, interfaceLanguage: interfaceLanguage)
+        indexes[key] = index
+        return index
+    }
+}
+
+#if os(macOS)
+/// The native language sheet keeps the parent app's other controls disabled.
+/// Consume an outside click on that parent only; never click through to the
+/// underlying action or dismiss because of another application's events.
+@MainActor struct LanguageSheetOutsideClick: NSViewRepresentable {
+    let enabled: Bool
+    let close: () -> Void
+
+    static func shouldDismiss(point: NSPoint, parent: NSRect, sheet: NSRect,
+                              belongsToSession: Bool, nestedSheet: Bool, enabled: Bool) -> Bool {
+        enabled && belongsToSession && !nestedSheet && parent.contains(point) && !sheet.contains(point)
+    }
+
+    final class Observer: NSView {
+        var enabled = true
+        var close: () -> Void = {}
+        private var token: Any?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            stop()
+            guard window != nil else { return }
+            token = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] event in
+                MainActor.assumeIsolated {
+                    guard let self, let sheet = self.window, let parent = sheet.sheetParent else { return event }
+                    let eventWindow = event.window
+                    let point = eventWindow?.convertPoint(toScreen: event.locationInWindow) ?? NSEvent.mouseLocation
+                    let belongs = eventWindow === sheet || eventWindow === parent || (eventWindow == nil && NSApp.isActive)
+                    if LanguageSheetOutsideClick.shouldDismiss(point: point, parent: parent.frame, sheet: sheet.frame,
+                            belongsToSession: belongs, nestedSheet: sheet.attachedSheet != nil, enabled: self.enabled) {
+                        self.close()
+                        return nil
+                    }
+                    return event
+                }
+            }
+        }
+
+        func stop() {
+            if let token { NSEvent.removeMonitor(token); self.token = nil }
+        }
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+
+    func makeNSView(context: Context) -> Observer { Observer(frame: .zero) }
+    func updateNSView(_ view: Observer, context: Context) { view.enabled = enabled; view.close = close }
+    static func dismantleNSView(_ view: Observer, coordinator: ()) { view.stop() }
+}
+#endif
+
 struct LanguageSearchSheet: View {
     @Binding var selection: LanguageSelection
     let side: LanguageSide
@@ -84,8 +210,19 @@ struct LanguageSearchSheet: View {
     let model: TranslationModel
     let app: AppModel
     @ObservedObject var packages: PackageDownloadCoordinator
+    var dismissOverride: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
+    private func closeSheet() {
+        if let dismissOverride { dismissOverride() } else { dismiss() }
+    }
     @State private var query = ""
+    private var showOverview: Bool {
+        #if os(iOS)
+        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        #else
+        true
+        #endif
+    }
     @State private var voiceLanguage: SpeechLanguage?
     @State private var showIconLegend = false
     #if os(macOS)
@@ -99,56 +236,110 @@ struct LanguageSearchSheet: View {
         favoriteIDs = next.sorted().joined(separator: ",")
     }
     private var online: Bool { mode == .voice ? app.onlineVoice : app.chatAccount.router.enabled }
-    private var independentOfLocalModel: Bool {
-        packages.autoTranslation || packages.prefersVox || online
-    }
-    private var matches: [TranslationLanguage] {
-        let languages = online ? TranslationLanguage.online : TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel)
-        return languages.filter { $0.matches(query) }.sorted {
-            $0.displayName.compare($1.displayName, options: [.caseInsensitive], locale: L10n.locale) == .orderedAscending
-        }
-    }
     private var currentID: String { side == .source && selection.automaticActive(in: mode) ? "auto" : side == .source ? selection.sourceID : selection.targetID }
-    private func resultingSource(_ language: TranslationLanguage) -> SpeechLanguage? {
-        var pair = selection
-        if side == .source { pair.selectSource(language.id) } else { pair.selectTarget(language.id) }
-        return pair.runtimeSource
+
+    private struct RowLabels {
+        let unavailable = L10n.text("Не подключён для этой модели")
+        let voiceUnavailable = L10n.text("Голосовой ввод недоступен · используйте текст")
+        let cameraUnavailable = L10n.text("Камера не распознаёт · используйте текст")
+        let recognizes = L10n.text("Распознавание речи поддерживается")
+        let recognitionPack = L10n.text("Распознавание речи: скачайте пакет Meta")
+        let noRecognition = L10n.text("Распознавание речи недоступно")
+        let noVoice = L10n.text("Озвучка недоступна")
+        let checkingVoice = L10n.text("Озвучка поддерживается, проверяю голос")
+        let readyVoice = L10n.text("Озвучка готова")
+        let missingVoice = L10n.text("Озвучка: скачайте выбранный голос")
+        let voiceLabel = L10n.text("Голоса: ")
+        let downloadVoice = L10n.text("Скачать голос: ")
+        let busy = L10n.text("Загрузка")
+        let unavailableValue = L10n.text("Недоступно")
+        let checking = L10n.text("Проверка")
+        let ready = L10n.text("Готов")
+        let download = L10n.text("Скачать")
+        let speechLabel = L10n.text("Речь")
+        let removeFavorite = L10n.text("Убрать из избранных: ")
+        let addFavorite = L10n.text("В избранные: ")
+        let favorite = L10n.text("Избранный")
+        let notFavorite = L10n.text("Не избранный")
     }
-    private func compactPack(_ language: SpeechLanguage) -> TinyASRPack? {
-        guard app.recognitionPreference == .tinyASR else { return nil }
+    private struct RowContext {
+        let online: Bool
+        let prefersVox: Bool
+        let automatic: Bool
+        let recognition: RecognitionPreference
+        let restored: Bool
+        let hasOmnilingual: Bool
+        let favoriteIDs: Set<String>
+        let currentID: String
+        let labels: RowLabels
+    }
+    private struct RowData {
+        let entry: LanguageSearchIndex.Row
+        let limitation: String?
+        let recognizes: Bool
+        let voiceReady: Bool
+        let restored: Bool
+        let busy: Bool
+        let voiceItems: [ModelDownloader]
+        let current: Bool
+        let favorite: Bool
+        let capability: String
+        let labels: RowLabels
+    }
+    private func compactPack(_ language: SpeechLanguage, recognition: RecognitionPreference) -> TinyASRPack? {
+        guard recognition == .tinyASR else { return nil }
         return TinyASRPack.pack(for: language)
     }
-    private func canRecognize(_ language: TranslationLanguage) -> Bool {
-        guard let code = SpeechLanguage(rawValue: language.id) else { return false }
-        return code.supportsRecognition || compactPack(code) != nil
-    }
-    private func limitation(_ language: TranslationLanguage) -> String? {
-        if mode != .voice && online { return nil }
-        guard independentOfLocalModel || language.connected(to: model) else { return L10n.text("Не подключён для этой модели") }
+    private func limitation(_ language: TranslationLanguage, context: RowContext) -> String? {
+        if mode != .voice && context.online { return nil }
+        guard context.automatic || language.connected(to: model) else { return context.labels.unavailable }
         var candidate = selection
         if side == .source { candidate.selectSource(language.id) } else { candidate.selectTarget(language.id) }
-        if packages.prefersVox, !online, let target = candidate.runtimeTarget,
+        if context.prefersVox, !context.online, let target = candidate.runtimeTarget,
            VoxNexus.modelForPair(source: candidate.automaticRequested ? nil : candidate.runtimeSource,
-                                  target: target) == nil {
-            return L10n.text("Не подключён для этой модели")
+                                  target: target) == nil { return context.labels.unavailable }
+        guard let source = candidate.runtimeSource else { return nil }
+        if mode == .voice && !source.supportsRecognition && compactPack(source, recognition: context.recognition) == nil {
+            return context.labels.voiceUnavailable
         }
-        guard let source = resultingSource(language) else { return nil }
-        if mode == .voice && !source.supportsRecognition && compactPack(source) == nil { return L10n.text("Голосовой ввод недоступен · используйте текст") }
-        if mode == .camera && !HybridOCR.supports(source) && source != .russian && source != .english { return L10n.text("Камера не распознаёт · используйте текст") }
+        if mode == .camera && !HybridOCR.supports(source) && source != .russian && source != .english {
+            return context.labels.cameraUnavailable
+        }
         return nil
     }
-    private var rowTitleFont: Font {
-        #if os(macOS)
-        .system(size: 18)
-        #else
-        .body
-        #endif
+    private func rowData(_ entry: LanguageSearchIndex.Row, context: RowContext) -> RowData {
+        let language = entry.language
+        let runtime = SpeechLanguage(rawValue: language.id)
+        let compact = runtime.flatMap { compactPack($0, recognition: context.recognition) } != nil
+        let recognizes = runtime?.supportsRecognition == true || compact
+        let speech = compact ? context.labels.recognizes + " · tinyasr"
+            : recognizes ? (language.whisperCode == nil && !context.hasOmnilingual ? context.labels.recognitionPack : context.labels.recognizes)
+            : context.labels.noRecognition
+        var ready = false
+        var items: [ModelDownloader] = []
+        if let runtime, language.hasVoice, runtime.hasVoice {
+            let item = packages.selectedVoice(runtime)
+            ready = packages.voiceDirectories[item.model.id] != nil
+            if !ready { items = packages.components(item) }
+        }
+        let busy = items.contains { $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase) }
+        let voice = !language.hasVoice ? context.labels.noVoice : !context.restored ? context.labels.checkingVoice
+            : ready ? context.labels.readyVoice : context.labels.missingVoice
+        return RowData(entry: entry, limitation: limitation(language, context: context),
+                       recognizes: recognizes, voiceReady: ready, restored: context.restored, busy: busy,
+                       voiceItems: items, current: context.currentID == language.id,
+                       favorite: context.favoriteIDs.contains(language.id),
+                       capability: speech + ". " + voice, labels: context.labels)
     }
+    #if os(iOS)
+    @ScaledMetric(relativeTo: .body) private var symbolSize: CGFloat = 17
+    #endif
     private var symbolFont: Font {
         #if os(macOS)
         .system(size: 20)
         #else
-        .body
+        // Symbols share fixed 44 pt actions. Keep their badges inside the gap.
+        .system(size: min(symbolSize, 22))
         #endif
     }
     private func voiceSymbol(available: Bool = true, badge: String? = nil) -> some View {
@@ -190,10 +381,40 @@ struct LanguageSearchSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
         }.font(AppPlatform.panelCaption).foregroundStyle(.secondary)
     }
+    private var pickerTitle: String {
+        side == .source ? L10n.text("Исходный язык") : L10n.text("Язык перевода")
+    }
+    @ViewBuilder private func presentation<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        if dismissOverride != nil {
+            content()
+        } else {
+            NavigationStack {
+                content().navigationTitle(pickerTitle).katInlineTitle()
+            }
+        }
+    }
     var body: some View {
-        NavigationStack {
+        let onlineMode = online
+        let prefersVox = packages.prefersVox
+        let automatic = packages.autoTranslation || prefersVox || onlineMode
+        let index = LanguagePickerCatalogCache.index(model: model, automatic: automatic, online: onlineMode,
+                                                       interfaceLanguage: L10n.language)
+        let favoriteIDs = favorites
+        let groups = index.groups(query: query, favoriteIDs: favoriteIDs)
+        let context = RowContext(online: onlineMode, prefersVox: prefersVox, automatic: automatic,
+                                 recognition: app.recognitionPreference, restored: packages.restored,
+                                 hasOmnilingual: packages.omnilingualDirectory != nil, favoriteIDs: favoriteIDs,
+                                 currentID: currentID, labels: RowLabels())
+        presentation {
             VStack(spacing: 0) {
                 #if os(macOS)
+                if dismissOverride != nil {
+                    Text(pickerTitle).font(AppPlatform.panelHeading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, 24).padding(.trailing, 52)
+                        .frame(height: 48)
+                    Divider()
+                }
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                     TextField(L10n.text("Название или код языка"), text: $query)
@@ -207,93 +428,79 @@ struct LanguageSearchSheet: View {
                     .onAppear { searchFocused = true }
                 #endif
             List {
-                if side == .source {
-                    Section {
-                        Button {
-                            selection.automaticRequested = true
-                            dismiss()
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "globe").font(symbolFont).frame(width: 34, height: 34)
-                                Text(L10n.text("Авто")).font(rowTitleFont)
-                                Spacer()
-                                if selection.automaticActive(in: mode) { Image(systemName: "checkmark").foregroundStyle(.tint) }
-                            }.frame(minHeight: 44).contentShape(Rectangle())
-                        }.buttonStyle(.plain).disabled(!selection.supportsAutomatic)
-                            .accessibilityIdentifier("language.option.auto")
+                if showOverview {
+                    if side == .source {
+                        Section {
+                            Button {
+                                selection.automaticRequested = true
+                                closeSheet()
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: "globe").font(symbolFont).frame(width: 34, height: 34)
+                                    Text(L10n.text("Авто")).font(AppPlatform.languageRowTitle)
+                                    Spacer()
+                                    if selection.automaticActive(in: mode) { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                                }.frame(minHeight: 44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).disabled(!selection.supportsAutomatic)
+                                .accessibilityIdentifier("language.option.auto")
+                        }
                     }
-                }
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
-                        let count = online ? TranslationLanguage.online.count : TranslationLanguage.selectable(for: model, automatic: independentOfLocalModel).count
-                        let label = online ? "ChatGPT" : independentOfLocalModel ? L10n.text("Офлайн") : model.title
-                        Text(label + L10n.text(" · в текстовом режиме: \(count)")).font(AppPlatform.panelFootnote)
-                        Button {
-                            withAnimation(.easeInOut(duration: 0.15)) { showIconLegend.toggle() }
-                        } label: {
-                            HStack(spacing: 8) {
-                                Image(systemName: showIconLegend ? "chevron.down" : "chevron.right").foregroundStyle(.tint)
-                                Text(L10n.text("О значках и поддержке языков"))
-                                Spacer(minLength: 0)
-                            }.frame(minHeight: 44).contentShape(Rectangle())
-                        }.buttonStyle(.plain).font(AppPlatform.panelCaption)
-                            .accessibilityIdentifier("language.legend")
-                        if showIconLegend {
-                            VStack(alignment: .leading, spacing: 8) {
-                                iconLegend
-                                Text(model == .qwen9B ? L10n.text("Расширенный список для пробного перевода. Качество новых языков на телефоне ещё не проверено, включая балийский.") : L10n.text("Новые языки подключены по списку модели. Качество перевода на телефоне ещё не проверено для каждой пары."))
-                            }.font(AppPlatform.panelCaption).foregroundStyle(.secondary).padding(.top, 6)
+                    Section {
+                        VStack(alignment: .leading, spacing: 10) {
+                            let count = index.rows.count
+                            let label = onlineMode ? "ChatGPT" : automatic ? L10n.text("Офлайн") : model.title
+                            Text(label + L10n.text(" · в текстовом режиме: \(count)")).font(AppPlatform.panelFootnote)
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.15)) { showIconLegend.toggle() }
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: showIconLegend ? "chevron.down" : "chevron.right").foregroundStyle(.tint)
+                                    Text(L10n.text("О значках и поддержке языков"))
+                                    Spacer(minLength: 0)
+                                }.frame(minHeight: 44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).font(AppPlatform.panelCaption)
+                                .accessibilityIdentifier("language.legend")
+                            if showIconLegend {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    iconLegend
+                                    Text(model == .qwen9B ? L10n.text("Расширенный список для пробного перевода. Качество новых языков на телефоне ещё не проверено, включая балийский.") : L10n.text("Новые языки подключены по списку модели. Качество перевода на телефоне ещё не проверено для каждой пары."))
+                                }.font(AppPlatform.panelCaption).foregroundStyle(.secondary).padding(.top, 6)
+                            }
                         }
                     }
                 }
-                if matches.isEmpty { Text(L10n.text("Язык не найден")).foregroundStyle(.secondary) }
-                if !matches.filter({ favorites.contains($0.id) }).isEmpty {
+                if groups.isEmpty { Text(L10n.text("Язык не найден")).foregroundStyle(.secondary) }
+                if !groups.favorites.isEmpty {
                     Section(L10n.text("Избранные")) {
-                        ForEach(matches.filter { favorites.contains($0.id) }) { language in languageRow(language) }
+                        ForEach(groups.favorites) { entry in languageRow(rowData(entry, context: context)) }
                     }
                 }
                 Section(L10n.text("Все языки")) {
-                    ForEach(matches.filter { !favorites.contains($0.id) }) { language in languageRow(language) }
+                    ForEach(groups.others) { entry in languageRow(rowData(entry, context: context)) }
                 }
             }
             .katScreenSurface()
             }
-            .navigationTitle(side == .source ? L10n.text("Исходный язык") : L10n.text("Язык перевода"))
-            .katInlineTitle()
             #if os(iOS)
             .searchable(text: $query, placement: AppPlatform.searchPlacement, prompt: L10n.text("Название или код языка"))
             #endif
             .sheet(isPresented: Binding(get: { voiceLanguage != nil }, set: { if !$0 { voiceLanguage = nil } })) {
                 SettingsView(model: app, initialPage: .voices, initialVoiceLanguage: voiceLanguage)
             }
-            .katDoneToolbar(identifier: "language.close") { dismiss() }
-        }.katSheetClose(identifier: "language.close", maxWidth: 560, maxHeight: 640) { dismiss() }
-    }
-    private func voiceReady(_ language: TranslationLanguage) -> Bool {
-        guard let runtime = SpeechLanguage(rawValue: language.id) else { return false }
-        return packages.canSpeak(runtime)
-    }
-    private func capabilityDescription(_ language: TranslationLanguage) -> String {
-        let speech: String
-        if let code = SpeechLanguage(rawValue: language.id), compactPack(code) != nil {
-            speech = L10n.text("Распознавание речи поддерживается") + " · tinyasr"
-        } else {
-            speech = canRecognize(language) ? (language.whisperCode == nil && packages.omnilingualDirectory == nil ? L10n.text("Распознавание речи: скачайте пакет Meta") : L10n.text("Распознавание речи поддерживается")) : L10n.text("Распознавание речи недоступно")
+            .katDoneToolbar(identifier: "language.close") { closeSheet() }
+        }.katSheetClose(identifier: "language.close", maxWidth: 560, maxHeight: 640) { closeSheet() }
+        #if os(macOS)
+        .background {
+            if dismissOverride == nil {
+                LanguageSheetOutsideClick(enabled: voiceLanguage == nil) { closeSheet() }
+                    .frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
+            }
         }
-        let voice: String
-        if !language.hasVoice { voice = L10n.text("Озвучка недоступна") }
-        else if !packages.restored { voice = L10n.text("Озвучка поддерживается, проверяю голос") }
-        else { voice = voiceReady(language) ? L10n.text("Озвучка готова") : L10n.text("Озвучка: скачайте выбранный голос") }
-        return speech + ". " + voice
+        #endif
     }
-    private func voiceDownloadFiles(_ language: TranslationLanguage) -> [ModelDownloader] {
-        guard let runtime = SpeechLanguage(rawValue: language.id), runtime.hasVoice, !packages.canSpeak(runtime) else { return [] }
-        return packages.components(packages.selectedVoice(runtime))
-    }
-    private func voiceButton(_ language: TranslationLanguage) -> some View {
-        let items = voiceDownloadFiles(language)
-        let busy = items.contains { $0.isManaging || packages.installing.contains($0.model.id) || [.checking, .downloading].contains($0.state.phase) }
-        return DownloadButton(items: items, action: {
+    private func voiceButton(_ row: RowData) -> some View {
+        let language = row.entry.language
+        return DownloadButton(items: row.voiceItems, action: {
             guard let runtime = SpeechLanguage(rawValue: language.id), runtime.hasVoice else { return }
             if !packages.canSpeak(runtime) {
                 #if os(iOS)
@@ -306,21 +513,22 @@ struct LanguageSearchSheet: View {
             voiceLanguage = runtime
         }) {
             Group {
-                if busy { ProgressView().controlSize(.small) }
+                if row.busy { ProgressView().controlSize(.small) }
                 else {
                     voiceSymbol(available: language.hasVoice,
-                                badge: language.hasVoice && (!packages.restored || !voiceReady(language)) ? (packages.restored ? "arrow.down.circle.fill" : "clock.fill") : nil)
+                                badge: language.hasVoice && (!row.restored || !row.voiceReady) ? (row.restored ? "arrow.down.circle.fill" : "clock.fill") : nil)
                 }
             }.frame(width: 44, height: 44)
-        }.buttonStyle(.borderless).disabled(!language.hasVoice || !packages.restored || busy)
+        }.buttonStyle(.borderless).disabled(!language.hasVoice || !row.restored || row.busy)
             .accessibilityIdentifier("language.voice." + language.id)
-            .accessibilityLabel((voiceReady(language) ? L10n.text("Голоса: ") : L10n.text("Скачать голос: ")) + language.displayName)
-            .accessibilityValue(busy ? L10n.text("Загрузка") : !language.hasVoice ? L10n.text("Недоступно") : !packages.restored ? L10n.text("Проверка") : voiceReady(language) ? L10n.text("Готов") : L10n.text("Скачать"))
+            .accessibilityLabel((row.voiceReady ? row.labels.voiceLabel : row.labels.downloadVoice) + row.entry.title)
+            .accessibilityValue(row.busy ? row.labels.busy : !language.hasVoice ? row.labels.unavailableValue : !row.restored ? row.labels.checking : row.voiceReady ? row.labels.ready : row.labels.download)
     }
-    private func languageSelectionButton(_ language: TranslationLanguage) -> some View {
-        Button {
+    private func languageSelectionButton(_ row: RowData) -> some View {
+        let language = row.entry.language
+        return Button {
             if side == .source { selection.selectSource(language.id) } else { selection.selectTarget(language.id) }
-            dismiss()
+            closeSheet()
         } label: {
             HStack(alignment: .center, spacing: 8) {
                 #if os(macOS)
@@ -329,42 +537,51 @@ struct LanguageSearchSheet: View {
                 LanguageFlagBadge(languageID: language.id)
                 #endif
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(language.displayName).font(rowTitleFont).foregroundStyle(.primary)
-                    Text(L10n.language == "ru" ? language.englishName : language.nativeName).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                    if let reason = limitation(language) {
+                    Text(row.entry.title).font(AppPlatform.languageRowTitle).foregroundStyle(.primary)
+                    Text(row.entry.subtitle).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                    if let reason = row.limitation {
                         Text(reason).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                     }
                 }
                 Spacer(minLength: 8)
-                if currentID == language.id { Image(systemName: "checkmark").font(symbolFont).foregroundStyle(.tint) }
+                if row.current { Image(systemName: "checkmark").font(symbolFont).foregroundStyle(.tint) }
             }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-        }.buttonStyle(.plain).disabled(limitation(language) != nil)
+        }.buttonStyle(.plain).disabled(row.limitation != nil)
             .accessibilityIdentifier("language.option." + language.id)
-            .accessibilityValue(capabilityDescription(language))
+            .accessibilityValue(row.capability)
     }
-    private func languageActions(_ language: TranslationLanguage) -> some View {
+    private func languageActions(_ row: RowData) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: canRecognize(language) ? "mic.fill" : "mic.slash")
-                .foregroundStyle(canRecognize(language) ? Color.accentColor : Color.secondary)
+            Image(systemName: row.recognizes ? "mic.fill" : "mic.slash")
+                .foregroundStyle(row.recognizes ? Color.accentColor : Color.secondary)
                 .font(symbolFont).frame(width: 28, height: 44)
-                .accessibilityLabel(L10n.text("Речь"))
-                .accessibilityIdentifier("language.speech." + language.id)
-            voiceButton(language)
-            Button { toggleFavorite(language.id) } label: {
-                Image(systemName: favorites.contains(language.id) ? "star.fill" : "star")
+                .accessibilityLabel(row.labels.speechLabel)
+                .accessibilityIdentifier("language.speech." + row.entry.id)
+            voiceButton(row)
+            Button { toggleFavorite(row.entry.id) } label: {
+                Image(systemName: row.favorite ? "star.fill" : "star")
                     .font(symbolFont)
                     .frame(width: 44, height: 44)
             }.buttonStyle(.borderless)
-                .accessibilityLabel((favorites.contains(language.id) ? L10n.text("Убрать из избранных: ") : L10n.text("В избранные: ")) + language.displayName)
-                .accessibilityIdentifier("language.favorite." + language.id)
-                .accessibilityValue(favorites.contains(language.id) ? L10n.text("Избранный") : L10n.text("Не избранный"))
+                .accessibilityLabel((row.favorite ? row.labels.removeFavorite : row.labels.addFavorite) + row.entry.title)
+                .accessibilityIdentifier("language.favorite." + row.entry.id)
+                .accessibilityValue(row.favorite ? row.labels.favorite : row.labels.notFavorite)
         }
     }
-    private func languageRow(_ language: TranslationLanguage) -> some View {
-        LanguageRowLayout {
-            languageSelectionButton(language)
-            languageActions(language).fixedSize()
+    @ViewBuilder private func languageRow(_ row: RowData) -> some View {
+        #if os(macOS)
+        // The desktop rows can wrap their labels naturally. Avoid measuring a
+        // complete interactive row several times in a custom Layout on scroll.
+        HStack(spacing: 8) {
+            languageSelectionButton(row)
+            languageActions(row).fixedSize()
         }
+        #else
+        LanguageRowLayout {
+            languageSelectionButton(row)
+            languageActions(row).fixedSize()
+        }
+        #endif
     }
 }
 

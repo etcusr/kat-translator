@@ -50,6 +50,14 @@ enum DeviceProbe {
             }
     }
 
+    /// Only a complete, saved profile of the current mobile hardware qualifies.
+    static var accuracySwitchEligible: Bool {
+        guard let profile = saved, profile.hardwareClass == hardwareClass, profile.strong,
+              profile.cpuGbps > 0, profile.gpuGbps > 0,
+              let speech = profile.projectionGFLOPS, speech > 0 else { return false }
+        return true
+    }
+
     static func isStrong(_ estimate9B: Double) -> Bool {
         estimate9B >= strongTokensPerSecond && ProcessInfo.processInfo.physicalMemory >= strongMemoryBytes
     }

@@ -8,6 +8,31 @@ final class TextSegmentsTests: XCTestCase {
         XCTAssertEqual(parts.joined(), input)
         XCTAssertTrue(parts.allSatisfy { !$0.isEmpty && $0.utf8.count <= 140 })
     }
+    func testBudgetDoesNotCutDecimalOrGroupedNumber() throws {
+        for (text, number) in [
+            ("please leave exactly 123.45 EUR before the visit", "123.45"),
+            ("сохранить значение 98.76 мм без округления", "98.76"),
+            ("甲乙丙丁戊123.45己庚辛壬癸", "123.45"),
+            ("甲乙丙丁戊12,345己庚辛壬癸", "12,345"),
+            ("الرقم المحدد ١٢٣.٤٥ وحدة", "١٢٣.٤٥")
+        ] {
+            let halves = try TextSegments.bisect(text)
+            XCTAssertEqual(halves.0 + halves.1, text)
+            XCTAssertTrue(halves.0.contains(number) || halves.1.contains(number), text)
+            let parts = try TextSegments.split(text) { $0.count <= 30 }
+            XCTAssertEqual(parts.joined(), text)
+            XCTAssertTrue(parts.contains { $0.contains(number) }, text)
+        }
+        let clause = try TextSegments.bisect("Please ask them for a refund of 123.45 EUR; then confirm the other details")
+        XCTAssertTrue(clause.0.hasSuffix("123.45 EUR;"))
+        let ordinary = try TextSegments.bisect("This is step 12. Next comes the review")
+        XCTAssertTrue(ordinary.0.hasSuffix("12."))
+        let cjk = try TextSegments.bisect("第一段落。下一段落还有一些内容")
+        XCTAssertTrue(cjk.0.hasSuffix("。"))
+        let dense = try TextSegments.split("12345678901234567890") { $0.count <= 4 }
+        XCTAssertEqual(dense.joined(), "12345678901234567890")
+        XCTAssertTrue(dense.allSatisfy { $0.count <= 4 })
+    }
     func testImpossibleBudgetThrowsInsteadOfLosingText() {
         XCTAssertThrowsError(try TextSegments.split("Я") { $0.utf8.count <= 1 })
     }

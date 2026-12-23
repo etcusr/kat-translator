@@ -22,7 +22,38 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.5.0</string>
+	<string>1.6.0</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Audio message</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.audio</string>
+				<string>org.xiph.ogg-audio</string>
+				<string>org.xiph.opus</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.image</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -35,7 +66,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>87</string>
+	<string>132</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>app.kattranslator.model-download.*</string>
@@ -51,7 +82,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Камера нужна для перевода текста. В режимах «Авто» и «Онлайн» выбранный снимок отправляется в OpenAI.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Kat распознаёт речь на устройстве. В режиме «Онлайн» в ChatGPT отправляется только текст реплики.</string>
+	<string>Запись речи для распознавания непосредственно на устройстве. Голос не отправляется на сервер.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Сохранение выбранного снимка с переводом в Фото.</string>
 	<key>NSSupportsLiveActivities</key>

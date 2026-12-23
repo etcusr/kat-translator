@@ -49,7 +49,12 @@ private final class VoxLibrary: @unchecked Sendable {
         UnsafePointer<CChar>, UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>, UnsafeMutablePointer<Double>) -> Int32
     let load: Load
     let release, cancel: Operation
+    typealias Prefix = @convention(c) (UnsafePointer<CChar>?, UnsafeMutableRawPointer?) -> Bool
+    typealias TranslateStream = @convention(c) (OpaquePointer, UnsafePointer<CChar>, UnsafePointer<CChar>,
+        UnsafePointer<CChar>, UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>, UnsafeMutablePointer<Double>,
+        Prefix, UnsafeMutableRawPointer?) -> Int32
     let translate: Translate
+    let translateStream: TranslateStream?
     // Keep the native image resident. The library registers Objective-C classes
     // and Metal backends. Only model contexts are released when switching.
     static let shared = try? VoxLibrary()
@@ -63,9 +68,31 @@ private final class VoxLibrary: @unchecked Sendable {
         release = unsafeBitCast(close, to: Operation.self)
         cancel = unsafeBitCast(stop, to: Operation.self)
         translate = unsafeBitCast(run, to: Translate.self)
+        translateStream = dlsym(library, "kat_vox_translate_stream").map { unsafeBitCast($0, to: TranslateStream.self) }
     }
 }
 
+// The native ABI invokes this synchronously on the calling thread only.
+private final class VoxPrefixSink: @unchecked Sendable {
+    private let cancelled: @Sendable () -> Bool
+    private let publish: @Sendable (String) -> Void
+    private var last: Double?
+    init(cancelled: @escaping @Sendable () -> Bool, publish: @escaping @Sendable (String) -> Void) {
+        self.cancelled = cancelled; self.publish = publish
+    }
+    func receive(_ value: UnsafePointer<CChar>?) -> Bool {
+        guard !cancelled(), !Task.isCancelled else { return false }
+        let now = ProcessInfo.processInfo.systemUptime
+        if let last, now-last < 0.1 { return true }
+        guard let value, let text=String(validatingUTF8:value), !text.isEmpty else { return true }
+        last = now; publish(text)
+        return true
+    }
+}
+private let voxPrefixCallback: VoxLibrary.Prefix = { text, data in
+    guard let data else { return false }
+    return Unmanaged<VoxPrefixSink>.fromOpaque(data).takeUnretainedValue().receive(text)
+}
 private final class VoxContext: @unchecked Sendable {
     let library: VoxLibrary
     let pointer: OpaquePointer
@@ -135,6 +162,16 @@ public actor VoxTranslationBackend: TranslationBackend {
     public func translate(text: String, source: SpeechLanguage, target: SpeechLanguage,
                           progress: @escaping @Sendable (TranslationProgress) -> Void,
                           partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
+        try await translateImpl(text: text, source: source, target: target, progress: progress, partial: partial, provisional: false)
+    }
+    public func translateProvisional(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                                    progress: @escaping @Sendable (TranslationProgress) -> Void,
+                                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
+        try await translateImpl(text: text, source: source, target: target, progress: progress, partial: partial, provisional: true)
+    }
+    private func translateImpl(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                               progress: @escaping @Sendable (TranslationProgress) -> Void,
+                               partial: @escaping @Sendable (String) -> Void, provisional: Bool) async throws -> TranslationResult {
         guard let context else { throw PipelineError.modelLoad }
         guard TranslationModel.voxNexus.supports(source: source, target: target) else { throw PipelineError.modelLanguageUnavailable }
         guard !text.utf8.contains(0), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -151,12 +188,30 @@ public actor VoxTranslationBackend: TranslationBackend {
             try Task.checkCancellation()
             guard ticket == interruption.ticket() else { throw CancellationError() }
             let raw = piece.trimmingCharacters(in: .whitespacesAndNewlines)
-            let input = VoxThaiInput.prepare(raw, source: source, target: target)
+            let timeNormalized = VoxSpokenClock.prepare(raw, source: source, target: target,
+                allowUnpunctuatedEnd: raw == text.trimmingCharacters(in: .whitespacesAndNewlines))
+            let decimalNormalized = VoxDecimalInput.prepare(timeNormalized, source: source, target: target,
+                completeInput: raw == text.trimmingCharacters(in: .whitespacesAndNewlines))
+            let input = VoxThaiInput.prepare(decimalNormalized, source: source, target: target)
             if input.isEmpty { work.completeCurrent(); progress(work.progress); continue }
             var output: UnsafeMutablePointer<CChar>?
             var seconds = 0.0
             let offset = ProcessInfo.processInfo.systemUptime - start
-            let code = context.library.translate(context.pointer, input, source.rawValue, target.rawValue, &output, &seconds)
+            let code: Int32
+            if provisional, let stream = context.library.translateStream {
+                let committed = result
+                let separator = committed.isEmpty ? "" : piece.prefix(while: \.isWhitespace).contains("\n") ? "\n\n" : " "
+                let interruption = self.interruption
+                let sink = VoxPrefixSink(cancelled: { interruption.ticket() != ticket }, publish: { prefix in
+                    partial(committed + separator + prefix)
+                })
+                code = withExtendedLifetime(sink) {
+                    stream(context.pointer, input, source.rawValue, target.rawValue, &output, &seconds,
+                           voxPrefixCallback, Unmanaged.passUnretained(sink).toOpaque())
+                }
+            } else {
+                code = context.library.translate(context.pointer, input, source.rawValue, target.rawValue, &output, &seconds)
+            }
             defer { if let output { free(output) } }
             try Task.checkCancellation()
             guard ticket == interruption.ticket(), code != 7 else { throw CancellationError() }
@@ -164,6 +219,7 @@ public actor VoxTranslationBackend: TranslationBackend {
                 // Both encoder overflow and truncated generation must be retried.
                 guard input.count > 1 else { throw PipelineError.tooLong }
                 try work.splitCurrent()
+                if provisional { partial(result) }
                 progress(work.progress)
                 continue
             }
@@ -172,7 +228,13 @@ public actor VoxTranslationBackend: TranslationBackend {
                   !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
             if first == nil { first = offset + seconds }
             if !result.isEmpty { result += piece.prefix(while: \.isWhitespace).contains("\n") ? "\n\n" : " " }
-            result += answer
+            let completeInput = raw == text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let restored = VoxVietnameseStreet.restore(answer, original: raw, source: source, target: target,
+                completeInput: completeInput)
+            let scaled = VoxChineseScale.restore(restored, original: raw, source: source, target: target,
+                completeInput: completeInput)
+            result += VoxExactCount.restore(scaled, original: raw, source: source, target: target,
+                completeInput: completeInput)
             work.completeCurrent()
             progress(work.progress)
             partial(result)

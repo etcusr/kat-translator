@@ -1,0 +1,5 @@
+# Public source snapshot — 23 December 2026
+
+This snapshot has the previous public main commit as its only parent. It contains the current reviewed application sources, catalogs, build scripts, synthetic test fixtures, required third-party notices and updated bilingual release documentation. It deliberately omits unpublished raw test logs and screenshots, internal operation notes, local paths and machine identifiers, signing material, downloaded weights, temporary build outputs and alternative media previews. The previous public source kit and historical documents remain available. Historical benchmark links that were not included point to the release summary, not to the underlying private evidence. The two fixed UUID literal fixtures describe synthetic history; the public Shortcuts templates contain workflow action UUIDs. Image fixtures contain synthetic travel text and food labels, and have no metadata chunks.
+
+The source snapshot itself is not a binary release or an App Store submission. Availability and checksums are recorded separately after actual release verification. All published histories and previous public refs are unchanged.

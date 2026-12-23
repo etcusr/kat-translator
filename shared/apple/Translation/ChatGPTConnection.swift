@@ -32,21 +32,26 @@ private enum PlanStore {
         var item: CFTypeRef?
         let status = SecItemCopyMatching(request as CFDictionary, &item)
         if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess, let bytes = item as? Data else { throw PlanFailure.denied }
-        return try JSONDecoder().decode(PlanRecord.self, from: bytes)
+        guard status == errSecSuccess else { throw PlanFailure.credentialStoreFailure(status) }
+        guard let bytes = item as? Data, let record = try? JSONDecoder().decode(PlanRecord.self, from: bytes) else {
+            // A malformed or unavailable protected record is not an empty account.
+            // Preserve it rather than silently replacing or logging it.
+            throw PlanFailure.credentialStorage
+        }
+        return record
     }
 
     static func write(_ value: PlanRecord) throws {
+        guard let bytes = try? JSONEncoder().encode(value) else { throw PlanFailure.credentialStorage }
         let fields: [String:Any] = [
-            kSecValueData as String: try JSONEncoder().encode(value),
+            kSecValueData as String: bytes,
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         ]
         let status = SecItemUpdate(query as CFDictionary, fields as CFDictionary)
         if status == errSecItemNotFound {
-            guard SecItemAdd(query.merging(fields) { _, b in b } as CFDictionary, nil) == errSecSuccess else {
-                throw PlanFailure.denied
-            }
-        } else if status != errSecSuccess { throw PlanFailure.denied }
+            let added = SecItemAdd(query.merging(fields) { _, b in b } as CFDictionary, nil)
+            guard added == errSecSuccess else { throw PlanFailure.credentialStoreFailure(added) }
+        } else if status != errSecSuccess { throw PlanFailure.credentialStoreFailure(status) }
     }
 }
 
@@ -283,12 +288,14 @@ actor ChatGPTConnection {
         }
     }
 
-    func translate(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage) async throws -> PlanTranslation {
+    func translate(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage, tone: TranslationTone = .natural,
+                   fastText: Bool = false, preview: PlanRouter.Preview? = nil) async throws -> PlanTranslation {
+        let started = ProcessInfo.processInfo.systemUptime
         let expected = version
         let grant = try await current()
         guard expected == version else { throw CancellationError() }
         do {
-            return try await perform(input, source: source, target: target, grant: grant, expected: expected)
+            return try await perform(input, source: source, target: target, tone: tone, grant: grant, expected: expected, started: started, fastText: fastText, preview: preview)
         } catch PlanFailure.signedOut {
             // A 401 can arrive before local expiry. Refresh once, without replaying timeouts or partial replies.
             try Task.checkCancellation()
@@ -296,14 +303,57 @@ actor ChatGPTConnection {
             discardCatalog()
             let renewed = try await current(rejected: grant.access)
             guard expected == version else { throw CancellationError() }
-            do { return try await perform(input, source: source, target: target, grant: renewed, expected: expected) }
+            do { return try await perform(input, source: source, target: target, tone: tone, grant: renewed, expected: expected, started: started, fastText: fastText, preview: preview) }
             catch PlanFailure.signedOut { throw PlanFailure.noPermission }
         }
     }
 
+    /// Read the SSE stream for timing, but keep the completed response as the
+    /// only authoritative output. The same ephemeral, redirect-denying session
+    /// and HTTP failure policy are used; a partial response never succeeds.
+    private func response(_ body: Data, token: String, preview: PlanRouter.Preview?) async throws -> (data: Data, firstText: Double?, seconds: Double, completionTail: Double?) {
+        try Task.checkCancellation()
+        var req = URLRequest(url: URL(string: PlanLogin.resource + "/responses")!)
+        req.httpMethod = "POST"
+        req.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        req.httpBody = body
+        let started = ProcessInfo.processInfo.systemUptime
+        let (stream, response) = try await session.bytes(for: req)
+        defer { stream.task.cancel() }
+        guard let http = response as? HTTPURLResponse else { throw PlanFailure.network }
+        guard http.statusCode == 200 else { throw PlanFailure.status(http.statusCode) }
+        var result = Data(), firstText: Double?, completed: Double?
+        var presentation = OnlineTextPreviewStream()
+        for try await line in stream.lines {
+            try Task.checkCancellation()
+            guard line.utf8.count + 1 <= 8_000_000 - result.count else { throw PlanFailure.tooLarge }
+            if firstText == nil && PlanWire.isTextDelta(line) {
+                firstText = ProcessInfo.processInfo.systemUptime - started
+            }
+            let completionLine = completed == nil && PlanWire.isCompletionLine(line)
+            if completionLine {
+                completed = ProcessInfo.processInfo.systemUptime - started
+            }
+            result.append(contentsOf: line.utf8); result.append(10)
+            if let preview {
+                let elapsed = ProcessInfo.processInfo.systemUptime-started
+                let update = completed == nil ? presentation.receive(line, elapsed: elapsed) :
+                    (completionLine ? presentation.flush(elapsed: elapsed) : .unchanged)
+                if case .show(let text) = update { await preview(text) }
+            }
+        }
+        try Task.checkCancellation()
+        let elapsed = ProcessInfo.processInfo.systemUptime-started
+        return (result, firstText, elapsed, completed.map { max(0, elapsed-$0) })
+    }
+
     private func perform(_ input: PlanInput, source: SpeechLanguage?, target: SpeechLanguage,
-                         grant: PlanRecord.Grant, expected: Int) async throws -> PlanTranslation {
+                         tone: TranslationTone, grant: PlanRecord.Grant, expected: Int,
+                         started: Double, fastText: Bool, preview: PlanRouter.Preview?) async throws -> PlanTranslation {
         do {
+            let catalogStarted = ProcessInfo.processInfo.systemUptime
             let models: Data
             if let freshCatalog {
                 models = freshCatalog
@@ -316,11 +366,29 @@ actor ChatGPTConnection {
                 guard expected == version else { throw CancellationError() }
                 catalog = (Date(), models)
             }
-            let (input, model) = try PlanWire.select(input, source: source, target: target, catalog: models)
-            let body = try PlanWire.request(input, source: source, target: target, model: model)
-            let bytes = try await call(PlanLogin.resource + "/responses", token: grant.access, body: body)
+            let catalogSeconds = ProcessInfo.processInfo.systemUptime-catalogStarted
+            let measureText: Bool
+            switch input {
+            case .text, .pairedText: measureText = true
+            default: measureText = false
+            }
+            let (input, model, effort) = try PlanWire.select(input, source: source, target: target, catalog: models, fastText: fastText)
+            let body = try PlanWire.request(input, source: source, target: target, model: model, tone: tone, reasoningEffort: effort)
+            // Preserve the established microphone and image transport path.
+            if !measureText {
+                let bytes = try await call(PlanLogin.resource + "/responses", token: grant.access, body: body)
+                guard expected == version else { throw CancellationError() }
+                return try PlanWire.result(bytes, input: input, source: source)
+            }
+            let preparation = max(0, ProcessInfo.processInfo.systemUptime-started-catalogSeconds)
+            let result = try await response(body, token: grant.access, preview: preview)
             guard expected == version else { throw CancellationError() }
-            return try PlanWire.result(bytes, input: input, source: source)
+            let parseStarted = ProcessInfo.processInfo.systemUptime
+            let translated = try PlanWire.result(result.data, input: input, source: source)
+            let timing = PlanNetworkTiming(model: model, reasoningEffort: effort, preparationSeconds: preparation,
+                catalogSeconds: catalogSeconds, firstTextSeconds: result.firstText, responseSeconds: result.seconds,
+                decodeSeconds: ProcessInfo.processInfo.systemUptime-parseStarted, completionTailSeconds: result.completionTail)
+            return PlanTranslation(language: translated.language, blocks: translated.blocks, networkTiming: timing)
         } catch PlanFailure.unavailable {
             discardCatalog()
             throw PlanFailure.unavailable

@@ -10,6 +10,9 @@
 #include <mach-o/dyld.h>
 #include <pthread.h>
 static PyObject *frontend=NULL;
+// The shared Thai phonetic pipeline mutates internal tokenizer state. CPython's
+// GIL may be released inside its work; protect the whole frontend call.
+static pthread_mutex_t frontend_call = PTHREAD_MUTEX_INITIALIZER;
 static int initialize_python(const char *bundle) {
     if(!Py_IsInitialized()){
         PyPreConfig pre;PyPreConfig_InitIsolatedConfig(&pre);pre.utf8_mode=1;
@@ -64,8 +67,30 @@ int ot_wayu_frontend_init(const char *bundle) {
     pthread_mutex_unlock(&initialization);
     return result;
 }
+int ot_wayu_frontend_phonemes(const char *text, char *output, int capacity) {
+    if (!frontend || !text || !output || capacity < 2) return 0;
+    pthread_mutex_lock(&frontend_call);
+    PyGILState_STATE gil = PyGILState_Ensure();
+    PyObject *value = PyObject_CallMethod(frontend, "phonemes", "s", text);
+    int ok = 0;
+    if (value && PyUnicode_Check(value)) {
+        Py_ssize_t length = 0;
+        const char *result = PyUnicode_AsUTF8AndSize(value, &length);
+        if (result && length > 0 && length < capacity) {
+            memcpy(output, result, (size_t)length);
+            output[length] = 0;
+            ok = 1;
+        }
+    }
+    Py_XDECREF(value);
+    if (PyErr_Occurred()) PyErr_Clear();
+    PyGILState_Release(gil);
+    pthread_mutex_unlock(&frontend_call);
+    return ok;
+}
 int ot_wayu_frontend_tokens(const char *text,int64_t *tokens,int capacity) {
     if(!frontend||!text||!tokens)return -1;
+    pthread_mutex_lock(&frontend_call);
     PyGILState_STATE gil=PyGILState_Ensure();int result=-1;
     PyObject *out=PyObject_CallMethod(frontend,"tokens","s",text);
     if(out && PyList_Check(out)){
@@ -74,12 +99,13 @@ int ot_wayu_frontend_tokens(const char *text,int64_t *tokens,int capacity) {
         else {result=(int)n;for(int i=0;i<n;i++){tokens[i]=PyLong_AsLongLong(PyList_GetItem(out,i));if(PyErr_Occurred()){result=-1;break;}}}
     }
     if(PyErr_Occurred()){if(PyErr_ExceptionMatches(PyExc_OverflowError))result=-2;PyErr_Clear();}
-    Py_XDECREF(out);PyGILState_Release(gil);return result;
+    Py_XDECREF(out);PyGILState_Release(gil);pthread_mutex_unlock(&frontend_call);return result;
 }
 int ot_wayu_frontend_style(const char *path,const char *voice,int length,float *style){
     if(!frontend||!style)return 0;
+    pthread_mutex_lock(&frontend_call);
     PyGILState_STATE gil=PyGILState_Ensure();int valid=0;
     PyObject *out=PyObject_CallMethod(frontend,"style","ssi",path,voice,length);
     if(out && PyTuple_Check(out) && PyTuple_Size(out)==256){valid=1;for(int i=0;i<256;i++)style[i]=(float)PyFloat_AsDouble(PyTuple_GetItem(out,i));}
-    if(PyErr_Occurred()){valid=0;PyErr_Print();}Py_XDECREF(out);PyGILState_Release(gil);return valid;
+    if(PyErr_Occurred()){valid=0;PyErr_Print();}Py_XDECREF(out);PyGILState_Release(gil);pthread_mutex_unlock(&frontend_call);return valid;
 }

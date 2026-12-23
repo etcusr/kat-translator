@@ -20,9 +20,15 @@ import ImageIO
         self.persisted = persisted
         let saved = TranslationAccess(rawValue: UserDefaults.standard.string(forKey: Self.key) ?? "") ?? .offline
         consent = persisted ? TranslationConsent(restoring: .standard, previousMode: saved) : TranslationConsent()
-        router = PlanRouter(access: persisted ? saved : .offline) { input, source, target in
-            try await client.translate(input, source: source, target: target)
-        }
+        router = PlanRouter(access: persisted ? saved : .offline, sendWithPreview: { input, source, target, access, preview in
+            #if os(iOS)
+            let tone = TranslationTone.selected(for: access)
+            #else
+            let tone = TranslationTone.natural
+            #endif
+            let fastText = persisted && PlanFastTextPreference.enabled(in: .standard)
+            return try await client.translate(input, source: source, target: target, tone: tone, fastText: fastText, preview: preview)
+        })
     }
 
     func update() async {
@@ -111,11 +117,7 @@ struct ChatPlanLink: View {
         NavigationLink {
             ChatPlanPanel()
         } label: {
-            HStack {
-                Label(L10n.text("Перевод и ChatGPT"), systemImage: "network")
-                Spacer()
-                Text(router.access.title).foregroundStyle(.secondary)
-            }
+            SettingsCategoryLabel(title: L10n.text("Перевод и ChatGPT"), symbol: "network", color: .teal, value: router.access.title)
         }.accessibilityIdentifier("chatgpt.settings")
     }
 }
@@ -149,26 +151,66 @@ struct ChatPlanSwitch: View {
         else { account.choose(choice) }
     }
 
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var modeMenu: some View {
+        Menu {
+            ForEach(TranslationAccess.allCases, id: \.self) { choice in
+                Button { select(choice) } label: {
+                    if choice == router.access {
+                        Label(choice.title, systemImage: "checkmark")
+                    } else {
+                        Text(choice.title)
+                    }
+                }
+                .accessibilityIdentifier(accessID + choice.rawValue)
+            }
+        } label: {
+            HStack(spacing: 8) {
+                Text(router.access.title).fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.up.chevron.down").accessibilityHidden(true)
+            }
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 16).padding(.vertical, 4)
+            .frame(minHeight: 44)
+            .foregroundStyle(.black)
+            .background(KatTheme.accent, in: Capsule())
+        }
+        .accessibilityLabel(L10n.text("Режим перевода"))
+        .accessibilityValue(router.access.title)
+        .accessibilityIdentifier(accessID + "menu")
+    }
+    #endif
+
+    private var modeButtons: some View {
+        HStack(spacing: 3) {
+            ForEach(includeAuto ? TranslationAccess.allCases : router.access.quickChoices, id: \.self) { choice in
+                let selected = choice == router.access
+                Button { select(choice) } label: {
+                    Text(choice.title).font(.subheadline.weight(.semibold))
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                        .foregroundStyle(selected ? Color.black : Color.primary)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .background(selected ? KatTheme.accent : Color.clear, in: Capsule())
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier(accessID + choice.rawValue)
+            }
+        }
+        .padding(3).background(Color.secondary.opacity(0.17), in: Capsule())
+        .accessibilityElement(children: .contain).accessibilityLabel(L10n.text("Режим перевода"))
+    }
+
     var body: some View {
         VStack(spacing: 4) {
-            HStack(spacing: 3) {
-                ForEach(includeAuto ? TranslationAccess.allCases : router.access.quickChoices, id: \.self) { choice in
-                    let selected = choice == router.access
-                    Button { select(choice) } label: {
-                        Text(choice.title).font(.subheadline.weight(.semibold))
-                            .lineLimit(1).minimumScaleFactor(0.75)
-                            .foregroundStyle(selected ? Color.black : Color.primary)
-                            .frame(maxWidth: .infinity, minHeight: 36)
-                            .background(selected ? KatTheme.accent : Color.clear, in: Capsule())
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(selected ? .isSelected : [])
-                    .accessibilityIdentifier(accessID + choice.rawValue)
-                }
-            }
-            .padding(3).background(Color.secondary.opacity(0.17), in: Capsule())
-            .accessibilityElement(children: .contain).accessibilityLabel(L10n.text("Режим перевода"))
+            #if os(iOS)
+            if typeSize.isAccessibilitySize { modeMenu } else { modeButtons }
+            #else
+            modeButtons
+            #endif
             if !settings && router.enabled {
                 if voice && router.access.onlineMicrophone {
                     Text(L10n.text("Речь распознаётся на устройстве. В ChatGPT отправляется только текст."))
@@ -202,7 +244,11 @@ struct ChatPlanSwitch: View {
         .task(id: router.needsSignIn) { if router.needsSignIn { await account.update() } }
         .alert(L10n.text("Разрешить отправку в OpenAI?"), isPresented: Binding(get: { proposed != nil }, set: { if !$0 { proposed = nil } }), presenting: proposed) { selection in
             Button(signInOnApproval ? L10n.text("Разрешить и войти") : L10n.text("Разрешить")) { confirm(selection) }
+            #if os(iOS)
+            Button(L10n.text("Отмена"), role: .cancel) { proposed = nil }
+            #else
             Button(L10n.text("Отменить"), role: .cancel) { proposed = nil }
+            #endif
         } message: { selection in
             if selection.onlineMicrophone {
                 Text(L10n.text("В режиме «Онлайн» Kat отправляет в OpenAI текст, включая готовую расшифровку речи с микрофона, или выбранное изображение целиком. Звук остаётся на устройстве. Используются лимиты вашего плана ChatGPT."))
@@ -216,10 +262,16 @@ struct ChatPlanSwitch: View {
 struct ChatPlanPanel: View {
     @ObservedObject private var account = ChatAccount.shared
     @ObservedObject private var router = ChatAccount.shared.router
+    @AppStorage(PlanFastTextPreference.key) private var fastText = PlanFastTextPreference.defaultValue
     var body: some View {
         Form {
             Section {
                 ChatPlanSwitch(settings: true)
+                if router.enabled {
+                    Toggle(L10n.text("Быстрый онлайн-перевод текста"), isOn: $fastText)
+                        .accessibilityIdentifier("chatgpt.fastText")
+                    Text(L10n.text("Меньше рассуждений; качество сложных переводов может отличаться.")).font(.footnote).foregroundStyle(.secondary)
+                }
                 Text(L10n.text("Офлайн — на устройстве. Авто — сначала ChatGPT, при отсутствии связи или лимита используется скачанная модель. Онлайн — только ChatGPT."))
                 Text(L10n.text("В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные."))
             }

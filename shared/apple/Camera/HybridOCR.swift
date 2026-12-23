@@ -38,7 +38,7 @@ final class HybridOCR: @unchecked Sendable {
     static func supports(_ language: SpeechLanguage) -> Bool {
         recognitionLanguages.contains { $0 == language.rawValue || $0.hasPrefix(language.rawValue + "-") }
     }
-    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false, readingOrder: ImageReadingOrder = .standard) async throws -> OCRObservation {
+    func recognize(_ image: CGImage, source: SpeechLanguage?, forceOpen: Bool, modelURL: URL?, mergeParagraphs: Bool = false, readingOrder: ImageReadingOrder = .standard, cpuOnly: Bool = false) async throws -> OCRObservation {
         try Task.checkCancellation()
         let cancellation = OCRCancellation()
         return try await withTaskCancellationHandler {
@@ -50,6 +50,15 @@ final class HybridOCR: @unchecked Sendable {
                 let useVision = !forceOpen && (source.map(Self.supports) ?? true)
                 if useVision {
                     let request = VNRecognizeTextRequest(); request.recognitionLevel = .accurate
+                    if cpuOnly {
+                        request.preferBackgroundProcessing = true
+                        for (stage, devices) in try request.supportedComputeStageDevices {
+                            guard let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) else {
+                                throw CameraError.recognition
+                            }
+                            request.setComputeDevice(cpu, for: stage)
+                        }
+                    }
                     request.automaticallyDetectsLanguage = source == nil
                     if let source {
                         guard let supported = try request.supportedRecognitionLanguages().first(where: { $0.hasPrefix(source.rawValue) }) else { throw CameraError.recognition }
@@ -107,7 +116,8 @@ final class HybridOCR: @unchecked Sendable {
                 }
                 try cancellation.check()
                 let structured = ImageTextLayout.structuredBlocks(blocks, order: readingOrder)
-                let ordered = structured ?? (mergeParagraphs ? ImageTextLayout.paragraphs(blocks) : Self.group(blocks))
+                let ordered = structured ?? ImageTextLayout.shortGridRows(blocks) ??
+                    (mergeParagraphs ? ImageTextLayout.paragraphs(blocks) : Self.group(blocks))
                 try cancellation.check()
                 c.resume(returning: OCRObservation(blocks: ordered, engine: useVision ? "Apple Vision" : "PP-OCRv5", processingSeconds: ProcessInfo.processInfo.systemUptime - recognitionStarted, appliedReadingOrder: structured == nil ? .standard : readingOrder))
             } catch { c.resume(throwing: error) }

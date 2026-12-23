@@ -18,3 +18,19 @@ public enum ModelMemoryAdvice {
         }
     }
 }
+
+/// Shared policy for the optional quality switch. It never downloads a model,
+/// changes the selected language pair, or enables the switch from an unverified probe.
+public struct TranslationQualitySwitch: Equatable, Sendable {
+    public let visible: Bool
+    public let checked: Bool
+    public let enabled: Bool
+
+    public init(desktop: Bool, mobileProbePassed: Bool, indexSelected: Bool, indexReady: Bool,
+                compactReady: Bool, online: Bool, busy: Bool) {
+        visible = desktop || mobileProbePassed
+        checked = indexSelected
+        enabled = visible && indexReady && compactReady && !online && !busy
+    }
+    public var selection: TranslationModel { checked ? .index9B : .voxNexus }
+}

@@ -35,7 +35,21 @@ final class CameraCapture: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     private var normalZoom: CGFloat = 1
     init(onFrame: @escaping @Sendable (CGImage, [UInt8], Int) async -> Void) { self.onFrame = onFrame; super.init() }
     func start() async throws {
-        guard await AVCaptureDevice.requestAccess(for: .video) else { throw CameraError.cameraDenied }
+        #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
+        switch ProcessInfo.processInfo.environment["KAT_CAMERA_CASE"] {
+        case "screen", "preview": preconditionFailure("Still image attempted live capture")
+        case "denied": throw CameraError.cameraDenied
+        default: break
+        }
+        #endif
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized: break
+        case .notDetermined:
+            guard await AVCaptureDevice.requestAccess(for: .video) else { throw CameraError.cameraDenied }
+        case .denied: throw CameraError.cameraDenied
+        case .restricted: throw CameraError.cameraUnavailable
+        @unknown default: throw CameraError.cameraUnavailable
+        }
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async {
             do {
                 if !self.configured {

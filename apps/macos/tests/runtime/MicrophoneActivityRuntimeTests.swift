@@ -5,6 +5,24 @@ import OfflineCore
 @testable import Kat_translator
 
 final class MicrophoneActivityRuntimeTests: XCTestCase {
+    func testWhisperRejectsDigitalSilenceBeforeInferenceAndKeepsQuietInput() async throws {
+        let engine = WhisperBackend()
+        var samples = [Float](repeating: 0, count: 16_000)
+        samples[0] = -0.0
+        for input in [[], samples] {
+            do {
+                _ = try await engine.transcribe(CapturedAudio(samples: input), language: nil)
+                XCTFail("Empty input and digital silence must not enter the decoder")
+            } catch WhisperError.noSpeech {}
+        }
+        // A single low-amplitude sample after a long zero prefix must reach normal model lookup.
+        samples[samples.count - 1] = -1.0 / 32_768
+        do {
+            _ = try await engine.transcribe(CapturedAudio(samples: samples), language: .english)
+            XCTFail("No model is installed in this test")
+        } catch WhisperError.noModel {}
+    }
+
     func testSinkMeterPauseFreshnessAndUnchangedPCM() async throws {
         let vad = try XCTUnwrap(Bundle.main.url(forResource: "silero_vad", withExtension: "onnx"))
         let detector = try SpeechActivityDetector(modelURL: vad, silenceSeconds: 30)
@@ -33,6 +51,26 @@ final class MicrophoneActivityRuntimeTests: XCTestCase {
         let resumed = try await sink.snapshot(0..<(expected.count * 2))
         XCTAssertEqual(resumed.samples, expected + expected)
         XCTAssertGreaterThan(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime).level, 0.3)
+    }
+
+    func testSilentInputKeepsMeterQuietAndDoesNotProduceSpeech() async throws {
+        let vad = try XCTUnwrap(Bundle.main.url(forResource: "silero_vad", withExtension: "onnx"))
+        let detector = try SpeechActivityDetector(modelURL: vad, silenceSeconds: 30)
+        let sink = RecordingSink(detector: detector, maxSeconds: 30,
+                                 onLimit: { XCTFail("Unexpected limit") }, onFailure: { XCTFail("Conversion failed") })
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1))
+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1600))
+        buffer.frameLength = 1600
+        for i in 0..<1600 { buffer.floatChannelData![0][i] = 0 }
+        // Include a partial 512-sample VAD window. Wait for conversion before reading the meter.
+        for _ in 0..<14 { sink.append(buffer) }
+        let sample = try await sink.snapshot(0..<22400)
+        XCTAssertEqual(sample.samples, [Float](repeating: 0, count: 22400))
+        XCTAssertEqual(sink.microphoneActivity(at: ProcessInfo.processInfo.systemUptime), .quiet)
+        do {
+            _ = try await sink.finish()
+            XCTFail("Silence must not be accepted as speech")
+        } catch PipelineError.noSpeech {}
     }
 
     @MainActor func testMeterStatesKeepGeometryAndRender() throws {

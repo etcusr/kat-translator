@@ -45,6 +45,10 @@ public protocol TranslationBackend: AnyObject, Sendable {
     /// `partial` receives the translation generated so far; the returned result stays authoritative.
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult
+    /// Explicit display-only streaming for longer keyboard text; never for early speech.
+    func translateProvisional(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                              progress: @escaping @Sendable (TranslationProgress) -> Void,
+                              partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, document: TranslationDocument,
                    progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult
@@ -57,6 +61,11 @@ public protocol TranslationBackend: AnyObject, Sendable {
     func unload() async
 }
 public extension TranslationBackend {
+    func translateProvisional(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                              progress: @escaping @Sendable (TranslationProgress) -> Void,
+                              partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
+        try await translate(text: text, source: source, target: target, progress: progress, partial: partial)
+    }
     func translateReady(texts: [String], source: SpeechLanguage, target: SpeechLanguage,
                         progress: @escaping @Sendable (Int, TranslationProgress) -> Void,
                         completed: @escaping @Sendable (Int, TranslationReadyItem) -> Void) async throws -> TranslationReadyResult {

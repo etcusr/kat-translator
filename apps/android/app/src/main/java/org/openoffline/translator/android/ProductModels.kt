@@ -1,15 +1,20 @@
 package org.openoffline.translator.android
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.Settings
 import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -28,8 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,38 +50,186 @@ import org.openoffline.translator.inference.OfflineMedia
     val locale=java.util.Locale.forLanguageTag(LocalUiLanguage.current)
     return if(value>=1_000_000_000)String.format(locale,"%.2f\u00A0%s",value/1e9,tr("ГБ","GB")) else String.format(locale,"%.1f\u00A0%s",value/1e6,tr("МБ","MB"))
 }
-@Composable internal fun rememberPackageDownload(state:TranslatorState,afterStart:()->Unit={}):(List<String>)->Unit {
-    val context=LocalContext.current
+@Composable internal fun rememberPackageDownload(state: TranslatorState, afterStart: () -> Unit = {}): PackageDownloadRequest {
+    val context = LocalContext.current
     val latestAfterStart by rememberUpdatedState(afterStart)
-    val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    var pending by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
-    var confirm by remember { mutableStateOf<List<String>>(emptyList()) }
-    var allowCellular by remember { mutableStateOf(state.allowCellular) }
-    var network by remember { mutableStateOf(DownloadAccess.networkState(context)) }
-    LaunchedEffect(confirm) { while(confirm.isNotEmpty()) { network=DownloadAccess.networkState(context);kotlinx.coroutines.delay(500) } }
-    fun visible()=lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-    val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        val ids=pending;pending=emptyList();if(ids.isNotEmpty())state.startPackages(ids,::visible) { latestAfterStart() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    return rememberDownloadRequest(state.packages, { DownloadAccess.snapshot(context) },
+        state.allowCellular, state::changeAllowCellular) { ids, approved ->
+        if (ids.isEmpty()) latestAfterStart()
+        else state.startPackages(ids, approved, { lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) }) {
+            latestAfterStart()
+        }
     }
-    fun start(ids:List<String>) {
-        if(android.os.Build.VERSION.SDK_INT>=33 && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED) { pending=ids;permission.launch(Manifest.permission.POST_NOTIFICATIONS) }
-        else state.startPackages(ids,::visible) { latestAfterStart() }
+}
+
+/** Only a tap on the notification action can open Android's permission dialog. */
+@Composable internal fun DownloadNotificationOption() {
+    if (android.os.Build.VERSION.SDK_INT < 33) return
+    val gate = rememberRuntimePermission(Manifest.permission.POST_NOTIFICATIONS)
+    if (!gate.granted) {
+        Note(tr("Уведомления о готовности моделей необязательны."))
+        TextButton(onClick = gate.allow, modifier = Modifier.testTag("download.notifications")) {
+            Text(if (gate.settingsRequired) tr("Открыть настройки Android") else tr("Уведомить о готовности моделей"))
+        }
     }
-    if(confirm.isNotEmpty())AlertDialog(
-        onDismissRequest={confirm=emptyList()},title={Text(if(network==DownloadNetworkState.OFFLINE || network==DownloadNetworkState.UNKNOWN)tr("Нет подключения к интернету") else tr("Загрузка без обычного Wi-Fi"))},
-        text={Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
-            Text(tr("Будет скачано до ","Download up to ")+bytes(state.packages.maximumDownloadBytes(confirm)),modifier=Modifier.testTag("download.confirm.bytes"))
-            Note(if(network==DownloadNetworkState.OFFLINE || network==DownloadNetworkState.UNKNOWN)tr("Подключитесь к Wi-Fi или включите мобильный интернет. Одного разрешения в приложении недостаточно, если сети нет.") else tr("Подключение может использовать мобильный трафик. Чтобы скачать модели через него, разрешите мобильный интернет."))
-            ToggleRow(tr("Разрешить мобильный интернет"),allowCellular,tag="download.confirm.cellular") { allowCellular=it }
-            Note(tr("Установленные пакеты не скачиваются повторно. При продолжении прерванной загрузки может потребоваться скачать файл заново."))
-        }},
-        confirmButton={TextButton(onClick={val ids=confirm;confirm=emptyList();state.changeAllowCellular(allowCellular);start(ids)},enabled=network.canDownload(allowCellular),modifier=Modifier.testTag("download.confirm.start")) { Text(tr("Скачать")) }},
-        dismissButton={TextButton(onClick={confirm=emptyList()}) { Text(tr("Отмена","Cancel")) }}
+}
+
+internal class PackageDownloadRequest(
+    private val readNetwork: () -> DownloadNetwork,
+    private val submit: (List<String>, Long?, DownloadNetwork?) -> Unit
+) {
+    /** Hints and aggregate actions without the package list need a size review. */
+    operator fun invoke(ids: List<String>) = submit(ids, null, null)
+
+    /** The named packages and their upper bound must be visible beside this explicit action. */
+    @Composable fun reviewed(ids: List<String>, shownBytes: Long): () -> Unit {
+        val presented = remember(ids, shownBytes) { readNetwork() }
+        return { submit(ids, shownBytes, presented) }
+    }
+}
+
+@Composable internal fun rememberDownloadRequest(
+    packages: PackageRepository, networkState: () -> DownloadNetwork,
+    allowCellular: Boolean, changeAllowCellular: (Boolean) -> Unit, start: (List<String>, DownloadNetwork?) -> Unit
+): PackageDownloadRequest {
+    val context = LocalContext.current
+    val readNetwork by rememberUpdatedState(networkState)
+    var confirm by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var spaceWarning by rememberSaveable { mutableStateOf<String?>(null) }
+    var network by remember { mutableStateOf(DownloadNetwork(DownloadNetworkState.UNKNOWN)) }
+    LaunchedEffect(confirm) {
+        while (confirm.isNotEmpty()) {
+            network = readNetwork()
+            kotlinx.coroutines.delay(500)
+        }
+    }
+    fun submit(ids: List<String>, approved: DownloadNetwork, cellular: Boolean) {
+        val warning = packages.spaceWarning(ids)
+        spaceWarning = warning
+        if (warning != null) {
+            network = approved
+            confirm = ids
+        } else {
+            confirm = emptyList()
+            if (approved.state.requiresCellularConsent) changeAllowCellular(cellular)
+            start(ids, approved)
+        }
+    }
+    if (confirm.isNotEmpty()) {
+        val presented = network
+        val size = packages.maximumDownloadBytes(confirm)
+        val titles = packages.catalog.filter { it.id in confirm && it.id != PackageCatalog.VOX_ID && packages.installedPath(it.id) == null }
+        key(presented) {
+            DownloadConfirmation(
+                presented.state, size, allowCellular,
+                packages = titles, spaceWarning = spaceWarning,
+                openSettings = { openNetworkSettings(context) },
+                refresh = { network = readNetwork() },
+                dismiss = { confirm = emptyList(); spaceWarning = null },
+                download = { cellular ->
+                    val current = readNetwork()
+                    if (current != presented) {
+                        network = current
+                    } else if (confirm.isNotEmpty() && current.state.canDownload(cellular)) {
+                        submit(confirm, current, cellular)
+                    }
+                }
+            )
+        }
+    }
+    return PackageDownloadRequest(readNetwork) { ids, shownBytes, shownNetwork ->
+        val requests = ids.distinct().filterNot { packages.states.value[it]?.busy == true }
+        when {
+            ids.isEmpty() -> start(emptyList(), null)
+            requests.isEmpty() || confirm.isNotEmpty() -> Unit
+            else -> {
+                val maximum = packages.maximumDownloadBytes(requests)
+                if (maximum == 0L) start(requests, null)
+                else {
+                    val current = readNetwork()
+                    if (requests == ids && shownBytes == maximum && shownNetwork == current && current.state.canDownload(false)) {
+                        submit(requests, current, false)
+                    } else {
+                        network = current
+                        spaceWarning = null
+                        confirm = requests
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun openNetworkSettings(context: Context): Boolean {
+    for (action in listOf(Settings.Panel.ACTION_INTERNET_CONNECTIVITY, Settings.ACTION_WIRELESS_SETTINGS)) {
+        try {
+            context.startActivity(Intent(action))
+            return true
+        } catch (_: ActivityNotFoundException) {
+            // Some devices ship without the Internet panel.
+        } catch (_: SecurityException) {
+            // A managed device may restrict system settings.
+        }
+    }
+    return false
+}
+
+@Composable internal fun DownloadConfirmation(
+    network: DownloadNetworkState, size: Long, allowCellular: Boolean,
+    openSettings: () -> Boolean, refresh: () -> Unit, dismiss: () -> Unit, download: (Boolean) -> Unit,
+    spaceWarning: String? = null, packages: List<OfflinePackage> = emptyList()
+) {
+    val offline = !network.canDownload(true)
+    val metered = !offline && network.requiresCellularConsent
+    var cellular by rememberSaveable(network) { mutableStateOf(allowCellular) }
+    var manualCheck by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = {
+            Text(when {
+                offline -> tr("Нет подключения к интернету")
+                metered -> tr("Загрузка без обычного Wi-Fi")
+                else -> tr("Скачать модели")
+            })
+        },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(tr("Будет скачано до ", "Download up to ") + bytes(size), modifier = Modifier.testTag("download.confirm.bytes"))
+                if (offline) {
+                    Note(tr("Подключитесь к Wi-Fi или мобильной сети. Вернитесь в Kat и нажмите «Скачать»."))
+                } else {
+                    PackageMessages.display(spaceWarning, LocalUiLanguage.current)?.let { message ->
+                        Text(message, color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("download.confirm.space").semantics { liveRegion = LiveRegionMode.Polite })
+                    }
+                    if (metered) {
+                        Note(tr("Подключение может использовать мобильный трафик. Чтобы скачать модели через него, разрешите мобильный интернет."))
+                        ToggleRow(tr("Разрешить мобильный интернет"), cellular, tag = "download.confirm.cellular") { cellular = it }
+                    }
+                    packages.forEach { pack -> Text(tr(pack.title), modifier = Modifier.testTag("download.confirm.package." + pack.id)) }
+                    Note(tr("Установленные пакеты не скачиваются повторно. При продолжении прерванной загрузки может потребоваться скачать файл заново."))
+                }
+            }
+        },
+        confirmButton = {
+            if (offline) {
+                TextButton(onClick = {
+                    if (manualCheck) refresh() else manualCheck = !openSettings()
+                }, modifier = Modifier.testTag("download.confirm.network")) {
+                    Text(if (manualCheck) tr("Проверить снова") else tr("Настройки сети"))
+                }
+            } else {
+                TextButton(onClick = { download(cellular) }, enabled = network.canDownload(cellular),
+                    modifier = Modifier.testTag("download.confirm.start")) { Text(tr("Скачать")) }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = dismiss, modifier = Modifier.testTag("download.confirm.cancel")) {
+                Text(tr("Отмена", "Cancel"))
+            }
+        }
     )
-    return { ids ->
-        if(ids.isEmpty())latestAfterStart()
-        else if(state.packages.maximumDownloadBytes(ids)>0 && DownloadAccess.networkState(context).requiresConfirmation) { network=DownloadAccess.networkState(context);allowCellular=state.allowCellular;confirm=ids } else start(ids)
-    }
 }
 @Composable private fun rememberDownload(state:TranslatorState)=rememberPackageDownload(state)
 @Composable internal fun ModelsSheet(state:TranslatorState, showRecognition:Boolean, navigate:(String)->Unit) {
@@ -93,6 +248,7 @@ import org.openoffline.translator.inference.OfflineMedia
             item {
                 Group("") {
                     TextButton(contentPadding=GroupActionPadding,onClick={navigate("setup")},modifier=Modifier.testTag("models.languageSetup")) { Text(tr("Настроить языки и загрузку")) }
+                    DownloadNotificationOption()
                     ToggleRow(tr("Разрешить мобильный интернет"),state.allowCellular,tag="models.allowCellular",action=state::changeAllowCellular)
                     if(!restored)Text(tr("Проверяю модели…"))
                     else if(progress.busy) {
@@ -165,7 +321,7 @@ import org.openoffline.translator.inference.OfflineMedia
         item { Group(tr("Офлайн и восстановление")) { Note(tr("Приостановленную загрузку можно продолжить, если сервер сохранил данные. Изменение мобильной сети применяется только к новой загрузке. Выбор, скачивание и удаление голосов доступны в настройках → Голоса и образцы.")) } }
     }
 }
-@Composable private fun PackagePanel(state:TranslatorState,pack:OfflinePackage,status:PackageStatus?,download:(List<String>)->Unit,voiceLanguage:String?=null) {
+@Composable private fun PackagePanel(state:TranslatorState,pack:OfflinePackage,status:PackageStatus?,download:PackageDownloadRequest,voiceLanguage:String?=null) {
     val context=LocalContext.current
     val restored by state.packages.restored.collectAsState()
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
@@ -177,7 +333,7 @@ import org.openoffline.translator.inference.OfflineMedia
         }
     }
     Group(if(voiceLanguage==null)tr(pack.title) else "") {
-        if(voiceLanguage!=null)Text(tr(pack.title),fontWeight=FontWeight.SemiBold)
+        if(voiceLanguage!=null)Text(tr(pack.title),fontSize=KatType.sectionTitle,fontWeight=FontWeight.SemiBold)
         SettingRow(tr("Загрузка","Download"),bytes(pack.downloadBytes))
         if(voiceLanguage!=null) {
             if(pack.backend=="wayu")MenuSetting(tr("Голос Wayu"),state.wayuVoice,OfflineMedia.wayuVoices.map { it to it.replace('_',' ') },"voices.wayu.speaker",state::selectWayu)
@@ -216,7 +372,7 @@ import org.openoffline.translator.inference.OfflineMedia
                 if(voiceLanguage!=null)TextButton(contentPadding=GroupActionPadding,onClick={state.selectVoice(voiceLanguage,pack.id)},enabled=state.selectedVoice(voiceLanguage)!=pack.id,modifier=Modifier.testTag("voice.$voiceLanguage.${pack.id}.select")) { Text(tr("Использовать этот голос")) }
                 TextButton(contentPadding=GroupActionPadding,onClick={remove=true},modifier=Modifier.testTag("models.remove.${pack.id}")) { Text(if(voiceLanguage!=null)tr("Удалить голос") else tr("Удалить"),color=Color(0xFFFF6961)) }
             } else if(status?.busy==true)TextButton(contentPadding=GroupActionPadding,onClick={state.packages.pause(pack.id)}) { Text(tr("Пауза")) }
-            else TextButton(contentPadding=GroupActionPadding,onClick={download(listOf(pack.id))},enabled=restored && !state.busy,modifier=Modifier.testTag(if(voiceLanguage!=null)"voices.download.${pack.id}" else "models.download.${pack.id}")) { Text(if(status?.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else if(voiceLanguage!=null)tr("Скачать голос") else tr("Скачать")) }
+            else TextButton(contentPadding=GroupActionPadding,onClick=download.reviewed(listOf(pack.id), pack.downloadBytes),enabled=restored && !state.busy,modifier=Modifier.testTag(if(voiceLanguage!=null)"voices.download.${pack.id}" else "models.download.${pack.id}")) { Text(if(status?.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else if(voiceLanguage!=null)tr("Скачать голос") else tr("Скачать")) }
             if(status?.busy==true || status?.phase==PackagePhase.PAUSED)TextButton(contentPadding=GroupActionPadding,onClick={state.packages.cancel(pack.id)}) { Text(tr("Отменить скачивание")) }
             if(status?.busy!=true && voiceLanguage==null)TextButton(contentPadding=GroupActionPadding,onClick={importer.launch(arrayOf("*/*"))},modifier=Modifier.testTag(if(pack.backend=="index")"models.import" else "models.import.${pack.id}")) { Text(tr("Импорт","Import")) }
         }
@@ -250,9 +406,76 @@ import org.openoffline.translator.inference.OfflineMedia
         item { Note(tr("Голос скачивается только по нажатию. Образец создан этой же моделью заранее; время синтеза на вашем телефоне измеряется отдельно.")) }
     }
 }
+/** Include active, paused and interrupted tasks, not the whole model library.
+ * Stable ordering avoids moving the tapped controls within a phase group. */
+internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<String,PackageStatus>) =
+    catalog.filter { pack ->
+        pack.unavailableReason==null && states[pack.id]?.let {
+            it.busy || it.phase==PackagePhase.PAUSED || it.phase==PackagePhase.ERROR
+        }==true
+    }.sortedBy { pack ->
+        when {
+            states[pack.id]?.busy==true -> 0
+            states[pack.id]?.phase==PackagePhase.PAUSED -> 1
+            else -> 2
+        }
+    }
+
+@Composable internal fun DownloadsSheet(state:TranslatorState) {
+    val states by state.packages.states.collectAsState()
+    val restored by state.packages.restored.collectAsState()
+    val request=rememberDownload(state)
+    val queue=pendingDownloadPackages(state.packages.catalog,states)
+    LazyColumn(Modifier.fillMaxSize().testTag("downloads.list"),contentPadding=PaddingValues(20.dp),
+        verticalArrangement=Arrangement.spacedBy(16.dp)) {
+        item {
+            Group("") {
+                DownloadNotificationOption()
+                ToggleRow(tr("Разрешить мобильный интернет"),state.allowCellular,
+                    tag="downloads.allowCellular",action=state::changeAllowCellular)
+                if(!restored)Text(tr("Проверяю модели…"))
+                else if(queue.isEmpty())Text(tr("Нет активных загрузок"),modifier=Modifier.testTag("downloads.empty"))
+                else if(queue.any { states[it.id]?.busy==true }) {
+                    TextButton(onClick=state.packages::pauseAll,contentPadding=GroupActionPadding,
+                        modifier=Modifier.testTag("downloads.pauseAll")) { Text(tr("Приостановить скачивание")) }
+                }
+            }
+        }
+        items(queue,key={it.id}) { pack ->
+            val status=states[pack.id] ?: return@items
+            DownloadQueueEntry(pack,status,state.uiLanguage,restored && !state.busy,request,
+                pause={state.packages.pause(pack.id)},cancel={state.packages.cancel(pack.id)})
+        }
+        item { ErrorText(state) }
+    }
+}
+
+@Composable internal fun DownloadQueueEntry(pack:OfflinePackage,status:PackageStatus,language:String,
+    canStart:Boolean,request:PackageDownloadRequest,pause:()->Unit,cancel:()->Unit) {
+    Group(tr(pack.title)) {
+        Column(Modifier.testTag("downloads.package.${pack.id}"),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            SettingRow(tr("Загрузка","Download"),bytes(pack.downloadBytes))
+            Text(phaseName(status.phase),color=Muted)
+            if(status.busy || status.phase==PackagePhase.PAUSED) {
+                CatProgress(status.progress.takeIf { status.phase in setOf(PackagePhase.DOWNLOADING,PackagePhase.PAUSED) })
+                Note(bytes(status.downloadedBytes)+" / "+bytes(status.totalBytes.coerceAtLeast(pack.downloadBytes)))
+            }
+            PackageMessages.display(status.message,language)?.let { Note(it) }
+            if(status.busy)TextButton(onClick=pause,
+                contentPadding=GroupActionPadding,modifier=Modifier.testTag("downloads.pause.${pack.id}")) { Text(tr("Пауза")) }
+            else TextButton(onClick=request.reviewed(listOf(pack.id),pack.downloadBytes),enabled=canStart,
+                contentPadding=GroupActionPadding,modifier=Modifier.testTag("downloads.resume.${pack.id}")) {
+                Text(if(status.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else tr("Скачать"))
+            }
+            if(status.busy || status.phase==PackagePhase.PAUSED)TextButton(onClick=cancel,
+                contentPadding=GroupActionPadding,modifier=Modifier.testTag("downloads.cancel.${pack.id}")) { Text(tr("Отменить скачивание")) }
+        }
+    }
+}
+
 @Composable internal fun OcrModelsSheet(state:TranslatorState) {
     val states by state.packages.states.collectAsState();val download=rememberDownload(state)
-    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("ocr.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
         item { Group("Google ML Kit") {
             SettingRow(tr("Распознавание", "Text recognition"),tr("Встроено · без интернета", "Built in · offline"))
             Note(tr("Для поддерживаемых языков используется автоматически: латиница, китайский, японский, корейский и деванагари. Отдельная загрузка не нужна.", "Used automatically for supported languages: Latin, Chinese, Japanese, Korean and Devanagari. No additional download needed."))
@@ -261,6 +484,7 @@ import org.openoffline.translator.inference.OfflineMedia
         items(state.packages.catalog.filter { it.category==PackageCategory.OCR },key={it.id}) { PackagePanel(state,it,states[it.id],download) }
     }
 }
+@OptIn(ExperimentalLayoutApi::class)
 @Composable private fun DeviceCheck(state: TranslatorState, plan: PackageSetupPlan, started: Boolean) {
     val running=state.probing || state.deviceClass==null
     var inspect by rememberSaveable { mutableIntStateOf(-1) }
@@ -272,30 +496,36 @@ import org.openoffline.translator.inference.OfflineMedia
     val actions=listOf(tr("Проверяю, сколько памяти доступно и как быстро устройство читает данные."),
         tr("Проверяю, с какой скоростью устройство сможет переводить без интернета."),
         tr("Сравниваю нагрузку при распознавании речи. Микрофон не используется."))
+    val stack = stackSettingsLabels()
     Group("") {
-        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
-            Canvas(Modifier.size(20.dp)) {
-                val u=size.minDimension/20f
-                drawCircle(KatAccent,5.4f*u,Offset(10f*u,13f*u))
-                for(i in 0..3)drawCircle(KatAccent,2.1f*u,Offset((2.5f+i*5)*u,if(i==1||i==2)3.5f*u else 7f*u))
+        FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = if (stack) 1 else 2,
+            horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(Modifier.weight(1f).align(Alignment.CenterVertically), verticalAlignment=Alignment.CenterVertically,
+                horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+                Canvas(Modifier.size(20.dp)) {
+                    val u=size.minDimension/20f
+                    drawCircle(KatAccent,5.4f*u,Offset(10f*u,13f*u))
+                    for(i in 0..3)drawCircle(KatAccent,2.1f*u,Offset((2.5f+i*5)*u,if(i==1||i==2)3.5f*u else 7f*u))
+                }
+                Text(if(running)tr("Подбираю модели") else tr("Проверка устройства"),fontSize=17.sp,fontWeight=FontWeight.SemiBold)
             }
-            Text(if(running)tr("Подбираю модели") else tr("Проверка устройства"),fontSize=17.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f))
-            if(running)Text("${step+1} / 3",fontSize=14.sp,color=Muted)
+            if(running)Text("${step+1} / 3",fontSize=14.sp,color=Muted,modifier=Modifier.align(Alignment.CenterVertically))
             else TextButton(contentPadding=GroupActionPadding,onClick={ inspect=-1;state.runDeviceProbe() },
                 enabled=!started && !state.busy && !state.chatBusy,modifier=Modifier.testTag("setup.probe")) {
                 Text(tr("Проверить снова"),fontSize=13.sp)
             }
         }
-        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+        // Give equal columns room for the longest localized word, the status icon and its spacing.
+        val stageStyle = LocalTextStyle.current.copy(fontSize = 13.sp)
+        val labels = rememberTextMeasurer().measure(names.joinToString(" "), stageStyle)
+        val stageMinWidth = with(LocalDensity.current) { labels.multiParagraph.intrinsics.minIntrinsicWidth.toDp() } + 17.dp
+        FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = if (stack) 1 else names.size,
+            horizontalArrangement=Arrangement.spacedBy(6.dp), verticalArrangement=Arrangement.spacedBy(4.dp)) {
             names.forEachIndexed { index,name ->
                 val current=running && index==step
-                val measured=when(index) {
-                    0 -> state.deviceBandwidth>0
-                    1 -> state.deviceGpuGbps>0
-                    else -> state.deviceProjectionGflops>=0
-                }
+                val measured=state.probeSamples[DeviceStage.entries[index]] != null
                 val done=if(running)index<step else measured
-                Column(Modifier.weight(1f).clickable { inspect=if(inspect==index)-1 else index }
+                Column(Modifier.weight(1f).widthIn(min = stageMinWidth).clickable(role=Role.Button) { inspect=if(inspect==index)-1 else index }
                     .testTag("setup.stage.$index"),horizontalAlignment=Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth().height(4.dp).background(when {
                         done -> KatAccent
@@ -309,7 +539,7 @@ import org.openoffline.translator.inference.OfflineMedia
                         verticalAlignment=Alignment.CenterVertically) {
                         if(current)CircularProgressIndicator(Modifier.size(13.dp),color=KatAccent,strokeWidth=2.dp)
                         else if(done)KatIcon("check",KatAccent,Modifier.size(13.dp))
-                        Text(name,fontSize=13.sp,textAlign=TextAlign.Center)
+                        Text(name,style=stageStyle,textAlign=TextAlign.Center)
                     }
                 }
             }
@@ -330,11 +560,22 @@ import org.openoffline.translator.inference.OfflineMedia
                 } }.distinct()
             val picked=if(state.onlineVoice)listOf("ChatGPT")+models else models
             Text(picked.joinToString("  ·  "),color=KatAccent,modifier=Modifier.testTag("setup.recommendation"))
-            if(state.probeIncomplete)Note(tr("Не все проверки завершились. Можно повторить их позже."))
+            if(state.probeIncomplete) {
+                val reason = when (state.probeSamples.filterValues { it == null }.keys.singleOrNull()) {
+                    DeviceStage.MEMORY -> tr("Не удалось измерить скорость чтения памяти.")
+                    DeviceStage.TRANSLATION -> tr("Не удалось оценить скорость перевода.")
+                    DeviceStage.SPEECH -> tr("Не удалось оценить скорость распознавания речи.")
+                    null -> tr("Не все проверки завершились. Можно повторить их позже.")
+                }
+                // Later keeps the saved language pair, even if the draft proposes a different one.
+                val canTranslate = !state.planEnabled && state.installed && state.resolvedPairModel != null
+                val hint = if (canTranslate) " " + tr("Можно нажать «Позже». Для текущей пары языков уже доступен перевод без интернета на вкладке «Текст».") else ""
+                Text(reason + hint, fontSize=13.sp, color=Muted, lineHeight=18.sp,
+                    modifier=Modifier.testTag("setup.probe.warning").semantics { liveRegion=LiveRegionMode.Polite })
+            }
             if(inspect>=0 && state.showTechnical) {
-                val values=listOf(state.deviceBandwidth,state.deviceGpuGbps,state.deviceProjectionGflops)
                 val unit=if(inspect==2)"GFLOP/s" else "GB/s"
-                if(values[inspect]>=0)Note(names[inspect]+" · %.1f ".format(values[inspect])+unit)
+                state.probeSamples[DeviceStage.entries[inspect]]?.let { Note(names[inspect]+" · %.1f ".format(it)+unit) }
             }
         }
     }
@@ -347,6 +588,9 @@ import org.openoffline.translator.inference.OfflineMedia
     // Auto assembles translation by device class; an explicit choice is downloaded as selected.
     val selectedTranslation=state.translationModel
     var recognizer by rememberSaveable { mutableStateOf(state.setupRecognizer) }
+    // Rechecking hides both language lists while the probe runs. Keep their filters with the draft.
+    val primaryQuery = rememberSaveable { mutableStateOf("") }
+    val targetQuery = rememberSaveable { mutableStateOf("") }
     val plan = state.setupPlan(setup, recognizer)
     val progress=plan.summary(states)
     val download=rememberPackageDownload(state) {
@@ -369,10 +613,17 @@ import org.openoffline.translator.inference.OfflineMedia
             }
             Note(tr("Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже."))
             ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=!started && !state.busy,tag="setup.twoWay",action=state::changeTwoWay)
-            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                val compact = setup.recognition && state.compactRecognition(recognizer)
-                SetupLanguageColumn(true,setup,!started,compact,state.planEnabled,Modifier.weight(1f)) { setup=it }
-                SetupLanguageColumn(false,setup,!started,compact,state.planEnabled,Modifier.weight(1f)) { setup=it }
+            val compact = setup.recognition && state.compactRecognition(recognizer)
+            @Composable fun languages(primary: Boolean, modifier: Modifier) {
+                SetupLanguageColumn(primary, setup, !started, compact, state.planEnabled, modifier,
+                    if (primary) primaryQuery else targetQuery) { setup = it }
+            }
+            if (stackSettingsLabels()) {
+                languages(true, Modifier.fillMaxWidth())
+                languages(false, Modifier.fillMaxWidth())
+            } else Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                languages(true, Modifier.weight(1f))
+                languages(false, Modifier.weight(1f))
             }
             ToggleRow(tr("Распознавание речи"),setup.recognition,enabled=!started,tag="setup.recognition") { setup=setup.copy(recognition=it) }
             if (setup.recognition && !started) {
@@ -416,15 +667,22 @@ import org.openoffline.translator.inference.OfflineMedia
                 if(plan.missingSpeech.isNotEmpty())Note(tr("Без озвучки: ")+plan.missingSpeech.map { languageName(it) }.joinToString(", "))
             }
             if(selectedTranslation!=AUTO_TRANSLATION)Note(if(selectedTranslation=="index")tr("RAM телефона: от 12 ГБ (ориентир)") else tr("Меньше расход памяти, чем у моделей 4B–9B"))
-            Note(tr("Можно свернуть приложение: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей. Не закрывайте приложение смахиванием из списка недавних."))
+            Note(tr("Можно свернуть приложение. Пока идёт загрузка, не смахивайте его из списка недавних."))
+            DownloadNotificationOption()
             if(started)Text(when { progress.busy -> tr("Скачиваю выбранные пакеты…");progress.ready -> tr("Пакеты для перевода готовы");else -> tr("Загрузка не завершена. Проверьте подключение и продолжите скачивание.") },color=if(progress.ready)KatAccent else Muted)
             ErrorText(state)
         }
-        if(!state.probing && state.deviceClass!=null)Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        // Leave space for search matches above the keyboard. Selecting a row clears focus.
+        val searching = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+        if(!state.probing && state.deviceClass!=null && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
             if(started)CatProgress(progress.fraction)
             // Everything for this plan is installed and no download was started: Download is inactive.
             val alreadyInstalled=restored && !started && progress.ready
+            val maximum = remember(plan.ids, restored, states) {
+                if (restored && !progress.busy && !progress.ready) state.packages.maximumDownloadBytes(plan.ids) else 0L
+            }
             Text(if(!restored)tr("Проверяю модели…") else if(alreadyInstalled)tr("Всё нужное уже скачано","Everything needed is already downloaded")
+                else if(maximum > 0 && maximum != progress.remainingBytes)tr("Будет скачано до ", "Download up to ")+bytes(maximum)
                 else tr("Осталось скачать: ")+bytes(progress.remainingBytes)+" · "+tr("всего: ","total: ")+bytes(progress.totalBytes),modifier=Modifier.testTag("setup.bytes"))
             Note(tr("Уже установленные файлы не скачиваются повторно."))
             if(progress.busy)TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание")) }
@@ -436,25 +694,43 @@ import org.openoffline.translator.inference.OfflineMedia
                     done()
                 }
             }
-            else Pill(if(started && progress.ready)tr("Готово") else tr("Скачать"),"setup.download",plan.isValid && restored && !state.busy && !state.probing) {
-                if(started && progress.ready)done()
-                else download(plan.ids)
-            }
+            else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
+            else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
         }
     }
 }
-@Composable private fun SetupLanguageColumn(primary:Boolean,setup:PackageLanguageSetup,enabled:Boolean,compact:Boolean,online:Boolean,modifier:Modifier,change:(PackageLanguageSetup)->Unit) {
-    var query by rememberSaveable { mutableStateOf("") }
+@Composable internal fun SetupDownloadButton(download: PackageDownloadRequest, ids: List<String>, maximum: Long, enabled: Boolean) {
+    Pill(tr("Скачать"), "setup.download", enabled, download.reviewed(ids, maximum))
+}
+
+@Composable private fun SetupLanguageColumn(primary:Boolean,setup:PackageLanguageSetup,enabled:Boolean,compact:Boolean,online:Boolean,modifier:Modifier,search:MutableState<String>,change:(PackageLanguageSetup)->Unit) {
+    var query by search
+    var focused by remember { mutableStateOf(false) }
+    val results = rememberLazyListState()
     val focus=androidx.compose.ui.platform.LocalFocusManager.current
     val uiLanguage=LocalUiLanguage.current
     Column(modifier,verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text(if(primary)tr("Мои языки","My languages") else tr("Языки перевода"),fontWeight=FontWeight.SemiBold,fontSize=15.sp)
-        BasicTextField(query,{query=it},singleLine=true,enabled=enabled,textStyle=TextStyle(color=Color.White,fontSize=15.sp),modifier=Modifier.fillMaxWidth().background(Grouped).padding(10.dp).testTag(if(primary)"setup.search.primary" else "setup.search.targets"),decorationBox={inner -> if(query.isEmpty())Text(tr("Поиск языка"),color=Muted,fontSize=14.sp);inner() })
-        val rows=TranslationLanguages.choices(online).filter { (primary || it.id !in setup.primaryIds) && languageMatches(it,query,uiLanguage) }
-        LazyColumn(Modifier.height(230.dp)) {
+        BasicTextField(query,{query=it},singleLine=true,enabled=enabled,textStyle=TextStyle(color=Color.White,fontSize=15.sp),modifier=Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.background(Grouped).padding(10.dp).testTag(if(primary)"setup.search.primary" else "setup.search.targets"),decorationBox={inner -> if(query.isEmpty())Text(tr("Поиск языка"),color=Muted,fontSize=14.sp);inner() })
+        val index = remember(online, uiLanguage) { LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage) }
+        val ownLanguages = setup.primaryIds
+        val rows = remember(index, query, primary, ownLanguages) {
+            index.matches(query).filter { primary || it.id !in ownLanguages }
+        }
+        LaunchedEffect(query) {
+            if (focused && rows.isNotEmpty()) results.scrollToItem(0)
+        }
+        LazyColumn(Modifier.height(230.dp), state = results) {
             items(rows,key={it.id}) { language ->
                 val selected=if(primary)language.id in setup.primaryIds else language.id in setup.targetIds
-                Row(Modifier.fillMaxWidth().heightIn(min=44.dp).clickable(enabled=enabled) {
+                // The text field can sit directly above the keyboard with its matches still offscreen.
+                val reveal = if (focused && query.isNotBlank() && language.id == rows.first().id) {
+                    val first = remember { BringIntoViewRequester() }
+                    val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+                    LaunchedEffect(query, keyboard) { first.bringIntoView() }
+                    Modifier.bringIntoViewRequester(first)
+                } else Modifier
+                Row(reveal.fillMaxWidth().heightIn(min=44.dp).clickable(enabled=enabled) {
                     focus.clearFocus()
                     change(if(primary) {
                         // Several own languages; at least one always stays selected.
@@ -463,7 +739,7 @@ import org.openoffline.translator.inference.OfflineMedia
                     } else setup.copy(targetIds=if(selected)setup.targetIds-language.id else setup.targetIds+language.id))
                 }.testTag((if(primary)"setup.primary." else "setup.target.")+language.id),verticalAlignment=Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(languageName(language.id),fontSize=14.sp)
+                        Text(language.title,fontSize=14.sp)
                         if (compact && TinySpeechPack.entries.any { language.id in it.languages }) {
                             Text("tinyasr",color=KatAccent,fontSize=11.sp,modifier=Modifier.testTag("setup.tinyasr."+language.id))
                         }
@@ -479,7 +755,7 @@ import org.openoffline.translator.inference.OfflineMedia
     val pack=state.packages.catalog.firstOrNull { it.id==id } ?: return
     val context=LocalContext.current
     val info=remember { android.app.ActivityManager.MemoryInfo().also { context.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(it) } }
-    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("model.details.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
         item { Group(tr("На этом устройстве")) {
             SettingRow(tr("Всего RAM"),bytes(info.totalMem))
             if (pack.backend in PackageCatalog.INDEX_MODELS) {
@@ -512,34 +788,38 @@ import org.openoffline.translator.inference.OfflineMedia
 @Composable internal fun ModelLanguagesSheet(state:TranslatorState,id:String) {
     val pack=state.packages.catalog.firstOrNull { it.id==id } ?: return
     var query by rememberSaveable(id) { mutableStateOf("") }
-    val locale=java.util.Locale.forLanguageTag(state.uiLanguage)
-    val collator=remember(locale) { java.text.Collator.getInstance(locale) }
-    val languages=IndexLanguages.all.filter { pack.supports(it.id) }.sortedWith { a,b -> collator.compare(state.languageName(a.id),state.languageName(b.id)) }
-    val matches=languages.filter { languageMatches(it,query,state.uiLanguage) }
+    val uiLanguage = LocalUiLanguage.current
+    val index = remember(pack, uiLanguage) {
+        LanguagePickerIndexCache.index(IndexLanguages.all.filter { pack.supports(it.id) }, uiLanguage, LanguagePickerIndex.Order.LOCALIZED)
+    }
+    val matches = remember(index, query) { index.matches(query) }
+    val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal=16.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Text(tr(pack.title),fontWeight=FontWeight.SemiBold)
-            Text(tr("Языки перевода в приложении: %@", "Translation languages in the app: %@", (languages.size)),modifier=Modifier.testTag("model.languages.count"))
-            Note(tr("Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков."))
-            BasicTextField(query,{query=it},singleLine=true,textStyle=TextStyle(color=Color.White,fontSize=16.sp),modifier=Modifier.fillMaxWidth().background(Grouped).padding(12.dp).testTag("model.languages.search"),decorationBox={inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted);inner() })
+        Column(Modifier.padding(horizontal=16.dp,vertical=8.dp)) {
+            BasicTextField(query,{query=it},singleLine=true,textStyle=TextStyle(color=Color.White,fontSize=KatType.languageSearch),modifier=Modifier.fillMaxWidth().background(Grouped).padding(12.dp).testTag("model.languages.search"),decorationBox={inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
         }
-        LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.weight(1f).testTag("model.languages.list"),contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+            // Search and results must not be squeezed out by the summary or the IME.
+            if (!keyboardVisible && query.isBlank()) item(key = "summary") {
+                Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Text(tr(pack.title),fontSize=KatType.sectionTitle,fontWeight=FontWeight.SemiBold)
+                    Text(tr("Языки перевода в приложении: %@", "Translation languages in the app: %@", (index.rows.size)),modifier=Modifier.testTag("model.languages.count"))
+                    Note(tr("Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков."))
+                }
+            }
             if(matches.isEmpty())item { Note(tr("Язык не найден")) }
             items(matches,key={it.id}) { language ->
                 Row(Modifier.fillMaxWidth().padding(vertical=6.dp).testTag("model.languages.row.${language.id}"),verticalAlignment=Alignment.CenterVertically) {
-                    Text(language.flag,modifier=Modifier.width(42.dp),fontSize=23.sp)
-                    Column { Text(languageName(language.id),fontSize=18.sp);Note(nativeLanguageName(language)) }
+                    Text(language.language.flag,modifier=Modifier.width(42.dp),fontSize=23.sp)
+                    val primary = language.title
+                    Column {
+                        Text(primary, fontSize = KatType.languageRowTitle, modifier = Modifier.testTag("model.languages.row.${language.id}.title"))
+                        language.subtitle?.let {
+                            Text(it, fontSize = KatType.languageRowSubtitle, color = Muted)
+                        }
+                    }
                 }
             }
         }
     }
-}
-private fun nativeLanguageName(language:org.openoffline.translator.inference.IndexLanguage):String {
-    val locale=java.util.Locale.forLanguageTag(language.id)
-    return locale.getDisplayLanguage(locale).takeIf { it.isNotBlank() && it!=language.id } ?: language.english
-}
-private fun languageMatches(language:org.openoffline.translator.inference.IndexLanguage,query:String,uiLanguage:String):Boolean {
-    fun normalize(value:String)=java.text.Normalizer.normalize(value,java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"),"").lowercase(java.util.Locale.ROOT)
-    val match=normalize(query.trim())
-    return listOf(language.id,language.russian,language.english,nativeLanguageName(language),UiStrings.languageName(language.id,language.russian,language.english,uiLanguage)).any { normalize(it).contains(match) }
 }

@@ -31,7 +31,7 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
         # Language names are data for bilingual search. L10n owns plural lookup.
         if path.name in {'LanguageSelection.swift', 'L10n.swift', 'ASRComparisonProbe.swift',
                          'RecordingPreviewProbe.swift', 'RussianSpeechText.swift', 'WhisperDateTimeRepair.swift',
-                         'IndexQualityPreparation.swift', 'VoxThaiInput.swift'}:
+                         'IndexQualityPreparation.swift', 'VoxThaiInput.swift', 'VoxSpokenClock.swift', 'VoxSpokenAmount.swift', 'VoxLexicalReview.swift', 'VoxVietnameseStreet.swift', 'VoxDecimalInput.swift', 'VoxChineseScale.swift', 'VoxExactCount.swift'}:
             # Developer fixtures and language-processing vocabulary are not interface copy.
             continue
         source = path.read_text()
@@ -42,7 +42,22 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
                 ('.contains(' in source[end:].split('\n', 1)[0] and '.text.lowercased()' in source[end:].split('\n', 1)[0])
             ):
                 continue
-            if not source[:start].endswith('L10n.text('): errors.append(f'{path}: unlocalized {raw}')
+            before = source[:start]
+            if path.name in {'PronunciationGuide.swift', 'EnglishPronunciation.swift'} and (re.fullmatch('[а-яё]{1,3}', key) or (path.name == 'EnglishPronunciation.swift' and key == 'аеёиоуыэюя')):
+                # Cyrillic letter sequences in the reading table are language data.
+                continue
+            # The App Intents compiler uses named parameter slots, unlike SwiftUI.
+            if before.endswith('Summary(') and 'import AppIntents' in source:
+                for arg in args:
+                    if not re.fullmatch(r'\\\.\$\w+', arg):
+                        errors.append(f'{path}: unrecognized App Intent slot {arg}')
+                    key = key.replace('%@', '$' + '{' + arg[3:] + '}', 1)
+                if key in ui:
+                    for language, value in ui[key]['localizations'].items():
+                        if sorted(re.findall(r'\$\{\w+\}', value['stringUnit']['value'])) != sorted(re.findall(r'\$\{\w+\}', key)):
+                            errors.append(f'{path}: translated App Intent slots differ in {language}: {key}')
+            elif not before.endswith(('L10n.text(', 'LocalizedStringResource = ', 'IntentDescription(', '@Parameter(title: ')):
+                errors.append(f'{path}: unlocalized {raw}')
             if key not in ui: errors.append(f'{path}: missing key {key}')
 if len(sys.argv) > 1:
     bundle = Path(sys.argv[1])

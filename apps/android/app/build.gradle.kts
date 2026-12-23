@@ -10,11 +10,11 @@ android {
         manifestPlaceholders["katLabel"] = if (acceptance) "Kat Acceptance" else "Kat translator"
         minSdk = 31; targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 29; versionName = "0.6.1"
+        versionCode = 30; versionName = "0.7.0"
         ndk { abiFilters += "arm64-v8a" }
     }
     if (withVox) {
-        val vox = rootProject.file("../../.build/android-vox")
+        val vox = rootProject.file(providers.gradleProperty("katVoxRoot").orNull ?: "../../.build/android-vox")
         check(vox.resolve("libs/arm64-v8a/libkat_vox.so").isFile &&
             listOf("VoxNexus-MT-0.6B-Q4_0.gguf", "NOTICE", "LICENSE", "GEMMA_TERMS", "RUNTIME_LICENSE")
                 .all { vox.resolve("assets/vox/$it").isFile }) { "Run scripts/android/setup-vox.sh before -PkatVox=true" }
@@ -36,6 +36,7 @@ val syncSharedMediaAssets by tasks.registering(Sync::class) {
     from(rootProject.file("../../assets/bundled/espeak-ng-data")) { into("espeak-ng-data") }
     from(rootProject.file("../../assets/bundled/VoicePreviews")) { into("VoicePreviews") }
     from(rootProject.file("../../assets/bundled/ThirdPartyNotices.txt"))
+    from(rootProject.file("../../shared/packages/OfflineCore/Sources/OfflineCore/Resources")) { include("EnglishPronunciation.tsv", "EnglishPronunciation-NOTICE.txt") }
     from(rootProject.file("../../.build/android-media/assets")) { include("wayu-runtime.zip", "wayu-runtime.sha256") }
     from(rootProject.file("../../Dependencies/build/speech/silero_vad.onnx"))
     from(rootProject.file("../../.build/android-tinyasr")) { include("tinyasr-vad.onnx", "TinyASR-Notices.txt") }

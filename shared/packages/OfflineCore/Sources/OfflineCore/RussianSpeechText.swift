@@ -8,6 +8,20 @@ public enum RussianSpeechText {
         ["не", "нет", "без", "нельзя", "никогда", "никаких", "никто", "ничего"].contains(word)
     }
 
+    private static let politeRequestLead = try! NSRegularExpression(
+        pattern: #"(?i)^\h*(?:(не)\h+(?:могли\h+бы\h+вы|мог(?:ла)?\h+бы\h+ты)\b|вы\h+(не)\h+могли\h+бы\b|ты\h+(не)\h+мог(?:ла)?\h+бы\b)"#)
+
+    /// Remove only the conventional leading particle, for the negation
+    /// comparison against the matching English polite question. Other negative
+    /// words (including a second «не») remain in the comparison.
+    static func withoutPoliteRequestParticle(_ text: String) -> String? {
+        let value = NSMutableString(string: text)
+        guard let match = politeRequestLead.firstMatch(in: text, range: NSRange(location: 0, length: value.length)),
+              let particle = (1..<match.numberOfRanges).map({ match.range(at: $0) }).first(where: { $0.location != NSNotFound }) else { return nil }
+        value.deleteCharacters(in: particle)
+        return value as String
+    }
+
     /// Cyrillic lookalikes in house numbers, e.g. 10А / 10A.
     static func normalizeAddressCode(_ code: String) -> String {
         let equivalents = Dictionary(uniqueKeysWithValues: zip("АВЕКМНОРСТУХ", "ABEKMHOPCTYX"))

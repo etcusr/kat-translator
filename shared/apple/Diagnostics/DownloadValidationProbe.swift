@@ -80,3 +80,56 @@ import OfflineCore
     }
 }
 #endif
+
+#if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+import Foundation
+import OfflineCore
+
+/// An extra package for the disposable simulator only. Only the port and route vary.
+@MainActor enum LoopbackPackage {
+    static let item: ModelDownloader? = {
+        let environment = ProcessInfo.processInfo.environment
+        guard let port = UInt16(environment["KAT_TEST_PORT"] ?? ""), port > 1023,
+              let route = UUID(uuidString: environment["KAT_TEST_ROUTE"] ?? ""),
+              let mode = environment["KAT_TEST_TRANSFER"], ["cancel", "drop", "pause"].contains(mode),
+              let url = URL(string: "http://127.0.0.1:\(port)/\(route.uuidString)") else { return nil }
+        return ModelDownloader(model: ModelDescriptor(id: "kat-loopback-" + mode, title: "Kat · Loopback",
+            remoteURL: url, byteCount: 1_048_576,
+            sha256: "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"))
+    }()
+
+    // Exercise the real RU + ES selection on the compact build. No playable model or remote URL.
+    static let recognitionPair: [RecognitionPackage]? = {
+        let env = ProcessInfo.processInfo.environment
+        guard TinySpeech.available, ["setup", "manual", "parallel"].contains(env["KAT_TEST_ASR_PAIR"] ?? ""),
+              let port = UInt16(env["KAT_TEST_PORT"] ?? ""), port > 1023,
+              let route = UUID(uuidString: env["KAT_TEST_ROUTE_recognition"] ?? ""),
+              let root = URL(string: "http://127.0.0.1:\(port)/\(route.uuidString)") else { return nil }
+        return [(TinyASRPack.east, "east"), (.latin, "latin")].map { pack, name in
+            let part = VoicePackagePart(id: "kat-loopback-" + name, path: "test.bin",
+                remoteURL: root.appendingPathComponent(name), byteCount: 1_048_576,
+                sha256: "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83")
+            return RecognitionPackage(id: pack.id, title: pack.title, license: "Loopback",
+                developmentFolder: "kat-loopback-" + name, sourceURL: root, parts: [part])
+        }
+    }()
+
+    /// A tinyasr-style compressed file and one independent, resumable part.
+    static let recognition: RecognitionPackage? = {
+        let env = ProcessInfo.processInfo.environment
+        guard let port = UInt16(env["KAT_TEST_PORT"] ?? ""), port > 1023,
+              let route = UUID(uuidString: env["KAT_TEST_ROUTE_recognition"] ?? ""),
+              let root = URL(string: "http://127.0.0.1:\(port)/\(route.uuidString)"),
+              let size = Int64(env["KAT_TEST_GZIP_SIZE"] ?? ""), (1...65536).contains(size),
+              let hash = env["KAT_TEST_GZIP_HASH"], hash.count == 64, hash.allSatisfy(\.isHexDigit) else { return nil }
+        return RecognitionPackage(id: "kat-loopback-asr", title: "Kat · ASR", license: "Loopback",
+            developmentFolder: "kat-loopback-asr", sourceURL: root, parts: [
+                VoicePackagePart(id: "kat-loopback-asr-weights", path: "model.tzf.gz",
+                    remoteURL: root.appendingPathComponent("weights"), byteCount: size, sha256: hash),
+                VoicePackagePart(id: "kat-loopback-asr-tokens", path: "tokens.bin",
+                    remoteURL: root.appendingPathComponent("tokens"), byteCount: 1_048_576,
+                    sha256: "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83")
+            ])
+    }()
+}
+#endif

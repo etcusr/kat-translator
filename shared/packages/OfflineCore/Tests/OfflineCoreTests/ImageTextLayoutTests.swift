@@ -127,6 +127,34 @@ final class ImageTextLayoutTests: XCTestCase {
         }
     }
 
+    func testTwoCellShortGridPreservesAllBoxesAndOrder() throws {
+        let grid = [
+            line("Coffee", 0.10, x: 0.09, width: 0.19, height: 0.055),
+            line("Tea", 0.11, x: 0.60, width: 0.10, height: 0.045),
+            line("Rice", 0.47, x: 0.09, width: 0.11, height: 0.045),
+            line("Coffee", 0.46, x: 0.60, width: 0.19, height: 0.055),
+            line("Tea", 0.81, x: 0.09, width: 0.10, height: 0.045),
+            line("Bread", 0.80, x: 0.60, width: 0.15, height: 0.055)
+        ]
+        for input in [grid, Array(grid.reversed()), [grid[3],grid[0],grid[5],grid[1],grid[4],grid[2]]] {
+            XCTAssertEqual(ImageTextLayout.shortGridRows(input), grid)
+            XCTAssertEqual(ImageTextLayout.structuredBlocks(input, order: .table), grid)
+            XCTAssertEqual(ImageTextLayout.structuredBlocks(input, order: .columns), [grid[0],grid[2],grid[4],grid[1],grid[3],grid[5]])
+        }
+        for replacement in ["Two words", "你好", "שלום", "العربية", String(repeating: "A", count: 33)] {
+            var ambiguous = grid
+            ambiguous[0] = ImageTextBlock(text: replacement, box: grid[0].box)
+            XCTAssertNil(ImageTextLayout.shortGridRows(ambiguous), replacement)
+        }
+        XCTAssertNil(ImageTextLayout.shortGridRows(grid.dropLast().map { $0 }))
+        XCTAssertNil(ImageTextLayout.shortGridRows(grid.map { ImageTextBlock(text: "12", box: $0.box) }))
+        var misaligned = grid
+        misaligned[3] = line("Coffee", 0.46, x: 0.74, width: 0.19, height: 0.055)
+        XCTAssertNil(ImageTextLayout.shortGridRows(misaligned))
+        misaligned[3] = line("Coffee", 0.40, x: 0.60, width: 0.19, height: 0.055)
+        XCTAssertNil(ImageTextLayout.shortGridRows(misaligned))
+    }
+
     func testStructuredLayoutRejectsAmbiguousGeometry() {
         let prose = (0..<6).map { line("Line \($0)", 0.1 + Double($0)*0.1, x: 0.03, width: 0.8, height: 0.04) }
         XCTAssertNil(ImageTextLayout.structuredBlocks(prose, order: .table))

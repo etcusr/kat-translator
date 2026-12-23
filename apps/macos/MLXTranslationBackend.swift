@@ -24,10 +24,10 @@ private enum MacGlossaryError: LocalizedError {
 }
 enum MacTranslationOptions {
     static func glossaryEnabled(in defaults: UserDefaults = .standard) -> Bool {
-        defaults.object(forKey: "macExperimentalTranslationGlossary") as? Bool ?? false
+        defaults.boolPreference("macExperimentalTranslationGlossary", fallback: false)
     }
     static func chunksEnabled(in defaults: UserDefaults = .standard) -> Bool {
-        defaults.object(forKey: "macExperimentalTranslationChunks") as? Bool ?? true
+        defaults.boolPreference("macExperimentalTranslationChunks", fallback: true)
     }
 }
 final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
@@ -108,7 +108,7 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                     }
                     // Select quality preparation only for the whole input, never a fragment
                     // split out of quoted text or a table. Fall back to the existing planner.
-                    let qualityEnabled = UserDefaults.standard.object(forKey: "indexConditionalQuality") as? Bool ?? true
+                    let qualityEnabled = UserDefaults.standard.boolPreference("indexConditionalQuality", fallback: true)
                     var whole = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
                         model: self.model, source: source, target: target, enabled: qualityEnabled && !useGlossary)
                     if let candidate = whole, !fits(candidate.request) { whole = nil }
@@ -118,8 +118,8 @@ final class MLXTranslationBackend: TranslationBackend, @unchecked Sendable {
                     } else {
                         let planned = useSmallChunks
                             ? try TranslationChunks.plan(text, count: { Int(kat_mlx_count(context, "", $0, "")) }, cancelled: { flag.isCancelled }) : [text]
-                        pieces = try planned.flatMap { sourcePiece in try TextSegments.split(sourcePiece) { part in
-                            fits(self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target))
+                        pieces = try planned.flatMap { sourcePiece in try TranslationPreflight.splitPreservingWhitespace(sourcePiece) { input in
+                            fits(self.model.request(text: input, source: source, target: target))
                         } }
                     }
                     var translated: [String] = []; var first: Double?

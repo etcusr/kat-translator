@@ -54,7 +54,7 @@ def bundle(app, sdk):
     for name in PINNED:
         verify(PACKS/name, name)
     name = 'KatVoxRuntime'
-    runtime = BUILD/'voxnexus'/sdk
+    runtime = Path(os.environ.get('KAT_VOX_RUNTIME_ROOT', str(BUILD/'voxnexus')))/sdk
     shaders = []
     if sdk == 'iphoneos':
         # The private GGML class resolves both libraries from its framework bundle.

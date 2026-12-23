@@ -39,6 +39,31 @@ class ProductInteractionTest {
         ui.onNodeWithTag("text.share.source").assertIsNotEnabled()
     }
 
+    @Test fun expandingAPrivateDraftDoesNotSaveItsContentsInTheActivityBundle() {
+        val draft = "unsaved-synthetic-sample-91842"
+        ui.onNodeWithTag("mode.text").performClick()
+        ui.runOnIdle { state().setHistory(false) }
+        ui.onNodeWithTag("text.source.input").performTextReplacement(draft)
+        ui.onNodeWithTag("text.source.expand").performScrollTo().performClick()
+        ui.onNodeWithTag("reader.text").assertTextEquals(draft)
+        val bytes = ui.runOnIdle {
+            val bundle = android.os.Bundle()
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+                .callActivityOnSaveInstanceState(ui.activity, bundle)
+            val parcel = android.os.Parcel.obtain()
+            try {
+                parcel.writeBundle(bundle)
+                parcel.marshall()
+            } finally { parcel.recycle() }
+        }
+        for (encoding in listOf(Charsets.UTF_8, Charsets.UTF_16LE)) {
+            assertFalse("The reader must not put a private draft in saved state",
+                bytes.toString(Charsets.ISO_8859_1).contains(draft.toByteArray(encoding).toString(Charsets.ISO_8859_1)))
+        }
+        ui.activityRule.scenario.recreate()
+        ui.onNodeWithTag("reader.text").assertTextEquals(draft)
+    }
+
     @Test fun languageSearchSelectionAndFavoriteAreRestoredWhenReopened() {
         var source = ""; var target = ""; var favorite = false
         ui.runOnIdle { source=state().source;target=state().target;favorite="ja" in state().favorites;state().selectTranslation("index") }

@@ -1,0 +1,17 @@
+920 784 92
+Coffee 90 130
+Tea 550 130
+Milk 90 222
+Water 550 222
+Bread 90 314
+Rice 550 314
+Rice 90 406
+Coffee 550 406
+Tea 90 498
+Bread 550 498
+Milk 90 590
+Water 550 590
+Coffee 90 682
+Tea 550 682
+Milk 90 774
+Water 550 774

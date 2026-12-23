@@ -35,18 +35,25 @@ struct VoiceSettingsView: View {
     @ObservedObject var packages: PackageDownloadCoordinator
     @ObservedObject var preview: VoicePreviewPlayer
     @State private var query = ""
+    private var showOverview: Bool {
+        #if os(iOS)
+        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        #else
+        true
+        #endif
+    }
     @State private var destination: SpeechLanguage?
     @State private var openedInitialLanguage = false
     private let initialLanguage: SpeechLanguage?
     init(model: AppModel, initialLanguage: SpeechLanguage? = nil) {
         self.model = model; packages = model.packages; preview = model.voicePreview; self.initialLanguage = initialLanguage
     }
-    private var languages: [SpeechLanguage] {
-        SpeechLanguage.allCases.filter { $0.hasVoice && TranslationLanguage.details($0).matches(query) }.sorted {
-            TranslationLanguage.name($0.rawValue).compare(TranslationLanguage.name($1.rawValue), locale: L10n.locale) == .orderedAscending
-        }
-    }
     var body: some View {
+        // Cache only immutable language names/order. Read all package readiness and
+        // selection live; a download, deletion or manual voice choice updates rows.
+        let index = LanguagePickerCatalogCache.voiceIndex(interfaceLanguage: L10n.language)
+        let rows = index.matchingRows(query: query)
+        let missing = showOverview && !packages.downloadingVoices ? packages.missingVoiceDownloaders : []
         VStack(spacing: 0) {
             #if os(macOS)
             HStack(spacing: 8) {
@@ -58,47 +65,51 @@ struct VoiceSettingsView: View {
                 .padding(.horizontal, 16).padding(.top, 12)
             #endif
         List {
-            Section(L10n.text("Все языки")) {
-                Text(L10n.text("Готово языков: \(packages.readyVoiceLanguageCount) из \(SpeechLanguage.allCases.filter(\.hasVoice).count)"))
-                    .accessibilityIdentifier("voices.coverage")
-                if packages.downloadingVoices {
-                    CatDownloadProgressView(value: Double(packages.voiceQueueReceivedBytes), total: Double(max(1, packages.voiceQueueTotalBytes)), isActive: packages.voiceQueueItems.contains { $0.state.phase == .downloading }, label: packages.voiceQueueStatus)
-                    Text(L10n.bytes(packages.voiceQueueReceivedBytes)
-                         + L10n.text(" из ") + L10n.bytes(packages.voiceQueueTotalBytes))
-                        .font(.caption).monospacedDigit().foregroundStyle(.secondary)
-                    Button(L10n.text("Приостановить скачивание голосов")) { Task { await packages.pauseVoiceDownloads() } }
-                } else if !packages.missingVoiceDownloaders.isEmpty {
-                    DownloadButton(L10n.text("Скачать недостающие голоса"), items: packages.missingVoiceDownloaders) { packages.startAllVoices() }
-                        .disabled(!packages.restored).accessibilityIdentifier("voices.downloadAll")
-                    Text(L10n.bytes(packages.missingVoiceBytes))
-                        .font(.caption).foregroundStyle(.secondary)
+            if showOverview {
+                KatPanelSection(L10n.text("Все языки")) {
+                    Text(L10n.text("Готово языков: \(packages.readyVoiceLanguageCount) из \(index.rows.count)"))
+                        .accessibilityIdentifier("voices.coverage")
+                    if packages.downloadingVoices {
+                        CatDownloadProgressView(value: Double(packages.voiceQueueReceivedBytes), total: Double(max(1, packages.voiceQueueTotalBytes)), isActive: packages.voiceQueueItems.contains { $0.state.phase == .downloading }, label: packages.voiceQueueStatus)
+                        Text(L10n.bytes(packages.voiceQueueReceivedBytes)
+                             + L10n.text(" из ") + L10n.bytes(packages.voiceQueueTotalBytes))
+                            .font(AppPlatform.panelCaption).monospacedDigit().foregroundStyle(.secondary)
+                        Button(L10n.text("Приостановить скачивание голосов")) { Task { await packages.pauseVoiceDownloads() } }
+                    } else if !missing.isEmpty {
+                        DownloadButton(L10n.text("Скачать недостающие голоса"), items: missing) { packages.startAllVoices() }
+                            .disabled(!packages.restored).accessibilityIdentifier("voices.downloadAll")
+                        Text(L10n.bytes(missing.filter { $0.installedURL == nil }.reduce(0) { $0 + $1.model.byteCount }))
+                            .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                    }
+                    Text(L10n.text("Supertonic и OmniVoice — общие пакеты для нескольких языков. Остальные голоса скачиваются отдельно. Ваш выбор голоса сохраняется."))
+                        .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
                 }
-                Text(L10n.text("Supertonic и OmniVoice — общие пакеты для нескольких языков. Остальные голоса скачиваются отдельно. Ваш выбор голоса сохраняется."))
-                    .font(.footnote).foregroundStyle(.secondary)
             }
-            Section(L10n.text("Языки")) {
-                if languages.isEmpty {
+            KatPanelSection(L10n.text("Языки")) {
+                if rows.isEmpty {
                     Text(L10n.text("Языки не найдены")).foregroundStyle(.secondary)
                 }
-                ForEach(languages, id: \.self) { language in
-                    NavigationLink {
-                        VoiceLanguageSettingsView(model: model, language: language)
-                    } label: {
-                        let selected = packages.selectedVoice(language)
-                        let ready = packages.canSpeak(language)
-                        HStack(spacing: 12) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(TranslationLanguage.name(language.rawValue))
-                                Text(selected.model.title).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: ready ? "checkmark.circle.fill" : "arrow.down.circle")
-                                .foregroundStyle(ready ? Color.green : Color.secondary)
-                                .accessibilityLabel(ready ? L10n.text("Озвучка готова") : L10n.text("Озвучка доступна — голос нужно скачать"))
-                        }.frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }.buttonStyle(.automatic)
-                        .accessibilityIdentifier("voices.language." + language.rawValue)
+                ForEach(rows) { row in
+                    if let language = SpeechLanguage(rawValue: row.id) {
+                        NavigationLink {
+                            VoiceLanguageSettingsView(model: model, language: language)
+                        } label: {
+                            let selected = packages.selectedVoice(language)
+                            let ready = packages.voiceDirectories[selected.model.id] != nil
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(row.title).font(AppPlatform.languageRowTitle)
+                                    Text(selected.model.title).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: ready ? "checkmark.circle.fill" : "arrow.down.circle")
+                                    .foregroundStyle(ready ? Color.green : Color.secondary)
+                                    .accessibilityLabel(ready ? L10n.text("Озвучка готова") : L10n.text("Озвучка доступна — голос нужно скачать"))
+                            }.frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }.buttonStyle(.automatic)
+                            .accessibilityIdentifier("voices.language." + language.rawValue)
+                    }
                 }
             }
         }.katSettingsList()
@@ -170,8 +181,27 @@ private struct VoiceChoiceRow: View {
         return Bundle.main.url(forResource: id, withExtension: "m4a") == nil ? nil : id
     }
     private var groupedDownloadActive: Bool {
-        packages.downloadingVoices && packages.voiceQueueItems.contains { queued in
-            packages.components(item).contains { $0 === queued }
+        let parts = packages.components(item)
+        // The setup wizard can own the transfer without a separate voice queue.
+        if parts.contains(where: { $0.state.phase == .downloading }) { return true }
+        return packages.downloadingVoices && packages.voiceQueueItems.contains { queued in
+            parts.contains { $0 === queued }
+        }
+    }
+    private var downloadProgress: some View {
+        let parts = packages.components(item)
+        let received = parts.reduce(Int64(0)) { sum, part in
+            if part.installedURL != nil { return sum + part.model.byteCount }
+            guard [.downloading, .checking, .paused].contains(part.state.phase) else { return sum }
+            return sum + min(part.state.receivedBytes, part.model.byteCount)
+        }
+        let total = parts.reduce(Int64(0)) { $0 + $1.model.byteCount }
+        let fraction = Double(received) / Double(max(1, total))
+        return HStack(spacing: 8) {
+            CatDownloadProgressView(value: Double(received), total: Double(total),
+                                    isActive: parts.contains { $0.state.phase == .downloading })
+            Text(fraction, format: .percent.precision(.fractionLength(0)))
+                .font(AppPlatform.panelCaption).monospacedDigit().fixedSize().accessibilityHidden(true)
         }
     }
     private var hasPendingDownload: Bool {
@@ -182,14 +212,14 @@ private struct VoiceChoiceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(item.model.title).font(.headline)
+                Text(item.model.title).font(AppPlatform.panelHeading)
                 if packages.selectedVoice(language) === item { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
             }
-            Text(L10n.bytes(packages.components(item).reduce(0) { $0 + $1.model.byteCount })).font(.caption).foregroundStyle(.secondary)
+            Text(L10n.bytes(packages.components(item).reduce(0) { $0 + $1.model.byteCount })).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             if item === packages.wayuVoice {
                 Picker(L10n.text("Голос Wayu"), selection: Binding(get: { WayuVoice.selected }, set: { voice in Task { await chooseWayu(voice) } })) {
                     ForEach(WayuVoice.allCases) { voice in Text(voice.title).tag(voice) }
-                }.disabled(applying || modelBusy).accessibilityIdentifier("voices.wayu.speaker")
+                }.font(AppPlatform.settingsRowFont).disabled(applying || modelBusy).accessibilityIdentifier("voices.wayu.speaker")
             }
             if let previewID {
                 Button { preview.play(previewID) } label: {
@@ -197,45 +227,44 @@ private struct VoiceChoiceRow: View {
                 }.buttonStyle(.borderless).accessibilityIdentifier("voices.preview." + language.rawValue + "." + item.model.id)
             }
             if item === packages.wayuVoice {
-                Link("Wayu Kokoro · Apache 2.0", destination: URL(string: "https://huggingface.co/kunato/wayu-kokoro-thai-v1/tree/50d7f60e41ac118e5bb92b0ba52c30bb7830103c")!).font(.caption)
-                Text(L10n.text("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам.")).font(.caption).foregroundStyle(.secondary)
+                Link("Wayu Kokoro · Apache 2.0", destination: URL(string: "https://huggingface.co/kunato/wayu-kokoro-thai-v1/tree/50d7f60e41ac118e5bb92b0ba52c30bb7830103c")!).font(AppPlatform.panelCaption)
+                Text(L10n.text("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             } else if item === packages.makhamVoice {
-                Link("PyThaiNLP · MakHam · Apache 2.0", destination: URL(string: "https://huggingface.co/pythainlp/MakHamTTS")!).font(.caption)
+                Link("PyThaiNLP · MakHam · Apache 2.0", destination: URL(string: "https://huggingface.co/pythainlp/MakHamTTS")!).font(AppPlatform.panelCaption)
             } else if let definition = AdditionalVoiceCatalog.catalog.package(containing: item.model.id) {
-                Link(L10n.text("Источник и условия голоса"), destination: definition.sourceURL).font(.caption)
-                Text(definition.license).font(.caption).foregroundStyle(.secondary)
+                Link(L10n.text("Источник и условия голоса"), destination: definition.sourceURL).font(AppPlatform.panelCaption)
+                Text(definition.license).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                 if item.model.id == PocketVoiceCatalog.id {
-                    Link("Kyutai / Alba MacKenna · CC BY 4.0", destination: URL(string: "https://huggingface.co/kyutai/tts-voices")!).font(.caption)
-                    Text(L10n.text("Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac.")).font(.caption).foregroundStyle(.secondary)
+                    Link("Kyutai / Alba MacKenna · CC BY 4.0", destination: URL(string: "https://huggingface.co/kyutai/tts-voices")!).font(AppPlatform.panelCaption)
+                    Text(L10n.text("Pocket: неподдерживаемые фразы читает установленный английский голос Piper. Для выбора нужен LJ Speech или Lessac.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                 }
                 if item.model.id == "omnivoice-q8-base" {
-                    Text(L10n.text("Общий пакет OmniVoice: \(definition.languageAliases?.count ?? 1) языков в приложении. Скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Первый запуск может занять несколько десятков секунд.")).font(.caption).foregroundStyle(.secondary)
+                    Text(L10n.text("Общий пакет OmniVoice: \(definition.languageAliases?.count ?? 1) языков в приложении. Скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Первый запуск может занять несколько десятков секунд.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                 }
-                Text(L10n.text("Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка.")).font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text("Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             } else if item === packages.balineseVoice {
-                Link("Meta MMS · CC BY-NC 4.0", destination: URL(string: "https://huggingface.co/facebook/mms-tts-ban")!).font(.caption)
-                Link(L10n.text("Преобразование в ONNX: Will Wade"), destination: URL(string: "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx")!).font(.caption)
-                Text(L10n.text("Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка.")).font(.caption).foregroundStyle(.secondary)
+                Link("Meta MMS · CC BY-NC 4.0", destination: URL(string: "https://huggingface.co/facebook/mms-tts-ban")!).font(AppPlatform.panelCaption)
+                Link(L10n.text("Преобразование в ONNX: Will Wade"), destination: URL(string: "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx")!).font(AppPlatform.panelCaption)
+                Text(L10n.text("Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка.")).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             } else if item.model.id == ModelCatalog.chineseVoice.id {
-                Link(L10n.text("Huayan · условия исходных данных не указаны"), destination: URL(string: "https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/huayan/medium/MODEL_CARD")!).font(.caption)
+                Link(L10n.text("Huayan · условия исходных данных не указаны"), destination: URL(string: "https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/huayan/medium/MODEL_CARD")!).font(AppPlatform.panelCaption)
             } else if item.model.id == ModelCatalog.supertonicVoice.id {
-                Link("Supertonic 3 · OpenRAIL-M", destination: URL(string: "https://huggingface.co/Supertone/supertonic-3")!).font(.caption)
+                Link("Supertonic 3 · OpenRAIL-M", destination: URL(string: "https://huggingface.co/Supertone/supertonic-3")!).font(AppPlatform.panelCaption)
             }
             if packages.voiceDirectories[item.model.id] != nil {
                 Button(L10n.text("Использовать этот голос")) { Task { await apply() } }.disabled(applying || packages.selectedVoice(language) === item || !packages.canSelectVoice(item)).buttonStyle(.borderless)
             } else if packages.components(item).count > 1 && groupedDownloadActive {
-                CatDownloadProgressView(value: Double(packages.components(item).reduce(0) { $0 + ($1.installedURL != nil ? $1.model.byteCount : $1.state.receivedBytes) }), total: Double(packages.components(item).reduce(0) { $0 + $1.model.byteCount }), isActive: packages.components(item).contains { $0.state.phase == .downloading })
-                Button(L10n.text("Пауза")) { Task { await packages.pauseVoiceDownloads() } }.buttonStyle(.borderless)
-            } else if packages.installing.contains(item.model.id) || item.state.phase == .checking || item.isManaging {
+                downloadProgress
+                Button(L10n.text("Пауза")) { Task { await packages.pauseVoice(item) } }.buttonStyle(.borderless)
+            } else if packages.installing.contains(item.model.id) || item.state.phase == .checking || packages.components(item).contains(where: { $0.isManaging }) {
                 CatPreparationProgressView(label: L10n.text("Проверяю голос…"))
             } else if item.state.phase == .downloading {
-                CatDownloadProgressView(value: Double(item.state.receivedBytes), total: Double(item.model.byteCount))
-                Button(L10n.text("Пауза")) { Task { await item.pause() } }.buttonStyle(.borderless)
+                downloadProgress
+                Button(L10n.text("Пауза")) { Task { await packages.pauseVoice(item) } }.buttonStyle(.borderless)
             } else {
-                if item.state.phase == .paused {
-                    CatDownloadProgressView(value: Double(item.state.receivedBytes), total: Double(item.model.byteCount), isActive: false)
-                }
-                DownloadButton(item.state.phase == .paused ? L10n.text("Продолжить скачивание") : L10n.text("Скачать голос"), items: packages.components(item)) { packages.downloadVoice(item) }.disabled(!packages.restored).buttonStyle(.borderless).accessibilityIdentifier("voices.download." + item.model.id)
+                let canResume = packages.components(item).contains { $0.state.phase == .paused }
+                if canResume { downloadProgress }
+                DownloadButton(canResume ? L10n.text("Продолжить скачивание") : L10n.text("Скачать голос"), items: packages.components(item)) { packages.downloadVoice(item) }.disabled(!packages.restored).buttonStyle(.borderless).accessibilityIdentifier("voices.download." + item.model.id)
             }
             if packages.components(item).contains(where: { $0.installedURL != nil }) && !packages.installing.contains(item.model.id) {
                 Button(L10n.text("Удалить голос"), role: .destructive) { confirmRemoval = true }
@@ -246,7 +275,7 @@ private struct VoiceChoiceRow: View {
                     .disabled(applying || item.isManaging).buttonStyle(.borderless)
             }
             ForEach(packages.components(item), id: \.model.id) { component in
-                if let error = packages.errors[component.model.id] ?? component.state.error { Text(error).font(.caption).foregroundStyle(.orange) }
+                if let error = packages.errors[component.model.id] ?? component.state.error { Text(error).font(AppPlatform.panelCaption).foregroundStyle(.orange) }
             }
         }.padding(.vertical, 8)
             .confirmationDialog(L10n.text("Удалить голос?"), isPresented: $confirmRemoval) {

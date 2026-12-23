@@ -9,33 +9,86 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 
+// Text shares use only provided text, never stream URIs or the clipboard.
+internal fun Intent.incomingText(): String? {
+    if (type != "text/plain") return null
+    val key = when (action) {
+        Intent.ACTION_PROCESS_TEXT -> Intent.EXTRA_PROCESS_TEXT
+        Intent.ACTION_SEND -> Intent.EXTRA_TEXT
+        else -> return null
+    }
+    return getCharSequenceExtra(key)?.toString()?.takeUnless { it.isBlank() }
+}
+
 class MainActivity : ComponentActivity() {
     private lateinit var translator: TranslatorState
+
+    private companion object {
+        const val TEXT_TAB = "kat.text.tab"
+        const val TEXT_ENTRY = "kat.text.entry"
+        const val REVIEW_AMOUNTS = "kat.text.review"
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val text = runCatching { intent.incomingText() }.getOrNull()
+        val external = intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_PROCESS_TEXT
+        val imageEntry = intent.action == Intent.ACTION_SEND && intent.type?.startsWith("image/")==true
+        val imageUri = if(imageEntry && savedInstanceState==null)
+            intent.incomingImageUri()?.takeIf { canReadIncomingImage(it) } else null
+        if (external && text == null && !imageEntry || imageEntry && savedInstanceState == null && imageUri == null) {
+            if(imageEntry) imageNotAvailable()
+            finish()
+            return
+        }
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.BLACK), SystemBarStyle.dark(android.graphics.Color.BLACK))
         translator = ViewModelProvider(this)[TranslatorState::class.java]
-        // The user reviews their selection and taps Translate before any network request.
-        if (savedInstanceState == null && intent.action == Intent.ACTION_PROCESS_TEXT && intent.type == "text/plain") {
-            val selection = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
-            if (!selection.isNullOrBlank()) {
-                translator.mode = "text"
-                translator.input = selection
+        // A retained ViewModel already owns live edits. Never replay the launch intent on return.
+        if (imageEntry) {
+            if(savedInstanceState==null && imageUri!=null) translator.openSharedImage(imageUri)
+            else if(!translator.sharedPhotoEntry) {
+                // A destroyed process no longer owns the preview; never replay an old share.
+                imageNotAvailable(); finish(); return
             }
+        } else if (savedInstanceState == null && text != null) {
+            translator.mode = "text"
+            translator.input = text
+        } else if (savedInstanceState?.getBoolean(TEXT_TAB) == true && translator.mode != "text") {
+            translator.mode = "text"
+            translator.restoreTextEntry(
+                savedInstanceState.getString(TEXT_ENTRY),
+                savedInstanceState.getBoolean(REVIEW_AMOUNTS)
+            )
         }
-        setContent { KatApp(translator) { busy ->
+        setContent { KatApp(translator, openedWithText = text != null || imageEntry, onSharedClose = { finish() }) { busy ->
             if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } }
     }
-    override fun onStart() { super.onStart();translator.foreground() }
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::translator.isInitialized && translator.mode == "text") {
+            outState.putBoolean(TEXT_TAB, true)
+            translator.currentTextEntryId()?.let { id ->
+                outState.putString(TEXT_ENTRY, id)
+                outState.putBoolean(REVIEW_AMOUNTS, translator.checkAmounts)
+            }
+        }
+    }
+
+    private fun imageNotAvailable() {
+        val language=getSharedPreferences("kat",0).getString("interfaceLanguage","en") ?: "en"
+        android.widget.Toast.makeText(this,UiStrings.text("Не удалось открыть изображение. Выберите другое фото.",null,language),
+            android.widget.Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onStart() { super.onStart();if(::translator.isInitialized)translator.foreground() }
     override fun onTrimMemory(level:Int) {
         super.onTrimMemory(level)
         if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && ::translator.isInitialized)translator.trimMemory()
     }
     override fun onLowMemory() { super.onLowMemory();if(::translator.isInitialized)translator.trimMemory() }
     override fun onStop() {
-        if (!isChangingConfigurations) translator.background()
+        if (::translator.isInitialized && !isChangingConfigurations) translator.background()
         super.onStop()
     }
 }

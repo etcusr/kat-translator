@@ -1,0 +1,18 @@
+1780 1100
+146 125 Morning trains and evening boats at the lake
+70 296 The first train leaves after sunrise.
+70 382 Follow the signs to the west platform.
+70 468 Buy a ticket at the small blue kiosk.
+70 554 Keep it until the end of your trip.
+70 718 A footpath starts near the last stop.
+70 804 Take the bridge across the river.
+70 890 The museum is behind the garden.
+70 976 Visitors can leave bags at the desk.
+935 296 The last boat leaves before sunset.
+935 382 Follow the path to the wooden pier.
+935 468 A return ticket includes the ferry.
+935 554 The crew will check it on board.
+935 718 Bring a warm coat for the journey.
+935 804 At night the lake gets very cold.
+935 890 A bus meets the boat near the gate.
+935 976 The ride back to town is free.

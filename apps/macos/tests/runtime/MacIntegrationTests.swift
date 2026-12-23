@@ -10,6 +10,186 @@ import SwiftUI
 @testable import Kat_translator
 
 @MainActor final class MacIntegrationTests: XCTestCase {
+    func testServicePasteboardRetainsRichParagraphsWithoutGeneralClipboard() throws {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let plain = "第一段文字。第二段文字。第三段文字。"
+        let expected = "第一段文字。\n\n第二段文字。\n\n第三段文字。"
+        board.setString(plain, forType: .string)
+        board.setData(Data("<html><head><style>body{color:red}</style></head><body><p>第一段文字。</p><p><span>第二</span>段文字。</p><div>第三段文字。</div></body></html>".utf8), forType: .html)
+        XCTAssertEqual(MacSelectionPayload.read(board), expected)
+        board.clearContents()
+        let formatted = "First paragraph.\n\nSecond paragraph."
+        board.setString("First paragraph. Second paragraph.", forType: .string)
+        let rtf = try XCTUnwrap(NSAttributedString(string: formatted).rtf(from: NSRange(location: 0, length: (formatted as NSString).length), documentAttributes: [:]))
+        board.setData(rtf, forType: .rtf)
+        XCTAssertEqual(MacSelectionPayload.read(board), formatted)
+        XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: ["Different selection."]), plain)
+        XCTAssertEqual(MacSelectionPayload.best(plain: "第一段文字。　　第二段文字。　　第三段文字。", candidates: []), expected)
+        XCTAssertEqual(MacSelectionPayload.best(plain: "第一段文字。  第二段文字。  第三段文字。", candidates: []), expected)
+        XCTAssertEqual(MacSelectionPayload.best(plain: plain, candidates: []), plain)
+        XCTAssertEqual(MacSelectionPayload.htmlText(Data("<p>One</p><script>do not include</script><p>Two</p>".utf8)), "One\n\nTwo")
+    }
+
+    func testQuickResizeWindowDispatchesEveryEdgeAndCorner() throws {
+        let visible = NSRect(x:0,y:0,width:1400,height:1000)
+        let minimum = NSSize(width:350,height:146)
+        let initial = NSRect(x:300,y:220,width:560,height:400)
+        let panel = MacQuickResizeWindow(contentRect:initial,styleMask:MacQuickTranslationPanel.windowStyle,backing:.buffered,defer:false)
+        panel.isReleasedWhenClosed=false
+        defer { panel.close() }
+        let surface=MacQuickResizeSurface(content:NSView(frame:NSRect(origin:.zero,size:initial.size)))
+        panel.contentView=surface
+        panel.setFrame(initial,display:false)
+        surface.updateTrackingAreas()
+        let regions = surface.trackingAreas.filter { $0.options.contains(.activeAlways) && $0.options.contains(.mouseMoved) }
+        XCTAssertEqual(regions.count, 8, "Nonactivating result panels must track every resize zone while another app is active")
+        XCTAssertTrue(regions.allSatisfy { $0.options.contains(.mouseEnteredAndExited) })
+        func mouse(_ type:NSEvent.EventType,_ point:NSPoint)throws->NSEvent {
+            try XCTUnwrap(NSEvent.mouseEvent(with:type,location:point,modifierFlags:[],timestamp:0,windowNumber:panel.windowNumber,context:nil,eventNumber:1,clickCount:1,pressure:1))
+        }
+        let cases:[(MacQuickResizeEdge,NSPoint,NSPoint)] = [
+            (.topLeft,NSPoint(x:8,y:392),NSPoint(x:-50,y:45)),
+            (.top,NSPoint(x:280,y:396),NSPoint(x:0,y:45)),
+            (.topRight,NSPoint(x:552,y:392),NSPoint(x:50,y:45)),
+            (.right,NSPoint(x:556,y:200),NSPoint(x:50,y:0)),
+            (.bottomRight,NSPoint(x:552,y:8),NSPoint(x:50,y:-45)),
+            (.bottom,NSPoint(x:280,y:4),NSPoint(x:0,y:-45)),
+            (.bottomLeft,NSPoint(x:8,y:8),NSPoint(x:-50,y:-45)),
+            (.left,NSPoint(x:4,y:200),NSPoint(x:-50,y:0))
+        ]
+        for (edge,point,outward) in cases {
+            for sign in [1.0,-1.0] {
+                panel.setFrame(initial,display:false)
+                XCTAssertTrue(surface.hitTest(point) === surface)
+                var invoked=false
+                let delta=NSPoint(x:outward.x*sign,y:outward.y*sign)
+                let end=NSPoint(x:point.x+delta.x,y:point.y+delta.y)
+                var events=[try mouse(.leftMouseDragged,end),try mouse(.leftMouseUp,end)]
+                panel.resizeEdge={ actual,down in
+                    XCTAssertEqual(actual,edge);invoked=true
+                    panel.trackResize(actual,start:down,minimum:minimum,visible:visible,next:{events.isEmpty ? nil : events.removeFirst()})
+                }
+                panel.sendEvent(try mouse(.leftMouseDown,point))
+                XCTAssertTrue(invoked)
+                XCTAssertEqual(panel.frame,edge.frame(from:initial,delta:delta,minimum:minimum,visible:visible))
+            }
+        }
+        XCTAssertFalse(surface.hitTest(NSPoint(x:280,y:200)) === surface)
+        let screenEdge=NSRect(x:0,y:0,width:560,height:400)
+        let inward=MacQuickResizeEdge.bottomLeft.frame(from:screenEdge,delta:NSPoint(x:40,y:40),minimum:minimum,visible:visible)
+        XCTAssertEqual(inward,NSRect(x:40,y:40,width:520,height:360))
+    }
+
+    func testQuickTitleDragClickDoesNotMoveAndDragUsesStableScreenDelta() throws {
+        let initial = NSRect(x: 300, y: 220, width: 560, height: 400)
+        let panel = MacQuickResizeWindow(contentRect: initial,
+            styleMask: MacQuickTranslationPanel.windowStyle, backing: .buffered, defer: false)
+        panel.isReleasedWhenClosed = false
+        defer { panel.close() }
+        panel.setFrame(initial, display: false)
+        func mouse(_ type: NSEvent.EventType) throws -> NSEvent {
+            try XCTUnwrap(NSEvent.mouseEvent(with: type, location: NSPoint(x: 180, y: 375),
+                modifierFlags: [], timestamp: 0, windowNumber: panel.windowNumber, context: nil,
+                eventNumber: 1, clickCount: 1, pressure: 1))
+        }
+        let down = try mouse(.leftMouseDown)
+        var events = [try mouse(.leftMouseUp)]
+        XCTAssertFalse(panel.trackTitleDrag(start: down, next: { events.isEmpty ? nil : events.removeFirst() },
+            pointer: { NSPoint(x: 480, y: 595) }))
+        XCTAssertEqual(panel.frame, initial)
+        // The second event must not add another offset to the already moved frame.
+        events = [try mouse(.leftMouseDragged), try mouse(.leftMouseDragged), try mouse(.leftMouseUp)]
+        var points = [NSPoint(x:480,y:595), NSPoint(x:500,y:610), NSPoint(x:550,y:640)]
+        XCTAssertTrue(panel.trackTitleDrag(start: down,
+            next: { events.isEmpty ? nil : events.removeFirst() },
+            pointer: { points.removeFirst() }))
+        XCTAssertEqual(panel.frame, initial.offsetBy(dx: 70, dy: 45))
+        let movedFrame = panel.frame
+        events = [try mouse(.leftMouseUp)]
+        XCTAssertFalse(panel.trackTitleDrag(start: down, next: { events.isEmpty ? nil : events.removeFirst() },
+            pointer: { NSPoint(x: 700, y: 650) }))
+        XCTAssertEqual(panel.frame, movedFrame)
+    }
+
+    func testSelectionEstimateReservesParagraphsAndStreamingDiagnostics() {
+        let visible = NSRect(x: 0, y: 0, width: 1440, height: 900)
+        let short = MacQuickTranslationPanel.estimatedSelectionSize(source: "Hello.", visible: visible)
+        let long = MacQuickTranslationPanel.estimatedSelectionSize(
+            source: String(repeating: "A paragraph with the text of the article. ", count: 40), visible: visible)
+        let paragraphs = MacQuickTranslationPanel.estimatedSelectionSize(
+            source: String(repeating: "A paragraph with the text of the article.\n\n", count: 40), visible: visible)
+        XCTAssertGreaterThanOrEqual(short.height, 220)
+        XCTAssertGreaterThan(long.width * long.height, short.width * short.height)
+        XCTAssertGreaterThanOrEqual(paragraphs.width * paragraphs.height, long.width * long.height)
+        let diagnostics = MacQuickTranslationPanel.estimatedSelectionSize(source: "Hello.", visible: visible, diagnosticHeight: 104)
+        XCTAssertGreaterThanOrEqual(diagnostics.height, short.height)
+        let chinese = MacQuickTranslationPanel.estimatedSelectionSize(source: String(repeating: "这是一个独立的文章段落。\n\n", count: 60), visible: visible)
+        XCTAssertGreaterThan(chinese.height, 340)
+        XCTAssertLessThanOrEqual(chinese.height, visible.height)
+        XCTAssertLessThanOrEqual(chinese.width, visible.width)
+        let tiny = NSRect(x: 0, y: 0, width: 320, height: 200)
+        let clamped = MacQuickTranslationPanel.estimatedSelectionSize(source: String(repeating: "long ", count: 2000), visible: tiny)
+        XCTAssertLessThanOrEqual(clamped.width, tiny.width)
+        XCTAssertLessThanOrEqual(clamped.height, tiny.height)
+    }
+
+    func testLanguageOverlayPresentationLifecycle() {
+        let coordinator = KatLanguageOverlayCoordinator()
+        XCTAssertNil(coordinator.picker)
+        coordinator.present(AnyView(Text("Synthetic language picker")))
+        XCTAssertNotNil(coordinator.picker)
+        coordinator.dismiss()
+        XCTAssertNil(coordinator.picker)
+        coordinator.dismiss()
+        XCTAssertNil(coordinator.picker)
+    }
+
+    func testLanguageSheetOutsideClickPolicy() {
+        let parent = NSRect(x: 20, y: 30, width: 900, height: 700)
+        let sheet = NSRect(x: 220, y: 130, width: 500, height: 500)
+        func dismiss(_ point: NSPoint, belongs: Bool = true, nested: Bool = false, enabled: Bool = true) -> Bool {
+            LanguageSheetOutsideClick.shouldDismiss(point: point, parent: parent, sheet: sheet,
+                belongsToSession: belongs, nestedSheet: nested, enabled: enabled)
+        }
+        XCTAssertTrue(dismiss(NSPoint(x: 100, y: 200)))
+        XCTAssertTrue(dismiss(NSPoint(x: 800, y: 680)))
+        XCTAssertFalse(dismiss(NSPoint(x: 400, y: 200)))
+        XCTAssertFalse(dismiss(NSPoint(x: 0, y: 0)))
+        XCTAssertFalse(dismiss(NSPoint(x: 100, y: 200), belongs: false))
+        XCTAssertFalse(dismiss(NSPoint(x: 100, y: 200), nested: true))
+        XCTAssertFalse(dismiss(NSPoint(x: 100, y: 200), enabled: false))
+    }
+
+    func testQuickSelectedSizeFollowsCompletedTextAndInputRemembersManualSize() {
+        let screen = NSRect(x:0,y:0,width:1440,height:900)
+        let short = MacQuickTranslationPanel.automaticSelectionSize(result:"Hello.",visible:screen)
+        let medium = MacQuickTranslationPanel.automaticSelectionSize(result:String(repeating:"The library is open. ",count:30),visible:screen)
+        let long = MacQuickTranslationPanel.automaticSelectionSize(result:String(repeating:"A long translated paragraph about the library. ",count:100),visible:screen)
+        XCTAssertLessThan(short.height,medium.height)
+        XCTAssertGreaterThan(long.width,short.width)
+        XCTAssertGreaterThan(long.height,340)
+        XCTAssertLessThanOrEqual(long.width,screen.width)
+        XCTAssertLessThanOrEqual(long.height,screen.height)
+        let tiny=NSRect(x:0,y:0,width:320,height:200)
+        let clamped=MacQuickTranslationPanel.automaticSelectionSize(result:String(repeating:"very long ",count:1000),visible:tiny)
+        XCTAssertLessThanOrEqual(clamped.width,tiny.width)
+        XCTAssertLessThanOrEqual(clamped.height,tiny.height)
+        let suite="kat-quick-size-" + UUID().uuidString
+        let defaults=UserDefaults(suiteName:suite)!
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let prefs=MacQuickWindowPreferences(defaults:defaults)
+        let manual=NSSize(width:610,height:390), selection=NSSize(width:900,height:750)
+        prefs.saveSize(manual,manual:true); prefs.saveSize(selection,manual:false)
+        XCTAssertEqual(prefs.initialSize(manual:true),manual)
+        XCTAssertNil(prefs.initialSize(manual:false))
+        let before=NSRect(x:100,y:100,width:420,height:300)
+        let after=NSRect(x:90,y:100,width:430,height:320)
+        XCTAssertNotNil(prefs.commitLiveResize(before:before,after:after,manual:false,displayChanged:false,persistSize:false))
+        XCTAssertNil(prefs.initialSize(manual:false))
+        XCTAssertEqual(prefs.initialSize(manual:true),manual)
+    }
+
     func testEnglishVoiceDefaultAndSharedSetupPackage() {
         let packages = PackageDownloadCoordinator.shared
         let defaults = UserDefaults.standard
@@ -84,6 +264,44 @@ import SwiftUI
             }
             return true
         }
+    }
+
+    func testImageExportRequiresConfirmationOnlyForUnmappedEdits() async throws {
+        let router = PlanRouter(access: .offline) { _, _, _ in throw PlanFailure.invalid }
+        let camera = CameraModel(packages: .shared, backend: IntegrationMT(), router: router)
+        camera.importData(try XCTUnwrap(imageFixture().tiffRepresentation))
+        let scene = camera.translation
+        await scene.prepare(FileManager.default.temporaryDirectory, model: .voxNexus)
+        scene.submit([
+            ImageTextBlock(text: "First", box: .init(x: 0.05, y: 0.06, width: 0.9, height: 0.07)),
+            ImageTextBlock(text: "Second", box: .init(x: 0.05, y: 0.56, width: 0.9, height: 0.07))
+        ], source: .english, target: .russian)
+        await scene.waitForIdle()
+        let original = try XCTUnwrap(camera.exportPNG { _ in XCTFail("Unedited image"); return false })
+        let exported = try XCTUnwrap(NSBitmapImageRep(data: original))
+        let imported = try XCTUnwrap(camera.image?.size)
+        XCTAssertEqual(exported.pixelsWide, Int(imported.width))
+        XCTAssertEqual(exported.pixelsHigh, Int(imported.height))
+        for edit in ["Joined", "First\n\nSecond\n\nExtra", "First\n\n  "] {
+            camera.editedTranslation = edit
+            let warning = try XCTUnwrap(camera.imageEditWarning)
+            var confirmations = 0
+            XCTAssertNil(camera.exportPNG { message in
+                confirmations += 1
+                XCTAssertEqual(message, warning)
+                return false
+            })
+            XCTAssertEqual(confirmations, 1)
+            XCTAssertEqual(camera.displayedText, edit)
+            XCTAssertNil(camera.error)
+            XCTAssertEqual(camera.exportPNG { _ in true }, original)
+        }
+        camera.editedTranslation = "New first\n\nNew second"
+        XCTAssertNil(camera.imageEditWarning)
+        let corrected = try XCTUnwrap(camera.exportPNG { _ in XCTFail("Mapped edits"); return false })
+        XCTAssertNotEqual(corrected, original)
+        XCTAssertEqual(camera.displayedText, "New first\n\nNew second")
+        await scene.close()
     }
 
     func testImageToPrimaryUsesPixelsKeepsPairAndRequiresResubmission() async throws {
@@ -369,8 +587,7 @@ import SwiftUI
         XCTAssertNil(store.shortcut(for: .selectedText))
         XCTAssertNil(HotkeySettingsView.helpKey(for: .selectedText, settings: store))
         XCTAssertEqual(store.shortcut(for: .screenRegion)?.label, "⌥2")
-        XCTAssertEqual(store.shortcut(for: .clipboardText)?.label, "⌥3")
-        XCTAssertNil(store.set(nil, for: .clipboardText))
+        XCTAssertNil(MacShortcutAction(rawValue: "clipboardText"))
         XCTAssertEqual(MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
             .shortcut(for: .selectedText), custom)
         store.reset()
@@ -403,7 +620,7 @@ import SwiftUI
         }
         XCTAssertEqual(key(.selectedText), "⌥1")
         XCTAssertEqual(key(.screenRegion), "⌥2")
-        XCTAssertEqual(key(.clipboardText), "⌥3")
+        XCTAssertNil(MacShortcutAction(rawValue: "clipboardText"))
         XCTAssertNil(key(.submit))
         let custom = MacShortcut(keyCode: 23, modifiers: [.control, .option, .shift], character: "5")
         XCTAssertNil(settings.set(custom, for: .selectedText))
@@ -413,6 +630,41 @@ import SwiftUI
         settings.registrationErrors.removeAll()
         XCTAssertNil(settings.set(nil, for: .selectedText))
         XCTAssertNil(key(.selectedText))
+    }
+
+    func testShortcutButtonsNameTheActionEvenWithIdenticalBindings() {
+        let disabled = L10n.text("Отключено")
+        let names = MacShortcutAction.allCases.map { action in
+            let name = HotkeySettingsView.bindingName(action, label: disabled)
+            XCTAssertTrue(name.hasPrefix(action.title))
+            XCTAssertTrue(name.hasSuffix(disabled))
+            let key = action.defaultShortcut.label
+            XCTAssertEqual(HotkeySettingsView.bindingName(action, label: key), action.title + ", " + key)
+            return name
+        }
+        XCTAssertEqual(Set(names).count, names.count)
+        let service = L10n.text("Настроить в macOS…")
+        XCTAssertEqual(HotkeySettingsView.bindingName(.selectedText, label: service),
+                       MacShortcutAction.selectedText.title + ", " + service)
+    }
+
+    func testSelectionFallbackUsesOnlyQuickPanelAndOrdinaryManualPaste() throws {
+        let suite = "kat.selection.fallback." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        let hint = HotkeySettingsView.selectionFallback(settings: settings)
+        XCTAssertTrue(hint.contains(L10n.text("Быстрый перевод")))
+        XCTAssertTrue(hint.contains("⌘V"))
+        XCTAssertFalse(hint.contains("⌥3"))
+        XCTAssertNil(MacShortcutAction(rawValue: "clipboardText"))
+        // Legacy stored bindings must no longer reserve a key.
+        let retired = MacShortcut(keyCode: 20, modifiers: .option, character: "3")
+        let data = try JSONSerialization.jsonObject(with: JSONEncoder().encode(retired))
+        defaults.set(try JSONSerialization.data(withJSONObject: ["clipboardText": ["shortcut": data]]), forKey: "macShortcuts")
+        let upgraded = MacShortcutSettings(defaults: defaults, selectionManagedBySystem: false)
+        XCTAssertNil(upgraded.set(retired, for: .screenRegion))
+        XCTAssertEqual(upgraded.shortcut(for: .screenRegion), retired)
     }
 
     func testUnavailableSelectionKeepsEditorInFocusWithoutInstructions() {
@@ -428,7 +680,12 @@ import SwiftUI
         XCTAssertEqual(integration.textRequestID, 0)
         integration.selectionMissing(inEditor: false)
         XCTAssertEqual(opened, 1)
-        XCTAssertEqual(integration.message, L10n.text("Выделенный текст недоступен."))
+        XCTAssertTrue(integration.message?.hasPrefix(L10n.text("Выделенный текст недоступен.")) == true)
+        XCTAssertTrue(integration.message?.contains("⌘V") == true)
+        integration.showPermissionWarning(.selection)
+        XCTAssertTrue(integration.message?.contains("⌘V") == true)
+        XCTAssertEqual(integration.textRequestID, 0)
+        XCTAssertFalse(integration.working)
     }
 
     func testSelectionResumesOnceAfterAppConsentWithoutASecondShortcut() async {
@@ -590,9 +847,28 @@ import SwiftUI
         XCTAssertEqual(calls, [false])
     }
 
+    func testQuickInputAfterSelectionWarningDoesNotFetchClipboardOrMainText() throws {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        XCTAssertTrue(board.setString("Untouched marker", forType: .string))
+        let version = board.changeCount
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        defer { integration.cancel() }
+        integration.showPermissionWarning(.selection)
+        integration.openQuickInput()
+        let result = try XCTUnwrap(integration.quickResult)
+        XCTAssertTrue(result.manual)
+        XCTAssertTrue(result.draft.isEmpty)
+        XCTAssertEqual(integration.textRequestID, 0)
+        XCTAssertFalse(integration.needsAccessibility)
+        XCTAssertNil(integration.message)
+        XCTAssertEqual(board.changeCount, version)
+    }
+
     func testSelectionGuideDoesNotTakeFocusAndCloses() throws {
         let before = NSApp.keyWindow
-        let guide = MacSelectionGuide(target: "Kat Sample", cancel: {})
+        let guide = MacSelectionGuide(target: "Kat Sample", cancel: {}, openQuickInput: { XCTFail("Unexpected quick input") })
         defer { guide.dismiss() }
         XCTAssertTrue(guide.present(openSettings: false))
         let window = try XCTUnwrap(NSApp.windows.first { $0.identifier?.rawValue == "kat.selection.guide" })
@@ -767,10 +1043,10 @@ import SwiftUI
         board.setString("Where is the nearest train station?", forType: .string)
         model.integration.translateSelection(board, userData: nil, error: &error)
         XCTAssertNil(error)
-        model.integration.activateRequestedText()
-        for _ in 0..<500 where model.integration.working { try await Task.sleep(for: .milliseconds(10)) }
-        XCTAssertEqual(session.textFields.resolvedSource, .english)
-        XCTAssertEqual(session.textFields.resolvedTarget, .russian)
+        for _ in 0..<500 where model.integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(session.quickFields.resolvedSource, .english)
+        XCTAssertEqual(session.quickFields.resolvedTarget, .russian)
+        model.integration.dismissQuickResult()
         XCTAssertEqual(model.languages, pair)
         model.integration.accept("Где находится ближайший вокзал?")
         model.integration.activateRequestedText()
@@ -858,6 +1134,74 @@ import SwiftUI
         integration.applyPermissionStatus(accessibility: true, screenCapture: true)
         XCTAssertEqual(integration.message, "Independent translation error")
     }
+    func testScreenDenialOffersFileAndOnlyRechecksAccessOnReturn() async {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        var checks = 0, requests = 0, settings = 0
+        var allowed = false
+        let integration = MacIntegration(model: model, screenAccess: .init(
+            granted: { checks += 1; return allowed },
+            request: { requests += 1; return false },
+            openSettings: { settings += 1 }))
+        integration.refreshPermissions()
+        integration.requestScreenCapture()
+        XCTAssertEqual(checks, 0)
+        XCTAssertEqual(requests, 0)
+        XCTAssertEqual(settings, 0)
+
+        integration.perform(.screenRegion)
+        for _ in 0..<100 where integration.unavailable { await Task.yield() }
+        XCTAssertTrue(integration.needsScreenCapture)
+        XCTAssertFalse(integration.needsAccessibility)
+        XCTAssertTrue(integration.message?.contains(MacShortcutAction.imageOpen.title) == true)
+        XCTAssertEqual(requests, 1)
+        XCTAssertEqual(settings, 0)
+        integration.perform(.screenRegion)
+        integration.requestScreenCapture()
+        XCTAssertEqual(settings, 1)
+        XCTAssertEqual(requests, 1)
+        integration.refreshPermissions()
+        XCTAssertTrue(integration.needsScreenCapture)
+        allowed = true
+        integration.refreshPermissions()
+        XCTAssertNil(integration.message)
+        XCTAssertFalse(integration.needsScreenCapture)
+        XCTAssertFalse(integration.unavailable)
+        XCTAssertFalse(model.importingScreenImage)
+        XCTAssertEqual(requests, 1)
+        XCTAssertEqual(settings, 1)
+    }
+
+    func testImageImportDismissesOnlyTheScreenNotice() {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        let integration = model.integration
+        integration.showPermissionWarning(.screen)
+        integration.dismissScreenCaptureNotice()
+        XCTAssertNil(integration.message)
+        XCTAssertFalse(integration.needsScreenCapture)
+        integration.showPermissionWarning(.selection)
+        integration.dismissScreenCaptureNotice()
+        XCTAssertTrue(integration.needsAccessibility)
+        XCTAssertNotNil(integration.message)
+    }
+
+    func testCancelledScreenRequestIgnoresLateDenial() async {
+        let model = AppModel(session: ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer()))
+        var pending: CheckedContinuation<Bool, Never>?
+        let integration = MacIntegration(model: model, screenAccess: .init(
+            granted: { false },
+            request: { await withCheckedContinuation { pending = $0 } },
+            openSettings: { XCTFail("Unexpected Settings") }))
+        integration.showMain = { XCTFail("Cancelled request must not reopen Kat") }
+        integration.perform(.screenRegion)
+        for _ in 0..<100 where pending == nil { await Task.yield() }
+        XCTAssertNotNil(pending)
+        integration.cancel()
+        pending?.resume(returning: false)
+        await Task.yield()
+        XCTAssertFalse(integration.unavailable)
+        XCTAssertNil(integration.message)
+    }
+
     func testShortcutPersistenceDisablingAndConflicts() throws {
         let name = "shortcut-test-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
@@ -882,7 +1226,7 @@ import SwiftUI
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let settings = MacShortcutSettings(defaults: defaults)
-        let actions: [MacShortcutAction] = [.selectedText, .screenRegion, .clipboardText]
+        let actions: [MacShortcutAction] = [.selectedText, .screenRegion]
         XCTAssertEqual(MacShortcutAction.allCases.filter(\.global), actions)
         for (index, action) in actions.enumerated() {
             XCTAssertEqual(action.defaultShortcut.modifiers, .option)
@@ -1004,7 +1348,32 @@ import SwiftUI
         for _ in 0..<300 where model.integration.working { try await Task.sleep(for: .milliseconds(5)) }
         await pipeline.unload()
     }
-    func testServicesRoutesToMainTextAndRejectsBusyRequests() async throws {
+    func testBusyServiceReportsErrorWithoutOpeningKatOrReplacingPendingText() {
+        let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let integration = model.integration
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally(); integration.cancel() }
+        var opens = 0
+        integration.showMain = { opens += 1 }
+        var error: NSString?
+        board.setString("First request", forType: .string)
+        integration.translateSelection(board, userData: nil, error: &error)
+        XCTAssertNil(error)
+        XCTAssertEqual(opens, 0)
+        board.clearContents()
+        board.setString("Second request", forType: .string)
+        let revision = board.changeCount
+        integration.translateSelection(board, userData: nil, error: &error)
+        XCTAssertEqual(error as String?, L10n.text("Сейчас выполняется другая операция. Дождитесь её завершения и повторите."))
+        XCTAssertEqual(integration.text, "First request")
+        XCTAssertEqual(integration.textRequestID, 0)
+        XCTAssertTrue(integration.quickWorking)
+        XCTAssertNil(integration.message)
+        XCTAssertEqual(opens, 0)
+        XCTAssertEqual(board.changeCount, revision)
+    }
+    func testServicesRoutesToQuickResultAndPreservesMainText() async throws {
         let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)
         let oldLanguages = model.languages
@@ -1012,6 +1381,9 @@ import SwiftUI
         model.languages = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: true)
         await model.packages.restore()
         await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:], translationModel: .index9B), memorySaving: false)
+        model.selectInputMode(.text)
+        await pipeline.run(audio: nil, text: "Existing draft result", source: .english, target: .russian,
+                           speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .text)
         let integration = model.integration
         var mainOpened = 0
         integration.showMain = { mainOpened += 1 }
@@ -1023,21 +1395,24 @@ import SwiftUI
         XCTAssertNotNil(error); XCTAssertEqual(integration.text, "")
         board.setString("The library opens at nine.", forType: .string); error = nil
         integration.translateSelection(board, userData: nil, error: &error)
-        XCTAssertNil(error); XCTAssertTrue(integration.working); XCTAssertEqual(mainOpened, 1)
-        XCTAssertEqual(integration.textRequestID, 1)
+        XCTAssertNil(error); XCTAssertTrue(integration.quickWorking); XCTAssertEqual(mainOpened, 0)
+        XCTAssertEqual(integration.textRequestID, 0)
         integration.accept("Must not replace the pending source")
         XCTAssertEqual(integration.text, "The library opens at nine.")
-        XCTAssertEqual(integration.textRequestID, 1)
+        XCTAssertEqual(integration.textRequestID, 0)
         XCTAssertTrue(model.languages.automaticActive(in: .text))
         XCTAssertEqual(model.languages.runtimeTarget, .russian)
-        // The main view starts the request after selecting its Text tab.
-        integration.activateRequestedText()
-        for _ in 0..<200 where integration.working { try await Task.sleep(for: .milliseconds(20)) }
-        XCTAssertFalse(integration.working)
-        XCTAssertEqual(pipeline.textFields.sourceText, integration.text)
+        // The popup starts the request independently of any primary window.
+        for _ in 0..<200 where integration.quickWorking { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertFalse(integration.quickWorking)
+        XCTAssertEqual(pipeline.textFields.sourceText, "Existing draft result")
         XCTAssertFalse(pipeline.textFields.translatedText.isEmpty)
-        XCTAssertTrue(pipeline.quickFields.translatedText.isEmpty)
-        XCTAssertEqual(pipeline.activeMode, .text)
+        XCTAssertEqual(pipeline.quickFields.sourceText, "The library opens at nine.")
+        XCTAssertFalse(pipeline.quickFields.translatedText.isEmpty)
+        XCTAssertEqual(pipeline.activeMode, .quick)
+        XCTAssertEqual(model.inputMode, .text)
+        integration.dismissQuickResult()
+        XCTAssertNil(integration.quickResult)
         XCTAssertFalse(model.externalOperation)
         XCTAssertEqual(NSPasteboard.general.changeCount, generalChangeCount)
         integration.accept("Cancel before the main window appears")
@@ -1046,6 +1421,206 @@ import SwiftUI
         XCTAssertTrue(pipeline.textFields.translatedText.isEmpty)
         await pipeline.unload()
     }
+    func testQuickShortcutIntentRoutesOptionalInputWithoutReadOrReplacement() throws {
+        let inbox = MacQuickIntentInbox()
+        var delivered: [String?] = []
+        inbox.deliver = { delivered.append($0); return true }
+        try inbox.receive("  selected text  ")
+        try inbox.receive(nil)
+        try inbox.receive("  ")
+        XCTAssertEqual(delivered, ["selected text", nil, nil])
+        XCTAssertThrowsError(try inbox.receive(String(repeating: "a", count: 1024 * 1024 + 1)))
+        XCTAssertEqual(delivered.count, 3)
+        inbox.deliver = { _ in false }
+        XCTAssertThrowsError(try inbox.receive("busy"))
+        XCTAssertEqual(delivered.count, 3)
+    }
+
+    func testQuickInputAndSelectedTextCopyOnlyCompletedResults() async throws {
+        let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let oldLanguages = model.languages
+        defer { model.integration.cancel(); model.languages = oldLanguages }
+        try XCTSkipIf(model.chatAccount.router.enabled, "Requires offline test defaults")
+        model.languages = LanguageSelection(sourceID: "en", targetID: "ru", automaticRequested: false)
+        await model.packages.restore()
+        try XCTSkipUnless(model.pairTranslationReady, "Requires an installed test translation package")
+        await pipeline.prepare(PipelineFiles(asr: nil, translation: FileManager.default.temporaryDirectory, voices: [:],
+                                             translationModel: .index9B), memorySaving: false, resultMode: .text)
+        model.selectInputMode(.text)
+        let integration = model.integration
+        var opened = 0, copied: [String] = []
+        integration.showMain = { opened += 1 }
+        integration.quickCopy = { copied.append($0); return true }
+        integration.openQuickInput()
+        let input = try XCTUnwrap(integration.quickResult)
+        XCTAssertTrue(input.manual)
+        XCTAssertFalse(input.loading)
+        integration.submitQuickInput()
+        XCTAssertTrue(copied.isEmpty)
+        input.draft = "A quick translation"
+        XCTAssertTrue(copied.isEmpty)
+        integration.submitQuickInput()
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertFalse(integration.quickWorking)
+        XCTAssertEqual(copied, [pipeline.quickFields.translatedText])
+        XCTAssertFalse(copied.first?.isEmpty ?? true)
+        XCTAssertTrue(input.copied)
+        XCTAssertEqual(opened, 0)
+        XCTAssertEqual(integration.textRequestID, 0)
+        XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
+        integration.dismissQuickResult()
+        XCTAssertNil(integration.quickResult)
+        integration.acceptSelection("The library is open.")
+        let selected = try XCTUnwrap(integration.quickResult)
+        XCTAssertFalse(selected.manual)
+        for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertFalse(integration.quickWorking)
+        XCTAssertEqual(copied.count, 2)
+        XCTAssertEqual(copied.last, pipeline.quickFields.translatedText)
+        XCTAssertTrue(selected.copied)
+        XCTAssertEqual(opened, 0)
+        XCTAssertEqual(integration.textRequestID, 0)
+        XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
+        integration.dismissQuickResult()
+        XCTAssertNil(integration.quickResult)
+        await pipeline.unload()
+    }
+
+    func testQuickWindowSettingsKeepAutoDefaultAndPersistIndependentLanguageSizeSpeech() throws {
+        let suite = "kat.quick.userprefs." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = MacQuickWindowPreferences(defaults: defaults)
+        let main = LanguageSelection(sourceID: "ru", targetID: "en", automaticRequested: false, twoWay: true)
+        XCTAssertEqual(store.selection(fallback: main).targetID, "en")
+        XCTAssertTrue(store.selection(fallback: main).automaticRequested)
+        XCTAssertFalse(store.selection(fallback: main).twoWay)
+        var changed = store.selection(fallback: main)
+        changed.selectSource("en")
+        changed.selectTarget("vi")
+        store.save(changed)
+        store.saveAutomaticSpeech(false)
+        store.saveSize(NSSize(width: 720, height: 480), manual: true)
+        let reopened = MacQuickWindowPreferences(defaults: defaults)
+        XCTAssertEqual(reopened.selection(fallback: main), changed)
+        XCTAssertFalse(reopened.automaticSpeech(fallback: true))
+        XCTAssertEqual(reopened.size(manual: true), NSSize(width: 720, height: 480))
+        XCTAssertNil(reopened.size(manual: false))
+        reopened.saveSize(NSSize(width: CGFloat.infinity, height: 100), manual: true)
+        XCTAssertEqual(reopened.size(manual: true), NSSize(width: 720, height: 480))
+        let found = MacQuickTranslationPanel.constrainedSize(NSSize(width: 720,height: 480),
+            minimum: MacQuickTranslationPanel.minimumSize(manual: true, hasResult: false, pickingLanguage: false),
+            visible: NSRect(x:0,y:0,width:500,height:300))
+        XCTAssertEqual(found, NSSize(width:500,height:300))
+        XCTAssertEqual(reopened.size(manual: true),NSSize(width:720,height:480))
+        XCTAssertNil(defaults.object(forKey:"translationSource"))
+        XCTAssertNil(defaults.object(forKey:"automaticSpeechText"))
+    }
+
+    func testQuickPanelPositionPersistsOnlyExplicitMovesAndClampsAfterMonitorRemoval() throws {
+        let suite = "kat.quick.position." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let store = MacQuickPanelPosition(defaults:defaults)
+        XCTAssertNil(store.read())
+        let last = NSPoint(x:-1100,y:800)
+        store.save(last)
+        XCTAssertEqual(MacQuickPanelPosition(defaults:defaults).read(),last)
+        let left = NSRect(x:-1500,y:80,width:1500,height:900)
+        let right = NSRect(x:0,y:80,width:1440,height:900)
+        XCTAssertEqual(MacQuickPanelPosition.closestVisibleArea(to:last,screens:[right,left]),left)
+        let expanded = MacQuickPanelPosition.frame(topLeft:last,visible:left,size:NSSize(width:420,height:320))
+        XCTAssertEqual(expanded.minX,last.x)
+        XCTAssertEqual(expanded.maxY,last.y)
+        let fallback = try XCTUnwrap(MacQuickPanelPosition.closestVisibleArea(to:last,screens:[right]))
+        let moved = MacQuickPanelPosition.frame(topLeft:last,visible:fallback,size:NSSize(width:420,height:320))
+        XCTAssertTrue(right.contains(moved))
+        XCTAssertEqual(store.read(),last,"Automatic clamp must not overwrite the user's saved location")
+        store.save(NSPoint(x:CGFloat.infinity,y:100))
+        XCTAssertEqual(store.read(),last,"Invalid coordinates are ignored")
+    }
+
+    func testNativeResizeRecordsAllEdgeAndCornerChangesAndIgnoresDisplayRelocation() throws {
+        XCTAssertTrue(MacQuickTranslationPanel.windowStyle.contains(.resizable))
+        XCTAssertTrue(MacQuickTranslationPanel.windowStyle.contains(.nonactivatingPanel))
+        XCTAssertFalse(MacQuickTranslationPanel.windowStyle.contains(.titled))
+        let suite = "kat.quick.native-resize." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let prefs = MacQuickWindowPreferences(defaults:defaults)
+        let store = MacQuickPanelPosition(defaults:defaults)
+        let before = NSRect(x:100,y:100,width:420,height:260)
+        let initial = NSPoint(x:before.minX,y:before.maxY)
+        let allEdgesAndCorners = [
+            NSRect(x:80,y:100,width:440,height:280), // upper left
+            NSRect(x:100,y:100,width:440,height:280), // upper right
+            NSRect(x:80,y:80,width:440,height:280), // lower left
+            NSRect(x:100,y:80,width:440,height:280), // lower right
+            NSRect(x:100,y:100,width:420,height:280), // top
+            NSRect(x:100,y:80,width:420,height:280), // bottom
+            NSRect(x:80,y:100,width:440,height:260), // left
+            NSRect(x:100,y:100,width:440,height:260) // right
+        ]
+        for frame in allEdgesAndCorners {
+            store.save(initial);prefs.saveSize(before.size,manual:true)
+            let expected = NSPoint(x:frame.minX,y:frame.maxY)
+            XCTAssertEqual(prefs.commitLiveResize(before:before,after:frame,manual:true,displayChanged:false),expected)
+            XCTAssertEqual(prefs.size(manual:true),frame.size)
+            XCTAssertEqual(store.read(),expected)
+        }
+        store.save(initial);prefs.saveSize(before.size,manual:true)
+        XCTAssertNil(prefs.commitLiveResize(before:before,after:allEdgesAndCorners[0],manual:true,displayChanged:true))
+        XCTAssertEqual(prefs.size(manual:true),before.size)
+        XCTAssertEqual(store.read(),initial)
+        XCTAssertNil(prefs.commitLiveResize(before:before,after:before,manual:true,displayChanged:false))
+        XCTAssertNil(prefs.size(manual:false))
+    }
+
+    func testOpenQuickPanelReflowsUsingLiveDisplaySnapshotWithoutSavingClamp() throws {
+        let suite = "kat.quick.display-change." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let prefs = MacQuickWindowPreferences(defaults:defaults)
+        let store = MacQuickPanelPosition(defaults:defaults)
+        let point = NSPoint(x:-1100,y:800), size = NSSize(width:680,height:400)
+        let left = NSRect(x:-1500,y:0,width:1500,height:900)
+        let right = NSRect(x:0,y:0,width:500,height:300)
+        store.save(point);prefs.saveSize(size,manual:true)
+        XCTAssertEqual(MacQuickPanelPosition.visibleArea(topLeft:point,pointer:.zero,screens:[right,left]),left)
+        let disconnected = try XCTUnwrap(MacQuickPanelPosition.visibleArea(topLeft:point,pointer:.zero,screens:[right]))
+        let bounded = MacQuickPanelPosition.frame(topLeft:point,visible:disconnected,size:size)
+        XCTAssertTrue(right.contains(bounded))
+        XCTAssertEqual(store.read(),point)
+        XCTAssertEqual(prefs.size(manual:true),size)
+        let returned = try XCTUnwrap(MacQuickPanelPosition.visibleArea(topLeft:point,pointer:.zero,screens:[right,left]))
+        let restored = MacQuickPanelPosition.frame(topLeft:point,visible:returned,size:size)
+        XCTAssertEqual(restored.size,size)
+        XCTAssertEqual(restored.minX,point.x)
+        XCTAssertEqual(restored.maxY,point.y)
+        XCTAssertNil(MacQuickPanelPosition.visibleArea(topLeft:point,pointer:.zero,screens:[]))
+    }
+
+    func testQuickResultFitsShortTextAndBoundsLongText() {
+        let short = MacQuickTranslationPanel.contentHeight(manual: false, draft: "", result: "Hello.", choices: 0, width: 420)
+        let long = MacQuickTranslationPanel.contentHeight(manual: false, draft: "", result: String(repeating: "A long sentence. ", count: 300), choices: 0, width: 420)
+        let manual = MacQuickTranslationPanel.contentHeight(manual: true, draft: "", result: "", choices: 0, width: 420)
+        XCTAssertLessThanOrEqual(short, 160)
+        XCTAssertGreaterThan(long, short)
+        XCTAssertLessThanOrEqual(long, 340)
+        XCTAssertGreaterThanOrEqual(manual, 216)
+        XCTAssertLessThanOrEqual(manual, 240)
+    }
+
+    func testQuickResultPlacementWithinVisibleScreen() {
+        let area = NSRect(x: -1600, y: 80, width: 1600, height: 900)
+        for corner in [NSPoint(x: area.minX, y: area.minY), NSPoint(x: area.maxX, y: area.minY),
+                       NSPoint(x: area.minX, y: area.maxY), NSPoint(x: area.maxX, y: area.maxY)] {
+            let frame = MacQuickTranslationPanel.placement(pointer: corner, visible: area, size: NSSize(width: 420, height: 240))
+            XCTAssertTrue(area.contains(frame))
+        }
+    }
+
     func testMainTextRequestLeavesImageAndCancellationReleasesControls() async throws {
         let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: SlowIntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)
@@ -1136,6 +1711,77 @@ import SwiftUI
         model.cancel()
         await model.closeCamera()
     }
+    func testSelectedQuickTranslationAfterCompletedScreenCaptureKeepsImageAndReloadsNextScene() async throws {
+        let session = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: session)
+        try XCTSkipIf(model.chatAccount.router.enabled, "Requires offline test defaults")
+        let oldLanguages = model.languages
+        let suite = "kat.quick.image-handoff." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer {
+            model.integration.cancel()
+            model.languages = oldLanguages
+            defaults.removePersistentDomain(forName:suite)
+        }
+        model.languages = LanguageSelection(sourceID:"en",targetID:"ru",automaticRequested:false)
+        await model.packages.restore()
+        try XCTSkipUnless(model.pairTranslationReady, "Requires a local translation test package")
+        model.camera = CameraModel(packages:model.packages, backend:IntegrationMT(), beforePreparing: { [weak model] in
+            await model?.unload()
+        })
+        model.integration = MacIntegration(model:model,quickPreferences:MacQuickWindowPreferences(defaults:defaults))
+        var copied:[String] = []
+        model.integration.quickCopy = { copied.append($0); return true }
+        func picture(_ text:String) throws -> Data {
+            let image = NSImage(size:NSSize(width:900,height:250),flipped:false) { rect in
+                NSColor.white.setFill();rect.fill()
+                (text as NSString).draw(at:NSPoint(x:28,y:108),withAttributes:[.font:NSFont.systemFont(ofSize:40),.foregroundColor:NSColor.black])
+                return true
+            }
+            return try XCTUnwrap(image.tiffRepresentation)
+        }
+        model.requestScreenImage(try picture("The library opens at nine."))
+        model.activateRequestedScreenImage()
+        for _ in 0..<2400 where model.importingScreenImage || model.camera.recognizing || model.camera.translation.working || !model.camera.translation.complete {
+            try await Task.sleep(for:.milliseconds(25))
+        }
+        XCTAssertTrue(model.usingCamera)
+        XCTAssertTrue(model.camera.translation.complete,model.camera.error ?? "Image incomplete")
+        XCTAssertTrue(model.camera.translation.ready)
+        let imageBefore = try XCTUnwrap(model.camera.image)
+        let blocksBefore = model.camera.translation.translated.map(\.translation)
+        model.camera.editedTranslation = "Synthetic edited image text"
+        let languagesBefore = model.languages
+        XCTAssertFalse(model.externalOperation)
+        model.integration.acceptSelection("The nearest station is here.")
+        for _ in 0..<1000 where model.integration.quickWorking || model.externalOperation { try await Task.sleep(for:.milliseconds(10)) }
+        let quick = try XCTUnwrap(model.integration.quickResult)
+        XCTAssertNil(quick.error)
+        XCTAssertTrue(session.quickFields.isCompletedTranslation)
+        XCTAssertEqual(copied,[session.quickFields.translatedText])
+        XCTAssertTrue(model.usingCamera)
+        XCTAssertFalse(model.camera.translation.ready,"Idle image model must yield for the quick result")
+        XCTAssertTrue(model.camera.translation.complete)
+        XCTAssertTrue(model.camera.image === imageBefore)
+        XCTAssertEqual(model.camera.translation.translated.map(\.translation),blocksBefore)
+        XCTAssertEqual(model.camera.editedTranslation,"Synthetic edited image text")
+        XCTAssertEqual(model.languages,languagesBefore)
+        XCTAssertFalse(model.externalOperation)
+        model.integration.dismissQuickResult()
+        model.requestScreenImage(try picture("The museum is open."))
+        model.activateRequestedScreenImage()
+        for _ in 0..<2400 where model.importingScreenImage || model.camera.recognizing || model.camera.translation.working || !model.camera.translation.complete {
+            try await Task.sleep(for:.milliseconds(25))
+        }
+        XCTAssertTrue(model.usingCamera)
+        XCTAssertTrue(model.camera.translation.complete,model.camera.error ?? "Second image incomplete")
+        XCTAssertTrue(model.camera.translation.ready)
+        XCTAssertTrue(model.camera.translation.translated.map(\.original).joined().lowercased().contains("museum"))
+        XCTAssertEqual(copied.count,1)
+        await model.closeCamera()
+        await session.unload()
+    }
+
     func testRegionCancellationCompletesOnlyOnceAndRestoresWindows() {
         let window = NSWindow(contentRect: NSRect(x: 50, y: 50, width: 300, height: 200), styleMask: .titled, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false; window.makeKeyAndOrderFront(nil)

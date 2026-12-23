@@ -27,6 +27,13 @@ final class DownloadAccessTests: XCTestCase {
         XCTAssertEqual(DownloadAccessItem.maximumDownloadBytes(items), 5_880_000_000)
         XCTAssertEqual(DownloadAccessItem.maximumDownloadBytes([]), 0)
     }
+    func testLocalSignedResourceNeedsNoNetworkAllowanceButRemoteStillDoes() {
+        let local = DownloadAccessItem(id: "vox", bytes: 362_850_848, phase: .idle, installed: false, localResource: true)
+        let remote = DownloadAccessItem(id: "asr", bytes: 874_200_000, phase: .paused, installed: false)
+        XCTAssertEqual(DownloadAccessItem.maximumDownloadBytes([local]), 0)
+        XCTAssertEqual(DownloadAccessItem.maximumDownloadBytes([local, remote, remote]), 874_200_000)
+        XCTAssertEqual(DownloadAccessItem.maximumDownloadBytes([.init(id: "vox", bytes: 362_850_848, phase: .idle, installed: false)]), 362_850_848)
+    }
     func testResumeNeverKeepsAnOldNetworkPermission() {
         XCTAssertTrue(DownloadAccessItem.canResume(previousCellular: false, allowCellular: false))
         XCTAssertTrue(DownloadAccessItem.canResume(previousCellular: true, allowCellular: true))

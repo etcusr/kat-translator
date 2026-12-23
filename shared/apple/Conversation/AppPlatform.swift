@@ -17,6 +17,21 @@ import UIKit
         .subheadline
         #endif
     }
+    /// Comparable language lists use Dynamic Type on iOS and the same desktop scale.
+    static var languageRowTitle: Font {
+        #if os(macOS)
+        .system(size: 18)
+        #else
+        .body
+        #endif
+    }
+    static var settingsRowFont: Font {
+        #if os(macOS)
+        .system(size: 16)
+        #else
+        .body
+        #endif
+    }
     static var panelHeading: Font {
         #if os(macOS)
         .system(size: 17, weight: .semibold)
@@ -159,6 +174,31 @@ struct KatPanelSection<Content: View>: View {
         #endif
     }
 }
+#if os(iOS)
+private struct SheetDoneToolbar: ViewModifier {
+    // The navigation bar caps Dynamic Type. Read the sheet's size before entering the toolbar.
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let title: String
+    let enabled: Bool
+    let identifier: String
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        let compact = typeSize.isAccessibilitySize && title == L10n.text("Готово")
+        content.toolbar {
+            ToolbarItem(placement: AppPlatform.trailingToolbar) {
+                Button(action: action) {
+                    if compact { Image(systemName: "checkmark") } else { Text(title) }
+                }
+                .disabled(!enabled)
+                .accessibilityLabel(title)
+                .accessibilityIdentifier(identifier)
+            }
+        }
+    }
+}
+#endif
+
 extension View {
     @ViewBuilder func katDesktopPanelSurface() -> some View {
         #if os(macOS)
@@ -227,9 +267,7 @@ extension View {
     }
     @ViewBuilder func katDoneToolbar(_ title: String = L10n.text("Готово"), enabled: Bool = true, identifier: String = "sheet.done", action: @escaping () -> Void) -> some View {
         #if os(iOS)
-        toolbar { ToolbarItem(placement: AppPlatform.trailingToolbar) {
-            Button(title, action: action).disabled(!enabled).accessibilityIdentifier(identifier)
-        } }
+        modifier(SheetDoneToolbar(title: title, enabled: enabled, identifier: identifier, action: action))
         #else
         self
         #endif
@@ -308,11 +346,48 @@ extension EnvironmentValues {
         set { self[KatPanelHostSizeKey.self] = newValue }
     }
 }
+/// A language picker is an in-window modal on desktop: the scrim owns outside
+/// clicks, instead of relying on events delivered to a disabled sheet parent.
+@MainActor final class KatLanguageOverlayCoordinator: ObservableObject {
+    @Published private(set) var picker: AnyView?
+    func present(_ picker: AnyView) { self.picker = picker }
+    func dismiss() { picker = nil }
+}
+private struct KatLanguageOverlayKey: EnvironmentKey {
+    static let defaultValue: KatLanguageOverlayCoordinator? = nil
+}
+extension EnvironmentValues {
+    var katLanguageOverlay: KatLanguageOverlayCoordinator? {
+        get { self[KatLanguageOverlayKey.self] }
+        set { self[KatLanguageOverlayKey.self] = newValue }
+    }
+}
 private struct KatPanelHost: ViewModifier {
     @State private var size = KatPanelHostSizeKey.defaultValue
+    @StateObject private var overlay = KatLanguageOverlayCoordinator()
     func body(content: Content) -> some View {
-        content.environment(\.katPanelHostSize, size)
-            .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
+        ZStack {
+            content.environment(\.katLanguageOverlay, overlay)
+                .allowsHitTesting(overlay.picker == nil)
+                .disabled(overlay.picker != nil)
+                .accessibilityHidden(overlay.picker != nil)
+            if let picker = overlay.picker {
+                Color.black.opacity(0.52)
+                    .contentShape(Rectangle())
+                    .onTapGesture { overlay.dismiss() }
+                    .accessibilityHidden(true)
+                picker
+                    .background(AppPlatform.panelBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .overlay { RoundedRectangle(cornerRadius: 16)
+                        .strokeBorder(.white.opacity(0.12)).allowsHitTesting(false) }
+                    .shadow(color: .black.opacity(0.5), radius: 16, y: 8)
+                    .tint(KatTheme.accent)
+                    .preferredColorScheme(.dark)
+            }
+        }
+        .environment(\.katPanelHostSize, size)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
     }
 }
 /// Bounded by the presenting window, including when another panel opens this one.

@@ -2,20 +2,27 @@
 
 [English](README.md) | **Русский**
 
+**Подготовка текущего выпуска:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.ru.md).
+
+- Озвучка своим голосом на M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) · OmniVoice, Chatterbox, Supertonic 3 и Piper · 21 декабря 2026
+- [Новые сборки Kat 1.5.0 для App Review](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md) · iOS 90, Mac 97 · 20 декабря 2026
 - [Android 0.6.1 (29) · Тайские голоса на iPhone и Pixel](benchmarks/thai-voices-2026-12-20/integration.ru.md) · Wayu, MakHam · 20.12.2026
 - [Публикация Android 0.6.0 (28) и отправка Apple 1.5.0 на проверку](publication/kat-1.5.0-2026-12-20.ru.md) · iOS и iPadOS 87, Mac 96 · 20 декабря 2026
 - [Перевод выделения на Mac](macos/README.ru.md) · ⌥1 в прямой сборке 92 и проверка в Brave · 17 декабря 2026
 - [Отправка Kat 1.4.0 на проверку Apple](publication/kat-apple-1.4.0-2026-12-15.ru.md) · iOS и iPadOS 84, Mac 90
 
 - Android 0.5.1 (25) · [Русский ↔ вьетнамский на Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.ru.md) · VoxNexus, TinyASR, GigaAM, Whisper
+- Русский ↔ вьетнамский на Pixel 9 Pro ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) · 25 ситуаций в поездке и 50 синтетических записей · 16 декабря 2026
 - [Android 0.5.0 и кандидаты Apple 1.4.0](publication/kat-2026-12-16.ru.md) · 16 декабря 2026
 - Android 0.6.1 (29) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+
+[Незавершённые проверки и дальнейшие шаги](open-experiments-2026-12-16.ru.md) · 16.12.2026
 
 - [Условное качество Index, 7 декабря](benchmarks/index-quality-integration-2026-12-07/README.md) — интеграция исходников и проверки бэкендов.
 
 - [Локальная подготовка Apple 1.1.0](publication/2026-10-22/README.ru.md) — тексты, галерея, артефакты и остаток.
 
-- [Проверки Android 0.5.1](android/DEFERRED_PARITY.ru.md)
+- [Отложенный Android](android/DEFERRED_PARITY.ru.md) — срез различий и условия возврата.
 
 Живая документация ведётся на двух языках: `NAME.md` — английская версия по умолчанию, `NAME.ru.md` — русская. Обе версии содержат одинаковые факты и обновляются вместе ([правило](GIT_WORKFLOW.ru.md#языки-документации)). Датированные отчёты, замеры и исследования — доказательства конкретного прогона; они остаются на исходном языке и не являются текущей спецификацией.
 
@@ -28,7 +35,10 @@
 | [Задачи на будущее](BACKLOG.ru.md) | Отложенные задачи продукта и условия проверки |
 | [План испытаний перевода](research/TRANSLATION_TEST_PLAN.ru.md) | Последовательные тесты моделей/runtime, контрольные серии, критерии принятия и статус |
 | [Контрольная точка перевода](research/TRANSLATION_CHECKPOINT.ru.md) | Актуальная точка продолжения, принятый baseline, доказательства и оставшийся маршрут до E11 |
+| План продолжения перевода ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) | Завершённые решения E10 и актуальный маршрут E11, точные входы и фактические блокеры |
+| План интеграции оптимизаций Index ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) | Запланированные условный instTrans и нормализация времени; дальнейшие исследования компактных Index 2B/9B |
 | [Итог E10](benchmarks/translation-e10-conditional-2026-12-02/README.ru.md) | Hy30 final100, NativeLong, Omni sidecar: полные решения и ограничения |
+| Промпт продолжения перевода ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) | Готовая инструкция для новой сессии после остановки по указанию пользователя |
 | [ARCHITECTURE](ARCHITECTURE.ru.md) | Карта кода, общие и платформенные слои, команды сборки |
 | [Очередь публикации](publication/OPEN_QUESTIONS.ru.md) | Что осталось до публикации в App Store / Google Play |
 | [Описание проекта](../PROJECT_DESCRIPTION.ru.md) | Описание продукта и идентификаторы |

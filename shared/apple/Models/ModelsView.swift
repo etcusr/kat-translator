@@ -14,7 +14,7 @@ struct VoxNoticeView: View {
         Button {
             showingTerms = true
         } label: {
-            Label(L10n.text("Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)"), systemImage: "info.circle")
+            Label(L10n.text("VoxNexus · Действуют ограничения Gemma (§ 3.2)"), systemImage: "info.circle")
                 .font(AppPlatform.panelCaption).fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading).padding(.vertical, 4)
         }
@@ -248,6 +248,17 @@ struct ModelsView: View {
             Text(L10n.text("Первая подготовка распознавания может занять несколько минут. При смене языка может понадобиться загрузка другого распознавания."))
                 .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
         }
+        #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+        if let pair = LoopbackPackage.recognitionPair {
+            DownloadButton("Kat · RU + ES", items: coordinator.recognition.downloaders) {
+                if ProcessInfo.processInfo.environment["KAT_TEST_ASR_PAIR"] != "manual" {
+                    coordinator.startAll()
+                } else {
+                    coordinator.recognition.start(ids: pair.map(\.id))
+                }
+            }.accessibilityIdentifier("test.recognition.pair")
+        }
+        #endif
         ForEach(RecognitionPackages.definitions) { definition in
             RecognitionPackageRow(definition: definition, packages: coordinator.recognition, remove: {
                 await model.unload(); await coordinator.recognition.remove(definition)
@@ -270,9 +281,14 @@ struct ModelsView: View {
         PackageRow(downloader: coordinator.omnilingual, coordinator: coordinator, remove: { await remove(coordinator.omnilingual) })
     }
     @ViewBuilder private var downloadSections: some View {
+        #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+        if let item = LoopbackPackage.item {
+            PackageRow(downloader: item, coordinator: coordinator, remove: { await remove(item) })
+        }
+        #endif
         Section {
             #if os(macOS)
-            Text(L10n.text("После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета."))
+            Text(L10n.text("Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна."))
                 .task { offerModelAlerts = await DownloadNotifications.canOfferNotifications() }
             if offerModelAlerts {
                 Button(L10n.text("Уведомлять о готовности моделей…")) {
@@ -287,9 +303,9 @@ struct ModelsView: View {
                 .accessibilityIdentifier("models.enableCompletionNotifications")
             }
             #else
-            Text(L10n.text("После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета."))
+            Text(L10n.text("Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна."))
             #endif
-            Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $downloadAccess.allowCellular)
+            Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $downloadAccess.allowCellular).font(AppPlatform.settingsRowFont)
                 .accessibilityIdentifier("models.allowCellular")
             if coordinator.autoTranslation ? coordinator.autoPlan(coordinator.activeDownloadSetup).contains(.voxNexus) : coordinator.selectedTranslation == .voxNexus && CompactPack.voxAvailable {
                 VoxNoticeView()
@@ -298,10 +314,19 @@ struct ModelsView: View {
             else if coordinator.downloadingAll {
                 let progress = coordinator.setupProgress(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
                 CatDownloadProgressView(value: Double(progress.received), total: Double(progress.total), isActive: progress.status == .downloading)
+                    #if os(iOS)
+                    .modifier(DownloadProgressNote(received: progress.received, total: progress.total,
+                                                   active: progress.status == .downloading))
+                    #endif
                 Button(L10n.text("Приостановить скачивание")) { Task { await coordinator.pauseAll() } }
             } else if !coordinator.setupReady(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation) {
                 let bytes = coordinator.setupBytes(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
-                DownloadButton(L10n.text("Скачать модели · ") + L10n.bytes(bytes), items: coordinator.setupDownloadFiles(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)) {
+                let local = coordinator.setupLocalPreparationBytes(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)
+                let network = max(0, bytes - local)
+                DownloadButton(network == 0 && local > 0
+                    ? L10n.text("Подготовить") + " · " + L10n.bytes(local)
+                    : L10n.text("Скачать модели · ") + L10n.bytes(network),
+                    items: coordinator.setupDownloadFiles(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation)) {
                     coordinator.startAll()
                 }.disabled(!coordinator.setupTermsAccepted(coordinator.activeDownloadSetup, model: coordinator.selectedTranslation))
             } else { Label(L10n.text("Пакеты для перевода готовы"), systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
@@ -337,17 +362,13 @@ private struct ModelLanguagesView: View {
         Color(uiColor: .secondarySystemBackground)
         #endif
     }
-    private var languages: [TranslationLanguage] { TranslationLanguage.supported(by: model) }
-    private var matches: [TranslationLanguage] {
-        languages.filter { $0.matches(query) }.sorted {
-            $0.displayName.compare($1.displayName, options: [.caseInsensitive], locale: L10n.locale) == .orderedAscending
-        }
-    }
     var body: some View {
+        let index = LanguagePickerCatalogCache.index(model: model, automatic: false, online: false, interfaceLanguage: L10n.language)
+        let matches = index.matchingRows(query: query)
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(model.title).font(AppPlatform.panelHeading)
-                Text(L10n.text("Языки перевода в приложении: \(languages.count)"))
+                Text(L10n.text("Языки перевода в приложении: \(index.rows.count)"))
                     .accessibilityIdentifier("model.languages.count")
                 Text(L10n.text("Распознавание речи, озвучка и перевод изображений могут поддерживать меньше языков."))
                     .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
@@ -364,7 +385,7 @@ private struct ModelLanguagesView: View {
                     HStack(spacing: 12) {
                         LanguageFlagBadge(languageID: language.id).frame(width: 34)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(language.displayName).font(.system(size: 18))
+                            Text(language.title).font(AppPlatform.languageRowTitle)
                             Text(language.nativeName).font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                         }
                     }.padding(.vertical, 4)
@@ -395,6 +416,45 @@ struct CancelDownloadBatchButton: View {
     }
 }
 
+#if os(iOS)
+/// Background sessions don't expose a reliable waiting-for-connectivity callback.
+/// Only describe the visible byte count. Replaying a prefix isn't forward progress.
+private struct DownloadProgressNote: ViewModifier {
+    let received: Int64
+    let total: Int64
+    var active = true
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var furthest: Int64 = 0
+    @State private var delayed: Int64?
+
+    func body(content: Content) -> some View {
+        let observing = active && scenePhase == .active && received >= 0 && received < total
+        let checkpoint: Int64? = observing ? max(furthest, received) : nil
+        VStack(alignment: .leading, spacing: 6) {
+            content
+            if let checkpoint, delayed == checkpoint {
+                Text(L10n.text("Загрузка пока не продвигается."))
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("model.download.stalled")
+            }
+        }
+        .task(id: checkpoint) {
+            delayed = nil
+            furthest = checkpoint ?? 0
+            guard let checkpoint else { return }
+            do { try await Task.sleep(for: .seconds(30)) } catch { return }
+            guard !Task.isCancelled else { return }
+            delayed = checkpoint
+        }
+        .onDisappear {
+            delayed = nil
+            furthest = 0
+        }
+    }
+}
+#endif
+
 struct PackageRow: View {
     @ObservedObject var downloader: ModelDownloader
     @ObservedObject var coordinator: PackageDownloadCoordinator
@@ -414,6 +474,9 @@ struct PackageRow: View {
             } else if downloader.isManaging || !downloader.restored { ProgressView(L10n.text("Подготовка…")) }
             else if downloader.state.phase == .downloading {
                 CatDownloadProgressView(value: Double(downloader.state.receivedBytes), total: Double(downloader.model.byteCount))
+                    #if os(iOS)
+                    .modifier(DownloadProgressNote(received: downloader.state.receivedBytes, total: downloader.model.byteCount))
+                    #endif
                 Text(L10n.bytes(downloader.state.receivedBytes)).font(AppPlatform.panelCaption)
                 Button(L10n.text("Пауза")) { Task { await coordinator.pauseAll(); await downloader.pause() } }
                 Button(L10n.text("Отменить"), role: .destructive) { Task { await coordinator.cancel(downloader) } }
@@ -509,15 +572,8 @@ private struct RecognitionPackageRow: View {
                 Label(L10n.text("Скачано и проверено"), systemImage: "checkmark.circle.fill")
                     .accessibilityIdentifier("model.installed." + definition.id)
                 Button(L10n.text("Удалить"), role: .destructive) { confirmRemove = true }
-            } else if packages.busyID == definition.id {
-                let items = packages.parts(definition)
-                let received = items.reduce(Int64(0)) { $0 + ($1.installedURL != nil ? $1.model.byteCount : min($1.state.receivedBytes, $1.model.byteCount)) }
-                CatDownloadProgressView(value: Double(received), total: Double(definition.manifest.expandedBytes), isActive: items.contains { $0.state.phase == .downloading })
-                Button(L10n.text("Пауза")) { Task { await packages.pause() } }
             } else {
-                DownloadButton(L10n.text("Скачать"), items: packages.parts(definition)) { packages.start(ids: [definition.id]) }
-                    .disabled(packages.busyID != nil || packages.parts(definition).contains { !$0.restored })
-                    .accessibilityIdentifier("model.download." + definition.id)
+                transferControls(packages.parts(definition))
             }
             Link(definition.license, destination: definition.sourceURL).font(AppPlatform.panelCaption)
             if let error = packages.errors[definition.id] { Text(error).font(AppPlatform.panelFootnote).foregroundStyle(.orange) }
@@ -525,6 +581,60 @@ private struct RecognitionPackageRow: View {
             Button(L10n.text("Удалить"), role: .destructive) { Task { await remove() } }
         }
     }
+    @ViewBuilder private func transferControls(_ items: [ModelDownloader]) -> some View {
+        let active = items.contains { $0.state.phase == .downloading }
+        #if os(iOS)
+        // A setup submits multiple packages together. busyID only tracks which one is being awaited.
+        let paused = !active && items.contains { $0.state.phase == .paused }
+        let busy = active || (!paused && packages.isMonitoring(definition))
+        let managing = packages.cancellingID == definition.id || items.contains { $0.isManaging }
+        let verifying = busy && !active && (items.contains { $0.state.phase == .checking } || items.allSatisfy { $0.installedURL != nil })
+        #else
+        let busy = packages.busyID == definition.id
+        let paused = false
+        let managing = false
+        let verifying = false
+        #endif
+        if managing {
+            ProgressView(L10n.text("Подготовка…"))
+        } else if verifying {
+            CatPreparationProgressView(label: L10n.text("Проверка целостности…"))
+        } else {
+            if busy || paused {
+                let received = items.reduce(Int64(0)) { $0 + ($1.installedURL != nil ? $1.model.byteCount : min($1.state.receivedBytes, $1.model.byteCount)) }
+                CatDownloadProgressView(value: Double(received), total: Double(definition.manifest.expandedBytes), isActive: active)
+                    #if os(iOS)
+                    .modifier(DownloadProgressNote(received: received, total: definition.manifest.expandedBytes, active: active))
+                    #endif
+            }
+            if busy {
+                #if os(iOS)
+                Button(L10n.text("Пауза")) { Task { await packages.pauseTransfer(definition) } }
+                    .accessibilityIdentifier("model.pause." + definition.id)
+                #else
+                Button(L10n.text("Пауза")) { Task { await packages.pause() } }
+                #endif
+            } else {
+                if paused { Text(L10n.text("На паузе")).foregroundStyle(.secondary) }
+                DownloadButton(paused ? L10n.text("Продолжить скачивание") : L10n.text("Скачать"), items: items) {
+                    #if os(iOS)
+                    if paused { packages.resumeTransfer(definition); return }
+                    #endif
+                    packages.start(ids: [definition.id])
+                }
+                .disabled((packages.busyID != nil && !paused) || items.contains { !$0.restored })
+                .accessibilityIdentifier("model.download." + definition.id)
+            }
+            #if os(iOS)
+            if (busy || paused) && packages.canCancelTransfer(definition) {
+                Button(L10n.text("Отменить скачивание"), role: .destructive) {
+                    Task { await packages.cancelTransfer(definition) }
+                }.accessibilityIdentifier("model.cancel." + definition.id)
+            }
+            #endif
+        }
+    }
+
 }
 
 

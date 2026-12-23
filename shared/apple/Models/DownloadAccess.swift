@@ -15,7 +15,11 @@ import OfflineCore
 }
 
 @MainActor final class DownloadNetworkMonitor: ObservableObject {
+    #if os(iOS) && targetEnvironment(simulator) && KAT_DOWNLOAD_ACCESS_TEST
+    static let shared = DownloadNetworkMonitor(fixedState: .offline)
+    #else
     static let shared = DownloadNetworkMonitor()
+    #endif
     @Published private(set) var state: DownloadNetworkState = .unknown
     private var monitor: NWPathMonitor?
     /// A fixed state is used only by in-process UI tests; normal apps observe NWPath.
@@ -122,44 +126,87 @@ struct DownloadAccessPrompt: View {
         _allowCellular = State(initialValue: request.settings.allowCellular)
     }
     private var unavailable: Bool { network.state == .offline || network.state == .unknown }
-    var body: some View {
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var heightClass
+    #endif
+    private var largeActions: Bool {
+        #if os(iOS)
+        typeSize.isAccessibilitySize
+        #else
+        false
+        #endif
+    }
+    private var cancelButton: some View {
+        Button(action: request.cancel) {
+            Text(L10n.text("Отмена"))
+                .frame(maxWidth: largeActions ? .infinity : nil, minHeight: largeActions ? 44 : nil)
+                .contentShape(Rectangle())
+        }.katCancelShortcut().accessibilityIdentifier("download.confirm.cancel")
+    }
+    private var startButton: some View {
+        Button { request.confirm(allowCellular: allowCellular) } label: {
+            Text(L10n.text("Скачать"))
+                .frame(maxWidth: largeActions ? .infinity : nil, minHeight: largeActions ? 44 : nil)
+        }.buttonStyle(.borderedProminent)
+            .disabled(!network.state.canDownload(allowCellular: allowCellular))
+            .accessibilityIdentifier("download.confirm.start")
+    }
+    private var explanation: some View {
         ScrollView {
-        VStack(alignment: .leading, spacing: 18) {
-            Label(unavailable ? L10n.text("Нет подключения к интернету") : L10n.text("Загрузка без обычного Wi-Fi"), systemImage: "exclamationmark.triangle")
-                .font(.title3.weight(.semibold)).foregroundStyle(KatTheme.accent)
-            Text(L10n.text("Будет скачано до \(L10n.bytes(maximumBytes))."))
-                .font(.headline).accessibilityIdentifier("download.confirm.bytes")
-            Text(unavailable
-                ? L10n.text("Подключитесь к Wi-Fi или включите мобильный интернет. Одного разрешения в приложении недостаточно, если сети нет.")
-                : L10n.text("Подключение может использовать мобильный трафик. Чтобы скачать модели через него, разрешите мобильный интернет."))
-                .fixedSize(horizontal: false, vertical: true)
-            Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $allowCellular)
-                .accessibilityIdentifier("download.confirm.cellular")
-            Text(L10n.text("Установленные пакеты не скачиваются повторно. При продолжении прерванной загрузки может потребоваться скачать файл заново."))
-                .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button(L10n.text("Отмена"), action: request.cancel).katCancelShortcut()
-                    .accessibilityIdentifier("download.confirm.cancel")
-                Spacer()
-                Button(L10n.text("Скачать")) { request.confirm(allowCellular: allowCellular) }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!network.state.canDownload(allowCellular: allowCellular))
-                    .accessibilityIdentifier("download.confirm.start")
-            }
-        }.padding(24)
+            VStack(alignment: .leading, spacing: 18) {
+                Label(unavailable ? L10n.text("Нет подключения к интернету") : L10n.text("Загрузка без обычного Wi-Fi"), systemImage: "exclamationmark.triangle")
+                    .font(.title3.weight(.semibold)).foregroundStyle(KatTheme.accent)
+                Text(L10n.text("Будет скачано до \(L10n.bytes(maximumBytes))."))
+                    .font(.headline).accessibilityIdentifier("download.confirm.bytes")
+                Text(unavailable
+                    ? L10n.text("Подключитесь к Wi-Fi или включите мобильный интернет. Одного разрешения в приложении недостаточно, если сети нет.")
+                    : L10n.text("Подключение может использовать мобильный трафик. Чтобы скачать модели через него, разрешите мобильный интернет."))
+                    .fixedSize(horizontal: false, vertical: true)
+                Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $allowCellular).font(AppPlatform.settingsRowFont)
+                    .accessibilityIdentifier("download.confirm.cellular")
+                Text(L10n.text("Установленные пакеты не скачиваются повторно. При продолжении прерванной загрузки может потребоваться скачать файл заново."))
+                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                if !largeActions {
+                    HStack {
+                        cancelButton
+                        Spacer()
+                        startButton
+                    }
+                }
+                #if os(iOS)
+                // A short landscape sheet needs room to scroll its explanation.
+                if largeActions && heightClass == .compact { startButton }
+                #endif
+            }.padding(24)
         }.scrollBounceBehavior(.basedOnSize)
-            .frame(maxWidth: 480).background(.background)
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            explanation
+            #if os(iOS)
+            if largeActions {
+                Divider()
+                VStack(spacing: 8) {
+                    if heightClass != .compact { startButton }
+                    cancelButton
+                }.padding(.horizontal, 24).padding(.vertical, 8)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            #endif
+        }.frame(maxWidth: 480).background(.background)
             .tint(KatTheme.accent).preferredColorScheme(.dark)
             #if os(macOS)
             .frame(width: 480, height: 360)
             #else
-            .presentationDetents([.height(520), .large]).presentationDragIndicator(.visible)
+            .presentationDetents(largeActions ? [.large] : [.height(520), .large]).presentationDragIndicator(.visible)
             #endif
     }
 }
 
 extension ModelDownloader {
     var downloadAccessItem: DownloadAccessItem {
-        DownloadAccessItem(id: model.id, bytes: model.byteCount, phase: state.phase, installed: installedURL != nil)
+        DownloadAccessItem(id: model.id, bytes: model.byteCount, phase: state.phase, installed: installedURL != nil,
+                           localResource: compactPack?.bundledURL != nil)
     }
 }

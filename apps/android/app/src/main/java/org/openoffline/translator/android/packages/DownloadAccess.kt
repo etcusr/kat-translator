@@ -7,9 +7,12 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
+/** Android may switch between two networks of the same transport and cost. */
+internal data class DownloadNetwork(val state: DownloadNetworkState, val handle: Long? = null)
+
 enum class DownloadNetworkState {
     UNKNOWN, OFFLINE, WIFI, WIRED, CELLULAR, EXPENSIVE;
-    val requiresConfirmation: Boolean get() = this != WIFI && this != WIRED
+    val requiresCellularConsent: Boolean get() = this == CELLULAR || this == EXPENSIVE
     fun canDownload(allowCellular: Boolean): Boolean = when (this) {
         UNKNOWN, OFFLINE -> false
         WIFI, WIRED -> true
@@ -25,10 +28,16 @@ object DownloadAccess {
         context.applicationContext.getSharedPreferences("kat", Context.MODE_PRIVATE)
             .edit().putBoolean("allowCellularDownloads", value).apply()
     }
-    fun networkState(context: Context): DownloadNetworkState {
-        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return DownloadNetworkState.UNKNOWN
-        val network = manager.activeNetwork ?: return DownloadNetworkState.OFFLINE
-        return classify(manager.getNetworkCapabilities(network))
+    fun networkState(context: Context): DownloadNetworkState = snapshot(context).state
+    internal fun snapshot(context: Context): DownloadNetwork {
+        val manager = context.getSystemService(ConnectivityManager::class.java)
+            ?: return DownloadNetwork(DownloadNetworkState.UNKNOWN)
+        val network = manager.activeNetwork ?: return DownloadNetwork(DownloadNetworkState.OFFLINE)
+        return DownloadNetwork(classify(manager.getNetworkCapabilities(network)), network.networkHandle)
+    }
+    internal fun requireApproved(current: DownloadNetwork, approved: DownloadNetwork?, allowCellular: Boolean) {
+        requireAllowed(current.state, allowCellular)
+        if (current != approved) throw IOException("Загрузка прервалась. Можно продолжить")
     }
     fun requireNetwork(context: Context, allowCellular: Boolean = allowCellular(context)) {
         requireAllowed(networkState(context), allowCellular)

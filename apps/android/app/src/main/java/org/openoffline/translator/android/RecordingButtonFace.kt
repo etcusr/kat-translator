@@ -17,9 +17,37 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 
 private val meterEaseOut = CubicBezierEasing(0f, 0f, .58f, 1f)
+
+@Composable
+internal fun Modifier.recordingButtonSemantics(
+    label: String,
+    paused: Boolean,
+    activity: MicrophoneActivity?,
+    onPress: () -> Unit,
+): Modifier {
+    val description = when {
+        activity == null -> null
+        paused -> tr("Запись на паузе")
+        activity.speechDetected -> tr("Слышу речь")
+        activity.levels.last() > .08f -> tr("Слышу звук")
+        else -> tr("Тихо")
+    }
+    return semantics {
+        contentDescription = label
+        if (description != null) stateDescription = description
+        role = Role.Button
+        onClick { onPress(); true }
+    }
+}
 
 /** Changing the level must never remeasure the button or replace its pointer handler. */
 @Composable

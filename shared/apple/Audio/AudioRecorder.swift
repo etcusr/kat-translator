@@ -119,6 +119,13 @@ private struct RecordingEngineStartup: @unchecked Sendable {
     func start() async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             DispatchQueue.global(qos: .userInitiated).async {
+                // CoreAudio may block during graph preparation as well as start.
+                // Keep both in the same exclusive off-main ownership interval.
+                engine.prepare()
+                if RecordingStopTrace.enabled {
+                    let preparedAt = ProcessInfo.processInfo.systemUptime
+                    Task { @MainActor in RecordingStopTrace.mark("start.enginePrepared", at: preparedAt) }
+                }
                 do { try engine.start(); continuation.resume() }
                 catch { continuation.resume(throwing: error) }
             }
@@ -338,9 +345,8 @@ private struct RecordingEngineStartup: @unchecked Sendable {
         input.installTap(onBus: 0, bufferSize: 2048, format: format) { buffer, _ in sink.append(buffer) }
         RecordingStopTrace.mark("start.tapReady")
         self.sink = sink
-        engine.prepare()
-        RecordingStopTrace.mark("start.enginePrepared")
-        // start() can wait for the audio service for over a second. The engine is
+        RecordingStopTrace.mark("start.enginePrepareBegin")
+        // prepare() and start() can wait for the audio service. The engine is
         // owned by this operation until it completes; cancellation only latches
         // the generation and pauses the sink, never stopping a starting engine.
         engineStartInFlight = true

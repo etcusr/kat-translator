@@ -73,6 +73,30 @@ final class TranslationHistoryTests: XCTestCase {
         let entries = try await store.list()
         XCTAssertEqual(entries.count, 1); XCTAssertNil(entries.first?.text); XCTAssertEqual(entries.first?.hasImage, true)
     }
+    func testTextOnlyImageHistoryNeverRequiresOrClaimsAStoredRaster() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = TranslationHistory(root: root)
+        await store.setRecording(text: true, audio: false, images: false)
+        let textOnly = try await store.saveImage(nil, original: "room 42", translation: "номер 42", source: .english, target: .russian)
+        let id = try XCTUnwrap(textOnly)
+        // If recording is enabled after the result was captured, an absent raster
+        // is not silently described as a saved image.
+        await store.setRecording(text: true, audio: false, images: true)
+        let noRetroactiveImage = try await store.saveImage(nil, original: "other", translation: "другой", source: .english, target: .russian)
+        XCTAssertNotNil(noRetroactiveImage)
+        await store.setRecording(text: false, audio: false, images: true)
+        let skipped = try await store.saveImage(nil, original: "not kept", translation: "не сохранён", source: .english, target: .russian)
+        XCTAssertNil(skipped)
+        await store.setRecording(text: false, audio: false, images: false)
+        let disabled = try await store.saveImage(Data([0]), original: "not kept", translation: "не сохранён", source: .english, target: .russian)
+        XCTAssertNil(disabled)
+        let entries = try await TranslationHistory(root: root).list()
+        XCTAssertEqual(entries.count, 2)
+        XCTAssertTrue(entries.allSatisfy { $0.kind == .imageTranslation && !$0.hasImage })
+        XCTAssertEqual(entries.first(where: { $0.id == id })?.text?.translation, "номер 42")
+        XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: root.path).contains { $0.hasSuffix(".png") || $0.hasSuffix(".jpg") })
+        do { _ = try await store.imageData(id); XCTFail("No raster was stored") } catch {}
+    }
     private func root() -> URL { FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString) }
     private var pcm: SpeechPCM { SpeechPCM(samples: (0..<22050).map { sin(Float($0) * 0.05) * 0.2 }, sampleRate: 22050) }
     func testDisablingBothHistoriesDoesNotSaveNewDataOrDeleteExistingEntries() async throws {

@@ -19,7 +19,7 @@ class TranslationProviderProject(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=build) as temp:
             path = Path(temp)
             env = dict(os.environ, KAT_IOS_PROJECT_DIR=temp)
-            for key in ("KAT_SYSTEM_TRANSLATION", "KAT_IOS_HOST_INFO_PLIST", "OT_APPLE_ASR_BUILD"):
+            for key in ("KAT_SYSTEM_TRANSLATION", "KAT_IOS_HOST_INFO_PLIST", "OT_APPLE_ASR_BUILD", "KAT_SIGNED_SHORTCUTS_DIR"):
                 env.pop(key, None)
             versions = plistlib.loads((ROOT / "apps/ios/Info.plist").read_bytes())
             if legacy:
@@ -40,6 +40,18 @@ class TranslationProviderProject(unittest.TestCase):
                 configs = objects[targets[name]["buildConfigurationList"]]["buildConfigurations"]
                 return [objects[k]["buildSettings"] for k in configs]
 
+            # Signed templates ship even without a development override. A widget
+            # or extension should never acquire a second copy.
+            for name, target in targets.items():
+                resources = [
+                    objects[objects[file]["fileRef"]]["path"]
+                    for phase in target["buildPhases"]
+                    if objects[phase]["isa"] == "PBXResourcesBuildPhase"
+                    for file in objects[phase]["files"]
+                ]
+                shortcuts = sorted(Path(p).name for p in resources if p.endswith(".shortcut"))
+                expected = ["Kat-preview.shortcut", "Kat-screen.shortcut", "Kat-voice.shortcut"]
+                self.assertEqual(shortcuts, expected if name == "OfflineTranslator" else [])
             host = targets["OfflineTranslator"]
             for config in settings("OfflineTranslator"):
                 def read_file(key):
@@ -49,6 +61,16 @@ class TranslationProviderProject(unittest.TestCase):
                 self.assertEqual(read_file("CODE_SIGN_ENTITLEMENTS").get(RIGHT, False), not legacy)
             provider = "KatTranslationProvider"
             self.assertEqual(provider in targets, not legacy)
+            for name, target in targets.items():
+                sources = [
+                    objects[objects[file]["fileRef"]]["path"]
+                    for phase in target["buildPhases"]
+                    if objects[phase]["isa"] == "PBXSourcesBuildPhase"
+                    for file in objects[phase]["files"]
+                    if "fileRef" in objects[file]
+                ]
+                helpers = [Path(path).name for path in sources if path.endswith("ProviderLanguagePair.swift")]
+                self.assertEqual(helpers, ["ProviderLanguagePair.swift"] if name == provider else [])
             embed = [objects[k] for k in host["buildPhases"]
                      if objects[k].get("dstPath") == "$(EXTENSIONS_FOLDER_PATH)"]
             self.assertEqual(len(embed), 0 if legacy else 1)

@@ -16,7 +16,71 @@ Install the APK over the official 0.6.0 app to keep your models, voices and hist
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
+## Memory-saving mode in the development build
+
+For on-demand loading, open Settings → Memory and diagnostics and turn on Memory-saving mode. The text translator loads when you tap Translate and unloads after the result. You can leave Load model at launch on for later. Your choice under Settings → Models is preserved. Prepare model appears in Text only when the model has yet to load and the app can keep it in memory.
+
+## Quick setup in the development build
+
+Tap Settings → Quick setup to review languages, recommended packages and the download size. Back or Later returns to Settings. Opening this screen starts no download. The same wizard is available under Models. For language search, the download panel makes room for the keyboard. Select a language or dismiss the keyboard to see the updated size.
+
+If a speed check is incomplete, tap Check again. Both language searches, your selections and the recognition switch stay in place. Later keeps your saved plan. If the current pair already has an offline model, choose Text to translate without a speech download.
+
+## Starting offline in the development build
+
+In Quick setup or a package card, check the models and size and tap Download once on unmetered Wi-Fi or Ethernet. For a shortcut without a size or list, check these details in the dialog and tap Download. A changed network or estimate requires another review. If space is low, free the amount shown and tap Download again. Failed transfers keep partial data. Cancelling an active transfer discards it.
+
+On Android 13 or newer, tap Notify me when models are ready in Quick setup or Models to request notifications. Downloads and retries work even if you decline.
+
+If a download needs a connection, tap Network settings to open the Android Internet panel. Return to Kat and tap Download. A metered connection needs your approval. Cancel keeps the current setup open. If the installed model covers the pair, choose Later → Text to translate without downloading speech packs.
+
+## Share or select text in the development build
+
+Select text in another app and look for Kat translator under More in the selection menu. You can also choose Share → Kat translator. Review or edit the text and check the languages and translation mode before tapping Translate. Back returns to the original app. If the selected language pair has no offline model in Offline mode, Kat opens language setup. Sharing an attachment alone is unsupported.
+
+## Returning to Text in the development build
+
+When you switch apps, your draft stays available while Android keeps Kat running. If Android ends the process, return through Recents. Text shows the completed result again if it is still in history and Save translation text is enabled. Editing the original prevents an old result from returning. You can share an unsaved sample again from the source app. Tap Translate to start a new translation.
+
+## History limits in the development build
+
+In Settings → Translation history, enter a limit and tap Done on the numeric keyboard. The keyboard closes and the history settings stay open. Text and image limits are independent. Keeping two texts and one picture leaves the older entry with text only. New limits take effect when you exit Settings.
+
+Save translated images works independently of text history. Turning it off keeps older copies and stops saving new ones. Delete entry removes the copy in Kat. The original stays in Photos.
+
+Tap a switch or its label to change the setting. On a keyboard, use Tab to focus the row and Enter to toggle it.
+
+## Gallery photos in the development build
+
+Tap Camera → Photos to choose a picture without camera access. The image fits clear of the controls. Double-tap to zoom, drag to inspect a detail and double-tap again to fit the whole image.
+
+Tap Original to check the photo, then Translation to restore labels at the same zoom. Save and Share are available when the translation is visible. With large text on a narrow screen, scroll the lower panel to choose a mode. Tap ≡ to read the full translation of a dense page in larger type. In a regular two-column grid, short labels read across each row in the direction of the source. Copy uses the same order. Complex pages keep the recognition order.
+
+For a page with a heading above two clearly separated columns of prose, open ≡ and turn on Two columns. The heading appears first, followed by each column from top to bottom. Copy follows the selected order. The switch starts off for each new photo.
+
+If the chosen file cannot open, your previous photo and translation stay on screen. Tap Photos to choose another image.
+
+## Recording controls in the development build
+
+On the Voice tab, buttons wrap onto another row when space is tight. Translate and Cancel stay in place when you tap Pause. If animations are off in Android, the bars around the microphone change brightness with the sound level.
+
+## Audio import in the development build
+
+In Voice, tap Clear original to remove a recording even if the speech model is missing and there is no transcript. The original file and saved history stay intact.
+
+## Permissions in the development build
+
+The reason and the action are separate. Tab focuses the button and Enter activates it. Camera asks only when you tap Start or Allow access. System pickers work without camera or microphone access. After repeated denial, the notice opens Android settings. Granting access from the microphone notice or settings leaves recording stopped until you press Record.
+
+On a fresh Android 36 AOSP ARM64 emulator with a virtual camera, set ANDROID_SERIAL to its emulator ID and run `bash apps/android/check-permissions.sh` from the repository root after preparing build dependencies. The script installs Kat Acceptance, checks text sharing before the permission flows and leaves the test build in place.
+
 ## Build and verify
+
+For cold starts and memory use ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), use a dedicated offline AOSP 36 ARM64 emulator with bundled VoxNexus. Run `bash apps/android/check-low-memory.sh` with ANDROID_SERIAL set after dismissing initial setup. It restarts the acceptance app, adds synthetic history and leaves VoxNexus selected with automatic loading on and memory saving off.
+
+For the debug upgrade check from 28 to 29 ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), prepare both source trees with a shared debug key and a fresh offline AOSP 36 ARM64 emulator. Run `bash apps/android/check-debug-upgrade.sh /path/to/prepared-0.6.0-checkout` from the newer repository root.
+
+For local package recovery checks ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), install the debug acceptance and test APKs on a dedicated disconnected AOSP 36 ARM64 emulator, set ANDROID_SERIAL and run `bash apps/android/check-local-packages.sh` from the repository root. With bundled VoxNexus, add `--with-vox` to test the service with notifications denied. That check declines the Android prompt if needed.
 
 Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally.
 

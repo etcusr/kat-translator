@@ -15,6 +15,21 @@ private struct SizeRow: View {
     }
 }
 
+private enum SetupField: Hashable { case primary, targets, translation, download }
+
+#if os(macOS)
+private struct SetupScrollFocus: ViewModifier {
+    let field: SetupField?
+    func body(content: Content) -> some View {
+        ScrollViewReader { reader in
+            content.onChange(of: field) { _, field in
+                if let field, field != .download { reader.scrollTo(field, anchor: .center) }
+            }
+        }
+    }
+}
+#endif
+
 struct LanguageSetupView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var packages: PackageDownloadCoordinator
@@ -37,7 +52,25 @@ struct LanguageSetupView: View {
     @State private var expandedStage: DeviceProbe.Stage?
     @State private var incompleteCheck = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @FocusState private var focusedColumn: Int?
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    #endif
+    private var inlineActions: Bool {
+        #if os(iOS)
+        dynamicTypeSize.isAccessibilitySize
+        #else
+        false
+        #endif
+    }
+    @ViewBuilder private var setupActions: some View {
+        if chatRouter.access.onlineMicrophone {
+            onlineActions
+        } else if probe != nil && !probing {
+            localActions
+        }
+    }
+
+    @FocusState private var focusedColumn: SetupField?
     init(model: AppModel) {
         self.model = model; packages = model.packages
         _twoWay = State(initialValue: model.languages.twoWay)
@@ -69,9 +102,18 @@ struct LanguageSetupView: View {
     private var automatic: Bool { manual == nil }
     private var choice: TranslationModel { manual ?? autoPlan.first ?? .index9B }
     private var planned: [TranslationModel] { automatic ? autoPlan : [choice] }
+    private var translationAdvice: String {
+        #if os(macOS)
+        if choice == .index9B { return L10n.text("149 языков. Ускоренный локальный перевод на Mac.") }
+        #endif
+        return ModelAdvice.explanation(choice, memory: ProcessInfo.processInfo.physicalMemory)
+    }
     private var termsAccepted: Bool { planned.allSatisfy { packages.accepts($0) } }
     private var autoPlan: [TranslationModel] { packages.autoPlan(downloadScope) }
     private var bytes: Int64 { packages.setupBytes(plan, model: choice, automatic: automatic) }
+    private var localPreparationBytes: Int64 { packages.setupLocalPreparationBytes(plan, model: choice, automatic: automatic) }
+    private var networkBytes: Int64 { max(0, bytes - localPreparationBytes) }
+    private var onlyLocalPreparation: Bool { localPreparationBytes > 0 && networkBytes == 0 }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
     var body: some View {
@@ -87,6 +129,7 @@ struct LanguageSetupView: View {
                     }
                     #else
                     ChatPlanLink().disabled(started || applying)
+                        .padding(.trailing, 32) // Keep the mode label clear of the panel close button.
                     if chatRouter.enabled { skipDownloads }
                     #endif
                     if chatRouter.access.onlineMicrophone {
@@ -95,17 +138,19 @@ struct LanguageSetupView: View {
                     } else {
                         localSetup
                     }
+                    // At accessibility text sizes a fixed footer can obscure most
+                    // of the form. Keep every action and notice in reading order.
+                    if inlineActions { setupActions }
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
                     .padding(.bottom, 24)
             }
+            #if os(macOS)
+            .modifier(SetupScrollFocus(field: focusedColumn))
+            #endif
             .katScreenSurface().navigationTitle(L10n.text("Ваши языки")).katInlineTitle()
             .katDoneToolbar(L10n.text("Позже"), enabled: !applying && !account.busy) { dismiss() }
             .safeAreaInset(edge: .bottom) {
-                if chatRouter.access.onlineMicrophone {
-                    onlineActions
-                } else {
-                    if probe != nil && !probing { localActions }
-                }
+                if !inlineActions { setupActions }
             }
         }.disabled(packages.cancellingBatch)
         .task {
@@ -126,6 +171,16 @@ struct LanguageSetupView: View {
         }
         .katSheetClose(enabled: !applying && !account.busy, identifier: "setup.close") { dismiss() }
         .interactiveDismissDisabled(packages.downloadingAll || account.busy)
+        #if os(macOS)
+        .onChange(of: setupActivity) { previous, current in
+            if current == .interrupted { focusedColumn = .download }
+            guard current == .stopped else { return }
+            cancelled = previous != .editing && packages.errors["downloadBatch"] == nil &&
+                packages.setupProgress(plan, model: choice, automatic: automatic).status == .cancelled
+            started = false
+            focusedColumn = .primary
+        }
+        #endif
         .preferredColorScheme(.dark).tint(KatTheme.accent)
     }
 
@@ -182,7 +237,7 @@ struct LanguageSetupView: View {
                 Divider()
                 if let shortcut = reverseMicrophone { onlineSize(L10n.text("Распознавание речи") + " · " + TranslationLanguage.name(model.languages.targetID), shortcut) }
                 if !voiceTargets.isEmpty {
-                    Toggle(L10n.text("Озвучивать перевод"), isOn: $automaticSpeechVoice)
+                    Toggle(L10n.text("Озвучивать перевод"), isOn: $automaticSpeechVoice).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("setup.online.speech")
                     ForEach(missingVoices, id: \.rawValue) { language in
                         onlineSize(L10n.text("Голос") + " · " + TranslationLanguage.name(language.rawValue), .voice(language))
@@ -247,14 +302,14 @@ struct LanguageSetupView: View {
             }.disabled(started || applying)
             // Leading alignment: centered toggles of different widths looked misaligned on Mac.
             VStack(alignment: .leading, spacing: 12) {
-                Toggle(L10n.text("Перевод в обе стороны"), isOn: $twoWay)
+                Toggle(L10n.text("Перевод в обе стороны"), isOn: $twoWay).font(AppPlatform.settingsRowFont)
                     .accessibilityIdentifier("setup.twoWay")
-                Toggle(L10n.text("Распознавание речи"), isOn: $setup.recognition).accessibilityIdentifier("setup.recognition")
+                Toggle(L10n.text("Распознавание речи"), isOn: $setup.recognition).font(AppPlatform.settingsRowFont).accessibilityIdentifier("setup.recognition")
                 if setup.recognition && TinySpeech.available && showDiagnostics {
                     recognitionPicker
                 }
-                Toggle(L10n.text("Озвучивание перевода"), isOn: $setup.speech).accessibilityIdentifier("setup.speech")
-            }.font(AppPlatform.panelBody).frame(maxWidth: .infinity, alignment: .leading)
+                Toggle(L10n.text("Озвучивание перевода"), isOn: $setup.speech).font(AppPlatform.settingsRowFont).accessibilityIdentifier("setup.speech")
+            }.font(AppPlatform.settingsRowFont).frame(maxWidth: .infinity, alignment: .leading)
             // The iOS switch draws its track a few points past its frame; keep it inside the card edge.
             #if os(iOS)
             .padding(.trailing, 4)
@@ -268,7 +323,11 @@ struct LanguageSetupView: View {
                 Picker(L10n.text("Модель перевода"), selection: Binding(get: { manual }, set: { draft = $0 })) {
                     Text(L10n.text("Авто")).tag(TranslationModel?.none)
                     ForEach(options) { item in Text(item.title).tag(Optional(item)) }
-                }.disabled(started || applying).accessibilityIdentifier("setup.translation.picker")
+                }.font(AppPlatform.settingsRowFont).disabled(started || applying).accessibilityIdentifier("setup.translation.picker")
+                    #if os(macOS)
+                    .focused($focusedColumn, equals: .translation)
+                    .id(SetupField.translation)
+                    #endif
                 if automatic {
                     ForEach(autoPlan) { item in
                         SizeRow(L10n.text("Перевод") + " · " + item.title, size(packages.translationBytes(item)), identifier: "setup.translation.model")
@@ -285,7 +344,7 @@ struct LanguageSetupView: View {
                         .accessibilityIdentifier("setup.vox.fallback")
                 }
                 if planned.count == 1 {
-                    Text(ModelAdvice.explanation(choice, memory: ProcessInfo.processInfo.physicalMemory))
+                    Text(translationAdvice)
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                 }
                 if choice == .qwen9B {
@@ -320,7 +379,9 @@ struct LanguageSetupView: View {
             }
             #if os(iOS)
             if planned.contains(.voxNexus) {
-                Text(L10n.text("Встроенные пакеты загружаются, пока приложение открыто."))
+                Text(CompactPack.vox.bundledURL != nil
+                    ? L10n.text("Встроенный VoxNexus готовится без интернета.")
+                    : L10n.text("Встроенные пакеты загружаются, пока приложение открыто."))
                     .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             } else {
                 Text(L10n.text("Загрузка продолжится в фоне. Не закрывайте приложение смахиванием."))
@@ -330,22 +391,71 @@ struct LanguageSetupView: View {
             Text(L10n.text("Можно свернуть окно: загрузка продолжится. Разрешите уведомления, чтобы узнать о готовности моделей."))
                 .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
             #endif
+            #if os(iOS)
             if let error = packages.errors["downloadSpace"] { Text(error).foregroundStyle(.orange) }
+            #endif
             if started {
                 if packages.downloadingAll { Text(L10n.text("Скачиваю выбранные пакеты…")).font(AppPlatform.panelCaption) }
                 else if complete { Label(L10n.text("Пакеты для перевода готовы"), systemImage: "checkmark.circle") }
-                else { Text(L10n.text("Загрузка не завершена. Проверьте подключение и продолжите скачивание.")).foregroundStyle(.orange) }
+                #if os(iOS)
+                if !packages.downloadingAll && !complete { Text(L10n.text("Загрузка не завершена. Проверьте подключение и продолжите скачивание.")).foregroundStyle(.orange) }
+                #endif
             }
         }
     }
 
+    #if os(macOS)
+    @State private var cancelled = false
+    @Environment(\.appearsActive) private var appearsActive
+    private enum SetupActivity { case editing, pending, interrupted, stopped }
+    private var setupActivity: SetupActivity {
+        guard started, !complete else { return .editing }
+        if packages.cancellingBatch || packages.downloadingAll { return .pending }
+        return packages.canCancelBatch ? .interrupted : .stopped
+    }
+    #endif
+    private var actionColor: Color {
+        #if os(macOS)
+        if !appearsActive { return .primary }
+        #endif
+        return .black
+    }
+    private var downloadTitle: String {
+        if onlyLocalPreparation { return L10n.text("Подготовить") }
+        #if os(macOS)
+        if started { return L10n.text("Продолжить скачивание") }
+        #endif
+        return L10n.text("Скачать")
+    }
     private var localActions: some View {
         VStack(spacing: 8) {
+            #if os(macOS)
+            if let error = packages.errors["downloadSpace"] {
+                Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+            } else if cancelled && !started {
+                Text(L10n.text("Загрузка отменена")).accessibilityIdentifier("setup.cancelled")
+            }
+            #endif
             if started {
                 let progress = packages.setupProgress(plan, model: choice, automatic: automatic)
+                #if os(macOS)
+                if !packages.downloadingAll && !complete {
+                    ProgressView(value: progress.fraction).accessibilityLabel(L10n.text("Загрузка"))
+                    Text(progress.status == .paused ? L10n.text("Загрузка прервана. Можно продолжить.") :
+                        L10n.text("Загрузка не завершена. Проверьте подключение и продолжите скачивание."))
+                        .font(AppPlatform.panelCaption).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("setup.interrupted")
+                } else {
+                    CatDownloadProgressView(value: Double(progress.received), total: Double(progress.total), isActive: packages.downloadingAll && progress.status == .downloading, showsStory: true)
+                }
+                #else
                 CatDownloadProgressView(value: Double(progress.received), total: Double(progress.total), isActive: packages.downloadingAll && progress.status == .downloading, showsStory: true)
+                #endif
             }
-            Text(!packages.restored ? L10n.text("Проверяю модели…") : alreadyInstalled ? L10n.text("Всё нужное уже скачано") : L10n.text("Осталось скачать: ") + size(bytes)).font(AppPlatform.panelHeading).accessibilityIdentifier("setup.bytes")
+            Text(!packages.restored ? L10n.text("Проверяю модели…") : alreadyInstalled ? L10n.text("Всё нужное уже скачано") :
+                 onlyLocalPreparation ? L10n.text("Осталось подготовить: ") + size(localPreparationBytes) :
+                 L10n.text("Осталось скачать: ") + size(networkBytes))
+                .font(AppPlatform.panelHeading).accessibilityIdentifier("setup.bytes")
             if planned.contains(.voxNexus) {
                 VoxNoticeView()
             } else {
@@ -362,15 +472,18 @@ struct LanguageSetupView: View {
                         .buttonStyle(.borderedProminent).foregroundStyle(Color.gray).fontWeight(.semibold)
                         .disabled(true).accessibilityIdentifier("setup.download")
                     Button { Task { await finish() } } label: { Text(L10n.text("Готово")).frame(minWidth: 110) }
-                        .buttonStyle(.borderedProminent).foregroundStyle(Color.black).fontWeight(.semibold)
+                        .buttonStyle(.borderedProminent).foregroundStyle(actionColor).fontWeight(.semibold)
                         .disabled(!setup.isValid || applying || probe == nil || !termsAccepted)
                         .accessibilityIdentifier("setup.done")
                 }
             } else {
-                DownloadButton(complete && started ? L10n.text("Готово") : L10n.text("Скачать"), items: complete && started ? [] : packages.setupDownloadFiles(plan, model: choice, automatic: automatic)) {
+                DownloadButton(complete && started ? L10n.text("Готово") : downloadTitle, items: complete && started ? [] : packages.setupDownloadFiles(plan, model: choice, automatic: automatic)) {
                     if started && complete { dismiss(); Task { await model.applyAutoTranslation(); await model.loadAutomaticallyIfNeeded() } }
                     else { Task { await begin() } }
-                }.buttonStyle(.borderedProminent).foregroundStyle(!setup.isValid || !packages.restored || applying || !termsAccepted ? Color.gray : Color.black).fontWeight(.semibold)
+                }.buttonStyle(.borderedProminent).foregroundStyle(!setup.isValid || !packages.restored || applying || !termsAccepted ? Color.gray : actionColor).fontWeight(.semibold)
+                    #if os(macOS)
+                    .focused($focusedColumn, equals: .download)
+                    #endif
                     .disabled(!setup.isValid || !packages.restored || applying || probe == nil || !termsAccepted)
                     .accessibilityIdentifier("setup.download")
             }
@@ -487,7 +600,7 @@ struct LanguageSetupView: View {
             if recognizer == .ultra || recognizer.experimentalPsy2 {
                 Text(recognizer == .ultra ? "Parakeet Ultra" : "TranscribePsy2").tag(recognizer)
             }
-        }.accessibilityIdentifier("setup.recognition.picker")
+        }.font(AppPlatform.settingsRowFont).accessibilityIdentifier("setup.recognition.picker")
         if plan.compactRecognition == true {
             Text(L10n.text("tinyasr распознаёт речь после паузы. Для автоопределения языка нужен Whisper."))
                 .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
@@ -509,27 +622,54 @@ struct LanguageSetupView: View {
         }
     }
     private func names(_ values: [SpeechLanguage]) -> String { values.map { TranslationLanguage.name($0.rawValue) }.joined(separator: ", ") }
+    private var setupLanguageIndex: LanguageSearchIndex {
+        LanguagePickerCatalogCache.setupIndex(interfaceLanguage: L10n.language)
+    }
+    private func matches(primary: Bool) -> [LanguageSearchIndex.Row] {
+        let query = primary ? primarySearch : targetSearch
+        return setupLanguageIndex.matchingRows(query: query).filter { primary || $0.id != setup.primaryID }
+    }
+    private func selectLanguage(_ id: String, primary: Bool) {
+        draftChanged = true
+        if primary { setup.primaryID = id; setup.targetIDs.removeAll { $0 == id } }
+        else if setup.targetIDs.contains(id) { setup.targetIDs.removeAll { $0 == id } }
+        else { setup.targetIDs.append(id) }
+    }
+    #if os(macOS)
+    private func submitLanguage(primary: Bool) {
+        let query = (primary ? primarySearch : targetSearch).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return }
+        let results = matches(primary: primary)
+        let index = setupLanguageIndex
+        let candidates = results.count == 1 ? results : results.filter { index.exactMatch($0, query: query) }
+        guard candidates.count == 1, let id = candidates.first?.id else { return }
+        // Return confirms a target that is already checked. Only a row click toggles it off.
+        if primary || !setup.targetIDs.contains(id) { selectLanguage(id, primary: primary) }
+        focusedColumn = primary ? .targets : .translation
+    }
+    #endif
     private func languageColumn(primary: Bool) -> some View {
         let compact = setup.recognition && plan.compactRecognition == true
         return VStack(alignment: .leading, spacing: 8) {
             Text(primary ? L10n.text("Основной язык") : L10n.text("Языки перевода")).font(AppPlatform.panelBody.weight(.semibold))
             TextField(L10n.text("Поиск языка"), text: primary ? $primarySearch : $targetSearch)
                 .textFieldStyle(.roundedBorder).autocorrectionDisabled().font(AppPlatform.panelBody)
-                .focused($focusedColumn, equals: primary ? 0 : 1)
+                .focused($focusedColumn, equals: primary ? .primary : .targets)
                 .accessibilityIdentifier(primary ? "setup.search.primary" : "setup.search.targets")
+                #if os(macOS)
+                .id(primary ? SetupField.primary : SetupField.targets)
+                .onSubmit { submitLanguage(primary: primary) }
+                #endif
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(TranslationLanguage.catalog.filter { item in item.available && TranslationModel.selectable.contains(where: { item.connected(to: $0) }) }.filter { $0.matches(primary ? primarySearch : targetSearch) && (primary || $0.id != setup.primaryID) }) { item in
+                    ForEach(matches(primary: primary)) { item in
                         Button {
                             focusedColumn = nil
-                            draftChanged = true
-                            if primary { setup.primaryID = item.id; setup.targetIDs.removeAll { $0 == item.id } }
-                            else if setup.targetIDs.contains(item.id) { setup.targetIDs.removeAll { $0 == item.id } }
-                            else { setup.targetIDs.append(item.id) }
+                            selectLanguage(item.id, primary: primary)
                         } label: {
                             HStack(spacing: 6) {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(item.displayName).font(AppPlatform.panelBody).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                                    Text(item.title).font(AppPlatform.panelBody).foregroundStyle(.primary).multilineTextAlignment(.leading)
                                     if compact && TinyASRPack.pack(for: SpeechLanguage(rawValue: item.id)) != nil {
                                         Text(verbatim: "tinyasr").font(AppPlatform.panelCaption).foregroundStyle(Color.accentColor)
                                             .accessibilityIdentifier("setup.tinyasr." + item.id)
@@ -553,11 +693,14 @@ struct LanguageSetupView: View {
     }
     private func begin() async {
         guard await apply() else { return }
-        started = true
         #if os(iOS)
+        started = true
         DownloadNotifications.$inlineSetup.withValue(true) { packages.startAll() }
         #else
+        cancelled = false
         packages.startAll()
+        // A space refusal starts no batch. Keep the current editor and selection intact.
+        started = packages.downloadingAll || packages.canCancelBatch
         #endif
     }
     @discardableResult private func apply() async -> Bool {

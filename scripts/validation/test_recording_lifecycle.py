@@ -37,7 +37,10 @@ class RecordingLifecycleTests(unittest.TestCase):
     def test_stop_and_foreground_races(self):
         source = (ROOT / "shared/apple/Conversation/AppModel.swift").read_text()
         start = source.index("    private struct DeferredRecording")
-        stop = source.index("    func importAudioFile", start)
+        # Select the actual end of the recording lifecycle. Shared-file
+        # import and direction retry are separate flows added before importAudioFile.
+        finish = source.index("    func finishRecording", start)
+        stop = finish + len(method(source, "func finishRecording"))
         methods = source[start:stop]
         for name in ["func background()", "func cancel()"]:
             methods += "\n" + method(source, name)

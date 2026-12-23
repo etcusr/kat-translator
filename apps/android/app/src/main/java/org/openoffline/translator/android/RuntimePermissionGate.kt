@@ -16,7 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
-internal data class RuntimePermissionGate(val granted:Boolean,val asked:Boolean,val settingsRequired:Boolean,val request:()->Unit)
+internal data class RuntimePermissionGate(val granted:Boolean,val asked:Boolean,val settingsRequired:Boolean,val request:()->Unit,val allow:()->Unit)
 
 /** Request only for an action that needs access. Returning from Android settings
  * refreshes access but never starts a microphone recording on its own. */
@@ -27,24 +27,56 @@ internal data class RuntimePermissionGate(val granted:Boolean,val asked:Boolean,
     fun grantedNow()=context.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED
     var granted by remember { mutableStateOf(grantedNow()) }
     var asked by rememberSaveable(permission) { mutableStateOf(prefs.getBoolean(permission,false)) }
+    val denialKey="$permission.denialsSinceGrant"
+    var denials by rememberSaveable(permission) {
+        mutableIntStateOf(PermissionRequestHistory.restored(grantedNow(), prefs.getBoolean(permission,false),
+            if(prefs.contains(denialKey))prefs.getInt(denialKey,0) else null))
+    }
+    fun clearDenialsAfterGrant() {
+        denials=0
+        prefs.edit().putInt(denialKey,0).apply()
+    }
     var revision by remember { mutableIntStateOf(0) }
     val callback by rememberUpdatedState(onGranted)
     var activityContext:Context=context
     while(activityContext is ContextWrapper && activityContext !is Activity)activityContext=activityContext.baseContext
     val activity=activityContext as? Activity
+    // A grant from the explanatory notice must not start recording.
+    var resumeAction by rememberSaveable(permission) { mutableStateOf(false) }
     val launcher=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        granted=it;revision++;if(it)callback()
+        granted=it
+        denials=PermissionRequestHistory.afterResult(denials,it)
+        prefs.edit().putInt(denialKey,denials).apply()
+        revision++
+        val runAction=it && resumeAction
+        resumeAction=false
+        if(runAction)callback()
     }
     DisposableEffect(lifecycle,permission) {
-        val observer=LifecycleEventObserver { _,event -> if(event==Lifecycle.Event.ON_RESUME) { granted=grantedNow();revision++ } }
+        val observer=LifecycleEventObserver { _,event -> if(event==Lifecycle.Event.ON_RESUME) {
+            granted=grantedNow()
+            if(granted)clearDenialsAfterGrant()
+            revision++
+        } }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
     revision
-    val settingsRequired=!granted && asked && activity?.shouldShowRequestPermissionRationale(permission)==false
-    return RuntimePermissionGate(granted,asked,settingsRequired) {
-        if(grantedNow()) { granted=true;callback() }
-        else if(settingsRequired)context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${context.packageName}")))
-        else { asked=true;prefs.edit().putBoolean(permission,true).apply();launcher.launch(permission) }
+    val settingsRequired=PermissionRequestHistory.needsSettings(granted,denials,activity?.shouldShowRequestPermissionRationale(permission))
+    fun request(runAction:Boolean) {
+        if(grantedNow()) {
+            granted=true
+            clearDenialsAfterGrant()
+            if(runAction)callback()
+        } else if(settingsRequired) {
+            resumeAction=false
+            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${context.packageName}")))
+        } else {
+            resumeAction=runAction
+            asked=true
+            prefs.edit().putBoolean(permission,true).apply()
+            launcher.launch(permission)
+        }
     }
+    return RuntimePermissionGate(granted,asked,settingsRequired,request={request(true)},allow={request(false)})
 }

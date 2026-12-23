@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
 project(kat_vox LANGUAGES C CXX)
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../.." ABSOLUTE)
-set(SRC "${ROOT}/Dependencies/vendor/voxnexus-mt.cpp")
+set(KAT_VOX_SOURCE "${ROOT}/Dependencies/vendor/voxnexus-mt.cpp" CACHE PATH "Pinned VoxNexus source")
+set(SRC "${KAT_VOX_SOURCE}")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 foreach(opt BUILD_SHARED_LIBS GGML_NATIVE GGML_METAL GGML_VULKAN GGML_OPENMP GGML_BLAS GGML_ACCELERATE

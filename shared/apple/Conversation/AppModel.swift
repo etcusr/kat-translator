@@ -14,6 +14,7 @@ import OfflineCore
         return true
     }
 }
+
 #endif
 
 @MainActor final class AppModel: ObservableObject {
@@ -30,6 +31,7 @@ import OfflineCore
     @Published private(set) var usingCamera = false
     // Current input surface, independent of the tab that owns the last pipeline result.
     @Published private(set) var inputMode: ConversationMode? = .voice
+    @Published private(set) var acceptsExternalInput = false
     #if os(iOS)
     private var beforeConversation: LanguageSelection?
     private var temporaryDirection = false
@@ -79,6 +81,10 @@ import OfflineCore
             await session.setRecognitionNeeded(false)
             return
         }
+        #if os(iOS)
+        // A pending file retry still owns the local translator, even in Online.
+        if session.directionRetry != nil, !session.preparedForOnlineVoice, onlineVoice { return }
+        #endif
         if packages.restored, !showLanguageSetup, !session.isBusy, !preparingRecording,
            session.isReady && session.preparedForOnlineVoice != onlineVoice {
             await load(resultMode: .voice)
@@ -128,16 +134,17 @@ import OfflineCore
     #endif
     let recorder = AudioRecorder()
     let voicePreview = VoicePreviewPlayer()
-    @Published var languages: LanguageSelection = {
+    static func savedLanguages() -> LanguageSelection {
         let defaults = UserDefaults.standard
         let old = defaults.string(forKey: "translationDirection") ?? "ru"
         let source = defaults.string(forKey: "translationSource") ?? (old == "en" ? "en" : "ru")
         let target = defaults.string(forKey: "translationTarget") ?? (source == "ru" ? "en" : "ru")
         let auto = defaults.object(forKey: "automaticLanguage") == nil ? old == "auto" : defaults.bool(forKey: "automaticLanguage")
         let selection = LanguageSelection(sourceID: source, targetID: target, automaticRequested: auto,
-            twoWay: defaults.object(forKey: "twoWayTranslation") as? Bool ?? true)
+            twoWay: defaults.boolPreference("twoWayTranslation", fallback: true))
         return selection.isAvailable ? selection : LanguageSelection()
-    }() {
+    }
+    @Published var languages: LanguageSelection = AppModel.savedLanguages() {
         didSet {
             #if os(iOS)
             if temporaryDirection {
@@ -223,24 +230,55 @@ import OfflineCore
         recognitionPreference == .tinyASR && TinyASRPack.pack(for: microphoneSource) != nil
     }
     /// The user's preference stays VoxNexus while an unsupported pair uses Index 9B.
-    private var initialSource: SpeechLanguage? {
-        guard !languages.automaticRequested else { return nil }
-        if let pair = languages.pair, packages.routesByPair,
+    private func initialSource(for selection: LanguageSelection) -> SpeechLanguage? {
+        guard !selection.automaticRequested else { return nil }
+        if let pair = selection.pair, packages.routesByPair,
            packages.resolvedTranslation(source: pair.first, target: pair.second) == nil,
            packages.resolvedTranslation(source: pair.second, target: pair.first) != nil { return pair.second }
-        return languages.runtimeSource
+        return selection.runtimeSource
     }
-    private var initialTarget: SpeechLanguage? {
-        initialSource.flatMap { languages.pair?.other(than: $0) } ?? languages.runtimeTarget
+    private func initialTarget(for selection: LanguageSelection) -> SpeechLanguage? {
+        initialSource(for: selection).flatMap { selection.pair?.other(than: $0) } ?? selection.runtimeTarget
     }
-    var pairTranslation: TranslationModel {
-        guard let target = initialTarget else { return packages.selectedTranslation }
-        return packages.modelForPair(source: initialSource, target: target)
+    private var initialSource: SpeechLanguage? { initialSource(for: languages) }
+    private var initialTarget: SpeechLanguage? { initialTarget(for: languages) }
+    private func translationModel(for selection: LanguageSelection) -> TranslationModel {
+        guard let target = initialTarget(for: selection) else { return packages.selectedTranslation }
+        return packages.modelForPair(source: initialSource(for: selection), target: target)
     }
-    var pairTranslationReady: Bool {
-        guard let target = initialTarget else { return false }
-        return packages.readyURL(for: pairTranslation, source: initialSource, target: target) != nil
+    private func translationReady(for selection: LanguageSelection) -> Bool {
+        guard let target = initialTarget(for: selection) else { return false }
+        return packages.readyURL(for: translationModel(for: selection), source: initialSource(for: selection), target: target) != nil
     }
+    var pairTranslation: TranslationModel { translationModel(for: languages) }
+    var pairTranslationReady: Bool { translationReady(for: languages) }
+    #if os(macOS)
+    func quickTranslationReady(_ selection: LanguageSelection) -> Bool {
+        translationReady(for: selection) && packages.accepts(translationModel(for: selection))
+    }
+    /// usingCamera means the Image tab is selected, not that it is busy.
+    /// Keep a finished image visible while handing over only the native model.
+    func prepareQuickWorkspace() async -> Bool {
+        guard externalOperation, !isShuttingDown, !Task.isCancelled else { return false }
+        if !usingCamera { return true }
+        guard !importingScreenImage, await camera.yieldIdleTranslationToQuick() else { return false }
+        return allowsConversationWork(.quick) && !Task.isCancelled && !isShuttingDown
+    }
+    func quickMicrophoneSource(_ selection: LanguageSelection) -> SpeechLanguage? {
+        selection.automaticActive(in: .voice) ? nil : selection.runtimeSource
+    }
+    func quickVoiceIssue(_ selection: LanguageSelection) -> String? {
+        if !onlineVoice, let issue = languageIssue(for: selection) { return issue }
+        guard let source = selection.runtimeSource,
+              selection.automaticActive(in: .voice) || source.supportsRecognition ||
+                (recognitionPreference == .tinyASR && TinyASRPack.pack(for: source) != nil) else {
+            return PipelineError.recognitionUnavailable.localizedDescription
+        }
+        do { _ = try recognitionCheckFiles.recognitionURL(for: quickMicrophoneSource(selection)) }
+        catch { return error.localizedDescription }
+        return nil
+    }
+    #endif
     var needsPairTranslation: Bool { !pairTranslationReady || languageIssue != nil }
     func translationAccessChanged() async {
         session.discardDirectionRetry()
@@ -407,6 +445,7 @@ import OfflineCore
         }
         await applyAutoTranslation()
         await loadAutomaticallyIfNeeded()
+        acceptsExternalInput = true
     }
     func loadAutomaticallyIfNeeded() async {
         if inputMode == .text && chatAccount.router.enabled { return }
@@ -431,31 +470,36 @@ import OfflineCore
         await load()
         UserDefaults.standard.removeObject(forKey: key)
     }
-    func load(resultMode: ConversationMode? = nil, localImport: Bool = false) async {
+    func load(resultMode: ConversationMode? = nil, localImport: Bool = false, quickMicrophone: Bool = false,
+              quickSelection: LanguageSelection? = nil) async {
         guard !isShuttingDown else { return }
         automaticLoadAttempted = true
         let mode = resultMode ?? inputMode ?? .text
-        let online = mode == .voice && onlineVoice && !localImport
+        let selection = mode == .quick ? (quickSelection ?? languages) : languages
+        let recognitionSource = mode == .quick
+            ? (selection.automaticActive(in: .voice) ? nil : selection.runtimeSource) : microphoneSource
+        let needsMicrophone = mode == .voice || (mode == .quick && quickMicrophone)
+        let online = needsMicrophone && onlineVoice && !localImport
         if session.isReady && session.preparedForOnlineVoice == online {
-            message = nil
-            await refreshVoiceFiles()
-            await session.setRecognitionNeeded(mode == .voice,
-                source: microphoneSource)
-            if let error = session.recognitionPreparationError { message = error }
+            if mode != .quick { message = nil }
+            await refreshVoiceFiles(quick: mode == .quick)
+            await session.setRecognitionNeeded(needsMicrophone,
+                source: recognitionSource)
+            if mode != .quick, let error = session.recognitionPreparationError { message = error }
             return
         }
-        let translator = pairTranslation
-        let mt = online ? nil : initialTarget.flatMap {
-            packages.readyURL(for: translator, source: initialSource, target: $0)
+        let translator = translationModel(for: selection)
+        let mt = online ? nil : initialTarget(for: selection).flatMap {
+            packages.readyURL(for: translator, source: initialSource(for: selection), target: $0)
         }
         guard online || mt != nil else {
             if session.preparedForOnlineVoice { await session.unload() }
             return
         }
         let asr = packages.primaryRecognition(for: recognitionPreference)
-        message = nil
-        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: microphoneSource, resultMode: mode)
-        if !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
+        if mode != .quick { message = nil }
+        await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick)), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: recognitionSource, resultMode: mode)
+        if mode != .quick, !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoad")
         }
     }
@@ -497,19 +541,22 @@ import OfflineCore
         packages.objectWillChange.send()
         await refreshVoiceFiles()
     }
-    private func refreshVoiceFiles() async {
+    private func refreshVoiceFiles(quick: Bool = false) async {
         guard !isShuttingDown else { return }
-        session.updateTranslationResolver(session.preparedForOnlineVoice ? nil : packages.translationResolver)
+        session.updateTranslationResolver(session.preparedForOnlineVoice ? nil : packages.translationResolver(selectingModel: !quick))
         await session.updateVoices(packages.selectedVoiceDirectories, modelIDs: packages.selectedVoiceModelIDs)
         await session.updateRecognitionFiles(asr: packages.primaryRecognition(for: recognitionPreference), ultra: packages.recognition.ultra, omnilingual: packages.omnilingualDirectory, preference: recognitionPreference, compactASR: packages.recognition.compactDirectories)
     }
-    var languageIssue: String? {
-        if languages.automaticActive(in: .text), let target = languages.runtimeTarget {
-            return TranslationLanguage.details(target).connected(to: pairTranslation) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
+    private func languageIssue(for selection: LanguageSelection) -> String? {
+        let model = translationModel(for: selection)
+        if selection.automaticActive(in: .text), let target = selection.runtimeTarget {
+            return TranslationLanguage.details(target).connected(to: model) ? nil : PipelineError.modelLanguageUnavailable.localizedDescription
         }
-        if let source = initialSource, let target = initialTarget, pairTranslation.supports(source: source, target: target) { return nil }
+        if let source = initialSource(for: selection), let target = initialTarget(for: selection),
+           model.supports(source: source, target: target) { return nil }
         return PipelineError.modelLanguageUnavailable.localizedDescription
     }
+    var languageIssue: String? { languageIssue(for: languages) }
     private var recognitionCheckFiles: PipelineFiles {
         PipelineFiles(asr: packages.primaryRecognition(for: recognitionPreference), translation: URL(fileURLWithPath: "/unused"), voices: [:], omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories)
     }
@@ -541,6 +588,9 @@ import OfflineCore
     func beginRecording(reverse: Bool = false) async {
         RecordingStopTrace.mark("start.request")
         guard !isShuttingDown else { return }
+        #if os(macOS)
+        guard !externalOperation else { return }
+        #endif
         if let voiceLanguageIssue { message = voiceLanguageIssue; return }
         let online = onlineVoice
         let account = chatAccount
@@ -566,10 +616,10 @@ import OfflineCore
         session.discardDirectionRetry()
         capturedPair = voicePair
         capturedTarget = reversePair?.first ?? languages.runtimeTarget ?? .english
-        capturedAutomaticSpeech = UserDefaults.standard.object(forKey: "automaticSpeechVoice") as? Bool ?? true
+        capturedAutomaticSpeech = UserDefaults.standard.boolPreference("automaticSpeechVoice", fallback: true)
         capturedLanguage = reversePair?.second ?? microphoneSource; capturedMode = UserDefaults.standard.string(forKey: "recordingMode") ?? "toggle"; message = nil
-        capturedPreview = capturedPair == nil && reversePair == nil && microphone == nil && (UserDefaults.standard.object(forKey: "recordingPreprocessing") as? Bool ?? true)
-        capturedVerification = UserDefaults.standard.object(forKey: "recordingPreviewVerification") as? Bool ?? true
+        capturedPreview = capturedPair == nil && reversePair == nil && microphone == nil && (UserDefaults.standard.boolPreference("recordingPreprocessing", fallback: true))
+        capturedVerification = UserDefaults.standard.boolPreference("recordingPreviewVerification", fallback: true)
         session.experimentalUltraPreviewOverlap = UserDefaults.standard.bool(forKey: "experimentalUltraPreviewOverlap")
         previewFallback = capturedPreview ? session.recordingPreviewUnavailable(source: capturedLanguage) : nil
         previewHint = nil
@@ -712,20 +762,44 @@ import OfflineCore
             if id == interactionID, inputMode == .voice { await synchronizeRecognition() }
         } catch is CancellationError {} catch { if id == interactionID { message = error.localizedDescription } }
     }
-    func importAudioFile(_ url: URL) async {
+    #if os(iOS)
+    func importSharedRecording(_ recording: SharedRecording) async {
+        defer { withExtendedLifetime(recording) {} }
+        if let issue = languageIssue ?? voiceLanguageIssue { message = issue; return }
+        guard pairTranslationReady, packages.accepts(pairTranslation) else {
+            message = PlanFailure.noLocalModel.localizedDescription
+            return
+        }
+        await load(resultMode: .voice, localImport: true)
+        guard !Task.isCancelled, !isShuttingDown, inputMode == .voice else { return }
+        guard session.isReady, !session.preparedForOnlineVoice, !session.isBusy else {
+            if message == nil { message = PlanFailure.noLocalModel.localizedDescription }
+            return
+        }
+        await importAudioFile(recording.url)
+    }
+    #endif
+    var fileDirectionRetry: AudioFileDirectionRetry? {
+        guard let retry = session.voiceFields.fileDirectionRetry,
+              voicePair?.other(than: retry.source) == retry.target else { return nil }
+        return retry
+    }
+    func importAudioFile(_ url: URL, retry: AudioFileDirectionRetry? = nil) async {
         guard !isShuttingDown, session.isReady, !usingCamera, !importingAudio, !preparingRecording, !finishing,
               !recorder.isRecording, !recorder.starting, !session.isBusy, !changingTranslation else { return }
         if let issue = languageIssue ?? voiceLanguageIssue { message = issue; return }
-        guard languages.isAvailable else { return }
+        guard languages.isAvailable, retry == nil || fileDirectionRetry == retry else { return }
         // File imports keep their local translator even while Online is selected.
         if session.preparedForOnlineVoice {
             guard pairTranslationReady, packages.accepts(pairTranslation) else { message = PlanFailure.noLocalModel.localizedDescription; return }
             await load(resultMode: .voice, localImport: true)
             guard session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
         }
+        guard retry == nil || fileDirectionRetry == retry else { return }
         interactionID += 1; let id = interactionID
-        let source = microphoneSource, pair = voicePair
-        let target = languages.runtimeTarget
+        let source = retry?.source ?? microphoneSource
+        let pair = retry == nil ? voicePair : nil
+        let target = retry?.target ?? languages.runtimeTarget
         let defaults = UserDefaults.standard
         let speak = defaults.object(forKey: "automaticSpeechVoice") == nil || defaults.bool(forKey: "automaticSpeechVoice")
         let request = UUID(); audioImportID = request
@@ -747,7 +821,8 @@ import OfflineCore
             guard id == interactionID, session.isReady, !usingCamera, !Task.isCancelled else { return }
             await refreshVoiceFiles()
             await history.applyRecordingSettings()
-            guard id == interactionID, !isShuttingDown, !usingCamera, !Task.isCancelled else { return }
+            guard id == interactionID, !isShuttingDown, !usingCamera, !Task.isCancelled,
+                  retry == nil || fileDirectionRetry == retry else { return }
             // From here the pipeline owns busy/cancellation state, including playback.
             // Do not keep the import overlay over the completed text during speech.
             importingAudio = false; audioFileTask = nil
@@ -760,91 +835,154 @@ import OfflineCore
             #endif
         } catch is CancellationError {} catch { if id == interactionID { message = error.localizedDescription } }
     }
-    func translateText(_ text: String, forceSource: SpeechLanguage? = nil) async {
+    private func allowsConversationWork(_ mode: ConversationMode) -> Bool {
+        guard usingCamera else { return true }
+        #if os(macOS)
+        return mode == .quick && externalOperation && !importingScreenImage &&
+            camera.canYieldToQuickTranslation && !camera.translation.ready
+        #else
+        return false
+        #endif
+    }
+
+    func translateText(_ text: String, forceSource: SpeechLanguage? = nil,
+                       resultMode: ConversationMode = .text,
+                       quickSelection: LanguageSelection? = nil, quickSpeak: Bool? = nil,
+                       quickError: (String) -> Void = { _ in },
+                       quickDirection: @escaping @MainActor () -> Void = {}) async {
+        let quick = resultMode == .quick
+        let selection = quick ? (quickSelection ?? languages) : languages
+        func fail(_ value: String) {
+            if quick { quickError(value) } else { message = value }
+        }
+        func direction() {
+            if quick { quickDirection() } else { textLanguageChoice = text }
+        }
         guard !isShuttingDown else { return }
-        guard !usingCamera, languages.runtimeSource != nil, !recorder.isRecording, !recorder.starting, !finishing, !importingAudio else { return }
+        guard allowsConversationWork(resultMode), selection.runtimeSource != nil, !recorder.isRecording, !recorder.starting, !finishing, !importingAudio else { return }
         guard !session.isBusy else { return }
-        textLanguageChoice = nil
+        if !quick { textLanguageChoice = nil }
         let router = chatAccount.router
-        let onlinePair = router.enabled && forceSource == nil ? languages.pair : nil
+        let onlinePair = router.enabled && forceSource == nil ? selection.pair : nil
         var source: SpeechLanguage?, target: SpeechLanguage?
         if let pair = onlinePair {
             source = nil
             target = pair.second
-        } else if let pair = languages.pair {
+        } else if let pair = selection.pair {
             guard let from = forceSource ?? pair.detect(text), let to = pair.other(than: from) else {
-                message = nil
-                session.clearFields(in: .text)
-                textLanguageChoice = text
+                if !quick { message = nil }
+                session.clearFields(in: resultMode)
+                direction()
                 return
             }
             source = from
             target = to
         } else {
-            source = languages.automaticActive(in: .text) ? nil : languages.runtimeSource
-            target = languages.runtimeTarget
+            source = selection.automaticActive(in: .text) ? nil : selection.runtimeSource
+            target = selection.runtimeTarget
         }
-        let speak = UserDefaults.standard.bool(forKey: "automaticSpeechText")
+        let speak = (quick ? quickSpeak : nil) ?? UserDefaults.standard.bool(forKey: "automaticSpeechText")
         interactionID += 1; let id = interactionID
-        history.stopPlayback(); message = nil
+        history.stopPlayback(); if !quick { message = nil }
         if router.enabled {
-            guard let initial = target else { message = PipelineError.modelLanguageUnavailable.localizedDescription; return }
+            guard let initial = target else { fail(PipelineError.modelLanguageUnavailable.localizedDescription); return }
             let generation = router.generation
             if speak, packages.canSpeak(initial) || onlinePair.map({ packages.canSpeak($0.first) }) == true {
-                await prepareTextVoice()
+                await prepareTextVoice(resultMode: resultMode)
             }
-            guard id == interactionID, !usingCamera, generation == router.generation, !Task.isCancelled else { return }
+            guard id == interactionID, allowsConversationWork(resultMode), generation == router.generation, !Task.isCancelled else { return }
             await history.applyRecordingSettings()
-            guard id == interactionID, !usingCamera, generation == router.generation, !Task.isCancelled else { return }
+            guard id == interactionID, allowsConversationWork(resultMode), generation == router.generation, !Task.isCancelled else { return }
             if await session.runPlanText(text, source: source, target: initial, router: router, speakResult: speak,
-                                         pair: onlinePair, chooseDirection: { [weak self] in
-                guard let self, self.interactionID == id, self.languages.pair == onlinePair else { return }
-                self.textLanguageChoice = text
+                                         pair: onlinePair, resultMode: resultMode, chooseDirection: { [weak self] in
+                guard let self, self.interactionID == id, (quick ? selection : self.languages).pair == onlinePair else { return }
+                if quick { quickDirection() } else { self.textLanguageChoice = text }
             }) {
                 await history.refresh()
                 return
             }
-            guard id == interactionID, !isShuttingDown, !usingCamera, generation == router.generation, !Task.isCancelled else { return }
+            guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode), generation == router.generation, !Task.isCancelled else { return }
             if let pair = onlinePair {
                 guard let from = pair.detect(text), let to = pair.other(than: from) else {
-                    textLanguageChoice = text
+                    direction()
                     return
                 }
                 source = from
                 target = to
             }
-            guard pairTranslationReady else { message = PlanFailure.noLocalModel.localizedDescription; return }
+            guard translationReady(for: selection) else { fail(PlanFailure.noLocalModel.localizedDescription); return }
         }
-        if let languageIssue { message = languageIssue; return }
+        if let issue = languageIssue(for: selection) { fail(issue); return }
         #if os(macOS)
-        if (router.enabled && !session.isReady) || session.preparedForOnlineVoice {
-            await load(resultMode: .text)
-            guard id == interactionID, !isShuttingDown, !usingCamera, session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
+        if (router.enabled && !session.isReady) || session.preparedForOnlineVoice || (quick && !session.isReady) {
+            await load(resultMode: resultMode, quickSelection: quickSelection)
+            guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode), session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else {
+                if quick, !Task.isCancelled { fail(session.quickFields.error ?? L10n.text("Не удалось подготовить перевод.")) }
+                return
+            }
         }
         #endif
         #if os(iOS)
         // The mobile Translate action also prepares models on its first use.
-        if !session.isReady || session.preparedForOnlineVoice { await load(resultMode: .text) }
-        guard id == interactionID, !isShuttingDown, !usingCamera, session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
+        if !session.isReady || session.preparedForOnlineVoice { await load(resultMode: resultMode, quickSelection: quickSelection) }
+        guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode), session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
         #endif
-        await refreshVoiceFiles()
+        await refreshVoiceFiles(quick: quick)
         await history.applyRecordingSettings()
-        guard id == interactionID, !usingCamera else { return }
-        await session.run(audio: nil, text: text, source: source, target: target, speakResult: speak, inputMode: "text", thermal: Self.thermalState)
+        guard id == interactionID, allowsConversationWork(resultMode) else { return }
+        await session.run(audio: nil, text: text, source: source, target: target, speakResult: speak, inputMode: quick ? "selection" : "text", thermal: Self.thermalState, resultMode: resultMode)
         await history.refresh()
     }
+    #if os(macOS)
+    /// Explicit compact-window audio capture. Reuse the selected recognizer,
+    /// language direction, model route and approved online transcript path,
+    /// but leave the main Voice/Text result and original recording untouched.
+    func translateQuickSpeech(_ audio: CapturedAudio, source: SpeechLanguage?, target: SpeechLanguage,
+                              pair: LanguagePair?, microphone: MicrophoneTranslation?,
+                              selection: LanguageSelection? = nil, speakResult: Bool, failure: (String) -> Void) async {
+        guard !isShuttingDown, allowsConversationWork(.quick), !recorder.isRecording, !recorder.starting, !finishing, !importingAudio,
+              onlineVoice == (microphone != nil), microphone?.isCurrent != false else { return }
+        if let microphone {
+            guard chatAccount.voiceApproved, chatAccount.connected, microphone.isCurrent else { return }
+        }
+        if session.isPreparingRecognition { await session.setRecognitionNeeded(true, source: source) }
+        guard !Task.isCancelled, !session.isBusy, !isShuttingDown, allowsConversationWork(.quick) else { return }
+        if !session.isReady || session.preparedForOnlineVoice != (microphone != nil) {
+            await load(resultMode: .quick, quickMicrophone: true, quickSelection: selection)
+        }
+        guard !Task.isCancelled, !isShuttingDown, allowsConversationWork(.quick), session.isReady,
+              session.preparedForOnlineVoice == (microphone != nil), microphone?.isCurrent != false else {
+            if !Task.isCancelled { failure(session.quickFields.error ?? L10n.text("Не удалось подготовить перевод.")) }
+            return
+        }
+        await refreshVoiceFiles(quick: true)
+        await session.setRecognitionNeeded(true, source: source)
+        guard !Task.isCancelled, !isShuttingDown, allowsConversationWork(.quick),
+              session.recognitionIsReady(for: source, preference: recognitionPreference), microphone?.isCurrent != false else {
+            if !Task.isCancelled { failure(session.recognitionPreparationError ?? PipelineError.recognitionUnavailable.localizedDescription) }
+            return
+        }
+        await history.applyRecordingSettings()
+        guard !Task.isCancelled, !isShuttingDown, allowsConversationWork(.quick), microphone?.isCurrent != false else { return }
+        await session.run(audio: audio, source: source, target: target, speakResult: speakResult,
+                          inputMode: "quick-dictation", thermal: Self.thermalState,
+                          resultMode: .quick, originalRecording: audio, microphone: microphone, pair: pair)
+        await history.refresh()
+    }
+    #endif
+
     /// Online text can be the very first action, with only a voice installed.
-    private func prepareTextVoice() async {
+    private func prepareTextVoice(resultMode: ConversationMode = .text) async {
         if !session.isReady {
             let files = PipelineFiles(asr: nil, translation: nil, voices: packages.selectedVoiceDirectories,
                                       voiceModelIDs: packages.selectedVoiceModelIDs)
-            await session.prepare(files, memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), resultMode: .text)
+            await session.prepare(files, memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), resultMode: resultMode)
         } else {
             await session.updateVoices(packages.selectedVoiceDirectories, modelIDs: packages.selectedVoiceModelIDs)
         }
     }
 
-    func readText(_ text: String, language: SpeechLanguage, isTranslation: Bool) async {
+    func readText(_ text: String, language: SpeechLanguage, isTranslation: Bool, mode: ConversationMode = .text) async {
         guard !isShuttingDown else { return }
         guard !usingCamera, !session.isBusy, !recorder.isRecording, !recorder.starting, !finishing, !importingAudio else { return }
         interactionID += 1; let id = interactionID
@@ -858,7 +996,7 @@ import OfflineCore
         guard id == interactionID, !usingCamera, session.isReady, !Task.isCancelled else { return }
         await history.applyRecordingSettings()
         guard id == interactionID, !usingCamera, !Task.isCancelled else { return }
-        await session.readAloud(text, language: language, mode: .text, archiveOriginal: !isTranslation)
+        await session.readAloud(text, language: language, mode: mode, archiveOriginal: !isTranslation)
         await history.refresh()
     }
     func openCamera() async {
@@ -898,6 +1036,12 @@ import OfflineCore
         }
         #endif
         await camera.open(modelURL: packages.translationURL(for: pairTranslation))
+        #if os(iOS)
+        if camera.isSharedScreen {
+            if id == cameraSwitch, !Task.isCancelled { await camera.translatePendingScreen() }
+            return
+        }
+        #endif
         if changed && camera.hasResult && !chatAccount.router.enabled {
             #if os(macOS)
             if !importingScreenImage { camera.recognize() }
@@ -926,6 +1070,7 @@ import OfflineCore
             #endif
         }
         #if os(iOS)
+        if resumingConversation, !usingCamera { camera.discardScreen() }
         guard resumingConversation, restoreConversationAfterCamera, !usingCamera,
               !isShuttingDown, !Task.isCancelled, AppPlatform.isActive,
               !changingTranslation, !session.isBusy else { return }

@@ -39,11 +39,20 @@ import OfflineCore
         return policy
     }
     func confirmPolicy() async { confirmCurrentPolicy(); await refresh() }
+    /// A camera workspace can avoid rasterizing a result that won't be archived.
+    private func recordingEnabled(_ key: String) -> Bool {
+        // UserDefaults arguments and migrated values can be strings ("NO").
+        // Preserve the default only for an absent preference, not a string false.
+        defaults.boolPreference(key, fallback: true)
+    }
+    var imageArchiveOptions: (text: Bool, image: Bool) {
+        (recordingEnabled("historyRecordText"), recordingEnabled("historyRecordImages"))
+    }
     func applyRecordingSettings() async {
-        let d = UserDefaults.standard
-        await store.setRecording(text: d.object(forKey: "historyRecordText") as? Bool ?? true,
-                                 audio: d.object(forKey: "historyRecordAudio") as? Bool ?? true,
-                                 images: d.object(forKey: "historyRecordImages") as? Bool ?? true)
+        let options = imageArchiveOptions
+        await store.setRecording(text: options.text,
+                                 audio: recordingEnabled("historyRecordAudio"),
+                                 images: options.image)
     }
     func refresh() async {
         await applyRecordingSettings()
@@ -69,7 +78,7 @@ import OfflineCore
         do { return try await store.copyImage(id, into: temporary) }
         catch { self.error = error.localizedDescription; return nil }
     }
-    func saveImage(_ png: Data, blocks: [TranslatedImageBlock], source: SpeechLanguage, target: SpeechLanguage) async throws {
+    func saveImage(_ png: Data?, blocks: [TranslatedImageBlock], source: SpeechLanguage, target: SpeechLanguage) async throws {
         await applyRecordingSettings()
         _ = try await store.saveImage(png, original: blocks.map(\.original).joined(separator: "\n\n"),
             translation: blocks.map(\.translation).joined(separator: "\n\n"), source: source, target: target)

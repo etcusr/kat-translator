@@ -93,10 +93,13 @@ public struct TranslationTiming: Sendable, Equatable {
     public let recognitionSeconds: Double?
     public let translationSeconds: Double
     public let recognitionEngineID: String?
-    init(recognitionSeconds: Double?, translationSeconds: Double, recognitionEngineID: String? = nil) {
+    public let networkTiming: PlanNetworkTiming?
+    init(recognitionSeconds: Double?, translationSeconds: Double, recognitionEngineID: String? = nil,
+         networkTiming: PlanNetworkTiming? = nil) {
         self.recognitionSeconds = recognitionSeconds
         self.translationSeconds = translationSeconds
         self.recognitionEngineID = recognitionEngineID
+        self.networkTiming = networkTiming
     }
     public var recognitionName: String? {
         guard let id = recognitionEngineID else { return nil }
@@ -107,19 +110,47 @@ public struct TranslationTiming: Sendable, Equatable {
     }
     public var totalSeconds: Double { (recognitionSeconds ?? 0) + translationSeconds }
 }
+/// One-shot language choice for explicitly reopening an imported file.
+/// No file URL, recording or translation is retained by this request.
+public struct AudioFileDirectionRetry: Equatable, Sendable {
+    public let id: UUID
+    public let source: SpeechLanguage
+    public let target: SpeechLanguage
+}
+
+/// Approximate input work size, not the user-facing grapheme count. Match the
+/// Android code-point gate, including supplementary and combining characters.
+public enum LocalTextPreviewPolicy {
+    public static let minimumScalars = 250
+    public static func accepts(_ text: String) -> Bool {
+        text.unicodeScalars.prefix(minimumScalars).count == minimumScalars
+    }
+}
+
 public struct ConversationFields: Sendable {
     public var sourceText = ""
     public var translatedText = ""
     public var partialTranslation: String?
+    public var isOnlinePreview = false
+    public var isLocalTextPreview = false
+    public var isProvisionalText: Bool { isOnlinePreview || isLocalTextPreview }
     public var displayedTranslation: String { partialTranslation ?? translatedText }
     public var resolvedSource: SpeechLanguage?
     public var resolvedTarget: SpeechLanguage?
     public var lastHistoryID: UUID?
     public var speechNotice: String?
     public var review: [VoxReview] = []
+    public var fileDirectionRetry: AudioFileDirectionRetry?
     public var archiveWarning: String?
     public var error: String?
     public var timing: TranslationTiming?
+    // Monotonic request order, not an additional retained copy of the translated text.
+    fileprivate var completionOrder: Int?
+    /// A final result, not a streaming prefix or an unresolved language.
+    public var isCompletedTranslation: Bool {
+        completionOrder != nil && resolvedTarget != nil &&
+            !translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
     public init() {}
 }
 @MainActor public final class ConversationPipeline: ObservableObject {
@@ -130,6 +161,17 @@ public struct ConversationFields: Sendable {
     public func fields(for mode: ConversationMode) -> ConversationFields {
         switch mode { case .voice: voiceFields; case .text: textFields; case .quick: quickFields }
     }
+    /// Latest still-present completed text/voice result. Never select preview,
+    /// partial, cancelled or cleared fields; do not read persisted history.
+    public var latestCompletedTranslationMode: ConversationMode? {
+        [ConversationMode.voice, .text].compactMap { mode -> (ConversationMode, Int)? in
+            let result = fields(for: mode)
+            guard let order = result.completionOrder, result.resolvedTarget != nil,
+                  !result.translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+            return (mode, order)
+        }.max { $0.1 < $1.1 }?.0
+    }
+
     private var currentFields: ConversationFields {
         get { fields(for: activeMode) }
         set {
@@ -504,22 +546,37 @@ public struct ConversationFields: Sendable {
     /// False means the caller should run its existing local translation path.
     public func runPlanText(_ text: String, source: SpeechLanguage?, target: SpeechLanguage,
                             router: PlanRouter, speakResult: Bool = false, pair: LanguagePair? = nil,
+                            resultMode: ConversationMode = .text,
                             chooseDirection: @escaping @MainActor () -> Void = {}) async -> Bool {
         guard router.enabled else { return false }
         guard !isBusy, unloading == nil, !Task.isCancelled else { return true }
         generation += 1
         let id = generation, request = router.generation
-        activeMode = .text
+        activeMode = resultMode
         isBusy = true; stage = "ChatGPT"; player.stop()
+        usesPartialTranslationPresentation = true
         currentFields = ConversationFields()
         sourceText = text
         var fallback = false
         let job = Task {
-            defer { isBusy = false; stage = ""; active = nil }
+            defer {
+                currentFields.partialTranslation = nil; currentFields.isOnlinePreview = false
+                usesPartialTranslationPresentation = false
+                isBusy = false; stage = ""; active = nil
+            }
             let start = now
             do {
                 let input = pair.map { PlanInput.pairedText(text, $0) } ?? .text(text)
-                guard let answer = try await router.run(input, source: source, target: target) else {
+                let preview: PlanRouter.Preview = { [weak self] value in
+                    guard let self, self.generation == id, request == router.generation,
+                          self.activeMode == resultMode, !Task.isCancelled else { return }
+                    self.currentFields.partialTranslation = value
+                    self.currentFields.isOnlinePreview = value != nil
+                }
+                let response = try await router.run(input, source: source, target: target, preview: preview)
+                currentFields.partialTranslation = nil; currentFields.isOnlinePreview = false
+                usesPartialTranslationPresentation = false
+                guard let answer = response else {
                     try check(id)
                     fallback = true
                     return
@@ -533,7 +590,8 @@ public struct ConversationFields: Sendable {
                 } else { destination = target }
                 translatedText = answer.translated
                 resolvedSource = answer.language; resolvedTarget = destination
-                currentFields.timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: now - start)
+                currentFields.timing = TranslationTiming(recognitionSeconds: nil, translationSeconds: now - start, networkTiming: answer.networkTiming)
+                currentFields.completionOrder = id
                 if let archive {
                     do {
                         let entry = try await archive.save(original: text, translation: translatedText, source: answer.language, target: destination)
@@ -561,9 +619,10 @@ public struct ConversationFields: Sendable {
                     microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, correcting: Correction? = nil) async {
         guard isReady, !isBusy, unloading == nil, let files else { return }
         generation += 1; let id = generation
-        if correcting == nil { discardDirectionRetry() }
+        if correcting == nil, resultMode != .quick { discardDirectionRetry() }
         guard pair == nil || (audio != nil && preview == nil && requestedSource == nil && microphone?.isCurrent != false) else { return }
-        let displayParts = microphone == nil && showsTranslationPartials && files.translationModel == .index9B
+        let longKeyboardPreview = audio == nil && (resultMode ?? .text) != .voice && LocalTextPreviewPolicy.accepts(text)
+        let displayParts = microphone == nil && (longKeyboardPreview || (showsTranslationPartials && files.translationModel == .index9B))
         activeMode = resultMode ?? (audio == nil ? .text : .voice)
         let useFileRecords = experimentalIndex9BFileRecords && inputMode == "audio-file" &&
             activeMode == .voice && audio != nil && preview == nil && !verifyPreview && !speakResult
@@ -572,7 +631,8 @@ public struct ConversationFields: Sendable {
             voiceSpeechShareCache.clear()
         }
         currentFields.review = []
-        currentFields.timing = nil; currentFields.partialTranslation = nil
+        currentFields.fileDirectionRetry = nil
+        currentFields.timing = nil; currentFields.completionOrder = nil; currentFields.partialTranslation = nil; currentFields.isLocalTextPreview = false
         isBusy = true; error = nil; resolvedSource = nil; resolvedTarget = nil; speechNotice = nil; sourceText = ""; translatedText = ""; lastHistoryID = nil; archiveWarning = nil; player.stop()
         let job = Task {
             var files = files
@@ -593,10 +653,14 @@ public struct ConversationFields: Sendable {
             var newText = ""
             var validatedSpeech = verifyPreview ? nil : preview?.firstSpeech
             sourceText = verifyPreview ? "" : (preview?.sourceText ?? ""); translatedText = verifyPreview ? "" : (preview?.translatedText ?? "")
-            defer { usesPartialTranslationPresentation = false; partialRequest = nil; currentFields.partialTranslation = nil; earlyPlayback?.cancel(); streamedStart?.cancel(); isSpeaking = false; isSpeechPaused = false; translationProgress = nil; player.stop(); metric.totalSeconds = now - start; samples.append(metric); isBusy = false; stage = ""; active = nil }
+            defer { usesPartialTranslationPresentation = false; partialRequest = nil; currentFields.partialTranslation = nil; currentFields.isLocalTextPreview = false; earlyPlayback?.cancel(); streamedStart?.cancel(); isSpeaking = false; isSpeechPaused = false; translationProgress = nil; player.stop(); metric.totalSeconds = now - start; samples.append(metric); isBusy = false; stage = ""; active = nil }
             do {
                 if let microphone {
-                    guard microphone.isCurrent, activeMode == .voice, audio != nil, originalRecording != nil,
+                    // The compact Mac microphone is an explicit capture too;
+                    // retain the same transcript-only consent and generation
+                    // contract, never permit imported or arbitrary quick text.
+                    let explicitCapture = activeMode == .voice || (activeMode == .quick && inputMode == "quick-dictation")
+                    guard microphone.isCurrent, explicitCapture, audio != nil, originalRecording != nil,
                           inputMode != "audio-file", preview == nil else { throw CancellationError() }
                 } else if files.translation == nil {
                     throw PlanFailure.noLocalModel
@@ -718,9 +782,11 @@ public struct ConversationFields: Sendable {
                 usesPartialTranslationPresentation = displayParts
                 if !mtLoaded { let t = now; stage = L10n.text("Загружаю перевод…"); try await translator.load(modelURL: files.localTranslation(), model: files.translationModel); mtLoaded = true; metric.mtLoadSeconds = now - t }
                 try check(id); stage = L10n.text("Перевожу…")
-                translationProgress = displayParts || part.source.count >= 1000 ? TranslationWork(pieces: [part.source]).progress : nil
+                let paragraphText = audio == nil && (activeMode == .text || activeMode == .quick)
+                let hasParagraphs = paragraphText && ParagraphTranslation(part.source) != nil
+                translationProgress = displayParts || part.source.count >= 1000 || hasParagraphs ? TranslationWork(pieces: [part.source]).progress : nil
                 // The first finished sentence is spoken while the rest is generated; the text itself is unchanged.
-                if files.translationModel != .voxNexus, streamedStart == nil, speakResult, !memorySaving,
+                if !longKeyboardPreview, !hasParagraphs, files.translationModel != .voxNexus, streamedStart == nil, speakResult, !memorySaving,
                        earlySpeech == nil, translatedText.isEmpty, files.voice(target) != nil {
                     streamedStart = StreamedSpeechStart()
                 }
@@ -740,7 +806,9 @@ public struct ConversationFields: Sendable {
                     Task { @MainActor [weak self] in
                         guard let self, self.generation == id else { return }
                         if displayParts, self.partialRequest == requestID {
-                            self.currentFields.partialTranslation = [previousTranslation, text].filter { !$0.isEmpty }.joined(separator: " ")
+                            let value = [previousTranslation, text].filter { !$0.isEmpty }.joined(separator: " ")
+                            self.currentFields.partialTranslation = value.isEmpty ? nil : value
+                            self.currentFields.isLocalTextPreview = longKeyboardPreview && !value.isEmpty
                         }
                         guard let streaming else { return }
                         streaming.offer(text, prepare: { sentence in
@@ -770,11 +838,17 @@ public struct ConversationFields: Sendable {
                           let pieces = FileRecordPlan.split(part.source) {
                     result = try await translateFileRecords(pieces, source: source, target: target, id: id,
                                                             displayParts: displayParts, metric: &metric)
+                } else if hasParagraphs {
+                    result = try await translator.translateParagraphs(text: part.source, source: source, target: target,
+                        provisional: longKeyboardPreview, progress: reportProgress, partial: reportPartial)
+                } else if longKeyboardPreview {
+                    result = try await translator.translateProvisional(text: part.source, source: source, target: target,
+                        progress: reportProgress, partial: reportPartial)
                 } else {
                     result = try await translator.translate(text: part.source, source: source, target: target,
                         progress: reportProgress, partial: reportPartial)
                 }
-                partialRequest = nil; currentFields.partialTranslation = nil
+                partialRequest = nil; currentFields.partialTranslation = nil; currentFields.isLocalTextPreview = false
                 translationProgress = nil
                 try check(id)
                 guard !result.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw PipelineError.inference }
@@ -785,6 +859,7 @@ public struct ConversationFields: Sendable {
                 // Freeze timings with the completed result, before history I/O or automatic speech.
                 currentFields.timing = TranslationTiming(recognitionSeconds: metric.asrSeconds, translationSeconds: metric.mtSeconds ?? 0,
                     recognitionEngineID: metric.recognitionModelID)
+                currentFields.completionOrder = id
                 if let archive {
                     do {
                         let entry: UUID?
@@ -804,9 +879,15 @@ public struct ConversationFields: Sendable {
                 try check(id)
                 if files.voice(target) == nil { speechNotice = target.hasVoice ? L10n.text("Скачайте голос в настройках, чтобы озвучить перевод.") : L10n.text("Для этого языка пока доступен перевод без озвучки.") }
                 if microphone == nil, files.translationModel == .voxNexus {
-                    currentFields.review = VoxReview.check(sourceText, translation: translatedText, source: source, target: target)
+                    let findings = try await VoxReview.checkResponsive(sourceText, translation: translatedText,
+                        source: source, target: target)
+                    try check(id)
+                    currentFields.review = findings
                 }
                 if correcting != nil { discardDirectionRetry() }
+                if pair != nil, activeMode == .voice, inputMode == "audio-file" {
+                    currentFields.fileDirectionRetry = AudioFileDirectionRetry(id: UUID(), source: target, target: source)
+                }
                 if pair != nil, activeMode == .voice, inputMode != "audio-file", let originalRecording {
                     let prior = Correction(recording: recordingHistoryID, translation: lastHistoryID)
                     alternateVoiceSource = target
@@ -853,7 +934,7 @@ public struct ConversationFields: Sendable {
                 if let archive, let entry = earlyAudioHistoryID { await archive.abortAudio(entry) }
                 metric.status = id == generation ? "failed" : "cancelled"
                 if id == generation {
-                    if case PipelineError.textNeedsLanguage = error, let pair, let clip = originalRecording ?? audio {
+                    if activeMode == .voice, case PipelineError.textNeedsLanguage = error, let pair, let clip = originalRecording ?? audio {
                         // Retain a single local recording for an explicit choice. Never send
                         // an unrecognized language or an obsolete request to the network.
                         directionRetry = pair
@@ -1098,8 +1179,12 @@ public struct ConversationFields: Sendable {
         active = job; await job.value
     }
     public func cancel() {
+        // An online preview is never a completed turn and disappears on cancel.
+        if currentFields.isProvisionalText {
+            currentFields.partialTranslation = nil; currentFields.isOnlinePreview = false; currentFields.isLocalTextPreview = false
+        }
         // Stopping speech or cancelling a correction leaves the completed turn available.
-        if alternateVoiceSource == nil { discardDirectionRetry() }
+        if activeMode != .quick, alternateVoiceSource == nil { discardDirectionRetry() }
         translationProgress = nil
         isSpeechPaused = false
         generation += 1

@@ -9,6 +9,19 @@ struct TranslationTimingView: View {
         String(format: L10n.text("%.2f с"), locale: L10n.locale, value)
     }
     private var summary: String {
+        if let online = timing.networkTiming {
+            let model = [online.model, online.reasoningEffort].compactMap { $0 }.joined(separator: " · ")
+            let preparation = L10n.text("Подготовка: \(seconds(online.preparationSeconds))")
+            let catalog = L10n.text("Каталог: \(seconds(online.catalogSeconds))")
+            let first = L10n.text("Первый фрагмент: \(online.firstTextSeconds.map(seconds) ?? "—")")
+            let response = L10n.text("Полный ответ: \(seconds(online.responseSeconds))")
+            let decode = L10n.text("Разбор ответа: \(seconds(online.decodeSeconds))")
+            let total = L10n.text("Всего: \(seconds(timing.totalSeconds))")
+            let completionTail = online.completionTailSeconds.map { value in
+                L10n.text("После строки завершения: \(seconds(value))") + "\n"
+            } ?? ""
+            return "ChatGPT · " + model + "\n" + preparation + " · " + catalog + "\n" + first + " · " + response + "\n" + completionTail + decode + " · " + total
+        }
         if let recognition = timing.recognitionSeconds {
             if let engine = timing.recognitionName {
                 let translated = L10n.text("Перевод: \(seconds(timing.translationSeconds))")

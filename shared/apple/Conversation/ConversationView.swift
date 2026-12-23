@@ -7,6 +7,72 @@ import UIKit
 import AppKit
 #endif
 import OfflineCore
+#if os(iOS)
+struct AdditionalTranslationOptions<Content: View>: View {
+    @State private var expanded = false
+    let activeTwoWay: Bool
+    let activeSpeech: Bool
+    let activeQuality: Bool
+    let activeTone: TranslationTone?
+    @ViewBuilder let content: () -> Content
+
+    init(activeTwoWay: Bool = false, activeSpeech: Bool = false, activeQuality: Bool = false, activeTone: TranslationTone? = nil,
+         @ViewBuilder content: @escaping () -> Content) {
+        self.activeTwoWay = activeTwoWay
+        self.activeSpeech = activeSpeech
+        self.activeQuality = activeQuality
+        self.activeTone = activeTone
+        self.content = content
+    }
+
+    private var activeNames: [String] {
+        var names: [String] = []
+        if activeTwoWay { names.append(L10n.text("Перевод в обе стороны")) }
+        if activeSpeech { names.append(L10n.text("Автоматически озвучивать")) }
+        if activeQuality { names.append(L10n.text("Более точный перевод")) }
+        if let activeTone { names.append(L10n.text("Стиль перевода") + " · " + activeTone.label) }
+        return names
+    }
+
+    private var disclosureValue: String {
+        if expanded { return L10n.text("Развёрнуто") }
+        let base = L10n.text("Свёрнуто")
+        guard !activeNames.isEmpty else { return base }
+        return base + " · " + L10n.text("Включено: \(activeNames.joined(separator: ", "))")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button { expanded.toggle() } label: {
+                HStack {
+                    Text(L10n.text("Дополнительно")).fixedSize(horizontal:false,vertical:true).layoutPriority(1)
+                    Spacer(minLength: 8)
+                    if !expanded {
+                        HStack(spacing: 6) {
+                            if activeTwoWay { Image(systemName: "arrow.left.arrow.right") }
+                            if activeSpeech { Image(systemName: "speaker.wave.2") }
+                            if activeQuality { Image(systemName: "checkmark.seal") }
+                            if activeTone != nil { Image(systemName: "textformat") }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(KatTheme.accent)
+                        .accessibilityHidden(true)
+                    }
+                    Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                        .accessibilityHidden(true)
+                }
+                .font(AppPlatform.settingsRowFont)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(disclosureValue)
+            .accessibilityIdentifier("translation.additional")
+            if expanded { content() }
+        }
+    }
+}
+#endif
 private enum TranslatorInput: String, CaseIterable { case voice, text, camera }
 private enum ReadingField { case voiceOriginal, voiceTranslation, textOriginal, textTranslation
     #if os(macOS)
@@ -26,10 +92,16 @@ struct ConversationView: View {
     @ObservedObject private var imageModel: CameraModel
     @ObservedObject private var imageTranslation: ImageTranslationSession
     @ObservedObject private var integration: MacIntegration
+    @ObservedObject private var macTextInbox = MacTextIntentInbox.shared
+    @State private var macTextConfirmation: UUID?
+    @State private var showMacTextConfirmation = false
     #endif
     @AppStorage("recordingMode") private var recordingMode: RecordingMode = .toggle
     @AppStorage("automaticSpeechVoice") private var automaticSpeechVoice = true
     @AppStorage("automaticSpeechText") private var automaticSpeechText = false
+    #if os(iOS)
+    @AppStorage(TranslationTone.preferenceKey) private var translationTone = TranslationTone.natural
+    #endif
     @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
     @State private var input: TranslatorInput = .voice
     @State private var previousInput: TranslatorInput = .voice
@@ -37,6 +109,7 @@ struct ConversationView: View {
     @State private var modelsFocus: PackageShortcut?
     @State private var showHistory = false
     @State private var showAudioImporter = false
+    @State private var audioImportRetry: AudioFileDirectionRetry?
     @State private var showSettings = false
     @State private var showMetrics = false
     @State private var typedText = ""
@@ -59,11 +132,223 @@ struct ConversationView: View {
         #endif
     }
     private let accent = KatTheme.accent
+    @ObservedObject private var directionRequest = LanguageDirectionRequest.shared
+    @ObservedObject private var latestSpeechRequest = LatestTranslationSpeechRequest.shared
+    #if os(iOS)
+    @ObservedObject private var inbox = TranslationInbox.shared
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var importID: UUID?
+    @State private var importAttempt = 0
+    @State private var incomingTextConfirmation: UUID?
+    @State private var showIncomingTextConfirmation = false
+
+
+    private var deliverableID: UUID? {
+        guard scenePhase == .active, model.acceptsExternalInput, !model.showLanguageSetup,
+              !speechBusy, !showAudioImporter, !model.isShuttingDown else { return nil }
+        return inbox.pending?.id
+    }
+
+    private var directionSwapReady: Bool {
+        directionRequest.pending && scenePhase == .active && model.acceptsExternalInput &&
+            !model.showLanguageSetup && !speechBusy && !showAudioImporter && !model.isShuttingDown &&
+            !model.usingCamera && input != .camera && inbox.pending == nil && incomingTextConfirmation == nil
+    }
+
+    private var latestSpeechDeliverableID: UUID? {
+        guard scenePhase == .active, model.acceptsExternalInput, !model.showLanguageSetup,
+              !speechBusy, !showAudioImporter, !model.isShuttingDown, !model.usingCamera,
+              input != .camera, inbox.pending == nil, incomingTextConfirmation == nil,
+              !directionRequest.pending, !showSettings, !showHistory, !showReport else { return nil }
+        return latestSpeechRequest.pending
+    }
+
+    private func routeIncoming(_ id: UUID?) {
+        // Keep the confirmation tied to its exact request. A newer intent will
+        // be routed when this prompt closes, not approved by the earlier prompt.
+        guard incomingTextConfirmation == nil, let id, let item = inbox.pending, item.id == id else { return }
+        editingText = false
+        readingField = nil
+        showSettings = false
+        showHistory = false
+        showReport = false
+        showMetrics = false
+        model.showTextAfterSetup = false
+        importID = id
+        importAttempt &+= 1
+        switch item.content {
+        case .screen: input = .camera
+        case .recording: input = .voice
+        case .text: input = .text
+        }
+    }
+
+    private func acceptIncoming(_ id: UUID) async {
+        guard deliverableID == id else { return }
+        if model.usingCamera { await model.closeCamera() }
+        // Keep ownership in the inbox across interruptions and camera teardown.
+        guard !Task.isCancelled, deliverableID == id, let item = inbox.pending else { return }
+        switch item.content {
+        case .screen(let image):
+            guard input == .camera, inbox.take(id) != nil else { return }
+            model.camera.stageScreen(image)
+            await model.openCamera()
+        case .recording(let recording):
+            guard input == .voice, inbox.take(id) != nil else { return }
+            model.camera.discardScreen()
+            await model.importSharedRecording(recording)
+        case .text(let text):
+            guard input == .text else { return }
+            if text != typedText && (!typedText.isEmpty || !session.textFields.displayedTranslation.isEmpty) {
+                incomingTextConfirmation = id
+                showIncomingTextConfirmation = true
+                return
+            }
+            await acceptIncomingText(id)
+        }
+    }
+
+    private func acceptIncomingText(_ id: UUID) async {
+        guard deliverableID == id, input == .text, let item = inbox.pending,
+              item.id == id, case .text(let text) = item.content, inbox.take(id) != nil else { return }
+        if typedText != text {
+            session.clearFields(in: .text)
+            typedText = text
+            model.textLanguageChoice = nil
+            model.message = nil
+            speakingField = nil
+        }
+        // Do not infer consent to send text or start speech. The normal Text
+        // action remains the sole explicit translation request.
+        await model.synchronizeRecognition()
+    }
+
+    #if targetEnvironment(simulator) && KAT_TEXT_INTENT_TEST
+    private func submitFixtureText(_ text: String) {
+        Task {
+            var intent = OpenKatText()
+            intent.text = text
+            do { _ = try await intent.perform() }
+            catch { model.message = error.localizedDescription }
+        }
+    }
+    #endif
+
+    private func finishIncomingText(replace: Bool) async {
+        let id = incomingTextConfirmation
+        incomingTextConfirmation = nil
+        showIncomingTextConfirmation = false
+        if let id {
+            if replace, deliverableID == id { await acceptIncomingText(id) }
+            else if !replace { _ = inbox.take(id) }
+        }
+        if let next = deliverableID, next != id { routeIncoming(next) }
+    }
+    #endif
+
+    #if os(macOS)
+    private var macIntentWorkspaceReady: Bool {
+        model.acceptsExternalInput && !model.isShuttingDown && !model.showLanguageSetup &&
+            !configurationBusy && !model.externalOperation && !showAudioImporter &&
+            !showSettings && !showHistory && !showReport && readingField == nil
+    }
+    private var macTextDeliverableID: UUID? {
+        macIntentWorkspaceReady ? macTextInbox.pending?.id : nil
+    }
+    private var directionSwapReady: Bool {
+        directionRequest.pending && macIntentWorkspaceReady && input != .camera &&
+            macTextInbox.pending == nil && macTextConfirmation == nil
+    }
+    private var latestSpeechDeliverableID: UUID? {
+        guard macIntentWorkspaceReady, input != .camera, macTextInbox.pending == nil,
+              macTextConfirmation == nil, !directionRequest.pending else { return nil }
+        return latestSpeechRequest.pending
+    }
+
+    private func routeMacTextIntent(_ id: UUID?) {
+        guard macTextConfirmation == nil, let id, let item = macTextInbox.pending,
+              item.id == id, macTextDeliverableID == id else { return }
+        if item.needsReplacement(draft: typedText, translation: session.textFields.displayedTranslation) {
+            macTextConfirmation = id
+            showMacTextConfirmation = true
+        } else {
+            acceptMacTextIntent(id)
+        }
+    }
+
+    private func acceptMacTextIntent(_ id: UUID) {
+        guard macTextDeliverableID == id, let item = macTextInbox.take(id) else { return }
+        readingField = nil
+        editingText = false
+        input = .text
+        if typedText != item.text {
+            session.clearFields(in: .text)
+            typedText = item.text
+            model.textLanguageChoice = nil
+            model.message = nil
+            speakingField = nil
+        }
+        // The text is only a draft. Translate must still be pressed by the user.
+    }
+
+    private func finishMacTextIntent(replace: Bool) {
+        let id = macTextConfirmation
+        macTextConfirmation = nil
+        showMacTextConfirmation = false
+        if let id {
+            if replace, macTextDeliverableID == id { acceptMacTextIntent(id) }
+            else if !replace { _ = macTextInbox.take(id) }
+        }
+        if let next = macTextDeliverableID, next != id { routeMacTextIntent(next) }
+    }
+    #endif
+
+    private func applyRequestedDirectionSwap() {
+        guard directionSwapReady, directionRequest.consume() else { return }
+        var selection = model.languages
+        let offersTwoWay = model.offersTwoWay(selection, mode: input == .voice ? .voice : .text)
+        selection.reverse()
+        if offersTwoWay { selection.twoWay = false }
+        // Exactly the same direction choice as the arrows in LanguagePairPicker.
+        model.languages = selection
+    }
+
+    private func routeLatestSpeech() {
+        guard let id = latestSpeechDeliverableID else { return }
+        guard let mode = session.latestCompletedTranslationMode else {
+            if latestSpeechRequest.consume(id) {
+                model.message = L10n.text("В текущем сеансе нет готового перевода для озвучивания.")
+            }
+            return
+        }
+        let desired: TranslatorInput = mode == .voice ? .voice : .text
+        if input != desired {
+            input = desired
+            return
+        }
+        guard model.inputMode == mode else { return }
+        Task { @MainActor in
+            // Let the selected workspace finish its own mode transition first.
+            await Task.yield()
+            guard latestSpeechDeliverableID == id, model.inputMode == mode,
+                  session.latestCompletedTranslationMode == mode else { return }
+            let result = session.fields(for: mode)
+            guard let language = result.resolvedTarget, latestSpeechRequest.consume(id) else { return }
+            guard packages.canSpeak(language) else {
+                model.message = L10n.text("Скачайте голос для этого языка в настройках. Текстовый перевод доступен.")
+                return
+            }
+            if mode == .text { speakingField = "target" }
+            await model.readText(result.translatedText, language: language, isTranslation: true, mode: mode)
+            if mode == .text { speakingField = nil }
+        }
+    }
+
     private var cameraActivationID: String {
         #if os(macOS)
         input.rawValue + "-" + String(model.screenImageRequestID) + "-" + String(integration.textRequestID)
         #else
-        input.rawValue
+        input.rawValue + String(importAttempt)
         #endif
     }
     private var externalTextBusy: Bool {
@@ -171,8 +456,8 @@ struct ConversationView: View {
                             HStack {
                                 Button(label, action: integration.requestAccessibility)
                                     .accessibilityIdentifier("integration.selection.requestApp")
-                                Button(L10n.text("Перевести текст из буфера"), action: integration.clipboardText)
-                                    .accessibilityIdentifier("integration.selection.clipboard")
+                                Button(L10n.text("Быстрый перевод"), action: integration.openQuickInput)
+                                    .accessibilityIdentifier("integration.selection.quickInput")
                             }
                         }
                         if integration.needsScreenCapture { Button(L10n.text("Разрешить запись экрана…"), action: integration.requestScreenCapture) }
@@ -184,6 +469,23 @@ struct ConversationView: View {
                     Text(L10n.text("Текст")).tag(TranslatorInput.text)
                     Text(AppPlatform.imageModeTitle).tag(TranslatorInput.camera)
                 }.pickerStyle(.segmented).katModePicker().disabled(desktopModeSwitchDisabled).padding(.horizontal, 20).padding(.vertical, 10)
+                #if targetEnvironment(simulator) && KAT_TEXT_INTENT_TEST
+                if ProcessInfo.processInfo.environment["KAT_TEXT_INTENT_TEST"] == "1" {
+                    HStack {
+                        Button("Fixture one") { submitFixtureText("Good morning") }.accessibilityIdentifier("fixture.text.one")
+                        Button("Fixture two") { submitFixtureText("Second message") }.accessibilityIdentifier("fixture.text.two")
+                        Button("Fixture empty") { submitFixtureText("  ") }.accessibilityIdentifier("fixture.text.empty")
+                    }
+                } else if ProcessInfo.processInfo.environment["KAT_DIRECTION_INTENT_TEST"] == "1" {
+                    Button("Fixture swap") {
+                        Task { _ = try? await ReverseKatDirection().perform() }
+                    }.accessibilityIdentifier("fixture.direction.swap")
+                } else if ProcessInfo.processInfo.environment["KAT_SPEECH_INTENT_TEST"] == "1" {
+                    Button("Fixture speak") {
+                        Task { _ = try? await SpeakLatestKatTranslation().perform() }
+                    }.accessibilityIdentifier("fixture.speech.latest")
+                }
+                #endif
                 #endif
                 ChatPlanSwitch(voice: input == .voice)
                     .frame(maxWidth: 420)
@@ -219,19 +521,17 @@ struct ConversationView: View {
                 if input == .voice { voiceWorkspace }
                 else { translationScrollContent }
                 }
+                #if os(iOS)
+                // While processing, keep the short Cancel action reachable. At
+                // accessibility sizes the idle footer belongs to the scroll view:
+                // a multiline model preparation card otherwise consumes the workspace.
+                if textSize.isAccessibilitySize && busy { textFooter }
+                #endif
             }.background(KatTheme.background)
                 .environment(\.locale, L10n.locale)
                 #if os(iOS)
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if input == .text && !preparingModels && !showProcessingOverlay && !showInlineTranslationProgress {
-                    VStack(spacing: 0) {
-                        if let progress = session.translationProgress,
-                           (input == .text && session.activeMode == .text) || (input == .voice && session.activeMode == .voice) {
-                            TranslationProgressPanel(progress: progress)
-                        }
-                        textControls
-                    }
-                    }
+                    if !textSize.isAccessibilitySize { textFooter }
                 }
                 #endif
                 .navigationTitle("Kat translator").katInlineTitle()
@@ -270,7 +570,23 @@ struct ConversationView: View {
                     if new == .camera { previousInput = old }
                     model.selectInputMode(new == .camera ? nil : (new == .voice ? .voice : .text))
                 }
+                .onChange(of: directionSwapReady, initial: true) { _, ready in
+                    if ready { applyRequestedDirectionSwap() }
+                }
+                .onChange(of: latestSpeechDeliverableID, initial: true) { _, _ in routeLatestSpeech() }
+                .onChange(of: input) { _, _ in routeLatestSpeech() }
+                .onChange(of: model.inputMode) { _, _ in routeLatestSpeech() }
                 #if os(iOS)
+                .onChange(of: deliverableID, initial: true) { _, id in routeIncoming(id) }
+                .alert(L10n.text("Заменить текущий текст?"), isPresented: $showIncomingTextConfirmation) {
+                    Button(L10n.text("Отмена"), role: .cancel) { Task { await finishIncomingText(replace: false) } }
+                    Button(L10n.text("Заменить")) { Task { await finishIncomingText(replace: true) } }
+                } message: {
+                    Text(L10n.text("В Kat уже есть текст. Открыть переданный из «Команд» вместо него?"))
+                }
+                .onChange(of: inbox.error) { _, message in
+                    if let message { model.message = message }
+                }
                 .onReceive(ConversationRequest.shared.$pending.compactMap { $0 }) { request in
                     // Defer consumption until @Published has committed its new value.
                     Task { @MainActor in
@@ -306,6 +622,11 @@ struct ConversationView: View {
                         if input == .camera { model.activateRequestedScreenImage() }
                         return
                     }
+                    #else
+                    if let id = importID, inbox.pending?.id == id {
+                        await acceptIncoming(id)
+                        return
+                    }
                     #endif
                     if input == .camera { await model.openCamera() }
                     else {
@@ -335,9 +656,11 @@ struct ConversationView: View {
                 }) { SettingsView(model: model, initialPage: settingsPage, focus: modelsFocus) }
                 .sheet(isPresented: $showHistory) { HistoryView(history: history) }
                 .fileImporter(isPresented: $showAudioImporter, allowedContentTypes: [.audio], allowsMultipleSelection: false) { result in
+                    let retry = audioImportRetry
+                    audioImportRetry = nil
                     switch result {
                     case .success(let urls):
-                        if let url = urls.first { Task { await model.importAudioFile(url) } }
+                        if let url = urls.first { Task { await model.importAudioFile(url, retry: retry) } }
                     case .failure(let error):
                         if (error as NSError).code != NSUserCancelledError { model.message = AudioFileImportError.unreadable.localizedDescription }
                     }
@@ -374,6 +697,13 @@ struct ConversationView: View {
         }
         #if os(macOS)
         .disabled(model.externalOperation && !integration.working)
+        .onChange(of: macTextDeliverableID, initial: true) { _, id in routeMacTextIntent(id) }
+        .alert(L10n.text("Заменить текущий текст?"), isPresented: $showMacTextConfirmation) {
+            Button(L10n.text("Отмена"), role: .cancel) { finishMacTextIntent(replace: false) }
+            Button(L10n.text("Заменить")) { finishMacTextIntent(replace: true) }
+        } message: {
+            Text(L10n.text("В Kat уже есть текст. Открыть переданный из «Команд» вместо него?"))
+        }
         .onChange(of: integration.textRequestID, initial: true) { _, value in
             if value > 0 && integration.working {
                 typedText = integration.text; input = .text; readingField = nil; editingText = false
@@ -420,24 +750,67 @@ struct ConversationView: View {
         #endif
         if input != .camera { await model.synchronizeRecognition() }
     }
+    private var automaticSpeechAvailable: Bool {
+        #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
+        // A disposable rendering-only fixture: show the row without installing a
+        // voice or starting any audio, rather than skipping it in the layout test.
+        if ProcessInfo.processInfo.environment["KAT_TYPOGRAPHY_TEST"] == "1" { return true }
+        #endif
+        return packages.canSpeak(model.languages.runtimeTarget ?? .english)
+    }
     private var automaticSpeechControl: some View {
-        Toggle(L10n.text("Автоматически озвучивать"), isOn: input == .voice ? $automaticSpeechVoice : $automaticSpeechText)
-            .disabled(busy || !packages.canSpeak(model.languages.runtimeTarget ?? .english))
+        Toggle(L10n.text("Автоматически озвучивать"), isOn: input == .voice ? $automaticSpeechVoice : $automaticSpeechText).font(AppPlatform.settingsRowFont)
+            .disabled(busy || !automaticSpeechAvailable)
             .accessibilityIdentifier("language.automaticSpeech")
+    }
+    private var qualitySwitch: TranslationQualitySwitch {
+        #if os(macOS)
+        let desktop = true
+        let mobileEligible = false
+        #else
+        let desktop = false
+        let mobileEligible = DeviceProbe.accuracySwitchEligible
+        #endif
+        let target = model.languages.runtimeTarget
+        let source = model.languages.automaticRequested ? nil : model.languages.runtimeSource
+        func ready(_ choice: TranslationModel) -> Bool {
+            guard packages.restored, packages.accepts(choice), let target else { return false }
+            return packages.readyURL(for: choice, source: source, target: target) != nil
+        }
+        return TranslationQualitySwitch(desktop: desktop, mobileProbePassed: mobileEligible,
+            indexSelected: packages.selectedTranslation == .index9B,
+            indexReady: ready(.index9B), compactReady: ready(.voxNexus),
+            online: planRouter.access == .online, busy: configurationBusy || model.isShuttingDown)
+    }
+    private var qualitySwitchControl: some View {
+        Toggle(L10n.text("Более точный перевод"), isOn: Binding(
+            get: { qualitySwitch.checked },
+            set: { enabled in
+                guard qualitySwitch.enabled, enabled != qualitySwitch.checked else { return }
+                Task {
+                    guard qualitySwitch.enabled else { return }
+                    await model.selectTranslation(enabled ? .index9B : .voxNexus)
+                    await resumeImageAfterConfiguration()
+                }
+            }))
+            .font(AppPlatform.settingsRowFont)
+            .disabled(!qualitySwitch.enabled)
+            .accessibilityIdentifier("translation.highAccuracy")
     }
     #if os(macOS)
     @ViewBuilder private func desktopOptions(horizontal: Bool = false) -> some View {
-        if input != .camera {
-            let layout = horizontal ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            layout {
+        let layout = horizontal ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+        layout {
+            if input != .camera {
                 automaticSpeechControl
                 if input == .voice && model.offersTwoWay(model.languages, mode: .voice) {
-                    Toggle(L10n.text("Перевод в обе стороны"), isOn: $model.languages.twoWay)
+                    Toggle(L10n.text("Перевод в обе стороны"), isOn: $model.languages.twoWay).font(AppPlatform.settingsRowFont)
                         .accessibilityIdentifier("language.twoWay")
                         .disabled(busy)
                 }
-            }.toggleStyle(.checkbox).controlSize(.regular).font(.body)
-        }
+            }
+            qualitySwitchControl
+        }.toggleStyle(.checkbox).controlSize(.regular).font(AppPlatform.settingsRowFont)
     }
     @ViewBuilder private var desktopVoiceDownloads: some View {
         let missing = [model.languages.pair?.first, model.languages.runtimeTarget].compactMap { $0 }
@@ -499,7 +872,7 @@ struct ConversationView: View {
                     #if os(macOS)
                     LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsDetails: false, detectedSource: input == .text ? textSource : nil, showsTwoWayToggle: input != .voice).disabled(busy)
                     #else
-                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden).disabled(busy)
+                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden, showsTwoWayToggle: false).disabled(busy)
                     #endif
                     if !busy, input == .text, let pair = model.languages.pair, model.textLanguageChoice == typedText {
                         DirectionChoice(pair: pair) { language in
@@ -509,7 +882,13 @@ struct ConversationView: View {
                     }
                     if !busy, input == .voice, let pair = session.directionRetry {
                         DirectionChoice(pair: pair) { language in
-                            Task { await session.retryDirection(language); await model.history.refresh() }
+                            Task {
+                                await session.retryDirection(language)
+                                await model.history.refresh()
+                                #if os(iOS)
+                                await model.synchronizeRecognition()
+                                #endif
+                            }
                         }
                     }
                     if input == .text && planRouter.enabled && !account.signInRequired && !planRouter.needsRetry {
@@ -517,13 +896,35 @@ struct ConversationView: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     #if os(iOS)
+                    if model.offersTwoWay(model.languages, mode: input == .voice ? .voice : .text)
+                        || (automaticSpeechAvailable)
+                        || planRouter.access == .online || qualitySwitch.visible {
+                        AdditionalTranslationOptions(
+                            activeTwoWay: model.offersTwoWay(model.languages, mode: input == .voice ? .voice : .text) && model.languages.twoWay,
+                            activeSpeech: automaticSpeechAvailable
+                                && (input == .voice ? automaticSpeechVoice : automaticSpeechText),
+                            activeQuality: qualitySwitch.visible && qualitySwitch.checked,
+                            activeTone: planRouter.access == .online && translationTone != .natural ? translationTone : nil
+                        ) {
+                            if model.offersTwoWay(model.languages, mode: input == .voice ? .voice : .text) {
+                                Toggle(L10n.text("Перевод в обе стороны"), isOn: $model.languages.twoWay)
+                                    .font(AppPlatform.settingsRowFont)
+                                    .disabled(busy)
+                                    .accessibilityIdentifier("language.twoWay")
+                            }
+                            if automaticSpeechAvailable {
+                                automaticSpeechControl
+                            }
+                            if qualitySwitch.visible { qualitySwitchControl }
+                            if planRouter.access == .online {
+                                TonePicker().disabled(busy)
+                            }
+                        }
+                    }
                     if input == .voice {
                         voiceDownloads
                     } else if let issue = shownIssue {
                         Text(issue).font(.caption).foregroundStyle(.orange)
-                    }
-                    if !targetVoiceMissing && packages.canSpeak(model.languages.runtimeTarget ?? .english) {
-                        automaticSpeechControl
                     }
                     #else
                     if let issue = shownIssue {
@@ -688,16 +1089,24 @@ struct ConversationView: View {
                             expandSource: { editingText = false; readingField = .textOriginal },
                             expandTarget: { editingText = false; readingField = .textTranslation }, editorHeight: desktopEditorHeight,
                             timing: showTechnicalInfo ? fields.timing : nil,
+                            provisional: fields.isProvisionalText,
                             submit: { if !busy { performTextPrimaryAction() } })
                     }
                     notices
                     if input == .voice { voiceResults }
+                    #if os(iOS)
+                    if textSize.isAccessibilitySize && !busy {
+                        textFooter.padding(.horizontal, -20)
+                    }
+                    #endif
 
                 }.padding(20)
                 }.scrollDismissesKeyboard(.interactively)
                     #if os(iOS)
-                    .onChange(of: fields.partialTranslation != nil) { _, visible in
-                        if input == .text && visible {
+                    // Vox returns a completed result directly. Scroll once on the first
+                    // visible text, including when a streaming engine emits a partial.
+                    .onChange(of: !fields.displayedTranslation.isEmpty) { _, visible in
+                        if input == .text && visible && !editingText {
                             scroll.scrollTo("text.result", anchor: .top)
                         }
                     }
@@ -802,7 +1211,7 @@ struct ConversationView: View {
     }
     private func voiceAction(compact: Bool, availableSize: CGSize) -> some View {
         VoiceStageControls(model: model, recordingMode: recordingMode, status: status,
-                         showWizard: showWizard && !voiceResultRevealed && !showProcessingOverlay, compact: compact, availableSize: availableSize, showModels: { modelsFocus = nil; settingsPage = .models; showSettings = true }, importAudio: { showAudioImporter = true })
+                         showWizard: showWizard && !voiceResultRevealed && !showProcessingOverlay, compact: compact, availableSize: availableSize, showModels: { modelsFocus = nil; settingsPage = .models; showSettings = true }, importAudio: { audioImportRetry = nil; showAudioImporter = true })
     }
     private func clearFields() {
         model.cancel()
@@ -810,6 +1219,19 @@ struct ConversationView: View {
         if input == .text { typedText = "" }
         model.message = nil; speakingField = nil
     }
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ViewBuilder private var textFooter: some View {
+        if input == .text && !preparingModels && !showProcessingOverlay && !showInlineTranslationProgress {
+            VStack(spacing: 0) {
+                if let progress = session.translationProgress, session.activeMode == .text {
+                    TranslationProgressPanel(progress: progress)
+                }
+                textControls
+            }
+        }
+    }
+    #endif
     private var textControls: some View {
         HStack(spacing: 12) {
             if busy && session.translationProgress == nil { Text(status).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
@@ -1002,10 +1424,24 @@ struct ConversationView: View {
                 }
                 .accessibilityHint(L10n.text("Повторить перевод этой записи на другом языке"))
                 .accessibilityIdentifier("voice.correctDirection")
+            } else if !busy, let retry = model.fileDirectionRetry {
+                Button {
+                    audioImportRetry = retry
+                    showAudioImporter = true
+                } label: {
+                    Label(L10n.text("Повторить из файла") + " · " + TranslationLanguage.name(retry.source.rawValue),
+                          systemImage: "doc.badge.arrow.up")
+                        .font(.subheadline).frame(minHeight: 40)
+                }
+                .accessibilityHint(L10n.text("Выберите аудиофайл для перевода с указанного исходного языка"))
+                .accessibilityIdentifier("voice.retryAudioFile")
             }
             Text(fields.displayedTranslation).font(AppPlatform.voiceTextFont).textSelection(.enabled)
                 .frame(minHeight: AppPlatform.voiceResultMinimumHeight, alignment: .topLeading)
                 .accessibilityIdentifier("voice.translation.text")
+            if !busy, let language = fields.resolvedTarget, !fields.translatedText.isEmpty {
+                PronunciationButton(text: fields.translatedText, language: language)
+            }
             #if os(iOS)
             if let language = fields.resolvedTarget, language.hasVoice, !packages.canSpeak(language),
                language != model.languages.runtimeTarget {

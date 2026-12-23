@@ -495,7 +495,40 @@ final class MacUITests: XCTestCase {
         let titles = feature == "selection" ? ["Перевести выделенный текст", "Translate selected text"] : ["Перевести область экрана", "Translate screen region"]
         app.menuItems.matching(NSPredicate(format: "title IN %@", titles)).firstMatch.click()
     }
-    @MainActor func testConfigurableHotkeysAndMainWindowTranslation() throws {
+    @MainActor func testDisabledShortcutsRemainDistinguishableByName() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        let suite = "kat-shortcut-names-" + UUID().uuidString
+        let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))
+        app.launchEnvironment["KAT_SHORTCUTS_TEST_SUITE"] = suite
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+                               "-appInterfaceLanguage", "en", "-ApplePersistenceIgnoreState", "YES"]
+        defer {
+            app.terminate()
+            preferences.removePersistentDomain(forName: suite)
+        }
+        app.launch()
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 30))
+        settings.click()
+        let shortcuts = app.buttons["settings.shortcuts"]
+        XCTAssertTrue(shortcuts.waitForExistence(timeout: 10))
+        shortcuts.click()
+        for (action, title) in [("screenRegion", "Translate screen region"), ("selectedText", "Translate selected text")] {
+            let button = app.buttons["shortcuts.record." + action]
+            XCTAssertTrue(button.waitForExistence(timeout: 5))
+            button.click()
+            let disable = app.buttons["shortcuts.disable"]
+            XCTAssertTrue(disable.waitForExistence(timeout: 5))
+            disable.click()
+            XCTAssertTrue(disable.waitForNonExistence(timeout: 5))
+            XCTAssertEqual(button.label, title + ", Disabled")
+        }
+        XCTAssertNotEqual(app.buttons["shortcuts.record.screenRegion"].label,
+                          app.buttons["shortcuts.record.selectedText"].label)
+    }
+
+    @MainActor func testConfigurableHotkeysAndMainWindowEditing() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en", "-ApplePersistenceIgnoreState", "YES", "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO", "-automaticSpeechText", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
@@ -529,28 +562,23 @@ final class MacUITests: XCTestCase {
         app.buttons["Settings"].firstMatch.click()
         let settings = app.buttons["settings.shortcuts"]
         XCTAssertTrue(settings.waitForExistence(timeout: 10)); settings.click()
-        for (action, label) in [("selectedText", "⌥1"), ("screenRegion", "⌥2"), ("clipboardText", "⌥3")] {
+        let defaults = [("selectedText", "Translate selected text, ⌥1"),
+                        ("screenRegion", "Translate screen region, ⌥2")]
+        for (action, label) in defaults {
             XCTAssertEqual(app.buttons["shortcuts.record." + action].label, label)
         }
-        // The host may reserve Option+digits. Use a custom free binding for the
-        // translation exercise without changing the user's system shortcuts.
-        let clipboard = app.buttons["shortcuts.record.clipboardText"]
-        clipboard.click()
-        XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForExistence(timeout: 5))
-        app.typeKey("v", modifierFlags: [.control, .shift])
-        XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForNonExistence(timeout: 5))
-        XCTAssertEqual(clipboard.label, "⌃⇧V")
+        XCTAssertFalse(app.buttons["shortcuts.record.clipboardText"].exists)
         let submit = app.buttons["shortcuts.record.submit"]
         XCTAssertTrue(submit.waitForExistence(timeout: 10)); submit.click()
         XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForExistence(timeout: 5))
         app.typeKey(.return, modifierFlags: .command)
         XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForNonExistence(timeout: 5))
-        XCTAssertEqual(submit.label, "⌘Enter")
+        XCTAssertEqual(submit.label, "Translate text, ⌘Enter")
         // The recorder accepts all four modifiers, not only three physical keys.
         let selection = app.buttons["shortcuts.record.selectedText"]
         selection.click(); XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForExistence(timeout: 5)); app.typeKey(.return, modifierFlags: [.control, .option, .shift, .command])
         XCTAssertTrue(app.staticTexts["Press a new keyboard shortcut"].waitForNonExistence(timeout: 5))
-        XCTAssertEqual(selection.label, "⌃⌥⇧⌘Enter")
+        XCTAssertEqual(selection.label, "Translate selected text, ⌃⌥⇧⌘Enter")
         let shot = XCTAttachment(screenshot: app.sheets.firstMatch.screenshot()); shot.name = "hotkey-settings"; shot.lifetime = .keepAlways; add(shot)
         app.buttons["settings.close"].click()
         let hint = app.staticTexts["text.submit.hint"]
@@ -560,7 +588,7 @@ final class MacUITests: XCTestCase {
         statusIcon.click()
         let menuShot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         menuShot.name = "status-menu-custom-shortcuts"; menuShot.lifetime = .keepAlways; add(menuShot)
-        for title in ["Translate selected text", "Translate clipboard text", "Translate screen region"] {
+        for title in ["Translate selected text", "Translate screen region"] {
             XCTAssertTrue(app.menuItems[title].waitForExistence(timeout: 5))
             XCTAssertTrue(app.menuItems.matching(identifier: title).allElementsBoundByIndex.contains { $0.isHittable })
         }
@@ -568,49 +596,12 @@ final class MacUITests: XCTestCase {
         editor.click(); app.typeKey(.return, modifierFlags: [])
         XCTAssertEqual(editor.value as? String, mainText + "\n")
         XCTAssertTrue(app.buttons["Prepare translation"].exists)
-        board.clearContents(); board.setString(quickText, forType: .string)
-        app.typeKey("v", modifierFlags: [.control, .shift])
-        let output = app.staticTexts["text.translation.text"]
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            output.exists && (output.value as? String ?? output.label).lowercased().contains("библиотек") && app.buttons["text.translate"].label == "Translate"
-        }, object: nil)], timeout: 120), .completed)
-        XCTAssertEqual(editor.value as? String, quickText)
-        XCTAssertFalse(app.dialogs["Quick translation"].exists)
-        XCTAssertEqual(app.buttons["language.source"].value as? String, "en")
-        XCTAssertEqual(app.buttons["language.target"].value as? String, "ru")
-        XCTAssertTrue(app.buttons["text.source.playback.startStop"].isEnabled)
-        XCTAssertTrue(app.buttons["text.target.playback.startStop"].isEnabled)
-        XCTAssertFalse(app.staticTexts["integration.message"].exists)
-        let completed = XCTAttachment(screenshot: app.windows["Kat translator"].screenshot()); completed.name = "hotkey-main-translation"; completed.lifetime = .keepAlways; add(completed)
-        app.buttons["language.target"].click()
-        let search = app.textFields["language.search"]
-        XCTAssertTrue(search.waitForExistence(timeout: 5)); search.typeText("Deutsch")
-        XCTAssertTrue(app.buttons["language.option.de"].waitForExistence(timeout: 5))
-        app.buttons["language.option.de"].click()
-        XCTAssertEqual(app.buttons["language.target"].value as? String, "de")
-        XCTAssertFalse(app.checkBoxes["language.automatic"].exists)
-        let automaticSpeech = app.checkBoxes["language.automaticSpeech"]
-        XCTAssertEqual(automaticSpeech.frame.midY, app.buttons["mode.text"].frame.midY, accuracy: 3)
-        app.buttons["language.source"].click()
-        let auto = app.buttons["language.option.auto"]
-        XCTAssertTrue(auto.waitForExistence(timeout: 5)); auto.click()
-        // The next hotkey returns to the configured quick target, not the last manual direction.
-        app.buttons["mode.camera"].click()
-        XCTAssertTrue(app.buttons["Open image…"].waitForExistence(timeout: 10))
-        app.buttons["language.source"].click()
-        XCTAssertTrue(app.buttons["language.option.auto"].waitForExistence(timeout: 5))
-        app.buttons["language.option.auto"].click()
-        app.typeKey("v", modifierFlags: [.control, .shift])
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            editor.exists && app.buttons["language.target"].value as? String == "ru" && output.exists && (output.value as? String ?? output.label).lowercased().contains("библиотек") && app.buttons["text.translate"].label == "Translate"
-        }, object: nil)], timeout: 120), .completed)
-        XCTAssertFalse(app.dialogs["Quick translation"].exists)
-        XCTAssertEqual(app.buttons["language.source"].value as? String, "auto:en")
-        XCTAssertEqual(board.string(forType: .string), quickText)
+        XCTAssertFalse(app.menuItems["Translate clipboard text"].exists)
+        XCTAssertFalse(app.menuItems["Quick translation"].exists)
         app.buttons["Settings"].firstMatch.click(); app.buttons["settings.shortcuts"].click()
         app.buttons["shortcuts.reset"].click()
-        XCTAssertEqual(app.buttons["shortcuts.record.submit"].label, "Enter")
-        for (action, label) in [("selectedText", "⌥1"), ("screenRegion", "⌥2"), ("clipboardText", "⌥3")] {
+        XCTAssertEqual(app.buttons["shortcuts.record.submit"].label, "Translate text, Enter")
+        for (action, label) in defaults {
             XCTAssertEqual(app.buttons["shortcuts.record." + action].label, label)
         }
         app.buttons["settings.close"].click()

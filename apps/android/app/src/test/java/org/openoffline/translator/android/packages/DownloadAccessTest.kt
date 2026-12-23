@@ -11,6 +11,17 @@ import java.nio.file.Files
 import java.security.MessageDigest
 
 class DownloadAccessTest {
+    @Test fun networkMustStillMatchAfterRuntimeReleaseEvenWithSavedConsent() {
+        val wifi = DownloadNetwork(DownloadNetworkState.WIFI, 1)
+        val cellular = DownloadNetwork(DownloadNetworkState.CELLULAR, 2)
+        DownloadAccess.requireApproved(wifi, wifi, false)
+        DownloadAccess.requireApproved(cellular, cellular, true)
+        assertThrows(IOException::class.java) { DownloadAccess.requireApproved(cellular, wifi, true) }
+        assertThrows(IOException::class.java) { DownloadAccess.requireApproved(wifi.copy(handle = 3), wifi, true) }
+        assertThrows(IOException::class.java) { DownloadAccess.requireApproved(cellular, cellular, false) }
+        assertThrows(IOException::class.java) { DownloadAccess.requireApproved(wifi, null, true) }
+    }
+
     @Test fun mobilePermissionNeverOverridesMissingNetwork() {
         for (allowed in listOf(false, true)) {
             assertFalse(DownloadNetworkState.UNKNOWN.canDownload(allowed))
@@ -41,8 +52,8 @@ class DownloadAccessTest {
             assertTrue(expected.message!!.contains("Wi-Fi"))
         }
         DownloadAccess.requireAllowed(DownloadNetworkState.CELLULAR, true)
-        assertTrue(DownloadNetworkState.EXPENSIVE.requiresConfirmation)
-        assertFalse(DownloadNetworkState.WIFI.requiresConfirmation)
+        assertTrue(DownloadNetworkState.EXPENSIVE.requiresCellularConsent)
+        assertFalse(DownloadNetworkState.WIFI.requiresCellularConsent)
     }
 
     @Test fun meteredTransitionStopsRealTransferAndLaterResumeUsesThePartial() {

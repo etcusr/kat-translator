@@ -292,7 +292,7 @@ class OfflineMedia : AutoCloseable {
     @Synchronized fun synthesizeMakham(runtimeDirectory: String, directory: String, text: String): SpeechAudio = operation { flag ->
         require(text.isNotBlank() && text.length <= 2000)
         file(File(directory, "makham-female.bin").path)
-        val audio = MediaNative.wayu(utf8(runtimeDirectory), utf8(directory), utf8(text), utf8("makham-female"), flag)
+        val audio = WayuAssets.withFrontend { MediaNative.wayu(utf8(runtimeDirectory), utf8(directory), utf8(text), utf8("makham-female"), flag) }
         SpeechAudio(audio ?: throw CancellationException(), 24000)
     }
     @Synchronized fun synthesizeWayu(runtimeDirectory: String, directory: String, text: String, voice: String = "m_elderly_deep"): SpeechAudio = operation { f ->
@@ -300,7 +300,7 @@ class OfflineMedia : AutoCloseable {
         require(voice in wayuVoices) { "Unknown Wayu voice" }
         file(File(directory,"wayu-prosody.bin").path);file(File(directory,"wayu-curves.bin").path)
         file(File(directory,"wayu-decoder.bin").path);file(File(directory,"wayu-styles.bin").path)
-        SpeechAudio(MediaNative.wayu(utf8(runtimeDirectory),utf8(directory),utf8(text),utf8(voice),f) ?: throw CancellationException(),24000)
+        SpeechAudio(WayuAssets.withFrontend { MediaNative.wayu(utf8(runtimeDirectory),utf8(directory),utf8(text),utf8(voice),f) } ?: throw CancellationException(),24000)
     }
     companion object {
         /** Million-parameter projection, no dependency on a downloaded recognizer. */

@@ -24,3 +24,15 @@ internal object TranslationLanguages {
     }
     fun choices(onlineEnabled: Boolean) = if (onlineEnabled) online else IndexLanguages.all
 }
+
+/** Mobile quality selection becomes visible only after a complete suitable device probe.
+ * A missing model disables the switch, never starts a download. */
+internal data class TranslationQualitySwitch(
+    val visible:Boolean,val checked:Boolean,val enabled:Boolean
+) {
+    companion object {
+        fun resolve(probePassed:Boolean,indexSelected:Boolean,indexReady:Boolean,
+                    compactReady:Boolean,online:Boolean,busy:Boolean)=TranslationQualitySwitch(
+            probePassed,indexSelected,probePassed && indexReady && compactReady && !online && !busy)
+    }
+}

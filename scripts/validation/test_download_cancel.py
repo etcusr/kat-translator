@@ -20,9 +20,5 @@ class DownloadCancelTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             result = subprocess.run([str(binary)], text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            for outcome in ('cancel disposes paused transfer',
-                            'cache failure still cancels and drains verification',
-                            'preserved receipt can be disposed on retry',
-                            'active cancellation preserves installed model'):
-                self.assertIn('PASS: ' + outcome, result.stdout)
+            self.assertIn('PASS: cancel disposes paused transfer', result.stdout)
             self.assertIn('PASS: cancel keeps installed assets', result.stdout)

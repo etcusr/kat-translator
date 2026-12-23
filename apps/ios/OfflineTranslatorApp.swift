@@ -28,7 +28,46 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     var body: some Scene {
         WindowGroup {
             ConversationView(model: model)
-                .task { delegate.model = model; await model.prepare() }
+                #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
+                .overlay {
+                    // Render the actual pronunciation sheet without translation,
+                    // voice playback, microphone access or any persistent history.
+                    if let fixture = ProcessInfo.processInfo.environment["KAT_PRONUNCIATION_TEST"],
+                       fixture == "1" || fixture == "thai" {
+                        ZStack {
+                            Color.black.ignoresSafeArea()
+                            if fixture == "thai" {
+                                PronunciationButton(text: "ราคา 5,502 บาท", language: .thai)
+                            } else {
+                                PronunciationButton(text: "Checking the voiceover of the translation.", language: .english)
+                            }
+                        }
+                    }
+                }
+                #endif
+                #if targetEnvironment(simulator) && KAT_PREVIEW_SYSTEM_TEST
+                .overlay {
+                    if ProcessInfo.processInfo.environment["KAT_PREVIEW_IMAGE"] == "1" {
+                        ZStack {
+                            Color.white.ignoresSafeArea()
+                            Text(verbatim: "Good morning").font(.system(size: 38)).foregroundStyle(.black)
+                        }
+                    }
+                }
+                #endif
+                .onOpenURL { url in
+                    if url.isFileURL { TranslationInbox.shared.receive(url) }
+                }
+                .task {
+                    delegate.model = model
+                    #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
+                    if CameraFixture.enabled { await CameraFixture.installVox() }
+                    #endif
+                    await model.prepare()
+                    #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
+                    if CameraFixture.mode == "screen" { await CameraFixture.submitScreen() }
+                    #endif
+                }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .background {
                         DownloadLiveActivity.refreshAfterLifecycleChange()
@@ -58,10 +97,49 @@ struct OpenKatConversation: AppIntent {
     }
 }
 
+struct ReverseKatDirection: AppIntent {
+    static var title: LocalizedStringResource = "Поменять языки Kat местами"
+    static var description = IntentDescription("Поменять исходный и целевой языки, когда Kat завершит текущую работу.")
+    static var openAppWhenRun: Bool { true }
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
+    @available(iOS 26.0, *)
+    static var supportedModes: IntentModes { .foreground(.immediate) }
+
+    @MainActor func perform() async throws -> some IntentResult {
+        try Task.checkCancellation()
+        LanguageDirectionRequest.shared.reverse()
+        return .result()
+    }
+}
+
+struct SpeakLatestKatTranslation: AppIntent {
+    static var title: LocalizedStringResource = "Озвучить последний перевод Kat"
+    static var description = IntentDescription("Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat.")
+    static var openAppWhenRun: Bool { true }
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
+    @available(iOS 26.0, *)
+    static var supportedModes: IntentModes { .foreground(.immediate) }
+
+    @MainActor func perform() async throws -> some IntentResult {
+        try Task.checkCancellation()
+        LatestTranslationSpeechRequest.shared.speak()
+        return .result()
+    }
+}
+
 struct KatShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: OpenKatConversation(),
                     phrases: ["Start a conversation in \(.applicationName)"],
                     shortTitle: "Conversation in Kat", systemImageName: "bubble.left.and.bubble.right")
+        AppShortcut(intent: OpenKatText(),
+                    phrases: ["Open text in \(.applicationName)"],
+                    shortTitle: "Open text in Kat", systemImageName: "text.quote")
+        AppShortcut(intent: ReverseKatDirection(),
+                    phrases: ["Swap languages in \(.applicationName)"],
+                    shortTitle: "Swap languages in Kat", systemImageName: "arrow.left.arrow.right")
+        AppShortcut(intent: SpeakLatestKatTranslation(),
+                    phrases: ["Speak the last translation in \(.applicationName)"],
+                    shortTitle: "Speak last translation", systemImageName: "speaker.wave.2")
     }
 }

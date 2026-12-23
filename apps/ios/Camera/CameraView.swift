@@ -33,8 +33,12 @@ struct CameraView: View, Equatable {
     let packages: PackageDownloadCoordinator
     @ObservedObject private var account = ChatAccount.shared
     @ObservedObject private var access = ChatAccount.shared.router
+    @AppStorage(TranslationTone.preferenceKey) private var translationTone = TranslationTone.natural
     @State private var packageState = 0
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var returningFromCameraSettings = false
+    @State private var backgroundClose: Task<Void, Never>?
     @State private var selectedPhoto: PhotosPickerItem?
     @StateObject private var importer = ImageImportSession()
     @State private var importError: String?
@@ -72,46 +76,29 @@ struct CameraView: View, Equatable {
         GeometryReader { geometry in
             ZStack {
                 Color.black.ignoresSafeArea()
-                ZStack {
-                    if let image = model.frozen {
-                        ZStack {
-                            Image(uiImage: image).resizable().scaledToFit()
-                            if let overlay = model.overlay { Image(uiImage: overlay).resizable().scaledToFit() }
-                        }
-                        .frame(width: geometry.size.width, height: geometry.size.height)
-                        .scaleEffect(min(5, max(1, frozenZoom * pinch)))
-                        .gesture(MagnifyGesture().updating($pinch) { value, state, _ in state = value.magnification }
-                            .onEnded { frozenZoom = min(5, max(1, frozenZoom * $0.magnification)); if frozenZoom == 1 { photoOffset = .zero } })
-                        .offset(x: photoOffset.width + dragging.width, y: photoOffset.height + dragging.height)
-                        .simultaneousGesture(DragGesture().updating($dragging) { value, state, _ in if frozenZoom > 1 { state = value.translation } }
-                            .onEnded { value in if frozenZoom > 1 { photoOffset.width += value.translation.width; photoOffset.height += value.translation.height } })
-                        .onTapGesture(count: 2) { frozenZoom = frozenZoom > 1 ? 1 : 2; photoOffset = .zero }
-                    } else {
-                        CameraPreview(capture: model.capture, orientationChanged: model.orient)
-                        if let overlay = model.overlay {
-                            Image(uiImage: overlay).resizable().scaledToFill()
-                                .frame(width: geometry.size.width, height: geometry.size.height).clipped().allowsHitTesting(false)
-                        }
-                    }
-                }.clipped()
-                if geometry.size.width > geometry.size.height {
-                    HStack(spacing: 12) {
-                        VStack(spacing: 8) {
-                            landscapeHeader
-                            accessSwitch
-                            Spacer(minLength: 0)
-                            landscapeFooter
-                        }.frame(maxWidth: .infinity)
-                        VStack(spacing: 20) {
-                            Spacer(minLength: 0)
-                            shutterButton
-                            galleryButton
-                            Spacer(minLength: 0)
-                        }.frame(width: 88).padding(.vertical, 8)
-                            .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 20))
-                    }.padding(.horizontal, 12).padding(.vertical, 8)
+                if typeSize.isAccessibilitySize {
+                    accessibleCameraLayout(geometry.size)
                 } else {
-                    VStack(spacing: 0) { cameraHeader; Spacer(minLength: 0); cameraControls }
+                    imageViewport(geometry.size)
+                    if geometry.size.width > geometry.size.height {
+                        HStack(spacing: 12) {
+                            VStack(spacing: 8) {
+                                landscapeHeader
+                                accessSwitch
+                                Spacer(minLength: 0)
+                                landscapeFooter
+                            }.frame(maxWidth: .infinity)
+                            VStack(spacing: 20) {
+                                Spacer(minLength: 0)
+                                shutterButton
+                                galleryButton
+                                Spacer(minLength: 0)
+                            }.frame(width: 88).padding(.vertical, 8)
+                                .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 20))
+                        }.padding(.horizontal, 12).padding(.vertical, 8)
+                    } else {
+                        VStack(spacing: 0) { cameraHeader; Spacer(minLength: 0); cameraControls }
+                    }
                 }
                 if model.opening || model.takingPhoto {
                     ProgressView(model.takingPhoto ? L10n.text("Снимаю…") : L10n.text("Подготавливаю модель…"))
@@ -119,6 +106,12 @@ struct CameraView: View, Equatable {
                 }
             }.frame(width: geometry.size.width, height: geometry.size.height)
         }.background(.black).preferredColorScheme(.dark).tint(KatTheme.accent)
+        .onChange(of: model.screenID) { _, id in
+            guard id != nil else { return }
+            frozenZoom = 1; photoOffset = .zero
+            showText = false; showSettings = false; showHistory = false
+            importer.cancel(); importError = nil
+        }
         .onChange(of: access.access) { _, _ in
             // Re-prepare local OCR on returning offline. Never submit the previous capture.
             Task { await model.close(); if app.usingCamera { await app.openCamera() } }
@@ -134,9 +127,16 @@ struct CameraView: View, Equatable {
         }
         .sheet(isPresented: $showText) {
             NavigationStack {
-                ScrollView { Text(translation.translated.map(\.translation).joined(separator: "\n\n"))
-                    .font(.body).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled).padding(20)
-                    .accessibilityIdentifier("camera.translationText") }
+                ScrollView {
+                    let output = translation.translated.map(\.translation).joined(separator: "\n\n")
+                    VStack(alignment: .leading, spacing: 12) {
+                        if !output.isEmpty {
+                            PronunciationButton(text: output, language: model.target)
+                        }
+                        Text(output).font(.body).frame(maxWidth: .infinity, alignment: .leading)
+                            .textSelection(.enabled).accessibilityIdentifier("camera.translationText")
+                    }.padding(20)
+                }
                     .navigationTitle(L10n.text("Перевод снимка")).toolbar {
                         ToolbarItem(placement: .topBarLeading) {
                             Button { model.clearTextResult(); showText = false } label: { Image(systemName: "xmark.circle.fill") }
@@ -187,14 +187,169 @@ struct CameraView: View, Equatable {
                 consume: { await model.importFile($0.url) })
         }
         .onChange(of:scenePhase) { _,phase in
-            if phase == .background { importer.cancel(); Task { await app.closeCamera() } }
+            if phase == .background {
+                importer.cancel()
+                backgroundClose = Task { await app.closeCamera() }
+            } else if phase == .active, model.isSharedScreen || returningFromCameraSettings {
+                Task {
+                    // A fast round trip may finish before the old session has released its model.
+                    await backgroundClose?.value
+                    guard scenePhase == .active else { return }
+                    let retry = returningFromCameraSettings && model.frozen == nil
+                    returningFromCameraSettings = false
+                    guard !model.active, model.isSharedScreen || retry else { return }
+                    await app.openCamera()
+                }
+            }
         }
         .onAppear { zoom = 1; model.capture.zoom(1) }
-        .onDisappear { importer.cancel(); clearShare() }
+        .onDisappear { returningFromCameraSettings = false; importer.cancel(); clearShare() }
         .sheet(item:Binding(get:{share},set:{ if let value=$0 {share=value} else {clearShare()} })) { item in AudioShareSheet(item:item,done:clearShare) }
     }
-    private var accessSwitch: some View {
-        ChatPlanSwitch()
+    private func imageViewport(_ size: CGSize) -> some View {
+        ZStack {
+                    if let image = model.frozen {
+                        ZStack {
+                            Image(uiImage: image).resizable().scaledToFit()
+                            if let overlay = model.overlay { Image(uiImage: overlay).resizable().scaledToFit() }
+                        }
+                        .frame(width: size.width, height: size.height)
+                        .scaleEffect(min(5, max(1, frozenZoom * pinch)))
+                        .gesture(MagnifyGesture().updating($pinch) { value, state, _ in state = value.magnification }
+                            .onEnded { frozenZoom = min(5, max(1, frozenZoom * $0.magnification)); if frozenZoom == 1 { photoOffset = .zero } })
+                        .offset(x: photoOffset.width + dragging.width, y: photoOffset.height + dragging.height)
+                        .simultaneousGesture(DragGesture().updating($dragging) { value, state, _ in if frozenZoom > 1 { state = value.translation } }
+                            .onEnded { value in if frozenZoom > 1 { photoOffset.width += value.translation.width; photoOffset.height += value.translation.height } })
+                        .onTapGesture(count: 2) { frozenZoom = frozenZoom > 1 ? 1 : 2; photoOffset = .zero }
+                    } else {
+                        CameraPreview(capture: model.capture, orientationChanged: model.orient)
+                        if let overlay = model.overlay {
+                            Image(uiImage: overlay).resizable().scaledToFill()
+                                .frame(width: size.width, height: size.height).clipped().allowsHitTesting(false)
+                        }
+                    }
+                }.clipped()
+    }
+
+    // Large accessibility text gets its own scrollable layout. The preview
+    // and controls occupy separate regions rather than obscuring one another.
+    private func accessibleCameraLayout(_ size: CGSize) -> some View {
+        let width=max(1,size.width-32)
+        let maximumHeight=max(180,min(360,size.height*0.42))
+        // A wide screenshot shouldn't leave a large blank frame before the result actions.
+        let previewHeight=model.frozen.map { image in
+            max(100,min(maximumHeight,width*image.size.height/max(1,image.size.width)))
+        } ?? maximumHeight
+        return VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Button(action: close) { Image(systemName: "xmark").font(.system(size: 24)).frame(width: 44,height: 44) }
+                    .accessibilityLabel(L10n.text("Закрыть камеру")).accessibilityIdentifier("camera.close")
+                Spacer(minLength: 8)
+                Button { showHistory = true } label: { Image(systemName: "clock").font(.system(size:24)).frame(width:44,height:44) }
+                    .accessibilityLabel(L10n.text("История переводов")).accessibilityIdentifier("camera.history")
+                Button { settingsPage = .ocr; showSettings = true } label: { Image(systemName:"slider.horizontal.3").font(.system(size:24)).frame(width:44,height:44) }
+                    .accessibilityLabel(L10n.text("Настройки распознавания"))
+            }.padding(.horizontal,14)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(model.isSharedScreen ? L10n.text("Снимок экрана") : L10n.text("Камера"))
+                        .font(.headline).fixedSize(horizontal:false, vertical:true)
+                    if model.frozen != nil || !model.cameraDenied {
+                        imageViewport(CGSize(width:width,height:previewHeight))
+                            .frame(height:previewHeight).clipped()
+                    }
+                    accessibleCameraActions
+                    Divider()
+                    accessSwitch.frame(maxWidth:.infinity)
+                    LanguagePairPicker(selection:$app.languages,mode:.camera,model:packages.selectedTranslation,app:app,packages:packages,
+                        compact:true,showsDetails:false,detectedSource:translation.complete ? model.source : nil,showsTwoWayToggle:false)
+                        .disabled(importer.busy || model.opening || model.takingPhoto)
+                }.padding(.horizontal,16).padding(.bottom,16)
+            }.accessibilityIdentifier("camera.accessibleScroll")
+        }
+    }
+
+    private func largeActionLabel(_ title: String, _ symbol: String) -> some View {
+        HStack(spacing:12) {
+            Image(systemName:symbol).font(.system(size:24)).frame(width:28).accessibilityHidden(true)
+            Text(title).font(AppPlatform.settingsRowFont).multilineTextAlignment(.leading)
+                .fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,alignment:.leading)
+        }.padding(.vertical,8).frame(minHeight:44).contentShape(Rectangle())
+    }
+
+    private var accessibleCameraActions: some View {
+        VStack(alignment:.leading,spacing:10) {
+            if model.frozen == nil && !model.cameraDenied {
+                Text(L10n.text("Коснитесь текста для фокуса")).font(.caption).fixedSize(horizontal:false,vertical:true)
+                HStack(spacing:16) {
+                    ForEach([CGFloat(1),2],id:\.self) { factor in
+                        Button { zoom=factor; model.capture.zoom(factor) } label: {
+                            Text("\(Int(factor))×").font(.body.weight(.semibold))
+                                .frame(minWidth:44,minHeight:44)
+                                .background(zoom == factor ? Color.white.opacity(0.25) : Color.clear,in:RoundedRectangle(cornerRadius:12))
+                        }.accessibilityLabel(L10n.text("Увеличение \(Int(factor)) крат"))
+                    }
+                }
+            }
+            if model.frozen != nil {
+                Button { showText = true } label: { largeActionLabel(L10n.text("Текст перевода"),"text.alignleft") }
+                    .disabled(translation.translated.isEmpty)
+                Button { Task { await model.savePicture() } } label: { largeActionLabel(L10n.text("Сохранить"),"square.and.arrow.down") }
+                    .disabled(!model.canSave)
+                Button {
+                    Task { do { share = SharedAudio(url:try await model.sharePicture()) } catch { importError=error.localizedDescription } }
+                } label: { largeActionLabel(L10n.text("Поделиться снимком"),"square.and.arrow.up") }.disabled(!model.canSave)
+                Menu {
+                    Picker(L10n.text("Порядок чтения"),selection:$model.readingOrder) {
+                        ForEach(ImageReadingOrder.allCases,id:\.self) { order in Text(order.title).tag(order) }
+                    }
+                } label: { largeActionLabel(L10n.text("Порядок чтения"),"rectangle.split.2x1") }
+                    .accessibilityLabel(L10n.text("Порядок чтения")).accessibilityIdentifier("camera.readingOrder")
+                    .disabled(importer.busy || model.opening || model.recognizing || translation.working || model.takingPhoto)
+            }
+            if !importer.busy, let shortcut=model.statusShortcut { packageHint(model.status,shortcut) }
+            else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).fixedSize(horizontal:false,vertical:true) }
+            if model.needsDirection, let pair=model.pair { DirectionChoice(pair:pair,choose:model.chooseDirection) }
+            if let error=importError ?? importer.error ?? model.error ?? translation.error { errorText(error).fixedSize(horizontal:false,vertical:true) }
+            if model.frozen != nil, let finding=translation.review.first {
+                Label(finding.message,systemImage:"exclamationmark.triangle").font(.caption).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+            }
+            if model.frozen != nil && model.readingOrderFallback {
+                Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения.")).font(.caption).fixedSize(horizontal:false,vertical:true)
+            }
+            if let message=model.message { Text(message).font(.caption).foregroundStyle(.green).fixedSize(horizontal:false,vertical:true) }
+            galleryButton
+            shutterButton
+        }
+    }
+
+    @ViewBuilder private var accessSwitch: some View {
+        if model.screenNeedsPermission {
+            Button {
+                Task { await model.translatePendingScreen(confirmed: true) }
+            } label: {
+                Label(L10n.text("Отправить снимок в ChatGPT"), systemImage: "arrow.up.circle")
+                    .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+            }.disabled(!model.active || model.opening || account.onlineBlocked)
+                .accessibilityIdentifier("screen.approve")
+        }
+        VStack(spacing: 4) {
+            ChatPlanSwitch()
+            if app.offersTwoWay(app.languages, mode: .camera) || access.access == .online {
+                AdditionalTranslationOptions(
+                    activeTwoWay: app.offersTwoWay(app.languages, mode: .camera) && app.languages.twoWay,
+                    activeTone: access.access == .online && translationTone != .natural ? translationTone : nil
+                ) {
+                    if app.offersTwoWay(app.languages, mode: .camera) {
+                        Toggle(L10n.text("Перевод в обе стороны"), isOn: $app.languages.twoWay)
+                            .font(AppPlatform.settingsRowFont)
+                            .accessibilityIdentifier("language.twoWay")
+                    }
+                    if access.access == .online { TonePicker() }
+                }
+                .padding(.horizontal, 12)
+            }
+        }
             .frame(maxWidth: 360)
             .background(.black.opacity(0.70), in: RoundedRectangle(cornerRadius: 22))
             .disabled(importer.busy || model.opening || model.takingPhoto || (model.frozen != nil && (model.recognizing || translation.working)))
@@ -205,7 +360,7 @@ struct CameraView: View, Equatable {
                 Button(action: close) { Image(systemName: "xmark").frame(width: 44, height: 44) }
                     .accessibilityLabel(L10n.text("Закрыть камеру")).accessibilityIdentifier("camera.close")
                 Spacer()
-                Text(L10n.text("Камера")).font(.headline)
+                Text(model.isSharedScreen ? L10n.text("Снимок экрана") : L10n.text("Камера")).font(.headline)
                 Spacer()
                 Button { showHistory = true } label: { Image(systemName: "clock").frame(width: 44, height: 44) }
                     .accessibilityLabel(L10n.text("История переводов")).accessibilityIdentifier("camera.history")
@@ -213,13 +368,13 @@ struct CameraView: View, Equatable {
                     .accessibilityLabel(L10n.text("Настройки распознавания"))
             }
             accessSwitch
-            LanguagePairPicker(selection: $app.languages, mode: .camera, model: packages.selectedTranslation, app: app, packages: packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil)
+            LanguagePairPicker(selection: $app.languages, mode: .camera, model: packages.selectedTranslation, app: app, packages: packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil, showsTwoWayToggle: false)
                 .disabled(importer.busy || model.opening || model.takingPhoto)
         }.padding(.horizontal, 14).padding(.bottom, 10).background(.black.opacity(0.75))
     }
     private var cameraControls: some View {
         VStack(spacing: 8) {
-            if model.frozen == nil {
+            if model.frozen == nil && !model.cameraDenied {
                 HStack(spacing: 16) {
                     Text(L10n.text("Коснитесь текста для фокуса")).font(.caption2)
                     Spacer()
@@ -230,9 +385,9 @@ struct CameraView: View, Equatable {
                         }.accessibilityLabel(L10n.text("Увеличение \(Int(factor)) крат"))
                     }
                 }
-            } else { Text(L10n.text("Разведите пальцы, чтобы увеличить снимок")).font(.caption2) }
+            } else if model.frozen != nil { Text(L10n.text("Разведите пальцы, чтобы увеличить снимок")).font(.caption2) }
             if !importer.busy, let shortcut = model.statusShortcut { packageHint(model.status, shortcut) }
-            else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading) }
+            else { Text(importer.busy ? L10n.text("Открываю изображение…") : model.status).font(.caption).lineLimit(model.cameraDenied ? nil : 2).frame(maxWidth: .infinity, alignment: .leading) }
             if model.needsDirection, let pair = model.pair {
                 DirectionChoice(pair: pair, choose: model.chooseDirection)
             }
@@ -252,7 +407,7 @@ struct CameraView: View, Equatable {
         HStack(spacing: 8) {
             Button(action: close) { Image(systemName: "xmark").frame(width: 44, height: 44) }
                 .accessibilityLabel(L10n.text("Закрыть камеру")).accessibilityIdentifier("camera.close")
-            LanguagePairPicker(selection: $app.languages, mode: .camera, model: packages.selectedTranslation, app: app, packages: packages, compact: true, showsDetails: false, singleLine: true, detectedSource: translation.complete ? model.source : nil)
+            LanguagePairPicker(selection: $app.languages, mode: .camera, model: packages.selectedTranslation, app: app, packages: packages, compact: true, showsDetails: false, singleLine: true, detectedSource: translation.complete ? model.source : nil, showsTwoWayToggle: false)
                 .disabled(importer.busy || model.opening || model.takingPhoto)
             Button { showHistory = true } label: { Image(systemName: "clock").frame(width: 44, height: 44) }
                     .accessibilityLabel(L10n.text("История переводов")).accessibilityIdentifier("camera.history")
@@ -263,7 +418,8 @@ struct CameraView: View, Equatable {
     private var landscapeFooter: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 12) {
-                if model.frozen == nil {
+                if model.cameraDenied { Text(model.status).font(.caption) }
+                else if model.frozen == nil {
                     ForEach([CGFloat(1), 2], id: \.self) { factor in
                         Button { zoom = factor; model.capture.zoom(factor) } label: {
                             Text("\(Int(factor))×").font(.subheadline.weight(.semibold)).frame(width: 44, height: 44)
@@ -310,10 +466,33 @@ struct CameraView: View, Equatable {
     }
     private var galleryButton: some View {
         PhotosPicker(selection: $selectedPhoto, matching: .images, photoLibrary: .shared()) {
-                    VStack { Image(systemName: "photo").font(.title2); Text(L10n.text("Галерея")).font(.caption) }.frame(width: 80, height: 72)
+                    if typeSize.isAccessibilitySize { largeActionLabel(L10n.text("Галерея"),"photo") }
+                    else { VStack { Image(systemName: "photo").font(.title2); Text(L10n.text("Галерея")).font(.caption) }.frame(width: 80, height: 72) }
                 }.disabled(model.opening || model.takingPhoto || importer.busy || account.onlineBlocked || (!translation.ready && !access.enabled))
     }
-    private var shutterButton: some View {
+    @ViewBuilder private var shutterButton: some View {
+        if model.cameraDenied, model.frozen == nil {
+            Button {
+                guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                returningFromCameraSettings = true
+                UIApplication.shared.open(url) { opened in
+                    if !opened { returningFromCameraSettings = false }
+                }
+            } label: {
+                if typeSize.isAccessibilitySize { largeActionLabel(L10n.text("Настройки"),"gearshape") }
+                else {
+                    VStack {
+                        Image(systemName: "gearshape").font(.title2)
+                        Text(L10n.text("Настройки")).font(.caption)
+                    }.frame(width: 80, height: 72)
+                }
+            }
+            .disabled(importer.busy)
+            .accessibilityLabel(L10n.text("Открыть настройки доступа…"))
+            .accessibilityIdentifier("camera.permissionSettings")
+        } else { captureButton }
+    }
+    private var captureButton: some View {
         Button {
                     Task {
                         if !model.active { await app.openCamera() }
@@ -321,14 +500,16 @@ struct CameraView: View, Equatable {
                         else { await model.takePicture() }
                     }
                 } label: {
-                    VStack(spacing: 4) {
+                    if typeSize.isAccessibilitySize {
+                        largeActionLabel(model.frozen != nil ? L10n.text("Ещё фото") : !model.active ? L10n.text("Запустить") : L10n.text("Снять"), "camera.fill")
+                    } else { VStack(spacing: 4) {
                         ZStack {
                             Circle().stroke(.white, lineWidth: 3).frame(width: 60, height: 60)
                             if model.frozen == nil && model.active { Circle().fill(.white).frame(width: 48, height: 48) }
                             else { Image(systemName: "camera.fill").font(.title2).foregroundStyle(.white) }
                         }
                         Text(model.frozen != nil ? L10n.text("Ещё фото") : !model.active ? L10n.text("Запустить") : L10n.text("Снять")).font(.caption.weight(.semibold))
-                    }
+                    } }
                 }.disabled(model.opening || model.takingPhoto || importer.busy || (model.active && model.frozen == nil && (!model.canCapture || account.onlineBlocked)))
                     .accessibilityLabel(model.frozen != nil ? L10n.text("Вернуться к камере") : !model.active ? L10n.text("Запустить камеру") : L10n.text("Снять и перевести"))
                     .accessibilityIdentifier("camera.capture")

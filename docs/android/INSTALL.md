@@ -23,3 +23,41 @@ Auto can fall back to a local model for text and images. Online requests send th
 SHA-256
 
 `1f6b6fbc5098f92849b3c499a5a8deb5964953aa1b829d404f2f6077288c6878`
+
+## Building on Apple Silicon
+
+```bash
+python3 scripts/android/setup-tools.py
+python3 scripts/android/setup-vulkan-tools.py
+rustup target add --toolchain stable aarch64-linux-android
+bash scripts/android/setup-media.sh
+bash scripts/android/setup-opus.sh
+bash scripts/android/setup-omnivoice.sh
+python3 scripts/android/setup-wayu.py
+scripts/android/build.sh
+source scripts/android/env.sh
+export ANDROID_SERIAL=<serial-from-adb-devices>
+scripts/android/test-parity.sh ui
+scripts/android/test-parity.sh opus
+```
+
+Tools are stored locally in `.build/android-tools`. Versions are pinned in
+`Dependencies/android-runtime.lock.json`; shaderc/headers are verified by
+SHA-256 in the setup script, Maven artifacts by `gradle/verification-metadata.xml`.
+Vulkan is built with the NDK and a modern local host shader compiler.
+The patch is applied to a copy of the source in the build directory; the shared vendor tree is not changed.
+
+Device tests need an authorized phone and a real model; a missing model counts
+as a failure. They check the tokenizer/Unicode, directions, repeated GPU
+requests, limits, cancellation followed by a new request, engine reload,
+screens, rotation and history persistence. Do not run them while translating
+manually: instrumentation controls the Kat process.
+
+Profiling: `bash scripts/android/profile-index.sh <new-label> -e profile gpu`.
+For plain timing, drop `profile gpu`: GPU timestamps add synchronization and
+distort latency. `-e corpus true` enables five different texts. For a single
+text: `-e corpus true -e corpusOnly true -e corpusCase medium-en-ru`.
+`-e stockPrefill true` restores the 0.2.1 input processing; `-e stockMmvq true` restores the previous kernel for A/B comparison.
+
+This is a test Debug build. A public signed release has not been prepared yet;
+the Debug signing key is not the key of a future release.

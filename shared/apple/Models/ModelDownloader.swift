@@ -1,6 +1,39 @@
 import Foundation
+import OSLog
 import Combine
 import OfflineCore
+
+/// Keep transfer receipts and the visible status free of system-language text and endpoint URLs.
+enum DownloadInterruption {
+    private static let logger = Logger(subsystem: "org.openoffline.translator", category: "Download")
+
+    static func receiptFailure(_ error: Error) -> String {
+        let action = message(error as NSError, canResume: false)
+        return L10n.text("Не удалось сохранить состояние загрузки: \(action)")
+    }
+
+    static func message(_ error: NSError, canResume: Bool) -> String {
+        // Never interpolate the description, userInfo, URL, filename or an arbitrary error domain.
+        let family: String
+        switch error.domain {
+        case NSURLErrorDomain: family = "url"
+        case NSCocoaErrorDomain: family = "file"
+        case NSPOSIXErrorDomain: family = "posix"
+        default: family = "other"
+        }
+        logger.error("Transfer failed (\(family, privacy: .public), \(error.code, privacy: .public))")
+        if canResume { return L10n.text("Загрузка прервана. Можно продолжить.") }
+        if (error.domain == NSCocoaErrorDomain && error.code == CocoaError.fileWriteOutOfSpace.rawValue)
+            || (error.domain == NSPOSIXErrorDomain && error.code == Int(ENOSPC)) {
+            return L10n.text("Недостаточно свободного места для модели.")
+        }
+        let restart = L10n.text("Файл скачан не полностью. Попробуйте скачать модель заново.")
+        if error.domain == NSURLErrorDomain && error.code == URLError.notConnectedToInternet.rawValue {
+            return L10n.text("Нет подключения к интернету") + ". " + restart
+        }
+        return restart
+    }
+}
 
 /// The data comes from first-party asset packs, never a gated network URL.
 /// Keep receipts stable if a future version changes delivery channels.
@@ -8,6 +41,16 @@ enum CompactPack: String {
     case vox = "kat-vox-06b"
     var model: TranslationModel { .voxNexus }
     var filename: String { VoxNexus.filename }
+    /// Sideload/desktop products can contain the file itself, not just an ODR tag.
+    /// Only a regular file at the signed bundle's own resource root qualifies.
+    var bundledURL: URL? {
+        guard let root = Bundle.main.resourceURL else { return nil }
+        let url = root.appendingPathComponent(filename, isDirectory: false)
+        guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
+              values.isRegularFile == true, let size = values.fileSize,
+              Int64(size) == VoxNexus.bytes else { return nil }
+        return url
+    }
     var descriptor: ModelDescriptor {
         ModelDescriptor(id: model.rawValue, title: model.title,
                         remoteURL: URL(string: "kat-pack://" + rawValue)!,
@@ -62,8 +105,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     private var verificationGeneration: Int?
     private var storedTaskID: Int?
     private var lastPersist = Date.distantPast
-    private var session: URLSession?
-    private var sessionRestored = false
+    private var session: URLSession!
     private var restoreStarted = false
     private var recordURL: URL { transferRoot.appendingPathComponent("transfer.json") }
     private var resumeURL: URL { transferRoot.appendingPathComponent("resume.data") }
@@ -88,31 +130,12 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         } catch { state.fail(error.localizedDescription, generation: state.generation) }
         allowCellular = DownloadAccessSettings.shared.allowCellular
         cellularObserver = DownloadAccessSettings.shared.$allowCellular.dropFirst().sink { [weak self] value in self?.allowCellular = value }
-    }
-    /// nsurlsessiond cannot create a missing sandbox Library/Caches on the app's behalf.
-    /// Repeat this preparation even for an existing session: caches may have been removed.
-    nonisolated static func prepareDownloadCache(fileManager: FileManager = .default) throws {
-        do {
-            let cache = try fileManager.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            try fileManager.createDirectory(at: cache, withIntermediateDirectories: true)
-        } catch {
-            throw NSError(domain: "ModelDownload", code: 2, userInfo: [
-                NSLocalizedDescriptionKey: L10n.text("Не удалось подготовить каталог кэша загрузок: \(error.localizedDescription)"),
-                NSUnderlyingErrorKey: error
-            ])
-        }
-    }
-    private func preparedSession() throws -> URLSession {
-        try Self.prepareDownloadCache()
-        if let session { return session }
         let config = URLSessionConfiguration.background(withIdentifier: identifier)
         config.sessionSendsLaunchEvents = true
         config.isDiscretionary = false
         config.waitsForConnectivity = true
         config.timeoutIntervalForResource = 7 * 24 * 3600
-        let session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
-        self.session = session
-        return session
+        session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }
     private func persist() {
         do {
@@ -151,12 +174,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
     func restore() async {
         guard !restoreStarted else { return }; restoreStarted = true
-        let tasks: [URLSessionTask]
-        do { tasks = await (try preparedSession()).allTasks; sessionRestored = true }
-        catch {
-            // Still restore installed/staged files and enable retry when preparation fails.
-            state.error = error.localizedDescription; tasks = []
-        }
+        let tasks = await session.allTasks
         for task in tasks {
             if task.taskIdentifier == storedTaskID, Int(task.taskDescription ?? "") == state.generation,
                state.phase == .downloading, let download = task as? URLSessionDownloadTask {
@@ -203,18 +221,6 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
                 packTask = Task { await self.acquire(pack, generation: ticket) }
                 return
             }
-            let session = try preparedSession()
-            if !sessionRestored {
-                // A failed cache preparation may have prevented reconnecting to old daemon tasks.
-                // Reconcile them before a retry creates another task, without restarting a cancelled request.
-                let generation = state.generation
-                restored = false; restoreStarted = false
-                Task {
-                    await restore()
-                    if sessionRestored, generation == state.generation { start(resuming: resuming) }
-                }
-                return
-            }
             var resume: Data?
             // Resume data embeds the old URLRequest. Recreate it if permission changed;
             // otherwise enabling cellular would leave the old Wi-Fi-only request waiting.
@@ -226,11 +232,6 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             let task: URLSessionDownloadTask
             if let resume { task = session.downloadTask(withResumeData: resume) }
             else {
-                if let obsolete = try? Data(contentsOf: resumeURL) {
-                    // Dispose of a partial file retained by a failed cancellation or changed network policy.
-                    let discarded = session.downloadTask(withResumeData: obsolete)
-                    discarded.taskDescription = String(state.generation - 1); discarded.cancel()
-                }
                 try? FileManager.default.removeItem(at: resumeURL)
                 var request = URLRequest(url: model.remoteURL)
                 request.allowsCellularAccess = allowCellular
@@ -250,33 +251,44 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         defer { if generation == state.generation { packTask = nil } }
         do {
             try Task.checkCancellation()
-            #if os(iOS)
-            let request = NSBundleResourceRequest(tags: [pack.rawValue])
-            packRequest = request
-            defer { if packRequest === request { packRequest = nil } }
-            let monitor = Task { @MainActor in
-                while !Task.isCancelled, generation == state.generation {
-                    let received = Double(model.byteCount) * max(0, min(1, request.progress.fractionCompleted))
-                    state.receive(Int64(received), generation: generation)
-                    do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
-                }
-            }
-            defer { monitor.cancel() }
-            if !(await request.conditionallyBeginAccessingResources()) {
-                let network = await DownloadNetworkMonitor.shared.currentState()
-                guard network.canDownload(allowCellular: allowCellular) else { throw URLError(.notConnectedToInternet) }
+            func copy(_ source: URL) async throws {
                 try Task.checkCancellation()
-                try await request.beginAccessingResources()
+                try await Task.detached(priority: .utility) {
+                    try FileManager.default.copyItem(at: source, to: destination)
+                }.value
             }
-            defer { request.endAccessingResources() }
-            #endif
-            try Task.checkCancellation()
-            guard let source = Bundle.main.url(forResource: pack.filename, withExtension: nil) else {
+            if let local = pack.bundledURL {
+                // A direct package is already on disk. Do not query network or ODR.
+                // The normal verify/publish step below still checks the exact digest.
+                try await copy(local)
+            } else {
+                #if os(iOS)
+                let request = NSBundleResourceRequest(tags: [pack.rawValue])
+                packRequest = request
+                defer { if packRequest === request { packRequest = nil } }
+                let monitor = Task { @MainActor in
+                    while !Task.isCancelled, generation == state.generation {
+                        let received = Double(model.byteCount) * max(0, min(1, request.progress.fractionCompleted))
+                        state.receive(Int64(received), generation: generation)
+                        do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
+                    }
+                }
+                defer { monitor.cancel() }
+                if !(await request.conditionallyBeginAccessingResources()) {
+                    let network = await DownloadNetworkMonitor.shared.currentState()
+                    guard network.canDownload(allowCellular: allowCellular) else { throw URLError(.notConnectedToInternet) }
+                    try Task.checkCancellation()
+                    try await request.beginAccessingResources()
+                }
+                defer { request.endAccessingResources() }
+                guard let source = Bundle.main.url(forResource: pack.filename, withExtension: nil) else {
+                    throw CocoaError(.fileNoSuchFile)
+                }
+                try await copy(source)
+                #else
                 throw CocoaError(.fileNoSuchFile)
+                #endif
             }
-            try await Task.detached(priority: .utility) {
-                try FileManager.default.copyItem(at: source, to: destination)
-            }.value
             try Task.checkCancellation()
             guard generation == state.generation else { throw CancellationError() }
             state.receive(model.byteCount, generation: generation)
@@ -319,7 +331,9 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
                     try data.write(to: resumeURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
                     state.phase = .paused
                 } else { state.phase = .restartRequired }
-            } catch { state.fail(error.localizedDescription, generation: generation) }
+            } catch {
+                state.fail(DownloadInterruption.receiptFailure(error), generation: generation)
+            }
             currentTask = nil; storedTaskID = nil; persist()
         }
         isManaging = false
@@ -330,23 +344,17 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         let old = state.generation
         state.cancel(); persist()
         await stopPack()
-        var keepResumeData = false
         if currentTask == nil, let resume = try? Data(contentsOf: resumeURL) {
             // Resume data owns a system-managed partial file. Give it back to
             // URLSession for cancellation; deleting only the receipt leaks it.
             // Never start the task, and ignore its callbacks via the old generation.
-            do {
-                let abandoned = try (session ?? preparedSession()).downloadTask(withResumeData: resume)
-                abandoned.taskDescription = String(old)
-                abandoned.cancel()
-            } catch {
-                // Preserve the receipt for disposal later, but still cancel/drain verification below.
-                keepResumeData = true; state.error = error.localizedDescription
-            }
+            let abandoned = session.downloadTask(withResumeData: resume)
+            abandoned.taskDescription = String(old)
+            abandoned.cancel()
         }
         currentTask?.cancel(); currentTask = nil; storedTaskID = nil
         let pending = verification; pending?.cancel(); await pending?.value; verification = nil
-        if !keepResumeData { try? FileManager.default.removeItem(at: resumeURL) }
+        try? FileManager.default.removeItem(at: resumeURL)
         try? FileManager.default.removeItem(at: self.stagingURL(generation: old))
         // Installation may have finished just before cancellation. Drain verification before removing.
         if installedURL == nil { try? await removeStorage() }
@@ -457,15 +465,17 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         Task { @MainActor in
             guard generation == self.state.generation, self.state.phase == .downloading else { return }
             self.currentTask = nil; self.storedTaskID = nil
-            if let resume {
+            if let resume, !resume.isEmpty {
                 do {
                     try resume.write(to: self.resumeURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
                     self.state.pause(hasResumeData: true, generation: generation)
-                    self.state.error = L10n.text("Загрузка прервана. Можно продолжить.")
-                } catch { self.state.fail(error.localizedDescription, generation: generation) }
+                    self.state.error = DownloadInterruption.message(error, canResume: true)
+                } catch {
+                    self.state.fail(DownloadInterruption.receiptFailure(error), generation: generation)
+                }
             } else {
                 self.state.phase = .restartRequired
-                self.state.error = L10n.text("Не удалось продолжить загрузку: \(error.localizedDescription)")
+                self.state.error = DownloadInterruption.message(error, canResume: false)
                 try? FileManager.default.removeItem(at: self.resumeURL)
             }
             self.persist()

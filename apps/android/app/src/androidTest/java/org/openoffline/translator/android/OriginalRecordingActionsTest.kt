@@ -19,6 +19,46 @@ class OriginalRecordingActionsTest {
     val ui=createAndroidComposeRule<MainActivity>()
     @get:Rule val environment=UiTestEnvironment.wrap(ui)
 
+    @Test fun clearImportedAudioWithoutATranscript() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        org.junit.Assume.assumeTrue(context.packageName.endsWith(".acceptance") && android.os.Build.HARDWARE == "ranchu")
+        val state = ui.runOnIdle { ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        ui.waitUntil(30_000) { state.packages.restored.value && !state.busy }
+        org.junit.Assume.assumeTrue(ui.runOnIdle { state.setupCompleted && state.missingRecognition.isNotEmpty() })
+        val originalHistory = ui.runOnIdle { state.history }
+        val fixture = File.createTempFile("clear-import-", ".wav", context.cacheDir)
+        try {
+            org.openoffline.translator.inference.SpeechPlayer.writeWav(
+                fixture, org.openoffline.translator.inference.SpeechAudio(FloatArray(16_000), 16_000)
+            )
+            val originalBytes = fixture.readBytes()
+            ui.runOnIdle {
+                state.mode = "voice"
+                state.setHistory(false)
+                state.changeRecordAudio(false)
+                state.changeAutomaticSpeech(false)
+                state.importAudio(Uri.fromFile(fixture))
+            }
+            ui.waitUntil(30_000) { !state.busy }
+            ui.runOnIdle { assertTrue(state.hasOriginalAudio); assertTrue(state.input.isEmpty()) }
+            val clear = ui.onNodeWithTag("text.clear.source")
+            val play = ui.onNodeWithTag("text.source.playback")
+            val share = ui.onNodeWithTag("text.share.source")
+            play.assertIsEnabled()
+            share.assertIsEnabled()
+            clear.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+            clear.assertIsNotEnabled()
+            play.assertIsNotEnabled()
+            share.assertIsNotEnabled()
+            ui.runOnIdle {
+                assertFalse(state.hasOriginalAudio)
+                assertNull(state.error)
+                assertEquals(originalHistory, state.history)
+            }
+            assertArrayEquals(originalBytes, fixture.readBytes())
+        } finally { fixture.delete() }
+    }
+
     @Test fun originalSpeakerUsesRecordingAndExportOnlyAdjustsLoudness() {
         val inst=InstrumentationRegistry.getInstrumentation()
         val fixture=File(inst.targetContext.cacheDir,"original-actions.wav")

@@ -3,6 +3,9 @@ import OfflineCore
 struct HistoryView: View {
     @ObservedObject var history: HistoryModel
     @Environment(\.dismiss) private var dismiss
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    #endif
     @State private var share: SharedAudio?
     @State private var openedImage: (id: UUID, url: URL)?
     @State private var deleting: HistoryEntry?
@@ -11,26 +14,30 @@ struct HistoryView: View {
         NavigationStack {
             List {
                 if let error = history.error { Text(error).foregroundStyle(.orange) }
-                if history.entries.isEmpty {
-                    ContentUnavailableView(L10n.text("История пока пуста"), systemImage: "clock", description: Text(L10n.text("Сохранение текста, аудио и изображений можно включить в настройках.")))
-                }
+                #if os(macOS)
+                if history.entries.isEmpty && history.error != nil { emptyHistory }
+                #else
+                if history.entries.isEmpty { emptyHistory }
+                #endif
                 ForEach(history.entries) { entry in
                     #if os(macOS)
                     Section { desktopEntry(entry) }
                     #else
                     Section {
-                        HStack {
-                            Text(entryTitle(entry)).font(.subheadline.weight(.semibold))
-                            Spacer(); Text(entry.createdAt, format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary)
+                        ViewThatFits(in: .horizontal) {
+                            HStack(alignment: .firstTextBaseline) {
+                                entryHeading(entry).fixedSize(horizontal: true, vertical: false)
+                                Spacer(minLength: 12)
+                                entryDate(entry).fixedSize(horizontal: true, vertical: false)
+                            }
+                            VStack(alignment: .leading, spacing: 4) {
+                                entryHeading(entry)
+                                entryDate(entry)
+                            }
                         }
                         if entry.hasImage { imageActions(entry) }
                         if let text = entry.text {
-                            Text(text.original).foregroundStyle(entry.isOriginalAudio ? .primary : .secondary).textSelection(.enabled)
-                            if !entry.isOriginalAudio {
-                                Text(text.translation).textSelection(.enabled)
-                                CopyTextButton(text: text.translation, title: L10n.text("Скопировать перевод"), showsTitle: true)
-                            }
-                            CopyTextButton(text: text.original, title: L10n.text("Скопировать оригинал"), showsTitle: true)
+                            mobileText(text, entry: entry)
                         } else { Text(L10n.text("Текст не сохранён или удалён по настройкам хранения")).font(.caption).foregroundStyle(.secondary) }
                         if entry.hasAudio {
                             PlaybackControls(active: history.playingID == entry.id, paused: history.isPaused,
@@ -41,13 +48,26 @@ struct HistoryView: View {
                                 .buttonStyle(.borderless)
                             Button { Task { if let url = await history.shareURL(entry.id) { share = SharedAudio(url: url) } } } label: {
                                 Label(entry.kind == .originalRecording ? L10n.text("Поделиться записью оригинала") : L10n.text("Поделиться озвучкой"), systemImage: "square.and.arrow.up")
-                            }
+                            }.accessibilityIdentifier("history.shareAudio." + entry.id.uuidString)
                         }
                         Button(L10n.text("Удалить запись"), role: .destructive) { deleting = entry }
+                            .accessibilityIdentifier("history.delete." + entry.id.uuidString)
                     }
                     #endif
                 }
-            }.katScreenSurface().katPanelTypography().navigationTitle(L10n.text("История переводов"))
+            }
+                #if os(macOS)
+                .overlay {
+                    if history.entries.isEmpty && history.error == nil {
+                        emptyHistory
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    }
+                }
+                #endif
+                .katScreenSurface().katPanelTypography().navigationTitle(L10n.text("История переводов"))
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .automatic)
+                #endif
                 .katDoneToolbar { dismiss() }
                 .task { await history.refresh() }
                 .onDisappear { history.stopPlayback() }
@@ -64,6 +84,58 @@ struct HistoryView: View {
 
 
     }
+    private var emptyHistory: some View {
+        ContentUnavailableView(L10n.text("История пока пуста"), systemImage: "clock",
+            description: Text(L10n.text("Сохранение текста, аудио и изображений можно включить в настройках.")))
+            .accessibilityIdentifier("history.empty")
+    }
+    #if os(iOS)
+    private func entryHeading(_ entry: HistoryEntry) -> some View {
+        Text(entryTitle(entry)).font(.subheadline.weight(.semibold))
+    }
+
+    private func entryDate(_ entry: HistoryEntry) -> some View {
+        Text(entry.createdAt, format: .dateTime.day().month().hour().minute())
+            .font(.caption).foregroundStyle(.secondary)
+    }
+
+    @ViewBuilder private func mobileText(_ text: HistoryText, entry: HistoryEntry) -> some View {
+        let key = entry.id.uuidString
+        let full = expanded.contains(entry.id)
+        if HistoryPreview.isLong(text.original) || (!entry.isOriginalAudio && HistoryPreview.isLong(text.translation)) {
+            Button {
+                if full { expanded.remove(entry.id) } else { expanded.insert(entry.id) }
+            } label: {
+                Label(full ? L10n.text("Свернуть") : L10n.text("Показать полностью"),
+                      systemImage: full ? "chevron.up" : "chevron.down")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("history.expand." + key)
+            .accessibilityValue(full ? L10n.text("Развёрнуто") : L10n.text("Свёрнуто"))
+        }
+        mobileField(text.original, full: full)
+            .foregroundStyle(entry.isOriginalAudio ? .primary : .secondary)
+            .accessibilityIdentifier("history.original." + key)
+        if !entry.isOriginalAudio {
+            mobileField(text.translation, full: full)
+                .accessibilityIdentifier("history.translation." + key)
+            CopyTextButton(text: text.translation, title: L10n.text("Скопировать перевод"), showsTitle: true)
+                .accessibilityIdentifier("history.copyTranslation." + key)
+        }
+        CopyTextButton(text: text.original, title: L10n.text("Скопировать оригинал"), showsTitle: true)
+            .accessibilityIdentifier("history.copyOriginal." + key)
+    }
+
+    @ViewBuilder private func mobileField(_ value: String, full: Bool) -> some View {
+        if full || !HistoryPreview.isLong(value) {
+            Text(verbatim: value).textSelection(.enabled)
+        } else {
+            // Selection is enabled only for complete text. Copy buttons always use the full strings.
+            Text(verbatim: HistoryPreview.text(value)).lineLimit(4)
+        }
+    }
+    #endif
     #if os(macOS)
     private func desktopEntry(_ entry: HistoryEntry) -> some View {
         VStack(alignment: .leading, spacing: 14) {

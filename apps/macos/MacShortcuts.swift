@@ -74,14 +74,13 @@ struct MacShortcut: Codable, Equatable {
 }
 
 enum MacShortcutAction: String, CaseIterable, Identifiable {
-    case submit, selectedText, screenRegion, clipboardText, imageOpen, imagePaste, cancel
+    case submit, selectedText, screenRegion, imageOpen, imagePaste, cancel
     var id: String { rawValue }
-    var global: Bool { [.selectedText, .clipboardText, .screenRegion].contains(self) }
+    var global: Bool { [.selectedText, .screenRegion].contains(self) }
     var title: String {
         switch self {
         case .submit: L10n.text("Перевести текст")
         case .selectedText: L10n.text("Перевести выделенный текст")
-        case .clipboardText: L10n.text("Перевести текст из буфера")
         case .screenRegion: L10n.text("Перевести область экрана")
         case .imageOpen: L10n.text("Открыть изображение…")
         case .imagePaste: L10n.text("Вставить изображение")
@@ -93,7 +92,6 @@ enum MacShortcutAction: String, CaseIterable, Identifiable {
         case .submit: MacShortcut(keyCode: 36, modifiers: [], character: "\r")
         case .selectedText: MacShortcut(keyCode: 18, modifiers: .option, character: "1")
         case .screenRegion: MacShortcut(keyCode: 19, modifiers: .option, character: "2")
-        case .clipboardText: MacShortcut(keyCode: 20, modifiers: .option, character: "3")
         case .imageOpen: MacShortcut(keyCode: 31, modifiers: .command, character: "o")
         case .imagePaste: MacShortcut(keyCode: 9, modifiers: .command, character: "v")
         case .cancel: MacShortcut(keyCode: 53, modifiers: [], character: "\u{1b}")

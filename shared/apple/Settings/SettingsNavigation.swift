@@ -82,28 +82,92 @@ struct SettingsCategoryLabel: View {
     let title: String
     let symbol: String
     let color: Color
-    init(page: SettingsPage) { title = page.title; symbol = page.symbol; color = page.color }
-    init(title: String, symbol: String, color: Color) { self.title = title; self.symbol = symbol; self.color = color }
+    var value: String? = nil
+    var showsChevron = false
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    #endif
+
+    private static let defaultChevron: Bool = {
+        #if os(macOS)
+        true
+        #else
+        false
+        #endif
+    }()
+    init(page: SettingsPage) {
+        title = page.title; symbol = page.symbol; color = page.color
+        showsChevron = Self.defaultChevron
+    }
+    init(title: String, symbol: String, color: Color, value: String? = nil, showsChevron: Bool? = nil) {
+        self.title = title; self.symbol = symbol; self.color = color
+        self.value = value; self.showsChevron = showsChevron ?? Self.defaultChevron
+    }
+    private var stackValue: Bool {
+        #if os(iOS)
+        typeSize.isAccessibilitySize
+        #else
+        false
+        #endif
+    }
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: symbol).font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(.white).frame(width: 30, height: 30)
                 .background(color, in: RoundedRectangle(cornerRadius: 7))
                 .accessibilityHidden(true)
-            Text(title).foregroundStyle(.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }.padding(.vertical, 4)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            if let value, stackValue {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).foregroundStyle(.primary)
+                    Text(value).foregroundStyle(.secondary)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                Text(title).foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let value { Text(value).foregroundStyle(.secondary) }
+            }
+            if showsChevron {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary).accessibilityHidden(true)
+            }
+        }.font(AppPlatform.settingsRowFont)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
     }
 }
 
+#if os(iOS)
+private struct SettingsListTitle: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let title: String?
+
+    func body(content: Content) -> some View {
+        content.navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .automatic)
+            .toolbar {
+                if typeSize.isAccessibilitySize, let title {
+                    ToolbarItem(placement: .principal) {
+                        Text(title).font(.headline).lineLimit(2)
+                            .multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+            }
+    }
+}
+#endif
+
 extension View {
-    @ViewBuilder func katSettingsList() -> some View {
+    @ViewBuilder func katSettingsList(title: String? = nil) -> some View {
         #if os(iOS)
-        self.listStyle(.insetGrouped).katSettingsBackground()
+        self.listStyle(.insetGrouped).katSettingsBackground().modifier(SettingsListTitle(title: title))
         #else
+        // Match the native grouped form's readable column rather than stretching
+        // navigation rows against the entire sheet, including the Models index.
         self.listStyle(.inset).katSettingsBackground()
+            .frame(maxWidth: 740)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(AppPlatform.panelBackground)
         #endif
     }
     func katSettingsBackground() -> some View {

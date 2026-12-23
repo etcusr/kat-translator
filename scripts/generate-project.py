@@ -122,7 +122,7 @@ def attach_translation_provider(host_info):
         explicitFileType='wrapper.extensionkit-extension', path=provider_name + '.appex', sourceTree='BUILT_PRODUCTS_DIR')
     objects[products]['children'].append(provider_product)
     provider_files = []
-    for path in [prefix + 'KatTranslationProvider.swift', 'shared/packages/OfflineCore/Sources/OfflineCore/L10n.swift']:
+    for path in [prefix + 'KatTranslationProvider.swift', prefix + 'ProviderLanguagePair.swift', 'shared/packages/OfflineCore/Sources/OfflineCore/L10n.swift']:
         ref = obj('provider-file:' + path, isa='PBXFileReference', lastKnownFileType='sourcecode.swift',
                   path=path, sourceTree='<group>')
         objects[main]['children'].append(ref)
@@ -184,7 +184,7 @@ ui_target=obj('ui-target',isa='PBXNativeTarget',buildConfigurationList=ui_config
 objects[project]['targets'].append(ui_target)
 # Hosted benchmarks are absent from ordinary projects and release builds.
 article_testable = ''
-if os.environ.get('KAT_MTP_TEST_BUILD') == '1' or os.environ.get('KAT_ARTICLE_BENCHMARK_BUILD') == '1' or os.environ.get('KAT_VOICE_ORIGINAL_TEST_BUILD') == '1' or os.environ.get('KAT_VOICE_AUTO_TEST_BUILD') == '1':
+if os.environ.get('KAT_MTP_TEST_BUILD') == '1' or os.environ.get('KAT_ARTICLE_BENCHMARK_BUILD') == '1' or os.environ.get('KAT_VOICE_ORIGINAL_TEST_BUILD') == '1' or os.environ.get('KAT_VOICE_AUTO_TEST_BUILD') == '1' or os.environ.get('KAT_FIXED_ASR_TEST_BUILD') == '1':
     targetsettings['ENABLE_TESTABILITY'] = 'YES'
     benchmark_refs=[]
     hosted_files = [('tests/benchmarks/VoiceOriginalIntegrationTests.swift','sourcecode.swift')] if os.environ.get('KAT_VOICE_ORIGINAL_TEST_BUILD') == '1' else [('tests/benchmarks/ArticleDeviceBenchmarkTests.swift','sourcecode.swift'),('tests/fixtures/article-device-benchmark.json','text.json')]
@@ -192,6 +192,8 @@ if os.environ.get('KAT_MTP_TEST_BUILD') == '1' or os.environ.get('KAT_ARTICLE_BE
         hosted_files = [('tests/benchmarks/IndexMTPIntegrationTests.swift','sourcecode.swift'),('tests/fixtures/index-mtp-cases.json','text.json')]
     if os.environ.get('KAT_VOICE_AUTO_TEST_BUILD') == '1':
         hosted_files = [('tests/benchmarks/VoiceAutoRoutingIntegrationTests.swift','sourcecode.swift')]
+    if os.environ.get('KAT_FIXED_ASR_TEST_BUILD') == '1':
+        hosted_files = [('tests/benchmarks/FixedLanguageASRTests.swift','sourcecode.swift')]
     for rel,kind in hosted_files:
         ref_b=obj(rel,isa='PBXFileReference',lastKnownFileType=kind,path=rel,sourceTree='<group>')
         objects[main]['children'].append(ref_b)
@@ -229,6 +231,21 @@ def attach_tinyasr(configs, platforms):
         cfg['OTHER_LDFLAGS'].extend(['-ltinyasr', '-lz'])
 
 # WRITE_IOS_PROJECT
+# Only the iOS host imports these files. The Mac generator executes the common
+# preamble above and must not package the iPhone workflows.
+templates = (root / (os.environ.get('KAT_SIGNED_SHORTCUTS_DIR') or 'assets/shortcuts/ios')).resolve()
+for mode in ('preview', 'screen', 'voice'):
+    shortcut = templates / f'Kat-{mode}.shortcut'
+    if not shortcut.is_file():
+        raise SystemExit(f'Missing signed shortcut: {shortcut.name}')
+    # Reject accidentally packaged raw workflow plists. iOS checks the signature.
+    with shortcut.open('rb') as data:
+        if data.read(4) != b'AEA1':
+            raise SystemExit(f'Expected an Apple-signed shortcut: {shortcut.name}')
+    rel = shortcut.relative_to(root).as_posix()
+    ref = obj(rel, isa='PBXFileReference', lastKnownFileType='file', path=rel, sourceTree='<group>')
+    objects[main]['children'].append(ref)
+    resource_builds.append(obj('resource:'+rel, isa='PBXBuildFile', fileRef=ref))
 # The app and every embedded extension must use the same release and build.
 # An isolated acceptance project may supply its own host plist in the repository.
 if os.environ.get('KAT_IOS_HOST_INFO_PLIST'):

@@ -33,10 +33,15 @@ class IndexEngine private constructor(private var handle: Long, val mtpEnabled: 
         check(handle!=0L) { "Engine closed" }
         return NativeBridge.tokens(handle,IndexRequest.utf8(request.prefix),IndexRequest.utf8(request.text),IndexRequest.utf8(request.suffix))
     }
-    @Synchronized fun translate(request: IndexRequest, enforceReserve: Boolean=true, outputBytes: Int=65536): TranslationResult {
+    @Synchronized fun translate(request: IndexRequest, enforceReserve: Boolean=true, outputBytes: Int=65536): TranslationResult =
+        run(request.prefix,request.text,request.suffix,enforceReserve,outputBytes)
+    /** Same greedy runtime with a caller-supplied chat template; used to measure other GGUF translators. */
+    @Synchronized fun translatePrompt(prefix: String, text: String, suffix: String, outputBytes: Int=65536): TranslationResult =
+        run(prefix,text,suffix,false,outputBytes)
+    private fun run(prefixText: String, sourceText: String, suffixText: String, enforceReserve: Boolean, outputBytes: Int): TranslationResult {
         check(handle!=0L) { "Engine closed" }
         require(outputBytes in 1..65536)
-        val prefix=IndexRequest.utf8(request.prefix);val text=IndexRequest.utf8(request.text);val suffix=IndexRequest.utf8(request.suffix)
+        val prefix=IndexRequest.utf8(prefixText);val text=IndexRequest.utf8(sourceText);val suffix=IndexRequest.utf8(suffixText)
         val count=NativeBridge.tokens(handle,prefix,text,suffix).size
         val source=NativeBridge.tokens(handle,byteArrayOf(),text,byteArrayOf()).size
         if (enforceReserve && !IndexRequest.fits(count,source)) return TranslationResult.Limit

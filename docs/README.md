@@ -2,20 +2,27 @@
 
 **English** | [Русский](README.ru.md)
 
+**Current release preparation:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.md).
+
+- Local voice transfer on M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) · OmniVoice, Chatterbox, Supertonic 3 and Piper · 21 December 2026
+- [Updated Kat 1.5.0 builds for App Review](publication/kat-apple-1.5.0-90-97-2026-12-20.md) · iOS 90, Mac 97 · 20 December 2026
 - [Android 0.6.1 (29) · Thai voices on iPhone and Pixel](benchmarks/thai-voices-2026-12-20/integration.md) · Wayu, MakHam · 20.12.2026
 - [Android 0.6.0 (28) release and Apple 1.5.0 submissions](publication/kat-1.5.0-2026-12-20.md) · iOS and iPadOS 87, Mac 96 · 20 December 2026
 - [Mac selection translation](macos/README.md) · ⌥1 in direct build 92 and the Brave check · 17 December 2026
 - [Kat 1.4.0 submission to Apple](publication/kat-apple-1.4.0-2026-12-15.md) · iOS and iPadOS 84, Mac 90
 
 - Android 0.5.1 (25) · [Russian ↔ Vietnamese on Pixel 9 Pro](benchmarks/android-vox-after-2026-12-16/README.md) · VoxNexus, TinyASR, GigaAM, Whisper
+- Russian ↔ Vietnamese on Pixel 9 Pro ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) · 25 travel exchanges and 50 synthetic recordings · 16 December 2026
 - [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md) · 16 December 2026
 - Android 0.6.1 (29) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+[Pending checks and next steps](open-experiments-2026-12-16.md) · 16.12.2026
 
 - [Index conditional quality, 7 December](benchmarks/index-quality-integration-2026-12-07/README.md) — source integration and backend validation.
 
 - [Apple 1.1.0 local release preparation](publication/2026-10-22/README.md) — copy, gallery, artifacts and remaining gates.
 
-- [Android 0.5.1 device checks](android/DEFERRED_PARITY.md)
+- [Deferred Android parity](android/DEFERRED_PARITY.md) — source checkpoint and resume criteria.
 
 Living documentation exists in two languages: `NAME.md` is English and is the default, `NAME.ru.md` is Russian. Both versions state the same facts and are updated together ([rule](GIT_WORKFLOW.md#documentation-languages)). Dated reports, benchmarks and research notes are evidence of a specific run; they stay in their original language and are not the current specification.
 
@@ -28,7 +35,10 @@ Living documentation exists in two languages: `NAME.md` is English and is the de
 | [Future work](BACKLOG.md) | Deferred product tasks and acceptance criteria |
 | [Translation test plan](research/TRANSLATION_TEST_PLAN.md) | Sequential model/runtime experiments, baselines, acceptance criteria and current status |
 | [Translation checkpoint](research/TRANSLATION_CHECKPOINT.md) | Current resume point, accepted baseline, evidence and remaining route through E11 |
+| Translation resume plan ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) | Completed E10 decisions and current E11 route, exact inputs and observed blockers |
+| Index optimization integration plan ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) | Planned conditional instTrans and clock normalization; further compact Index 2B/9B runtime research |
 | [E10 outcome](benchmarks/translation-e10-conditional-2026-12-02/README.md) | Hy30 final100, NativeLong and Omni sidecar: complete decisions and limitations |
+| Translation continuation prompt ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) | Copyable instructions for a new session after the user-requested stop |
 | [ARCHITECTURE](ARCHITECTURE.md) | Code map, shared and platform layers, build commands |
 | [Publication queue](publication/OPEN_QUESTIONS.md) | What remains before App Store / Google Play publication |
 | [Project description](../PROJECT_DESCRIPTION.md) | Product description and identifiers |

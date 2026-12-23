@@ -1,4 +1,5 @@
 import XCTest
+import Security
 @testable import OfflineCore
 
 final class PlanTranslationTests: XCTestCase {
@@ -60,6 +61,22 @@ final class PlanTranslationTests: XCTestCase {
         XCTAssertFalse(again.requiresApproval(for: .online, sendsTranscript: true))
         TranslationConsent().save(in: defaults)
         XCTAssertEqual(TranslationConsent(restoring: defaults, previousMode: .offline), TranslationConsent())
+    }
+
+    @MainActor func testCredentialStoreFailuresAreDistinctAndNeverSilentlyReplay() async throws {
+        XCTAssertEqual(PlanFailure.credentialStoreFailure(errSecMissingEntitlement), .credentialConfiguration)
+        XCTAssertEqual(PlanFailure.credentialStoreFailure(errSecInteractionNotAllowed), .credentialStorage)
+        XCTAssertEqual(PlanFailure.credentialStoreFailure(errSecDecode), .credentialStorage)
+        for issue in [PlanFailure.credentialStorage, .credentialConfiguration] {
+            XCTAssertFalse(issue.canFallback)
+            XCTAssertNotEqual(issue.localizedDescription, PlanFailure.denied.localizedDescription)
+            let router = PlanRouter(access: .automatic) { _,_,_ in throw issue }
+            do {
+                _ = try await router.run(.text("Hello"), source: .english, target: .russian)
+                XCTFail("Local protected store failure must remain visible")
+            } catch { XCTAssertEqual(error as? PlanFailure, issue) }
+            XCTAssertEqual(router.notice, issue.localizedDescription)
+        }
     }
 
     func testRefreshFailurePreservesTemporarySessions() {
@@ -219,6 +236,55 @@ final class PlanTranslationTests: XCTestCase {
         XCTAssertEqual(parts.first?["image_url"],"data:image/jpeg;base64,AQID")
     }
 
+    func testOnlineParagraphResponseRestoresSourceSeparators() throws {
+        let input = PlanInput.text("甲\n\n乙\r\n丙")
+        let data = try PlanWire.request(input, source: nil, target: .russian, model: "test")
+        let json = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String:Any])
+        XCTAssertTrue((json["instructions"] as? String)?.contains("all 3 nonempty source paragraphs") == true)
+        let body = #"{"language":"zh","blocks":[{"translation":"Первый"},{"translation":"Второй"},{"translation":"Третий"}]}"#
+        let result = try PlanWire.result(stream(body), input: input, source: nil)
+        XCTAssertEqual(result.blocks.count, 1)
+        XCTAssertEqual(result.translated, "Первый\n\nВторой\nТретий")
+        let flattened = #"{"language":"zh","blocks":[{"translation":"Первый Второй Третий"}]}"#
+        XCTAssertThrowsError(try PlanWire.result(stream(flattened), input: input, source: nil))
+        let formatted = #"{"language":"zh","blocks":[{"translation":"Первый\nВторой\nТретий"}]}"#
+        XCTAssertEqual(try PlanWire.result(stream(formatted), input: input, source: nil).translated, result.translated)
+    }
+
+    func testChineseOnlineParagraphAliasesAndUnambiguousStructure() throws {
+        let source = ["公共图书馆开放通知", "2026年12月22日", "周一开放。", "请携带证件。", "儿童免费。", "谢谢。"].joined(separator: "\n\n")
+        let expected = ["Уведомление библиотеки", "22 декабря 2026 года", "Открыто в понедельник.", "Возьмите документы.", "Для детей бесплатно.", "Спасибо."].joined(separator: "\n\n")
+        let input = PlanInput.text(source)
+        for effort: String? in [nil, "low"] {
+            let wire = try PlanWire.request(input, source: nil, target: .russian, model: "test", reasoningEffort: effort)
+            let json = try XCTUnwrap(JSONSerialization.jsonObject(with: wire) as? [String:Any])
+            let prompt = try XCTUnwrap(json["instructions"] as? String)
+            XCTAssertTrue(prompt.contains("Return exactly 6 translation blocks"))
+            XCTAssertFalse(prompt.contains("exactly one block"))
+            XCTAssertTrue(prompt.contains("Use zh as the source language code"))
+            let messages = try XCTUnwrap(json["input"] as? [[String:Any]])
+            let content = try XCTUnwrap(messages.first?["content"] as? [[String:String]])
+            XCTAssertEqual(content.first?["text"], source)
+        }
+        func response(_ code: String, _ parts: [String]) throws -> Data {
+            let body = try JSONSerialization.data(withJSONObject: ["language":code, "blocks":parts.map { ["translation":$0] }])
+            return try stream(String(decoding:body,as:UTF8.self))
+        }
+        let parts = try XCTUnwrap(ParagraphTranslation(expected)).parts
+        for code in ["zh", "zh-CN", "zh-Hans", "zh-Hant", "zh-TW", "ZH-SG"] {
+            let result = try PlanWire.result(response(code, parts), input: input, source: nil)
+            XCTAssertEqual(result.language,.chinese)
+            XCTAssertEqual(result.translated,expected)
+        }
+        XCTAssertThrowsError(try PlanWire.result(response("zh-unknown", parts),input:input,source:nil))
+        XCTAssertThrowsError(try PlanWire.result(response("zh-CN", Array(parts.dropLast())),input:input,source:nil))
+        let long = (1...257).map { "第\($0)行" }.joined(separator:"\n")
+        let big = try XCTUnwrap(JSONSerialization.jsonObject(with:PlanWire.request(.text(long),source:nil,target:.russian,model:"test")) as? [String:Any])
+        let bigPrompt = try XCTUnwrap(big["instructions"] as? String)
+        XCTAssertTrue(bigPrompt.contains("Return exactly one block containing 257"))
+        XCTAssertFalse(bigPrompt.contains("Return exactly 257 translation blocks"))
+    }
+
     func testCompleteOnly() throws {
         let body = #"{"language":"en","blocks":[{"translation":"Привет"}]}"#
         let input = PlanInput.text("Hi")
@@ -261,6 +327,46 @@ final class PlanTranslationTests: XCTestCase {
                                            target:.english, catalog:allowed).model, "gpt-6-luna")
         let old = Data(#"{"models":[{"slug":"normal","visibility":"list"},{"slug":"gpt-6-luna","visibility":"list","input_modalities":["text"],"supported_reasoning_levels":["low"]}]}"#.utf8)
         XCTAssertEqual(try PlanWire.select(source, source:.english, target:.russian, catalog:old).model, "normal")
+    }
+
+    func testOptInFastLongTextAndFirstTextTimingEvents() throws {
+        let catalog = Data(#"{"models":[{"slug":"normal","visibility":"list","input_modalities":["text","image"]},{"slug":"gpt-6-luna","visibility":"list","input_modalities":["text"],"supported_reasoning_levels":[{"effort":"low"}]}]}"#.utf8)
+        let input = PlanInput.text("甲\n\n乙")
+        let normal = try PlanWire.select(input, source: .chinese, target: .russian, catalog: catalog)
+        XCTAssertEqual(normal.model,"normal"); XCTAssertNil(normal.reasoningEffort)
+        let faster = try PlanWire.select(input, source: .chinese, target: .russian, catalog: catalog, fastText:true)
+        XCTAssertEqual(faster.model,"gpt-6-luna"); XCTAssertEqual(faster.reasoningEffort,"low")
+        let body = try PlanWire.request(faster.input, source:.chinese,target:.russian,model:faster.model,reasoningEffort:faster.reasoningEffort)
+        let request = try XCTUnwrap(try JSONSerialization.jsonObject(with:body) as? [String:Any])
+        XCTAssertEqual((request["reasoning"] as? [String:String])?["effort"],"low")
+        XCTAssertTrue((request["instructions"] as? String)?.contains("all 2 nonempty source paragraphs") == true)
+        let image = try PlanWire.select(.jpeg(Data([1])),source:.english,target:.russian,catalog:catalog,fastText:true)
+        XCTAssertEqual(image.model,"normal"); XCTAssertNil(image.reasoningEffort)
+        let onlyDefault = Data(#"{"models":[{"slug":"normal","visibility":"list","supported_reasoning_levels":[{"effort":"low"}]}]}"#.utf8)
+        let same = try PlanWire.select(input,source:.chinese,target:.russian,catalog:onlyDefault,fastText:true)
+        XCTAssertEqual(same.model,"normal"); XCTAssertEqual(same.reasoningEffort,"low")
+        let unsupported = Data(#"{"models":[{"slug":"normal","visibility":"list"}]}"#.utf8)
+        XCTAssertNil(try PlanWire.select(input,source:.chinese,target:.russian,catalog:unsupported,fastText:true).reasoningEffort)
+        XCTAssertTrue(PlanWire.isTextDelta(#"data: {"type":"response.output_text.delta","delta":"a"}"#))
+        XCTAssertFalse(PlanWire.isTextDelta(#"data: {"type":"response.reasoning_text.delta","delta":"a"}"#))
+        XCTAssertFalse(PlanWire.isTextDelta(#"data: {"type":"response.output_text.delta","delta":""}"#))
+        XCTAssertFalse(PlanWire.isTextDelta("data: [DONE]"))
+    }
+
+    func testCompletionLineIsOnlyDiagnosticAndLateErrorStillFails() throws {
+        let good = try stream(#"{"language":"en","blocks":[{"translation":"Привет"}]}"#)
+        let lines = String(decoding: good, as: UTF8.self).split(whereSeparator: \.isNewline).map(String.init)
+        let marker = try XCTUnwrap(lines.first(where: PlanWire.isCompletionLine))
+        XCTAssertFalse(PlanWire.isCompletionLine("event: response.completed"))
+        XCTAssertFalse(PlanWire.isCompletionLine(#"data: {"type":"response.completed","response":{"status":"incomplete","output":[]}}"#))
+        XCTAssertFalse(PlanWire.isCompletionLine(#"data: {"type":"response.output_text.delta","delta":"response.completed"}"#))
+        XCTAssertFalse(PlanWire.isCompletionLine(#"data: {"type":"response.completed","response":{"status":"completed"}}"#))
+        XCTAssertFalse(PlanWire.isCompletionLine("data: response.completed"))
+        XCTAssertEqual(try PlanWire.result(good,input:.text("Hello"),source:.english).translated,"Привет")
+        let tail = marker + "\n" + #"data: {"type":"response.failed"}"# + "\n"
+        XCTAssertThrowsError(try PlanWire.result(Data(tail.utf8),input:.text("Hello"),source:.english))
+        let duplicate = marker + "\n" + marker + "\n"
+        XCTAssertThrowsError(try PlanWire.result(Data(duplicate.utf8),input:.text("Hello"),source:.english))
     }
 
     func testSpokenTextNeedsOnlyTheTranslation() throws {

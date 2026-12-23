@@ -50,7 +50,8 @@ final class WhisperBackend: ASRBackend, @unchecked Sendable {
     func transcribe(_ audio: CapturedAudio, language: SpeechLanguage?) async throws -> ASRResult {
         try Task.checkCancellation()
         if let language, language.whisperCode == nil { throw PipelineError.recognitionUnavailable }
-        guard !audio.samples.isEmpty else { throw WhisperError.noSpeech }
+        // Whisper can invent words for digital silence. Keep even the quietest nonzero sample.
+        guard audio.samples.contains(where: { $0 != 0 }) else { throw WhisperError.noSpeech }
         let repairDateTime = WhisperDateTimeRepair.isEnabled()
         let flag = try WhisperFlag()
         setActive(flag)

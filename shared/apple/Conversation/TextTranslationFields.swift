@@ -29,6 +29,7 @@ struct TextTranslationFields: View {
     let expandTarget: () -> Void
     var editorHeight: CGFloat = AppPlatform.editorHeight
     var timing: TranslationTiming?
+    var provisional = false
     var submit: (() -> Void)? = nil
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -52,7 +53,7 @@ struct TextTranslationFields: View {
             TextFieldPanel(session: session, title: TranslationLanguage.shortCode(target.rawValue), fullTitle: TranslationLanguage.name(target.rawValue), language: target, text: output, editable: nil,
                            busy: busy, canSpeak: canSpeakTarget, speaking: speakingField == "target",
                            speak: { speak(output, target, "target") }, stop: stop,
-                           editing: editing, clear: clearTarget, paused: paused, speed: speed, pauseResume: pauseResume, selectSpeed: selectSpeed, expand: expandTarget, editorHeight: editorHeight, timing: timing)
+                           editing: editing, clear: clearTarget, paused: paused, speed: speed, pauseResume: pauseResume, selectSpeed: selectSpeed, expand: expandTarget, editorHeight: editorHeight, timing: timing, provisional: provisional)
                 .id("text.result")
         }
         #if os(iOS)
@@ -88,6 +89,7 @@ private struct TextFieldPanel: View {
     let expand: () -> Void
     let editorHeight: CGFloat
     var timing: TranslationTiming?
+    var provisional = false
     var submit: (() -> Void)? = nil
     private var empty: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     private var speechHint: String? {
@@ -97,31 +99,72 @@ private struct TextFieldPanel: View {
         return nil
         #endif
     }
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    #endif
+    private var languageLabel: some View {
+        Text(title).font(AppPlatform.secondaryFont.weight(.semibold)).foregroundStyle(.secondary)
+            .monospaced().accessibilityLabel(fullTitle)
+            .accessibilityIdentifier(editable == nil ? "text.target.language" : "text.source.language")
+            .lineLimit(1).truncationMode(.tail)
+            .frame(maxWidth: .infinity, alignment: .leading).layoutPriority(-1)
+    }
+    @ViewBuilder private var readingActions: some View {
+        ExpandTextButton(enabled: !empty && !provisional, identifier: editable == nil ? "text.target.expand" : "text.source.expand", action: expand)
+        PlaybackControls(active: speaking, paused: paused, disabled: busy || empty || !canSpeak,
+            speed: speed, startLabel: editable == nil ? L10n.text("Озвучить перевод") : L10n.text("Озвучить оригинал"),
+            identifier: editable == nil ? "text.target.playback" : "text.source.playback",
+            start: speak, stop: stop, pauseResume: pauseResume, selectSpeed: selectSpeed, unavailableHint: speechHint)
+            .fixedSize(horizontal: true, vertical: false)
+    }
+    @ViewBuilder private var textActions: some View {
+        CopyTextButton(text: text, title: editable == nil ? L10n.text("Скопировать перевод") : L10n.text("Скопировать оригинал"))
+            .disabled(provisional)
+            .accessibilityIdentifier(editable == nil ? "text.copy.target" : "text.copy.source")
+        TextShareButton(text: text, language: language, original: editable != nil, session: session).disabled(empty || busy)
+            .accessibilityIdentifier(editable == nil ? "text.share.target" : "text.share.source")
+        Button(action: clear) {
+            Image(systemName: AppPlatform.clearSymbol).frame(width: AppPlatform.clearControlSize, height: AppPlatform.clearControlSize)
+        }.katCloseControl().disabled(text.isEmpty || provisional)
+            .accessibilityLabel(editable == nil ? L10n.text("Очистить перевод") : L10n.text("Очистить оригинал"))
+            .accessibilityIdentifier(editable == nil ? "text.clear.target" : "text.clear.source")
+    }
+    @ViewBuilder private var resultText: some View {
+        let value = Text(empty ? L10n.text("Здесь появится перевод") : text)
+            .foregroundStyle(empty ? .secondary : .primary).font(AppPlatform.translationFont)
+        if provisional { value } else { value.textSelection(.enabled) }
+    }
+    private var inlineHeader: some View {
+        HStack(spacing: 2) {
+            languageLabel
+            readingActions
+            textActions
+        }.katDesktopIconFont()
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 2) {
-                Text(title).font(AppPlatform.secondaryFont.weight(.semibold)).foregroundStyle(.secondary)
-                    .monospaced().accessibilityLabel(fullTitle)
-                    .accessibilityIdentifier(editable == nil ? "text.target.language" : "text.source.language")
-                    .lineLimit(1).truncationMode(.tail)
-                    .frame(maxWidth: .infinity, alignment: .leading).layoutPriority(-1)
-                ExpandTextButton(enabled: !empty, identifier: editable == nil ? "text.target.expand" : "text.source.expand", action: expand)
-                PlaybackControls(active: speaking, paused: paused, disabled: busy || empty || !canSpeak,
-                    speed: speed, startLabel: editable == nil ? L10n.text("Озвучить перевод") : L10n.text("Озвучить оригинал"),
-                    identifier: editable == nil ? "text.target.playback" : "text.source.playback",
-                    start: speak, stop: stop, pauseResume: pauseResume, selectSpeed: selectSpeed, unavailableHint: speechHint)
-                    .fixedSize(horizontal: true, vertical: false)
-                CopyTextButton(text: text, title: editable == nil ? L10n.text("Скопировать перевод") : L10n.text("Скопировать оригинал"))
-                    .accessibilityIdentifier(editable == nil ? "text.copy.target" : "text.copy.source")
-                TextShareButton(text: text, language: language, original: editable != nil, session: session).disabled(empty || busy)
-                    .accessibilityIdentifier(editable == nil ? "text.share.target" : "text.share.source")
-                Button(action: clear) {
-                    Image(systemName: AppPlatform.clearSymbol).frame(width: AppPlatform.clearControlSize, height: AppPlatform.clearControlSize)
-                }.katCloseControl().disabled(text.isEmpty)
-                    .accessibilityLabel(editable == nil ? L10n.text("Очистить перевод") : L10n.text("Очистить оригинал"))
-                    .accessibilityIdentifier(editable == nil ? "text.clear.target" : "text.clear.source")
+            #if os(iOS)
+            if typeSize.isAccessibilitySize {
+                HStack(spacing: 8) {
+                    languageLabel
+                    readingActions.dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                }
+                HStack(spacing: 12) {
+                    Spacer(minLength: 0)
+                    textActions
+                }.dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            } else {
+                inlineHeader
             }
-            .katDesktopIconFont()
+            #else
+            inlineHeader
+            #endif
+            if provisional {
+                HStack(spacing: 6) {
+                    ProgressView().controlSize(.small)
+                    Text(L10n.text("Предварительный перевод")).font(.caption).foregroundStyle(.secondary)
+                }.accessibilityIdentifier("text.online.preview")
+            }
             #if os(macOS)
             VStack(alignment: .leading, spacing: 8) {
                 if let editable {
@@ -139,9 +182,8 @@ private struct TextFieldPanel: View {
                     }
                 } else {
                     ScrollView {
-                        Text(empty ? L10n.text("Здесь появится перевод") : text).foregroundStyle(empty ? .secondary : .primary)
-                            .font(AppPlatform.translationFont)
-                            .frame(maxWidth: .infinity, alignment: .topLeading).textSelection(.enabled)
+                        resultText
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
                             .padding(.horizontal, 5)
                             .accessibilityIdentifier("text.translation.text")
                     }
@@ -159,14 +201,20 @@ private struct TextFieldPanel: View {
                     .font(AppPlatform.translationFont)
                     .accessibilityLabel(L10n.text("Текст оригинала")).disabled(busy).focused(editing)
             } else {
-                Text(empty ? L10n.text("Здесь появится перевод") : text).foregroundStyle(empty ? .secondary : .primary)
-                    .font(AppPlatform.translationFont)
-                    .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading).textSelection(.enabled)
+                resultText
+                    .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
                     .accessibilityIdentifier("text.translation.text")
+                if !busy, !empty, let language {
+                    PronunciationButton(text: text, language: language)
+                }
             }
             #endif
             HStack(alignment: .bottom, spacing: 12) {
                 #if os(macOS)
+                if editable == nil, !busy, !empty, let language {
+                    PronunciationButton(text: text, language: language)
+                        .fixedSize(horizontal: true, vertical: false)
+                }
                 if editable != nil {
                     Text(shortcuts.submitHint)
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)

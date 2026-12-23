@@ -1,6 +1,127 @@
 import XCTest
 
 final class TranslatorUITests: XCTestCase {
+    #if targetEnvironment(simulator)
+    @MainActor private func previewEvidence(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    @MainActor private func openPreviewCard(kat: XCUIApplication, shortcuts: XCUIApplication) {
+        continueAfterFailure = false
+        shortcuts.launch()
+        XCTAssertTrue(shortcuts.wait(for: .runningForeground, timeout: 15))
+        previewEvidence("00-before-welcome")
+        // Only dismiss the English first-launch information page. A Continue
+        // button alone could belong to a permission or account prompt.
+        let welcome = shortcuts.staticTexts.matching(NSPredicate(
+            format: "label IN %@", ["What’s New in Shortcuts", "What's New in Shortcuts"])).firstMatch
+        if welcome.waitForExistence(timeout: 8) {
+            let next = shortcuts.buttons.matching(NSPredicate(format: "label == %@", "Continue"))
+            guard next.count == 1, next.element.isEnabled, next.element.isHittable,
+                  shortcuts.state == .runningForeground, !shortcuts.alerts.firstMatch.exists,
+                  welcome.exists else {
+                return XCTFail("Unexpected Shortcuts welcome screen")
+            }
+            next.element.tap()
+            XCTAssertTrue(welcome.waitForNonExistence(timeout: 10))
+        }
+        previewEvidence("01-library-before-import")
+        XCTAssertFalse(shortcuts.alerts.firstMatch.exists)
+        XCTAssertFalse(shortcuts.buttons["Add Shortcut"].firstMatch.exists)
+        XCTAssertFalse(shortcuts.descendants(matching: .any)["Kat-preview"].firstMatch.exists)
+        kat.launchArguments += ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "ru",
+                                "-automaticModelLoad", "NO", "-showTechnicalInfo", "NO"]
+        kat.launch()
+        let settings = kat.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        XCTAssertTrue(kat.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
+        settings.tap()
+        XCTAssertTrue(kat.buttons["settings.setup"].waitForExistence(timeout: 10))
+        let screen = kat.buttons["settings.screenTranslation"]
+        XCTAssertTrue(screen.waitForExistence(timeout: 10))
+        screen.tap()
+        let add = kat.buttons["shortcut.Kat-preview"]
+        XCTAssertTrue(add.waitForExistence(timeout: 4))
+        XCTAssertTrue(add.isHittable)
+        add.tap()
+        guard shortcuts.wait(for: .runningForeground, timeout: 30) else {
+            return XCTFail("Shortcuts did not open")
+        }
+        let importButton = shortcuts.buttons["Add Shortcut"].firstMatch
+        let cancel = shortcuts.buttons["Cancel"].firstMatch
+        guard importButton.waitForExistence(timeout: 20),
+              shortcuts.staticTexts["Kat-preview"].firstMatch.exists,
+              shortcuts.state == .runningForeground, !shortcuts.alerts.firstMatch.exists,
+              cancel.isHittable else {
+            return XCTFail("Expected the Kat-preview import card")
+        }
+        previewEvidence("02-import-card")
+    }
+
+    /// Card-only smoke test. The workflow must be absent on the disposable simulator.
+    @MainActor func testKatPreviewImportFromSettings() throws {
+        guard ProcessInfo.processInfo.environment["KAT_SHORTCUTS_UI"] == "1" else {
+            throw XCTSkip("Requires a clean English-language simulator with Shortcuts")
+        }
+        let kat = XCUIApplication()
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        openPreviewCard(kat: kat, shortcuts: shortcuts)
+        let add = kat.buttons["shortcut.Kat-preview"]
+        let cancel = shortcuts.buttons["Cancel"].firstMatch
+        cancel.tap()
+        kat.activate()
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        XCTAssertTrue(add.isEnabled)
+        let back = kat.navigationBars.buttons.matching(NSPredicate(format: "label IN %@",
+            ["Настройки", "Settings", "Back", "Назад"])).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        kat.buttons["settings.iosShortcuts"].tap()
+        XCTAssertTrue(kat.buttons["shortcut.Kat-screen"].waitForExistence(timeout: 4))
+    }
+
+    #if KAT_PREVIEW_SYSTEM_TEST && KAT_CAMERA_FIXTURE
+    /// Only built for the disposable English simulator. No permission or account taps.
+    @MainActor func testKatPreviewSystem() throws {
+        let kat = XCUIApplication()
+        kat.launchEnvironment["KAT_CAMERA_CASE"] = "preview"
+        kat.launchArguments = ["-translationSource", "en", "-translationTarget", "ru",
+            "-automaticLanguage", "NO", "-selectedTranslationModel", "voxnexus-mt-06b-q4-0",
+            "-automaticSpeechVoice", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        openPreviewCard(kat: kat, shortcuts: shortcuts)
+        let install = shortcuts.buttons["Add Shortcut"].firstMatch
+        guard shortcuts.state == .runningForeground, !shortcuts.alerts.firstMatch.exists,
+              shortcuts.staticTexts["Kat-preview"].firstMatch.exists, install.isHittable else {
+            return XCTFail("Unexpected import screen")
+        }
+        install.tap()
+        XCTAssertTrue(install.waitForNonExistence(timeout: 15))
+        previewEvidence("03-after-import")
+        // iOS 27 can show the editor immediately after import. Confirm persistence
+        // from the library on a new launch instead of looking for a tile in the editor.
+        shortcuts.terminate()
+        verifySavedPreview(shortcuts)
+    }
+
+    @MainActor private func verifySavedPreview(_ shortcuts: XCUIApplication) {
+        shortcuts.launch()
+        let tile = shortcuts.descendants(matching: .any).matching(NSPredicate(
+            format: "label BEGINSWITH %@", "Kat-preview")).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 20))
+        XCTAssertFalse(shortcuts.buttons["Add Shortcut"].firstMatch.exists)
+        previewEvidence("04-saved-after-relaunch")
+    }
+
+    #endif
+    #endif
+
     /// Opt-in upgrade acceptance. Uses existing user-selected files; never plays sound.
     @MainActor func testNativeQ8UpgradeAndDiagnosticFiles() throws {
         guard ProcessInfo.processInfo.environment["KAT_Q8_UPGRADE"] == "1" else {
@@ -929,6 +1050,555 @@ final class TranslatorUITests: XCTestCase {
         app.activate()
         XCTAssertTrue(app.staticTexts["download-probe-complete"].waitForExistence(timeout: 140))
     }
+    /// Read-only draft changes on a fresh simulator; never submit a download or save user settings.
+    @MainActor func testDefaultTranslationGuideOpensSettings() throws {
+        #if targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.environment["KAT_DEFAULT_TRANSLATION_GUIDE"] == "1" else {
+            throw XCTSkip("Opt-in disposable simulator default translation guide validation")
+        }
+        continueAfterFailure = false
+        let kat=XCUIApplication()
+        let settingsApp=XCUIApplication(bundleIdentifier:"com.apple.Preferences")
+        defer { kat.terminate(); settingsApp.terminate() }
+        kat.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "en",
+            "-AppleLanguages", "(en)", "-automaticModelLoad", "NO"]
+        kat.launch()
+        let settings=kat.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
+        settings.tap()
+        let guide=kat.buttons["settings.systemTranslation"]
+        XCTAssertTrue(guide.waitForExistence(timeout:10))
+        for _ in 0..<8 where !guide.isHittable { kat.swipeUp() }
+        XCTAssertTrue(guide.isHittable)
+        guide.tap()
+        let path=kat.staticTexts["systemTranslation.path"]
+        XCTAssertTrue(path.waitForExistence(timeout:10))
+        XCTAssertTrue(path.label.contains("Default Apps"),path.label)
+        let modelInfo=kat.staticTexts["systemTranslation.localModels"]
+        XCTAssertTrue(modelInfo.exists)
+        XCTAssertTrue(modelInfo.label.contains("system language packs"))
+        let open=kat.buttons["systemTranslation.openSettings"]
+        for _ in 0..<8 where !open.isHittable { kat.swipeUp() }
+        XCTAssertTrue(open.isHittable)
+        let shot=XCTAttachment(screenshot:kat.screenshot());shot.name="default-translation-guide";shot.lifetime = .keepAlways;add(shot)
+        open.tap()
+        XCTAssertTrue(settingsApp.wait(for:.runningForeground,timeout:15))
+        // Foreground can arrive before Settings has navigated to the requested panel.
+        let direct=settingsApp.navigationBars["Default Apps"].waitForExistence(timeout:12)
+        let target=XCTAttachment(screenshot:settingsApp.screenshot());target.name="default-apps-settings";target.lifetime = .keepAlways;add(target)
+        print("DEFAULT_TRANSLATION_GUIDE_DIRECT",direct)
+        print("DEFAULT_TRANSLATION_GUIDE_SETTINGS_OPENED")
+        if !direct, settingsApp.navigationBars["Settings"].exists {
+            // Validate the documented manual fallback without selecting a default app.
+            let apps=settingsApp.buttons.matching(NSPredicate(format:"label == %@", "Apps")).firstMatch
+            for _ in 0..<8 where !apps.isHittable { settingsApp.swipeUp() }
+            if apps.isHittable {
+                apps.tap()
+                let defaults=settingsApp.buttons.matching(NSPredicate(format:"label == %@", "Default Apps")).firstMatch
+                if defaults.waitForExistence(timeout:8) && defaults.isHittable {
+                    defaults.tap()
+                    let manual=settingsApp.navigationBars["Default Apps"].waitForExistence(timeout:8)
+                    print("DEFAULT_TRANSLATION_GUIDE_MANUAL",manual)
+                    if manual {
+                        let shot=XCTAttachment(screenshot:settingsApp.screenshot());shot.name="default-apps-manual";shot.lifetime = .keepAlways;add(shot)
+                    }
+                }
+            }
+        }
+        // No app selection or permission changes.
+        #else
+        throw XCTSkip("Simulator only")
+        #endif
+    }
+
+    #if targetEnvironment(simulator) && KAT_TEXT_INTENT_TEST
+    @MainActor func testSpeakLatestIntentWithNoResultDoesNotStartAnyWork() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_SPEECH_INTENT_TEST"]="1"
+        app.launchEnvironment["KAT_TEXT_INTENT_TEST"]="0"
+        app.launchEnvironment["KAT_DIRECTION_INTENT_TEST"]="0"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-automaticSpeechVoice","NO","-automaticSpeechText","NO","-chatGPTTranslationMode","offline",
+            "-historyRecordText","NO","-historyRecordAudio","NO","-historyRecordImages","NO"]
+        app.launch()
+        let speak=app.buttons["fixture.speech.latest"]
+        XCTAssertTrue(speak.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:speak)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
+        speak.tap()
+        let message=app.staticTexts["There is no completed translation to speak in this session."]
+        XCTAssertTrue(message.waitForExistence(timeout:10))
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        XCTAssertFalse(app.buttons["processing.cancel"].exists)
+        print("SPEAK_LATEST_EMPTY_PASS")
+    }
+
+    @MainActor func testDirectionIntentMatchesSwapAndPreservesDraft() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_DIRECTION_INTENT_TEST"]="1"
+        app.launchEnvironment["KAT_TEXT_INTENT_TEST"]="0"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+            "-twoWayTranslation","YES","-automaticSpeechVoice","NO","-automaticSpeechText","NO","-chatGPTTranslationMode","offline"]
+        app.launch()
+        let mode=app.segmentedControls.buttons["Text"]
+        XCTAssertTrue(mode.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:mode)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed);mode.tap()
+        let source=app.buttons["language.source"], target=app.buttons["language.target"]
+        func checkDirection(_ from:String,_ to:String) {
+            let fromCheck=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",from),object:source)
+            let toCheck=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",to),object:target)
+            XCTAssertEqual(XCTWaiter.wait(for:[fromCheck,toCheck],timeout:15),.completed)
+        }
+        checkDirection("en","ru")
+        let editor=app.textViews["Original text"]
+        XCTAssertTrue(editor.waitForExistence(timeout:10));editor.tap();editor.typeText("My old draft")
+        let typed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@", "My old draft"),object:editor)
+        XCTAssertEqual(XCTWaiter.wait(for:[typed],timeout:10),.completed)
+        if app.buttons["Hide keyboard"].exists { app.buttons["Hide keyboard"].tap() }
+        let swap=app.buttons["fixture.direction.swap"]
+        XCTAssertTrue(swap.waitForExistence(timeout:10));swap.tap()
+        checkDirection("ru","en")
+        XCTAssertEqual(editor.value as? String,"My old draft")
+        let additional=app.buttons["translation.additional"]
+        XCTAssertTrue(additional.waitForExistence(timeout:10))
+        for _ in 0..<8 where !additional.isHittable { app.swipeUp() }
+        additional.tap()
+        let twoWay=app.switches["language.twoWay"]
+        XCTAssertTrue(twoWay.waitForExistence(timeout:10));XCTAssertEqual(twoWay.value as? String,"0")
+        additional.tap()
+        swap.tap()
+        checkDirection("en","ru")
+        XCTAssertEqual(editor.value as? String,"My old draft")
+        XCTAssertFalse(app.buttons["processing.cancel"].exists)
+        print("DIRECTION_INTENT_PASS")
+    }
+
+    @MainActor func testTextIntentPrefillsAndProtectsAnExistingDraft() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_TEXT_INTENT_TEST"]="1"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+            "-automaticSpeechVoice","NO","-automaticSpeechText","NO","-chatGPTTranslationMode","offline",
+            "-historyRecordText","NO","-historyRecordAudio","NO","-historyRecordImages","NO"]
+        app.launch()
+        let first=app.buttons["fixture.text.one"]
+        XCTAssertTrue(first.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:first)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
+        first.tap()
+        let editor=app.textViews["Original text"]
+        XCTAssertTrue(editor.waitForExistence(timeout:20))
+        func assertDraft(_ text:String) {
+            let value=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",text),object:editor)
+            XCTAssertEqual(XCTWaiter.wait(for:[value],timeout:15),.completed)
+        }
+        assertDraft("Good morning")
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        let second=app.buttons["fixture.text.two"]
+        second.tap()
+        let confirm=app.alerts["Replace the current text?"]
+        XCTAssertTrue(confirm.waitForExistence(timeout:10))
+        confirm.buttons["Cancel"].tap()
+        assertDraft("Good morning")
+        second.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout:10))
+        confirm.buttons["Replace"].tap()
+        assertDraft("Second message")
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        app.buttons["fixture.text.empty"].tap()
+        XCTAssertTrue(app.staticTexts["Pass non-empty text up to 1 MB."].waitForExistence(timeout:10))
+        assertDraft("Second message")
+        XCTAssertFalse(app.buttons["processing.cancel"].exists)
+        print("TEXT_INTENT_DRAFT_PASS")
+    }
+    #endif
+
+    @MainActor func testTextShortcutDiscoverabilityInSystemShortcuts() throws {
+        #if targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.environment["KAT_TEXT_SHORTCUT_PAGE"] == "1" else {
+            throw XCTSkip("Opt-in disposable simulator with the Shortcuts app")
+        }
+        continueAfterFailure = false
+        let kat=XCUIApplication()
+        let shortcuts=XCUIApplication(bundleIdentifier:"com.apple.shortcuts")
+        defer { kat.terminate(); shortcuts.terminate() }
+        shortcuts.launch()
+        XCTAssertTrue(shortcuts.wait(for:.runningForeground,timeout:15))
+        let welcome=shortcuts.staticTexts.matching(NSPredicate(format:"label IN %@",["What’s New in Shortcuts","What's New in Shortcuts"])).firstMatch
+        if welcome.waitForExistence(timeout:8) {
+            let next=shortcuts.buttons.matching(NSPredicate(format:"label == %@", "Continue"))
+            guard next.count==1, next.element.isEnabled, next.element.isHittable,
+                  !shortcuts.alerts.firstMatch.exists, welcome.exists else { return XCTFail("Unexpected welcome screen") }
+            next.element.tap()
+            XCTAssertTrue(welcome.waitForNonExistence(timeout:10))
+        }
+        kat.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)","-automaticModelLoad","NO"]
+        kat.launch()
+        let settings=kat.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
+        settings.tap()
+        let shortcutsMenu=kat.buttons["settings.iosShortcuts"]
+        XCTAssertTrue(shortcutsMenu.waitForExistence(timeout:10));shortcutsMenu.tap()
+        let actions=kat.descendants(matching:.any)["shortcut.openKatActions"].firstMatch
+        // A clipped system link may be considered hittable while its actual
+        // button lies below the list viewport. Reveal the entire control first.
+        for _ in 0..<8 {
+            if actions.exists && actions.isHittable &&
+                actions.frame.minY > kat.frame.minY + 110 && actions.frame.maxY < kat.frame.maxY - 28 { break }
+            kat.swipeUp()
+        }
+        XCTAssertTrue(actions.exists && actions.isHittable)
+        XCTAssertLessThan(actions.frame.maxY,kat.frame.maxY-28)
+        XCTAssertGreaterThan(actions.frame.minY,kat.frame.minY+110)
+        print("TEXT_SHORTCUT_LINK_GEOMETRY",actions.frame,kat.frame)
+        let help=XCTAttachment(screenshot:kat.screenshot());help.name="text-intent-help";help.lifetime = .keepAlways;add(help)
+        actions.tap()
+        let opened=shortcuts.wait(for:.runningForeground,timeout:20)
+        if !opened {
+            let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name="text-shortcuts-link-not-opened";shot.lifetime = .keepAlways;add(shot)
+        }
+        XCTAssertTrue(opened)
+        let item=shortcuts.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@ OR label CONTAINS %@", "Open text in Kat", "Открыть текст в Kat")).firstMatch
+        let found=item.waitForExistence(timeout:15)
+        let swap=shortcuts.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@ OR label CONTAINS %@", "Swap languages in Kat", "Поменять языки Kat местами")).firstMatch
+        let speech=shortcuts.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@ OR label CONTAINS %@", "Speak last translation", "Озвучить последний перевод Kat")).firstMatch
+        let foundSwap=swap.waitForExistence(timeout:10)
+        let foundSpeech=speech.waitForExistence(timeout:10)
+        let result=XCTAttachment(screenshot:shortcuts.screenshot());result.name="text-intent-system-shortcuts";result.lifetime = .keepAlways;add(result)
+        print("TEXT_SHORTCUT_PAGE_OPENED foundAction=\(found) swap=\(foundSwap) speech=\(foundSpeech)")
+        XCTAssertTrue(found && foundSwap && foundSpeech)
+        // The user explicitly runs/configures the shortcut; do not press a tile,
+        // agree to a system permission or save a shortcut in this test.
+        #else
+        throw XCTSkip("Simulator only")
+        #endif
+    }
+
+    @MainActor func testEnglishPronunciationSheetUsesBundledDictionary() throws {
+        #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
+        guard ProcessInfo.processInfo.environment["KAT_TYPOGRAPHY_TEST"] == "1" else {
+            throw XCTSkip("Opt-in simulator rendering-only pronunciation fixture")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_PRONUNCIATION_TEST"] = "1"
+        app.launchArguments = ["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+             "-automaticModelLoad","NO","-historyRecordText","NO","-historyRecordAudio","NO"]
+        app.launch()
+        let button = app.buttons["translation.pronunciation"]
+        XCTAssertTrue(button.waitForExistence(timeout: 30)); button.tap()
+        let reading = app.staticTexts["pronunciation.reading"]
+        XCTAssertTrue(reading.waitForExistence(timeout: 20))
+        let russian = app.buttons["Russian letters"]
+        for _ in 0..<10 where !russian.isHittable { app.swipeUp() }
+        XCTAssertTrue(russian.isHittable)
+        russian.tap()
+        let russianReady = XCTNSPredicateExpectation(predicate: NSPredicate(format:"label == %@", "че́кинг зэ во́йсоувэр ав зэ трэнзлэ́йшэн."), object: reading)
+        XCTAssertEqual(XCTWaiter.wait(for:[russianReady], timeout:10), .completed, reading.label)
+        previewEvidence("pronunciation-english-russian")
+        let ipa = app.buttons["IPA"]
+        XCTAssertTrue(ipa.isHittable); ipa.tap()
+        let ipaReady = XCTNSPredicateExpectation(predicate: NSPredicate(format:"label == %@", "tʃɛkɪŋ ðə vɔɪsoʊvɚ ʌv ðə tɹænzleɪʃən."), object: reading)
+        XCTAssertEqual(XCTWaiter.wait(for:[ipaReady], timeout:10), .completed, reading.label)
+        previewEvidence("pronunciation-english-ipa")
+        print("PRONUNCIATION_ENGLISH_PASS")
+        #else
+        throw XCTSkip("Simulator pronunciation fixture only")
+        #endif
+    }
+
+    @MainActor func testThaiPronunciationSheetRetainsNumberAndTones() throws {
+        #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
+        guard ProcessInfo.processInfo.environment["KAT_TYPOGRAPHY_TEST"] == "1" else {
+            throw XCTSkip("Opt-in simulator pronunciation fixture")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_PRONUNCIATION_TEST"] = "thai"
+        app.launchArguments = ["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+             "-automaticModelLoad","NO","-historyRecordText","NO","-historyRecordAudio","NO","-showCyrillicGuide","NO"]
+        app.launch()
+        let button = app.buttons["translation.pronunciation"]
+        XCTAssertTrue(button.waitForExistence(timeout: 30)); button.tap()
+        let reading = app.staticTexts["pronunciation.reading"]
+        XCTAssertTrue(reading.waitForExistence(timeout: 30))
+        let expected = "ra:→ kha:→ ha:↘ phan→ ha:↘ ro:y˥ so:ng↗ ba:t˩"
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format:"label == %@", expected), object: reading)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready], timeout:20), .completed, reading.label)
+        print("PRONUNCIATION_THAI_NUMBER_PASS")
+        #else
+        throw XCTSkip("Simulator pronunciation fixture only")
+        #endif
+    }
+
+    @MainActor func testSettingsTypographyAndShortcutNavigation() throws {
+        #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
+        guard ProcessInfo.processInfo.environment["KAT_TYPOGRAPHY_TEST"] == "1" else {
+            throw XCTSkip("Opt-in simulator rendering-only typography fixture")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_TYPOGRAPHY_TEST"] = "1"
+        app.launchArguments = ["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+             "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+             "-recognitionPreference","whisper","-twoWayTranslation","YES","-translationAuto","NO",
+             "-selectedTranslationModel","voxnexus-mt-06b-q4-0","-automaticSpeechVoice","YES","-automaticSpeechText","YES",
+             "-historyRecordText","NO","-historyRecordAudio","NO","-chatGPTTranslationMode","offline"]
+        app.launch()
+        for mode in ["Voice", "Text"] {
+            let item = app.segmentedControls.buttons[mode]
+            XCTAssertTrue(item.waitForExistence(timeout: 90))
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format:"enabled == true AND hittable == true"),object:item)
+            XCTAssertEqual(XCTWaiter.wait(for:[ready], timeout:90), .completed)
+            if mode != "Voice" { item.tap() }
+            let additional = app.buttons["translation.additional"]
+            XCTAssertTrue(additional.waitForExistence(timeout: 20))
+            for _ in 0..<8 where !additional.isHittable { app.swipeUp() }
+            XCTAssertTrue(additional.isHittable)
+            if !app.switches["language.twoWay"].exists { additional.tap() }
+            for tag in ["language.twoWay", "language.automaticSpeech"] {
+                let row = app.switches[tag]
+                XCTAssertTrue(row.waitForExistence(timeout: 10))
+                for _ in 0..<9 where !row.isHittable { app.swipeUp() }
+                XCTAssertTrue(row.isHittable, tag)
+                let shot = XCTAttachment(screenshot: row.screenshot())
+                shot.name = "typography-\(mode)-\(tag)"
+                shot.lifetime = .keepAlways
+                add(shot)
+            }
+            previewEvidence("typography-\(mode)-workspace")
+            print("TYPOGRAPHY_OPTIONS_PRESENT \(mode)")
+        }
+        // Root settings contain uniform categories, not an inline installation card.
+        let settings = app.buttons["settings.open"]
+        for _ in 0..<8 where !settings.isHittable { app.swipeDown() }
+        XCTAssertTrue(settings.isHittable); settings.tap()
+        let screen = app.buttons["settings.screenTranslation"]
+        XCTAssertFalse(app.buttons["shortcut.Kat-preview"].exists)
+        XCTAssertFalse(app.buttons["shortcut.pickScreenshot"].exists)
+        previewEvidence("typography-settings-root")
+        // SwiftUI's lazy list does not create offscreen accessibility rows
+        // at the largest fonts; actually scroll to the destination.
+        for _ in 0..<12 where !screen.isHittable { app.swipeUp() }
+        XCTAssertTrue(screen.exists && screen.isHittable)
+        XCTAssertFalse(app.buttons["shortcut.Kat-preview"].exists)
+        XCTAssertFalse(app.buttons["shortcut.pickScreenshot"].exists)
+        previewEvidence("typography-settings-screen-row")
+        screen.tap()
+        let add = app.buttons["shortcut.Kat-preview"]
+        for _ in 0..<10 where !add.isHittable { app.swipeUp() }
+        XCTAssertTrue(add.exists && add.isHittable)
+        let picker = app.buttons["shortcut.pickScreenshot"]
+        for _ in 0..<10 where !picker.isHittable { app.swipeUp() }
+        XCTAssertTrue(picker.isHittable)
+        previewEvidence("typography-screen-translation")
+        print("TYPOGRAPHY_ROOT_NAVIGATION_PASS")
+        #else
+        throw XCTSkip("Simulator typography fixture only")
+        #endif
+    }
+
+    @MainActor func testStoredBooleanOverridesForTwoWayAndAutoModel() throws {
+        #if targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.environment["KAT_BOOLEAN_OVERRIDES"] == "1" else {
+            throw XCTSkip("Opt-in disposable simulator preference decoding check")
+        }
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        for enabled in [false,true] {
+            let yesNo=enabled ? "YES" : "NO"
+            app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+                "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+                "-translationAuto",yesNo,"-selectedTranslationModel","voxnexus-mt-06b-q4-0",
+                "-twoWayTranslation",yesNo,"-automaticSpeechVoice","NO","-automaticSpeechText","NO","-chatGPTTranslationMode","offline"]
+            app.launch()
+            let mode=app.segmentedControls.buttons["Text"]
+            XCTAssertTrue(mode.waitForExistence(timeout:90))
+            let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:mode)
+            XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed); mode.tap()
+            let additional=app.buttons["translation.additional"]
+            XCTAssertTrue(additional.waitForExistence(timeout:15))
+            for _ in 0..<8 where !additional.isHittable { app.swipeUp() }
+            XCTAssertTrue(additional.isHittable); additional.tap()
+            let twoWay=app.switches["language.twoWay"]
+            XCTAssertTrue(twoWay.waitForExistence(timeout:15))
+            XCTAssertEqual(twoWay.value as? String,enabled ? "1" : "0")
+            let speech=app.switches["language.automaticSpeech"]
+            if speech.exists { XCTAssertEqual(speech.value as? String,"0") }
+            let settings=app.buttons["Settings"]
+            XCTAssertTrue(settings.waitForExistence(timeout:15));settings.tap()
+            let setup=app.buttons["settings.setup"]
+            XCTAssertTrue(setup.waitForExistence(timeout:10));setup.tap()
+            let picker=app.descendants(matching:.any)["setup.translation.picker"].firstMatch
+            XCTAssertTrue(picker.waitForExistence(timeout:90))
+            let selection=picker.label+" "+(picker.value as? String ?? "")
+            XCTAssertTrue(selection.contains(enabled ? "Auto" : "VoxNexus"),selection)
+            print("BOOLEAN_OVERRIDE_PASS twoWay=\(enabled) auto=\(selection)")
+            app.terminate()
+        }
+        print("BOOLEAN_OVERRIDES_PASS")
+        #else
+        throw XCTSkip("Simulator only")
+        #endif
+    }
+
+    @MainActor func testSetupRemainingSizeTracksModelAndSpeechDraft() throws {
+        #if targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.environment["KAT_SETUP_SIZE_CHECK"] == "1" else {
+            throw XCTSkip("Opt-in disposable simulator setup size check")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "en",
+            "-AppleLanguages", "(en)", "-automaticModelLoad", "NO", "-translationSource", "ru", "-translationTarget", "en"]
+        app.launch()
+        let settings = app.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 90))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 90), .completed)
+        settings.tap()
+        let setup = app.buttons["settings.setup"]
+        XCTAssertTrue(setup.waitForExistence(timeout: 10)); setup.tap()
+        let search = app.textFields["setup.search.targets"]
+        XCTAssertTrue(search.waitForExistence(timeout: 120))
+        let scroll = app.scrollViews.containing(.textField, identifier: "setup.search.targets").firstMatch
+        let bar = app.otherElements["setup.bar"]
+        func viewport() -> CGRect {
+            var visible = scroll.frame.intersection(app.frame)
+            let navigation = app.navigationBars.firstMatch
+            if navigation.exists, navigation.frame.maxY > visible.minY, navigation.frame.maxY < visible.maxY {
+                let bottom=visible.maxY
+                visible.origin.y=navigation.frame.maxY
+                visible.size.height=bottom-visible.minY
+            }
+            // The accessibility-size footer is part of the scroll content.
+            if bar.exists && !scroll.descendants(matching: .any)["setup.bar"].exists &&
+                bar.frame.minY > visible.minY {
+                visible.size.height = min(visible.maxY,bar.frame.minY) - visible.minY
+            }
+            return visible
+        }
+        func show(_ element: XCUIElement) {
+            for _ in 0..<20 {
+                let v=viewport()
+                if element.exists && element.isHittable && v.insetBy(dx:0,dy:8).contains(CGPoint(x:element.frame.midX,y:element.frame.midY)) { return }
+                let up = !element.exists || element.frame.midY >= v.midY
+                let from = CGPoint(x:v.midX,y:v.minY+v.height*(up ? 0.78 : 0.25))
+                let to = CGPoint(x:v.midX,y:v.minY+v.height*(up ? 0.25 : 0.78))
+                let origin=app.coordinate(withNormalizedOffset:.zero)
+                origin.withOffset(CGVector(dx:from.x-app.frame.minX,dy:from.y-app.frame.minY))
+                    .press(forDuration:0.1,thenDragTo:origin.withOffset(CGVector(dx:to.x-app.frame.minX,dy:to.y-app.frame.minY)))
+            }
+            let shot=XCTAttachment(screenshot:app.screenshot());shot.name="setup-element-unreachable";shot.lifetime = .keepAlways;add(shot)
+            XCTFail("Unreachable \(element.identifier): \(element.frame), viewport \(viewport())")
+        }
+        let bytes = app.staticTexts["setup.bytes"]
+        func label() -> String {
+            XCTAssertTrue(bytes.waitForExistence(timeout: 20))
+            XCTAssertFalse(bytes.label.contains("Verifying models"), bytes.label)
+            return bytes.label
+        }
+        let recognition = app.switches["setup.recognition"]
+        let speech = app.switches["setup.speech"]
+        func setSwitch(_ element: XCUIElement, _ on: Bool) {
+            let desired = on ? "1" : "0"
+            XCTAssertTrue(element.isHittable)
+            let before = element.value as? String ?? "?"
+            if before != desired {
+                let shot=XCTAttachment(screenshot:app.screenshot());shot.name="setup-\(element.identifier)-before";shot.lifetime = .keepAlways;add(shot)
+                print("SETUP_SWITCH_GEOMETRY",element.identifier,element.frame,"viewport",viewport())
+                element.tap()
+                let changed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",desired),object:element)
+                if XCTWaiter.wait(for:[changed],timeout:2) != .completed {
+                    element.coordinate(withNormalizedOffset:CGVector(dx:0.92,dy:0.5)).tap()
+                    let trailing=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",desired),object:element)
+                    _=XCTWaiter.wait(for:[trailing],timeout:2)
+                }
+            }
+            let after = element.value as? String ?? "?"
+            print("SETUP_SWITCH",element.identifier,before,"->",after)
+            if after != desired {
+                let shot=XCTAttachment(screenshot:app.screenshot());shot.name="setup-\(element.identifier)-after";shot.lifetime = .keepAlways;add(shot)
+            }
+            XCTAssertEqual(after,desired)
+        }
+        show(recognition); setSwitch(recognition,false)
+        show(speech); setSwitch(speech,false)
+        XCTAssertEqual(recognition.value as? String,"0")
+        XCTAssertEqual(speech.value as? String,"0")
+        let picker = app.descendants(matching: .any)["setup.translation.picker"].firstMatch
+        show(picker)
+        func select(_ title: String) {
+            show(picker); picker.tap()
+            let candidate = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+            XCTAssertTrue(candidate.waitForExistence(timeout: 10), title)
+            candidate.tap()
+        }
+        select("VoxNexus · 0.6B")
+        let vox=label()
+        select("Index-Translate 9B · MTP2")
+        let index=label()
+        func mb(_ value: String) throws -> Double {
+            if !value.hasPrefix("Remaining download:") && !value.hasPrefix("Remaining preparation:") {
+                XCTAssertTrue(value.lowercased().contains("downloaded"),value)
+                return 0
+            }
+            let parts=value.split(whereSeparator: { $0.isWhitespace })
+            let amount=try XCTUnwrap(Double(parts[parts.count-2].replacingOccurrences(of:",",with:"")))
+            return parts.last=="GB" ? amount*1000 : amount
+        }
+        XCTAssertLessThanOrEqual(try mb(vox),363.0,vox)
+        XCTAssertGreaterThan(try mb(index),5000,index)
+        XCTAssertEqual(recognition.value as? String,"0")
+        XCTAssertEqual(speech.value as? String,"0")
+        select("VoxNexus · 0.6B")
+        XCTAssertEqual(label(),vox)
+        print("SETUP_SIZE_MODEL_VOX",vox,"INDEX",index)
+        // Return to speech switches within the actual scroll viewport.
+        show(recognition)
+        setSwitch(recognition,true)
+        let withASR=label()
+        XCTAssertGreaterThan(try mb(withASR),try mb(vox))
+        setSwitch(recognition,false)
+        XCTAssertEqual(label(),vox)
+        print("SETUP_SIZE_WITH_ASR",withASR,"WITHOUT",vox)
+        let action=app.buttons["setup.download"]
+        let inline=scroll.descendants(matching: .any)["setup.bar"].exists
+        if inline { show(bytes); show(action) }
+        XCTAssertTrue(bytes.exists)
+        XCTAssertTrue(action.isHittable)
+        print("SETUP_ACTION_REACHABLE",action.frame,"viewport",viewport())
+        if inline {
+            let shot=XCTAttachment(screenshot:app.screenshot());shot.name="setup-inline-action";shot.lifetime = .keepAlways;add(shot)
+        }
+        let later=app.buttons["Later"]
+        XCTAssertTrue(later.waitForExistence(timeout: 10))
+        later.tap()
+        XCTAssertFalse(bytes.exists)
+        print("SETUP_DRAFT_SIZE_PASS")
+        #else
+        throw XCTSkip("Simulator only")
+        #endif
+    }
+
     @MainActor func testLanguageSetupDependenciesAndSearch() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
@@ -1462,6 +2132,42 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         XCTAssertTrue(app.staticTexts["model.current"].label.contains("Qwen"))
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "automatic-model-ready"; shot.lifetime = .keepAlways; add(shot)
+    }
+
+    @MainActor func testCachedLanguagePickerNativeSearchFavoriteAndSelection() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-appInterfaceLanguage", "en", "-selectedTranslationModel", "index-translate-9b-q4km",
+            "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
+        app.launch(); defer { app.terminate() }
+        let target = app.buttons["language.target"]
+        XCTAssertTrue(target.waitForExistence(timeout: 60))
+        target.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        search.tap(); search.typeText("tieng")
+        let option = app.buttons["language.option.vi"]
+        let star = app.buttons["language.favorite.vi"]
+        XCTAssertTrue(option.waitForExistence(timeout: 10), "Accentless search matches the native Vietnamese name")
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        let wasFavorite = (star.value as? String) == "Favorite"
+        if !wasFavorite { star.tap() }
+        XCTAssertEqual(star.value as? String, "Favorite")
+        XCTAssertTrue(search.exists)
+        option.tap()
+        XCTAssertTrue(target.waitForExistence(timeout: 10))
+        XCTAssertEqual(target.value as? String, "vi")
+        target.tap()
+        XCTAssertTrue(app.buttons["language.option.vi"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.buttons["language.favorite.vi"].value as? String, "Favorite")
+        if !wasFavorite { app.buttons["language.favorite.vi"].tap() }
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "cached-language-picker"; shot.lifetime = .keepAlways; add(shot)
+        app.buttons["language.close"].tap()
+        print("IOS_CACHED_LANGUAGE_PICKER_PASS")
     }
 
     @MainActor func testFavoriteLanguagesPersistAcrossPickersAndRelaunch() throws {
@@ -2277,6 +2983,1167 @@ final class TranslatorUITests: XCTestCase {
             XCTAssertEqual(editor.value as? String ?? "", "")
         XCTAssertFalse(app.buttons["Скопировать оригинал"].isEnabled)
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Clear field and pinned translate action"; shot.lifetime = .keepAlways; add(shot)
+    }
+
+    #if targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+    @MainActor func testSettingsRecognitionPackage() async throws {
+        continueAfterFailure = false
+        let env = ProcessInfo.processInfo.environment
+        let port = try XCTUnwrap(UInt16(env["KAT_TEST_PORT"] ?? ""))
+        XCTAssertGreaterThan(port, 1023)
+        let route = try XCTUnwrap(UUID(uuidString: env["KAT_TEST_ROUTE_recognition"] ?? ""))
+        func signal(_ event: String) async throws {
+            let url = try XCTUnwrap(URL(string: "http://127.0.0.1:\(port)/\(route.uuidString)/\(event)"))
+            var request = URLRequest(url: url, timeoutInterval: 12)
+            request.httpMethod = "POST"
+            let (_, response) = try await URLSession.shared.data(for: request)
+            XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 204, event)
+        }
+
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "ru", "-AppleLanguages", "(en)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-automaticSpeechText", "NO", "-automaticSpeechVoice", "NO", "-chatGPTTranslationMode", "offline"]
+        for key in ["KAT_TEST_PORT", "KAT_TEST_ROUTE_recognition", "KAT_TEST_GZIP_SIZE", "KAT_TEST_GZIP_HASH"] {
+            app.launchEnvironment[key] = try XCTUnwrap(env[key])
+        }
+        let download = app.buttons["model.download.kat-loopback-asr"]
+        let installed = app.descendants(matching: .any)["model.installed.kat-loopback-asr"].firstMatch
+        let pause = app.buttons["Пауза"].firstMatch
+        let cancel = app.buttons["model.cancel.kat-loopback-asr"]
+        let note = app.staticTexts["model.download.stalled"]
+        func reveal(_ element: XCUIElement) {
+            for _ in 0..<12 {
+                if element.exists && element.isHittable && element.frame.midY < app.frame.height * 0.62 { return }
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.79))
+                    .press(forDuration: 0.12, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.51)))
+            }
+            XCTAssertTrue(element.isHittable)
+        }
+        func recognition(_ target: XCUIElement) {
+            let settings = app.buttons["settings.open"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 35))
+            XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+            XCTAssertTrue(settings.wait(for: \.isEnabled, toEqual: true, timeout: 20))
+            settings.tap()
+            for id in ["settings.category.models", "settings.category.recognitionModels"] {
+                let button = app.buttons[id]
+                XCTAssertTrue(button.waitForExistence(timeout: 10))
+                if !button.isHittable { reveal(button) }
+                button.tap()
+            }
+            reveal(target)
+        }
+        func progress(_ percent: Int) -> XCUIElement {
+            app.otherElements.matching(NSPredicate(format: "label == 'Загрузка' AND value BEGINSWITH %@",
+                                                    String(percent))).firstMatch
+        }
+
+        if let pair = env["KAT_TEST_ASR_PAIR"] {
+            app.launchEnvironment["KAT_TEST_ASR_PAIR"] = pair
+            app.launchArguments += ["-translationSource", "ru", "-translationTarget", "es",
+                                    "-recognitionPreference", "tinyASR"]
+            let east = "asr-tinyasr-en-ru-uk-v8"
+            let latin = "asr-tinyasr-en-es-it-pt-v8"
+            let (selected, other) = pair != "manual" ? (east, latin) : (latin, east)
+            let start = app.buttons["test.recognition.pair"]
+            let resume = app.buttons["model.download." + selected]
+            let sibling = app.descendants(matching: .any)["model.installed." + other].firstMatch
+            let ready = app.descendants(matching: .any)["model.installed." + selected].firstMatch
+            app.launch()
+            defer { app.terminate() }
+            recognition(start)
+            try await signal("begin")
+            start.tap()
+            XCTAssertTrue(progress(25).waitForExistence(timeout: 25))
+            try await signal("both")
+            // On large text the sibling row may be outside the lazily rendered list.
+            func show(_ element: XCUIElement, above: Bool = false) {
+                if above {
+                    for _ in 0..<6 {
+                        if element.exists && element.isHittable { break }
+                        app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.41))
+                            .press(forDuration: 0.15, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.72)))
+                    }
+                } else { reveal(element) }
+                XCTAssertTrue(element.isHittable)
+            }
+            let stop = app.buttons["model.pause." + selected]
+            show(stop)
+            XCTAssertEqual(stop.label, "Пауза")
+            XCTAssertGreaterThanOrEqual(stop.frame.height, 44)
+            previewEvidence("81-both-" + pair)
+            stop.tap()
+            XCTAssertTrue(app.staticTexts["На паузе"].waitForExistence(timeout: 12))
+            show(resume)
+            XCTAssertEqual(resume.label, "Продолжить скачивание")
+            XCTAssertTrue(resume.isEnabled)
+            if pair != "manual" { XCTAssertFalse(app.buttons["model.cancel." + selected].exists) }
+            previewEvidence("82-paused-" + pair)
+            try await signal("paused")
+            if pair == "parallel" {
+                resume.tap()
+                // Installing removes the progress and action rows. The new label can end
+                // up above the visible list even though the next package has not moved.
+                if !ready.waitForExistence(timeout: 4) { show(ready, above: true) }
+                XCTAssertTrue(ready.exists)
+                try await signal("resumed")
+                previewEvidence("83-resumed-" + pair)
+                show(sibling)
+                try await signal("restored")
+                previewEvidence("85-ready-" + pair)
+                return
+            }
+            show(sibling, above: pair == "manual")
+            try await signal("sibling")
+            previewEvidence("83-sibling-" + pair)
+            app.terminate()
+            app.launch()
+            recognition(resume)
+            XCTAssertTrue(resume.isEnabled)
+            XCTAssertEqual(resume.label, "Продолжить скачивание")
+            try await signal("reopened")
+            previewEvidence("84-reopened-" + pair)
+            resume.tap()
+            XCTAssertTrue(ready.waitForExistence(timeout: 30))
+            try await signal("restored")
+            previewEvidence("85-ready-" + pair)
+            return
+        }
+
+        app.launch()
+        defer { app.terminate() }
+        recognition(download)
+        XCTAssertEqual(download.label, "Скачать")
+        previewEvidence("71-initial-group")
+        try await signal("begin")
+        download.tap()
+        XCTAssertTrue(progress(25).waitForExistence(timeout: 30))
+        XCTAssertFalse(note.exists)
+        previewEvidence("72-quarter-group")
+        try await Task.sleep(for: .seconds(32))
+        XCTAssertTrue(note.waitForExistence(timeout: 6))
+        previewEvidence("73-stalled-group")
+        func cancelAndRetry(_ screenshot: String) async throws {
+            if !cancel.isHittable { reveal(cancel) }
+            XCTAssertEqual(cancel.label, "Отменить скачивание")
+            cancel.tap()
+            XCTAssertTrue(download.wait(for: \.label, toEqual: "Скачать", timeout: 12))
+            XCTAssertTrue(download.isEnabled)
+            XCTAssertFalse(cancel.exists)
+            XCTAssertFalse(note.exists)
+            try await signal("cancelled")
+            previewEvidence(screenshot)
+            download.tap()
+            XCTAssertTrue(progress(25).waitForExistence(timeout: 20))
+            XCTAssertFalse(note.exists)
+        }
+        func pauseTransfer() async throws {
+            XCTAssertTrue(pause.isHittable)
+            pause.tap()
+            XCTAssertTrue(download.wait(for: \.label, toEqual: "Продолжить скачивание", timeout: 12))
+            XCTAssertTrue(download.isEnabled)
+            XCTAssertTrue(app.staticTexts["На паузе"].exists)
+            XCTAssertTrue(progress(25).exists)
+            XCTAssertFalse(note.exists)
+            try await signal("paused")
+        }
+        try await cancelAndRetry("73a-cancel-active-group")
+        try await pauseTransfer()
+        previewEvidence("74-paused-group")
+        try await cancelAndRetry("75-cancelled-group")
+        try await pauseTransfer()
+        download.tap()
+        let verifying = app.staticTexts["Проверка целостности…"]
+        XCTAssertTrue(verifying.waitForExistence(timeout: 20))
+        try await Task.sleep(for: .seconds(2))
+        try await signal("assembling")
+        XCTAssertFalse(pause.exists)
+        XCTAssertFalse(cancel.exists)
+        XCTAssertFalse(progress(100).exists)
+        previewEvidence("76-assembling-group")
+        try await Task.sleep(for: .seconds(31))
+        XCTAssertTrue(verifying.exists)
+        XCTAssertFalse(note.exists)
+        XCTAssertTrue(installed.waitForExistence(timeout: 22))
+        previewEvidence("77-installed-group")
+        for (locale, title, action) in [("ru", "Скачано и проверено", "Удалить"),
+                                        ("en", "Downloaded and verified", "Delete"),
+                                        ("es", "Descargado y verificado", "Eliminar"),
+                                        ("tr", "İndirildi ve doğrulandı", "Sil")] {
+            app.terminate()
+            app.launchArguments[1] = locale
+            app.launch()
+            recognition(installed)
+            XCTAssertTrue(installed.label.contains(title))
+            XCTAssertTrue(app.buttons[action].firstMatch.isHittable)
+            if locale == "ru" { try await signal("restored") }
+            previewEvidence("78-restored-group-\(locale)")
+        }
+    }
+
+    /// User retries are separate from any reconnect by the background session.
+    @MainActor func testSettingsTransferRetry() async throws {
+        continueAfterFailure = false
+        // Keep the installation and data container across all three transfers.
+        let watch = ProcessInfo.processInfo.environment["KAT_TEST_PROGRESS"] == "1"
+        for mode in (watch ? ["drop", "pause", "cancel"] : ["drop", "cancel", "pause"]) {
+            try await checkSettingsTransfer(mode, watch: watch)
+        }
+    }
+
+    @MainActor private func checkSettingsTransfer(_ mode: String, watch: Bool) async throws {
+        let environment = ProcessInfo.processInfo.environment
+        let port = try XCTUnwrap(UInt16(environment["KAT_TEST_PORT"] ?? ""))
+        XCTAssertGreaterThan(port, 1023)
+        let route = try XCTUnwrap(UUID(uuidString: environment["KAT_TEST_ROUTE_" + mode] ?? ""))
+        func signal(_ event: String) async throws {
+            let url = try XCTUnwrap(URL(string: "http://127.0.0.1:\(port)/\(route.uuidString)/\(event)"))
+            var request = URLRequest(url: url, timeoutInterval: 15)
+            request.httpMethod = "POST"
+            let (_, response) = try await URLSession.shared.data(for: request)
+            XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 204, event)
+        }
+
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "ru", "-AppleLanguages", "(en)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-automaticSpeechText", "NO", "-automaticSpeechVoice", "NO", "-chatGPTTranslationMode", "offline"]
+        app.launchEnvironment = ["KAT_TEST_PORT": String(port), "KAT_TEST_ROUTE": route.uuidString,
+                                 "KAT_TEST_TRANSFER": mode]
+        let id = "kat-loopback-" + mode
+        let download = app.buttons["model.download." + id]
+        let installed = app.descendants(matching: .any)["model.installed." + id].firstMatch
+        let downloads = app.buttons["settings.category.downloads"]
+        let back = app.buttons["BackButton"].firstMatch
+        let partial = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH '262' AND label CONTAINS 'КБ'")).firstMatch
+        let notice = app.staticTexts["model.download.stalled"]
+        func enterDownloads() {
+            XCTAssertTrue(downloads.waitForExistence(timeout: 10))
+            if !downloads.isHittable { app.swipeUp() }
+            XCTAssertTrue(downloads.isHittable)
+            downloads.tap()
+        }
+        func openFromHome() {
+            let settings = app.buttons["settings.open"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 35))
+            XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+            XCTAssertTrue(settings.wait(for: \.isEnabled, toEqual: true, timeout: 20))
+            settings.tap()
+            let models = app.buttons["settings.category.models"]
+            XCTAssertTrue(models.waitForExistence(timeout: 10))
+            models.tap()
+            enterDownloads()
+        }
+
+        try await signal("begin")
+        if app.state != .notRunning { app.terminate() }
+        app.launch()
+        defer { app.terminate() }
+        openFromHome()
+        XCTAssertTrue(download.waitForExistence(timeout: 10))
+        XCTAssertEqual(download.label, "Скачать")
+        XCTAssertTrue(download.isEnabled && download.isHittable)
+        previewEvidence("51-before-" + mode)
+        try await signal("start")
+        download.tap()
+        XCTAssertTrue(partial.waitForExistence(timeout: 35))
+        previewEvidence("52-progress-" + mode)
+        back.tap()
+        enterDownloads()
+        XCTAssertTrue(partial.waitForExistence(timeout: 10))
+        XCTAssertFalse(installed.exists)
+        previewEvidence("53-reopened-" + mode)
+        if mode == "drop" {
+            try await signal("drop")
+        } else {
+            if watch && mode == "cancel" {
+                try await signal("drop")
+                try await Task.sleep(for: .seconds(12))
+                XCTAssertFalse(notice.exists)
+                previewEvidence("61-early-" + mode)
+                try await Task.sleep(for: .seconds(30))
+                previewEvidence("62-late-" + mode)
+                XCTAssertTrue(notice.exists)
+                XCTAssertEqual(notice.label, "Загрузка пока не продвигается.")
+                XCTAssertTrue(app.buttons["Пауза"].firstMatch.isHittable)
+            }
+            if watch && mode == "pause" {
+                XCUIDevice.shared.press(.home)
+                XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+                try await Task.sleep(for: .seconds(34))
+                app.activate()
+                XCTAssertTrue(partial.waitForExistence(timeout: 10))
+                XCTAssertFalse(notice.exists)
+                previewEvidence("63-returned-" + mode)
+            }
+            let button = app.buttons[mode == "cancel" ? "Отменить" : "Пауза"].firstMatch
+            XCTAssertTrue(button.isHittable)
+            button.tap()
+        }
+        XCTAssertTrue(download.waitForExistence(timeout: 40))
+        XCTAssertTrue(download.wait(for: \.isEnabled, toEqual: true, timeout: 10))
+        XCTAssertFalse(installed.exists)
+        if mode == "drop" {
+            let messages = ["Файл скачан не полностью. Попробуйте скачать модель заново.",
+                            "Сервер вернул HTTP 503. Попробуйте позже."]
+            let explanation = app.staticTexts.matching(NSPredicate(format: "label IN %@", messages)).firstMatch
+            XCTAssertTrue(explanation.waitForExistence(timeout: 5))
+        }
+        if mode == "pause" {
+            XCTAssertTrue(app.staticTexts["На паузе"].waitForExistence(timeout: 5))
+            XCTAssertEqual(download.label, "Продолжить скачивание")
+            back.tap()
+            enterDownloads()
+            XCTAssertTrue(app.staticTexts["На паузе"].waitForExistence(timeout: 5))
+        } else {
+            XCTAssertEqual(download.label, "Скачать")
+            XCTAssertFalse(partial.exists)
+        }
+        if watch && mode == "pause" {
+            try await Task.sleep(for: .seconds(33))
+            XCTAssertTrue(app.staticTexts["На паузе"].exists)
+            XCTAssertFalse(notice.exists)
+            previewEvidence("64-paused-" + mode)
+        }
+        XCTAssertFalse(notice.exists)
+        previewEvidence("54-retry-" + mode)
+        try await signal("retry")
+        download.tap()
+        if watch && mode == "drop" {
+            for prefix in ["262", "524", "786", "918"] {
+                let step = app.staticTexts.matching(NSPredicate(
+                    format: "label BEGINSWITH %@ AND label CONTAINS 'КБ'", prefix)).firstMatch
+                XCTAssertTrue(step.waitForExistence(timeout: 24))
+                XCTAssertFalse(notice.exists)
+            }
+            previewEvidence("65-steady-" + mode)
+            // Hold this healthy connection open. A pause in delivery has no known cause.
+            try await Task.sleep(for: .seconds(32))
+            XCTAssertTrue(notice.waitForExistence(timeout: 5))
+            XCTAssertEqual(notice.label, "Загрузка пока не продвигается.")
+            previewEvidence("66-quiet-" + mode)
+            try await signal("advance")
+            let advanced = app.staticTexts.matching(NSPredicate(
+                format: "label BEGINSWITH '983' AND label CONTAINS 'КБ'")).firstMatch
+            XCTAssertTrue(advanced.waitForExistence(timeout: 12))
+            XCTAssertTrue(notice.waitForNonExistence(timeout: 3))
+            XCTAssertTrue(app.buttons["Пауза"].firstMatch.isHittable)
+            XCTAssertTrue(app.buttons["Отменить"].firstMatch.isHittable)
+            previewEvidence("67-advanced-" + mode)
+            try await signal("finish")
+        }
+        XCTAssertTrue(installed.waitForExistence(timeout: 40))
+        XCTAssertFalse(download.exists)
+        previewEvidence("55-installed-" + mode)
+        app.terminate()
+        app.launch()
+        openFromHome()
+        XCTAssertTrue(installed.waitForExistence(timeout: 12))
+        XCTAssertFalse(download.exists)
+        previewEvidence("56-restored-" + mode)
+        try await signal("restored")
+    }
+    #endif
+
+    #if targetEnvironment(simulator) && KAT_DOWNLOAD_ACCESS_TEST && KAT_CAMERA_FIXTURE
+    /// Only the test build pins the network monitor offline. No real transfer or approval.
+    @MainActor private func checkOfflinePackage(installVox: Bool) {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "en", "-AppleLanguages", "(en)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-translationSource", "ru", "-translationTarget", "en", "-automaticLanguage", "NO",
+            "-automaticSpeechText", "NO", "-automaticSpeechVoice", "NO", "-chatGPTTranslationMode", "offline"]
+        if !installVox {
+            // The local embedded Vox no longer needs network consent. Index is
+            // a real missing remote package and still exercises offline refusal.
+            app.launchArguments += ["-translationAuto", "NO", "-selectedTranslationModel", "index-translate-9b-q4km"]
+        }
+        if installVox {
+            // Reuse the simulator fixture that installs and verifies the bundled Vox file.
+            // Its preview mode also fails immediately if any live camera capture is attempted.
+            app.launchEnvironment["KAT_CAMERA_CASE"] = "preview"
+        }
+        app.launch()
+        defer { app.terminate() }
+        let settings = app.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+        expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: settings)
+        waitForExpectations(timeout: 30)
+        let translation = app.buttons["download.translation"]
+        let id = installVox ? "download.recognition" : "download.translation"
+        let button = app.buttons[id]
+        let cancel = app.buttons["download.confirm.cancel"]
+        let start = app.buttons["download.confirm.start"]
+        let bytes = app.staticTexts["download.confirm.bytes"]
+        let cellular = app.switches["download.confirm.cellular"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 12))
+        XCTAssertEqual(translation.exists, !installVox)
+        XCTAssertFalse(cancel.exists)
+        let original = button.label
+        for _ in 0..<5 {
+            if button.isHittable && button.frame.midY < app.frame.height * 0.8 { break }
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.72))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.42))
+            from.press(forDuration: 0.1, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        XCTAssertTrue(button.isHittable)
+        previewEvidence("41-package-action")
+        var firstSize: String?
+        for attempt in 1...2 {
+            button.tap()
+            XCTAssertTrue(bytes.waitForExistence(timeout: 10))
+            if attempt == 1 { previewEvidence("42-offline") }
+            XCTAssertFalse(bytes.label.isEmpty)
+            if let firstSize { XCTAssertEqual(firstSize, bytes.label) }
+            firstSize = bytes.label
+            XCTAssertFalse(start.isEnabled)
+            XCTAssertEqual(cellular.value as? String, "0")
+            XCTAssertTrue(cancel.isHittable)
+            XCTAssertGreaterThanOrEqual(cancel.frame.height, 44)
+            XCTAssertLessThanOrEqual(start.frame.maxY, cancel.frame.minY)
+            if attempt == 1 {
+                let initialY = cancel.frame.midY
+                let from = bytes.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -130)),
+                           withVelocity: .slow, thenHoldForDuration: 0.15)
+                XCTAssertTrue(cancel.isHittable)
+                XCTAssertEqual(cancel.frame.midY, initialY, accuracy: 2)
+                previewEvidence("44-scrolled")
+            }
+            cancel.tap()
+            XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
+            XCTAssertTrue(button.isHittable)
+            XCTAssertEqual(button.label, original)
+            XCTAssertFalse(app.descendants(matching: .any)[id + ".progress"].exists)
+            XCTAssertEqual(translation.exists, !installVox)
+            XCTAssertFalse(app.alerts.firstMatch.exists)
+        }
+        previewEvidence("43-after-cancel")
+    }
+
+    /// The local sideload profile contains the full signed Vox file. With the
+    /// simulated network offline it must prepare that file without a network prompt.
+    @MainActor func testBundledVoxPreparesOfflineWithoutNetworkPrompt() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "en", "-AppleLanguages", "(en)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-translationAuto", "NO", "-selectedTranslationModel", "voxnexus-mt-06b-q4-0",
+            "-automaticSpeechText", "NO", "-automaticSpeechVoice", "NO", "-chatGPTTranslationMode", "offline"]
+        app.launch()
+        defer { app.terminate() }
+        let settings=app.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout:60))
+        let button=app.buttons["download.translation"]
+        XCTAssertTrue(button.waitForExistence(timeout:15))
+        for _ in 0..<6 where !button.isHittable || button.frame.midY >= app.frame.height*0.8 {
+            let from=app.coordinate(withNormalizedOffset:CGVector(dx:0.45,dy:0.72))
+            let to=app.coordinate(withNormalizedOffset:CGVector(dx:0.45,dy:0.42))
+            from.press(forDuration:0.1,thenDragTo:to,withVelocity:.slow,thenHoldForDuration:0.15)
+        }
+        XCTAssertTrue(button.isHittable)
+        XCTAssertTrue(button.label.contains("Prepare"),button.label)
+        let cancel=app.buttons["download.confirm.cancel"]
+        XCTAssertFalse(cancel.exists)
+        button.tap()
+        let started=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in
+            cancel.exists || !button.exists || app.descendants(matching:.any)["download.translation.progress"].exists
+        },object:app)
+        XCTAssertEqual(XCTWaiter.wait(for:[started],timeout:15),.completed)
+        if cancel.exists { previewEvidence("bundled-vox-unexpected-network-prompt") }
+        XCTAssertFalse(cancel.exists,"The directly bundled signed file does not require network consent")
+        XCTAssertTrue(button.waitForNonExistence(timeout:90))
+        XCTAssertFalse(cancel.exists)
+        XCTAssertTrue(app.buttons["download.recognition"].waitForExistence(timeout:30))
+        print("BUNDLED_VOX_OFFLINE_UI_PASS")
+    }
+
+    @MainActor func testOfflineMissingTranslation() {
+        checkOfflinePackage(installVox: false)
+    }
+
+    @MainActor func testOfflineInstalledTranslation() {
+        checkOfflinePackage(installVox: true)
+    }
+
+    /// Run after the installed-package case. No installer runs on this launch.
+    @MainActor func testTranslateWithPreservedVox() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "en", "-AppleLanguages", "(en)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-translationAuto", "NO", "-selectedTranslationModel", "voxnexus-mt-06b-q4-0",
+            "-historyRecordText", "NO", "-historyRecordAudio", "NO",
+            "-automaticSpeechText", "NO", "-automaticSpeechVoice", "NO", "-chatGPTTranslationMode", "offline"]
+        app.launch()
+        defer { app.terminate() }
+        let mode = app.segmentedControls.buttons["Text"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 30))
+        expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: mode)
+        waitForExpectations(timeout: 60)
+        mode.tap()
+        let editor = app.textViews["Original text"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 15))
+        editor.tap()
+        // Split the repeated keystroke: a busy simulator can drop the second o.
+        editor.typeText("Go")
+        editor.typeText("od morning")
+        let hide = app.buttons["Hide keyboard"]
+        if hide.exists && hide.isHittable { hide.tap() }
+        XCTAssertEqual(editor.value as? String, "Good morning")
+        let translate = app.buttons["text.translate"]
+        XCTAssertTrue(translate.isHittable)
+        XCTAssertEqual(translate.label, "Translate")
+        XCTAssertFalse(app.buttons["download.translation"].exists)
+        XCTAssertFalse(app.buttons["text.copy.target"].isEnabled)
+        previewEvidence("45-ready")
+        translate.tap()
+        let result = app.staticTexts["text.translation.text"]
+        expectation(for: NSPredicate(format: "exists == true AND label CONTAINS[c] %@", "доброе утро"), evaluatedWith: result)
+        waitForExpectations(timeout: 75)
+        let copy = app.buttons["text.copy.target"]
+        XCTAssertTrue(copy.isEnabled)
+        XCTAssertFalse(app.buttons["download.confirm.cancel"].exists)
+        previewEvidence("46-translated")
+        XCTAssertTrue(copy.isHittable)
+        XCTAssertLessThanOrEqual(copy.frame.maxY, translate.frame.minY)
+        XCTAssertLessThanOrEqual(result.frame.maxY, translate.frame.minY)
+        if app.buttons["translation.access.menu"].exists {
+            let speech = app.buttons["text.target.playback.startStop"]
+            let share = app.buttons["text.share.target"]
+            let clear = app.buttons["text.clear.target"]
+            XCTAssertLessThanOrEqual(speech.frame.maxY, copy.frame.minY)
+            XCTAssertLessThanOrEqual(copy.frame.maxX, share.frame.minX)
+            XCTAssertLessThanOrEqual(share.frame.maxX, clear.frame.minX)
+            XCTAssertTrue(share.isHittable)
+            XCTAssertTrue(clear.isHittable)
+        }
+    }
+    #endif
+
+    #if targetEnvironment(simulator) && KAT_HISTORY_FIXTURE
+    @MainActor private func openSeededHistory() -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "ru", "-AppleLanguages", "(ru)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-automaticSpeechVoice", "NO",
+            "-historyRecordText", "YES", "-historyRecordAudio", "YES", "-historyRecordImages", "YES"]
+        app.launch()
+        let history = app.buttons["toolbar.history"]
+        XCTAssertTrue(history.waitForExistence(timeout: 35))
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+        expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: history)
+        waitForExpectations(timeout: 20)
+        history.tap()
+        XCTAssertTrue(app.buttons[historyID("expand", 1)].waitForExistence(timeout: 10))
+        return app
+    }
+
+    private func historyID(_ action: String, _ index: Int) -> String {
+        "history." + action + ".00000000-0000-4000-8000-00000000000" + String(index)
+    }
+
+    @MainActor private func revealHistory(_ item: XCUIElement, in app: XCUIApplication, up: Bool = false) {
+        for _ in 0..<12 {
+            // SwiftUI reports partial rows under the sheet toolbar as hittable.
+            if item.exists && item.isHittable {
+                let y = item.frame.midY / app.frame.height
+                if up ? y > 0.25 : y < 0.91 { return }
+            }
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.46, dy: up ? 0.44 : 0.78))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.46, dy: up ? 0.78 : 0.44))
+            from.press(forDuration: 0.1, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        XCTFail("Cannot reach history control " + item.identifier)
+    }
+
+    @MainActor func testHistoryPreviewAndOriginalCopy() {
+        let app = openSeededHistory()
+        let first = app.buttons[historyID("expand", 1)]
+        let second = app.buttons[historyID("expand", 2)]
+        let original = app.staticTexts[historyID("original", 1)]
+        let translation = app.staticTexts[historyID("translation", 1)]
+        XCTAssertEqual(first.label, "Показать полностью")
+        XCTAssertEqual(first.value as? String, "Свёрнуто")
+        XCTAssertGreaterThanOrEqual(first.frame.height, 44)
+        XCTAssertTrue(original.label.hasSuffix("…"))
+        XCTAssertTrue(translation.label.hasSuffix("…"))
+        let top = first.frame.minY
+        previewEvidence("01-collapsed")
+        first.tap()
+        XCTAssertEqual(first.label, "Свернуть")
+        XCTAssertEqual(first.value as? String, "Развёрнуто")
+        XCTAssertEqual(first.frame.minY, top, accuracy: 3)
+        XCTAssertTrue(original.label.hasSuffix("ORIGINAL-END"))
+        XCTAssertTrue(translation.label.hasSuffix("TRANSLATION-END"))
+        previewEvidence("02-expanded")
+        revealHistory(second, in: app)
+        XCTAssertEqual(second.value as? String, "Свёрнуто")
+        second.tap()
+        XCTAssertEqual(second.value as? String, "Развёрнуто")
+        let lines = app.staticTexts[historyID("original", 2)]
+        revealHistory(lines, in: app)
+        XCTAssertEqual(lines.label, "Line one\nLine two\nLine three\nLine four")
+        revealHistory(first, in: app, up: true)
+        XCTAssertEqual(first.value as? String, "Развёрнуто")
+        first.tap()
+        XCTAssertEqual(first.value as? String, "Свёрнуто")
+        revealHistory(second, in: app)
+        XCTAssertEqual(second.value as? String, "Развёрнуто")
+        second.tap()
+        XCTAssertEqual(lines.label, "Line one Line two Line three Line four")
+        let short = app.staticTexts[historyID("original", 3)]
+        revealHistory(short, in: app)
+        XCTAssertEqual(short.label, "Hello")
+        XCTAssertFalse(app.buttons[historyID("expand", 3)].exists)
+        let last = app.buttons[historyID("expand", 4)]
+        revealHistory(last, in: app)
+        XCTAssertEqual(last.label, "Показать полностью")
+        XCTAssertTrue(app.buttons[historyID("image", 4)].isEnabled)
+        XCTAssertTrue(app.buttons[historyID("shareImage", 4)].isEnabled)
+        last.tap()
+        let lastText = app.staticTexts[historyID("translation", 4)]
+        revealHistory(lastText, in: app)
+        XCTAssertTrue(lastText.label.hasSuffix("SECOND-END"))
+        let delete = app.buttons[historyID("delete", 4)]
+        revealHistory(delete, in: app)
+        XCTAssertTrue(app.buttons[historyID("playback", 4) + ".startStop"].isEnabled)
+        XCTAssertTrue(app.buttons[historyID("shareAudio", 4)].isEnabled)
+        previewEvidence("03-attachments")
+        let copy = app.buttons[historyID("copyOriginal", 1)]
+        revealHistory(copy, in: app, up: true)
+        previewEvidence("06-original-copy")
+        copy.tap()
+        XCTAssertEqual(copy.value as? String, "Скопировано")
+    }
+
+    @MainActor func testHistoryAccessibilityAndTranslationCopy() {
+        let app = openSeededHistory()
+        let toggle = app.buttons[historyID("expand", 1)]
+        XCTAssertEqual(toggle.label, "Показать полностью")
+        XCTAssertEqual(toggle.value as? String, "Свёрнуто")
+        XCTAssertGreaterThan(toggle.frame.height, 80)
+        XCTAssertTrue(toggle.isHittable)
+        previewEvidence("04-dynamic-type")
+        let top = toggle.frame.minY
+        toggle.tap()
+        XCTAssertEqual(toggle.frame.minY, top, accuracy: 3)
+        XCTAssertEqual(toggle.value as? String, "Развёрнуто")
+        XCTAssertEqual(toggle.label, "Свернуть")
+        toggle.tap()
+        XCTAssertEqual(toggle.frame.minY, top, accuracy: 3)
+        XCTAssertEqual(toggle.value as? String, "Свёрнуто")
+        let copy = app.buttons[historyID("copyTranslation", 1)]
+        revealHistory(copy, in: app)
+        XCTAssertEqual(copy.label, "Скопировать перевод")
+        previewEvidence("05-dynamic-copy")
+        copy.tap()
+        XCTAssertEqual(copy.value as? String, "Скопировано")
+    }
+    #endif
+
+    #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
+    @MainActor func testVoxSpokenClockKeepsOriginalAndCorrectHour() {
+        verifySpokenClockUI(sourceLanguage:"ru",targetLanguage:"en",cases:[
+            ("Я буду занят до половины третьего.","2:30"),("Том приехал полчетвёртого.","3:30"),
+            ("Мне надо быть дома не позднее половины третьего.","2:30"),
+            ("Не приходите раньше половины пятого вечера.","16:30")
+        ])
+    }
+
+    @MainActor func testVoxExplicitEnglishDaypartKeepsOriginal() {
+        verifySpokenClockUI(sourceLanguage:"en",targetLanguage:"ru",cases:[
+            ("Do not arrive before half past four in the afternoon.","16:30"),
+            ("The bus leaves at half past seven in the evening.","19:30")
+        ])
+    }
+
+    @MainActor private func verifySpokenClockUI(sourceLanguage:String,targetLanguage:String,cases:[(String,String)]) {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        // The build-only camera fixture installs the signed bundled Vox model;
+        // the actual camera is never opened in this text-only check.
+        app.launchEnvironment["KAT_CAMERA_CASE"]="denied"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource",sourceLanguage,"-translationTarget",targetLanguage,"-automaticLanguage","NO",
+            "-translationAuto","NO","-twoWayTranslation","NO","-selectedTranslationModel","voxnexus-mt-06b-q4-0",
+            "-automaticSpeechText","NO","-automaticSpeechVoice","NO","-historyRecordText","NO","-historyRecordAudio","NO",
+            "-historyRecordImages","NO","-chatGPTTranslationMode","offline"]
+        app.launch()
+        let mode=app.segmentedControls.buttons["Text"]
+        XCTAssertTrue(mode.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:mode)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed);mode.tap()
+        for (text,expected) in cases {
+            let editor=app.textViews["Original text"]
+            XCTAssertTrue(editor.waitForExistence(timeout:30))
+            if app.buttons["text.clear.source"].exists && app.buttons["text.clear.source"].isHittable { app.buttons["text.clear.source"].tap() }
+            editor.tap()
+            // Wait for the keyboard and the SwiftUI editor's focus transition before
+            // delivering the synthetic input burst (especially after Clear).
+            XCTAssertTrue(app.buttons["Hide keyboard"].waitForExistence(timeout:15))
+            let first=String(text.prefix(1))
+            editor.typeText(first)
+            let started=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",first),object:editor)
+            XCTAssertEqual(XCTWaiter.wait(for:[started],timeout:15),.completed, "Editor after initial key: \(editor.value ?? "")")
+            editor.typeText(String(text.dropFirst()))
+            let exact=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",text),object:editor)
+            XCTAssertEqual(XCTWaiter.wait(for:[exact],timeout:15),.completed, "Editor after input: \(editor.value ?? "")")
+            if app.buttons["Hide keyboard"].exists { app.buttons["Hide keyboard"].tap() }
+            app.buttons["text.translate"].tap()
+            let result=app.staticTexts["text.translation.text"]
+            let translated=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS %@",expected),object:result)
+            XCTAssertEqual(XCTWaiter.wait(for:[translated],timeout:90),.completed)
+            XCTAssertEqual(editor.value as? String,text)
+            print("IOS_VOX_CLOCK_FLOW expected=\(expected) sourcePreserved=true")
+        }
+        print("IOS_VOX_CLOCK_PASS")
+    }
+
+    @MainActor func testFastOnlineProfileSettings() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_CAMERA_CASE"]="denied"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+            "-translationAuto","NO","-twoWayTranslation","NO","-selectedTranslationModel","voxnexus-mt-06b-q4-0",
+            "-automaticSpeechText","NO","-automaticSpeechVoice","NO","-historyRecordText","NO","-historyRecordAudio","NO",
+            "-historyRecordImages","NO","-chatGPTTranslationMode","online"]
+        app.launch()
+        let settings=app.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed);settings.tap()
+        let plan=app.descendants(matching:.any)["chatgpt.settings"].firstMatch
+        XCTAssertTrue(plan.waitForExistence(timeout:20))
+        for _ in 0..<4 where !plan.isHittable { app.swipeUp() }
+        XCTAssertTrue(plan.isHittable);plan.tap()
+        let toggle=app.switches["chatgpt.fastText"]
+        XCTAssertTrue(toggle.waitForExistence(timeout:30))
+        XCTAssertEqual(toggle.value as? String,"1")
+        // SwiftUI exposes the whole labeled row as the switch. Tap the native
+        // switch control at its trailing edge, not the row's label midpoint.
+        let control=toggle.coordinate(withNormalizedOffset:CGVector(dx:0.9,dy:0.5))
+        control.tap()
+        let off=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","0"),object:toggle)
+        XCTAssertEqual(XCTWaiter.wait(for:[off],timeout:8),.completed)
+        app.terminate(); app.launch()
+        XCTAssertTrue(settings.waitForExistence(timeout:90))
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)],timeout:90),.completed)
+        settings.tap()
+        XCTAssertTrue(plan.waitForExistence(timeout:20))
+        for _ in 0..<4 where !plan.isHittable { app.swipeUp() }
+        plan.tap()
+        XCTAssertTrue(toggle.waitForExistence(timeout:30))
+        XCTAssertEqual(toggle.value as? String,"0")
+        toggle.coordinate(withNormalizedOffset:CGVector(dx:0.9,dy:0.5)).tap()
+        let on=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","1"),object:toggle)
+        XCTAssertEqual(XCTWaiter.wait(for:[on],timeout:8),.completed)
+        print("IOS_FAST_TEXT_PROFILE_UI_PASS synthetic settings only, no translation sent")
+    }
+
+    @MainActor func testVoxParagraphStructure() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_CAMERA_CASE"]="denied"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru","-automaticLanguage","NO",
+            "-translationAuto","NO","-twoWayTranslation","NO","-selectedTranslationModel","voxnexus-mt-06b-q4-0",
+            "-automaticSpeechText","NO","-automaticSpeechVoice","NO","-historyRecordText","NO","-historyRecordAudio","NO",
+            "-historyRecordImages","NO","-chatGPTTranslationMode","offline"]
+        app.launch()
+        let mode=app.segmentedControls.buttons["Text"]
+        XCTAssertTrue(mode.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:mode)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed);mode.tap()
+        let text="The library opens at nine.\n\nThe library does not open on Sundays.\nTickets cost 12 dollars."
+        let editor=app.textViews["Original text"]
+        XCTAssertTrue(editor.waitForExistence(timeout:30))
+        editor.tap()
+        XCTAssertTrue(app.buttons["Hide keyboard"].waitForExistence(timeout:15))
+        editor.typeText("T")
+        let started=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","T"),object:editor)
+        XCTAssertEqual(XCTWaiter.wait(for:[started],timeout:15),.completed)
+        editor.typeText(String(text.dropFirst()))
+        let exact=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",text),object:editor)
+        XCTAssertEqual(XCTWaiter.wait(for:[exact],timeout:20),.completed)
+        if app.buttons["Hide keyboard"].exists { app.buttons["Hide keyboard"].tap() }
+        app.buttons["text.translate"].tap()
+        let result=app.staticTexts["text.translation.text"]
+        let translated=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS %@","12"),object:result)
+        XCTAssertEqual(XCTWaiter.wait(for:[translated],timeout:90),.completed)
+        let lines=result.label.split(omittingEmptySubsequences:false,whereSeparator: \.isNewline).map(String.init)
+        XCTAssertEqual(lines.count,4,result.label)
+        XCTAssertEqual(lines[1],"")
+        XCTAssertTrue(lines[2].localizedCaseInsensitiveContains("не"),result.label)
+        XCTAssertTrue(lines[3].contains("12"),result.label)
+        XCTAssertEqual(editor.value as? String,text)
+        let copiedText = result.label
+        let copy = app.buttons["text.copy.target"]
+        for _ in 0..<5 { if copy.isHittable { break }; app.swipeUp() }
+        XCTAssertTrue(copy.isHittable && copy.isEnabled)
+        copy.tap()
+        print("IOS_PARAGRAPH_CLIPBOARD_EXPECTED_BASE64 \(Data(copiedText.utf8).base64EncodedString())")
+        print("IOS_VOX_PARAGRAPH_PASS 3 paragraphs, original preserved")
+    }
+
+    @MainActor func testVoxVietnameseStreetKeepsOriginalAndSpelling() {
+        continueAfterFailure = false
+        let app=XCUIApplication()
+        defer { app.terminate() }
+        // The build-only camera fixture installs the signed bundled Vox model;
+        // the actual camera is never opened in this text-only check.
+        app.launchEnvironment["KAT_CAMERA_CASE"]="denied"
+        app.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)",
+            "-automaticModelLoad","NO","-translationSource","ru","-translationTarget","vi","-automaticLanguage","NO",
+            "-translationAuto","NO","-twoWayTranslation","NO","-selectedTranslationModel","voxnexus-mt-06b-q4-0",
+            "-automaticSpeechText","NO","-automaticSpeechVoice","NO","-historyRecordText","NO","-historyRecordAudio","NO",
+            "-historyRecordImages","NO","-chatGPTTranslationMode","offline"]
+        app.launch()
+        let mode=app.segmentedControls.buttons["Text"]
+        XCTAssertTrue(mode.waitForExistence(timeout:90))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:mode)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed);mode.tap()
+        let cases=[("Идите по адресу: улица Hoàng Diệu, дом 45.","Hoàng Diệu"),
+                   ("Идите по адресу: улица Trần Hưng Đạo, дом 29.","Trần Hưng Đạo"),
+                   ("Аптека находится на улице Hoàng Diệu.","Hoàng Diệu")]
+        for (text,expected) in cases {
+            let editor=app.textViews["Original text"]
+            XCTAssertTrue(editor.waitForExistence(timeout:30))
+            if app.buttons["text.clear.source"].exists && app.buttons["text.clear.source"].isHittable { app.buttons["text.clear.source"].tap() }
+            editor.tap()
+            // Wait for the keyboard and the SwiftUI editor's focus transition before
+            // delivering the synthetic input burst (especially after Clear).
+            XCTAssertTrue(app.buttons["Hide keyboard"].waitForExistence(timeout:15))
+            let first=String(text.prefix(1))
+            editor.typeText(first)
+            let started=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",first),object:editor)
+            XCTAssertEqual(XCTWaiter.wait(for:[started],timeout:15),.completed, "Editor after initial key: \(editor.value ?? "")")
+            editor.typeText(String(text.dropFirst()))
+            let exact=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",text),object:editor)
+            XCTAssertEqual(XCTWaiter.wait(for:[exact],timeout:15),.completed, "Editor after input: \(editor.value ?? "")")
+            if app.buttons["Hide keyboard"].exists { app.buttons["Hide keyboard"].tap() }
+            app.buttons["text.translate"].tap()
+            let result=app.staticTexts["text.translation.text"]
+            let translated=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS %@",expected),object:result)
+            XCTAssertEqual(XCTWaiter.wait(for:[translated],timeout:90),.completed)
+            XCTAssertEqual(editor.value as? String,text)
+            print("IOS_VOX_STREET_FLOW expected=\(expected) sourcePreserved=true")
+        }
+        print("IOS_VOX_STREET_PASS")
+    }
+
+    @MainActor private func cameraFixture(_ mode: String, textHistory: Bool = false, imageHistory: Bool? = nil) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "ru", "-AppleLanguages", "(ru)",
+            "-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-translationAuto", "NO", "-selectedTranslationModel", "voxnexus-mt-06b-q4-0",
+            "-historyRecordText", textHistory ? "YES" : "NO", "-historyRecordAudio", "NO", "-automaticSpeechVoice", "NO"]
+        if let imageHistory { app.launchArguments += ["-historyRecordImages", imageHistory ? "YES" : "NO"] }
+        app.launchEnvironment["KAT_CAMERA_CASE"] = mode
+        app.launch()
+        return app
+    }
+
+    @MainActor private func verifyMorning(_ app: XCUIApplication) {
+        let text = app.buttons["Текст перевода"]
+        expectation(for: NSPredicate(format: "exists == true AND enabled == true"), evaluatedWith: text)
+        waitForExpectations(timeout: 60)
+        text.tap()
+        let output = app.staticTexts["camera.translationText"]
+        XCTAssertTrue(output.waitForExistence(timeout: 10))
+        let result = output.label.lowercased()
+        XCTAssertTrue(result.contains("доброе утро"), result)
+    }
+
+    @MainActor func testPickScreenshotWithoutCameraOrShortcut() {
+        let app = cameraFixture("preview")
+        let settings = app.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+        expectation(for: NSPredicate(format: "enabled == true AND hittable == true"), evaluatedWith: settings)
+        waitForExpectations(timeout: 20)
+        settings.tap()
+        let screen = app.buttons["settings.screenTranslation"]
+        XCTAssertTrue(screen.waitForExistence(timeout: 10))
+        screen.tap()
+        let pick = app.buttons["shortcut.pickScreenshot"]
+        XCTAssertTrue(pick.waitForExistence(timeout: 15))
+        for _ in 0..<8 where !pick.isHittable { app.swipeUp() }
+        XCTAssertTrue(pick.isHittable)
+        previewEvidence("01-choose-existing-screenshot")
+        pick.tap()
+        let photo = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout: 30))
+        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@",
+            ["Cancel", "Close", "Отменить", "Отмена", "Закрыть"])).firstMatch
+        XCTAssertTrue(cancel.isHittable)
+        cancel.tap()
+        XCTAssertTrue(photo.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(pick.isEnabled)
+        pick.tap()
+        XCTAssertTrue(photo.waitForExistence(timeout: 30))
+        photo.tap()
+        XCTAssertTrue(app.buttons["camera.close"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["camera.permissionSettings"].exists)
+        verifyMorning(app)
+        previewEvidence("02-translated-without-camera")
+    }
+
+    // Detached simulator only: no physical camera or photo library is used.
+    @MainActor func testLargeDynamicCameraAndSharedPhotoControls() throws {
+        try checkCameraAndSharedPhotoControls(auditText: true)
+    }
+
+    /// The ordinary-size regression checks current layout and actual actions. The
+    /// separate maximum-size test performs Apple's text clipping audit. At ordinary
+    /// size the same audit may emit predictions for a larger size, not actual clipping.
+    @MainActor func testStandardCameraAndSharedPhotoControls() throws {
+        try checkCameraAndSharedPhotoControls(auditText: false)
+    }
+
+    @MainActor private func checkCameraAndSharedPhotoControls(auditText: Bool) throws {
+        continueAfterFailure = true
+        XCUIDevice.shared.orientation = .portrait
+        let cases = [
+            ("en","Camera","Photos","Translated text","Done","Save","Share photo","Recognition settings"),
+            ("ru","Камера","Галерея","Текст перевода","Готово","Сохранить","Поделиться снимком","Настройки распознавания"),
+            ("es","Cámara","Fotos","Texto traducido","Hecho","Guardar","Compartir foto","Ajustes de reconocimiento"),
+            ("tr","Kamera","Fotoğraflar","Çevrilmiş metin","Tamamlandı","Kaydet","Fotoğrafı paylaş","Tanıma ayarları")
+        ]
+        for (locale,cameraLabel,galleryLabel,textLabel,doneLabel,saveLabel,shareLabel,settingsLabel) in cases {
+            for mode in ["denied","screen"] {
+                let app=XCUIApplication()
+                app.launchArguments=["-appInterfaceLanguage",locale,"-AppleLanguages","(\(locale))",
+                    "-languageSetupCompleted","YES","-automaticModelLoad","NO","-translationSource","en","-translationTarget","ru",
+                    "-automaticLanguage","NO","-translationAuto","NO","-twoWayTranslation","NO",
+                    "-selectedTranslationModel","voxnexus-mt-06b-q4-0","-automaticSpeechVoice","NO","-automaticSpeechText","NO",
+                    "-historyRecordText","NO","-historyRecordAudio","NO","-historyRecordImages","NO","-chatGPTTranslationMode","offline"]
+                app.launchEnvironment["KAT_CAMERA_CASE"]=mode
+                app.launch()
+                defer { app.terminate() }
+                if mode=="denied" {
+                    let camera=app.segmentedControls.buttons[cameraLabel]
+                    guard camera.waitForExistence(timeout:60) else { XCTFail("Missing camera mode \(locale)"); continue }
+                    let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:camera)
+                    guard XCTWaiter.wait(for:[ready],timeout:90) == .completed else { XCTFail("Camera unavailable \(locale)");continue }
+                    camera.tap()
+                }
+                let close=app.buttons["camera.close"]
+                guard close.waitForExistence(timeout:60) else { XCTFail("Camera screen missing \(locale) \(mode)");continue }
+                let gallery=app.buttons[galleryLabel]
+                let critical:[XCUIElement] = mode=="denied" ?
+                    [close,gallery,app.buttons["camera.permissionSettings"],app.buttons[settingsLabel]] :
+                    [close,gallery,app.buttons[textLabel],app.buttons[saveLabel],app.buttons[shareLabel],app.buttons["camera.readingOrder"]]
+                if mode=="screen" {
+                    let text=app.buttons[textLabel]
+                    let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == true AND enabled == true"),object:text)
+                    guard XCTWaiter.wait(for:[ready],timeout:90) == .completed else { XCTFail("Synthetic photo unavailable \(locale)");continue }
+                } else {
+                    let denied=app.buttons["camera.permissionSettings"]
+                    guard denied.waitForExistence(timeout:60) else { XCTFail("Camera denial state not ready \(locale)");continue }
+                    let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == true AND enabled == true AND hittable == true"),object:gallery)
+                    guard XCTWaiter.wait(for:[ready],timeout:30) == .completed else { XCTFail("Gallery unavailable \(locale)");continue }
+                }
+                previewEvidence("large-camera-\(locale)-\(mode)")
+                if auditText { do { try app.performAccessibilityAudit(for:.textClipped) }
+                catch { XCTFail("Initial camera text clipping \(locale) \(mode): \(error)") } }
+                let window=app.windows.firstMatch.frame
+                let scroll=app.scrollViews["camera.accessibleScroll"]
+                func reveal(_ item:XCUIElement) -> Bool {
+                    if !scroll.exists { return item.exists && item.isHittable }
+                    for _ in 0..<18 {
+                        if item.exists && item.isHittable && window.insetBy(dx:-1,dy:-1).contains(item.frame) { return true }
+                        let top = item.exists && item.frame.midY < scroll.frame.midY
+                        let from=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.93,dy:top ? 0.22 : 0.78))
+                        let to=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.93,dy:top ? 0.78 : 0.22))
+                        from.press(forDuration:0.08,thenDragTo:to)
+                    }
+                    return false
+                }
+                // The scrolling large-text layout allows controls to move fully into
+                // view instead of shrinking/truncating them over the preview.
+                for (index,item) in critical.enumerated() {
+                    guard reveal(item) else { XCTFail("Missing/unreachable control \(locale) \(mode) index \(index)"); continue }
+                    XCTAssertTrue(window.insetBy(dx:-1,dy:-1).contains(item.frame),"Outside window \(locale) \(mode) \(item.label) \(item.frame)")
+                }
+                let language=app.buttons["language.target"]
+                XCTAssertTrue(reveal(language))
+                previewEvidence("large-camera-languages-\(locale)-\(mode)")
+                if auditText { do { try app.performAccessibilityAudit(for:.textClipped) }
+                catch { XCTFail("Text clipping \(locale) \(mode): \(error)") } }
+                if mode=="screen", reveal(app.buttons[textLabel]) {
+                    app.buttons[textLabel].tap()
+                    let output=app.staticTexts["camera.translationText"]
+                    guard output.waitForExistence(timeout:15) else { XCTFail("Reader output missing \(locale)");continue }
+                    XCTAssertTrue(output.label.localizedCaseInsensitiveContains("доброе утро"))
+                    XCTAssertTrue(app.buttons["camera.copyTranslation"].isHittable)
+                    XCTAssertTrue(app.buttons[doneLabel].isHittable)
+                    previewEvidence("large-photo-text-\(locale)")
+                    if auditText { do { try app.performAccessibilityAudit(for:.textClipped) }
+                    catch { XCTFail("Photo reader clipping \(locale): \(error)") } }
+                }
+                print("CAMERA_AX_CASE_EXECUTED \(locale) \(mode)")
+                app.terminate()
+            }
+        }
+        print("CAMERA_AX_ALL_CASES_EXECUTED")
+    }
+
+    @MainActor func testKatScreenWithVox() {
+        let app = cameraFixture("screen")
+        XCTAssertTrue(app.buttons["camera.close"].waitForExistence(timeout: 60))
+        XCTAssertFalse(app.buttons["camera.permissionSettings"].exists)
+        verifyMorning(app)
+    }
+
+    /// One fresh simulator, one synthetic picture, independent retention choices.
+    @MainActor func testCameraHistoryWithoutRenderedImage() {
+        continueAfterFailure = false
+        for (text, image, expected) in [(true, false, 1), (false, true, 2), (false, false, 2)] {
+            let app = cameraFixture("denied", textHistory: text, imageHistory: image)
+            let camera = app.segmentedControls.buttons["Камера"]
+            XCTAssertTrue(camera.waitForExistence(timeout: 30))
+            XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+            let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:camera)
+            XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:30),.completed)
+            camera.tap()
+            let gallery=app.buttons["Галерея"]
+            XCTAssertTrue(gallery.waitForExistence(timeout:60))
+            let available=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:gallery)
+            XCTAssertEqual(XCTWaiter.wait(for:[available],timeout:30),.completed)
+            gallery.tap()
+            let photo=app.images.matching(identifier:"PXGGridLayout-Info").firstMatch
+            XCTAssertTrue(photo.waitForExistence(timeout:30)); photo.tap()
+            verifyMorning(app)
+            app.buttons["Готово"].tap()
+            app.buttons["camera.close"].tap()
+            let history=app.buttons["toolbar.history"]
+            XCTAssertTrue(history.waitForExistence(timeout:20)); history.tap()
+            let entries=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@", "history.delete."))
+            let count=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in entries.count == expected },object:nil)
+            XCTAssertEqual(XCTWaiter.wait(for:[count],timeout:20),.completed)
+            let originals=app.staticTexts.matching(NSPredicate(format:"identifier BEGINSWITH %@", "history.original."))
+            XCTAssertEqual(originals.count,1)
+            let images=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@", "history.image."))
+            XCTAssertEqual(images.count,expected - 1)
+            print("CAMERA_ARCHIVE_POLICY text=\(text) image=\(image) entries=\(expected) imageRows=\(images.count)")
+            app.terminate()
+        }
+        print("CAMERA_ARCHIVE_POLICY_PASS")
+    }
+
+    /// Fresh simulator containing exactly the synthetic kat-dense.png fixture.
+    @MainActor func testDensePhotoReadingOrder() {
+        let app = cameraFixture("denied", textHistory: false, imageHistory: false)
+        let camera=app.segmentedControls.buttons["Камера"]
+        XCTAssertTrue(camera.waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout:60))
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:camera)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:30),.completed)
+        camera.tap()
+        let gallery=app.buttons["Галерея"]
+        XCTAssertTrue(gallery.waitForExistence(timeout:60))
+        let available=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:gallery)
+        XCTAssertEqual(XCTWaiter.wait(for:[available],timeout:30),.completed)
+        gallery.tap()
+        let photo=app.images.matching(identifier:"PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout:30)); photo.tap()
+        let text=app.buttons["Текст перевода"]
+        expectation(for:NSPredicate(format:"exists == true AND enabled == true"),evaluatedWith:text)
+        waitForExpectations(timeout:90)
+        text.tap()
+        let output=app.staticTexts["camera.translationText"]
+        XCTAssertTrue(output.waitForExistence(timeout:10))
+        let expected=["Кофе","Чай","Молоко","Вода","Хлеб","Рис","Рис","Кофе","Чай","Хлеб","Молоко","Вода","Кофе","Чай","Молоко","Вода"]
+        XCTAssertEqual(output.label.split(whereSeparator: \.isWhitespace).map(String.init),expected)
+        let copy=app.buttons["camera.copyTranslation"]
+        XCTAssertTrue(copy.isEnabled); copy.tap()
+        print("IOS_DENSE_PHOTO_READING_PASS")
+    }
+
+    @MainActor func testCameraGalleryWithVox() {
+        let app = cameraFixture("denied")
+        let camera = app.segmentedControls.buttons["Камера"]
+        XCTAssertTrue(camera.waitForExistence(timeout: 30))
+        // On a fresh install the segmented control can already be in the
+        // accessibility tree while model verification still intercepts taps.
+        XCTAssertTrue(app.staticTexts["models.preparation"].waitForNonExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: camera)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
+        camera.tap()
+        let settings = app.buttons["camera.permissionSettings"]
+        let gallery = app.buttons["Галерея"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        settings.tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 15))
+        app.activate()
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        XCTAssertTrue(gallery.isEnabled)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        app.activate()
+        let start = app.buttons["camera.capture"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        XCTAssertTrue(start.isEnabled)
+        start.tap()
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        XCTAssertTrue(gallery.isEnabled && gallery.isHittable)
+        gallery.tap()
+        // The iOS 27.2 picker exposes thumbnails as images after its loading view.
+        // The runner adds one synthetic image last on a fresh simulator.
+        let morning = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(morning.waitForExistence(timeout: 30))
+        morning.tap()
+        verifyMorning(app)
+    }
+    #endif
+
+    /// Run only with camera access already denied and a prepared translator.
+    @MainActor func testCameraPermissionRecovery() throws {
+        guard ProcessInfo.processInfo.environment["KAT_CAMERA_DENIED"] == "1" else {
+            throw XCTSkip("Requires a dedicated device with camera access denied")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appInterfaceLanguage", "ru", "-AppleLanguages", "(ru)",
+            "-automaticModelLoad", "NO", "-languageSetupCompleted", "YES",
+            "-translationSource", "en", "-translationTarget", "ru"]
+        app.launch()
+        let camera = app.segmentedControls.buttons["Камера"]
+        XCTAssertTrue(camera.waitForExistence(timeout: 30))
+        camera.tap()
+        let settings = app.buttons["camera.permissionSettings"]
+        let gallery = app.buttons["Галерея"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        XCTAssertTrue(settings.isHittable && gallery.isEnabled && gallery.isHittable)
+        settings.tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 15))
+        app.activate()
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        XCTAssertTrue(gallery.isEnabled && gallery.isHittable)
+        gallery.tap()
+        let dismiss = app.buttons.matching(NSPredicate(format: "label IN %@",
+            ["Close", "Cancel", "Закрыть", "Отменить", "Отмена"])).firstMatch
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 10))
+        dismiss.tap()
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        XCTAssertTrue(settings.isHittable && gallery.isEnabled)
+        app.buttons["camera.close"].tap()
+        XCTAssertTrue(camera.waitForExistence(timeout: 10))
     }
 
     @MainActor func testCameraControlsInBothLandscapeOrientations() throws {

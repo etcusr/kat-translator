@@ -1,0 +1,161 @@
+--- a/engines/parakeet/src/coreml/parakeet-encoder.mm
++++ b/engines/parakeet/src/coreml/parakeet-encoder.mm
+@@ -21,6 +21,7 @@
+ 
+ #include <algorithm>
+ #include <cstdint>
++#include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+@@ -433,6 +434,7 @@
+ 
+ struct parakeet_coreml_context {
+     const void * model              = nullptr;  // CFBridgingRetain'd MLModel *
++    const void * lab_split_tail     = nullptr;  // retained NSArray<MLModel *>; lab only
+     const void * input_array        = nullptr;  // retained MLMultiArray *
+     const void * valid_mask_array   = nullptr;  // retained MLMultiArray * (AOSC)
+     const void * pad_mask_array     = nullptr;  // retained MLMultiArray * (fixed-window export)
+@@ -646,7 +648,33 @@
+ 
+     MLMultiArray * out_arr = [result featureValueForName:out_name].multiArrayValue;
+     if (out_arr == nil) return 6;
++    if (ctx->lab_split_tail != nullptr) {
++        NSArray<MLModel *> * tail = (__bridge NSArray<MLModel *> *)ctx->lab_split_tail;
++        if (tail.count != 3) return 8;
++        NSArray<NSNumber *> * expected = @[@1,@(d_model),@1,@(ane.enc_frames)];
++        for (MLModel * next in tail) {
++            if (![out_arr.shape isEqualToArray:expected] ||
++                out_arr.dataType != MLMultiArrayDataTypeFloat16) return 8;
++            err = nil;
++            MLDictionaryFeatureProvider * next_provider =
++                [[MLDictionaryFeatureProvider alloc] initWithDictionary:@{
++                    @"hidden":out_arr, kAnePadMaskInput:mask_arr, kAneKeyBiasInput:bias_arr
++                } error:&err];
++            if (next_provider == nil || err != nil) return 9;
++            id<MLFeatureProvider> next_result = [next predictionFromFeatures:next_provider error:&err];
++            if (next_result == nil || err != nil) return 10;
++            out_arr = [next_result featureValueForName:@"encoder_out"].multiArrayValue;
++            if (out_arr == nil) return 11;
++        }
++        if (![out_arr.shape isEqualToArray:expected] ||
++            out_arr.dataType != MLMultiArrayDataTypeFloat16) return 12;
++    }
+     if (!copy_channel_first_output(out_arr, encoder_out, n_enc_frames, d_model)) return 7;
++    if (ctx->lab_split_tail != nullptr) {
++        for (int64_t i=0; i<n_enc_frames*d_model; ++i) {
++            if (!std::isfinite(encoder_out[i])) return 13;
++        }
++    }
+     return 0;
+ }
+ 
+@@ -951,8 +979,59 @@
+                 parakeet_coreml_free(ctx);
+                 return incompatible("the Neural Engine window inputs do not bind");
+             }
++            // Laboratory path is deliberately explicit. A missing/mismatched
++            // stage rejects loading instead of allowing a six-block encoder.
++            if ([path.lastPathComponent isEqualToString:@"transcribepsy2-0.6b-encoder.mlmodelc"]) {
++                auto split_error = [&]() -> parakeet_coreml_context * {
++                    parakeet_coreml_free(ctx);
++                    return incompatible("lab split encoder: required stage/shape/compute units invalid");
++                };
++                if (config.computeUnits != MLComputeUnitsCPUAndNeuralEngine ||
++                    ctx->ane.n_mels != 128 || ctx->ane.d_model != 1024 ||
++                    ctx->ane.window_mel != 1500 || ctx->ane.enc_frames != 188 ||
++                    ![ane_out isEqualToString:@"encoder_out"] ||
++                    input_descs.count != 4 ||
++                    ![path.lastPathComponent isEqualToString:@"transcribepsy2-0.6b-encoder.mlmodelc"])
++                    return split_error();
++                auto matches = [](MLFeatureDescription * d, NSArray<NSNumber *> * shape) {
++                    return d != nil && d.type == MLFeatureTypeMultiArray &&
++                           d.multiArrayConstraint.dataType == MLMultiArrayDataTypeFloat16 &&
++                           [d.multiArrayConstraint.shape isEqualToArray:shape];
++                };
++                NSArray<NSNumber *> * hidden_shape = @[@1,@1024,@1,@188];
++                NSArray<NSNumber *> * mask_shape = @[@1,@1,@1,@188];
++                NSArray<NSNumber *> * bias_shape = @[@1,@188,@1,@1];
++                if (!matches(input_descs[kAneMelInput], @[@1,@128,@1,@1500]) ||
++                    !matches(input_descs[kAneMelMaskInput], @[@1,@1,@1,@1500]) ||
++                    !matches(input_descs[kAnePadMaskInput], mask_shape) ||
++                    !matches(input_descs[kAneKeyBiasInput], bias_shape) ||
++                    !matches(model.modelDescription.outputDescriptionsByName[ane_out], hidden_shape))
++                    return split_error();
++                NSMutableArray<MLModel *> * tail = [NSMutableArray arrayWithCapacity:3];
++                NSString * parent = [path stringByDeletingLastPathComponent];
++                for (NSString * name in @[@"middle-six.mlmodelc",@"third-six.mlmodelc",@"last-six.mlmodelc"]) {
++                    NSError * stage_error = nil;
++                    NSURL * url = [NSURL fileURLWithPath:[parent stringByAppendingPathComponent:name]];
++                    MLModel * next = [MLModel modelWithContentsOfURL:url configuration:config error:&stage_error];
++                    if (next == nil || stage_error != nil) return split_error();
++                    auto in = next.modelDescription.inputDescriptionsByName;
++                    auto out = next.modelDescription.outputDescriptionsByName;
++                    if (in.count != 3 || out.count != 1 ||
++                        !matches(in[@"hidden"],hidden_shape) ||
++                        !matches(in[kAnePadMaskInput],mask_shape) ||
++                        !matches(in[kAneKeyBiasInput],bias_shape) ||
++                        !matches(out[@"encoder_out"],hidden_shape)) return split_error();
++                    [tail addObject:next];
++                }
++                if (tail.count != 3) return split_error();
++                ctx->lab_split_tail = CFBridgingRetain([tail copy]);
++                ctx->label = "coreml-ane-split4";
++            }
+             return ctx;
+         }
++        // Split mode cannot silently fall back to a different export.
++        if ([path.lastPathComponent isEqualToString:@"transcribepsy2-0.6b-encoder.mlmodelc"])
++            return incompatible("lab split requires fixed-window ANE inputs");
+         NSString * in_name = sole_multiarray_feature(input_descs);
+         NSString * valid_mask_name = nil;
+         if (in_name == nil && input_descs.count == 2 &&
+@@ -1046,6 +1125,7 @@
+ void parakeet_coreml_free(struct parakeet_coreml_context * ctx) {
+     if (ctx == nullptr) return;
+     release_cached_io(ctx);
++    if (ctx->lab_split_tail != nullptr) CFRelease(ctx->lab_split_tail);
+     if (ctx->model != nullptr) CFRelease(ctx->model);
+     delete ctx;
+ }
+--- a/engines/parakeet/include/parakeet/engine.h
++++ b/engines/parakeet/include/parakeet/engine.h
+@@ -389,6 +389,10 @@
+         SortformerSegmentCallback on_segment);
+ 
+     void cancel();
++    // Kat isolated runtime: arm before publishing the request. The prepared
++    // entry never clears a cancel raised after this explicit reset.
++    void reset_cancel();
++    EngineResult transcribe_samples_prepared(const float * samples, int n_samples, int sample_rate);
+ 
+     // Used by transcribe_with_speakers to slice audio per Sortformer
+     // segment and feed each slice through the ASR engine. Public so
+--- a/engines/parakeet/src/parakeet_engine.cpp
++++ b/engines/parakeet/src/parakeet_engine.cpp
+@@ -1012,6 +1012,10 @@
+     pimpl_->cancel_flag.store(true);
+ }
+ 
++void Engine::reset_cancel() {
++    pimpl_->cancel_flag.store(false);
++}
++
+ namespace {
+ 
+ std::vector<float> load_wav_or_throw(const std::string & wav_path, const char * where, int & sr) {
+@@ -1092,9 +1096,13 @@
+ }
+ 
+ EngineResult Engine::transcribe_samples(const float * samples, int n_samples, int sample_rate) {
++    reset_cancel();
++    return transcribe_samples_prepared(samples,n_samples,sample_rate);
++}
++
++EngineResult Engine::transcribe_samples_prepared(const float * samples, int n_samples, int sample_rate) {
+     require_audio_for_model(pimpl_->model, samples, n_samples, sample_rate, "transcribe_samples");
+     require_transcription_model(pimpl_->model, "transcribe_samples");
+-    pimpl_->cancel_flag.store(false);
+ 
+     PrecomputedMel mel = build_precomputed_mel(pimpl_->model, pimpl_->mel_state,
+                                                samples, n_samples, sample_rate,

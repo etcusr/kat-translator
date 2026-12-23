@@ -22,6 +22,58 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
     private var languageCode = "en"
     private let lock = NSLock()
     private var flag: SpeechCancelFlag?
+    #if os(macOS)
+    // Only the existing synthesis queue can access these native contexts.
+    // The active key distinguishes a cached context from an uncached owner.
+    private struct PiperKey: Hashable {
+        let directory: String, language: String
+        let modelBytes: Int, modelDate: Date, tokenBytes: Int, tokenDate: Date
+    }
+    private var piperCache = CompactVoiceCache<PiperKey, OpaquePointer>()
+    private var activePiper: PiperKey?
+    private var memoryPressureAt: Double?
+    private var pressureMonitor: DispatchSourceMemoryPressure?
+
+    init() {
+        let monitor = DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical], queue: queue)
+        monitor.setEventHandler { [weak self] in
+            guard let self else { return }
+            self.memoryPressureAt = ProcessInfo.processInfo.systemUptime
+            // Preserve a running voice; release only inactive cached contexts.
+            self.piperCache.discard(except: self.activePiper).forEach { SherpaOnnxDestroyOfflineTts($0) }
+        }
+        pressureMonitor = monitor
+        monitor.resume()
+    }
+
+    private func mayRetainPiper(_ directory: URL) -> Bool {
+        guard directory.lastPathComponent.hasPrefix("vits-piper-") else { return false }
+        let process = ProcessInfo.processInfo
+        return CompactVoiceResidencyPolicy.allows(physicalMemory: process.physicalMemory,
+            memorySaving: UserDefaults.standard.bool(forKey: "memorySaving"),
+            lowPower: process.isLowPowerModeEnabled,
+            thermalHeadroom: [.nominal, .fair].contains(process.thermalState),
+            secondsSinceMemoryPressure: memoryPressureAt.map { process.systemUptime - $0 } ?? .infinity)
+    }
+
+    private func piperKey(directory: URL, language: SpeechLanguage, model: URL, tokens: URL) -> PiperKey? {
+        guard let m = try? model.resourceValues(forKeys: [.isRegularFileKey,.fileSizeKey,.contentModificationDateKey]),
+              let t = try? tokens.resourceValues(forKeys: [.isRegularFileKey,.fileSizeKey,.contentModificationDateKey]),
+              m.isRegularFile == true, t.isRegularFile == true,
+              let modelBytes = m.fileSize, let modelDate = m.contentModificationDate,
+              let tokenBytes = t.fileSize, let tokenDate = t.contentModificationDate,
+              modelBytes > 0, modelBytes <= CompactVoiceResidencyPolicy.maximumModelBytes else { return nil }
+        return PiperKey(directory: directory.standardizedFileURL.path, language: language.rawValue,
+            modelBytes: modelBytes, modelDate: modelDate, tokenBytes: tokenBytes, tokenDate: tokenDate)
+    }
+
+    private func releaseLegacyContext(retainCached: Bool) {
+        if let context, activePiper == nil { SherpaOnnxDestroyOfflineTts(context) }
+        context = nil; activePiper = nil
+        if !retainCached { piperCache.discard().forEach { SherpaOnnxDestroyOfflineTts($0) } }
+    }
+    #endif
+
     func load(directory: URL, language: SpeechLanguage) async throws {
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in queue.async {
             self.diagnosticModel = directory.lastPathComponent + ":" + language.rawValue
@@ -29,7 +81,12 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
             SpeechMemoryTrace.record("load.begin", model: self.diagnosticModel)
             defer { SpeechMemoryTrace.record("load.end", model: self.diagnosticModel, seconds: Date.timeIntervalSinceReferenceDate - loadStart, code: self.context != nil || self.wayuContext != nil || self.omniVoice != nil ? 0 : -1) }
             self.omniVoice = nil
+            #if os(macOS)
+            let retainPiper = self.mayRetainPiper(directory)
+            self.releaseLegacyContext(retainCached: retainPiper)
+            #else
             if let context = self.context { SherpaOnnxDestroyOfflineTts(context); self.context = nil }
+            #endif
             if let wayu = self.wayuContext { ot_wayu_free(wayu); self.wayuContext = nil }
             self.wayuDirectory = nil; self.mmsTokens = nil
             if language == .thai, let fragment = directory.fragment, fragment.hasPrefix("wayu:") || fragment == "makham" {
@@ -91,9 +148,31 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
                 }
                 data = bundled.path
             }
-            self.context = ot_tts_create(directory.appendingPathComponent(model).path,
-                directory.appendingPathComponent("tokens.txt").path, FileManager.default.fileExists(atPath: data) ? data : "")
-            if self.context == nil { c.resume(throwing: PipelineError.modelLoad) } else { c.resume() }
+            let modelURL = directory.appendingPathComponent(model)
+            let tokensURL = directory.appendingPathComponent("tokens.txt")
+            #if os(macOS)
+            let key = retainPiper ? self.piperKey(directory: directory, language: language, model: modelURL, tokens: tokensURL) : nil
+            if let key, let cached = self.piperCache.reuse(key) {
+                self.context = cached; self.activePiper = key
+                SpeechMemoryTrace.record("load.reuse", model: self.diagnosticModel, code: Int32(self.piperCache.count))
+                c.resume(); return
+            }
+            // If eligibility or file stamps changed, no stale inactive context survives.
+            if key == nil { self.piperCache.discard().forEach { SherpaOnnxDestroyOfflineTts($0) } }
+            #endif
+            self.context = ot_tts_create(modelURL.path, tokensURL.path, FileManager.default.fileExists(atPath: data) ? data : "")
+            #if os(macOS)
+            if let key, let created = self.context {
+                self.activePiper = key
+                self.piperCache.insert(created, for: key).forEach { SherpaOnnxDestroyOfflineTts($0) }
+            }
+            #endif
+            if self.context == nil {
+                #if os(macOS)
+                self.piperCache.discard().forEach { SherpaOnnxDestroyOfflineTts($0) }
+                #endif
+                c.resume(throwing: PipelineError.modelLoad)
+            } else { c.resume() }
         } }
     }
     private func setFlag(_ value: SpeechCancelFlag?) { lock.lock(); defer { lock.unlock() }; flag = value }
@@ -171,12 +250,24 @@ private final class LegacySherpaSpeechBackend: SpeechSynthesisBackend, @unchecke
         cancel()
         await withCheckedContinuation { c in queue.async {
             self.omniVoice = nil
+            #if os(macOS)
+            self.releaseLegacyContext(retainCached: false)
+            #else
             if let p = self.context { SherpaOnnxDestroyOfflineTts(p); self.context = nil }
+            #endif
             if let p = self.wayuContext { ot_wayu_free(p); self.wayuContext = nil }; self.wayuDirectory = nil
             c.resume()
         } }
     }
-    deinit { if let context { SherpaOnnxDestroyOfflineTts(context) }; if let wayuContext { ot_wayu_free(wayuContext) } }
+    deinit {
+        #if os(macOS)
+        pressureMonitor?.cancel()
+        releaseLegacyContext(retainCached: false)
+        #else
+        if let context { SherpaOnnxDestroyOfflineTts(context) }
+        #endif
+        if let wayuContext { ot_wayu_free(wayuContext) }
+    }
 }
 
 private enum WayuSpeechError: LocalizedError {

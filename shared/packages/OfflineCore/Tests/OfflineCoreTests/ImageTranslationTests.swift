@@ -55,6 +55,24 @@ private actor CameraMT: TranslationBackend {
 @MainActor final class ImageTranslationTests: XCTestCase {
 
 
+    func testDenseDisplayKeepsFirstExactDuplicateAndIndependentPositions() async {
+        let session = ImageTranslationSession(backend: CameraMT())
+        let boxes = (0..<80).map { i in ImageTextBox(x: Double(i % 10)/10, y: Double(i / 10)/10, width: 0.05, height: 0.05) }
+        var translated = boxes.enumerated().map { i, box in TranslatedImageBlock(original: "Same label", translation: "Result \(i)", box: box) }
+        translated.append(.init(original: "Same label", translation: "Later exact duplicate", box: boxes[0]))
+        session.acceptPlanImage(.init(language: .english, blocks: translated), target: .russian, seconds: 0.5)
+        XCTAssertEqual(session.displayedBlocks.map(\.translation), (0..<80).map { "Result \($0)" } + ["Result 0"])
+        XCTAssertEqual(session.displayedBlocks.map(\.box), translated.map(\.box))
+        XCTAssertEqual(session.translated.last?.translation, "Later exact duplicate")
+        XCTAssertTrue(session.complete)
+        await session.close(preservingResult: true)
+        XCTAssertEqual(session.displayedBlocks.last?.translation, "Result 0")
+        session.clearScene()
+        XCTAssertTrue(session.displayedBlocks.isEmpty)
+        session.acceptPlanImage(.init(language: .english, blocks: [.init(original: "New", translation: "New result", box: boxes[0])]), target: .russian, seconds: 0.1)
+        XCTAssertEqual(session.displayedBlocks.map(\.translation), ["New result"])
+    }
+
     func testDocumentContextAcrossBlocksAndNoCacheFromDifferentScene() async throws {
         let backend = CameraMT(); await backend.finish()
         let session = ImageTranslationSession(backend: RetainedTranslationBackend(base: backend))

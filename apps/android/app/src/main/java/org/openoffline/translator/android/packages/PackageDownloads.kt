@@ -21,15 +21,19 @@ object PackageDownloads {
     fun remove(context: Context, id: String) { repository(context).remove(id) }
     fun pauseAll(context: Context) { repository(context).pauseAll() }
     fun cancelAll(context: Context) { repository(context).cancelAll() }
-    fun startAll(context: Context, ids: Collection<String>) {
+    internal fun startAll(context: Context, ids: Collection<String>, approved: DownloadNetwork?) {
         val unique = ids.distinct()
         if (unique.isEmpty()) return
         val repository = repository(context)
         require(unique.all { id -> repository.catalog.any { it.id == id && it.unavailableReason == null } }) { "Package is unavailable" }
-        if (repository.maximumDownloadBytes(unique) > 0) DownloadAccess.requireNetwork(context)
         repository.checkSpace(unique)
+        // Runtime release runs between the tap and this visible-activity handoff.
+        if (repository.maximumDownloadBytes(unique) > 0) {
+            DownloadAccess.requireApproved(DownloadAccess.snapshot(context), approved, DownloadAccess.allowCellular(context))
+        }
         ContextCompat.startForegroundService(context, Intent(context, PackageDownloadService::class.java)
             .setAction(PackageDownloadService.START_BATCH)
+            .putExtra(PackageDownloadService.ALLOW_METERED, approved?.state?.requiresCellularConsent == true)
             .putStringArrayListExtra(PackageDownloadService.PACKAGE_IDS, ArrayList(unique)))
     }
 

@@ -30,7 +30,12 @@ enum SpeechMemoryTrace {
         if let code { row["code"] = code }
         do {
             var data = try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]); data.append(10)
-            let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("tts-memory-probe.jsonl")
+            let defaultURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("tts-memory-probe.jsonl")
+            #if os(macOS)
+            let url = ProcessInfo.processInfo.environment["OT_TTS_MEMORY_TRACE_PATH"].map { URL(fileURLWithPath: $0) } ?? defaultURL
+            #else
+            let url = defaultURL
+            #endif
             if !FileManager.default.fileExists(atPath: url.path) { _ = FileManager.default.createFile(atPath: url.path, contents: nil) }
             let file = try FileHandle(forWritingTo: url); defer { try? file.close() }
             try file.seekToEnd(); try file.write(contentsOf: data); try file.synchronize()

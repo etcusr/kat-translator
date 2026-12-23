@@ -16,10 +16,11 @@ struct OCRSettingsView: View {
         #endif
     }
     var body: some View {
+        let title = L10n.text("Распознавание текста")
         List {
             #if os(iOS)
-            Section(L10n.text("Распознавание текста")) {
-                Toggle(L10n.text("Использовать открытый OCR"), isOn: $camera.forceOpenOCR)
+            Section(title) {
+                Toggle(L10n.text("Использовать открытый OCR"), isOn: $camera.forceOpenOCR).font(AppPlatform.settingsRowFont)
                     .disabled(model.languages.automaticActive(in: .camera) || model.languages.runtimeSource.flatMap { packages.ocr($0) } == nil)
                     .accessibilityIdentifier("settings.ocr.openSource")
                 Text(L10n.text("По умолчанию используется Apple Vision, если он поддерживает язык. Открытый OCR-пакет нужен для неподдерживаемого языка или проверки резервной модели."))
@@ -30,13 +31,13 @@ struct OCRSettingsView: View {
                 PackageRow(downloader: item, coordinator: packages, remove: { await model.removeModel(item) })
             }
             #else
-            Section(L10n.text("Распознавание текста")) {
+            Section(title) {
                 Label("Apple Vision", systemImage: "text.viewfinder")
                 Text(L10n.text("На Mac используется встроенное офлайн-распознавание Apple Vision. Дополнительные OCR-пакеты не требуются."))
                     .foregroundStyle(.secondary)
             }
             #endif
-        }.katSettingsList().navigationTitle(L10n.text("Распознавание текста")).katInlineTitle()
+        }.katSettingsList(title: title).navigationTitle(title).katInlineTitle()
             .disabled(packages.cancellingBatch)
     }
 }

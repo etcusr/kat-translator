@@ -2,11 +2,27 @@
 
 **English** | [Русский](README.ru.md)
 
-**20 December 2026 · [Mac App Store 1.5.0 (96)](../publication/kat-1.5.0-2026-12-20.md).** The submission showed **Waiting for Review** with automatic release after approval. The current version at submission was 1.4.1 (93).
+**Current 1.6.0 candidate:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
+
+**When Kat is busy.** In the local source candidate ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)), wait for the current operation to finish, then select the text and run Translate in Kat translator again from Services. Kat keeps the first request and returns an error to the sending app. The sender controls how that message appears.
+
+**Keyboard shortcuts.** In Settings the accessible name of each shortcut button includes the action and current key or Disabled. The Services button names the selected-text action. Checks and remaining VoiceOver test ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)).
+
+**Screen region from source.** If ⌥2 cannot access the screen, use **Image → Open Image** to choose a file without screen access. The notice lists the configured shortcut. To allow capture, use the notice to open macOS Settings. Back in Kat, press ⌥2 or your configured shortcut to start a new selection.
+
+[Mac working checklist](ROADMAP.md)
+
+**Direct build from source.** Already copied the text? Click the clipboard translation button in the guide to stop waiting for access and translate the current clipboard. Otherwise close the guide, return to your text and press ⌘C, then ⌥3 or your custom shortcut. You can also paste into Text in Kat with ⌘V. If the clipboard is empty or contains only whitespace, open **Text** and type in the left field, **Original text**. With the translator ready, press Enter or your configured shortcut, or click Translate.
+
+**Manual check on macOS 27.3.** Use an isolated direct build with a local model. Copy test phrase A, select B in an editor and press ⌥1. On first use without access, expect no automatic translation. Click the clipboard button and expect one translation of A. Returning from Settings must not translate B. Separately decline access and try ⌘C then ⌥3. With existing editor access, ⌥1 should translate B without changing the clipboard. Do not reset permissions.
+
+**20 December 2026 · [Mac App Store 1.5.0 (97)](../publication/kat-apple-1.5.0-90-97-2026-12-20.md) · Waiting for Review.** Build 97 replaced 96 in App Review. It includes the optional MakHam voice, better handling of hotel names and check-in times for Russian to Thai, sentence-by-sentence playback of long translations and a larger menu bar icon.
+
+The original [1.5.0 (96)](../publication/kat-1.5.0-2026-12-20.md) submission was withdrawn while it was waiting for review. The live version at that point was 1.4.1 (93).
 
 [Android 0.5.0 and Apple 1.4.0 candidates](../publication/kat-2026-12-16.md)
 
-Mac App Store build 1.4.0 (90) was [submitted to Apple](../publication/kat-apple-1.4.0-2026-12-15.md). Use the [Mac App Store listing](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac) for the published app.
+[Build 1.4.1 (93)](../publication/kat-mac-1.4.1-2026-12-16.md) was submitted for review. App Store Connect showed Waiting for Review at submission. Version 1.4.0 (90) was available on the [Mac App Store](https://apps.apple.com/app/kat-translator/id6822496243?platform=mac).
 
 **17 December 2026 · Selection translation.** In direct build 1.4.0 (92), leave Kat running, select text in another app and press **⌥1**. Change the key in Kat’s shortcut settings. With access to the source app, Kat reads only the selection. It retries twice if a browser reports it late. The clipboard stays unchanged. If direct reading fails and the source app exposes an enabled Kat service, the same shortcut can invoke it. Protected fields and apps providing neither interface are unsupported.
 
@@ -14,9 +30,9 @@ Mac App Store build 1.4.0 (90) was [submitted to Apple](../publication/kat-apple
 
 **Brave check.** With access revoked on macOS 27.3, ⌥1 opened Settings. After approval, Kat translated the selected text automatically. Pressing ⌥1 again during setup keeps the original request. Other apps may expose selections differently.
 
-The separate sandboxed 92 test build uses [macOS Services](https://support.apple.com/guide/mac-help/mchlp1012/mac). Some browsers can show a service in a menu without responding to its keyboard shortcut. In the 1.4.0 (90) store build, macOS may allow access but block reading the selection.
+The 1.4.1 (93) store build receives selections through [macOS Services](../KAT_DEVELOPMENT.md#permissions-on-mac). Some browsers display a service without handling ⌥1. In that case, use the menu command or copy the text and press ⌥3.
 
-**Test build 1.4.0 (92).** The Image and Voice updates are available in source. The build submitted to the Mac App Store (90) predates these changes.
+**17 December 2026 · Image and Voice.** Mac App Store package 1.4.1 (93) includes the updates to both screens.
 
 **Mac package format (25 October):** direct builds now produce only a DMG and SHA-256 checksum file; ZIP packages are no longer generated. Four existing ZIPs were removed; their DMGs are retained and verified. Keep up to three latest releases per line; direct-download packages currently remain modern 68/69 and compatible macOS 15–26 builds 61/69. Mac App Store archives: 77/78/79; iOS: 73/74/75. Older binaries were removed; build logs were retained separately. The Mac App Store package and review are unchanged. ZIP mentions below describe historical checks.
 
@@ -54,16 +70,18 @@ Native SwiftUI/AppKit application for Apple Silicon. There are two distribution 
 
 | Channel | Version | Bundle ID | Signing | Status |
 |---|---|---|---|---|
-| **Mac App Store** | **1.1.0 / build79** | `app.kattranslator` | Apple Distribution, App Sandbox | Waiting for Review; submitted 25 October, manual release |
+| **Mac App Store** | **1.5.0 (97)** | `app.kattranslator` | Apple Distribution, App Sandbox | Submitted to Apple. Status at submission was Waiting for Review. Automatic release with ratings retained. |
 | Direct download (DMG) | **0.7.0 / build69** modern + **macos15-26** | `org.openoffline.translator.mac` | Apple Development | Prepared locally; not notarized |
 
-The direct build requires macOS 27+ (the compatibility download declares macOS 15). Index 9B uses MLX + MTP2; Index 2B uses a separate llama.cpp/Metal backend. The legacy OPUS EN↔RU/UK/BE package uses a PyTorch Metal FP16 worker; catalog directions use CTranslate2 CPU INT8. The initial translation selection is Auto: installed 9B, then 2B on a strong device; otherwise a supported OPUS direction, then 2B and 9B. Saved manual choices persist. Recognition Auto is separate: Parakeet (Core ML) or classic Whisper for supported languages, Meta Omnilingual for additional recognition. See [current state](../CURRENT_STATE.md), [store build report](../publication/macos-appstore-build-2026-10-14.md) and [latest runtime acceptance](../publication/runtime-acceptance-2026-10-14.md).
+The modern direct build targets macOS 27 and later. The compatibility download declares macOS 15. Current offline routing prefers VoxNexus for supported pairs. Other supported offline pairs use Index 9B. Manual selections remain in effect. [Current model policy](../CURRENT_STATE.md).
 
 In Image, open a file, paste a picture or capture a screen region. Offline recognition and translation run on the Mac. In Online and Auto, Kat sends the image itself to ChatGPT after permission to share images. Select “To primary language” to translate multilingual blocks into the language from Quick setup. Kat remembers that choice independently of the Voice and Text pair. An image opened offline needs an explicit submission after a switch to an online mode.
 
-“On image” aligns both pictures at the divider. Click a translated block on the right for larger, selectable text. Use − and + to zoom up to 600%, or click the percentage to fit. In Text, copy and the expanded reader use your edits. The overlay and PNG exports also use them if the paragraph count stays the same. If the count changes, Kat warns you and uses the original translation for the picture.
+“On image” aligns both pictures at the divider. Click a translated block on the right for larger, selectable text. Use − and + to zoom up to 600%, or click the percentage to fit. In Text, copy and the expanded reader use your edits. The overlay and PNG exports also use them if the paragraph count stays the same. If the paragraph layout no longer matches, both views show a warning. Saving or sharing the picture requires confirmation to use the translation from before the edit. Cancel to keep editing, restore one nonempty paragraph per block or copy the edited text. The PNG keeps the imported resolution, up to 3072 pixels on its longest side.
 
 In Voice, enable “Two-way translation” beside “Speak automatically”. Whisper detects the direction within supported pairs with one microphone. TinyASR uses two buttons to choose the spoken language. Before recording, click “Detect language automatically · Whisper” below the microphones. If Whisper is missing, Kat offers to download it. Missing voices are available next to the language selection. The override applies to the current pair and leaves the saved recognition preference intact. Auto in the source language menu remains a separate mode.
+
+**Wrong direction in Voice.** After a recorded turn, choose “Reverse direction” to reuse the current recording. If Kat asks which language was spoken, choose the source language. For an imported file that already has a result in the wrong direction, turn off Two-way translation, choose the source explicitly and open the file again. Whisper reports no speech if every audio sample is zero. Isolated test and limits ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)).
 
 ## Mac App Store build
 
@@ -133,7 +151,7 @@ E05 verified the packed worker and native binary, passed all seven selected host
 Prerequisites on the build Mac: Xcode, CMake, the pinned project dependencies, Homebrew Python 3.11 for packaging, the prepared Wayu Python frontend and ONNX Runtime 1.30.0 in `.build/wayu-env`. The **destination Mac needs none of these**.
 
 1. `bash scripts/build-macos-runtimes.sh`
-2. `python3 scripts/generate-macos-project.py`
+2. `python3 scripts/generate-macos-project.py` After regenerating the Mac project, run `python3 apps/macos/tests/test_project_sources.py` to compare the app sources with a clean generation.
 3. `xcodebuild -project apps/macos/KatTranslatorMac.xcodeproj -scheme KatTranslatorMac -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/MacDerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build`
 4. `bash scripts/package-macos.sh`
 

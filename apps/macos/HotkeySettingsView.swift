@@ -10,31 +10,66 @@ struct HotkeySettingsView: View {
             Section {
                 ForEach(MacShortcutAction.allCases.filter(\.global)) { row($0) }
                 DisclosureGroup(L10n.text("Как пользоваться горячими клавишами")) {
-                    Text(L10n.text("Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."))
-                        .fixedSize(horizontal: false, vertical: true)
-                    ForEach(MacShortcutAction.allCases.filter(\.global)) { action in
-                        if let key = Self.helpKey(for: action, settings: settings) {
-                            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                Text(verbatim: key).font(.body.monospaced().weight(.medium))
-                                    .foregroundStyle(KatTheme.accent).fixedSize()
-                                Text(verbatim: Self.explanation(for: action))
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }.accessibilityElement(children: .combine)
-                        }
-                    }
-                    if #available(macOS 27.3, *), !settings.selectionManagedBySystem, Self.helpKey(for: .selectedText, settings: settings) != nil {
-                        Text(L10n.text("Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."))
-                            .font(.callout).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(L10n.text("Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."))
                             .fixedSize(horizontal: false, vertical: true)
-                        Button(L10n.text("Открыть настройки доступа…")) { Self.openPrivacy("Privacy_Accessibility") }
-                            .accessibilityIdentifier("shortcuts.help.access")
-                    }
+                        ForEach(MacShortcutAction.allCases.filter(\.global)) { action in
+                            if let key = Self.helpKey(for: action, settings: settings) {
+                                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                    Text(verbatim: key).font(AppPlatform.settingsRowFont.monospaced().weight(.medium))
+                                        .foregroundStyle(KatTheme.accent).frame(width: 64, alignment: .leading)
+                                    Text(verbatim: Self.explanation(for: action))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }.accessibilityElement(children: .combine)
+                            }
+                        }
+                        if settings.selectionManagedBySystem {
+                            Text(L10n.text("Чтобы использовать одно сочетание с выделением и без него, создайте команду «Быстрый перевод в Kat», передайте входные данные типа «Текст» и выберите «Продолжить», если входных данных нет. Назначьте сочетание в «Командах» вместо сочетания службы."))
+                                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if #available(macOS 27.3, *), !settings.selectionManagedBySystem, Self.helpKey(for: .selectedText, settings: settings) != nil {
+                            Text(L10n.text("Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."))
+                                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(L10n.text("Открыть настройки доступа…")) { Self.openPrivacy("Privacy_Accessibility") }
+                                .accessibilityIdentifier("shortcuts.help.access")
+                        }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                     .font(AppPlatform.settingsRowFont).multilineTextAlignment(.leading)
+                     .padding(.leading, 12).padding(.vertical, 6)
                 }.accessibilityIdentifier("shortcuts.help")
             } header: { SettingsSectionHeader(L10n.text("Из других приложений")) }
             Section {
                 ForEach(MacShortcutAction.allCases.filter { !$0.global }) { row($0) }
             } header: { SettingsSectionHeader(L10n.text("Внутри приложения")) }
             footer: { Text(L10n.text("Стандартные команды редактирования macOS остаются системными. Shift+Enter добавляет новую строку.")) }
+            Section {
+                Text(L10n.text("В «Командах» добавьте действие «Открыть текст в Kat» после действия, которое возвращает текст. Kat откроется с оригиналом; нажмите «Перевести»."))
+                    .font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("shortcuts.macIntent.help")
+                DisclosureGroup(L10n.text("Дополнительно")) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(L10n.text("Поменять языки Kat местами")).font(AppPlatform.settingsRowFont)
+                            Text(L10n.text("Поменять исходный и целевой языки, когда Kat завершит текущую работу."))
+                                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(L10n.text("Озвучить последний перевод Kat")).font(AppPlatform.settingsRowFont)
+                            Text(L10n.text("Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон."))
+                                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }.frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
+                     .padding(.leading, 12).padding(.vertical, 6)
+                }.accessibilityIdentifier("shortcuts.macIntent.additional")
+                if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.shortcuts") {
+                    Button(L10n.text("Открыть «Команды»")) { NSWorkspace.shared.open(url) }
+                        .accessibilityIdentifier("shortcuts.macIntent.open")
+                }
+            } header: { SettingsSectionHeader(L10n.text("Быстрые команды")) }
             Section {
                 Button(L10n.text("Сбросить горячие клавиши")) { settings.reset() }.accessibilityIdentifier("shortcuts.reset")
             } footer: {
@@ -70,29 +105,46 @@ struct HotkeySettingsView: View {
         guard action.global, settings.registrationErrors[action] == nil else { return nil }
         return settings.shortcut(for: action)?.label
     }
+    /// Use the editor's accessibility label. Its placeholder disappears once a draft exists.
+    static var manualTextPath: String {
+        "Kat → " + L10n.text("Текст") + " → " + L10n.text("Текст оригинала")
+    }
+    /// Describe only explicit paths. A missing selection never triggers a paste.
+    static func selectionFallback(settings: MacShortcutSettings) -> String {
+        L10n.text("Быстрый перевод") + " → ⌘V"
+        + "\n" + manualTextPath + " (⌘V)"
+    }
     private static func explanation(for action: MacShortcutAction) -> String {
         switch action {
-        case .selectedText: L10n.text("Выделите текст в приложении и нажмите сочетание для перевода.")
+        case .selectedText: L10n.text("Выделите текст и нажмите сочетание для перевода. Если приложение не передаёт выделенный текст или выделения нет, Kat откроет поле быстрого ввода. Скопируйте текст в исходном приложении (⌘C), откройте быстрый перевод, вставьте (⌘V) и нажмите Enter.")
         case .screenRegion: L10n.text("Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана.")
-        case .clipboardText: L10n.text("Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера.")
         default: action.title
         }
+    }
+    // The buttons list has no neighboring row title to distinguish two disabled shortcuts.
+    static func bindingName(_ action: MacShortcutAction, label: String) -> String {
+        action.title + ", " + label
     }
     private func row(_ action: MacShortcutAction) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(action.title).fixedSize(horizontal: false, vertical: true)
+                Text(action.title).font(AppPlatform.settingsRowFont).fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 if action == .selectedText && settings.selectionManagedBySystem {
-                    Button(L10n.text("Настроить в macOS…")) {
+                    let label = L10n.text("Настроить в macOS…")
+                    Button(label) {
                         if let url = URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts_Services") {
                             NSWorkspace.shared.open(url)
                         }
-                    }.buttonStyle(.bordered).accessibilityIdentifier("shortcuts.selection.service")
+                    }.buttonStyle(.bordered)
+                        .accessibilityLabel(Text(verbatim: Self.bindingName(action, label: label)))
+                        .accessibilityIdentifier("shortcuts.selection.service")
                 } else {
-                    Button(settings.shortcut(for: action)?.label ?? L10n.text("Отключено")) {
+                    let label = settings.shortcut(for: action)?.label ?? L10n.text("Отключено")
+                    Button(label) {
                         error = nil; settings.recordingAction = action
                     }.buttonStyle(.bordered).frame(minWidth: 115, alignment: .trailing)
+                        .accessibilityLabel(Text(verbatim: Self.bindingName(action, label: label)))
                         .accessibilityIdentifier("shortcuts.record." + action.rawValue)
                 }
             }.frame(minHeight: 34)
@@ -141,14 +193,16 @@ private struct ShortcutRecorder: NSViewRepresentable {
     }
 }
 
-/// A passive companion to System Settings. It never becomes the key window or
+/// A nonactivating companion to System Settings. It never becomes the key window or
 /// receives a selection. Closing it cancels only this pending translation.
 @MainActor final class MacSelectionGuide {
     private let target: String
     private let cancel: () -> Void
+    private let openQuickInput: () -> Void
     private var panel: NSPanel?
 
-    init(target: String, cancel: @escaping () -> Void) {
+    init(target: String, cancel: @escaping () -> Void, openQuickInput: @escaping () -> Void) {
+        self.openQuickInput = openQuickInput
         self.target = target
         self.cancel = cancel
     }
@@ -177,7 +231,8 @@ private struct ShortcutRecorder: NSViewRepresentable {
 
     private func display(granted: Bool) {
         guard let panel else { return }
-        let host = NSHostingView(rootView: MacSelectionGuideView(target: target, granted: granted, cancel: cancel))
+        let host = NSHostingView(rootView: MacSelectionGuideView(
+            target: target, granted: granted, cancel: cancel, openQuickInput: openQuickInput))
         let previous = panel.frame
         panel.contentView = host
         let size = host.fittingSize
@@ -200,6 +255,8 @@ struct MacSelectionGuideView: View {
     let target: String
     let granted: Bool
     let cancel: () -> Void
+    let openQuickInput: () -> Void
+    @ObservedObject private var shortcuts = MacShortcutSettings.shared
     private let accent = Color(red: 0.79, green: 0.97, blue: 0.18)
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
@@ -227,6 +284,11 @@ struct MacSelectionGuideView: View {
                 row("2.circle.fill", L10n.text("Нажмите «Choose Apps» и разрешите доступ к «\(target)»."))
                 Divider()
                 row("arrow.uturn.backward", L10n.text("Сохраните выделение. Перевод начнётся автоматически при возврате в «\(target)»."), secondary: true)
+                Divider()
+                row("doc.on.clipboard", HotkeySettingsView.selectionFallback(settings: shortcuts), secondary: true)
+                    .accessibilityIdentifier("selection.guide.fallback")
+                Button(L10n.text("Быстрый перевод"), action: openQuickInput)
+                    .accessibilityIdentifier("selection.guide.quickInput")
             }
         }
         .padding(18)

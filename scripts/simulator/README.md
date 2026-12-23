@@ -76,3 +76,13 @@ No App Store upload, device installation, model copying or cleanup is part of th
 ## Memory: one platform at a time
 
 Quit native Kat and its model workers before booting the iPhone simulator. The runner refuses to start while they are running. After simulator tests, shut down the dedicated simulator before running Mac Kat or hosted Mac tests. On the development Mac, concurrent native Kat and simulator use exhausted memory; do not overlap inference or large builds across platforms. Only one simulator may run at a time; the runner refuses to start if a different simulator is booted.
+
+## Isolated settings and history checks
+
+Set `KAT_SIMULATOR_APP` to the path of a built OfflineTranslator.app for iOS Simulator. The accessibility runner ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)) creates an empty simulator, checks ordinary and maximum Dynamic Type, and shuts it down. The history runner builds its own app and compares synthetic text after copying each field.
+
+```sh
+scripts/ios/test-history-preview.sh
+scripts/ios/test-accessible-settings.sh "$KAT_SIMULATOR_APP"
+KAT_SETTINGS_DEVICE=com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro scripts/ios/test-accessible-settings.sh "$KAT_SIMULATOR_APP"
+```

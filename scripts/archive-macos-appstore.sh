@@ -16,7 +16,7 @@ OUT="$ROOT/.build/macos-appstore/$VERSION-$BUILD"
 ARCHIVE="$OUT/Kat-translator-mas.xcarchive"
 mkdir -p "$(dirname "$OUT")"
 # Reserve this attempt atomically. Never overwrite evidence or reuse a stale archive.
-mkdir -m 700 "$OUT" || { echo "Output already exists or cannot be created: $OUT. Use a fresh build number." >&2; exit 1; }
+mkdir "$OUT" || { echo "Output already exists or cannot be created: $OUT. Use a fresh build number." >&2; exit 1; }
 
 # Store Info.plist: same content, store version/build.
 python3 - "$ROOT/apps/macos/Info.plist" "$OUT/Info.plist" "$VERSION" "$BUILD" <<'EOF'
@@ -40,14 +40,7 @@ STORE_PROJECT="$ROOT/.build/macos-store-project"
 KAT_MAC_STORE_PROJECT="$STORE_PROJECT" KAT_MAC_STORE_INFOPLIST="$OUT/Info.plist" KAT_MAC_STORE_BUNDLE_ID="$BUNDLE_ID" \
   KAT_APPLE_TEAM_ID="$TEAM" python3 "$ROOT/scripts/generate-macos-project.py" > /dev/null
 
-# Keep the release directory private. App Store packages are installed as root,
-# so resource seals and profiles must remain readable by ordinary users.
-run_store_xcodebuild() (
-  umask 022
-  xcodebuild "$@"
-)
-
-if run_store_xcodebuild -project "$STORE_PROJECT/KatTranslatorMac.xcodeproj" -scheme KatTranslatorMac \
+if xcodebuild -project "$STORE_PROJECT/KatTranslatorMac.xcodeproj" -scheme KatTranslatorMac \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath "$ROOT/.build/MacStoreDerivedData" -archivePath "$ARCHIVE" \
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
@@ -63,11 +56,6 @@ fi
 [ -d "$ARCHIVE/Products/Applications/Kat translator.app" ] || { echo "Archive failed, see $OUT/archive.log" >&2; exit 1; }
 
 APP="$ARCHIVE/Products/Applications/Kat translator.app"
-UNREADABLE=$(find "$APP" \( -type f ! -perm -004 -o -type d ! -perm -005 \) -print -quit)
-if [ -n "$UNREADABLE" ]; then
-  echo "Store app contains a path inaccessible to other users: $UNREADABLE" >&2
-  exit 1
-fi
 plutil -extract NSServices xml1 -o - "$APP/Contents/Info.plist" | python3 -c '
 import plistlib, sys
 service, = [s for s in plistlib.loads(sys.stdin.buffer.read()) if s.get("NSMessage") == "translateSelection"]
@@ -102,7 +90,7 @@ cat > "$OUT/ExportOptions.plist" <<EOF
 <key>uploadSymbols</key><true/>
 </dict></plist>
 EOF
-run_store_xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export-$DESTINATION" \
+xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export-$DESTINATION" \
   -exportOptionsPlist "$OUT/ExportOptions.plist" -allowProvisioningUpdates 2>&1 | tee "$OUT/export-$DESTINATION.log" | tail -5
 grep -q "EXPORT SUCCEEDED\|Upload succeeded\|UPLOAD SUCCEEDED" "$OUT/export-$DESTINATION.log" || { echo "Export failed, see $OUT/export-$DESTINATION.log" >&2; exit 1; }
 echo "$OUT"

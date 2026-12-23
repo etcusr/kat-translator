@@ -69,6 +69,82 @@ class ChatPlanTest {
         assertThrows(IllegalArgumentException::class.java) { PlanWire.request("i","en","ru","test",byteArrayOf(1)) }
     }
 
+    @Test fun optInFastTextAndFirstDelta() {
+        val catalog="""{"models":[{"slug":"normal","visibility":"list","input_modalities":["text","image"]},{"slug":"gpt-6-luna","visibility":"list","input_modalities":["text"],"supported_reasoning_levels":[{"effort":"low"}]}]}"""
+        assertEquals(PlanWire.ModelSelection("normal",false),PlanWire.select(catalog,false))
+        val selected=PlanWire.select(catalog,false,true)
+        assertEquals(PlanWire.ModelSelection("gpt-6-luna",true),selected)
+        val body=JSONObject(PlanWire.request(selected.model,"zh","ru","甲\n\n乙",null,reasoningLow=selected.low))
+        assertEquals("low",body.getJSONObject("reasoning").getString("effort"))
+        assertTrue(body.getString("instructions").contains("all 2 nonempty source paragraphs"))
+        assertEquals(PlanWire.ModelSelection("normal",false),PlanWire.select(catalog,true,true))
+        val onlyDefault="""{"models":[{"slug":"normal","visibility":"list","supported_reasoning_levels":[{"effort":"low"}]}]}"""
+        assertEquals(PlanWire.ModelSelection("normal",true),PlanWire.select(onlyDefault,false,true))
+        assertEquals(PlanWire.ModelSelection("normal",false),PlanWire.select("""{"models":[{"slug":"normal","visibility":"list"}]}""",false,true))
+        assertTrue(PlanWire.isTextDelta("""data: {"type":"response.output_text.delta","delta":"a"}"""))
+        assertFalse(PlanWire.isTextDelta("""data: {"type":"response.reasoning_text.delta","delta":"a"}"""))
+        assertFalse(PlanWire.isTextDelta("data: [DONE]"))
+    }
+
+    @Test fun completionLineTimingAcrossUtf8ChunksDoesNotAuthorizeResponse() {
+        var time=0.0
+        val timing=PlanStreamTiming { time }
+        fun feed(text:String) {
+            // Split even multibyte UTF-8 and CRLF, and exercise the exact chunk length.
+            for(byte in text.toByteArray(Charsets.UTF_8))timing.receive(byteArrayOf(byte,1),1)
+        }
+        feed("event: response.completed\r\n")
+        feed("""data: {"type":"response.reasoning_text.delta","delta":"response.completed"}"""+"\n")
+        assertNull(timing.firstTextSeconds)
+        assertNull(timing.completionTail(1.0))
+        time=0.5
+        feed("""data: {"type":"response.output_text.delta","delta":"Привет"}"""+"\r\n")
+        assertEquals(0.5,timing.firstTextSeconds!!,0.0)
+        time=1.0
+        feed("""data: {"type":"response.completed","response":{"status":"incomplete","output":[]}}"""+"\n")
+        assertNull(timing.completedSeconds)
+        val wire=event("""{"language":"en","blocks":[{"translation":"Привет"}]}""")
+        time=2.0
+        feed(wire)
+        assertEquals(2.0,timing.completedSeconds!!,0.0)
+        assertEquals(0.75,timing.completionTail(2.75)!!,0.0)
+        assertEquals(listOf("Привет"),PlanWire.parse(wire,"Hello","en").translations)
+        val marker=wire.lineSequence().first()
+        assertTrue(PlanWire.isCompletionLine(marker))
+        assertFalse(PlanWire.isCompletionLine("""data: {"type":"response.completed","response":{"status":"completed"}}"""))
+        assertFalse(PlanWire.isCompletionLine("data: response.completed"))
+        val late=marker+"\n"+"""data: {"type":"response.failed"}"""+"\n"
+        assertThrows(PlanException::class.java) { PlanWire.parse(late,"Hello","en") }
+        val duplicate=marker+"\n"+marker+"\n"
+        assertThrows(IllegalArgumentException::class.java) { PlanWire.parse(duplicate,"Hello","en") }
+    }
+
+    @Test fun onlineToneIsTrustedAndNaturalPreservesTheExistingWireFormat() {
+        val phrase="Please keep the 17:00 meeting."
+        val pair=DialogPair("en","ru")
+        for (tone in TranslationTone.entries) {
+            assertEquals(tone,TranslationTone.saved(tone.preferenceValue))
+            assertEquals(TranslationTone.NATURAL,tone.effective(PlanMode.OFFLINE))
+            assertEquals(TranslationTone.NATURAL,tone.effective(PlanMode.AUTOMATIC))
+            assertEquals(tone,tone.effective(PlanMode.ONLINE))
+            for ((text,jpeg) in listOf(phrase to null,null to byteArrayOf(1,2,3))) {
+                val natural=JSONObject(PlanWire.request("test","auto","ru",text,jpeg,pair))
+                val styled=JSONObject(PlanWire.request("test","auto","ru",text,jpeg,pair,tone))
+                assertEquals(natural.getJSONArray("input").toString(),styled.getJSONArray("input").toString())
+                assertEquals(natural.keys().asSequence().toSet(),styled.keys().asSequence().toSet())
+                val instructions=styled.getString("instructions")
+                assertTrue(instructions.contains("from en to ru or from ru to en"))
+                if(tone.instruction==null)assertEquals(natural.getString("instructions"),instructions)
+                else {
+                    assertTrue(instructions.contains("Translation style: "+tone.instruction))
+                    assertTrue(instructions.contains("Preserve facts, names, negations, numbers and dates."))
+                }
+            }
+        }
+        assertEquals(TranslationTone.NATURAL,TranslationTone.saved("invalid value"))
+        assertEquals(TranslationTone.NATURAL,TranslationTone.saved(null))
+    }
+
     private fun event(body:String):String =
         "data: "+"""{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"""+
             JSONObject.quote(body)+"}]}]}}\r\n\r\ndata: [DONE]\n"
@@ -87,6 +163,82 @@ class ChatPlanTest {
                 assertThrows(ChooseDirection::class.java) { PlanWire.parse(event(bad),text,"auto",pair) }
             }
         }
+    }
+
+    @Test fun numberedHeadingRestorationWithoutRepeatedTranslation() {
+        val source = "公告 5201。图书馆开放。\n\n公告 5202。车站关闭。\n\n公告 5203。公园开放。"
+        val plan = requireNotNull(ParagraphTranslation.of(source))
+        val a = "Объявление 5201: библиотека открыта."
+        val b = "Объявление 5202: станция закрыта."
+        val c = "Объявление 5203. Парк открыт."
+        assertEquals(listOf(a,b,c).joinToString("\n\n"),plan.contextual(a+"\n"+b+" "+c,"zh","ru"))
+        listOf(
+            a+" "+c+" "+b,
+            a+" "+b.replace("Объявление","Доклад")+" "+c,
+            a+" "+b+" "+c+" Ссылка 5202.",
+            a.dropLast(1)+" и "+b+" "+c,
+            a+" "+b+" Объявление 5203:",
+            a+" "+b+" Объявление 5203.5 Парк открыт."
+        ).forEach { assertNull(it,plan.contextual(it,"zh","ru")) }
+        val ambiguous = requireNotNull(ParagraphTranslation.of(source.replace("车站关闭。","车站5201关闭。")))
+        assertNull(ambiguous.contextual(a+" "+b+" "+c,"zh","ru"))
+    }
+
+    @Test fun chineseOnlineParagraphAliasesAndUnambiguousStructure() {
+        val input=listOf("公共图书馆开放通知","2026年12月22日","周一开放。","请携带证件。","儿童免费。","谢谢。").joinToString("\n\n")
+        val translated=listOf("Уведомление библиотеки","22 декабря 2026 года","Открыто в понедельник.","Возьмите документы.","Для детей бесплатно.","Спасибо.")
+        for(low in listOf(false,true)) {
+            val request=JSONObject(PlanWire.request("test","auto","ru",input,null,reasoningLow=low))
+            val prompt=request.getString("instructions")
+            assertTrue(prompt.contains("Return exactly 6 translation blocks"))
+            assertFalse(prompt.contains("exactly one block"))
+            assertTrue(prompt.contains("Use zh as the source language code"))
+            assertEquals(input,request.getJSONArray("input").getJSONObject(0).getJSONArray("content").getJSONObject(0).getString("text"))
+        }
+        fun response(code:String,parts:List<String>):String = event(JSONObject().put("language",code).put("blocks",org.json.JSONArray(parts.map { JSONObject().put("translation",it) })).toString())
+        for(code in listOf("zh","zh-CN","zh-Hans","zh-Hant","zh-TW","ZH-SG")) {
+            val answer=PlanWire.parse(response(code,translated),input,"auto")
+            assertEquals("zh",answer.source)
+            assertEquals(translated.joinToString("\n\n"),answer.translations.single())
+        }
+        assertThrows(PlanException::class.java) { PlanWire.parse(response("zh-CN",translated.dropLast(1)),input,"auto") }
+        val long=(1..257).joinToString("\n") { "第${it}行" }
+        val big=JSONObject(PlanWire.request("test","auto","ru",long,null)).getString("instructions")
+        assertTrue(big.contains("Return exactly one block containing 257"))
+        assertFalse(big.contains("Return exactly 257 translation blocks"))
+    }
+
+    @Test fun paragraphStructurePreservedByOnlineWire() {
+        val text="甲\n\n乙\r\n丙"
+        val prompt=JSONObject(PlanWire.request("test","auto","ru",text,null)).getString("instructions")
+        assertTrue(prompt.contains("all 3 nonempty source paragraphs"))
+        val body="""{"language":"zh","blocks":[{"translation":"Первый"},{"translation":"Второй"},{"translation":"Третий"}]}"""
+        assertEquals("Первый\n\nВторой\nТретий",PlanWire.parse(event(body),text,"auto").translations.single())
+        val flattened="""{"language":"zh","blocks":[{"translation":"Первый Второй Третий"}]}"""
+        assertThrows(PlanException::class.java) { PlanWire.parse(event(flattened),text,"auto") }
+        val formatted="""{"language":"zh","blocks":[{"translation":"Первый\nВторой\nТретий"}]}"""
+        assertEquals("Первый\n\nВторой\nТретий",PlanWire.parse(event(formatted),text,"auto").translations.single())
+        assertNull(ParagraphTranslation.of("A single paragraph. With sentences."))
+        val plan=checkNotNull(ParagraphTranslation.of("One\u2029Two\n \n　Three"))
+        assertEquals(listOf("One","Two","Three"),plan.parts)
+        assertEquals("A\nB\n\nC",plan.join(listOf("A","B","C")))
+        assertEquals("A\nB",plan.join(listOf("A","B")))
+        val context=checkNotNull(ParagraphTranslation.of("Библиотека открывается в девять утра.\n\nВ воскресенье она не работает.\nБилет стоит 12 долларов."))
+        val complete="The library opens at 9 a.m. But it's not open on Sundays. The price of a ticket is 12 dollars."
+        assertEquals("The library opens at 9 a.m.\n\nBut it's not open on Sundays.\nThe price of a ticket is 12 dollars.",context.contextual(complete,"ru","en"))
+        val merged=checkNotNull(ParagraphTranslation.of("Первый текст. Второе предложение.\n\nОна открыта."))
+        val whole="The first text includes the second sentence. It is open."
+        assertNull(merged.contextual(whole,"ru","en"))
+        assertEquals("The first text includes the second sentence.\n\nIt is open.",merged.align(whole,listOf("The first text. The second sentence.","She is open."),"ru","en"))
+        val sensors=checkNotNull(ParagraphTranslation.of("Датчик A измеряет температуру. Его нужно проверять утром.\n\nДатчик B измеряет давление, и его нужно проверять вечером."))
+        val flat="Sensor A measures temperature and should be checked in the morning. Sensor B measures pressure. It should be checked in the evening."
+        val correct="Sensor A measures temperature and should be checked in the morning.\n\nSensor B measures pressure. It should be checked in the evening."
+        assertNull(sensors.contextual(flat,"ru","en"))
+        assertNull(sensors.contextual("Sensor A measures temperature and should be checked in the morning. Sensor B measures pressure.\n\nIt should be checked in the evening.","ru","en"))
+        assertEquals(correct,sensors.align(flat,listOf("Sensor A measures temperature. It must be checked in the morning.","Sensor B measures pressure and must be checked in the evening."),"ru","en"))
+        assertEquals("Sensor A measures temperature. It should be checked in the morning.\n\nSensor B measures pressure and should be checked in the evening.",sensors.contextual("Sensor A measures temperature. It should be checked in the morning. Sensor B measures pressure and should be checked in the evening.","ru","en"))
+        val noMarkers=checkNotNull(ParagraphTranslation.of("Первый датчик измеряет температуру. Его нужно проверять утром.\n\nВторой датчик измеряет давление, и его нужно проверять вечером."))
+        assertNull(noMarkers.contextual("The first sensor measures temperature and should be checked in the morning. The second sensor measures pressure. It should be checked in the evening.","ru","en"))
     }
 
     @Test fun partialDuplicateAndBrokenBoxesAreRejected() {

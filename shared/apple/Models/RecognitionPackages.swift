@@ -16,6 +16,10 @@ struct RecognitionPackage: Decodable, Identifiable {
               let data = try? Data(contentsOf: url), let list = try? JSONDecoder().decode([RecognitionPackage].self, from: data) else {
             preconditionFailure("Invalid recognition package catalog")
         }
+        #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+        if let pair = LoopbackPackage.recognitionPair { return pair }
+        if let fixture = LoopbackPackage.recognition { return [fixture] + list + TinySpeech.packages }
+        #endif
         return list + TinySpeech.packages
     }()
     let downloaders: [ModelDownloader]
@@ -96,7 +100,13 @@ struct RecognitionPackage: Decodable, Identifiable {
         let items = parts(definition)
         guard items.allSatisfy({ $0.installedURL != nil }) else { throw PackageError.incomplete }
         let files = Dictionary(uniqueKeysWithValues: zip(definition.parts, items).map { ($0.0.path, $0.1.installedURL!) })
-        let pending = Task { try await store.install(files: files, package: definition.manifest) }
+        let pending = Task {
+            #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+            // Hold the real handoff to PackageStore long enough to inspect it.
+            if definition.id == LoopbackPackage.recognition?.id { try await Task.sleep(for: .seconds(42)) }
+            #endif
+            return try await store.install(files: files, package: definition.manifest)
+        }
         assemblies[definition.id] = pending
         let background = DownloadBackgroundWork()
         defer { assemblies[definition.id] = nil; background.end() }
@@ -110,15 +120,129 @@ struct RecognitionPackage: Decodable, Identifiable {
             do { try await assemble(definition) } catch { errors[definition.id] = error.localizedDescription }
         }
     }
+    #if os(iOS)
+    @Published private(set) var cancellingID: String?
+    @Published private var monitoredIDs = Set<String>()
+
+    func isMonitoring(_ definition: RecognitionPackage) -> Bool { monitoredIDs.contains(definition.id) }
+
+    /// Rejoin only after an explicit row action and the normal download access check.
+    func resumeTransfer(_ definition: RecognitionPackage) {
+        let items = parts(definition)
+        guard cancellingID == nil, job?.isCancelled != true, !PackageDownloadCoordinator.shared.cancellingBatch,
+              assemblies[definition.id] == nil,
+              directories[definition.id] == nil, items.contains(where: { $0.state.phase == .paused }),
+              !items.contains(where: { !$0.restored || $0.isManaging || $0.state.phase == .downloading })
+        else { return }
+        guard job != nil else { start(ids: [definition.id]); return }
+        monitoredIDs.insert(definition.id)
+        UserDefaults.standard.set(monitoredIDs.sorted(), forKey: pendingKey)
+        errors[definition.id] = nil
+        for item in items where item.installedURL == nil { item.start(resuming: item.state.phase == .paused) }
+    }
+
+    // Submissions are concurrent. A completed package must not wait behind a stalled
+    // sibling. Re-read the set after each suspension so a row can leave or rejoin it.
+    private func monitorTransfers() async {
+        while !Task.isCancelled {
+            let pending = Self.definitions.filter { monitoredIDs.contains($0.id) && directories[$0.id] == nil }
+            guard let first = pending.first else { return }
+            if busyID != first.id { busyID = first.id }
+            for definition in pending where monitoredIDs.contains(definition.id) {
+                guard !Task.isCancelled else { return }
+                let items = parts(definition)
+                if items.contains(where: { $0.isManaging || [.downloading, .checking].contains($0.state.phase) }) {
+                    continue
+                }
+                do { try await assemble(definition) }
+                catch is CancellationError { return }
+                catch { errors[definition.id] = L10n.text("Не удалось скачать пакет распознавания. Можно продолжить загрузку.") }
+                monitoredIDs.remove(definition.id)
+                UserDefaults.standard.set(monitoredIDs.sorted(), forKey: pendingKey)
+            }
+            if monitoredIDs.isEmpty { return }
+            do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
+        }
+    }
+
+    func pauseTransfer(_ definition: RecognitionPackage) async {
+        let items = parts(definition)
+        guard cancellingID == nil, directories[definition.id] == nil, assemblies[definition.id] == nil,
+              !items.contains(where: { $0.isManaging }), items.contains(where: { $0.state.phase == .downloading })
+        else { return }
+        // Exclude the whole package before suspending. Both monitors can otherwise
+        // submit a second request for a paused part, including after relaunch.
+        if monitoredIDs.remove(definition.id) != nil {
+            UserDefaults.standard.set(monitoredIDs.sorted(), forKey: pendingKey)
+        }
+        PackageDownloadCoordinator.shared.detachFromSetup(items)
+        for item in items where item.state.phase == .downloading { await item.pause() }
+    }
+
+    func startSetup(ids: Set<String>, excludingParts excluded: Set<String>) {
+        let held = Self.definitions.filter { definition in
+            definition.parts.contains { excluded.contains($0.id) }
+        }
+        start(ids: Array(ids.subtracting(held.map(\.id))))
+    }
+
+    func canCancelTransfer(_ definition: RecognitionPackage) -> Bool {
+        // A setup batch owns its own cancellation and may include other packages.
+        guard cancellingID == nil, directories[definition.id] == nil, assemblies[definition.id] == nil,
+              job == nil || (busyID == definition.id && UserDefaults.standard.stringArray(forKey: pendingKey) == [definition.id]),
+              PackageDownloadCoordinator.shared.currentBatch.ids.isDisjoint(with: definition.parts.map(\.id)) else { return false }
+        let items = parts(definition)
+        return !items.contains { $0.isManaging } && items.contains {
+            $0.installedURL == nil && [.downloading, .paused].contains($0.state.phase)
+        }
+    }
+
+    func cancelTransfer(_ definition: RecognitionPackage) async {
+        guard canCancelTransfer(definition) else { return }
+        cancellingID = definition.id
+        defer { cancellingID = nil }
+        // Stop the monitor before cancelling its transfers. Keep verified files for a later retry.
+        let monitor = job
+        monitor?.cancel()
+        await monitor?.value
+        for item in parts(definition) where item.installedURL == nil && [.downloading, .paused].contains(item.state.phase) {
+            await item.cancel()
+        }
+        errors[definition.id] = nil
+    }
+    #endif
+
     func start(ids: [String]) {
+        #if os(iOS)
+        guard cancellingID == nil else { return }
+        #endif
         guard job == nil else { return }
+        #if os(iOS)
+        monitoredIDs = Set(ids)
+        #endif
         UserDefaults.standard.set(ids, forKey: pendingKey)
         // Submit the entire set while foregrounded; iOS owns transfers after suspension.
         for definition in Self.definitions where ids.contains(definition.id) && directories[definition.id] == nil {
+            #if os(iOS)
+            errors[definition.id] = nil
+            #endif
+            #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+            if LoopbackPackage.recognitionPair == nil && definition.id != LoopbackPackage.recognition?.id {
+                DownloadNotifications.started(definition.id)
+            }
+            #else
             DownloadNotifications.started(definition.id)
+            #endif
             for item in parts(definition) where item.installedURL == nil { item.start(resuming: item.state.phase == .paused) }
         }
         job = Task {
+            #if os(iOS)
+            defer {
+                job = nil; busyID = nil; monitoredIDs.removeAll()
+                UserDefaults.standard.removeObject(forKey: pendingKey)
+            }
+            await monitorTransfers()
+            #else
             defer { job = nil; busyID = nil; UserDefaults.standard.removeObject(forKey: pendingKey) }
             for definition in Self.definitions where ids.contains(definition.id) && directories[definition.id] == nil {
                 busyID = definition.id; errors[definition.id] = nil
@@ -137,6 +261,7 @@ struct RecognitionPackage: Decodable, Identifiable {
                 } catch is CancellationError { return }
                 catch { errors[definition.id] = L10n.text("Не удалось скачать пакет распознавания. Можно продолжить загрузку."); return }
             }
+            #endif
         }
     }
     func waitForDownloads() async { await job?.value }

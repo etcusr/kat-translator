@@ -4,6 +4,29 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class DialogPairTest {
+    @Test fun missingDeviceMeasurementsStaySeparate() {
+        fun missing(memory:Double=1.0, gpu:Double=1.0, speech:Double=0.0) =
+            deviceSamples(memory, gpu, speech).filterValues { it == null }.keys
+        assertTrue(missing().isEmpty())
+        assertEquals(setOf(DeviceStage.MEMORY), missing(memory=0.0))
+        assertEquals(setOf(DeviceStage.TRANSLATION), missing(gpu=-1.0))
+        assertEquals(setOf(DeviceStage.SPEECH), missing(speech=-1.0))
+        assertEquals(DeviceStage.entries.toSet(), missing(Double.NaN, 0.0, Double.POSITIVE_INFINITY))
+    }
+
+    @Test fun importedAudioRetryRequiresCurrentCompletedPairAndExistingAudio() {
+        val pair=DialogPair("en","ru")
+        val request=requireNotNull(ImportedAudioRetry.completed(pair,"en","ru",3))
+        assertEquals("ru",request.source);assertEquals("en",request.target)
+        assertTrue(request.valid(pair,"en" to "ru",3,true,true))
+        assertFalse(request.valid(pair,"ru" to "en",3,true,true))
+        assertFalse(request.valid(DialogPair("en","fr"),"en" to "ru",3,true,true))
+        assertFalse(request.valid(pair,"en" to "ru",4,true,true))
+        assertFalse(request.valid(pair,"en" to "ru",3,false,true))
+        assertFalse(request.valid(pair,"en" to "ru",3,true,false))
+        assertNull(ImportedAudioRetry.completed(pair,"en","fr",3))
+    }
+
     @Test fun ambiguousTextDoesNotSilentlyChooseTheFirstLanguage() {
         val pair=DialogPair("ru","en")
         assertEquals("ru",pair.detect("До вокзала") { null })

@@ -29,8 +29,12 @@ import OfflineCore
     let balineseTokens = ModelDownloader(model: ModelCatalog.balineseTokens)
     var balineseComponents: [ModelDownloader] { [balineseVoice, balineseTokens] }
     let additionalVoices = AdditionalVoiceCatalog.catalog.packages.flatMap { $0.models.map { ModelDownloader(model: $0) } }
+    // Catalog membership is immutable. Directory readiness and user choices
+    // are not cached here, only the identities of downloader objects.
+    private lazy var additionalVoiceByID = Dictionary(uniqueKeysWithValues: additionalVoices.map { ($0.model.id, $0) })
+    private var voiceOptionsByLanguage: [SpeechLanguage: [ModelDownloader]] = [:]
     private func additionalParts(_ definition: VoicePackageDefinition) -> [ModelDownloader] {
-        definition.parts.compactMap { part in additionalVoices.first { $0.model.id == part.id } }
+        definition.parts.compactMap { additionalVoiceByID[$0.id] }
     }
     private func packageOwner(_ item: ModelDownloader) -> ModelDownloader {
         if let definition = AdditionalVoiceCatalog.catalog.package(containing: item.model.id),
@@ -87,8 +91,8 @@ import OfflineCore
         #endif
     }
     /// Auto follows the language pair and installed models.
-    @Published private(set) var autoTranslation: Bool = UserDefaults.standard.object(forKey: AutoTranslation.preferenceKey) as? Bool
-        ?? (UserDefaults.standard.string(forKey: "selectedTranslationModel") == nil)
+    @Published private(set) var autoTranslation: Bool = UserDefaults.standard.boolPreference(AutoTranslation.preferenceKey,
+        fallback: UserDefaults.standard.string(forKey: "selectedTranslationModel") == nil)
     func setAutoTranslation(_ value: Bool) { autoTranslation = value; UserDefaults.standard.set(value, forKey: AutoTranslation.preferenceKey) }
     var strongDevice: Bool { DeviceProbe.saved?.strong ?? false }
     var autoPrefersVox: Bool { CompactPack.voxAvailable }
@@ -125,12 +129,15 @@ import OfflineCore
         let model = modelForPair(source: source, target: target)
         return readyURL(for: model, source: source, target: target) == nil ? nil : model
     }
-    var translationResolver: TranslationResolver? {
+    var translationResolver: TranslationResolver? { translationResolver(selectingModel: true) }
+    /// The floating translator may resolve another pair without rewriting the
+    /// model selected by the primary workspace.
+    func translationResolver(selectingModel: Bool) -> TranslationResolver? {
         guard routesByPair else { return nil }
         return { [weak self] source, target in
             guard let self, let model = self.resolvedTranslation(source: source, target: target),
                   let url = self.translationURL(for: model) else { throw PipelineError.modelLanguageUnavailable }
-            if self.autoTranslation { self.selectTranslation(model) }
+            if selectingModel && self.autoTranslation { self.selectTranslation(model) }
             return TranslationInstallation(model: model, url: url)
         }
     }
@@ -170,6 +177,8 @@ import OfflineCore
     private var validationDownloaders: [ModelDownloader] {
         #if DOWNLOAD_VALIDATION
         return DownloadValidationProbe.items
+        #elseif os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+        return [LoopbackPackage.item].compactMap { $0 }
         #else
         return []
         #endif
@@ -177,9 +186,13 @@ import OfflineCore
     var downloaders: [ModelDownloader] { [whisper, omnilingual, balineseVoice, balineseTokens] + translationDownloaders + [russianVoice, englishVoice, irinaVoice, lessacVoice, supertonicVoice, chineseVoice, wayuVoice, wayuCurves, wayuDecoder, wayuStyles, makhamVoice, ocrRussian, ocrEnglish] + additionalVoices + recognition.downloaders + validationDownloaders }
     var requiredDownloaders: [ModelDownloader] { translationFiles(selectedTranslation) }
     func voices(_ language: SpeechLanguage) -> [ModelDownloader] {
-        let additional = AdditionalVoiceCatalog.catalog.voices(language: language.rawValue).compactMap { definition in
-            additionalVoices.first { $0.model.id == definition.id }
-        }
+        if let options = voiceOptionsByLanguage[language] { return options }
+        let options = catalogVoiceOptions(language)
+        voiceOptionsByLanguage[language] = options
+        return options
+    }
+    private func catalogVoiceOptions(_ language: SpeechLanguage) -> [ModelDownloader] {
+        let additional = AdditionalVoiceCatalog.catalog.voices(language: language.rawValue).compactMap { additionalVoiceByID[$0.id] }
         switch language {
         // First choice for setup and playback. selectedVoice keeps manual choices and installed fallbacks.
         case .russian: return [irinaVoice, russianVoice, supertonicVoice] + additional
@@ -194,24 +207,25 @@ import OfflineCore
     }
     var selectedVoiceDirectories: [SpeechLanguage: URL] {
         Dictionary(uniqueKeysWithValues: SpeechLanguage.allCases.filter(\.hasVoice).compactMap { language in
-            voiceDirectories[selectedVoice(language).model.id].flatMap { directory -> (SpeechLanguage, URL)? in
-                if selectedVoice(language) === makhamVoice {
+            let selected = selectedVoice(language)
+            return voiceDirectories[selected.model.id].flatMap { directory -> (SpeechLanguage, URL)? in
+                if selected === makhamVoice {
                     guard var url = URLComponents(url: directory, resolvingAgainstBaseURL: false) else { return nil }
                     url.fragment = "makham"
                     return url.url.map { (language, $0) }
                 }
-                if selectedVoice(language) === wayuVoice {
+                if selected === wayuVoice {
                     var url = URLComponents(url: directory, resolvingAgainstBaseURL: false)!
                     url.fragment = "wayu:" + WayuVoice.selected.rawValue
                     return (language, url.url!)
                 }
-                if selectedVoice(language).model.id == PocketVoiceCatalog.id {
+                if selected.model.id == PocketVoiceCatalog.id {
                     guard let fallbackID = pocketFallbackID,
                           var url = URLComponents(url: directory, resolvingAgainstBaseURL: false) else { return nil }
                     url.fragment = "pocket:" + fallbackID
                     return url.url.map { (language, $0) }
                 }
-                if selectedVoice(language).model.id == "omnivoice-q8-base" {
+                if selected.model.id == "omnivoice-q8-base" {
                     var url = URLComponents(url: directory, resolvingAgainstBaseURL: false)!
                     url.fragment = "omni:" + language.rawValue
                     return (language, url.url!)
@@ -307,6 +321,7 @@ import OfflineCore
     private var jobs: [String: Task<Void, Never>] = [:]
     private var voiceQueueTask: Task<Void, Never>?
     private var queueTask: Task<Void, Never>?
+    private var detachedSetupIDs = Set<String>()
     private var observers = Set<AnyCancellable>()
     private var restoreJob: Task<Void, Never>?
     var ready: Bool { translationURL != nil }
@@ -336,7 +351,7 @@ import OfflineCore
         for id in currentBatch.ids where id == RetiredTranslationModels.index2BID || RetiredTranslationModels.isLegacyPackage(id) {
             currentBatch.discard(id)
         }
-        autoTranslation = defaults.object(forKey: AutoTranslation.preferenceKey) as? Bool ?? autoTranslation
+        autoTranslation = defaults.boolPreference(AutoTranslation.preferenceKey, fallback: autoTranslation)
         let preference = RecognitionPreference.restoredSelection(defaults.string(forKey: "recognitionPreference"), includeExperimental: Psy2NativeAPI.bundledBinary != nil)
         defaults.set(preference.rawValue, forKey: "recognitionPreference")
         #if os(macOS)
@@ -386,7 +401,9 @@ import OfflineCore
             #endif
             restored = true
             releaseCompletedBatch()
-            if UserDefaults.standard.bool(forKey: "downloadAllPending") { startAll() }
+            if UserDefaults.standard.bool(forKey: "downloadAllPending") {
+                startAll(excluding: Set(UserDefaults.standard.stringArray(forKey: "detachedSetupIDs") ?? []))
+            }
             if let pending = UserDefaults.standard.stringArray(forKey: "pendingVoiceIDs") {
                 startVoiceQueue(pending.compactMap { id in downloaders.first { $0.model.id == id } })
             }
@@ -500,23 +517,33 @@ import OfflineCore
         indexMLX.start()
     }
     #endif
-    func startAll() {
+    func startAll() { startAll(excluding: []) }
+    private func startAll(excluding excluded: Set<String>) {
         guard !downloadingAll, !cancellingBatch, restored else { return }
         let setup = activeDownloadSetup
         guard setupTermsAccepted(setup, model: selectedTranslation) else { return }
-        guard checkDownloadSpace(setupRequirements(setup, model: selectedTranslation)) else { return }
-        currentBatch.include(setupRequirements(setup, model: selectedTranslation)); persistBatch()
+        let requirements = setupRequirements(setup, model: selectedTranslation).filter { !excluded.contains($0.id) }
+        guard checkDownloadSpace(requirements) else { return }
+        currentBatch.include(requirements); persistBatch()
+        detachedSetupIDs = excluded
+        UserDefaults.standard.set(excluded.sorted(), forKey: "detachedSetupIDs")
         downloadingAll = true; UserDefaults.standard.set(true, forKey: "downloadAllPending")
-        let required = setupFiles(setup, model: selectedTranslation)
+        let required = setupFiles(setup, model: selectedTranslation).filter { !excluded.contains($0.model.id) }
         for item in required where item.installedURL == nil {
             DownloadNotifications.started(packageOwner(item).model.id)
             item.start(resuming: item.state.phase == .paused)
         }
         let recognitionIDs = recognitionIDs(for: setup)
+        #if os(iOS)
+        recognition.startSetup(ids: recognitionIDs, excludingParts: excluded)
+        #else
         recognition.start(ids: Array(recognitionIDs))
+        #endif
         queueTask = Task {
             defer {
                 downloadingAll = false; queueTask = nil; UserDefaults.standard.set(false, forKey: "downloadAllPending")
+                detachedSetupIDs.removeAll()
+                UserDefaults.standard.removeObject(forKey: "detachedSetupIDs")
                 if !Task.isCancelled, !cancellingBatch, setupReady(setup, model: selectedTranslation) {
                     currentBatch = DownloadBatch(); persistBatch()
                 }
@@ -525,22 +552,21 @@ import OfflineCore
             guard !Task.isCancelled, recognitionIDs.filter({ $0 != LanguageSetup.omnilingualID && $0 != ModelDescriptor.turbo.id }).allSatisfy({ recognition.directories[$0] != nil }) else { return }
             for downloader in required {
                 guard !Task.isCancelled else { return }
-                if downloader.installedURL == nil {
-                    if downloader.state.phase != .downloading && downloader.state.phase != .checking {
-                        downloader.start(resuming: downloader.state.phase == .paused)
-                    }
-                    while downloader.state.phase == .downloading || downloader.state.phase == .checking || downloader.isManaging {
-                        do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
-                    }
-                    guard downloader.installedURL != nil else { return }
+                // All transfers started above. A row action can detach this package
+                // before we reach it or while we are waiting for one of its parts.
+                let id = downloader.model.id
+                while !detachedSetupIDs.contains(id), voiceTransferActive(downloader) {
+                    do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
                 }
+                if detachedSetupIDs.contains(id) { continue }
+                guard downloader.installedURL != nil else { return }
                 prepareVoice(downloader)
                 #if os(macOS)
                 if indexMLX.contains(downloader) { await indexMLX.assembleIfComplete() }
                 #endif
                 let owner = packageOwner(downloader).model.id
                 if let job = jobs[owner] { await job.value }
-                if errors[owner] != nil { return }
+                if !detachedSetupIDs.contains(id), errors[owner] != nil { return }
             }
         }
     }
@@ -580,31 +606,70 @@ import OfflineCore
         }
         if downloadingVoices {
             for item in items where !voiceQueueItems.contains(where: { $0 === item }) { voiceQueueItems.append(item) }
-            UserDefaults.standard.set(voiceQueueItems.map { $0.model.id }, forKey: "pendingVoiceIDs")
+            persistVoiceQueue()
             return
         }
         voiceQueueItems = items
-        downloadingVoices = true; UserDefaults.standard.set(items.map { $0.model.id }, forKey: "pendingVoiceIDs")
+        downloadingVoices = true
+        persistVoiceQueue()
         voiceQueueTask = Task {
             defer { downloadingVoices = false; voiceQueueTask = nil; UserDefaults.standard.removeObject(forKey: "pendingVoiceIDs") }
-            var index = 0
-            while index < voiceQueueItems.count {
-                let item = voiceQueueItems[index]; index += 1
-                guard !Task.isCancelled else { return }
-                if item.installedURL == nil {
-                    if item.state.phase != .downloading && item.state.phase != .checking && !item.isManaging {
-                        item.start(resuming: item.state.phase == .paused)
+            // All files started above. Observe the packages independently so a paused
+            // or failed part cannot block a different voice or trigger a silent retry.
+            var prepared = Set<String>()
+            while !Task.isCancelled {
+                var waiting = false
+                for item in voiceQueueItems {
+                    if voiceTransferActive(item) {
+                        waiting = true
+                        continue
                     }
-                    while item.state.phase == .downloading || item.state.phase == .checking || item.isManaging {
-                        do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
+                    guard item.installedURL != nil else {
+                        let parts = components(item)
+                        if !parts.contains(where: voiceTransferActive) { detachVoice(parts) }
+                        continue
                     }
-                    guard item.installedURL != nil else { return }
+                    guard voiceDirectories[item.model.id] == nil else { continue }
+                    if prepared.insert(item.model.id).inserted { prepareVoice(item) }
+                    let owner = packageOwner(item).model.id
+                    if jobs[owner] != nil { waiting = true }
+                    else if errors[owner] != nil { detachVoice(components(item)) }
                 }
-                prepareVoice(item)
-                if let job = jobs[packageOwner(item).model.id] { await job.value }
-                guard errors[packageOwner(item).model.id] == nil, item.installedURL != nil else { return }
+                guard waiting else { return }
+                do { try await Task.sleep(nanoseconds: 200_000_000) } catch { return }
             }
         }
+    }
+    private func voiceTransferActive(_ item: ModelDownloader) -> Bool {
+        item.state.phase == .downloading || item.state.phase == .checking || item.isManaging
+    }
+    private func persistVoiceQueue() {
+        let pending = voiceQueueItems.filter { voiceDirectories[$0.model.id] == nil }.map { $0.model.id }
+        if pending.isEmpty { UserDefaults.standard.removeObject(forKey: "pendingVoiceIDs") }
+        else { UserDefaults.standard.set(pending, forKey: "pendingVoiceIDs") }
+    }
+    private func detachVoice(_ parts: [ModelDownloader]) {
+        guard downloadingVoices else { return }
+        let ids = Set(parts.map { $0.model.id })
+        guard voiceQueueItems.contains(where: { ids.contains($0.model.id) }) else { return }
+        voiceQueueItems.removeAll { ids.contains($0.model.id) }
+        persistVoiceQueue()
+    }
+    private func stopTracking(_ parts: [ModelDownloader]) async {
+        detachVoice(parts)
+        detachFromSetup(parts)
+    }
+    func detachFromSetup(_ parts: [ModelDownloader]) {
+        // Keep the remaining setup live across relaunch. Batch ownership still
+        // belongs to the original plan until it finishes or the user discards it.
+        guard downloadingAll, parts.contains(where: { currentBatch.ids.contains($0.model.id) }) else { return }
+        detachedSetupIDs.formUnion(parts.map { $0.model.id })
+        UserDefaults.standard.set(detachedSetupIDs.sorted(), forKey: "detachedSetupIDs")
+    }
+    func pauseVoice(_ item: ModelDownloader) async {
+        let parts = components(item)
+        await stopTracking(parts)
+        for part in parts where part.state.phase == .downloading { await part.pause() }
     }
     func pauseVoiceDownloads() async {
         voiceQueueTask?.cancel(); await voiceQueueTask?.value
@@ -666,8 +731,7 @@ import OfflineCore
         #if os(macOS)
         if indexMLX.contains(downloader) { queueTask?.cancel(); await queueTask?.value; await indexMLX.cancel(); return }
         #endif
-        voiceQueueTask?.cancel(); await voiceQueueTask?.value
-        queueTask?.cancel(); await queueTask?.value
+        await stopTracking(components(downloader))
         let id = packageOwner(downloader).model.id
         jobs[id]?.cancel(); await jobs[id]?.value
         for item in components(downloader) { await item.cancel() }

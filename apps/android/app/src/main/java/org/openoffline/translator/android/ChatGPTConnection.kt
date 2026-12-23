@@ -76,7 +76,8 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
 
     private fun checkActive() { if(cancelled())throw InterruptedException() }
 
-    private fun call(url:String, token:String?=null, form:Map<String,String>?=null, body:String?=null):String {
+    private fun call(url:String, token:String?=null, form:Map<String,String>?=null, body:String?=null,
+                     receive:((ByteArray,Int)->Unit)?=null):String {
         checkActive()
         val http=URL(url).openConnection() as HttpsURLConnection
         connection=http
@@ -121,6 +122,7 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
                     if(n<0)break
                     if(output.size()+n>8_000_000)throw PlanException(PlanIssue.TOO_LARGE)
                     output.write(buffer,0,n)
+                    receive?.invoke(buffer,n)
                 }
             }
             return output.toString("UTF-8")
@@ -251,20 +253,22 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
         return false
     }
 
-    fun translate(text:String?,bitmap:Bitmap?,from:String,to:String,pair:DialogPair?=null):PlanAnswer {
+    fun translate(text:String?,bitmap:Bitmap?,from:String,to:String,pair:DialogPair?=null,tone:TranslationTone=TranslationTone.NATURAL,
+                  fastText:Boolean=false,preview:((String?)->Unit)?=null):PlanAnswer {
+        val started=System.nanoTime()
         paused?.let { throw PlanException(it) }
         val record=store.read()
         var grant=record.optJSONObject("grant") ?: throw PlanException(PlanIssue.SIGN_IN)
         try {
             if(grant.getLong("expires")<=System.currentTimeMillis()/1000+60)grant=exchange(record)
             return try {
-                perform(text,bitmap,from,to,grant,pair)
+                perform(text,bitmap,from,to,grant,pair,tone,started,fastText,preview)
             } catch(e:PlanException) {
                 if(e.issue!=PlanIssue.SIGN_IN)throw e
                 checkActive()
                 catalog=null
                 val renewed=exchange(record)
-                try { perform(text,bitmap,from,to,renewed,pair) }
+                try { perform(text,bitmap,from,to,renewed,pair,tone,started,fastText,preview) }
                 catch(retry:PlanException) {
                     if(retry.issue==PlanIssue.SIGN_IN)throw PlanException(PlanIssue.PERMISSION)
                     throw retry
@@ -278,13 +282,16 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
         }
     }
 
-    private fun perform(text:String?,bitmap:Bitmap?,from:String,to:String,grant:JSONObject,pair:DialogPair?):PlanAnswer {
+    private fun perform(text:String?,bitmap:Bitmap?,from:String,to:String,grant:JSONObject,pair:DialogPair?,tone:TranslationTone,
+                        started:Long,fastText:Boolean,preview:((String?)->Unit)?):PlanAnswer {
+            val catalogStarted=System.nanoTime()
             val access=grant.getString("access")
             if(catalog==null || System.nanoTime()-listed>TimeUnit.MINUTES.toNanos(5)) {
                 catalog=call(PlanLogin.RESOURCE+"/models",access)
                 listed=System.nanoTime()
             }
-            val model=PlanWire.model(requireNotNull(catalog),bitmap!=null)
+            val catalogSeconds=(System.nanoTime()-catalogStarted)/1e9
+            val selected=PlanWire.select(requireNotNull(catalog),bitmap!=null,fastText)
             val jpeg=bitmap?.let {
                 val scale=minOf(1f,2048f/maxOf(it.width,it.height))
                 val scaled=if(scale==1f)it else Bitmap.createScaledBitmap(it,(it.width*scale).toInt().coerceAtLeast(1),(it.height*scale).toInt().coerceAtLeast(1),true)
@@ -295,9 +302,16 @@ internal class ChatGPTConnection(context:Context, private val cancelled:()->Bool
                     }
                 } finally { if(scaled!==it)scaled.recycle() }
             }
-            val request=PlanWire.request(model,from,to,text,jpeg,pair)
-            val stream=call(PlanLogin.RESOURCE+"/responses",access,body=request)
+            val request=PlanWire.request(selected.model,from,to,text,jpeg,pair,tone,selected.low)
+            val requestStarted=System.nanoTime()
+            val preparation=((requestStarted-started)/1e9-catalogSeconds).coerceAtLeast(0.0)
+            val timing=PlanStreamTiming(preview.takeIf { text!=null && bitmap==null }) { (System.nanoTime()-requestStarted)/1e9 }
+            val stream=call(PlanLogin.RESOURCE+"/responses",access,body=request,receive=timing::receive)
             checkActive()
-            return PlanWire.parse(stream,text,from,pair)
+            val parseStarted=System.nanoTime()
+            val result=PlanWire.parse(stream,text,from,pair)
+            return result.copy(networkTiming=PlanNetworkTiming(selected.model,if(selected.low)"low" else null,
+                preparation,catalogSeconds,timing.firstTextSeconds,(parseStarted-requestStarted)/1e9,(System.nanoTime()-parseStarted)/1e9,
+                timing.completionTail((parseStarted-requestStarted)/1e9)))
     }
 }

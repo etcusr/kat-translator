@@ -673,6 +673,71 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(entries.first?.target, .russian)
     }
 
+    func testOnlineQuickTextDoesNotReplaceNormalText() async {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let timing = PlanNetworkTiming(model:"test-model",reasoningEffort:"low",preparationSeconds:0.1,catalogSeconds:0.2,
+            firstTextSeconds:0.3,responseSeconds:2.5,decodeSeconds:0.01)
+        let router = PlanRouter(access: .online) { input, _, _ in
+            guard case .text(let text) = input else { throw PlanFailure.invalid }
+            return PlanTranslation(language: .english, blocks: [.init(original: text, translation: "Перевод: " + text,
+                box:.init(x: 0, y: 0, width: 1, height: 1))], networkTiming: timing)
+        }
+        let first = await pipeline.runPlanText("Main draft", source: .english, target: .russian, router: router)
+        XCTAssertTrue(first)
+        let main = pipeline.textFields
+        let quick = await pipeline.runPlanText("Selection", source: .english, target: .russian, router: router, resultMode: .quick)
+        XCTAssertTrue(quick)
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertEqual(pipeline.quickFields.translatedText, "Перевод: Selection")
+        XCTAssertEqual(pipeline.quickFields.timing?.networkTiming,timing)
+        XCTAssertEqual(pipeline.textFields.translatedText, main.translatedText)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .text)
+    }
+
+    func testOnlinePreviewNeverBecomesCompletedBeforeValidation() async throws {
+        let calls = Calls()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls),
+                                           speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        let router = PlanRouter(access: .online, sendWithPreview: { input, _, _, _, preview in
+            guard case .text(let source) = input else { throw PlanFailure.invalid }
+            await preview?("Предварительно")
+            await MainActor.run {
+                let mode: ConversationMode = source == "main" ? .text : .quick
+                let fields=pipeline.fields(for:mode)
+                XCTAssertEqual(fields.displayedTranslation,"Предварительно")
+                XCTAssertTrue(fields.isOnlinePreview)
+                XCTAssertFalse(fields.isCompletedTranslation)
+                XCTAssertTrue(fields.translatedText.isEmpty)
+                XCTAssertNil(fields.resolvedTarget)
+            }
+            let before = try await archive.list().filter { $0.kind == .translation }
+            XCTAssertEqual(before.count, source=="main" ? 0 : 1)
+            if source=="cancel" {
+                await MainActor.run { pipeline.cancel() }
+                await preview?("устаревший")
+                throw CancellationError()
+            }
+            if source=="fail" { throw PlanFailure.invalid }
+            return PlanTranslation(language:.english,blocks:[.init(original:source,translation:"Готово",box:.init(x:0,y:0,width:1,height:1))])
+        })
+        _ = await pipeline.runPlanText("main",source:.english,target:.russian,router:router)
+        XCTAssertTrue(pipeline.textFields.isCompletedTranslation)
+        XCTAssertFalse(pipeline.textFields.isOnlinePreview)
+        for text in ["fail","cancel"] {
+            _ = await pipeline.runPlanText(text,source:.english,target:.russian,router:router,resultMode:.quick)
+            XCTAssertFalse(pipeline.quickFields.isCompletedTranslation)
+            XCTAssertFalse(pipeline.quickFields.isOnlinePreview)
+            XCTAssertTrue(pipeline.quickFields.displayedTranslation.isEmpty)
+            XCTAssertEqual(pipeline.textFields.translatedText,"Готово")
+        }
+        let after = try await archive.list().filter { $0.kind == .translation }
+        XCTAssertEqual(after.count,1)
+    }
+
     func testCorrectionRespectsHistoryChangesSinceRecognition() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -713,6 +778,101 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(issues("Цена $50", "Price €50"), [.figures])
         XCTAssertEqual(issues("Автобус 5", "Bus No. 5"), [])
         XCTAssertEqual(VoxReview.check("Có xe buýt không?", translation: "Есть автобус?", source: .lang_vi, target: .russian), [])
+    }
+
+    func testVoxPoliteRequestSpeaksButLostActionNegationDoesNot() async {
+        let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: TestPlayer(calls))
+        let files = PipelineFiles(asr: URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin"),
+            translation: FileManager.default.temporaryDirectory, voices: [.english: URL(fileURLWithPath: "/vits-piper-en")],
+            translationModel: .voxNexus, recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+        let english = "Could you open the door?"
+        await mt.setText(english)
+        await pipeline.run(audio: nil, text: "Не могли бы вы открыть дверь?", source: .russian, target: .english,
+            speakResult: true, inputMode: "text", thermal: "nominal")
+        XCTAssertNil(pipeline.error)
+        XCTAssertEqual(pipeline.textFields.review, [])
+        let first = await tts.texts
+        XCTAssertEqual(first, [english])
+        await pipeline.run(audio: nil, text: "Вы не могли бы открыть дверь?", source: .russian, target: .english,
+            speakResult: true, inputMode: "text", thermal: "nominal")
+        XCTAssertEqual(pipeline.textFields.review, [])
+        let afterVariant = await tts.texts
+        XCTAssertEqual(afterVariant, [english, english])
+        await pipeline.run(audio: nil, text: "Не могли бы вы не открывать дверь?", source: .russian, target: .english,
+            speakResult: true, inputMode: "text", thermal: "nominal")
+        XCTAssertEqual(pipeline.textFields.review, [.negation])
+        let second = await tts.texts
+        XCTAssertEqual(second, afterVariant)
+        await pipeline.unload()
+    }
+
+    func testLongLocalReviewKeepsQuickResultSeparateAndSuppressesSpeechOnMismatch() async {
+        let calls = Calls(), mt = TestMT(calls), tts = TestTTS(calls)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: tts, player: TestPlayer(calls))
+        let files = PipelineFiles(asr: URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin"),
+            translation: FileManager.default.temporaryDirectory, voices: [.russian: URL(fileURLWithPath: "/vits-piper-ru")],
+            translationModel: .voxNexus, recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, resultMode: .text)
+        let original = Array(repeating: "Room 205 costs 12.50 EUR.", count: 160).joined(separator: " ")
+        let correct = Array(repeating: "\u{041D}\u{043E}\u{043C}\u{0435}\u{0440} 205 \u{0441}\u{0442}\u{043E}\u{0438}\u{0442} 12,50 EUR.", count: 160).joined(separator: " ")
+        let wrong = correct.replacingOccurrences(of: "12,50", with: "1250")
+        XCTAssertGreaterThan(original.utf16.count + correct.utf16.count, 4096)
+        await mt.setText(correct)
+        await pipeline.run(audio: nil, text: original, source: .english, target: .russian,
+            speakResult: false, inputMode: "text", thermal: "nominal", resultMode: .text)
+        XCTAssertTrue(pipeline.textFields.isCompletedTranslation)
+        XCTAssertEqual(pipeline.textFields.translatedText, correct)
+        XCTAssertEqual(pipeline.textFields.review, [])
+        await mt.setText(wrong)
+        await pipeline.run(audio: nil, text: original, source: .english, target: .russian,
+            speakResult: true, inputMode: "selection", thermal: "nominal", resultMode: .quick)
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertEqual(pipeline.quickFields.translatedText, wrong)
+        XCTAssertEqual(pipeline.quickFields.review, [.figures])
+        XCTAssertEqual(pipeline.textFields.translatedText, correct)
+        XCTAssertEqual(pipeline.textFields.review, [])
+        let spoken = await tts.texts
+        XCTAssertTrue(spoken.isEmpty)
+        await pipeline.unload()
+    }
+
+    func testAudioFileRetryOffersExplicitReverseWithoutRetainingRecording() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let pair = try XCTUnwrap(LanguagePair(.russian, .english))
+        let files = PipelineFiles(asr: URL(fileURLWithPath: "/Models/" + ModelDescriptor.turbo.id + ".bin"),
+            translation: FileManager.default.temporaryDirectory, voices: [:],
+            translationModel: .voxNexus, recognitionPreference: .whisper)
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: nil, resultMode: .voice)
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16_000))
+        await asr.detect(.english)
+        await asr.setText("Room 208")
+        await pipeline.run(audio: audio, source: nil, target: .russian, speakResult: false,
+            inputMode: "audio-file", thermal: "nominal", pair: pair)
+        let retry = try XCTUnwrap(pipeline.voiceFields.fileDirectionRetry)
+        XCTAssertEqual(retry.source, .russian)
+        XCTAssertEqual(retry.target, .english)
+        XCTAssertNil(pipeline.alternateVoiceSource)
+        XCTAssertFalse(pipeline.hasOriginalRecording)
+        // The user reopens a file explicitly with an alternate source, not a retained clip.
+        await asr.setText("Комната 208")
+        await pipeline.run(audio: audio, source: retry.source, target: retry.target, speakResult: false,
+            inputMode: "audio-file", thermal: "nominal")
+        XCTAssertEqual(pipeline.resolvedSource, .russian)
+        XCTAssertEqual(pipeline.resolvedTarget, .english)
+        XCTAssertNil(pipeline.voiceFields.fileDirectionRetry)
+        XCTAssertFalse(pipeline.hasOriginalRecording)
+        await pipeline.run(audio: audio, source: nil, target: .russian, speakResult: false,
+            inputMode: "audio-file", thermal: "nominal", pair: pair)
+        XCTAssertNotEqual(pipeline.voiceFields.fileDirectionRetry?.id, retry.id)
+        XCTAssertNotNil(pipeline.voiceFields.fileDirectionRetry)
+        pipeline.clearFields(in: .voice)
+        XCTAssertNil(pipeline.voiceFields.fileDirectionRetry)
+        let directions = await mt.directions
+        XCTAssertEqual(directions, ["en-ru", "ru-en", "en-ru"])
+        await pipeline.unload()
     }
 
     func testCompletedTurnCanBeCorrectedOnlyOnceAndKeepsHistoryIdentity() async throws {
@@ -1037,6 +1197,89 @@ private actor StreamingMT: TranslationBackend {
         pipeline.clearFields(in: .voice)
         XCTAssertFalse(pipeline.hasOriginalRecording)
     }
+    func testLatestCompletedSpeechIgnoresQuickAndClearedWorkspaces() async {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        XCTAssertNil(pipeline.latestCompletedTranslationMode)
+        await pipeline.prepare(files, memorySaving: false)
+        await pipeline.run(audio: CapturedAudio(samples: [0.1]), source: .russian, speakResult: false, inputMode: "voice", thermal: "nominal")
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .voice)
+        await pipeline.run(audio: nil, text: "Last text", source: .english, speakResult: false, inputMode: "text", thermal: "nominal")
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .text)
+        await pipeline.run(audio: nil, text: "Quick", source: .english, speakResult: false, inputMode: "selection", thermal: "nominal", resultMode: .quick)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .text)
+        pipeline.clearFields(in: .text)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .voice)
+        let before = await calls.items
+        XCTAssertFalse(before.contains("play"))
+        await pipeline.replay(mode: pipeline.latestCompletedTranslationMode)
+        let after = await calls.items
+        XCTAssertTrue(after.contains("play")) // TestPlayer, no device audio.
+        pipeline.clearFields(in: .voice)
+        XCTAssertNil(pipeline.latestCompletedTranslationMode)
+    }
+
+    func testCompactDictationKeepsMainVoiceTextAndOriginalRecording() async throws {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls),
+                                           speech: TestTTS(calls), player: TestPlayer(calls))
+        await pipeline.prepare(files, memorySaving: false)
+        let clip = CapturedAudio(samples: Array(repeating: 0.1, count: 8000))
+        await pipeline.run(audio: clip, source: .russian, speakResult: false, inputMode: "voice",
+                           thermal: "nominal", originalRecording: clip)
+        await pipeline.run(audio: nil, text: "Keep my typed draft", source: .english, target: .russian,
+                           speakResult: false, inputMode: "text", thermal: "nominal")
+        let voice = pipeline.voiceFields, text = pipeline.textFields
+        XCTAssertTrue(pipeline.hasOriginalRecording)
+        await pipeline.run(audio: clip, source: .russian, target: .english, speakResult: false,
+                           inputMode: "quick-dictation", thermal: "nominal", resultMode: .quick, originalRecording: clip)
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertEqual(pipeline.quickFields.sourceText, "Не добавляйте сахар")
+        XCTAssertFalse(pipeline.quickFields.translatedText.isEmpty)
+        XCTAssertEqual(pipeline.voiceFields.translatedText, voice.translatedText)
+        XCTAssertEqual(pipeline.textFields.sourceText, text.sourceText)
+        XCTAssertEqual(pipeline.textFields.translatedText, text.translatedText)
+        XCTAssertTrue(pipeline.hasOriginalRecording)
+        XCTAssertEqual(pipeline.latestCompletedTranslationMode, .text)
+    }
+
+    func testCompactOnlineDictationUsesOnlyApprovedTranscript() async throws {
+        let calls = Calls()
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls),
+                                           speech: TestTTS(calls), player: TestPlayer(calls))
+        let router = PlanRouter(access: .online) { input, source, target in
+            guard case .transcript(let text) = input else { XCTFail("Expected only the final transcript"); throw PlanFailure.invalid }
+            XCTAssertEqual(text, "Не добавляйте сахар")
+            XCTAssertEqual(source, .russian); XCTAssertEqual(target, .english)
+            await calls.add("online")
+            return PlanTranslation(language: .russian, blocks: [.init(original: text, translation: "No sugar.",
+                box:.init(x:0,y:0,width:1,height:1))])
+        }
+        let mic = try XCTUnwrap(MicrophoneTranslation(router: router))
+        await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .quick)
+        let clip = CapturedAudio(samples: Array(repeating: 0.1,count:8000))
+        // Merely using the quick result mode is not authorization for a transcript.
+        await pipeline.run(audio:clip,source:.russian,target:.english,speakResult:false,inputMode:"selection",
+                           thermal:"nominal",resultMode:.quick,originalRecording:clip,microphone:mic)
+        let before = await calls.items
+        XCTAssertFalse(before.contains("online"))
+        await pipeline.run(audio:clip,source:.russian,target:.english,speakResult:false,inputMode:"quick-dictation",
+                           thermal:"nominal",resultMode:.quick,originalRecording:clip,microphone:mic)
+        XCTAssertEqual(pipeline.quickFields.translatedText,"No sugar.")
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
+        XCTAssertTrue(pipeline.voiceFields.sourceText.isEmpty)
+        XCTAssertFalse(pipeline.hasOriginalRecording)
+        let after = await calls.items
+        XCTAssertEqual(after.filter { $0 == "online" }.count,1)
+        XCTAssertFalse(after.contains("loadMT"))
+        router.select(.offline)
+        await pipeline.run(audio:clip,source:.russian,target:.english,speakResult:false,inputMode:"quick-dictation",
+                           thermal:"nominal",resultMode:.quick,originalRecording:clip,microphone:mic)
+        let cancelled = await calls.items
+        XCTAssertEqual(cancelled.filter { $0 == "online" }.count,1)
+    }
+
     func testQuickTranslationKeepsMainFieldsAndReusesModel() async throws {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
@@ -1047,11 +1290,13 @@ private actor StreamingMT: TranslationBackend {
         await pipeline.run(audio: nil, text: "Выделенный текст", source: .russian, speakResult: false, inputMode: "selection", thermal: "nominal", resultMode: .quick)
         XCTAssertEqual(pipeline.quickFields.sourceText, "Выделенный текст")
         XCTAssertFalse(pipeline.quickFields.translatedText.isEmpty)
+        XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
         XCTAssertEqual(pipeline.textFields.sourceText, text.sourceText)
         XCTAssertEqual(pipeline.textFields.translatedText, text.translatedText)
         XCTAssertEqual(pipeline.voiceFields.sourceText, voice.sourceText)
         pipeline.clearFields(in: .quick)
         XCTAssertTrue(pipeline.quickFields.sourceText.isEmpty)
+        XCTAssertFalse(pipeline.quickFields.isCompletedTranslation)
         XCTAssertEqual(pipeline.textFields.translatedText, text.translatedText)
         let events = await calls.items
         XCTAssertEqual(events.filter { $0 == "loadMT" }.count, 1)
@@ -2109,6 +2354,77 @@ private actor StreamingMT: TranslationBackend {
     }
 
 
+    func testExplicitParagraphDiagnosticCount() {
+        XCTAssertEqual(ParagraphTranslation.nonemptyLineCount(in: ""), 0)
+        XCTAssertEqual(ParagraphTranslation.nonemptyLineCount(in: "  \n　\r\n"), 0)
+        XCTAssertEqual(ParagraphTranslation.nonemptyLineCount(in: "One. Two. Three."), 1)
+        let source = "标题\n\n 第一段。\r\n　第二段。\n\n"
+        XCTAssertEqual(ParagraphTranslation.nonemptyLineCount(in: source), 3)
+        XCTAssertEqual(ParagraphTranslation.nonemptyLineCount(in: source), ParagraphTranslation(source)?.parts.count)
+    }
+
+    func testHardParagraphsPreservedInTextAndQuickWithOneHistoryEntryEach() async throws {
+        let calls = Calls(), mt = TestMT(Calls())
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        await pipeline.prepare(files, memorySaving: false)
+        let original = "Первый абзац.\n\n　Второй абзац.\r\nТретий абзац."
+        let expected = "Do not add sugar\n\nDo not add sugar\nDo not add sugar"
+        for mode: ConversationMode in [.text, .quick] {
+            await pipeline.run(audio: nil, text: original, source: .russian, speakResult: false, inputMode: "text", thermal: "nominal", resultMode: mode)
+            XCTAssertEqual(mode == .quick ? pipeline.quickFields.translatedText : pipeline.textFields.translatedText, expected)
+        }
+        let inputs = await mt.translatedInputs
+        XCTAssertEqual(inputs, [original, "Первый абзац.", "Второй абзац.", "Третий абзац.", original, "Первый абзац.", "Второй абзац.", "Третий абзац."])
+        let entries = try await archive.list()
+        XCTAssertEqual(entries.count, 2)
+        XCTAssertTrue(entries.allSatisfy { $0.text?.translation == expected })
+        XCTAssertNil(ParagraphTranslation("A single paragraph. With sentences."))
+        let unicode = try XCTUnwrap(ParagraphTranslation("One\u{2029}Two\n \nThree"))
+        XCTAssertEqual(unicode.join(["A","B","C"]), "A\nB\n\nC")
+        let context = try XCTUnwrap(ParagraphTranslation("Библиотека открывается в девять утра.\n\nВ воскресенье она не работает.\nБилет стоит 12 долларов."))
+        let complete = "The library opens at 9 a.m. But it's not open on Sundays. The price of a ticket is 12 dollars."
+        XCTAssertEqual(context.contextual(complete), "The library opens at 9 a.m.\n\nBut it's not open on Sundays.\nThe price of a ticket is 12 dollars.")
+        let merged = try XCTUnwrap(ParagraphTranslation("Первый текст. Второе предложение.\n\nОна открыта."))
+        let whole = "The first text includes the second sentence. It is open."
+        XCTAssertNil(merged.contextual(whole))
+        XCTAssertEqual(merged.align(whole, anchors: ["The first text. The second sentence.", "She is open."]),
+            "The first text includes the second sentence.\n\nIt is open.")
+        let sensors = try XCTUnwrap(ParagraphTranslation("Датчик A измеряет температуру. Его нужно проверять утром.\n\nДатчик B измеряет давление, и его нужно проверять вечером."))
+        let flat = "Sensor A measures temperature and should be checked in the morning. Sensor B measures pressure. It should be checked in the evening."
+        let correct = "Sensor A measures temperature and should be checked in the morning.\n\nSensor B measures pressure. It should be checked in the evening."
+        XCTAssertNil(sensors.contextual(flat), "equal total sentence counts may hide a displaced boundary")
+        XCTAssertNil(sensors.contextual("Sensor A measures temperature and should be checked in the morning. Sensor B measures pressure.\n\nIt should be checked in the evening."))
+        XCTAssertEqual(sensors.align(flat, anchors: ["Sensor A measures temperature. It must be checked in the morning.", "Sensor B measures pressure and must be checked in the evening."]), correct)
+        XCTAssertEqual(sensors.contextual("Sensor A measures temperature. It should be checked in the morning. Sensor B measures pressure and should be checked in the evening."),
+                       "Sensor A measures temperature. It should be checked in the morning.\n\nSensor B measures pressure and should be checked in the evening.")
+        let noMarkers = try XCTUnwrap(ParagraphTranslation("Первый датчик измеряет температуру. Его нужно проверять утром.\n\nВторой датчик измеряет давление, и его нужно проверять вечером."))
+        XCTAssertNil(noMarkers.contextual("The first sensor measures temperature and should be checked in the morning. The second sensor measures pressure. It should be checked in the evening."))
+    }
+
+    func testNumberedHeadingRestorationWithoutRepeatedTranslation() throws {
+        let source = "公告 5201。图书馆开放。\n\n公告 5202。车站关闭。\n\n公告 5203。公园开放。"
+        let plan = try XCTUnwrap(ParagraphTranslation(source))
+        let a = "Объявление 5201: библиотека открыта."
+        let b = "Объявление 5202: станция закрыта."
+        let c = "Объявление 5203. Парк открыт."
+        let whole = a + "\n" + b + " " + c
+        XCTAssertEqual(plan.contextual(whole), [a,b,c].joined(separator: "\n\n"))
+        // These are intentionally ambiguous, not a basis for inferred breaks.
+        for bad in [
+            a + " " + c + " " + b,
+            a + " " + b.replacingOccurrences(of: "Объявление", with: "Доклад") + " " + c,
+            a + " " + b + " " + c + " Ссылка 5202.",
+            String(a.dropLast()) + " и " + b + " " + c,
+            a + " " + b + " Объявление 5203:",
+            a + " " + b + " Объявление 5203.5 Парк открыт."
+        ] { XCTAssertNil(plan.contextual(bad), bad) }
+        let ambiguous = try XCTUnwrap(ParagraphTranslation(source.replacingOccurrences(of: "车站关闭。", with: "车站5201关闭。")))
+        XCTAssertNil(ambiguous.contextual(a + " " + b + " " + c))
+    }
+
     func testTypedTextSkipsRecognition() async {
         let calls = Calls()
         let pipeline = ConversationPipeline(asr: TestASR(calls), translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
@@ -2414,13 +2730,14 @@ private actor StreamingMT: TranslationBackend {
     }
 
     func testProgressThresholdAndCompletionCleanup() async {
-        for count in [999, 1000] {
+        for count in [249, 250, 999, 1000] {
             let calls = Calls(); let mt = TestMT(calls); await mt.delay()
             let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
             await pipeline.prepare(files, memorySaving: false)
             let run = Task { await pipeline.run(audio: nil, text: String(repeating: "я", count: count), source: .russian, speakResult: false, inputMode: "text", thermal: "nominal") }
             while !(await mt.waiting) { await Task.yield() }
-            XCTAssertEqual(pipeline.translationProgress != nil, count == 1000)
+            XCTAssertEqual(pipeline.translationProgress != nil, count >= 250)
+            XCTAssertEqual(pipeline.usesPartialTranslationPresentation, count >= 250)
             await mt.resolve(); await run.value
             XCTAssertNil(pipeline.translationProgress)
             XCTAssertEqual(pipeline.translatedText, "Do not add sugar")
@@ -2519,6 +2836,42 @@ private actor StreamingMT: TranslationBackend {
         for _ in 0..<10 { await Task.yield() }
         XCTAssertNil(pipeline.textFields.partialTranslation)
         XCTAssertEqual(pipeline.textFields.translatedText, TestMT.result.text)
+        await pipeline.unload()
+    }
+
+    func testLongLocalKeyboardPreviewIsProvisionalEvenWithOptionalPartialsOff() async throws {
+        let calls = Calls(), mt = TestMT(Calls())
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = TranslationHistory(root: root)
+        let pipeline = ConversationPipeline(asr: TestASR(calls), translator: mt, speech: TestTTS(calls), player: TestPlayer(calls), archive: archive)
+        pipeline.showsTranslationPartials = false
+        let local = PipelineFiles(asr:nil,translation:URL(fileURLWithPath:"/vox"),voices:[.russian:URL(fileURLWithPath:"/ru")],translationModel:.voxNexus)
+        await pipeline.prepare(local,memorySaving:false,resultMode:.text)
+        let source=String(repeating:"Please keep this original sentence. ",count:10)
+        await mt.delay()
+        let run=Task { await pipeline.run(audio:nil,text:source,source:.english,target:.russian,speakResult:false,inputMode:"text",thermal:"nominal",resultMode:.quick) }
+        for _ in 0..<100 { if await mt.waiting { break }; await Task.yield() }
+        XCTAssertTrue(pipeline.usesPartialTranslationPresentation)
+        await mt.emitPartial("Предварительно")
+        for _ in 0..<100 { if pipeline.quickFields.partialTranslation != nil { break }; await Task.yield() }
+        XCTAssertTrue(pipeline.quickFields.isLocalTextPreview)
+        XCTAssertTrue(pipeline.quickFields.isProvisionalText)
+        XCTAssertEqual(pipeline.quickFields.displayedTranslation,"Предварительно")
+        XCTAssertFalse(pipeline.quickFields.isCompletedTranslation)
+        XCTAssertTrue(pipeline.quickFields.translatedText.isEmpty)
+        let before=try await archive.list()
+        XCTAssertTrue(before.isEmpty)
+        let inputs=await mt.translatedInputs
+        XCTAssertEqual(inputs.map { $0.trimmingCharacters(in:.whitespacesAndNewlines) },[source.trimmingCharacters(in:.whitespacesAndNewlines)])
+        pipeline.cancel()
+        XCTAssertFalse(pipeline.quickFields.isProvisionalText)
+        await mt.emitPartial("late")
+        await mt.resolve(); await run.value
+        XCTAssertTrue(pipeline.quickFields.displayedTranslation.isEmpty)
+        XCTAssertTrue(pipeline.textFields.displayedTranslation.isEmpty)
+        let after=try await archive.list()
+        XCTAssertTrue(after.isEmpty)
         await pipeline.unload()
     }
 

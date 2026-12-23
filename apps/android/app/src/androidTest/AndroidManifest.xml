@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test APK only. Runs outside Kat so that the sender survives background process death. -->
+        <activity android:name="org.openoffline.translator.android.TaskReturnSender"
+            android:exported="true" android:label="Offline sample" />
+        <activity android:name="org.openoffline.translator.android.ImageShareSender"
+            android:exported="true" android:label="Synthetic image share" />
+        <provider android:name="org.openoffline.translator.android.FixtureImageProvider"
+            android:authorities="org.openoffline.translator.android.acceptance.test.fixture.images"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

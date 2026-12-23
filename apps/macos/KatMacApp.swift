@@ -77,6 +77,12 @@ import OfflineCore
         let appModel = AppModel()
         _model = StateObject(wrappedValue: appModel)
         delegate.model = appModel
+        MacQuickIntentInbox.shared.deliver = { [weak appModel] selection in
+            guard let integration = appModel?.integration, !integration.unavailable else { return false }
+            if let selection { integration.acceptSelection(selection) }
+            else { integration.openQuickInput() }
+            return true
+        }
     }
     var body: some Scene {
         Window("Kat translator", id: "main") {
@@ -93,6 +99,7 @@ import OfflineCore
                 }
                 .onAppear {
                     model.integration.showMain = { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) }
+                    MacTextIntentInbox.shared.showMain = { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) }
                     model.integration.showSettings = { openSettings(); NSApp.activate(ignoringOtherApps: true) }
                 }
                 .task { await model.prepare() }
@@ -126,14 +133,10 @@ import OfflineCore
         }
     }
     @ViewBuilder private var integrationCommands: some View {
-        if !MacSelectionAccess.usesSelectionService {
-            Button(L10n.text("Перевести выделенный текст")) { model.integration.selectedText() }
-                .macShortcut(.selectedText)
-        }
+        Button(L10n.text("Перевести выделенный текст")) { model.integration.selectedText() }
+            .macShortcut(.selectedText)
         Button(L10n.text("Перевести область экрана")) { model.integration.captureRegion() }
             .macShortcut(.screenRegion)
-        Button(L10n.text("Перевести текст из буфера")) { model.integration.clipboardText() }
-            .macShortcut(.clipboardText)
     }
 }
 

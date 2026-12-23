@@ -1,6 +1,2385 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Более точный перевод": {
+      "comment": "UI. ConversationView.swift",
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Более точный перевод"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More accurate translation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción más precisa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha doğru çeviri"
+          }
+        }
+      }
+    },
+    "Не удалось открыть защищённое хранилище входа. Разблокируйте устройство и повторите.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть защищённое хранилище входа. Разблокируйте устройство и повторите."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not access secure sign-in storage. Unlock your device and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo acceder al almacenamiento seguro de inicio de sesión. Desbloquea el dispositivo e inténtalo de nuevo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenli oturum açma deposuna erişilemedi. Cihazın kilidini açıp tekrar deneyin."
+          }
+        }
+      }
+    },
+    "У этой сборки Kat нет права на защищённое хранилище входа. Обновите приложение до корректно подписанной версии.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У этой сборки Kat нет права на защищённое хранилище входа. Обновите приложение до корректно подписанной версии."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This build of Kat cannot access secure sign-in storage. Update to a correctly signed version."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta compilación de Kat no tiene acceso al almacenamiento seguro de inicio de sesión. Actualiza a una versión correctamente firmada."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat’ın bu derlemesinin güvenli oturum açma deposuna erişim izni yok. Doğru imzalanmış bir sürüme güncelleyin."
+          }
+        }
+      }
+    },
+    "Абзацы: %@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Абзацы: %@ → %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragraphs: %@ → %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Párrafos: %@ → %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paragraflar: %@ → %@"
+          }
+        }
+      }
+    },
+    "Быстрый перевод в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый перевод в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick translation in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción rápida en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'ta hızlı çeviri"
+          }
+        }
+      }
+    },
+    "Переведите выделенный текст или откройте поле быстрого ввода, если текст не передан.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переведите выделенный текст или откройте поле быстрого ввода, если текст не передан."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate selected text, or open quick input if no text is provided."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduce el texto seleccionado o abre la entrada rápida si no se proporciona texto."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metni çevirin veya metin verilmediyse hızlı giriş alanını açın."
+          }
+        }
+      }
+    },
+    "Быстрый перевод в Kat: ${text}": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый перевод в Kat: ${text}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick translation in Kat: ${text}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción rápida en Kat: ${text}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'ta hızlı çeviri: ${text}"
+          }
+        }
+      }
+    },
+    "Чтобы использовать одно сочетание с выделением и без него, создайте команду «Быстрый перевод в Kat», передайте входные данные типа «Текст» и выберите «Продолжить», если входных данных нет. Назначьте сочетание в «Командах» вместо сочетания службы.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы использовать одно сочетание с выделением и без него, создайте команду «Быстрый перевод в Kat», передайте входные данные типа «Текст» и выберите «Продолжить», если входных данных нет. Назначьте сочетание в «Командах» вместо сочетания службы."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For one shortcut with or without a selection, create a shortcut using Quick translation in Kat, pass Text as input, and choose Continue when there is no input. Assign the keyboard shortcut in Shortcuts instead of Services."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para usar un solo atajo con o sin selección, crea un atajo con Traducción rápida en Kat, usa Texto como entrada y elige Continuar si no hay entrada. Asigna el atajo de teclado en Atajos en lugar de Servicios."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçimli veya seçimsiz tek kısayol için Kat'ta hızlı çeviri eylemini kullanan bir kısayol oluşturun, Metin girdisi seçin ve girdi yoksa Devam Et'i seçin. Klavye kısayolunu Hizmetler yerine Kestirmeler'de atayın."
+          }
+        }
+      }
+    },
+    "Копировать": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копировать"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Введите текст и нажмите Enter. Готовый перевод автоматически скопируется.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите текст и нажмите Enter. Готовый перевод автоматически скопируется."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter text and press Enter. The finished translation is copied automatically."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe texto y pulsa Intro. La traducción se copia automáticamente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin yazıp Enter'a basın. Çeviri otomatik olarak kopyalanır."
+          }
+        }
+      }
+    },
+    "Включено: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включено: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enabled: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık: %@"
+          }
+        }
+      }
+    },
+    "Дополнительно": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительно"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additional options"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opciones adicionales"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek seçenekler"
+          }
+        }
+      }
+    },
+    "Как поставить значок Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как поставить значок Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use the Kat icon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo usar el icono de Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat simgesini kullanma"
+          }
+        }
+      }
+    },
+    "После добавления нажмите стрелку рядом с Kat-preview, затем «Выбрать значок» → «Приложения» → Kat translator.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После добавления нажмите стрелку рядом с Kat-preview, затем «Выбрать значок» → «Приложения» → Kat translator."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After adding the shortcut, tap the arrow next to Kat-preview, then Choose Icon → Apps → Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras añadir el atajo, toca la flecha junto a Kat-preview y selecciona Elegir icono → Apps → Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeyi ekledikten sonra Kat-preview’ın yanındaki oka dokunun. Simge Seç → Uygulamalar → Kat translator yolunu izleyin."
+          }
+        }
+      }
+    },
+    "Открыть «Команды»": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть «Команды»"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Atajos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeler’i aç"
+          }
+        }
+      }
+    },
+    "Открыть Kat-preview в «Командах»": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Kat-preview в «Командах»"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Kat-preview in Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Kat-preview en Atajos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat-preview’ı Kestirmeler’de aç"
+          }
+        }
+      }
+    },
+    "Добавить": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Перевод экрана": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод экрана"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen translation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir pantalla"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran çevirisi"
+          }
+        }
+      }
+    },
+    "Кнопка действия и другие команды": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопка действия и другие команды"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action button and other shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botón de acción y otros atajos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eylem düğmesi ve diğer kestirmeler"
+          }
+        }
+      }
+    },
+    "После добавления откройте «Настройки» iPhone → «Кнопка действия». Смахните до «Быстрой команды», нажмите кнопку под ней и выберите Kat-preview.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После добавления откройте «Настройки» iPhone → «Кнопка действия». Смахните до «Быстрой команды», нажмите кнопку под ней и выберите Kat-preview."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After adding it, go to iPhone Settings → Action Button. Swipe to Shortcut, tap the button below it and choose Kat-preview."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras añadir el atajo, abre Ajustes del iPhone → Botón de acción. Desliza hasta Atajo, toca el botón de abajo y elige Kat-preview."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekledikten sonra iPhone’da Ayarlar → Eylem Düğmesi bölümünü açın. Kestirme’ye kaydırın, altındaki düğmeye dokunun ve Kat-preview’ı seçin."
+          }
+        }
+      }
+    },
+    "Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus translates the screenshot on your device. The result appears over the app you’re using."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus traduce la captura en tu dispositivo. El resultado se muestra sobre la app que usas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ekran görüntüsünü aygıtınızda çevirir. Sonuç, kullandığınız uygulamanın üzerinde görünür."
+          }
+        }
+      }
+    },
+    "Нажмите «Добавить» и подтвердите добавление в «Командах».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Добавить» и подтвердите добавление в «Командах»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Add, then confirm in Shortcuts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca Añadir y confirma en Atajos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle’ye dokunun ve Kestirmeler’de onaylayın."
+          }
+        }
+      }
+    },
+    "Оставьте нужный экран открытым и удерживайте кнопку действия. Если iOS запросит доступ, проверьте снимок перед отправкой в Kat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оставьте нужный экран открытым и удерживайте кнопку действия. Если iOS запросит доступ, проверьте снимок перед отправкой в Kat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the screen you want to translate open and hold the Action button. If iOS asks for permission, check the screenshot before sharing it with Kat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén abierta la pantalla que quieras traducir y mantén pulsado el botón de acción. Si iOS pide permiso, revisa la captura antes de compartirla con Kat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevirmek istediğiniz ekran açıkken Eylem düğmesini basılı tutun. iOS izin isterse ekran görüntüsünü Kat ile paylaşmadan önce kontrol edin."
+          }
+        }
+      }
+    },
+    "Выбрать снимок без быстрой команды": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать снимок без быстрой команды"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a screenshot without a shortcut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una captura sin un atajo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirme olmadan ekran görüntüsü seç"
+          }
+        }
+      }
+    },
+    "В меню «Поделиться» выберите «Команды» и подтвердите добавление.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В меню «Поделиться» выберите «Команды» и подтвердите добавление."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Shortcuts in the share sheet and confirm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige Atajos en el menú Compartir y confirma."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaş menüsünden Kestirmeler’i seçip onaylayın."
+          }
+        }
+      }
+    },
+    "Как произнести": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как произнести"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciación"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telaffuz"
+          }
+        }
+      }
+    },
+    "→ средний · ˩ низкий · ↘ нисходящий · ˥ высокий · ↗ восходящий. Двоеточие удлиняет гласную.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ средний · ˩ низкий · ↘ нисходящий · ˥ высокий · ↗ восходящий. Двоеточие удлиняет гласную."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ mid · ˩ low · ↘ falling · ˥ high · ↗ rising. A colon lengthens a vowel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ medio · ˩ bajo · ↘ descendente · ˥ alto · ↗ ascendente. Los dos puntos alargan la vocal."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ orta · ˩ alçak · ↘ düşen · ˥ yüksek · ↗ yükselen. İki nokta ünlüyü uzatır."
+          }
+        }
+      }
+    },
+    "Пиньинь: ā ровный, á восходящий, ǎ нисходяще-восходящий, à нисходящий.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиньинь: ā ровный, á восходящий, ǎ нисходяще-восходящий, à нисходящий."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In pinyin, ā is level, á rises, ǎ falls then rises, and à falls."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pinyin, ā es plano, á sube, ǎ baja y sube y à baja."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinyin tonlarında ā düz, á yükselen, ǎ alçalıp yükselen, à düşendir."
+          }
+        }
+      }
+    },
+    "Вьетнамские тоны: a ровный, à нисходящий, á восходящий, ả с изгибом, ã прерывистый, ạ низкий краткий.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вьетнамские тоны: a ровный, à нисходящий, á восходящий, ả с изгибом, ã прерывистый, ạ низкий краткий."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vietnamese tones · a level, à falling, á rising, ả dipping, ã broken, ạ low and short."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonos vietnamitas · a plano, à descendente, á ascendente, ả curvo, ã interrumpido, ạ bajo y breve."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vietnamca tonlar · a düz, à düşen, á yükselen, ả kıvrımlı, ã kesik, ạ alçak ve kısa."
+          }
+        }
+      }
+    },
+    "Назад": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
+        }
+      }
+    },
+    "Далее": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Далее"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İleri"
+          }
+        }
+      }
+    },
+    "Прослушать медленно": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прослушать медленно"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen slowly"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar despacio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaş dinle"
+          }
+        }
+      }
+    },
+    "Коснитесь слова, чтобы повторить его голосом iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь слова, чтобы повторить его голосом iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a word to hear it again in an iPhone voice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una palabra para volver a escucharla con una voz del iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone sesiyle tekrar dinlemek için bir sözcüğe dokunun."
+          }
+        }
+      }
+    },
+    "Для этого языка на iPhone нет системного голоса.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этого языка на iPhone нет системного голоса."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No system voice is available for this language on this iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una voz del sistema para este idioma en este iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu iPhone’da bu dil için sistem sesi yok."
+          }
+        }
+      }
+    },
+    "Коснитесь слова, чтобы его прослушать.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь слова, чтобы его прослушать."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a word to hear it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una palabra para escucharla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlemek için bir sözcüğe dokunun."
+          }
+        }
+      }
+    },
+    "Для этого языка нет установленного системного голоса.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этого языка нет установленного системного голоса."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No installed system voice is available for this language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ninguna voz del sistema instalada para este idioma."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dil için yüklü bir sistem sesi yok."
+          }
+        }
+      }
+    },
+    "Подсказка по произношению для этого языка недоступна.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсказка по произношению для этого языка недоступна."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pronunciation guide is not available for this language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una guía de pronunciación disponible para este idioma."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dil için telaffuz kılavuzu bulunmuyor."
+          }
+        }
+      }
+    },
+    "Выберите языки и нажмите «Перевести».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите языки и нажмите «Перевести»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the languages and tap Translate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige los idiomas y toca Traducir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilleri seçin ve Çevir’e dokunun."
+          }
+        }
+      }
+    },
+    "Латиницей": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Латиницей"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latin letters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfabeto latino"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latin harfleri"
+          }
+        }
+      }
+    },
+    "Русскими буквами": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Русскими буквами"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian letters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfabeto ruso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rus harfleri"
+          }
+        }
+      }
+    },
+    "Приблизительное чтение": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приблизительное чтение"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approximate pronunciation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciación aproximada"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık telaffuz"
+          }
+        }
+      }
+    },
+    "Файл пуст или слишком велик. Выберите снимок до 50 МБ или аудио до 256 МБ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл пуст или слишком велик. Выберите снимок до 50 МБ или аудио до 256 МБ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is empty or too large. Choose an image up to 50 MB or audio up to 256 MB."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo está vacío o es demasiado grande. Elige una imagen de hasta 50 MB o un audio de hasta 256 MB."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya boş veya çok büyük. En fazla 50 MB boyutunda bir görsel ya da 256 MB boyutunda bir ses dosyası seçin."
+          }
+        }
+      }
+    },
+    "Выберите снимок экрана или аудиофайл.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите снимок экрана или аудиофайл."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a screenshot or audio file."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una captura de pantalla o un archivo de audio."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir ekran görüntüsü veya ses dosyası seçin."
+          }
+        }
+      }
+    },
+    "Перевести снимок экрана в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести снимок экрана в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate Screenshot in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir captura de pantalla en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsünü Kat’te çevir"
+          }
+        }
+      }
+    },
+    "После действия «Сделать снимок экрана» добавьте это действие. Kat откроет перевод поверх снимка.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После действия «Сделать снимок экрана» добавьте это действие. Kat откроет перевод поверх снимка."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add this action after Take Screenshot. Kat opens the screenshot with the translation on top."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade esta acción después de Hacer captura de pantalla. Kat muestra la traducción sobre la imagen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu eylemi Ekran Görüntüsü Al eyleminden sonra ekleyin. Kat çeviriyi ekran görüntüsünün üzerinde gösterir."
+          }
+        }
+      }
+    },
+    "Снимок экрана": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимок экрана"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura de pantalla"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsü"
+          }
+        }
+      }
+    },
+    "Перевести голосовое сообщение в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести голосовое сообщение в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate Voice Message in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir mensaje de voz en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesajı Kat’te çevir"
+          }
+        }
+      }
+    },
+    "Распознать и перевести аудиофайл на этом устройстве.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распознать и перевести аудиофайл на этом устройстве."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribe and translate an audio file on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribe y traduce un archivo de audio en este dispositivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyasını bu aygıtta yazıya döküp çevirin."
+          }
+        }
+      }
+    },
+    "Аудиофайл": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аудиофайл"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio file"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo de audio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyası"
+          }
+        }
+      }
+    },
+    "Перевести снимок без открытия Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести снимок без открытия Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate Screenshot Without Opening Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir captura sin abrir Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat’i açmadan ekran görüntüsünü çevir"
+          }
+        }
+      }
+    },
+    "Локальный перевод через VoxNexus. После этого действия добавьте «Быстрый просмотр».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальный перевод через VoxNexus. После этого действия добавьте «Быстрый просмотр»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate on device with VoxNexus. Add Quick Look after this action."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduce en el dispositivo con VoxNexus. Añade Vista rápida después de esta acción."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ile aygıtta çevirir. Bu eylemden sonra Hızlı Bak’ı ekleyin."
+          }
+        }
+      }
+    },
+    "Дождитесь перевода предыдущего снимка.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дождитесь перевода предыдущего снимка."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the previous screenshot to finish translating."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que termine la traducción de la captura anterior."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki ekran görüntüsünün çevirisinin bitmesini bekleyin."
+          }
+        }
+      }
+    },
+    "На снимке не найден текст.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На снимке не найден текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text found in the screenshot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró texto en la captura."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsünde metin bulunamadı."
+          }
+        }
+      }
+    },
+    "Для быстрого просмотра нужен VoxNexus. Откройте снимок в Kat, чтобы выбрать другой переводчик.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для быстрого просмотра нужен VoxNexus. Откройте снимок в Kat, чтобы выбрать другой переводчик."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Look needs VoxNexus. Open the screenshot in Kat to use another translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista rápida requiere VoxNexus. Abre la captura en Kat para usar otro traductor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı Bak için VoxNexus gerekli. Başka bir çevirmen kullanmak için ekran görüntüsünü Kat’te açın."
+          }
+        }
+      }
+    },
+    "Не удалось перевести снимок. Попробуйте открыть его в Kat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось перевести снимок. Попробуйте открыть его в Kat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not translate the screenshot. Try opening it in Kat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo traducir la captura. Ábrela en Kat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsü çevrilemedi. Kat’te açmayı deneyin."
+          }
+        }
+      }
+    },
+    "Отправить снимок в ChatGPT": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить снимок в ChatGPT"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send screenshot to ChatGPT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar captura a ChatGPT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsünü ChatGPT’ye gönder"
+          }
+        }
+      }
+    },
+    "Естественный": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Естественный"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natural"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natural"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğal"
+          }
+        }
+      }
+    },
+    "Разговорный": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разговорный"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversational"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloquial"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gündelik"
+          }
+        }
+      }
+    },
+    "Вежливый": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вежливый"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cortés"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kibar"
+          }
+        }
+      }
+    },
+    "Деловой": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Деловой"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Business"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profesional"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profesyonel"
+          }
+        }
+      }
+    },
+    "Дружелюбный": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дружелюбный"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friendly"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amistoso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samimi"
+          }
+        }
+      }
+    },
+    "Дословный": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дословный"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Literal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Literal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelimesi kelimesine"
+          }
+        }
+      }
+    },
+    "Стиль перевода": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стиль перевода"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation style"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo de traducción"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri üslubu"
+          }
+        }
+      }
+    },
+    "Перевести ${screenshot} в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести ${screenshot} в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate ${screenshot} in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir ${screenshot} en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${screenshot} dosyasını Kat’te çevir"
+          }
+        }
+      }
+    },
+    "Перевести ${audio} в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести ${audio} в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate ${audio} in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir ${audio} en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${audio} dosyasını Kat’te çevir"
+          }
+        }
+      }
+    },
+    "Перевести ${screenshot} без открытия Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести ${screenshot} без открытия Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate ${screenshot} without opening Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir ${screenshot} sin abrir Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${screenshot} dosyasını Kat’i açmadan çevir"
+          }
+        }
+      }
+    },
+    "Поделиться командой": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться командой"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share shortcut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir atajo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeyi paylaş"
+          }
+        }
+      }
+    },
+    "Перевод поверх снимка": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод поверх снимка"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate over the screenshot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción sobre la captura"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsü üzerinde çeviri"
+          }
+        }
+      }
+    },
+    "Снимок экрана → Перевести снимок без открытия Kat → Быстрый просмотр. Работает на устройстве через VoxNexus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимок экрана → Перевести снимок без открытия Kat → Быстрый просмотр. Работает на устройстве через VoxNexus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Screenshot → Translate Screenshot Without Opening Kat → Quick Look. Runs on device with VoxNexus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer captura de pantalla → Traducir captura sin abrir Kat → Vista rápida. Funciona en el dispositivo con VoxNexus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran Görüntüsü Al → Kat’i açmadan ekran görüntüsünü çevir → Hızlı Bak. VoxNexus ile aygıtta çalışır."
+          }
+        }
+      }
+    },
+    "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Screenshot → Translate Screenshot in Kat. Zoom in or copy the text. Sending the screenshot to ChatGPT requires confirmation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer captura de pantalla → Traducir captura de pantalla en Kat. Puedes ampliar la traducción o copiar el texto. El envío a ChatGPT requiere confirmación."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran Görüntüsü Al → Ekran görüntüsünü Kat’te çevir. Yakınlaştırabilir veya metni kopyalayabilirsiniz. Görüntüyü ChatGPT’ye göndermek için onay gerekir."
+          }
+        }
+      }
+    },
+    "Выберите «Поделиться» у аудиофайла и передайте его в Kat. Распознавание и перевод файла выполняются на устройстве.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите «Поделиться» у аудиофайла и передайте его в Kat. Распознавание и перевод файла выполняются на устройстве."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Share on an audio file and send it to Kat. Transcription and translation run on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige Compartir en un archivo de audio y envíalo a Kat. La transcripción y la traducción se realizan en este dispositivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyasının Paylaş menüsünden Kat’i seçin. Konuşma tanıma ve çeviri aygıtta yapılır."
+          }
+        }
+      }
+    },
+    "Сохраните команду в «Файлы» и откройте её оттуда, чтобы добавить в «Команды».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните команду в «Файлы» и откройте её оттуда, чтобы добавить в «Команды»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the shortcut to Files, then open it there to add it to Shortcuts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda el atajo en Archivos y ábrelo allí para añadirlo a Atajos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeyi Dosyalar’a kaydedin, ardından Kestirmeler’e eklemek için oradan açın."
+          }
+        }
+      }
+    },
+    "В «Настройках» iPhone выберите «Кнопка действия» → «Быстрая команда» и укажите команду для снимка.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В «Настройках» iPhone выберите «Кнопка действия» → «Быстрая команда» и укажите команду для снимка."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In iPhone Settings, choose Action Button → Shortcut and select your screenshot shortcut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Ajustes del iPhone, elige Botón de acción → Atajo y selecciona el atajo de la captura."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone ayarlarında Eylem Düğmesi → Kestirme’ye gidip ekran görüntüsü kestirmesini seçin."
+          }
+        }
+      }
+    },
+    "Быстрые команды": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрые команды"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeler"
+          }
+        }
+      }
+    },
+    "Доступ к выделению": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к выделению"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access to selected text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso al texto seleccionado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metne erişim"
+          }
+        }
+      }
+    },
+    "Доступ разрешён": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ разрешён"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access granted"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso permitido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim verildi"
+          }
+        }
+      }
+    },
+    "Нажмите «+» в списке доступа и выберите Kat translator.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «+» в списке доступа и выберите Kat translator."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click + in the access list and select Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa + en la lista de acceso y selecciona Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim listesinde + düğmesini tıklayıp Kat translator’ı seçin."
+          }
+        }
+      }
+    },
+    "Нажмите «Choose Apps» и разрешите доступ к «%@».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Choose Apps» и разрешите доступ к «%@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click Choose Apps and allow access to %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa «Elegir apps» y permite el acceso a «%@»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Uygulamaları Seç”i tıklayıp “%@” için erişime izin verin."
+          }
+        }
+      }
+    },
+    "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the text selected. Translation starts automatically when you return to %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el texto seleccionado. La traducción empezará al volver a «%@»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni seçili bırakın. “%@” uygulamasına döndüğünüzde çeviri otomatik olarak başlar."
+          }
+        }
+      }
+    },
+    "Вернитесь в «%@». Kat переведёт выделенный текст.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернитесь в «%@». Kat переведёт выделенный текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to %@. Kat will translate the selected text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a «%@». Kat traducirá el texto seleccionado."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” uygulamasına dönün. Kat seçili metni çevirecek."
+          }
+        }
+      }
+    },
+    "Настроить в macOS…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить в macOS…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up in macOS…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar en macOS…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS’te ayarla…"
+          }
+        }
+      }
+    },
+    "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default ⌥1. Change it in Keyboard Shortcuts → Services → Text → Translate in Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por omisión ⌥1. Puedes cambiarlo en Funciones rápidas de teclado → Servicios → Texto → Translate in Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saptanmış kısayol ⌥1. Klavye Kestirmeleri → Servisler → Metin → Translate in Kat translator bölümünden değiştirebilirsiniz."
+          }
+        }
+      }
+    },
     "На основной язык": {
       "extractionState": "manual",
       "localizations": {
@@ -490,6 +2869,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu kaydı diğer dilde yeniden çevir"
+          }
+        }
+      }
+    },
+    "Повторить из файла": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить из файла"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry from audio file"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir desde el archivo de audio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyasından tekrar dene"
+          }
+        }
+      }
+    },
+    "Выберите аудиофайл для перевода с указанного исходного языка": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите аудиофайл для перевода с указанного исходного языка"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an audio file to translate from the indicated source language"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un archivo de audio para traducir desde el idioma de origen indicado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirtilen kaynak dilden çevirmek için bir ses dosyası seçin"
           }
         }
       }
@@ -1186,760 +3623,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)"
-          }
-        }
-      }
-    },
-    "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться».": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A diagnostic report is created at your request and contains performance metrics and model versions, without text or audio. Reports, translations and generated speech are shared only when you choose a Share action."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчётов, переводов и озвучки происходит только через выбранное вами действие «Поделиться»."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El informe de diagnóstico se crea a petición suya e incluye métricas de rendimiento y versiones de modelos, sin texto ni audio. Los informes, traducciones y voces generadas solo se comparten al elegir una acción Compartir."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tanılama raporu isteğiniz üzerine oluşturulur; metin veya ses içermeden performans ölçümlerini ve model sürümlerini içerir. Raporlar, çeviriler ve oluşturulan sesler yalnızca Paylaş işlemini seçtiğinizde paylaşılır."
-          }
-        }
-      }
-    },
-    "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Internet access is used to download models and voices. Download servers receive standard connection data, such as your IP address and the requested file name. Your translation content is not sent to them. Translation works offline once the required packages are downloaded."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Internet se usa para descargar modelos y voces. Los servidores de descarga reciben datos de conexión habituales, como la dirección IP y el nombre del archivo solicitado. No reciben el contenido de sus traducciones. La traducción funciona sin conexión tras descargar los paquetes necesarios."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İnternet, modelleri ve sesleri indirmek için kullanılır. İndirme sunucuları IP adresiniz ve istenen dosyanın adı gibi standart bağlantı verilerini alır. Çeviri içeriğiniz bu sunuculara gönderilmez. Gerekli paketler indirildikten sonra çeviri çevrimdışı çalışır."
-          }
-        }
-      }
-    },
-    "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Models translate on your Mac. Once downloaded, no internet connection is required."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los modelos traducen en su Mac. Una vez descargados, no necesitan conexión a internet."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modeller Mac'inizde çeviri yapar. İndirildikten sonra internet bağlantısı gerekmez."
-          }
-        }
-      }
-    },
-    "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна.": {
-      "comment": "UI. App/Models/ModelsView.swift",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Models translate on your iPhone. After downloading them, you can translate without an internet connection."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los modelos traducen en su iPhone. Tras descargarlos, puede traducir sin conexión a internet."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modeller iPhone'unuzda çeviri yapar. İndirdikten sonra internet bağlantısı olmadan çevirebilirsiniz."
-          }
-        }
-      }
-    },
-    "Обработка на устройстве": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On-device processing"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обработка на устройстве"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procesamiento en el dispositivo"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cihazda işleme"
-          }
-        }
-      }
-    },
-    "Запросить доступ к «%@»…": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Запросить доступ к «%@»…"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Request access to “%@”…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solicitar acceso a «%@»…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” için erişim iste…"
-          }
-        }
-      }
-    },
-    "Уведомлять о готовности моделей…": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Уведомлять о готовности моделей…"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notify me when models are ready…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisarme cuando los modelos estén listos…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modeller hazır olduğunda bana bildir…"
-          }
-        }
-      }
-    },
-    "Выделите область для перевода.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выделите область для перевода."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select an area to translate."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selecciona un área para traducir."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çevrilecek alanı seçin."
-          }
-        }
-      }
-    },
-    "Проверьте числа, время, валюту и единицы измерения.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверьте числа, время, валюту и единицы измерения."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check numbers, times, currencies and units."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprueba las cifras, la hora, la moneda y las unidades."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sayıları, saati, para birimini ve ölçü birimlerini kontrol edin."
-          }
-        }
-      }
-    },
-    "Доступ к выделению": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Доступ к выделению"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Access to selected text"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acceso al texto seleccionado"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seçili metne erişim"
-          }
-        }
-      }
-    },
-    "Доступ разрешён": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Доступ разрешён"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Access granted"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acceso permitido"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erişim verildi"
-          }
-        }
-      }
-    },
-    "Нажмите «+» в списке доступа и выберите Kat translator.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите «+» в списке доступа и выберите Kat translator."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Click + in the access list and select Kat translator."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulsa + en la lista de acceso y selecciona Kat translator."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erişim listesinde + düğmesini tıklayıp Kat translator’ı seçin."
-          }
-        }
-      }
-    },
-    "Нажмите «Choose Apps» и разрешите доступ к «%@».": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите «Choose Apps» и разрешите доступ к «%@»."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Click Choose Apps and allow access to %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulsa «Elegir apps» y permite el acceso a «%@»."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Uygulamaları Seç”i tıklayıp “%@” için erişime izin verin."
-          }
-        }
-      }
-    },
-    "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@».": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохраните выделение. Перевод начнётся автоматически при возврате в «%@»."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep the text selected. Translation starts automatically when you return to %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantén el texto seleccionado. La traducción empezará al volver a «%@»."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metni seçili bırakın. “%@” uygulamasına döndüğünüzde çeviri otomatik olarak başlar."
-          }
-        }
-      }
-    },
-    "Вернитесь в «%@». Kat переведёт выделенный текст.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вернитесь в «%@». Kat переведёт выделенный текст."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Return to %@. Kat will translate the selected text."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelve a «%@». Kat traducirá el texto seleccionado."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” uygulamasına dönün. Kat seçili metni çevirecek."
-          }
-        }
-      }
-    },
-    "Настроить в macOS…": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Настроить в macOS…"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set up in macOS…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configurar en macOS…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS’te ayarla…"
-          }
-        }
-      }
-    },
-    "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator».": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "По умолчанию ⌥1. Изменить можно в «Сочетания клавиш» → «Службы» → «Текст» → «Перевести в Kat translator»."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default ⌥1. Change it in Keyboard Shortcuts → Services → Text → Translate in Kat translator."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por omisión ⌥1. Puedes cambiarlo en Funciones rápidas de teclado → Servicios → Texto → Translate in Kat translator."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saptanmış kısayol ⌥1. Klavye Kestirmeleri → Servisler → Metin → Translate in Kat translator bölümünden değiştirebilirsiniz."
-          }
-        }
-      }
-    },
-    "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If macOS asks, click Choose Apps and select “%@”. Kat does not need control of your entire Mac."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si macOS te lo pide, pulsa Elegir apps y selecciona «%@». Kat no necesita controlar todo el Mac."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS sorarsa Uygulamaları Seç’i tıklayın ve “%@” uygulamasını seçin. Kat’in tüm Mac’i denetlemesi gerekmez."
-          }
-        }
-      }
-    },
-    "Как пользоваться горячими клавишами": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Как пользоваться горячими клавишами"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How to use keyboard shortcuts"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo usar los atajos de teclado"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klavye kestirmeleri nasıl kullanılır?"
-          }
-        }
-      }
-    },
-    "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep Kat running to use these shortcuts in other apps."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deja Kat abierta para usar estos atajos en otras apps."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kestirmeleri diğer uygulamalarda kullanmak için Kat’i açık bırakın."
-          }
-        }
-      }
-    },
-    "Выделите текст в приложении и нажмите сочетание для перевода.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выделите текст в приложении и нажмите сочетание для перевода."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select text in an app and press the shortcut to translate it."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selecciona texto en una app y pulsa el atajo para traducirlo."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulamada metni seçin ve çevirmek için kestirmeye basın."
-          }
-        }
-      }
-    },
-    "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press the shortcut and drag around the text. Screen Recording permission is needed to capture the area."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulsa el atajo y arrastra para rodear el texto. La captura requiere permiso para grabar la pantalla."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kestirmeye basın ve metnin çevresini sürükleyerek seçin. Görüntüyü almak için ekran kaydı izni gerekir."
-          }
-        }
-      }
-    },
-    "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy the text (⌘C), then press the shortcut to translate it from the clipboard."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia el texto (⌘C) y pulsa el atajo para traducirlo desde el portapapeles."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metni kopyalayın (⌘C) ve panodan çevirmek için kestirmeye basın."
-          }
-        }
-      }
-    },
-    "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If a selection is unavailable, open Privacy & Security → System & App Protection Override. Add Kat translator, click Choose Apps and select the apps you use. Choose At Any Time for access without repeated prompts."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si no se puede leer la selección, abre Privacidad y seguridad → System & App Protection Override. Añade Kat translator, pulsa Choose Apps y elige las apps que uses. Selecciona At Any Time para evitar solicitudes repetidas."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seçime erişilemiyorsa Gizlilik ve Güvenlik → System & App Protection Override bölümünü açın. Kat translator’ı ekleyin, Choose Apps’e tıklayıp ilgili uygulamaları seçin. Her seferinde izin sorulmaması için At Any Time’ı seçin."
-          }
-        }
-      }
-    },
-    "Открыть настройки доступа…": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть настройки доступа…"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open permission settings…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir ajustes de acceso…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erişim ayarlarını aç…"
-          }
-        }
-      }
-    },
-    "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powered by VoxNexus · Gemma use restrictions apply (§ 3.2)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powered by VoxNexus · Действуют ограничения Gemma (§ 3.2)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powered by VoxNexus · Se aplican las restricciones de uso de Gemma (§ 3.2)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Powered by VoxNexus · Gemma kullanım kısıtlamaları geçerlidir (§ 3.2)"
           }
         }
       }
@@ -2795,36 +4478,6 @@
         }
       }
     },
-    "Не удалось подготовить каталог кэша загрузок: %@": {
-      "comment": "UI. shared/apple/Models/ModelDownloader.swift",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not prepare the download cache folder: %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось подготовить каталог кэша загрузок: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido preparar la carpeta de caché de descargas: %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İndirme önbelleği klasörü hazırlanamadı: %@"
-          }
-        }
-      }
-    },
     "Не удалось включить микрофон. Проверьте подключение гарнитуры и повторите запись.": {
       "localizations": {
         "ru": {
@@ -3637,30 +5290,30 @@
         }
       }
     },
-    "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы.": {
+    "Разработчик Kat не получает ваши переводы.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы."
+            "value": "Разработчик Kat не получает ваши переводы."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Offline translations, voice and audio files are processed on your device. The Kat developer does not receive your translations."
+            "value": "The Kat developer does not receive your translations."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las traducciones sin conexión, la voz y los archivos de audio se procesan en tu dispositivo. El desarrollador de Kat no recibe tus traducciones."
+            "value": "El desarrollador de Kat no recibe tus traducciones."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çevrimdışı çeviriler, konuşma ve ses dosyaları cihazda işlenir. Kat geliştiricisi çevirilerinizi almaz."
+            "value": "Kat geliştiricisi çevirilerinizi almaz."
           }
         }
       }
@@ -6031,35 +7684,6 @@
         }
       }
     },
-    "В приложениях с поддержкой служб: выделите текст → правый клик → Службы → Перевести в Kat translator.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In apps that support Services: select text → right-click → Services → Translate in Kat translator."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В приложениях с поддержкой служб: выделите текст → правый клик → Службы → Перевести в Kat translator."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En apps que admiten Servicios: seleccione texto → clic derecho → Servicios → Traducir en Kat translator."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servisler'i destekleyen uygulamalarda: metni seçin → sağ tıklayın → Servisler → Kat translator ile çevir."
-          }
-        }
-      }
-    },
     "Ваши языки": {
       "localizations": {
         "en": {
@@ -6851,35 +8475,6 @@
         }
       }
     },
-    "Выделенный текст недоступен. Скопируйте его и нажмите «Перевести из буфера» или воспользуйтесь меню «Службы».": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selected text is unavailable. Copy it and click “Translate from clipboard”, or use the Services menu."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выделенный текст недоступен. Скопируйте его и нажмите «Перевести из буфера» или воспользуйтесь меню «Службы»."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El texto seleccionado no está disponible. Cópielo y pulse «Traducir desde el portapapeles», o use el menú Servicios."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seçili metne erişilemiyor. Kopyalayıp “Panodan çevir”e tıklayın veya Servisler menüsünü kullanın."
-          }
-        }
-      }
-    },
     "Выделенный текст читается через «Универсальный доступ», снимок — через «Запись экрана». Служба в контекстном меню и явный перевод из буфера не требуют доступа к другим приложениям.": {
       "extractionState": "manual",
       "localizations": {
@@ -6905,35 +8500,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seçili metin için Erişilebilirlik; ekran görüntüleri için Ekran Kaydı izni gerekir. Bağlam menüsü servisi ve panodan açıkça başlatılan çeviri, diğer uygulamalara erişim gerektirmez."
-          }
-        }
-      }
-    },
-    "Выделите область для перевода. Правый клик — отмена.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select an area to translate. Right-click to cancel."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выделите область для перевода. Правый клик — отмена."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seleccione un área para traducir. Clic derecho para cancelar."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çevrilecek alanı seçin. İptal etmek için sağ tıklayın."
           }
         }
       }
@@ -7652,31 +9218,60 @@
         }
       }
     },
-    "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом.": {
+    "В быстром переводе на Mac готовый перевод автоматически копируется в системный буфер обмена.": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kat creates a diagnostic report at your request. It includes technical details and model versions without translation text or audio. You choose who receives the report."
-          }
-        },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat создаёт диагностический отчёт по вашему запросу. Он содержит технические показатели и версии моделей без текста переводов и аудио. Вы сами выбираете, с кем поделиться отчётом."
+            "value": "В быстром переводе на Mac готовый перевод автоматически копируется в системный буфер обмена."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Quick Translation on Mac, the completed translation is automatically copied to the system clipboard."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat genera un informe de diagnóstico cuando lo solicitas. Incluye datos técnicos y versiones de los modelos, sin el texto de las traducciones ni el audio. Tú eliges con quién compartirlo."
+            "value": "En la traducción rápida del Mac, la traducción final se copia automáticamente al portapapeles del sistema."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat, isteğiniz üzerine bir tanılama raporu oluşturur. Rapor teknik bilgileri ve model sürümlerini içerir. Çeviri metinleri ve ses kayıtları rapora eklenmez. Raporu kiminle paylaşacağınızı siz seçersiniz."
+            "value": "Mac’te Hızlı Çeviri’de tamamlanan çeviri otomatik olarak sistem panosuna kopyalanır."
+          }
+        }
+      }
+    },
+    "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчёта происходит только через выбранное вами действие «Поделиться».": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A diagnostic report is created at your request and contains performance metrics and model versions, without text or audio. The report is sent only when you choose a Share action."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диагностический отчёт создаётся по вашей команде и содержит показатели работы и версии моделей, без текста и аудио. Отправка отчёта происходит только через выбранное вами действие «Поделиться»."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El informe de diagnóstico se crea a petición suya e incluye métricas de rendimiento y versiones de modelos, sin texto ni audio. El informe solo se envía al elegir una acción Compartir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanılama raporu isteğiniz üzerine oluşturulur; metin veya ses içermeden performans ölçümlerini ve model sürümlerini içerir. Rapor yalnızca Paylaş işlemini seçtiğinizde gönderilir."
           }
         }
       }
@@ -8771,6 +10366,34 @@
         }
       }
     },
+    "Загрузка пока не продвигается.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download hasn’t advanced in a while."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка пока не продвигается."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La descarga lleva un rato sin avanzar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme bir süredir ilerlemiyor."
+          }
+        }
+      }
+    },
     "Загрузка прервана. Можно продолжить.": {
       "comment": "UI. App/Models/ModelDownloader.swift",
       "extractionState": "manual",
@@ -9536,31 +11159,31 @@
         }
       }
     },
-    "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются.": {
+    "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Internet access is needed to download models and voices, sign in to ChatGPT and translate online. Download servers receive your IP address and the requested file name. They do not receive translation text or images."
+            "value": "Internet access is used to download models and voices. Download servers receive standard connection data, such as your IP address and the requested file name. Your translation content is not sent to them. Translation works offline once the required packages are downloaded."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Интернет нужен для загрузки моделей и голосов, входа в ChatGPT и онлайн-перевода. Серверы загрузки видят IP-адрес и имя файла. Тексты и снимки для перевода на эти серверы не отправляются."
+            "value": "Интернет используется для скачивания моделей и голосов. Серверы загрузки получают обычные технические данные соединения, например IP-адрес и имя запрошенного файла. Содержимое ваших переводов туда не отправляется. После загрузки нужных пакетов перевод работает без интернета."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesitas internet para descargar modelos y voces, iniciar sesión en ChatGPT y traducir en línea. Los servidores de descarga reciben tu dirección IP y el nombre del archivo solicitado. No reciben los textos ni las imágenes que traduces."
+            "value": "Internet se usa para descargar modelos y voces. Los servidores de descarga reciben datos de conexión habituales, como la dirección IP y el nombre del archivo solicitado. No reciben el contenido de sus traducciones. La traducción funciona sin conexión tras descargar los paquetes necesarios."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model ve ses indirmek, ChatGPT’ye giriş yapmak ve çevrimiçi çeviri için internet gerekir. İndirme sunucuları IP adresinizi ve dosya adını alır. Çevirdiğiniz metin ve görüntüler bu sunuculara gönderilmez."
+            "value": "İnternet, modelleri ve sesleri indirmek için kullanılır. İndirme sunucuları IP adresiniz ve istenen dosyanın adı gibi standart bağlantı verilerini alır. Çeviri içeriğiniz bu sunuculara gönderilmez. Gerekli paketler indirildikten sonra çeviri çevrimdışı çalışır."
           }
         }
       }
@@ -9607,7 +11230,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Использовать открытый OCR"
+            "value": "Включить открытый OCR"
           }
         },
         "es": {
@@ -10659,60 +12282,60 @@
         }
       }
     },
-    "После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета.": {
+    "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Once the models are installed, Offline mode translates on your Mac without an internet connection."
+            "value": "Models translate on your Mac. Once downloaded, no internet connection is required."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "После загрузки моделей в режиме «Офлайн» перевод выполняется на Mac без интернета."
+            "value": "Модели выполняют перевод на Mac. После скачивания сеть для перевода не нужна."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una vez instalados los modelos, el modo Sin conexión traduce en tu Mac sin internet."
+            "value": "Los modelos traducen en su Mac. Una vez descargados, no necesitan conexión a internet."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modelleri indirdikten sonra Çevrimdışı modda Mac’inizde internetsiz çeviri yapabilirsiniz."
+            "value": "Modeller Mac'inizde çeviri yapar. İndirildikten sonra internet bağlantısı gerekmez."
           }
         }
       }
     },
-    "После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета.": {
+    "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна.": {
       "comment": "UI. App/Models/ModelsView.swift",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Once the models are installed, Offline mode translates on your device without an internet connection."
+            "value": "Models translate on your iPhone. After downloading them, you can translate without an internet connection."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "После загрузки моделей в режиме «Офлайн» перевод выполняется на устройстве без интернета."
+            "value": "Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una vez instalados los modelos, el modo Sin conexión traduce en tu dispositivo sin internet."
+            "value": "Los modelos traducen en su iPhone. Tras descargarlos, puede traducir sin conexión a internet."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modelleri indirdikten sonra Çevrimdışı modda cihazınızda internetsiz çeviri yapabilirsiniz."
+            "value": "Modeller iPhone'unuzda çeviri yapar. İndirdikten sonra internet bağlantısı olmadan çevirebilirsiniz."
           }
         }
       }
@@ -12968,31 +14591,31 @@
         }
       }
     },
-    "Где обрабатываются данные": {
+    "Обработка на устройстве": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Where your data is processed"
+            "value": "On-device processing"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Где обрабатываются данные"
+            "value": "Обработка на устройстве"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dónde se procesan tus datos"
+            "value": "Procesamiento en el dispositivo"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verileriniz nerede işlenir?"
+            "value": "Cihazda işleme"
           }
         }
       }
@@ -16055,6 +17678,64 @@
         }
       }
     },
+    "Развёрнуто": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Развёрнуто"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişletildi"
+          }
+        }
+      }
+    },
+    "Свёрнуто": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свёрнуто"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraído"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daraltıldı"
+          }
+        }
+      }
+    },
     "Показать полностью": {
       "localizations": {
         "en": {
@@ -17583,35 +19264,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin verildi"
-          }
-        }
-      }
-    },
-    "Разрешите «Универсальный доступ», чтобы читать выделенный текст. Можно также скопировать текст и нажать «Перевести из буфера».": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allow Accessibility to read selected text. You can also copy text and click “Translate from clipboard”."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите «Универсальный доступ», чтобы читать выделенный текст. Можно также скопировать текст и нажать «Перевести из буфера»."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permita Accesibilidad para leer el texto seleccionado. También puede copiar el texto y pulsar «Traducir desde el portapapeles»."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seçili metni okumak için Erişilebilirlik izni verin. Metni kopyalayıp “Panodan çevir”e de tıklayabilirsiniz."
           }
         }
       }
@@ -24523,31 +26175,408 @@
         }
       }
     },
-    "Index 9B поддерживает 149 языков.": {
+    "Запросить доступ к «%@»…": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B поддерживает 149 языков."
+            "value": "Запросить доступ к «%@»…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B supports 149 languages."
+            "value": "Request access to “%@”…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B admite 149 idiomas."
+            "value": "Solicitar acceso a «%@»…"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Index 9B 149 dili destekler."
+            "value": "“%@” için erişim iste…"
+          }
+        }
+      }
+    },
+    "Уведомлять о готовности моделей…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уведомлять о готовности моделей…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify me when models are ready…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisarme cuando los modelos estén listos…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modeller hazır olduğunda bana bildir…"
+          }
+        }
+      }
+    },
+    "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If macOS asks, click Choose Apps and select “%@”. Kat does not need control of your entire Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si macOS te lo pide, pulsa Elegir apps y selecciona «%@». Kat no necesita controlar todo el Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS sorarsa Uygulamaları Seç’i tıklayın ve “%@” uygulamasını seçin. Kat’in tüm Mac’i denetlemesi gerekmez."
+          }
+        }
+      }
+    },
+    "Выделите область для перевода.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выделите область для перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an area to translate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un área para traducir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrilecek alanı seçin."
+          }
+        }
+      }
+    },
+    "Как пользоваться горячими клавишами": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться горячими клавишами"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use keyboard shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo usar los atajos de teclado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klavye kestirmeleri nasıl kullanılır?"
+          }
+        }
+      }
+    },
+    "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оставьте Kat запущенной. Сочетания работают прямо в других приложениях."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Kat running to use these shortcuts in other apps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja Kat abierta para usar estos atajos en otras apps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kestirmeleri diğer uygulamalarda kullanmak için Kat’i açık bırakın."
+          }
+        }
+      }
+    },
+    "Выделите текст в приложении и нажмите сочетание для перевода.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выделите текст в приложении и нажмите сочетание для перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select text in an app and press the shortcut to translate it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona texto en una app y pulsa el atajo para traducirlo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamada metni seçin ve çevirmek için kestirmeye basın."
+          }
+        }
+      }
+    },
+    "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите сочетание и обведите текст на экране. Для снимка нужен доступ к записи экрана."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the shortcut and drag around the text. Screen Recording permission is needed to capture the area."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el atajo y arrastra para rodear el texto. La captura requiere permiso para grabar la pantalla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeye basın ve metnin çevresini sürükleyerek seçin. Görüntüyü almak için ekran kaydı izni gerekir."
+          }
+        }
+      }
+    },
+    "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала скопируйте текст (⌘C), затем нажмите сочетание для перевода из буфера."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the text (⌘C), then press the shortcut to translate it from the clipboard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia el texto (⌘C) y pulsa el atajo para traducirlo desde el portapapeles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni kopyalayın (⌘C) ve panodan çevirmek için kestirmeye basın."
+          }
+        }
+      }
+    },
+    "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если выделение недоступно, в разделе «Конфиденциальность и безопасность» откройте System & App Protection Override. Добавьте Kat translator, выберите Choose Apps и отметьте нужные программы. Для доступа без повторных вопросов выберите At Any Time."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a selection is unavailable, open Privacy & Security → System & App Protection Override. Add Kat translator, click Choose Apps and select the apps you use. Choose At Any Time for access without repeated prompts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si no se puede leer la selección, abre Privacidad y seguridad → System & App Protection Override. Añade Kat translator, pulsa Choose Apps y elige las apps que uses. Selecciona At Any Time para evitar solicitudes repetidas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçime erişilemiyorsa Gizlilik ve Güvenlik → System & App Protection Override bölümünü açın. Kat translator’ı ekleyin, Choose Apps’e tıklayıp ilgili uygulamaları seçin. Her seferinde izin sorulmaması için At Any Time’ı seçin."
+          }
+        }
+      }
+    },
+    "Открыть настройки доступа…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть настройки доступа…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open permission settings…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de acceso…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim ayarlarını aç…"
+          }
+        }
+      }
+    },
+    "Проверьте числа, время, валюту и единицы измерения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте числа, время, валюту и единицы измерения."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check numbers, times, currencies and units."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba las cifras, la hora, la moneda y las unidades."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayıları, saati, para birimini ve ölçü birimlerini kontrol edin."
+          }
+        }
+      }
+    },
+    "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat uses VoxNexus for supported pairs. Other pairs require Index 9B or online translation with ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat usa VoxNexus para los pares compatibles. Los demás requieren Index 9B o traducción en línea con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat desteklenen dil çiftleri için VoxNexus kullanır. Diğer çiftler için Index 9B veya ChatGPT ile çevrimiçi çeviri gerekir."
+          }
+        }
+      }
+    },
+    "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With VoxNexus, Auto uses tinyasr for supported languages and Whisper or Meta for the rest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con VoxNexus, el modo automático usa tinyasr para los idiomas compatibles y Whisper o Meta para los demás."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoxNexus ile otomatik mod desteklenen dillerde tinyasr, diğerlerinde Whisper veya Meta kullanır."
           }
         }
       }
@@ -24581,30 +26610,147 @@
         }
       }
     },
-    "Автовыбор учитывает пару языков и установленные модели.": {
+    "Index 9B поддерживает 149 языков.": {
+      "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Автовыбор учитывает пару языков и установленные модели."
+            "value": "Index 9B поддерживает 149 языков."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auto considers the language pair and installed models."
+            "value": "Index 9B supports 149 languages."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La selección automática tiene en cuenta el par de idiomas y los modelos instalados."
+            "value": "Index 9B admite 149 idiomas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik seçim dil çiftini ve yüklü modelleri dikkate alır."
+            "value": "Index 9B 149 dili destekler."
+          }
+        }
+      }
+    },
+    "Много памяти · для поддерживаемых пар можно выбрать VoxNexus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Много памяти · для поддерживаемых пар можно выбрать VoxNexus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High memory use · choose VoxNexus for supported pairs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso elevado de memoria · elige VoxNexus para los pares compatibles"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek bellek kullanımı · desteklenen dil çiftleri için VoxNexus seçilebilir"
+          }
+        }
+      }
+    },
+    "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model requires a lot of memory. You can choose VoxNexus for supported languages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este modelo requiere mucha memoria. Puedes elegir VoxNexus para los idiomas compatibles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu model çok fazla bellek gerektirir. Desteklenen diller için VoxNexus seçebilirsiniz."
+          }
+        }
+      }
+    },
+    "Для этой пары доступен только онлайн-перевод через ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этой пары доступен только онлайн-перевод через ChatGPT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This pair is only available online with ChatGPT."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este par solo está disponible en línea con ChatGPT."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dil çifti yalnızca ChatGPT ile çevrimiçi olarak kullanılabilir."
+          }
+        }
+      }
+    },
+    "Оцениваю скорость перевода. Модель подбирается для каждой пары языков.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцениваю скорость перевода. Модель подбирается для каждой пары языков."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimating translation speed. Kat chooses a model for each language pair."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando la velocidad de traducción. Kat elige un modelo para cada par de idiomas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri hızı tahmin ediliyor. Kat her dil çifti için bir model seçer."
           }
         }
       }
@@ -24665,176 +26811,1158 @@
         }
       }
     },
-    "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT.": {
-      "extractionState": "manual",
+    "Подготовить": {
       "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для поддерживаемых пар Kat выбирает VoxNexus. Для остальных нужен Index 9B или онлайн-перевод через ChatGPT."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat uses VoxNexus for supported pairs. Other pairs require Index 9B or online translation with ChatGPT."
+            "value": "Prepare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовить"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat usa VoxNexus para los pares compatibles. Los demás requieren Index 9B o traducción en línea con ChatGPT."
+            "value": "Preparar"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat desteklenen dil çiftleri için VoxNexus kullanır. Diğer çiftler için Index 9B veya ChatGPT ile çevrimiçi çeviri gerekir."
+            "value": "Hazırla"
           }
         }
       }
     },
-    "Для этой пары доступен только онлайн-перевод через ChatGPT.": {
-      "extractionState": "manual",
+    "Осталось подготовить: ": {
       "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для этой пары доступен только онлайн-перевод через ChatGPT."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This pair is only available online with ChatGPT."
+            "value": "Remaining preparation: "
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось подготовить: "
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este par solo está disponible en línea con ChatGPT."
+            "value": "Preparación pendiente: "
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu dil çifti yalnızca ChatGPT ile çevrimiçi olarak kullanılabilir."
+            "value": "Kalan hazırlık: "
           }
         }
       }
     },
-    "Много памяти · для поддерживаемых пар можно выбрать VoxNexus": {
-      "extractionState": "manual",
+    "Встроенный VoxNexus готовится без интернета.": {
       "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Много памяти · для поддерживаемых пар можно выбрать VoxNexus"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "High memory use · choose VoxNexus for supported pairs"
+            "value": "Bundled VoxNexus can be prepared offline."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенный VoxNexus готовится без интернета."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uso elevado de memoria · elige VoxNexus para los pares compatibles"
+            "value": "VoxNexus incluido puede prepararse sin conexión."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yüksek bellek kullanımı · desteklenen dil çiftleri için VoxNexus seçilebilir"
+            "value": "Dahili VoxNexus çevrimdışı hazırlanabilir."
           }
         }
       }
     },
-    "Оцениваю скорость перевода. Модель подбирается для каждой пары языков.": {
-      "extractionState": "manual",
+    "Автовыбор учитывает пару языков и установленные модели.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оцениваю скорость перевода. Модель подбирается для каждой пары языков."
+            "value": "Автовыбор учитывает пару языков и установленные модели."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estimating translation speed. Kat chooses a model for each language pair."
+            "value": "Auto considers the language pair and installed models."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculando la velocidad de traducción. Kat elige un modelo para cada par de idiomas."
+            "value": "La selección automática tiene en cuenta el par de idiomas y los modelos instalados."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çeviri hızı tahmin ediliyor. Kat her dil çifti için bir model seçer."
+            "value": "Otomatik seçim dil çiftini ve yüklü modelleri dikkate alır."
           }
         }
       }
     },
-    "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta.": {
+    "Выберите Kat переводчиком по умолчанию": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."
+            "value": "Выберите Kat переводчиком по умолчанию"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With VoxNexus, Auto uses tinyasr for supported languages and Whisper or Meta for the rest."
+            "value": "Choose Kat as the default translation app"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con VoxNexus, el modo automático usa tinyasr para los idiomas compatibles y Whisper o Meta para los demás."
+            "value": "Elige Kat como app de traducción predeterminada"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VoxNexus ile otomatik mod desteklenen dillerde tinyasr, diğerlerinde Whisper veya Meta kullanır."
+            "value": "Kat'ı saptanmış çeviri uygulaması olarak seçin"
           }
         }
       }
     },
-    "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus.": {
+    "Выделите текст в другом приложении и нажмите «Перевести», если этот пункт доступен.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus."
+            "value": "Выделите текст в другом приложении и нажмите «Перевести», если этот пункт доступен."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This model requires a lot of memory. You can choose VoxNexus for supported languages."
+            "value": "Select text in another app and tap Translate, if available."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este modelo requiere mucha memoria. Puedes elegir VoxNexus para los idiomas compatibles."
+            "value": "Selecciona texto en otra app y toca Traducir, si está disponible."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu model çok fazla bellek gerektirir. Desteklenen diller için VoxNexus seçebilirsiniz."
+            "value": "Başka bir uygulamada metin seçin ve varsa Çevir'e dokunun."
+          }
+        }
+      }
+    },
+    "Настройки → Приложения → Приложения по умолчанию → Перевод → Kat translator.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки → Приложения → Приложения по умолчанию → Перевод → Kat translator."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Apps → Default Apps → Translation → Kat translator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes → Apps → Apps predeterminadas → Traducción → Kat translator."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar → Uygulamalar → Saptanmış Uygulamalar → Çeviri → Kat translator."
+          }
+        }
+      }
+    },
+    "Не удалось открыть настройки. Используйте путь выше.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть настройки. Используйте путь выше."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open Settings. Follow the path above."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido abrir los ajustes. Sigue la ruta anterior."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar açılamadı. Yukarıdaki yolu izleyin."
+          }
+        }
+      }
+    },
+    "Открыть приложения по умолчанию": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть приложения по умолчанию"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Default Apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Apps predeterminadas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saptanmış Uygulamaları Aç"
+          }
+        }
+      }
+    },
+    "Перевод выделения использует системные языковые пакеты Apple, отдельно от моделей Kat и ChatGPT. При необходимости окно предложит скачать языки.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод выделения использует системные языковые пакеты Apple, отдельно от моделей Kat и ChatGPT. При необходимости окно предложит скачать языки."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected text uses Apple's system language packs, separate from Kat models and ChatGPT. The translation panel offers a download if required."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto seleccionado usa los paquetes de idiomas del sistema de Apple, aparte de los modelos de Kat y ChatGPT. El panel ofrece descargarlos si es necesario."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metin, Kat modellerinden ve ChatGPT'den ayrı olarak Apple'ın sistem dil paketlerini kullanır. Gerektiğinde çeviri paneli indirme seçeneği sunar."
+          }
+        }
+      }
+    },
+    "Перевод выделенного текста": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод выделенного текста"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate selected text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir texto seleccionado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metni çevir"
+          }
+        }
+      }
+    },
+    "Чтобы заменить выделение, подтвердите действие в окне перевода.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы заменить выделение, подтвердите действие в окне перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To replace the selection, confirm in the translation panel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para sustituir la selección, confirma la acción en el panel de traducción."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metni değiştirmek için çeviri panelinde onaylayın."
+          }
+        }
+      }
+    },
+    "Передайте непустой текст размером до 1 МБ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Передайте непустой текст размером до 1 МБ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass non-empty text up to 1 MB."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía texto no vacío de hasta 1 MB."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 MB'ı aşmayan, boş olmayan metin gönderin."
+          }
+        }
+      }
+    },
+    "Открыть текст в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть текст в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open text in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir texto en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'ta metin aç"
+          }
+        }
+      }
+    },
+    "Передать текст в Kat. Проверьте его и нажмите «Перевести».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Передать текст в Kat. Проверьте его и нажмите «Перевести»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass text into Kat. Review it and tap Translate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía texto a Kat. Revísalo y toca Traducir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni Kat'a aktarın. Kontrol edip Çevir'e dokunun."
+          }
+        }
+      }
+    },
+    "В «Командах» добавьте действие «Открыть текст в Kat» после действия, которое возвращает текст. Kat откроется с оригиналом; нажмите «Перевести».": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В «Командах» добавьте действие «Открыть текст в Kat» после действия, которое возвращает текст. Kat откроется с оригиналом; нажмите «Перевести»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Shortcuts, add Open text in Kat after an action that returns text. Kat opens with that text; tap Translate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Atajos, añade Abrir texto en Kat después de una acción que devuelve texto. Kat se abre con ese texto; toca Traducir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeler'de metin döndüren bir eylemden sonra Kat'ta metin aç eylemini ekleyin. Kat o metinle açılır; Çevir'e dokunun."
+          }
+        }
+      }
+    },
+    "В Kat уже есть текст. Открыть переданный из «Команд» вместо него?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В Kat уже есть текст. Открыть переданный из «Команд» вместо него?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat already has text. Replace it with the text from Shortcuts?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat ya tiene texto. ¿Sustituirlo por el texto de Atajos?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'ta zaten metin var. Kestirmeler'den gelen metinle değiştirilsin mi?"
+          }
+        }
+      }
+    },
+    "Заменить": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменить"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituir"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştir"
+          }
+        }
+      }
+    },
+    "Заменить текущий текст?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменить текущий текст?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the current text?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Sustituir el texto actual?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut metin değiştirilsin mi?"
+          }
+        }
+      }
+    },
+    "Открыть ${text} в Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть ${text} в Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open ${text} in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ${text} en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${text} metnini Kat'ta aç"
+          }
+        }
+      }
+    },
+    "Поменять языки Kat местами": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поменять языки Kat местами"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap languages in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambiar idiomas en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'ta dilleri değiştir"
+          }
+        }
+      }
+    },
+    "Поменять исходный и целевой языки, когда Kat завершит текущую работу.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поменять исходный и целевой языки, когда Kat завершит текущую работу."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap the source and target languages when Kat finishes its current task."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia los idiomas de origen y destino cuando Kat termine la tarea actual."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat mevcut işlemi bitirdiğinde kaynak ve hedef dilleri değiştirin."
+          }
+        }
+      }
+    },
+    "Команда меняет направление как кнопка со стрелками. Если Kat занята, дождитесь завершения текущей работы и закрытия камеры.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда меняет направление как кнопка со стрелками. Если Kat занята, дождитесь завершения текущей работы и закрытия камеры."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut changes direction like the arrow button. If Kat is busy, wait for the current task to finish and close the camera."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El atajo cambia la dirección como el botón de flechas. Si Kat está ocupada, espera a que termine la tarea y cierra la cámara."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirme, ok düğmesi gibi yönü değiştirir. Kat meşgulse işlemin bitmesini ve kameranın kapanmasını bekleyin."
+          }
+        }
+      }
+    },
+    "В текущем сеансе нет готового перевода для озвучивания.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В текущем сеансе нет готового перевода для озвучивания."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no completed translation to speak in this session."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una traducción finalizada para leer en esta sesión."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oturumda seslendirilecek tamamlanmış çeviri yok."
+          }
+        }
+      }
+    },
+    "Озвучить последний перевод Kat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Озвучить последний перевод Kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak last translation in Kat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer la última traducción en Kat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat'taki son çeviriyi seslendir"
+          }
+        }
+      }
+    },
+    "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak the last completed text or voice translation in the current Kat session."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la última traducción de texto o voz finalizada en la sesión actual de Kat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut Kat oturumundaki son tamamlanmış metin veya ses çevirisini seslendir."
+          }
+        }
+      }
+    },
+    "Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut speaks the last completed text or voice translation in this session if a voice is installed. It does not activate the microphone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El atajo lee la última traducción de texto o voz de esta sesión si hay una voz instalada. No activa el micrófono."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirme, bir ses yüklüyse bu oturumun son tamamlanmış metin veya ses çevirisini okur. Mikrofonu açmaz."
+          }
+        }
+      }
+    },
+    "Американское словарное произношение; в речи возможны варианты.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Американское словарное произношение; в речи возможны варианты."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "US dictionary pronunciation; actual speech may vary."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciación estadounidense de diccionario; el habla puede variar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amerikan İngilizcesi sözlük telaffuzu; konuşmada farklılıklar olabilir."
+          }
+        }
+      }
+    },
+    "Слова без словарного произношения и числа оставлены в оригинале.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слова без словарного произношения и числа оставлены в оригинале."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Words without dictionary pronunciations and numbers are left unchanged."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las palabras sin pronunciación en el diccionario y los números se mantienen sin cambios."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sözlükte telaffuzu bulunmayan sözcükler ve sayılar olduğu gibi bırakılır."
+          }
+        }
+      }
+    },
+    "Подготовка: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparation: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparación: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlık: %@"
+          }
+        }
+      }
+    },
+    "Каталог: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каталог: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model catalog: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catálogo de modelos: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model kataloğu: %@"
+          }
+        }
+      }
+    },
+    "Полный ответ: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полный ответ: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full response: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respuesta completa: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam yanıt: %@"
+          }
+        }
+      }
+    },
+    "После строки завершения: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После строки завершения: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After completion line: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras la línea de finalización: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlanma satırından sonra: %@"
+          }
+        }
+      }
+    },
+    "Разбор ответа: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разбор ответа: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response parsing: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procesamiento de la respuesta: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt ayrıştırma: %@"
+          }
+        }
+      }
+    },
+    "Всего: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всего: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam: %@"
+          }
+        }
+      }
+    },
+    "Быстрый онлайн-перевод текста": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый онлайн-перевод текста"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast online text translation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción rápida de texto en línea"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı çevrimiçi metin çevirisi"
+          }
+        }
+      }
+    },
+    "Меньше рассуждений; качество сложных переводов может отличаться.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Меньше рассуждений; качество сложных переводов может отличаться."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less reasoning; quality may differ on complex translations."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos razonamiento; la calidad de las traducciones complejas puede variar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha az akıl yürütme; karmaşık çevirilerde kalite değişebilir."
+          }
+        }
+      }
+    },
+    "Первый фрагмент: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первый фрагмент: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First output: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primera salida: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk çıktı: %@"
+          }
+        }
+      }
+    },
+    "Выделите текст и нажмите сочетание для перевода. Если приложение не передаёт выделенный текст или выделения нет, Kat откроет поле быстрого ввода. Скопируйте текст в исходном приложении (⌘C), откройте быстрый перевод, вставьте (⌘V) и нажмите Enter.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выделите текст и нажмите сочетание для перевода. Если приложение не передаёт выделенный текст или выделения нет, Kat откроет поле быстрого ввода. Скопируйте текст в исходном приложении (⌘C), откройте быстрый перевод, вставьте (⌘V) и нажмите Enter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select text and press the shortcut to translate. If an app does not provide the selected text, or there is no selection, Kat opens a quick input field. Copy the text in the source app (⌘C), open Quick Translation, paste (⌘V) and press Enter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona texto y pulsa el atajo para traducir. Si la aplicación no proporciona el texto seleccionado o no hay selección, Kat abre el campo de entrada rápida. Copia el texto en la aplicación de origen (⌘C), abre la traducción rápida, pega (⌘V) y pulsa Intro."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni seçip çevirmek için kısayola basın. Uygulama seçilen metni iletmiyorsa veya seçim yoksa Kat hızlı giriş alanını açar. Kaynak uygulamada metni kopyalayın (⌘C), Hızlı Çeviri’yi açın, yapıştırın (⌘V) ve Enter’a basın."
+          }
+        }
+      }
+    },
+    "Вставьте текст сочетанием ⌘V и нажмите Enter для перевода.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте текст сочетанием ⌘V и нажмите Enter для перевода."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste text with ⌘V and press Enter to translate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega el texto con ⌘V y pulsa Intro para traducir."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni ⌘V ile yapıştırın ve çevirmek için Enter’a basın."
           }
         }
       }

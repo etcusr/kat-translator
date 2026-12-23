@@ -35,6 +35,36 @@ final class MacRuntimeTests: XCTestCase {
         }
     }
 
+    func testTransferFailureDoesNotExposeSystemDescriptionsOrLocations() {
+        let synthetic = "https://example.invalid/private-fixture"
+        let error = NSError(domain: NSURLErrorDomain, code: URLError.networkConnectionLost.rawValue,
+                            userInfo: [NSLocalizedDescriptionKey: "Raw system error " + synthetic,
+                                       NSURLErrorFailingURLStringErrorKey: synthetic])
+        let restart = DownloadInterruption.message(error, canResume: false)
+        let resume = DownloadInterruption.message(error, canResume: true)
+        XCTAssertEqual(restart, L10n.text("Файл скачан не полностью. Попробуйте скачать модель заново."))
+        XCTAssertEqual(resume, L10n.text("Загрузка прервана. Можно продолжить."))
+        XCTAssertNotEqual(restart, resume)
+        let receipt = DownloadInterruption.receiptFailure(error)
+        XCTAssertTrue(receipt.contains(restart))
+        for message in [restart, resume, receipt] {
+            XCTAssertFalse(message.contains("Raw system error"))
+            XCTAssertFalse(message.contains(synthetic))
+        }
+    }
+
+    func testTransferFailureKeepsUsefulOfflineAndStorageReasons() {
+        let offline = URLError(.notConnectedToInternet) as NSError
+        XCTAssertTrue(DownloadInterruption.message(offline, canResume: false)
+            .hasPrefix(L10n.text("Нет подключения к интернету")))
+        let disk = CocoaError(.fileWriteOutOfSpace) as NSError
+        let posix = NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))
+        for error in [disk, posix] {
+            XCTAssertEqual(DownloadInterruption.message(error, canResume: false),
+                           L10n.text("Недостаточно свободного места для модели."))
+        }
+    }
+
     @MainActor func testDownloadConsentAndCancellation() async throws {
         let suite = "download-consent-tests-" + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -262,6 +292,36 @@ final class MacRuntimeTests: XCTestCase {
         await request.request([]) { localAction = true }
         XCTAssertTrue(localAction, "Already installed packages need no connection")
         XCTAssertNil(request.prompt)
+    }
+    @MainActor func testInterruptedSetupCanCancelAndRetryWithoutStartingTwice() async throws {
+        let suite = "download-retry-tests-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = DownloadAccessSettings(defaults: defaults)
+        let request = DownloadRequest(network: DownloadNetworkMonitor(fixedState: .expensive), settings: settings)
+        let paused = DownloadAccessItem(id: "voice", bytes: 100_000_000, phase: .paused, installed: false)
+        let installed = DownloadAccessItem(id: "translation", bytes: 362_850_848, phase: .installed, installed: true)
+        var starts: [String] = []
+
+        await request.request([paused, paused, installed]) { starts.append("cancelled") }
+        let first = try XCTUnwrap(request.prompt)
+        XCTAssertEqual(first.maximumBytes, paused.bytes)
+        request.cancel()
+        request.didDismiss()
+        XCTAssertTrue(starts.isEmpty)
+        XCTAssertFalse(settings.allowCellular)
+
+        await request.request([paused, installed]) { starts.append("retry") }
+        let second = try XCTUnwrap(request.prompt)
+        XCTAssertNotEqual(first.id, second.id)
+        XCTAssertEqual(second.maximumBytes, paused.bytes)
+        request.confirm(allowCellular: true)
+        await request.request([paused]) { starts.append("duplicate") }
+        XCTAssertNil(request.prompt)
+        XCTAssertTrue(starts.isEmpty)
+        request.didDismiss()
+        request.didDismiss()
+        XCTAssertEqual(starts, ["retry"])
     }
     @MainActor func testDownloadWarningRendering() async throws {
         let request = DownloadRequest(network: DownloadNetworkMonitor(fixedState: .cellular))
@@ -753,6 +813,48 @@ final class MacRuntimeTests: XCTestCase {
             await model.close()
         }
         XCTAssertEqual(preparations, 0)
+    }
+
+    func testMacSettingsReopensNestedPagesWithTheirParent() {
+        XCTAssertEqual(SettingsPage.initialPath(page: nil, focus: nil), [])
+        for page: SettingsPage in [.models, .recording, .interface, .memory, .history,
+                                   .shortcuts, .experimental, .about] {
+            XCTAssertEqual(SettingsPage.initialPath(page: page, focus: nil), [page])
+        }
+        for page: SettingsPage in [.translationModels, .recognitionModels, .voices, .ocr, .downloads] {
+            XCTAssertEqual(SettingsPage.initialPath(page: page, focus: nil), [.models, page])
+        }
+    }
+
+    func testMacPackageHintsOverrideLastSettingsPage() {
+        let routes: [(PackageShortcut, SettingsPage)] = [
+            (.translation, .translationModels), (.recognition(.whisper), .recognitionModels),
+            (.voice(.russian), .voices), (.ocr(.english), .ocr)
+        ]
+        for (hint, destination) in routes {
+            XCTAssertEqual(SettingsPage.initialPath(page: .history, focus: hint), [.models, destination])
+        }
+    }
+
+    @MainActor func testHistoryPreviewsPreserveFullPairOnReopen() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("HistoryPreview-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = "First\nSecond\nThird\nFourth"
+        let translation = String(repeating: "猫", count: HistoryPreview.limit) + "最後"
+        let store = TranslationHistory(root: root)
+        let saved = try await store.save(original: original, translation: translation, source: .english, target: .japanese)
+        let id = try XCTUnwrap(saved)
+        let entries = try await store.list()
+        let text = try XCTUnwrap(entries.first(where: { $0.id == id })?.text)
+        XCTAssertEqual(HistoryPreview.text(text.original), "First Second Third Fourth")
+        XCTAssertEqual(HistoryPreview.text(text.translation), String(translation.prefix(HistoryPreview.limit)) + "…")
+
+        let reopened = try await TranslationHistory(root: root).list()
+        let entry = try XCTUnwrap(reopened.first(where: { $0.id == id }))
+        XCTAssertEqual(entry.source, .english)
+        XCTAssertEqual(entry.target, .japanese)
+        XCTAssertEqual(entry.text?.original, original)
+        XCTAssertEqual(entry.text?.translation, translation)
     }
 
     func testHistoryPreviewPreservesShortTextAndUnicode() {

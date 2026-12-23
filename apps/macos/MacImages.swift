@@ -106,6 +106,7 @@ import OfflineCore
             archiveResultIfNeeded()
             editedTranslation = nil
             translation.clearScene()
+            translatedSnapshot = nil
             palette = OverlayPalette(cg)
             pixels = cg; image = NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
             selectedGeneration = router.generation
@@ -120,7 +121,7 @@ import OfflineCore
         pendingImport = false
         guard !online || selectedGeneration == request else { return }
         revision += 1; let id = revision
-        job?.cancel(); editedTranslation = nil; translation.clearScene(); recognizing = true; error = nil; readingOrderFallback = false
+        job?.cancel(); editedTranslation = nil; translatedSnapshot = nil; translation.clearScene(); recognizing = true; error = nil; readingOrderFallback = false
         needsDirection = false
         let primary = detectsForPrimary ? primaryLanguage : nil
         let pair = primary == nil ? self.pair : nil
@@ -206,6 +207,20 @@ import OfflineCore
             } catch is CancellationError {} catch { if revision == id { self.error = error.localizedDescription } }
         }
     }
+    /// The Image tab can remain visible after OCR has finished. Give the
+    /// compact text/voice translator the engine budget without discarding the
+    /// scene, its edited text, history, picker or PNG. The next image request
+    /// will prepare its own backend again using the ordinary path.
+    var canYieldToQuickTranslation: Bool {
+        active && closing == nil && !pendingImport && job == nil && !recognizing && !opening && !translation.working
+    }
+
+    func yieldIdleTranslationToQuick() async -> Bool {
+        guard canYieldToQuickTranslation, !Task.isCancelled else { return false }
+        if translation.ready { await translation.close(preservingResult: true) }
+        return !Task.isCancelled && canYieldToQuickTranslation && !translation.ready
+    }
+
     func close() async {
         if let closing { await closing.value; return }
         archiveResultIfNeeded()
@@ -227,27 +242,55 @@ import OfflineCore
         needsDirection = false
         await close()
         pendingImport = false
+        translatedSnapshot = nil
         image = nil; pixels = nil; palette = nil; editedTranslation = nil; translation.clearScene(); archivedRevision = nil; error = nil; readingOrderFallback = false
         await open(modelURL: modelURL)
     }
     private func archiveResultIfNeeded() {
-        guard let history, translation.complete, archivedRevision != revision, let png = renderedPNG() else { return }
+        guard let history, pixels != nil, translation.complete, archivedRevision != revision else { return }
         let id = revision, blocks = translation.translated, source = source, target = target
         archivedRevision = id
+        let recording = history.imageArchiveOptions
+        guard recording.text || recording.image else { return }
+        // Freeze the rendered scene before a tab/image change, but avoid any raster
+        // or PNG encoding when only text (or no history at all) is wanted.
+        let png = recording.image ? renderedPNG() : nil
         archiving = Task {
             do { try await history.saveImage(png, blocks: blocks, source: source, target: target) }
             catch { if revision == id { self.error = error.localizedDescription } }
         }
     }
+    var imageEditWarning: String? {
+        guard editedTranslation != nil, overlayBlocks == nil else { return nil }
+        return L10n.text("Число абзацев изменилось. На изображении показан перевод до правки.")
+    }
+
+    // Freeze the exact PNG before running a modal dialog. Automatic history
+    // snapshots use renderedPNG() directly and never present a dialog.
+    func exportPNG(confirmOriginal: (String) -> Bool) -> Data? {
+        guard pixels != nil, translation.complete else { return nil }
+        guard let data = renderedPNG() else { error = CameraError.image.localizedDescription; return nil }
+        if let warning = imageEditWarning, !confirmOriginal(warning) { return nil }
+        return data
+    }
+    private func exportPNG(action: String) -> Data? {
+        exportPNG { warning in
+            let alert = NSAlert()
+            alert.messageText = L10n.text("Изображение с переводом")
+            alert.informativeText = warning
+            alert.addButton(withTitle: L10n.text("Отмена"))
+            alert.addButton(withTitle: action)
+            return alert.runModal() == .alertSecondButtonReturn
+        }
+    }
     func save() {
-        guard pixels != nil, translation.complete else { return }
+        guard let data = exportPNG(action: L10n.text("Сохранить перевод…")) else { return }
         let panel = NSSavePanel(); panel.allowedContentTypes = [.png]; panel.nameFieldStringValue = imageExportName()
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        guard let data = renderedPNG() else { error = CameraError.image.localizedDescription; return }
         do { try data.write(to: url, options: .atomic) } catch { self.error = error.localizedDescription }
     }
     func shareImage() -> URL? {
-        guard let data = renderedPNG() else { return nil }
+        guard let data = exportPNG(action: L10n.text("Поделиться изображением")) else { return nil }
         // Reuse the private export lifetime: receiving apps can read after the picker closes.
         let directory = TextShareExport.directory()
         let url = directory.appendingPathComponent(imageExportName())
@@ -269,42 +312,59 @@ import OfflineCore
         ImageTextLayout.applyingEdits(editedTranslation, to: translation.displayedBlocks)
     }
 
-    /// The preview and PNG use the same immutable snapshot, including local edits.
+    private struct TranslatedSnapshot {
+        let pixels: ObjectIdentifier
+        let blocks: [TranslatedImageBlock]
+        let image: NSImage
+
+        func matches(_ source: CGImage, _ result: [TranslatedImageBlock]) -> Bool {
+            pixels == ObjectIdentifier(source) && blocks.count == result.count &&
+                zip(blocks, result).allSatisfy { a, b in
+                    a.box == b.box && a.original == b.original && a.translation == b.translation
+                }
+        }
+    }
+    private var translatedSnapshot: TranslatedSnapshot?
+
+    /// Cache one immutable scene, not a raster at the current display scale.
+    /// The preview and PNG use identical layout, including local edits.
     func translatedImage() -> NSImage? {
-        guard let pixels else { return nil }
+        guard let pixels else { translatedSnapshot = nil; return nil }
         let blocks = overlayBlocks ?? translation.displayedBlocks
-        guard !blocks.isEmpty else { return image }
+        guard !blocks.isEmpty else { translatedSnapshot = nil; return image }
+        if let translatedSnapshot, translatedSnapshot.matches(pixels, blocks) { return translatedSnapshot.image }
         let size = NSSize(width: pixels.width, height: pixels.height)
-        let palette = palette
-        return NSImage(size: size, flipped: false) { rect in
+        let plan = MacOverlayRenderPlan(size: size, blocks: blocks, palette: palette)
+        let result = NSImage(size: size, flipped: false) { rect in
             guard let context = NSGraphicsContext.current?.cgContext else { return false }
             context.saveGState()
             defer { context.restoreGState() }
             context.translateBy(x: rect.minX, y: rect.minY)
             context.scaleBy(x: rect.width / size.width, y: rect.height / size.height)
             context.draw(pixels, in: CGRect(origin: .zero, size: size))
-            var labels = [MacOverlayLabel]()
-            for block in blocks {
-                let b = block.box
-                let box = CGRect(x: b.x * size.width, y: (1 - b.y - b.height) * size.height,
-                                 width: b.width * size.width, height: b.height * size.height)
-                let colors = palette?.colors(for: b) ?? (.black, .white)
-                guard let label = MacOverlayLabel.fit(block.translation, in: box, color: colors.1) else { continue }
-                context.setFillColor(colors.0.cgColor)
-                // Cover fractional OCR edges, including antialiasing fringes.
-                context.fill(box.integral)
-                labels.append(label)
-            }
-            // OCR edges can overlap. A later mask must never erase the preceding text.
-            for label in labels { label.draw(in: context) }
+            plan.draw(in: context)
             return true
         }
+        // Never reuse a raster generated at another display/zoom scale for export.
+        result.cacheMode = .never
+        translatedSnapshot = TranslatedSnapshot(pixels: ObjectIdentifier(pixels), blocks: blocks, image: result)
+        return result
     }
 
     private func renderedPNG() -> Data? {
-        guard translation.complete, let result = translatedImage(),
-              let cg = result.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
-        return NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])
+        // A drawing-handler NSImage can pick the display's backing scale.
+        // Render at the imported pixel size even when the preview is on Retina.
+        guard translation.complete, let pixels, let result = translatedImage(),
+              let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil,
+                  pixelsWide: pixels.width, pixelsHigh: pixels.height, bitsPerSample: 8,
+                  samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+                  bytesPerRow: 0, bitsPerPixel: 0),
+              let context = NSGraphicsContext(bitmapImageRep: bitmap) else { return nil }
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = context
+        result.draw(in: CGRect(origin: .zero, size: bitmap.size), from: .zero, operation: .copy, fraction: 1)
+        NSGraphicsContext.restoreGraphicsState()
+        return bitmap.representation(using: .png, properties: [:])
     }
 }
 
@@ -315,6 +375,37 @@ private enum ImagePreparationError: LocalizedError {
         case .missingModel: L10n.text("Сначала скачайте модель перевода в разделе «Модели».")
         case .failed(let message): message ?? L10n.text("Не удалось подготовить перевод.")
         }
+    }
+}
+
+/// Layout and sample the background once per unchanged scene, independent of zoom.
+struct MacOverlayRenderPlan {
+    private struct Entry {
+        let box: CGRect
+        let fill: CGColor
+        let label: MacOverlayLabel
+    }
+    private let entries: [Entry]
+
+    init(size: CGSize, blocks: [TranslatedImageBlock], palette: OverlayPalette?) {
+        entries = blocks.compactMap { block in
+            let b = block.box
+            let box = CGRect(x: b.x * size.width, y: (1 - b.y - b.height) * size.height,
+                             width: b.width * size.width, height: b.height * size.height)
+            let colors = palette?.colors(for: b) ?? (.black, .white)
+            guard let label = MacOverlayLabel.fit(block.translation, in: box, color: colors.1) else { return nil }
+            return Entry(box: box.integral, fill: colors.0.cgColor, label: label)
+        }
+    }
+
+    func draw(in context: CGContext) {
+        // Cover fractional OCR edges, including antialiasing fringes.
+        for entry in entries {
+            context.setFillColor(entry.fill)
+            context.fill(entry.box)
+        }
+        // A later overlapping mask must not erase the preceding text.
+        for entry in entries { entry.label.draw(in: context) }
     }
 }
 
@@ -524,6 +615,7 @@ struct CameraView: View {
                 if router.enabled {
                     Toggle(L10n.text("На основной язык") + " · " + TranslationLanguage.name(model.primaryLanguage.rawValue),
                            isOn: Binding(get: { model.toPrimary }, set: { model.setPrimaryMode($0, selection: app.languages) }))
+                        .font(AppPlatform.settingsRowFont)
                         .help(L10n.text("ChatGPT определит языки на снимке и переведёт текст на основной язык."))
                         .accessibilityIdentifier("image.toPrimary")
                         .disabled(model.opening || model.recognizing || translation.working)
@@ -601,6 +693,11 @@ struct CameraView: View {
                     if visible { editingTranslation = false }
                 }
             }
+            if let warning = model.imageEditWarning {
+                Label(warning, systemImage: "exclamationmark.triangle")
+                    .font(.caption).foregroundStyle(.orange)
+                    .accessibilityIdentifier("image.edits.unmapped")
+            }
             if model.hasResult && model.readingOrderFallback {
                 Text(L10n.text("Структура не подтверждена. Используется обычный порядок чтения."))
                     .font(.caption).foregroundStyle(.secondary)
@@ -669,10 +766,6 @@ struct CameraView: View {
                         }
                     VStack(alignment: .leading, spacing: 0) {
                         if showOverlay, let preview = model.translatedImage() {
-                            if model.overlayBlocks == nil {
-                                Text(L10n.text("Число абзацев изменилось. На изображении показан перевод до правки."))
-                                    .font(.caption).foregroundStyle(.secondary).padding(10)
-                            }
                             TranslatedImagePreview(image: preview, blocks: model.overlayBlocks ?? translation.displayedBlocks, zoom: $zoom)
                                 .id(model.image.map(ObjectIdentifier.init))
                         } else {
@@ -688,6 +781,11 @@ struct CameraView: View {
                                             .foregroundStyle(.secondary).padding(16).allowsHitTesting(false)
                                     }
                                 }
+                            if translation.complete, !model.opening, !model.recognizing, !translation.working,
+                               !model.displayedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                PronunciationButton(text: model.displayedText, language: model.target)
+                                    .padding(.horizontal, 12)
+                            }
                         }
                     }.frame(width: available * (1 - ratio), height: geometry.size.height)
                 }
@@ -699,7 +797,10 @@ struct CameraView: View {
                       model.error == ImagePreparationError.missingModel.localizedDescription else { return }
                 Task { @MainActor in model.recognize() }
             }
-            .onChange(of: model.image.map(ObjectIdentifier.init)) { _,_ in zoom = 1 }
+            .onChange(of: model.image.map(ObjectIdentifier.init)) { _, image in
+                zoom = 1
+                if image != nil { app.integration.dismissScreenCaptureNotice() }
+            }
             .onChange(of: model.readingOrder) { _,_ in model.recognize() }
             .onChange(of: app.languages) { _, value in
                 guard !app.importingScreenImage else { return }

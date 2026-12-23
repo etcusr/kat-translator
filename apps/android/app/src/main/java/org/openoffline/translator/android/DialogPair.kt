@@ -25,9 +25,28 @@ internal data class DialogPair(val first: String, val second: String) {
     }
 }
 
+/** Completed imported audio can use the existing playback PCM for one explicit, local retry.
+ * No recording, URI or duplicate text is kept by this direction request. */
+internal data class ImportedAudioRetry private constructor(
+    val pair:DialogPair,val source:String,val target:String,val version:Int
+) {
+    companion object {
+        fun completed(pair:DialogPair,from:String,to:String,version:Int):ImportedAudioRetry? =
+            if(pair.other(from)==to)ImportedAudioRetry(pair,to,from,version) else null
+    }
+    fun valid(currentPair:DialogPair?,direction:Pair<String,String>?,currentVersion:Int,hasAudio:Boolean,complete:Boolean):Boolean =
+        hasAudio && complete && pair==currentPair && direction==(target to source) && version==currentVersion
+}
+
 internal class ChooseDirection : Exception()
 
 internal enum class DeviceStage { MEMORY, TRANSLATION, SPEECH }
+
+internal fun deviceSamples(memory: Double, gpu: Double, speech: Double) = mapOf(
+    DeviceStage.MEMORY to memory.takeIf { it > 0 && it.isFinite() },
+    DeviceStage.TRANSLATION to gpu.takeIf { it > 0 && it.isFinite() },
+    DeviceStage.SPEECH to speech.takeIf { it >= 0 && it.isFinite() }
+)
 
 internal data class SpeechPolicy(val memory: Long, val projectionGflops: Float, val saving: Boolean) {
     fun select(request: String): String = when {

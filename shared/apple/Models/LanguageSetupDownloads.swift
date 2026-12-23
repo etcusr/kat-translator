@@ -72,6 +72,10 @@ extension PackageDownloadCoordinator {
         setup.recognitionIDs(installed: Set(recognition.directories.keys))
     }
     func setupFiles(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> [ModelDownloader] {
+        #if os(iOS) && targetEnvironment(simulator) && KAT_LOOPBACK_TRANSFER
+        // Pair fixture owns two local ASR files only. Never submit real translator or voice requests.
+        if LoopbackPackage.recognitionPair != nil { return [] }
+        #endif
         var result = setupTranslationFiles(setup, model: model, automatic: automatic)
         let ids = recognitionIDs(for: setup)
         if ids.contains(ModelDescriptor.turbo.id) { result += [whisper] }
@@ -103,13 +107,27 @@ extension PackageDownloadCoordinator {
     func setupBytes(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Int64 {
         DownloadRequirement.missingBytes(setupRequirements(setup, model: model, automatic: automatic))
     }
+    func setupLocalPreparationBytes(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Int64 {
+        let localIDs = Set(setupDownloadFiles(setup, model: model, automatic: automatic)
+            .filter { $0.compactPack?.bundledURL != nil }.map { $0.model.id })
+        return DownloadRequirement.missingBytes(setupRequirements(setup, model: model, automatic: automatic)
+            .filter { localIDs.contains($0.id) })
+    }
     func setupProgress(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> DownloadProgress {
         let files = Dictionary(downloaders.map { ($0.model.id, $0) }, uniquingKeysWith: { first, _ in first })
+        // A verified part waiting for another file is complete for progress.
+        // Only a fully downloaded voice can actually be awaiting assembly.
+        let partialVoices = Set(setupVoices(setup).flatMap { voice -> [String] in
+            let parts = components(voice)
+            guard parts.contains(where: { $0.installedURL == nil }) else { return [] }
+            return parts.compactMap { $0.installedURL == nil ? nil : $0.model.id }
+        })
         return DownloadProgress(setupRequirements(setup, model: model, automatic: automatic).compactMap { requirement in
             guard let item = files[requirement.id] else { return nil }
             return .init(id: item.model.id, expected: item.model.byteCount,
                          received: item.state.receivedBytes, phase: item.state.phase,
-                         ready: downloadReady(item), packageFailed: downloadPackageFailed(item))
+                         ready: partialVoices.contains(requirement.id) || downloadReady(item),
+                         packageFailed: downloadPackageFailed(item))
         })
     }
     func setupReady(_ setup: LanguageSetup, model: TranslationModel, automatic: Bool? = nil) -> Bool {
@@ -125,7 +143,7 @@ extension PackageDownloadCoordinator {
     var activeDownloadSetup: LanguageSetup {
         var setup = languageSetup
         setup.compactRecognition = effectiveRecognition == .tinyASR
-        setup.twoWay = UserDefaults.standard.object(forKey: "twoWayTranslation") as? Bool ?? true
+        setup.twoWay = UserDefaults.standard.boolPreference("twoWayTranslation", fallback: true)
         setup.targetIDs += [UserDefaults.standard.string(forKey: "translationSource"), UserDefaults.standard.string(forKey: "translationTarget")].compactMap { $0 }
         return setup
     }

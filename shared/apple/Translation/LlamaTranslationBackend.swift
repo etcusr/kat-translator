@@ -79,7 +79,7 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                     }
                     // Select quality preparation only for the whole input, never a fragment
                     // split out of quoted text or a table. Fall back to the existing planner.
-                    let qualityEnabled = UserDefaults.standard.object(forKey: "indexConditionalQuality") as? Bool ?? true
+                    let qualityEnabled = UserDefaults.standard.boolPreference("indexConditionalQuality", fallback: true)
                     var whole = IndexQualityPreparation.prepare(text.trimmingCharacters(in: .whitespacesAndNewlines),
                         model: self.model, source: source, target: target, enabled: qualityEnabled)
                     if let candidate = whole, !fits(candidate.request) { whole = nil }
@@ -87,8 +87,8 @@ final class LlamaTranslationBackend: TranslationBackend, @unchecked Sendable {
                     if whole != nil {
                         pieces = [text]
                     } else {
-                        pieces = try TextSegments.split(text) { part in
-                            fits(self.model.request(text: part.trimmingCharacters(in: .whitespacesAndNewlines), source: source, target: target))
+                        pieces = try TranslationPreflight.splitPreservingWhitespace(text) { input in
+                            fits(self.model.request(text: input, source: source, target: target))
                         }
                     }
                     var translated: [String] = []; var first: Double?; var joiner = TranslationJoiner()

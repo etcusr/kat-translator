@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rev=4b240b7379474e3a508ff7e4bd8b8014ec736705
-src="$PWD/Dependencies/vendor/voxnexus-mt.cpp"
+src="${KAT_VOX_SOURCE:-$PWD/Dependencies/vendor/voxnexus-mt.cpp}"
 if [[ ! -d "$src" ]]; then
   git clone --no-checkout https://github.com/VoxNexusAI/voxnexus-mt.cpp.git "$src"
   git -C "$src" checkout --detach "$rev"
@@ -13,7 +13,7 @@ git -C "$src" diff --quiet HEAD
 : "${CMAKE:=cmake}"
 if (( $# == 0 )); then set -- iphoneos iphonesimulator macosx; fi
 for sdk in "$@"; do
-  out="$PWD/Dependencies/build/voxnexus/$sdk"
+  out="${KAT_VOX_RUNTIME_ROOT:-$PWD/Dependencies/build/voxnexus}/$sdk"
   flags=(-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=18.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO)
   embed_metal=ON
   targets=(voxnexus-mt)
@@ -49,7 +49,7 @@ for sdk in "$@"; do
   bin="$out/$name"
   if [[ "$sdk" = macosx ]]; then id=@rpath/libKatVoxRuntime.dylib
   else id=@rpath/$name.framework/$name; fi
-  printf '%s\n' _kat_vox_load _kat_vox_free _kat_vox_cancel _kat_vox_translate > "$out/exports.txt"
+  printf '%s\n' _kat_vox_load _kat_vox_free _kat_vox_cancel _kat_vox_translate _kat_vox_translate_stream > "$out/exports.txt"
   xcrun --sdk "$sdk" clang++ -isysroot "$sdkroot" -target "$triple" -std=c++17 -O3 -dynamiclib \
     shared/native/VoxRuntime/VoxRuntime.cpp -I"$src/tools/voxnexus-mt" -Wl,-all_load "${libs[@]}" \
     -framework Foundation -framework Metal -framework MetalKit -framework Accelerate \

@@ -1,4 +1,6 @@
 import AppKit
+import AVFoundation
+import SwiftUI
 import ApplicationServices
 import Carbon
 import OSLog
@@ -6,13 +8,57 @@ import Security
 import Combine
 import OfflineCore
 
+/// A distinct recorder for the compact window. Keep the primary recorder's
+/// callbacks, workspace state and original audio isolated. Tests substitute
+/// a synthetic recorder and authorization instead of touching a microphone.
+@MainActor protocol MacQuickAudioCapture: AnyObject {
+    var isRecording: Bool { get }
+    var elapsedPublisher: AnyPublisher<Double, Never> { get }
+    var onLimit: (() -> Void)? { get set }
+    var onInterruption: ((String) -> Void)? { get set }
+    func start(silenceSeconds: Double, limitMinutes: Double) async throws
+    func stop() async throws -> CapturedAudio
+    func cancel()
+}
+extension AudioRecorder: MacQuickAudioCapture {
+    var elapsedPublisher: AnyPublisher<Double, Never> { $elapsed.eraseToAnyPublisher() }
+}
+
 @MainActor final class MacIntegration: NSObject, ObservableObject {
     private weak var model: AppModel?
     private let hotkeys = MacGlobalHotkeys()
     private var task: Task<Void, Never>?
+    private var quickPanel: MacQuickTranslationPanel?
+    let quickPreferences: MacQuickWindowPreferences
+    private(set) var quickResult: MacQuickTranslationState?
+    var quickWorking: Bool {
+        guard let result = quickResult else { return false }
+        return result.loading || result.microphonePhase != .idle
+    }
+    struct QuickMicrophoneAccess {
+        var status: @MainActor () -> AVAuthorizationStatus = { AVCaptureDevice.authorizationStatus(for: .audio) }
+        var request: @MainActor () async -> Bool = { await AVCaptureDevice.requestAccess(for: .audio) }
+        var openSettings: @MainActor () -> Bool = { HotkeySettingsView.openPrivacy("Privacy_Microphone") }
+    }
+    var quickMicrophoneAccess = QuickMicrophoneAccess()
+    var quickRecorderFactory: @MainActor () -> any MacQuickAudioCapture = { AudioRecorder() }
+    private var quickRecorder: (any MacQuickAudioCapture)?
+    private var quickElapsed: AnyCancellable?
+    private struct QuickVoiceContext {
+        let source: SpeechLanguage?
+        let target: SpeechLanguage
+        let microphone: MicrophoneTranslation?
+    }
+    private var quickVoiceContext: QuickVoiceContext?
     private var activationObserver: NSObjectProtocol?
     private var lastExternalApp: NSRunningApplication?
     private var capture: ScreenRegionCapture?
+    struct ScreenAccess {
+        var granted: @MainActor () -> Bool = { CGPreflightScreenCaptureAccess() }
+        var request: @MainActor () async -> Bool = { await ScreenRegionCapture.requestPermission() }
+        var openSettings: @MainActor () -> Void = { HotkeySettingsView.openPrivacy("Privacy_ScreenCapture") }
+    }
+    private let screenAccess: ScreenAccess
     private var permissionTask: Task<Void, Never>?
     private var selectionTask: Task<Void, Never>?
     private var selectionOriginPID: pid_t?
@@ -36,7 +82,13 @@ import OfflineCore
     }
     var showMain: (() -> Void)?
     var showSettings: (() -> Void)?
-    init(model: AppModel) { self.model = model; super.init() }
+    init(model: AppModel, screenAccess: ScreenAccess = ScreenAccess(),
+         quickPreferences: MacQuickWindowPreferences? = nil) {
+        self.model = model
+        self.screenAccess = screenAccess
+        self.quickPreferences = quickPreferences ?? MacQuickWindowPreferences()
+        super.init()
+    }
     func start() {
         guard activationObserver == nil else { return }
         hotkeys.invoke = { [weak self] action in self?.perform(action) }; hotkeys.start()
@@ -57,7 +109,6 @@ import OfflineCore
     }
     func stop() {
         hotkeys.stop(); cancel(); capture?.cancel(); capture = nil
-        permissionTask?.cancel(); permissionTask = nil
         stopWaitingForSelection()
         requestedThisRun.removeAll()
         clearPermissionNotice()
@@ -71,7 +122,6 @@ import OfflineCore
     func perform(_ action: MacShortcutAction) {
         switch action {
         case .selectedText: selectedText()
-        case .clipboardText: clipboardText()
         case .screenRegion: captureRegion()
         default: break
         }
@@ -88,7 +138,7 @@ import OfflineCore
         selectionGuide = nil
     }
     func selectedText() {
-        guard !MacSelectionAccess.usesSelectionService else { return }
+        guard !MacSelectionAccess.usesSelectionService else { openQuickInput(); return }
         let front = NSWorkspace.shared.frontmostApplication
         // A second press in Settings must never retarget the request to Settings.
         if expectingSettings, let origin = selectionOriginPID,
@@ -99,13 +149,13 @@ import OfflineCore
         }
         MacSelectedText.trace("shortcut")
         stopWaitingForSelection()
-        guard !unavailable else { busyNotice(); return }
+        guard !unavailable else { NSSound.beep(); return }
         let app = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier ? lastExternalApp : front
         guard let app, app.processIdentifier != ProcessInfo.processInfo.processIdentifier,
-              !app.isTerminated else { selectionMissing(); return }
+              !app.isTerminated else { openQuickInput(); return }
         guard !IsSecureEventInputEnabled() else { NSSound.beep(); return }
         let invokedFromKat = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier
-        guard let target = MacSelectionTarget(app) else { selectionMissing(inEditor: !invokedFromKat); return }
+        guard let target = MacSelectionTarget(app) else { openQuickInput(); return }
         beginSelection(target, invokedFromKat: invokedFromKat)
     }
     private func beginSelection(_ target: MacSelectionTarget, invokedFromKat: Bool, reopenGuide: Bool = false) {
@@ -118,7 +168,10 @@ import OfflineCore
         let guide = MacSelectionAccess.Guidance(
             show: { [weak self] open in
                 guard let self, target.isCurrent, !Task.isCancelled else { return false }
-                let panel = MacSelectionGuide(target: target.name) { [weak self] in self?.stopWaitingForSelection() }
+                let panel = MacSelectionGuide(
+                    target: target.name,
+                    cancel: { [weak self] in self?.stopWaitingForSelection() },
+                    openQuickInput: { [weak self] in self?.openQuickInput() })
                 self.selectionGuide = panel
                 guard panel.present(openSettings: open) else { return false }
                 UserDefaults.standard.set(true, forKey: MacSelectionAccess.guideShownKey)
@@ -193,12 +246,12 @@ import OfflineCore
                       active == app || (invokedFromKat && active?.processIdentifier == ProcessInfo.processInfo.processIdentifier)
                 else { return }
                 if let text {
-                    self.accept(text)
+                    self.acceptSelection(text)
                 } else if !invokedFromKat && MacSelectedText.askForSelection(in: target) {
                     MacSelectedText.trace("service-requested")
                 } else {
                     MacSelectedText.trace("missing")
-                    self.selectionMissing(inEditor: !invokedFromKat)
+                    self.openQuickInput()
                 }
             }
         }
@@ -206,21 +259,393 @@ import OfflineCore
     func selectionMissing(inEditor: Bool = false) {
         // A failed global shortcut must not open a window over the source app.
         if inEditor { clearPermissionNotice(); return }
-        showMessage(L10n.text("Выделенный текст недоступен."))
-    }
-    func clipboardText() {
-        stopWaitingForSelection()
-        guard !unavailable else { busyNotice(); return }
-        guard let text = NSPasteboard.general.string(forType: .string), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { showMessage(L10n.text("В буфере обмена нет текста.")); return }
-        accept(text)
+        showMessage(L10n.text("Выделенный текст недоступен.") + "\n" + HotkeySettingsView.selectionFallback(settings: .shared))
     }
     @objc func translateSelection(_ pasteboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString?>) {
-        guard let text = pasteboard.string(forType: .string), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        // A new Services request supersedes a pending shortcut, even for an empty selection.
+        stopWaitingForSelection()
+        // Skip a lazy sender while busy. Providing data can itself reenter AppKit.
+        let text = unavailable ? nil : MacSelectionPayload.read(pasteboard)
+        guard !unavailable else { error.pointee = busyMessage as NSString; return }
+        guard let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             error.pointee = L10n.text("Выделенный текст недоступен.") as NSString; return
         }
         MacSelectedText.trace("service-received")
-        accept(text)
+        acceptSelection(text)
     }
+
+    /// The selection service and global shortcut share this path. A quick turn
+    /// does not switch the selected tab, clear the normal result or open Kat.
+    func acceptSelection(_ source: String) {
+        stopWaitingForSelection()
+        guard !unavailable, let model else { NSSound.beep(); return }
+        let source = source.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !source.isEmpty else { return }
+        dismissQuickResult()
+        clearPermissionNotice()
+        text = source
+        let result = makeQuickState(source: source, manual: false, model: model)
+        presentQuickResult(result, pipeline: model.session)
+        startQuickTranslation(result)
+    }
+
+    /// Explicit empty-input mode never attempts to copy the source application.
+    func openQuickInput() {
+        stopWaitingForSelection()
+        guard !unavailable, let model else { NSSound.beep(); return }
+        dismissQuickResult()
+        clearPermissionNotice()
+        let result = makeQuickState(source: "", manual: true, model: model)
+        presentQuickResult(result, pipeline: model.session)
+    }
+
+    private func makeQuickState(source: String, manual: Bool, model: AppModel) -> MacQuickTranslationState {
+        let selection = quickPreferences.selection(fallback: model.languages)
+        let packages = model.packages
+        let online = model.chatAccount.router.enabled || model.onlineVoice
+        let index = LanguagePickerCatalogCache.index(model: packages.selectedTranslation,
+            automatic: packages.autoTranslation || packages.prefersVox || online, online: online,
+            interfaceLanguage: L10n.language)
+        return MacQuickTranslationState(source: source, manual: manual, selection: selection,
+            automaticSpeech: quickPreferences.automaticSpeech(fallback: UserDefaults.standard.boolPreference("automaticSpeechVoice", fallback: true)),
+            languageIndex: index)
+    }
+
+    func chooseQuickLanguage(_ side: LanguageSide, id: String) {
+        guard let result = quickResult, !result.loading, result.microphonePhase == .idle, !unavailable else { return }
+        var selection = result.selection
+        if side == .source && id == "auto" { selection.automaticRequested = true }
+        else {
+            guard result.languageIndex.rows.contains(where: { $0.id == id }) else { return }
+            if side == .source { selection.selectSource(id) } else { selection.selectTarget(id) }
+        }
+        applyQuickSelection(selection, to: result)
+    }
+
+    func swapQuickLanguages() {
+        guard let result = quickResult, !result.loading, result.microphonePhase == .idle, !unavailable else { return }
+        var selection = result.selection
+        selection.reverse()
+        applyQuickSelection(selection, to: result)
+    }
+
+    private func applyQuickSelection(_ selection: LanguageSelection, to result: MacQuickTranslationState) {
+        result.languageSide = nil
+        guard selection.isAvailable, selection != result.selection else { return }
+        result.selection = selection
+        quickPreferences.save(selection)
+        result.choices = []; result.error = nil; result.microphoneRecovery = nil
+        result.copied = false; result.readyForFields = false
+        if !result.manual { startQuickTranslation(result) }
+    }
+
+    func toggleQuickSpeech() {
+        guard let result = quickResult, let model,
+              !result.loading || model.session.quickFields.isCompletedTranslation else { return }
+        result.automaticSpeech.toggle()
+        quickPreferences.saveAutomaticSpeech(result.automaticSpeech)
+        if !result.automaticSpeech, result.readyForFields, model.session.quickFields.isCompletedTranslation,
+           model.session.isSpeaking || model.session.isWaitingForSpeech {
+            // The final text and manual clipboard copy have already committed.
+            model.session.cancel()
+        }
+    }
+
+    private func presentQuickResult(_ result: MacQuickTranslationState, pipeline: ConversationPipeline) {
+        quickResult = result
+        if !KatMacApp.isHostingTests {
+            let panel = MacQuickTranslationPanel(
+                state: result, pipeline: pipeline,
+                close: { [weak self] in self?.dismissQuickResult() },
+                choose: { [weak self] language in self?.startQuickTranslation(result, source: language) },
+                submit: { [weak self] in self?.submitQuickInput() },
+                copy: { [weak self] in self?.copyQuickResult() },
+                microphone: { [weak self] in self?.toggleQuickMicrophone() },
+                recover: { [weak self] in self?.recoverQuickMicrophone() },
+                selectLanguage: { [weak self] side, id in self?.chooseQuickLanguage(side, id: id) },
+                swapLanguages: { [weak self] in self?.swapQuickLanguages() },
+                toggleSpeech: { [weak self] in self?.toggleQuickSpeech() },
+                preferences: quickPreferences)
+            quickPanel = panel
+            panel.present()
+        }
+    }
+
+    func submitQuickInput() {
+        guard let result = quickResult, result.manual, !unavailable else { return }
+        let source = result.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !source.isEmpty else { return }
+        result.source = source
+        startQuickTranslation(result)
+    }
+
+    func toggleQuickMicrophone() {
+        guard let result = quickResult, result.manual else { return }
+        if result.microphonePhase == .recording { finishQuickRecording(result); return }
+        guard result.microphonePhase == .idle, !result.loading, !unavailable, let model else { return }
+        startQuickRecording(result, model: model)
+    }
+
+    private func recoverQuickMicrophone() {
+        guard let result = quickResult, let model, !unavailable else { return }
+        switch result.microphoneRecovery {
+        case .permission:
+            _ = quickMicrophoneAccess.openSettings()
+        case .settings:
+            dismissQuickResult()
+            showSettings?()
+        case .consent:
+            // Same explicit consent as in the main Voice tab; no automatic
+            // approval or sending anything until the user taps this button.
+            guard model.onlineVoice else { result.microphoneRecovery = nil; result.error = nil; return }
+            model.chatAccount.approveVoice()
+            result.microphoneRecovery = nil; result.error = nil
+            toggleQuickMicrophone()
+        case nil: break
+        }
+    }
+
+    private func startQuickRecording(_ result: MacQuickTranslationState, model: AppModel) {
+        RecordingStopTrace.mark("quick.start")
+        result.microphonePhase = .starting
+        result.microphoneElapsed = 0
+        result.error = nil; result.microphoneRecovery = nil; result.choices = []
+        result.readyForFields = false; result.copied = false
+        model.externalOperation = true
+        let recorder = quickRecorderFactory()
+        quickRecorder = recorder
+        task = Task { [weak self] in
+            guard let self else { return }
+            var started = false
+            defer {
+                result.requestingMicrophonePermission = false
+                self.task = nil
+                if !started {
+                    recorder.cancel()
+                    self.clearQuickCapture(result, model: model)
+                }
+            }
+            guard await model.prepareQuickWorkspace() else {
+                if !Task.isCancelled { result.error = self.busyMessage }
+                return
+            }
+            RecordingStopTrace.mark("quick.workspaceReady")
+            await model.packages.restore()
+            RecordingStopTrace.mark("quick.packagesReady")
+            guard self.quickResult === result, !Task.isCancelled, !model.isShuttingDown else { return }
+            let account = model.chatAccount
+            let online = model.onlineVoice
+            if online && !account.voiceApproved {
+                result.error = L10n.text("В ChatGPT отправляется только текст речи.")
+                result.microphoneRecovery = .consent; return
+            }
+            if online && !account.connected {
+                result.error = L10n.text("Войдите через ChatGPT.")
+                result.microphoneRecovery = .settings; return
+            }
+            if let issue = model.quickVoiceIssue(result.selection) {
+                result.error = issue; result.microphoneRecovery = .settings; return
+            }
+            if !online && !model.quickTranslationReady(result.selection) {
+                result.error = L10n.text("Сначала скачайте модель перевода в разделе «Модели».")
+                result.microphoneRecovery = .settings; return
+            }
+            guard let target = result.selection.runtimeTarget else {
+                result.error = PipelineError.modelLanguageUnavailable.localizedDescription; return
+            }
+            let microphone = online ? MicrophoneTranslation(router: account.router) : nil
+            guard !online || microphone != nil else { return }
+            self.quickVoiceContext = QuickVoiceContext(source: model.quickMicrophoneSource(result.selection), target: target,
+                microphone: microphone)
+            RecordingStopTrace.mark("quick.validationReady")
+            let status = self.quickMicrophoneAccess.status()
+            var allowed = status == .authorized
+            if status == .notDetermined {
+                // AppKit global click-away must not close the panel while the
+                // system microphone permission dialog is being answered.
+                result.requestingMicrophonePermission = true
+                allowed = await self.quickMicrophoneAccess.request()
+                result.requestingMicrophonePermission = false
+            }
+            guard self.quickResult === result, !Task.isCancelled, !model.isShuttingDown,
+                  online == model.onlineVoice, microphone?.isCurrent != false else { return }
+            guard allowed else {
+                result.error = L10n.text("Разрешите доступ к микрофону в настройках macOS.")
+                result.microphoneRecovery = .permission; return
+            }
+            RecordingStopTrace.mark("quick.permissionReady")
+            model.history.stopPlayback(); model.voicePreview.stop()
+            recorder.onLimit = { [weak self, weak result] in
+                guard let self, let result else { return }
+                self.finishQuickRecording(result)
+            }
+            recorder.onInterruption = { [weak self, weak result] error in
+                guard let self, let result, self.quickResult === result else { return }
+                result.error = error
+                self.quickRecorder?.cancel()
+                if self.task == nil { self.clearQuickCapture(result, model: model) }
+                else { self.task?.cancel() }
+            }
+            self.quickElapsed = recorder.elapsedPublisher.sink { [weak result] elapsed in result?.microphoneElapsed = elapsed }
+            let silence = UserDefaults.standard.object(forKey: "recordingSilenceSeconds") == nil
+                ? SilenceMonitor.defaultTimeout : UserDefaults.standard.double(forKey: "recordingSilenceSeconds")
+            let limit = UserDefaults.standard.object(forKey: "recordingLimitMinutes") as? Double ?? RecordingPolicy.defaultMinutes
+            do {
+                RecordingStopTrace.mark("quick.recorderBegin")
+                try await recorder.start(silenceSeconds: silence, limitMinutes: limit)
+                guard self.quickResult === result, recorder.isRecording, !Task.isCancelled, !model.isShuttingDown else { return }
+                started = true
+                result.microphonePhase = .recording
+                RecordingStopTrace.mark("quick.recordingVisible")
+            } catch is CancellationError {} catch {
+                if self.quickResult === result { result.error = error.localizedDescription }
+            }
+        }
+    }
+
+    private func finishQuickRecording(_ result: MacQuickTranslationState) {
+        guard quickResult === result, result.microphonePhase == .recording, task == nil,
+              let recorder = quickRecorder, let context = quickVoiceContext, let model else { return }
+        result.microphonePhase = .idle
+        result.loading = true
+        task = Task { [weak self] in
+            guard let self else { return }
+            defer { self.task = nil; result.loading = false; self.clearQuickCapture(result, model: model) }
+            do {
+                let audio = try await recorder.stop()
+                guard self.quickResult === result, !Task.isCancelled, !model.isShuttingDown else { return }
+                guard audio.durationSeconds >= 0.25 else {
+                    result.error = L10n.text("Запись слишком короткая. Попробуйте ещё раз."); return
+                }
+                model.session.clearFields(in: .quick)
+                result.readyForFields = true
+                let copy = model.session.$quickFields.sink { [weak self] fields in
+                    guard fields.isCompletedTranslation, let self,
+                          self.quickResult === result, !result.copied else { return }
+                    self.copyQuickResult(fields.translatedText)
+                }
+                defer { copy.cancel() }
+                await model.translateQuickSpeech(audio, source: context.source, target: context.target,
+                    pair: nil, microphone: context.microphone, selection: result.selection, speakResult: result.automaticSpeech,
+                    failure: { result.error = $0 })
+                guard self.quickResult === result, !Task.isCancelled else { return }
+                let fields = model.session.quickFields
+                if !fields.sourceText.isEmpty { result.source = fields.sourceText; result.draft = fields.sourceText }
+                if result.error == nil, !fields.isCompletedTranslation {
+                    result.error = fields.error ?? L10n.text("Не удалось подготовить перевод.")
+                }
+                if result.error == nil, !result.copied { self.copyQuickResult() }
+                // Restore residency for the real selected main tab. Never
+                // replace the Voice tab's result or original audio.
+                await model.synchronizeRecognition()
+            } catch is CancellationError {} catch {
+                if self.quickResult === result { result.error = error.localizedDescription }
+            }
+        }
+    }
+
+    private func clearQuickCapture(_ result: MacQuickTranslationState, model: AppModel) {
+        quickElapsed?.cancel(); quickElapsed = nil
+        quickRecorder?.onLimit = nil; quickRecorder?.onInterruption = nil
+        quickRecorder = nil; quickVoiceContext = nil
+        result.microphonePhase = .idle; result.requestingMicrophonePermission = false
+        model.externalOperation = false
+    }
+
+    // Default is only a write on explicit Copy or successful submitted quick input.
+    // Tests can supply an isolated sink instead of the real system pasteboard.
+    var quickCopy: (String) -> Bool = { text in
+        NSPasteboard.general.clearContents()
+        return NSPasteboard.general.setString(text, forType: .string)
+    }
+    private func copyQuickResult(_ final: String? = nil) {
+        guard let result = quickResult, result.readyForFields, result.error == nil,
+              let fields = model?.session.quickFields,
+              let value = final ?? (fields.isCompletedTranslation ? fields.translatedText : nil),
+              !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        result.copied = quickCopy(value)
+    }
+
+    private func startQuickTranslation(_ result: MacQuickTranslationState, source forced: SpeechLanguage? = nil) {
+        guard quickResult === result, task == nil, let model, !unavailable else { return }
+        result.loading = true; result.error = nil; result.choices = []
+        result.readyForFields = false; result.copied = false
+        model.externalOperation = true
+        task = Task { [weak self] in
+            defer {
+                result.loading = false
+                model.externalOperation = false
+                self?.task = nil
+            }
+            // A completed Image tab is not a running operation. Retain its
+            // result and yield its idle model before the compact translation.
+            guard await model.prepareQuickWorkspace() else {
+                if !Task.isCancelled {
+                    result.error = L10n.text("Сейчас выполняется другая операция. Дождитесь её завершения и повторите.")
+                }
+                return
+            }
+            if model.session.isPreparingRecognition {
+                await model.session.setRecognitionNeeded(false)
+            }
+            await model.packages.restore()
+            guard !Task.isCancelled, !model.isShuttingDown else { return }
+            model.session.clearFields(in: .quick)
+            result.readyForFields = true
+            if !ChatAccount.shared.router.enabled, !model.quickTranslationReady(result.selection) {
+                result.error = L10n.text("Сначала скачайте модель перевода в разделе «Модели».")
+                return
+            }
+            // Both selected text and explicitly submitted input copy at the
+            // final text boundary, never on a partial stream or cancellation.
+            let autoCopy = model.session.$quickFields.sink { [weak self] fields in
+                guard fields.isCompletedTranslation, let self,
+                      self.quickResult === result, !result.copied else { return }
+                self.copyQuickResult(fields.translatedText)
+            }
+            defer { autoCopy.cancel() }
+            await model.translateText(result.source, forceSource: forced, resultMode: .quick,
+                quickSelection: result.selection, quickSpeak: result.automaticSpeech,
+                quickError: { result.error = $0 }, quickDirection: {
+                    if let pair = result.selection.pair { result.choices = [pair.first, pair.second] }
+                })
+            guard !Task.isCancelled else { return }
+            let fields = model.session.quickFields
+            if result.error == nil, result.choices.isEmpty, fields.translatedText.isEmpty {
+                result.error = fields.error ?? L10n.text("Не удалось подготовить перевод.")
+            }
+            if !result.copied, result.error == nil, result.choices.isEmpty,
+               self?.quickResult === result { self?.copyQuickResult() }
+            // The original Voice tab can re-warm its recognizer if preparation
+            // was interrupted, without changing its input selection.
+            if model.inputMode == .voice, !model.usingCamera {
+                await model.synchronizeRecognition()
+            }
+        }
+    }
+
+    func dismissQuickResult() {
+        quickPanel?.dismiss()
+        quickPanel = nil
+        let previous = quickResult
+        quickResult = nil
+        if let result = previous, let model, quickRecorder != nil {
+            // X, Escape and click-away are a cancellation, never submit a
+            // partially captured phrase or change the prior clipboard.
+            quickRecorder?.cancel()
+            if let task {
+                task.cancel()
+                if result.loading { model.session.cancel() }
+            } else {
+                clearQuickCapture(result, model: model)
+            }
+            return
+        }
+        guard previous?.loading == true, task != nil else { return }
+        task?.cancel()
+        model?.session.cancel()
+    }
+
     func accept(_ source: String) {
         stopWaitingForSelection()
         guard !unavailable, let model else { busyNotice(); return }
@@ -260,6 +685,8 @@ import OfflineCore
         }
     }
     func cancel() {
+        dismissQuickResult()
+        permissionTask?.cancel(); permissionTask = nil
         stopWaitingForSelection()
         if pendingText {
             pendingText = false; working = false; model?.externalOperation = false
@@ -267,9 +694,12 @@ import OfflineCore
         guard task != nil else { return }
         task?.cancel(); model?.session.cancel()
     }
+    private var busyMessage: String {
+        L10n.text("Сейчас выполняется другая операция. Дождитесь её завершения и повторите.")
+    }
     private func busyNotice() {
-        if capture != nil || selectionTask != nil { NSSound.beep(); return }
-        showMessage(L10n.text("Сейчас выполняется другая операция. Дождитесь её завершения и повторите."))
+        if capture != nil || selectionTask != nil || quickWorking { NSSound.beep(); return }
+        showMessage(busyMessage)
     }
     private func clearPermissionNotice() {
         pendingSelection = nil
@@ -288,14 +718,19 @@ import OfflineCore
         if permission == .selection {
             pendingSelection = target
             needsAccessibility = true
+            let explanation: String
             if let target {
-                message = L10n.text("Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «\(target.name)». Доступ ко всему Mac не нужен.")
+                explanation = L10n.text("Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «\(target.name)». Доступ ко всему Mac не нужен.")
             } else {
-                message = L10n.text("Выделенный текст недоступен.")
+                explanation = L10n.text("Выделенный текст недоступен.")
             }
+            message = explanation + "\n" + HotkeySettingsView.selectionFallback(settings: .shared)
         } else {
             needsScreenCapture = true
-            message = L10n.text("Для перевода области экрана разрешите запись экрана в настройках macOS.")
+            let open = MacShortcutAction.imageOpen
+            let key = MacShortcutSettings.shared.shortcut(for: open).map { " (" + $0.label + ")" } ?? ""
+            message = L10n.text("Для перевода области экрана разрешите запись экрана в настройках macOS.") +
+                "\nKat → " + L10n.text("Изображение") + " → " + open.title + key
         }
         showingPermissionMessage = true
         showMain?()
@@ -307,7 +742,7 @@ import OfflineCore
             guard target.isCurrent else { clearPermissionNotice(); return }
             applyPermissionStatus(accessibility: target.check(prompt: false), screenCapture: false)
         } else if needsScreenCapture {
-            applyPermissionStatus(accessibility: false, screenCapture: CGPreflightScreenCaptureAccess())
+            applyPermissionStatus(accessibility: false, screenCapture: screenAccess.granted())
         }
     }
     func applyPermissionStatus(accessibility: Bool, screenCapture: Bool) {
@@ -324,29 +759,28 @@ import OfflineCore
         guard !target.check(prompt: false) else { return }
         beginSelection(target, invokedFromKat: false, reopenGuide: true)
     }
+    func dismissScreenCaptureNotice() {
+        if needsScreenCapture { clearPermissionNotice() }
+    }
+    /// The notice follows a failed request. Do not enumerate windows again
+    /// just to open Settings, or start capturing on return.
     func requestScreenCapture() {
-        requestScreenCapture(startCapture: false, showSettingsIfDenied: true)
+        guard needsScreenCapture, !unavailable else { return }
+        if screenAccess.granted() { clearPermissionNotice(); return }
+        screenAccess.openSettings()
     }
     func captureRegion() {
         stopWaitingForSelection()
         guard !unavailable else { busyNotice(); return }
-        if CGPreflightScreenCaptureAccess() { beginRegionCapture() }
-        else { requestScreenCapture(startCapture: true, showSettingsIfDenied: false) }
-    }
-    private func requestScreenCapture(startCapture: Bool, showSettingsIfDenied: Bool) {
-        guard !unavailable else { busyNotice(); return }
+        if screenAccess.granted() { beginRegionCapture(); return }
+        if needsScreenCapture { showPermissionWarning(.screen); return }
         permissionTask = Task {
-            let granted = await ScreenRegionCapture.requestPermission()
+            guard !Task.isCancelled else { return }
+            let granted = await screenAccess.request()
             guard !Task.isCancelled else { return }
             permissionTask = nil
-            if granted {
-                clearPermissionNotice()
-                message = nil
-                if startCapture { beginRegionCapture() }
-            } else {
-                showPermissionWarning(.screen)
-                if showSettingsIfDenied { HotkeySettingsView.openPrivacy("Privacy_ScreenCapture") }
-            }
+            if granted { beginRegionCapture() }
+            else { showPermissionWarning(.screen) }
         }
     }
     private func beginRegionCapture() {
@@ -612,16 +1046,22 @@ import OfflineCore
         return nonblank(value)
     }
 
-    private static func selection(_ element: AXUIElement) -> String? {
-        if let text = nonblank(attribute(element, kAXSelectedTextAttribute)) { return text }
-        if let marker = attribute(element, "AXSelectedTextMarkerRange"),
-           let text = string(element, "AXStringForTextMarkerRange", marker)
-                ?? string(element, "AXAttributedStringForTextMarkerRange", marker) { return text }
-        if let range = attribute(element, kAXSelectedTextRangeAttribute), isNonemptyRange(range) {
-            return string(element, kAXStringForRangeParameterizedAttribute, range)
-                ?? string(element, kAXAttributedStringForRangeParameterizedAttribute, range)
+    private static func selection(_ element: AXUIElement, deadline: ContinuousClock.Instant) -> String? {
+        let plain = nonblank(attribute(element, kAXSelectedTextAttribute))
+        // Web views may provide stronger paragraph boundaries through the
+        // attributed marker range than through AXSelectedText. Avoid extra
+        // round trips for short selections and never read outside selection.
+        if let plain, plain.count < 80 { return MacSelectionPayload.best(plain: plain, candidates: []) }
+        var candidates: [String] = []
+        if ContinuousClock.now < deadline, let marker = attribute(element, "AXSelectedTextMarkerRange") {
+            if ContinuousClock.now < deadline, let text = string(element, "AXAttributedStringForTextMarkerRange", marker) { candidates.append(text) }
+            if ContinuousClock.now < deadline, let text = string(element, "AXStringForTextMarkerRange", marker) { candidates.append(text) }
         }
-        return nil
+        if ContinuousClock.now < deadline, let range = attribute(element, kAXSelectedTextRangeAttribute), isNonemptyRange(range) {
+            if ContinuousClock.now < deadline, let text = string(element, kAXAttributedStringForRangeParameterizedAttribute, range) { candidates.append(text) }
+            if ContinuousClock.now < deadline, let text = string(element, kAXStringForRangeParameterizedAttribute, range) { candidates.append(text) }
+        }
+        return MacSelectionPayload.best(plain: plain, candidates: candidates)
     }
 
     private static func focused(_ root: AXUIElement) -> AXUIElement? {
@@ -647,7 +1087,7 @@ import OfflineCore
             let role = attribute(element, kAXRoleAttribute) as? String
             if attribute(element, kAXSubroleAttribute) as? String == kAXSecureTextFieldSubrole { return nil }
             if role == "AXWebArea" { trace("web-focus") }
-            if let text = selection(element) { trace("selection"); return text }
+            if let text = selection(element, deadline: deadline) { trace("selection"); return text }
             guard ContinuousClock.now < deadline, role != kAXWindowRole, role != kAXApplicationRole,
                   let parent = node(element, kAXParentAttribute), !CFEqual(parent, element) else { break }
             element = parent
@@ -714,5 +1154,853 @@ import OfflineCore
     static func trace(_ stage: String) {
         guard ProcessInfo.processInfo.arguments.contains("--kat-selection-status") else { return }
         Logger(subsystem: "app.kattranslator", category: "Selection").notice("Selection \(stage, privacy: .public)")
+    }
+}
+
+@MainActor final class MacQuickTranslationState: ObservableObject {
+    enum MicrophonePhase: Equatable { case idle, starting, recording }
+    enum MicrophoneRecovery { case permission, settings, consent }
+    var source: String
+    let manual: Bool
+    @Published var draft = ""
+    @Published var loading: Bool
+    @Published var copied = false
+    @Published var readyForFields = false
+    @Published var error: String?
+    @Published var choices: [SpeechLanguage] = []
+    @Published var microphonePhase: MicrophonePhase = .idle
+    @Published var microphoneRecovery: MicrophoneRecovery?
+    @Published var microphoneElapsed: Double = 0
+    @Published var requestingMicrophonePermission = false
+    @Published var selection: LanguageSelection
+    @Published var automaticSpeech: Bool
+    @Published var languageSide: LanguageSide?
+    let languageIndex: LanguageSearchIndex
+    init(source: String, manual: Bool = false, selection: LanguageSelection = .init(automaticRequested: true),
+         automaticSpeech: Bool = false, languageIndex: LanguageSearchIndex? = nil) {
+        self.source = source; self.manual = manual; loading = !manual
+        self.selection = selection; self.automaticSpeech = automaticSpeech
+        self.languageIndex = languageIndex ?? LanguagePickerCatalogCache.index(model: .voxNexus,
+            automatic: true, online: false, interfaceLanguage: L10n.language)
+    }
+}
+
+/// Separate compact-window settings. Missing preferences inherit the main
+/// target but default to automatic recognition, never change main preferences.
+@MainActor struct MacQuickWindowPreferences {
+    static let languageKey = "macQuickTranslationLanguages"
+    static let speakKey = "macQuickTranslationAutomaticSpeech"
+    let defaults: UserDefaults
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+    func selection(fallback: LanguageSelection) -> LanguageSelection {
+        if let value = defaults.dictionary(forKey: Self.languageKey),
+           let source = value["source"] as? String, let target = value["target"] as? String,
+           let automatic = value["auto"] as? Bool {
+            let saved = LanguageSelection(sourceID: source, targetID: target, automaticRequested: automatic)
+            if saved.isAvailable { return saved }
+        }
+        return LanguageSelection(sourceID: fallback.sourceID, targetID: fallback.targetID, automaticRequested: true)
+    }
+    func save(_ selection: LanguageSelection) {
+        guard selection.isAvailable else { return }
+        defaults.set(["source": selection.sourceID, "target": selection.targetID, "auto": selection.automaticRequested], forKey: Self.languageKey)
+    }
+    func automaticSpeech(fallback: Bool) -> Bool { defaults.boolPreference(Self.speakKey, fallback: fallback) }
+    func saveAutomaticSpeech(_ value: Bool) { defaults.set(value, forKey: Self.speakKey) }
+    private func sizeKey(manual: Bool) -> String {
+        manual ? "macQuickTranslationManualSize" : "macQuickTranslationSelectionSize"
+    }
+    func size(manual: Bool) -> NSSize? {
+        guard let value = defaults.dictionary(forKey: sizeKey(manual: manual)),
+              let width = value["width"] as? Double, let height = value["height"] as? Double,
+              width.isFinite, height.isFinite, (100...16384).contains(width), (100...16384).contains(height) else { return nil }
+        return NSSize(width: width, height: height)
+    }
+    /// Selected text starts with a new content-dependent size; typed input
+    /// keeps the last deliberate input-window size.
+    func initialSize(manual: Bool) -> NSSize? { manual ? size(manual: true) : nil }
+
+    func saveSize(_ size: NSSize, manual: Bool) {
+        guard size.width.isFinite, size.height.isFinite, (100...16384).contains(size.width), (100...16384).contains(size.height) else { return }
+        defaults.set(["width": Double(size.width), "height": Double(size.height)], forKey: sizeKey(manual: manual))
+    }
+
+    /// Native resizing on a left/top edge changes the origin as well as the
+    /// size. Save that deliberate move, but never a system display clamp.
+    func commitLiveResize(before: NSRect, after: NSRect, manual: Bool, displayChanged: Bool,
+                          persistSize: Bool = true) -> NSPoint? {
+        guard !displayChanged, after.width.isFinite, after.height.isFinite,
+              (100...16384).contains(after.width), (100...16384).contains(after.height),
+              after.minX.isFinite, after.maxY.isFinite,
+              abs(after.width - before.width) > 1 || abs(after.height - before.height) > 1 else { return nil }
+        let topLeft = NSPoint(x: after.minX, y: after.maxY)
+        if persistSize { saveSize(after.size, manual: manual) }
+        if abs(after.minX - before.minX) > 1 || abs(after.maxY - before.maxY) > 1 {
+            MacQuickPanelPosition(defaults: defaults).save(topLeft)
+        }
+        return topLeft
+    }
+}
+
+/// App-local preference for the last *manual* window move. Automatic size
+/// changes and initial pointer-based placement never overwrite it.
+@MainActor struct MacQuickPanelPosition {
+    static let key = "macQuickTranslationWindowTopLeft"
+    let defaults: UserDefaults
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+    func read() -> NSPoint? {
+        guard let value = defaults.dictionary(forKey: Self.key),
+              let x = value["x"] as? Double, let y = value["y"] as? Double,
+              x.isFinite, y.isFinite, abs(x) < 1_000_000, abs(y) < 1_000_000 else { return nil }
+        return NSPoint(x: x, y: y)
+    }
+    func save(_ point: NSPoint) {
+        guard point.x.isFinite, point.y.isFinite, abs(point.x) < 1_000_000, abs(point.y) < 1_000_000 else { return }
+        defaults.set(["x": Double(point.x), "y": Double(point.y)], forKey: Self.key)
+    }
+    static func closestVisibleArea(to point: NSPoint, screens: [NSRect]) -> NSRect? {
+        func distance(_ rect: NSRect) -> CGFloat {
+            let x = max(rect.minX, min(point.x, rect.maxX))
+            let y = max(rect.minY, min(point.y, rect.maxY))
+            return (point.x - x) * (point.x - x) + (point.y - y) * (point.y - y)
+        }
+        return screens.filter { $0.width > 0 && $0.height > 0 }.min { distance($0) < distance($1) }
+    }
+    /// Choose from the current display snapshot, not the one present when
+    /// the panel opened. The original anchor stays intact through a clamp.
+    static func visibleArea(topLeft: NSPoint?, pointer: NSPoint, screens: [NSRect]) -> NSRect? {
+        let reference: NSPoint
+        if let position = topLeft { reference = NSPoint(x: position.x + 120, y: position.y - 60) }
+        else { reference = pointer }
+        return closestVisibleArea(to: reference, screens: screens)
+    }
+    static func frame(topLeft: NSPoint, visible: NSRect, size: NSSize) -> NSRect {
+        let w = min(size.width, visible.width), h = min(size.height, visible.height)
+        let x = max(visible.minX, min(topLeft.x, visible.maxX - w))
+        let y = max(visible.minY, min(topLeft.y - h, visible.maxY - h))
+        return NSRect(x:x, y:y, width:w, height:h)
+    }
+}
+
+/// Native window dragging only over the noninteractive title region. Avoid
+/// dragging on the text editor, result text, mic, copy or close buttons.
+struct MacQuickDragArea: NSViewRepresentable {
+    let start: () -> Void
+    let finish: (Bool) -> Void
+    final class Handle: NSView {
+        var start: () -> Void = {}
+        var finish: (Bool) -> Void = { _ in }
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+        override func resetCursorRects() { addCursorRect(bounds, cursor: .openHand) }
+        override func mouseDown(with event: NSEvent) {
+            guard let window = window as? MacQuickResizeWindow else { return }
+            start()
+            let moved = window.trackTitleDrag(start: event, cancelled: { [weak window] in window?.isVisible != true })
+            finish(moved)
+        }
+    }
+    func makeNSView(context: Context) -> Handle { Handle() }
+    func updateNSView(_ view: Handle, context: Context) { view.start = start; view.finish = finish }
+}
+
+/// A nonactivating and independently dismissible window. Mouse monitors are
+/// installed only for the life of this visible panel and never read key events
+/// or other application contents.
+@MainActor final class MacQuickTranslationPanel: NSObject, NSWindowDelegate {
+    private let state: MacQuickTranslationState
+    private let pipeline: ConversationPipeline
+    private let close: () -> Void
+    private let choose: (SpeechLanguage) -> Void
+    private let submit: () -> Void
+    private let copy: () -> Void
+    private let microphone: () -> Void
+    private let recover: () -> Void
+    private let selectLanguage: (LanguageSide, String) -> Void
+    private let swapLanguages: () -> Void
+    private let toggleSpeech: () -> Void
+    private let preferences: MacQuickWindowPreferences
+    private var panel: NSPanel?
+    private var localMonitor: Any?
+    private var globalMonitor: Any?
+    private var resizing: Set<AnyCancellable> = []
+    private var anchor = NSPoint.zero
+    private var visibleArea = NSRect.zero
+    private var topLeft: NSPoint?
+    private var dragStartFrame: NSRect?
+    private var resizeStartFrame: NSRect?
+    private var displayChangedDuringGesture = false
+    private var savedSize: NSSize?
+    private var position: MacQuickPanelPosition { MacQuickPanelPosition(defaults: preferences.defaults) }
+
+    init(state: MacQuickTranslationState, pipeline: ConversationPipeline,
+         close: @escaping () -> Void, choose: @escaping (SpeechLanguage) -> Void,
+         submit: @escaping () -> Void, copy: @escaping () -> Void,
+         microphone: @escaping () -> Void = {}, recover: @escaping () -> Void = {},
+         selectLanguage: @escaping (LanguageSide, String) -> Void = { _, _ in },
+         swapLanguages: @escaping () -> Void = {}, toggleSpeech: @escaping () -> Void = {},
+         preferences: MacQuickWindowPreferences? = nil) {
+        self.state = state; self.pipeline = pipeline
+        self.close = close; self.choose = choose; self.submit = submit; self.copy = copy
+        self.microphone = microphone; self.recover = recover
+        self.selectLanguage = selectLanguage; self.swapLanguages = swapLanguages
+        self.toggleSpeech = toggleSpeech; self.preferences = preferences ?? MacQuickWindowPreferences()
+        super.init()
+    }
+
+    static let windowStyle: NSWindow.StyleMask = [.borderless, .nonactivatingPanel, .resizable]
+
+    static func placement(pointer: NSPoint, visible: NSRect, size: NSSize) -> NSRect {
+        let w = min(size.width, visible.width), h = min(size.height, visible.height)
+        let x = max(visible.minX, min(pointer.x - w / 2, visible.maxX - w))
+        let below = pointer.y - h - 14
+        let y = below >= visible.minY ? below : min(pointer.y + 14, visible.maxY - h)
+        return NSRect(x: x, y: max(visible.minY, min(y, visible.maxY - h)), width: w, height: h)
+    }
+
+    /// The editor gets the flexible remainder. A short empty input keeps a
+    /// compact default; long results scroll independently when manually sized.
+    static func contentHeight(manual: Bool, draft: String, result: String, choices: Int, width: CGFloat,
+                              extra: CGFloat = 0) -> CGFloat {
+        func textHeight(_ text: String, font: NSFont) -> CGFloat {
+            guard !text.isEmpty else { return 0 }
+            return ceil((text as NSString).boundingRect(
+                with: NSSize(width: max(80, width - 32), height: 4096),
+                options: [.usesLineFragmentOrigin, .usesFontLeading],
+                attributes: [.font: font]).height)
+        }
+        let editor = manual ? max(76, min(160, textHeight(draft, font: .systemFont(ofSize: 16)) + 18)) : 0
+        let body = choices > 0 ? CGFloat(choices * 32 + 28) : result.isEmpty ? 0 : max(52, textHeight(result, font: .systemFont(ofSize: 16)) + 12)
+        return min(manual ? 440 : 340, max(manual ? 216 : 150,
+            (manual ? 140 : 98) + editor + body + extra))
+    }
+
+    /// Select a readable width for the completed translation and reserve the
+    /// remainder for the actual text. Long documents use a scroll view once
+    /// the work area is exhausted, rather than overflowing the screen.
+    static func automaticSelectionSize(result: String, visible: NSRect, diagnosticHeight: CGFloat = 0,
+                                       textHeightMultiplier: CGFloat = 1, minimumHeight: CGFloat = 146) -> NSSize {
+        let baseMinimum = minimumSize(manual: false, hasResult: !result.isEmpty, pickingLanguage: false)
+        let minimum = NSSize(width: baseMinimum.width, height: max(baseMinimum.height, minimumHeight))
+        let maximumWidth = min(visible.width, max(minimum.width, min(900, visible.width * 0.82)))
+        let maximumHeight = min(visible.height, max(minimum.height, visible.height - 12))
+        guard !result.isEmpty else {
+            return constrainedSize(NSSize(width: min(420, maximumWidth), height: 150), minimum: minimum, visible: visible)
+        }
+        let font = NSFont.systemFont(ofSize: 16)
+        let widths = Set([350.0, 420, 520, 640, 760, 880, maximumWidth].map { min($0, maximumWidth) }).sorted()
+        func height(_ width: CGFloat) -> CGFloat {
+            let measured = (result as NSString).boundingRect(
+                with: NSSize(width: max(80, width - 34), height: max(4096, visible.height * 4)),
+                options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: [.font: font])
+            // Title, language buttons, spacings, container padding and a small
+            // measure tolerance. No artificial 340-point cap for selected text.
+            return max(minimum.height, ceil(measured.height * max(1, textHeightMultiplier)) + 126 + max(0, diagnosticHeight))
+        }
+        var best = NSSize(width: maximumWidth, height: min(maximumHeight, height(maximumWidth)))
+        for width in widths {
+            let desiredHeight = height(width)
+            if desiredHeight <= min(maximumHeight, max(280, width * 1.08)) {
+                best = NSSize(width: width, height: desiredHeight)
+                break
+            }
+        }
+        return constrainedSize(best, minimum: minimum, visible: visible)
+    }
+
+    /// Reserve readable draft space before the first translated token, based
+    /// on the already selected original, including its line/paragraph breaks.
+    /// No model call or changing provisional prefix participates in this size.
+    static func estimatedSelectionSize(source: String, visible: NSRect, diagnosticHeight: CGFloat = 0) -> NSSize {
+        let bounded = String(source.prefix(4097))
+        let sample = String(bounded.prefix(4096))
+        let scalars = sample.unicodeScalars
+        let eastAsian = scalars.filter { (0x3400...0x9fff).contains($0.value) ||
+            (0x3040...0x30ff).contains($0.value) || (0xac00...0xd7af).contains($0.value) }.count
+        let expansion: CGFloat = eastAsian * 3 >= max(1, scalars.count) ? 2.2 : 1.45
+        return automaticSelectionSize(result: sample, visible: visible, diagnosticHeight: diagnosticHeight + 26,
+            textHeightMultiplier: bounded.count > 4096 ? 4 : expansion, minimumHeight: 220)
+    }
+
+    static func minimumSize(manual: Bool, hasResult: Bool, pickingLanguage: Bool) -> NSSize {
+        NSSize(width: 350, height: pickingLanguage ? 300 : manual ? (hasResult ? 272 : 216) : 146)
+    }
+    static func constrainedSize(_ desired: NSSize, minimum: NSSize, visible: NSRect) -> NSSize {
+        NSSize(width: min(visible.width, max(minimum.width, desired.width)),
+               height: min(visible.height, max(minimum.height, desired.height)))
+    }
+    private var hasResult: Bool {
+        state.error != nil || !state.choices.isEmpty || state.loading ||
+            (state.readyForFields && !pipeline.quickFields.displayedTranslation.isEmpty)
+    }
+    private var minimumSize: NSSize {
+        Self.minimumSize(manual: state.manual, hasResult: hasResult, pickingLanguage: state.languageSide != nil)
+    }
+
+    // Keep size calculation separate from frame placement. Swift 6.4.4's
+    // Release DCE pass crashes when the two nested optional calculations are combined.
+    @inline(never) private func desiredSize() -> NSSize {
+        let minimum = minimumSize
+        let available = visibleArea
+        if let stored = savedSize {
+            return Self.constrainedSize(stored, minimum: minimum, visible: available)
+        }
+        let width = min(max(minimum.width, 420), available.width)
+        if state.languageSide != nil {
+            // Keep the current width and usable height when entering the
+            // inline language list; avoid jumping back to a compact frame.
+            let previous = panel?.frame.size ?? NSSize(width: width, height: 390)
+            return Self.constrainedSize(NSSize(width: previous.width, height: max(390,previous.height)),
+                                        minimum: minimum, visible: available)
+        }
+        if state.manual {
+            // An unsized input window uses the normal compact default. Once
+            // resized, its previous size wins above; results may scroll.
+            return Self.constrainedSize(NSSize(width: width, height: minimum.height), minimum: minimum, visible: available)
+        }
+        if state.error != nil || !state.choices.isEmpty {
+            let height = Self.contentHeight(manual: false, draft: "", result: state.error ?? "",
+                choices: state.choices.count, width: width, extra: UserDefaults.standard.bool(forKey: "showTechnicalInfo") ? 22 : 0)
+            return Self.constrainedSize(NSSize(width: width, height: height), minimum: minimum, visible: available)
+        }
+        let technical = UserDefaults.standard.bool(forKey: "showTechnicalInfo")
+        if state.readyForFields && pipeline.quickFields.isCompletedTranslation {
+            let diagnosticHeight: CGFloat = technical ? (pipeline.quickFields.timing?.networkTiming == nil ? 44 : 104) : 0
+            return Self.automaticSelectionSize(result: pipeline.quickFields.translatedText, visible: available,
+                                               diagnosticHeight: diagnosticHeight)
+        }
+        return Self.estimatedSelectionSize(source: state.source, visible: available, diagnosticHeight: technical ? 104 : 0)
+    }
+
+    private func preferredFrame() -> NSRect {
+        let size = desiredSize()
+        let visible = visibleArea
+        if let origin = topLeft {
+            return MacQuickPanelPosition.frame(topLeft: origin, visible: visible, size: size)
+        }
+        return Self.placement(pointer: anchor, visible: visible, size: size)
+    }
+
+    private func beginResize(_ window: NSWindow) {
+        guard window === panel else { return }
+        displayChangedDuringGesture = false
+        resizeStartFrame = window.frame
+    }
+
+    func windowWillStartLiveResize(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        beginResize(window)
+    }
+
+    func windowDidEndLiveResize(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        finishResize(window)
+    }
+
+    private func finishResize(_ window: NSWindow) {
+        guard window === panel, let before = resizeStartFrame else { resizeStartFrame = nil; return }
+        resizeStartFrame = nil
+        let actual = window.frame
+        if let position = preferences.commitLiveResize(before: before, after: actual,
+                manual: state.manual, displayChanged: displayChangedDuringGesture, persistSize: state.manual) {
+            savedSize = actual.size
+            topLeft = position
+        }
+        resizeToContent()
+    }
+
+    private func resizeEdge(_ window: MacQuickResizeWindow, edge: MacQuickResizeEdge, event: NSEvent) {
+        guard window === panel, resizeStartFrame == nil, dragStartFrame == nil else { return }
+        refreshVisibleArea()
+        beginResize(window)
+        window.trackResize(edge, start: event, minimum: minimumSize, visible: visibleArea,
+                           cancelled: { [weak self, weak window] in
+                               guard let self, let window else { return true }
+                               return self.panel !== window || self.displayChangedDuringGesture
+                           })
+        finishResize(window)
+    }
+
+    private func beginDrag() {
+        displayChangedDuringGesture = false
+        dragStartFrame = panel?.frame
+    }
+
+    private func finishDrag(_ moved: Bool) {
+        guard let panel, let before = dragStartFrame else { dragStartFrame = nil; return }
+        dragStartFrame = nil
+        let actual = panel.frame
+        if moved && !displayChangedDuringGesture && (abs(actual.minX - before.minX) > 1 || abs(actual.maxY - before.maxY) > 1) {
+            let moved = NSPoint(x: actual.minX, y: actual.maxY)
+            visibleArea = panel.screen?.visibleFrame ?? MacQuickPanelPosition.closestVisibleArea(
+                to: NSPoint(x:actual.midX,y:actual.midY), screens:NSScreen.screens.map(\.visibleFrame)) ?? visibleArea
+            topLeft = moved
+            position.save(moved)
+        } else if !moved && state.languageSide != nil {
+            // A click in the free header dismisses the inline picker, not Kat.
+            state.languageSide = nil
+        }
+        resizeToContent()
+    }
+
+    private func screenParametersChanged() {
+        if dragStartFrame != nil || resizeStartFrame != nil {
+            // A system relocation mid-gesture is not a user preference.
+            displayChangedDuringGesture = true
+            return
+        }
+        resizeToContent()
+    }
+
+    private func refreshVisibleArea() {
+        if let area = MacQuickPanelPosition.visibleArea(topLeft: topLeft, pointer: anchor,
+                screens: NSScreen.screens.map(\.visibleFrame)) {
+            visibleArea = area
+        }
+    }
+
+    private func updateNativeSizeLimits(_ window: NSWindow) {
+        let minimum = minimumSize
+        window.maxSize = visibleArea.size
+        window.minSize = NSSize(width: min(minimum.width, visibleArea.width),
+                                height: min(minimum.height, visibleArea.height))
+    }
+
+    private func resizeToContent() {
+        guard let panel, !panel.inLiveResize, dragStartFrame == nil, resizeStartFrame == nil else { return }
+        refreshVisibleArea()
+        updateNativeSizeLimits(panel)
+        let frame = preferredFrame()
+        if panel.frame != frame {
+            panel.setFrame(frame, display: true, animate: false)
+            // Never reuse a stale pre-clamp origin on a later content change.
+            topLeft = NSPoint(x: panel.frame.minX, y: panel.frame.maxY)
+        }
+    }
+
+    func present() {
+        savedSize = preferences.initialSize(manual: state.manual)
+        anchor = NSEvent.mouseLocation
+        visibleArea = (NSScreen.screens.first { $0.frame.contains(anchor) } ?? NSScreen.main)?.visibleFrame
+            ?? NSRect(x: anchor.x - 210, y: anchor.y - 260, width: 420, height: 260)
+        if let saved = position.read() { topLeft = saved }
+        refreshVisibleArea()
+        let frame = preferredFrame()
+        // Pointer placement is initial only. Subsequent language/translation
+        // changes anchor the actual visible top-left, not the original pointer.
+        // Clamping here does not overwrite the user's saved preference.
+        topLeft = NSPoint(x: frame.minX, y: frame.maxY)
+        let window = MacQuickResizeWindow(contentRect: frame, styleMask: Self.windowStyle,
+                                  backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.backgroundColor = .clear
+        window.isOpaque = false
+        window.hasShadow = true
+        window.isFloatingPanel = true
+        window.isMovable = true
+        window.becomesKeyOnlyIfNeeded = !state.manual
+        window.hidesOnDeactivate = false
+        window.level = .floating
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .ignoresCycle]
+        window.title = L10n.text("Перевод")
+        window.identifier = NSUserInterfaceItemIdentifier("kat.selection.result")
+        // SwiftUI fills the resized content; the AppKit surface owns the
+        // entire perimeter even when a borderless native panel only has a corner grip.
+        let host = NSHostingView(rootView: MacQuickTranslationView(
+            state: state, pipeline: pipeline, close: close, choose: choose, submit: submit, copy: copy,
+            dragStart: { [weak self] in self?.beginDrag() }, dragEnd: { [weak self] moved in self?.finishDrag(moved) },
+            microphone: microphone, recover: recover, selectLanguage: selectLanguage,
+            swapLanguages: swapLanguages, toggleSpeech: toggleSpeech))
+        host.sizingOptions = []
+        window.contentView = MacQuickResizeSurface(content: host)
+        window.resizeEdge = { [weak self, weak window] edge, event in
+            guard let self, let window else { return }
+            self.resizeEdge(window, edge: edge, event: event)
+        }
+        panel = window
+        window.delegate = self
+        updateNativeSizeLimits(window)
+        window.setFrame(frame, display: false)
+        // ObservableObject publishes before mutation. Defer one main-actor
+        // turn so geometry uses the new text, and drop work after dismissal.
+        state.objectWillChange.sink { [weak self] _ in
+            Task { @MainActor in self?.resizeToContent() }
+        }.store(in: &resizing)
+        pipeline.$quickFields.sink { [weak self] _ in
+            Task { @MainActor in self?.resizeToContent() }
+        }.store(in: &resizing)
+        state.$languageSide.sink { [weak self, weak window] side in
+            guard let self, let window else { return }
+            if side != nil {
+                window.becomesKeyOnlyIfNeeded = false
+                window.makeKeyAndOrderFront(nil)
+            } else {
+                window.becomesKeyOnlyIfNeeded = !self.state.manual
+            }
+        }.store(in: &resizing)
+        NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
+            .sink { [weak self] _ in
+                Task { @MainActor in self?.screenParametersChanged() }
+            }.store(in: &resizing)
+        // Delivery never activates Kat or its normal window.
+        if state.manual { window.makeKeyAndOrderFront(nil) }
+        else { window.orderFrontRegardless() }
+        let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        localMonitor = NSEvent.addLocalMonitorForEvents(matching: clicks.union(.keyDown)) { [weak self, weak window] event in
+            MainActor.assumeIsolated {
+                guard let self, let window, self.panel === window else { return event }
+                if event.type == .keyDown {
+                    if event.window === window && event.keyCode == 53 {
+                        if self.state.languageSide != nil { self.state.languageSide = nil }
+                        else { self.close() }
+                        return nil
+                    }
+                    // Let the input method commit marked text before translating.
+                    if self.state.manual, self.state.languageSide == nil, event.window === window, [36, 76].contains(event.keyCode),
+                       event.modifierFlags.intersection([.shift, .control, .option, .command]).isEmpty,
+                       (window.firstResponder as? NSTextView)?.hasMarkedText() != true {
+                        if self.state.microphonePhase == .recording { self.microphone() }
+                        else if self.state.microphonePhase == .idle { self.submit() }
+                        return nil
+                    }
+                } else if event.window !== window && !self.state.requestingMicrophonePermission {
+                    self.close()
+                }
+                return event
+            }
+        }
+        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: clicks) { [weak self, weak window] _ in
+            let click = NSEvent.mouseLocation
+            Task { @MainActor in
+                guard let self, let window, self.panel === window,
+                      !self.state.requestingMicrophonePermission else { return }
+                if !window.frame.contains(click) { self.close() }
+            }
+        }
+    }
+
+    func dismiss() {
+        resizing.removeAll()
+        if let localMonitor { NSEvent.removeMonitor(localMonitor) }
+        if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
+        localMonitor = nil; globalMonitor = nil
+        panel?.delegate = nil
+        panel?.orderOut(nil); panel?.close(); panel = nil
+    }
+}
+
+struct MacQuickTranslationView: View {
+    @ObservedObject var state: MacQuickTranslationState
+    @ObservedObject var pipeline: ConversationPipeline
+    let close: () -> Void
+    let choose: (SpeechLanguage) -> Void
+    let submit: () -> Void
+    let copy: () -> Void
+    var dragStart: () -> Void = {}
+    var dragEnd: (Bool) -> Void = { _ in }
+    var microphone: () -> Void = {}
+    var recover: () -> Void = {}
+    var selectLanguage: (LanguageSide, String) -> Void = { _, _ in }
+    var swapLanguages: () -> Void = {}
+    var toggleSpeech: () -> Void = {}
+    @FocusState private var inputFocused: Bool
+    @FocusState private var languageFocused: Bool
+    @State private var languageQuery = ""
+    @AppStorage("favoriteTranslationLanguages") private var favoriteIDs = ""
+    @AppStorage("showTechnicalInfo") private var showTechnicalInfo = false
+
+    private var fields: ConversationFields { state.readyForFields ? pipeline.quickFields : ConversationFields() }
+    private var translation: String { fields.displayedTranslation }
+    private var diagnosticSource: String { fields.sourceText.isEmpty ? state.source : fields.sourceText }
+    @ViewBuilder private var paragraphDiagnostics: some View {
+        if showTechnicalInfo, !diagnosticSource.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            let inputCount = ParagraphTranslation.nonemptyLineCount(in: diagnosticSource)
+            let outputCount = fields.isCompletedTranslation ? String(ParagraphTranslation.nonemptyLineCount(in: fields.translatedText)) : "—"
+            Text(L10n.text("Абзацы: \(inputCount) → \(outputCount)"))
+                .font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                .accessibilityIdentifier("kat.quick.paragraphs")
+        }
+    }
+    private var canSubmit: Bool {
+        !state.loading && state.microphonePhase == .idle && !state.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+    private var canChooseLanguage: Bool { !state.loading && state.microphonePhase == .idle }
+
+    private func languageButton(_ side: LanguageSide) -> some View {
+        let source = side == .source
+        let auto = source && state.selection.automaticRequested
+        let id = source ? state.selection.sourceID : state.selection.targetID
+        let detected = auto && state.readyForFields ? fields.resolvedSource : nil
+        let title = auto ? L10n.text("Авто") : TranslationLanguage.name(id)
+        return Button {
+            languageQuery = ""; state.languageSide = side
+        } label: {
+            HStack(spacing: 5) {
+                if let detected { LanguageFlagBadge(languageID: detected.rawValue, compact: true) }
+                else if auto { Image(systemName: "globe").frame(width: 24) }
+                else { LanguageFlagBadge(languageID: id, compact: true) }
+                Text(title).font(.system(size: 15, weight: .medium)).lineLimit(1).minimumScaleFactor(0.65)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
+            }
+            .padding(.horizontal, 8).frame(height: 32)
+            .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+        }.buttonStyle(.plain)
+            .disabled(!canChooseLanguage)
+            .accessibilityLabel(source ? L10n.text("Выбрать исходный язык") : L10n.text("Выбрать язык перевода"))
+            .accessibilityValue(auto ? "auto" : id)
+            .accessibilityIdentifier(source ? "kat.quick.source" : "kat.quick.target")
+    }
+
+    private var languageBar: some View {
+        HStack(spacing: 8) {
+            languageButton(.source)
+            Button(action: swapLanguages) {
+                Image(systemName: "arrow.left.arrow.right").font(.system(size: 15, weight: .medium))
+                    .frame(width: 30, height: 32)
+            }.buttonStyle(.borderless).disabled(!canChooseLanguage)
+                .help(L10n.text("Поменять языки местами"))
+                .accessibilityLabel(L10n.text("Поменять языки местами"))
+                .accessibilityIdentifier("kat.quick.swap")
+            languageButton(.target)
+        }
+    }
+
+    private func languageRow(_ row: LanguageSearchIndex.Row, side: LanguageSide) -> some View {
+        let selected = side == .source
+            ? !state.selection.automaticRequested && row.id == state.selection.sourceID
+            : row.id == state.selection.targetID
+        return Button { selectLanguage(side, row.id) } label: {
+            HStack(spacing: 8) {
+                LanguageFlagBadge(languageID: row.id, compact: true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(row.title).font(.body).lineLimit(2)
+                    if row.nativeName != row.title {
+                        Text(row.nativeName).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 4)
+                if selected { Image(systemName: "checkmark").foregroundStyle(KatTheme.accent) }
+            }.padding(.horizontal, 8).padding(.vertical, 5).frame(minHeight: 34)
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityIdentifier("kat.quick.language." + row.id)
+    }
+
+    private func languageList(_ side: LanguageSide) -> some View {
+        let groups = state.languageIndex.groups(query: languageQuery, favoriteIDs: Set(favoriteIDs.split(separator: ",").map(String.init)))
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField(L10n.text("Название или код языка"), text: $languageQuery)
+                    .textFieldStyle(.plain).focused($languageFocused)
+                    .accessibilityIdentifier("kat.quick.language.search")
+            }.padding(9).background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 3) {
+                    if side == .source && languageQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Button { selectLanguage(.source, "auto") } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "globe").frame(width: 24)
+                                Text(L10n.text("Авто"))
+                                Spacer()
+                                if state.selection.automaticRequested { Image(systemName: "checkmark").foregroundStyle(KatTheme.accent) }
+                            }.padding(8).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityIdentifier("kat.quick.language.auto")
+                        Divider()
+                    }
+                    if !groups.favorites.isEmpty {
+                        Text(L10n.text("Избранные")).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 8).padding(.top, 4)
+                        ForEach(groups.favorites) { languageRow($0, side: side) }
+                    }
+                    if !groups.others.isEmpty {
+                        Text(L10n.text("Все языки")).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 8).padding(.top, 4)
+                        ForEach(groups.others) { languageRow($0, side: side) }
+                    }
+                }
+            }.frame(maxHeight: .infinity)
+        }.onAppear { languageFocused = true }
+    }
+
+    private var editor: some View {
+        ZStack(alignment: .topLeading) {
+            TextEditor(text: $state.draft)
+                .font(.system(size: 16)).scrollContentBackground(.hidden)
+                .padding(6).focused($inputFocused)
+                .disabled(state.loading || state.microphonePhase != .idle)
+                .accessibilityIdentifier("kat.quick.input")
+            if state.draft.isEmpty {
+                Text(L10n.text("Введите текст")).font(.system(size: 16)).foregroundStyle(.secondary)
+                    .padding(.horizontal, 10).padding(.vertical, 10).allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }.frame(minHeight: 70, maxHeight: .infinity)
+            .background(Color(nsColor: .textBackgroundColor).opacity(0.80), in: RoundedRectangle(cornerRadius: 9))
+            .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(.primary.opacity(0.12), lineWidth: 1).allowsHitTesting(false) }
+            .layoutPriority(1)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                if state.languageSide != nil {
+                    Button { state.languageSide = nil } label: { Image(systemName: "chevron.left").font(.headline) }
+                        .buttonStyle(.borderless).help(L10n.text("Назад")).accessibilityLabel(L10n.text("Назад"))
+                }
+                HStack(spacing: 8) {
+                    Text(state.languageSide == .source ? L10n.text("Исходный язык") :
+                        state.languageSide == .target ? L10n.text("Язык перевода") : L10n.text("Перевод")).font(.headline).lineLimit(1)
+                    Spacer(minLength: 4)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(height: 34)
+                    .overlay { MacQuickDragArea(start: dragStart, finish: dragEnd).accessibilityHidden(true) }
+                if state.languageSide == nil {
+                    Button(action: toggleSpeech) {
+                        Image(systemName: state.automaticSpeech ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(state.automaticSpeech ? KatTheme.accent : Color.secondary)
+                            .frame(width: 28, height: 28)
+                    }.buttonStyle(.plain)
+                        .disabled(state.loading && !fields.isCompletedTranslation)
+                        .help(L10n.text("Автоматически озвучивать"))
+                        .accessibilityLabel(L10n.text("Автоматически озвучивать"))
+                        .accessibilityAddTraits(state.automaticSpeech ? .isSelected : [])
+                        .accessibilityIdentifier("kat.quick.speech")
+                }
+                if state.languageSide == nil, state.copied {
+                    Image(systemName: "checkmark").foregroundStyle(KatTheme.accent)
+                        .help(L10n.text("Скопировано")).accessibilityLabel(L10n.text("Скопировано"))
+                }
+                if state.languageSide == nil, fields.isCompletedTranslation {
+                    Button(action: copy) { Image(systemName: "doc.on.doc") }
+                    .buttonStyle(.borderless)
+                    .help(L10n.text("Копировать"))
+                    .accessibilityLabel(L10n.text("Копировать"))
+                }
+                Button(action: close) { Image(systemName: "xmark.circle.fill").font(.title3) }
+                    .buttonStyle(.borderless)
+                    .help(L10n.text("Закрыть"))
+                    .accessibilityLabel(L10n.text("Закрыть"))
+            }
+            if let side = state.languageSide {
+                languageList(side)
+            } else {
+                languageBar
+                if state.manual { editor }
+                resultContent
+                if state.manual {
+                    HStack(spacing: 8) {
+                    if state.microphonePhase == .recording {
+                        Label(String(format:"%02d:%02d",Int(state.microphoneElapsed)/60,Int(state.microphoneElapsed)%60),
+                              systemImage:"waveform").font(.caption.monospacedDigit()).foregroundStyle(.red)
+                            .accessibilityLabel(L10n.text("Запись речи"))
+                    } else if state.microphonePhase == .starting {
+                        ProgressView().controlSize(.small)
+                        Text(L10n.text("Подготовка…")).font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        Text("⌘V · Enter").font(.caption).foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .help(L10n.text("Вставьте текст сочетанием ⌘V и нажмите Enter для перевода."))
+                    }
+                    Spacer(minLength: 4)
+                    Button(action: microphone) {
+                        Image(systemName: state.microphonePhase == .recording ? "stop.fill" : "mic.fill")
+                            .font(.system(size:16,weight:.semibold))
+                            .foregroundStyle(state.microphonePhase == .recording ? .white : KatTheme.accent)
+                            .frame(width:36,height:32)
+                            .background(state.microphonePhase == .recording ? Color.red : Color.primary.opacity(0.08),
+                                        in:RoundedRectangle(cornerRadius:8))
+                    }.buttonStyle(.plain)
+                        .disabled(state.loading || state.microphonePhase == .starting)
+                        .opacity(state.loading || state.microphonePhase == .starting ? 0.4 : 1)
+                        .help(state.microphonePhase == .recording ? L10n.text("Завершить запись") : L10n.text("Начать запись"))
+                        .accessibilityLabel(state.microphonePhase == .recording ? L10n.text("Завершить запись") : L10n.text("Начать запись"))
+                        .accessibilityIdentifier("kat.quick.microphone")
+                    Button(action: submit) {
+                        Text(L10n.text("Перевести")).font(.body.weight(.medium))
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(KatTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                    }.buttonStyle(.plain)
+                        .opacity(canSubmit ? 1 : 0.4)
+                        .disabled(!canSubmit)
+                        .accessibilityIdentifier("kat.quick.translate")
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background {
+            if state.languageSide != nil {
+                Color.clear.contentShape(Rectangle()).onTapGesture { state.languageSide = nil }
+            }
+        }
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.primary.opacity(0.13), lineWidth: 1).allowsHitTesting(false) }
+        .tint(KatTheme.accent)
+        .onAppear { if state.manual { inputFocused = true } }
+        .onChange(of: state.languageSide) { _, side in
+            if side == nil && state.manual && !state.loading && state.microphonePhase == .idle { inputFocused = true }
+        }
+        .onChange(of: state.loading) { _, busy in if state.manual && !busy && state.microphonePhase == .idle && state.languageSide == nil { inputFocused = true } }
+        .onChange(of: state.microphonePhase) { _, phase in
+            if state.manual && phase == .idle && !state.loading && state.languageSide == nil { inputFocused = true }
+        }
+        .onExitCommand { if state.languageSide != nil { state.languageSide = nil } else { close() } }
+        .accessibilityIdentifier("kat.selection.result.content")
+    }
+
+    @ViewBuilder private var resultContent: some View {
+            if let error = state.error {
+                VStack(alignment:.leading,spacing:8) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 6) {
+                            paragraphDiagnostics
+                            Text(error).font(.body).foregroundStyle(.secondary).textSelection(.enabled)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    if let recovery = state.microphoneRecovery {
+                        Button(action:recover) {
+                            switch recovery {
+                            case .consent: Text(L10n.text("Разрешить отправку текста речи в ChatGPT"))
+                            case .permission: Text(L10n.text("Открыть настройки доступа…"))
+                            case .settings: Text(L10n.text("Настройки"))
+                            }
+                        }.buttonStyle(.bordered).accessibilityIdentifier("kat.quick.microphone.recovery")
+                    }
+                }
+            } else if !state.choices.isEmpty {
+                Text(L10n.text("Выберите язык")).font(.body)
+                ForEach(state.choices, id: \.self) { language in
+                    Button(TranslationLanguage.name(language.rawValue)) { choose(language) }
+                        .buttonStyle(.bordered)
+                }
+                Spacer(minLength: 0)
+            } else if !translation.isEmpty {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 6) {
+                        paragraphDiagnostics
+                        if showTechnicalInfo, let timing = fields.timing {
+                            TranslationTimingView(timing: timing, identifier: "kat.quick.timing")
+                        }
+                        if fields.isProvisionalText {
+                            HStack(spacing: 6) {
+                                ProgressView().controlSize(.small)
+                                Text(L10n.text("Предварительный перевод")).font(.caption).foregroundStyle(.secondary)
+                            }.accessibilityIdentifier("kat.quick.online.preview")
+                            Text(translation).font(.title3)
+                        } else {
+                            Text(translation).font(.title3).textSelection(.enabled)
+                        }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }.frame(minHeight: 44, maxHeight: .infinity).layoutPriority(1)
+            } else if state.loading {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text(pipeline.stage.isEmpty ? L10n.text("Перевод") : pipeline.stage)
+                        .font(.body).foregroundStyle(.secondary)
+                }.frame(maxWidth: .infinity, maxHeight: state.manual ? 24 : .infinity, alignment: .center)
+            } else if !state.manual {
+                Spacer(minLength: 0)
+            }
     }
 }

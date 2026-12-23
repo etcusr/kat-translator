@@ -4,6 +4,7 @@ package org.openoffline.translator.android
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -25,10 +26,15 @@ import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -46,7 +52,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,6 +63,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.android.packages.*
 import java.io.File
@@ -65,6 +77,16 @@ val KatAccent=Color(0xFFC9FA33)
 internal val Muted=Color(0xFF8E8E93)
 private val Panel=Color(0xFF0D0D0D)
 internal val Grouped=Color(0xFF1C1C1E)
+// Roles, not a global font override: text editing, flags and compact controls retain their own styles.
+internal object KatType {
+    val sectionTitle = 17.sp
+    val settingsLabel = 16.sp
+    val settingsValue = 14.sp
+    val languageRowTitle = 17.sp
+    val languageRowSubtitle = 13.sp
+    val languageSearch = 17.sp
+    val note = 13.sp
+}
 private val LabelStyle=TextStyle(fontSize=17.sp)
 private val LocalGroupBackground=compositionLocalOf { Grouped }
 internal val LocalUiLanguage=compositionLocalOf { "en" }
@@ -73,13 +95,20 @@ internal val LocalUiLanguage=compositionLocalOf { "en" }
 private fun flag(id:String)=TranslationLanguages.byId[id]?.flag ?: "◎"
 private fun countCharacters(text:String):Int { val iterator=BreakIterator.getCharacterInstance();iterator.setText(text);var n=0;while(iterator.next()!=BreakIterator.DONE)n++;return n }
 private fun copy(context:Context,text:String) { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Kat translator",text)) }
-private fun share(context:Context,text:String) { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type="text/plain";putExtra(Intent.EXTRA_TEXT,text) },null)) }
+private fun share(context: Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    val chooser = Intent.createChooser(send, null).apply {
+        putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, MainActivity::class.java)))
+    }
+    context.startActivity(chooser)
+}
 internal fun shareFile(context:Context,file:File,mime:String) {
     val uri=FileProvider.getUriForFile(context,"${context.packageName}.files",file)
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type=mime;putExtra(Intent.EXTRA_STREAM,uri);clipData=ClipData.newRawUri(file.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) },null))
 }
 
-@Composable fun KatApp(state:TranslatorState,keepAwake:(Boolean)->Unit) {
+@OptIn(ExperimentalLayoutApi::class)
+@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, onSharedClose:()->Unit={}, keepAwake:(Boolean)->Unit) {
     val restored by state.packages.restored.collectAsState()
     val packageStates by state.packages.states.collectAsState()
     var sheet by rememberSaveable { mutableStateOf("") }
@@ -88,15 +117,26 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     LaunchedEffect(restored,packageStates,state.automaticLoad,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
         if(sheet!="setup")state.tryAutomaticPrepare()
     }
-    var reader by rememberSaveable { mutableStateOf("") }
-    var readerLive by rememberSaveable { mutableStateOf(true) }
     var historyImage by rememberSaveable { mutableStateOf("") }
+    var readColumns by rememberSaveable(state.image) { mutableStateOf(false) }
     var sheetStack by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var confirmation by rememberSaveable { mutableStateOf("") }
     val pageState=rememberSaveableStateHolder()
     // First run: device check, then languages; nothing is downloaded until the user confirms.
+    var initialSetupChecked by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(restored) {
-        if(restored && !state.setupCompleted && state.needsFirstSetup && sheet.isEmpty())sheet="setup"
+        if (restored && !initialSetupChecked && sheet.isEmpty()) {
+            initialSetupChecked = true
+            // A shared image always opens directly into its preview. Package restoration
+            // and the initial language pair may still be settling; do not hide the image.
+            // Text system entries keep their existing language setup behavior.
+            val showSetup = when {
+                state.sharedPhotoEntry -> false
+                openedWithText -> !state.planEnabled && state.resolvedPairModel == null
+                else -> !state.setupCompleted && state.needsFirstSetup
+            }
+            if (showSetup) sheet = "setup"
+        }
     }
     var visitedPages by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var retentionDraft by rememberSaveable { mutableStateOf<List<Int>?>(null) }
@@ -105,7 +145,9 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setHistoryLimits(it[0],it[1],cleanup);state.setMediaLimits("audio",it[2],it[3],cleanup);state.setMediaLimits("image",it[4],it[5],cleanup) } }
     fun open(value:String) { if(sheet=="history")state.stopHistoryPlayback();if(value !in visitedPages)visitedPages=visitedPages+value;if(value=="settings" && retentionDraft==null)retentionDraft=listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays);leaveInput();if(sheet.isNotEmpty() && sheet!=value)sheetStack=sheetStack+sheet;sheet=value }
     fun closeSheet(back:Boolean=false) {
-        leaveInput();if(sheet=="setup")state.markSetupCompleted()
+        leaveInput()
+        // Dismissing a manually opened wizard must not consume pending first-run setup.
+        if (sheet == "setup" && sheetStack.isEmpty()) state.markSetupCompleted()
         val next=SheetNavigation.close(sheet,sheetStack,back)
         val previousRoutes=sheetStack+sheet
         val nextRoutes=next.parents+next.route
@@ -116,13 +158,33 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         visitedPages=visitedPages.filterNot { it in removed }
         sheet=next.route;sheetStack=next.parents
     }
+    // The reader always uses live workspace content. Do not save a second copy of a private draft.
+    LaunchedEffect(sheet) {
+        if ((sheet == "original" && state.input.isEmpty()) ||
+            (sheet == "translation" && state.output.isEmpty())) closeSheet()
+    }
     LaunchedEffect(state.busy,state.recording) { keepAwake(state.busy || state.recording) }
     LaunchedEffect(state.mode) { leaveInput() }
+    // Warm immutable language names away from the render thread, after the
+    // initial screen and only when translation/recording are idle.
+    LaunchedEffect(state.uiLanguage, state.planEnabled, restored, state.busy, state.recording) {
+        if (restored && !state.busy && !state.recording) {
+            val language = state.uiLanguage
+            val online = state.planEnabled
+            delay(350)
+            withContext(Dispatchers.Default) {
+                val catalog = TranslationLanguages.choices(online)
+                LanguagePickerIndexCache.index(catalog, language, LanguagePickerIndex.Order.DISPLAY).prepareSearch()
+                LanguagePickerIndexCache.index(catalog, language).prepareSearch()
+            }
+        }
+    }
     CompositionLocalProvider(LocalUiLanguage provides state.uiLanguage,LocalContentColor provides Color.White) {
     MaterialTheme(colorScheme=darkColorScheme(primary=KatAccent,background=Color.Black,surface=Grouped,onSurface=Color.White,onPrimary=Color.Black),typography=Typography(bodyLarge=LabelStyle,bodyMedium=LabelStyle.copy(fontSize=15.sp))) {
         Surface(Modifier.fillMaxSize().then(if(sheet.isNotEmpty() || state.busy || !restored)Modifier.clearAndSetSemantics {} else Modifier),color=Color.Black) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-                if(state.mode=="camera") CameraWorkspace(state,::open,sheet.isEmpty()) else Column(Modifier.fillMaxSize().then(if(state.busy || sheet.isNotEmpty())Modifier.clearAndSetSemantics {} else Modifier)) {
+                if(state.mode=="camera" && state.sharedPhotoEntry) SharedPhotoWorkspace(state,::open,sheet.isEmpty(),onSharedClose)
+                else if(state.mode=="camera") CameraWorkspace(state,::open,sheet.isEmpty()) else Column(Modifier.fillMaxSize().then(if(state.busy || sheet.isNotEmpty())Modifier.clearAndSetSemantics {} else Modifier)) {
                     Row(Modifier.fillMaxWidth().heightIn(min=52.dp).padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically) {
                         Text("Kat translator",fontSize=17.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f))
                         Row(Modifier.clip(RoundedCornerShape(26.dp)).background(Color(0xFF202022))) {
@@ -138,31 +200,46 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                         // The whole workspace scrolls, including both panels. No nested fixed-height editor traps the result behind IME.
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
                             LanguageControls(state,::open)
-                            TextPanel(state,true) { readerLive=true;reader=state.input;open("original") }
-                            TextPanel(state,false) { readerLive=true;reader=state.output;open("translation") }
+                            TextPanel(state,true) { open("original") }
+                            TextPanel(state,false,pronounce={open("pronunciation")}) { open("translation") }
                             if(state.planEnabled)Note(state.chatNotice ?: "ChatGPT")
                             PlaybackControls(state);ErrorText(state)
                         }
-                        Row(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),horizontalArrangement=Arrangement.End,verticalAlignment=Alignment.CenterVertically) {
+                        // Measure complete buttons and wrap the row instead of
+                        // squeezing Translate into a vertically broken word.
+                        FlowRow(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),
+                            horizontalArrangement=Arrangement.spacedBy(8.dp,Alignment.End),
+                            verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             if(WindowInsets.ime.getBottom(LocalDensity.current)>0)GlyphButton("keyboard",tr("Скрыть клавиатуру"),"keyboard.hide") { leaveInput() }
-                            if(!state.planEnabled && state.installed && !state.modelReady)TextButton(onClick=state::prepare,modifier=Modifier.testTag("text.prepare")) { Text(tr("Подготовить модель","Prepare model")) }
+                            if(!state.planEnabled && state.installed && !state.memorySaving && !state.modelReady)TextButton(onClick=state::prepare,modifier=Modifier.testTag("text.prepare")) { Text(tr("Подготовить модель","Prepare model")) }
                             val ready=state.planEnabled || state.installed
                             Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",state.input.isNotBlank() || !ready) { leaveInput();if(ready)state.translate() else open("models") }
                         }
-                    } else VoiceWorkspace(state,::open) { value,original -> readerLive=true;reader=value;open(if(original)"original" else "translation") }
+                    } else VoiceWorkspace(state,::open) { original -> open(if(original)"original" else "translation") }
                 }
             }
         }
         if(sheet.isNotEmpty()) {
-            val title=if(sheet.startsWith(settingsPrefix))sectionTitle(sheet) else when(sheet) { "history"->tr("История переводов");"settings"->tr("Настройки");"models"->if(sheetStack.lastOrNull()=="settings.speech")tr("Модели распознавания") else tr("Модели");"source"->tr("Исходный язык");"target"->tr("Язык перевода");"original"->tr("Оригинал");"translation"->tr("Перевод");"voices"->tr("Голоса");"setup"->tr("Ваши языки");"ocrModels"->tr("Распознавание");"cameraText"->tr("Перевод снимка");"historyImage"->tr("Изображение с переводом");"privacy"->tr("Конфиденциальность и точность");"licenses"->tr("Определение языка — лицензии");"diagnostics"->tr("Отчёт и измерения","Diagnostics");else->tr("О приложении") }
+            val title=if(sheet.startsWith(settingsPrefix))sectionTitle(sheet) else when(sheet) { "history"->tr("История переводов");"settings"->tr("Настройки");"models"->if(sheetStack.lastOrNull()=="settings.speech")tr("Модели распознавания") else tr("Модели");"source"->tr("Исходный язык");"target"->tr("Язык перевода");"original"->tr("Оригинал");"translation"->tr("Перевод");"voices"->tr("Голоса");"setup"->tr("Ваши языки");"ocrModels"->tr("Распознавание текста");"downloads"->tr("Загрузки");"cameraText"->tr("Перевод снимка");"pronunciation"->tr("Как произнести");"historyImage"->tr("Изображение с переводом");"privacy"->tr("Конфиденциальность и точность");"licenses"->tr("Определение языка — лицензии");"diagnostics"->tr("Отчёт и измерения","Diagnostics");else->tr("О приложении") }
             BackHandler { closeSheet(back=true) }
             // One app window owns the editor, IME and navigation. No draggable sheet or
             // second window can inherit stale IME insets from the outgoing editor.
             val isReader=sheet=="original" || sheet=="translation"
             val isImageReader=sheet=="historyImage"
             val isSetup=sheet=="setup"
-            val largeTitle=sheet.startsWith(settingsPrefix) || sheet in setOf("settings","models","voices","history")
-            val isSettingsPage=sheet.startsWith(settingsPrefix) || sheet=="models" || sheet=="voices"
+            val largeTitle=sheet.startsWith(settingsPrefix) || sheet in setOf("settings","models","voices","history","ocrModels","downloads") ||
+                (isSetup && stackSettingsLabels())
+            val isSettingsPage=sheet.startsWith(settingsPrefix) || sheet in setOf("models","voices","ocrModels","downloads")
+            val compactNavigation = stackSettingsLabels() && !largeTitle && !isSetup
+            val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+            val separateTitle = compactNavigation && !keyboardVisible
+            val sheetTitle = when {
+                sheet.startsWith("modelLanguages:") -> tr("Доступные языки")
+                sheet.startsWith("voices:") -> tr("Голоса")
+                sheet.startsWith("modelInfo:") -> state.packages.catalog.firstOrNull { it.id==sheet.substringAfter(':') }?.title ?: title
+                else -> title
+            }
+            val closeTitle = if(isSetup) tr("Позже") else if(isReader) tr("Свернуть","Close") else tr("Готово")
             val sheetColor=if(sheet=="settings" || isSettingsPage)Color(0xFF1C1C1E) else Color.Black
             BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black.copy(alpha=.55f)),contentAlignment=Alignment.BottomCenter) {
                 val fullScreen=isReader || isImageReader || isSetup
@@ -175,12 +252,19 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                 Column(Modifier.widthIn(max=860.dp).fillMaxWidth().height(maxHeight-sheetTop).clip(RoundedCornerShape(topStart=24.dp,topEnd=24.dp)).background(sheetColor).windowInsetsPadding(WindowInsets.safeDrawing.only(if(isReader || isImageReader || isSetup)WindowInsetsSides.Horizontal+WindowInsetsSides.Vertical else WindowInsetsSides.Horizontal+WindowInsetsSides.Bottom)).imePadding().testTag("sheet.container").then(if(state.busy)Modifier.clearAndSetSemantics {} else Modifier)) {
                     Column(Modifier.fillMaxWidth().testTag("sheet.header")) {
                         Row(Modifier.fillMaxWidth().padding(start=20.dp,end=16.dp,top=8.dp,bottom=8.dp).heightIn(min=44.dp),verticalAlignment=Alignment.CenterVertically) {
-                            if(sheetStack.isNotEmpty() && !isReader && !isImageReader)TextButton(onClick={closeSheet(back=true)},modifier=Modifier.testTag("sheet.back")) { Text("‹ "+tr("Назад","Back")) }
-                            if(!largeTitle)Text(if(sheet.startsWith("modelLanguages:"))tr("Доступные языки") else if(sheet.startsWith("voices:"))tr("Голоса") else if(sheet.startsWith("modelInfo:"))state.packages.catalog.firstOrNull { it.id==sheet.substringAfter(':') }?.title ?: title else title,fontWeight=FontWeight.SemiBold,fontSize=17.sp,modifier=Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
-                            if(isReader)GlyphButton("copy",tr("Скопировать","Copy"),"reader.copy") { copy(context,if(readerLive) { if(sheet=="original")state.input else state.output } else reader) }
-                            TextButton(onClick={closeSheet()},modifier=Modifier.clip(CircleShape).background(Color.White.copy(alpha=.07f)).border(1.dp,Color.White.copy(alpha=.1f),CircleShape).testTag("sheet.close"),contentPadding=PaddingValues(horizontal=18.dp,vertical=6.dp)) { Text(if(isSetup)tr("Позже") else if(isReader)tr("Свернуть","Close") else tr("Готово"),fontSize=17.sp) }
+                            if(sheetStack.isNotEmpty() && !isReader && !isImageReader) {
+                                if (compactNavigation) GlyphButton("back", tr("Назад","Back"), "sheet.back", size=48) { closeSheet(back=true) }
+                                else TextButton(onClick={closeSheet(back=true)},modifier=Modifier.testTag("sheet.back")) { Text("‹ "+tr("Назад","Back")) }
+                            }
+                            if(!largeTitle && !separateTitle)Text(sheetTitle,fontWeight=FontWeight.SemiBold,fontSize=KatType.sectionTitle,modifier=Modifier.weight(1f).testTag("sheet.title"))
+                            else Spacer(Modifier.weight(1f))
+                            if(isReader)GlyphButton("copy",tr("Скопировать","Copy"),"reader.copy") { copy(context,if(sheet=="original")state.input else state.output) }
+                            if (compactNavigation) GlyphButton(if(isReader) "close" else "check", closeTitle, "sheet.close", size=48) { closeSheet(back=sheet=="pronunciation") }
+                            else TextButton(onClick={closeSheet(back=sheet=="pronunciation")},modifier=Modifier.clip(CircleShape).background(Color.White.copy(alpha=.07f)).border(1.dp,Color.White.copy(alpha=.1f),CircleShape).testTag("sheet.close"),contentPadding=PaddingValues(horizontal=18.dp,vertical=6.dp)) { Text(closeTitle,fontSize=17.sp) }
                         }
-                        if(largeTitle)Text(title,fontSize=if(isSettingsPage)26.sp else 34.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(start=20.dp,end=20.dp,bottom=12.dp))
+                        if(largeTitle)Text(title,fontSize=when { isSetup -> 18.sp; isSettingsPage -> 26.sp; else -> 34.sp },fontWeight=FontWeight.Bold,modifier=Modifier.padding(start=20.dp,end=20.dp,bottom=12.dp))
+                        else if(separateTitle)Text(sheetTitle,fontSize=KatType.sectionTitle,fontWeight=FontWeight.SemiBold,
+                            modifier=Modifier.fillMaxWidth().padding(start=20.dp,end=20.dp,bottom=8.dp).testTag("sheet.title"))
                     }
                     HorizontalDivider(color=Grouped)
                     pageState.SaveableStateProvider(sheet) {
@@ -191,7 +275,9 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     }
                     else if(sheet.startsWith("voices:"))VoiceSettingsSheet(state,sheet.substringAfter(':'))
                     else if(sheet=="setup")LanguageSetupSheet(state) { state.markSetupCompleted();closeSheet() }
-                    else if(sheet=="ocrModels")OcrModelsSheet(state)
+                    else if(sheet=="ocrModels" || sheet=="downloads")CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) {
+                        if(sheet=="ocrModels")OcrModelsSheet(state) else DownloadsSheet(state)
+                    }
                     else if(sheet=="historyImage")HistoryImage(state.historyFile(historyImage),Modifier.weight(1f))
                     else if(sheet.startsWith("modelInfo:"))ModelDetailsSheet(state,sheet.substringAfter(':'),::open)
                     else if(sheet.startsWith("modelLanguages:"))ModelLanguagesSheet(state,sheet.substringAfter(':'))
@@ -199,23 +285,47 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     else Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
                         when(sheet) {
                             "original","translation" -> {
-                                val content=if(readerLive) { if(sheet=="original")state.input else state.output } else reader
+                                val content=if(sheet=="original")state.input else state.output
                                 SelectionContainer { Text(content,fontSize=22.sp,lineHeight=30.sp,modifier=Modifier.testTag("reader.text")) }
+                                if(sheet=="translation" && content.isNotBlank() && !state.busy && !state.recording) PronunciationAction { open("pronunciation") }
                                 Text(tr("Символов: %@", "Characters: %@", (countCharacters(content))),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
+                            }
+                            "pronunciation" -> {
+                                val original = if(state.mode=="camera") {
+                                    val standard=remember(state.ocrBlocks,state.translatedBlocks,state.output) {
+                                        photoSheetText(state.ocrBlocks,state.translatedBlocks,state.output)
+                                    }
+                                    val columns=remember(state.ocrBlocks,state.translatedBlocks,state.output) {
+                                        photoColumnText(state.ocrBlocks,state.translatedBlocks,state.output)
+                                    }
+                                    if(readColumns && columns!=null)columns else standard
+                                } else state.output
+                                if(original.isNotBlank()) PronunciationContent(original,state.resultTarget,state::stopPlayback)
                             }
                             "settings" -> CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) { SettingsIndex(state,::open) }
                                 "settings.plan","settings.record","settings.speech","settings.history","settings.device","settings.about" -> CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) { SettingsSheet(sheet,state,::open,retentionDraft ?: listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays),{retentionDraft=it;saveRetention(cleanup=false)}) { confirmation="history" } }
                             "privacy" -> Group(tr("Конфиденциальность","Privacy")) {
-                                Text(tr("Офлайн-перевод, голос и аудиофайлы обрабатываются на устройстве. Разработчик Kat не получает ваши переводы."))
+                                Text(tr("В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные."))
+                                Text(tr("Разработчик Kat не получает ваши переводы."))
                                 Text(tr("В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT."))
                                 Text(tr("Модели скачиваются со сторонних серверов. Google ML Kit для распознавания текста на фото передаёт Google технические метрики. История, включая исходные записи речи при включённом сохранении аудио, хранится локально. Копирование и отправка используют системный буфер обмена и выбранное приложение.","Models are downloaded from third-party servers. Google ML Kit for image text recognition sends technical metrics to Google. History, including original recordings when audio saving is enabled, is stored locally. Copy and Share use the system clipboard and the app you choose."))
                                 TextButton(onClick={context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://etcusr.github.io/kat-translator/privacy/")))}) { Text(tr("Полная политика конфиденциальности","Full privacy policy")) }
                                 Text("katlabs.dev@gmail.com")
                             }
                             "cameraText" -> {
-                                Row { GlyphButton("clear",tr("Очистить перевод снимка"),"camera.clearTranslation") { state.clearCameraText();closeSheet(back=true) };Spacer(Modifier.weight(1f));GlyphButton("copy",tr("Скопировать перевод"),"camera.copyTranslation") { copy(context,state.output) } }
+                                val (standard, columns) = remember(state.ocrBlocks, state.translatedBlocks, state.output) {
+                                    photoSheetText(state.ocrBlocks, state.translatedBlocks, state.output) to
+                                        photoColumnText(state.ocrBlocks, state.translatedBlocks, state.output)
+                                }
+                                val sheetText = if (readColumns && columns != null) columns else standard
+                                Row { GlyphButton("clear",tr("Очистить перевод снимка"),"camera.clearTranslation") { state.clearCameraText();closeSheet(back=true) };Spacer(Modifier.weight(1f));GlyphButton("copy",tr("Скопировать перевод"),"camera.copyTranslation") { copy(context,sheetText) } }
+                                if (columns != null) ToggleRow(tr("Две колонки"), readColumns, tag="camera.readingColumns") {
+                                    readColumns = it
+                                }
                                 if(state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
-                                SelectionContainer { Text(state.output,fontSize=17.sp,modifier=Modifier.testTag("camera.translationText")) };if(state.showTechnical)state.timing?.let { TimingSummary(it) }
+                                SelectionContainer { Text(sheetText,fontSize=17.sp,modifier=Modifier.testTag("camera.translationText")) }
+                                if(sheetText.isNotBlank() && !state.busy) PronunciationAction { open("pronunciation") }
+                                if(state.showTechnical)state.timing?.let { TimingSummary(it) }
                             }
                             "licenses" -> Group(tr("Определение языка — лицензии")) { Text(tr("Определение языка предоставляется системным TextClassifier Android. Модели и лицензии управляются операционной системой.","Language detection is provided by Android’s system TextClassifier. Its models and licenses are managed by the operating system.")) }
                             "diagnostics" -> Group(tr("Измерения","Measurements")) { SelectionContainer { Text(state.diagnostics()) };TextButton(contentPadding=GroupActionPadding,onClick={share(context,state.diagnostics())}) { Text(tr("Экспортировать отчёт","Export report")) };ToggleRow("MTP",state.mtp,tag="settings.mtp",action=state::changeMtp);TextButton(onClick=state::unload) { Text(tr("Освободить память","Free memory")) } }
@@ -226,7 +336,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                 }
             }
         }
-        if(restored && state.busy && state.streamingOutput && sheet.isEmpty() && state.mode!="camera")StreamingBar(state)
+        if(restored && state.busy && (state.streamingOutput || (state.mode=="text" && state.provisionalTextPreview!=null)) && sheet.isEmpty() && state.mode!="camera")StreamingBar(state)
         else if(!restored || state.busy && (state.mode!="camera" || sheet.isNotEmpty()))Processing(state,checkingPackages=!restored)
         if(confirmation.isNotEmpty())AlertDialog(onDismissRequest={confirmation=""},title={Text(if(confirmation=="history")tr("Очистить всю историю?") else tr("Удалить запись?","Delete entry?"))},text={Text(tr("Это действие нельзя отменить.","This cannot be undone."))},confirmButton={TextButton(onClick={if(confirmation=="history")state.clearHistory() else state.deleteHistory(confirmation);confirmation=""}) { Text(tr("Удалить"),color=Color(0xFFFF6961)) }},dismissButton={TextButton(onClick={confirmation=""}) { Text(tr("Отменить")) }})
     } }
@@ -238,48 +348,161 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         }
     }
 }
-@Composable private fun LanguageControls(state:TranslatorState,open:(String)->Unit) {
-    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-        LanguageButton(state.currentSource,true,Modifier.weight(1f),!state.recording && !state.busy) { open("source") }
-        GlyphButton("swap",tr("Поменять языки местами"),"language.swap",!state.recording) { state.swap() }
-        LanguageButton(state.target,false,Modifier.weight(1f),!state.recording && !state.busy) { open("target") }
+@Composable private fun AdditionalTranslationOptions(
+    tag: String, activeTwoWay: Boolean = false, activeSpeech: Boolean = false,
+    activeQuality: Boolean = false, activeTone: TranslationTone? = null,
+    content: @Composable () -> Unit
+) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val twoWayLabel = tr("Перевод в обе стороны")
+    val speechLabel = tr("Автоматически озвучивать")
+    val active = listOfNotNull(twoWayLabel.takeIf { activeTwoWay }, speechLabel.takeIf { activeSpeech },
+        tr("Более точный перевод").takeIf { activeQuality },
+        activeTone?.let { tr("Стиль перевода")+" · "+tr(it.labelKey) })
+    val collapsed = tr("Свёрнуто")
+    val description = if (expanded) tr("Развёрнуто") else if (active.isEmpty()) collapsed
+        else collapsed + " · " + tr("Включено: %@", null, active.joinToString(", "))
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { expanded = !expanded }
+                .semantics { stateDescription = description }.testTag(tag),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(tr("Дополнительно"), fontSize = KatType.settingsLabel, modifier = Modifier.weight(1f))
+            if (!expanded && activeTwoWay) KatIcon("swap", KatAccent,
+                modifier = Modifier.size(16.dp).clearAndSetSemantics {})
+            if (!expanded && activeSpeech) KatIcon("speaker", KatAccent,
+                modifier = Modifier.size(16.dp).clearAndSetSemantics {})
+            if (!expanded && activeQuality) KatIcon("check", KatAccent,
+                modifier = Modifier.size(16.dp).clearAndSetSemantics {})
+            if (!expanded && activeTone != null) KatIcon("tone", KatAccent,
+                modifier = Modifier.size(16.dp).clearAndSetSemantics {})
+            Text(if (expanded) "−" else "+", color = Muted, fontSize = 19.sp,
+                modifier = Modifier.clearAndSetSemantics {})
+        }
+        if (expanded) content()
     }
-    if(state.currentSource!="auto")ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=!state.busy && !state.recording,tag="language.twoWay",action=state::changeTwoWay)
-    ToggleRow(tr("Автоматически озвучивать"),state.automaticSpeech,tag="language.automaticSpeech",action=state::changeAutomaticSpeech)
+}
+@Composable private fun TranslationTonePicker(state:TranslatorState,tag:String) {
+    var expanded by remember { mutableStateOf(false) }
+    val enabled = !state.busy && !state.recording && !state.chatBusy
+    Box {
+        Row(Modifier.fillMaxWidth().heightIn(min=48.dp)
+            .clickable(enabled=enabled,role=Role.Button) { expanded=true }.testTag(tag),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            SettingLabel(tr("Стиль перевода"),tr(state.translationTone.labelKey))
+            KatIcon("down",Muted,Modifier.size(13.dp).clearAndSetSemantics {})
+        }
+        DropdownMenu(expanded && enabled,onDismissRequest={expanded=false}) {
+            TranslationTone.entries.forEach { tone ->
+                DropdownMenuItem(text={Text(tr(tone.labelKey),fontSize=KatType.settingsLabel)},
+                    onClick={state.chooseTranslationTone(tone);expanded=false},
+                    modifier=Modifier.testTag("$tag.${tone.preferenceValue}"),
+                    trailingIcon={if(tone==state.translationTone)KatIcon("check")})
+            }
+        }
+    }
+}
+@Composable private fun LanguagePairControls(state:TranslatorState,open:(String)->Unit,camera:Boolean=false) {
+    val enabled = !state.recording && !state.busy
+    val swapSize = if(camera)36 else 44
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val compact=stackSettingsLabels()
+        val measure=rememberTextMeasurer()
+        val sourceName=languageName(state.currentSource)
+        val targetName=languageName(state.target)
+        val style=TextStyle(fontSize=14.sp,fontWeight=FontWeight.SemiBold)
+        val longest=maxOf(measure.measure(sourceName,style=style,softWrap=false).size.width,
+            measure.measure(targetName,style=style,softWrap=false).size.width)
+        val width=with(LocalDensity.current) { longest.toDp() }
+        // Keep ordinary controls on one row. Give the complete names the word
+        // width they need at accessibility sizes; the swap remains a single action.
+        val stack=compact && width > (maxWidth-swapSize.dp-20.dp)/2f-24.dp
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
+            horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+            if(stack) {
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                    LanguageButton(state.currentSource,true,Modifier.fillMaxWidth(),enabled) { open("source") }
+                    LanguageButton(state.target,false,Modifier.fillMaxWidth(),enabled) { open("target") }
+                }
+                GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
+                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+            } else {
+                LanguageButton(state.currentSource,true,Modifier.weight(1f),enabled) { open("source") }
+                GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
+                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+                LanguageButton(state.target,false,Modifier.weight(1f),enabled) { open("target") }
+            }
+        }
+    }
+}
+@Composable private fun LanguageControls(state:TranslatorState,open:(String)->Unit) {
+    LanguagePairControls(state,open)
+    AdditionalTranslationOptions("translation.additional", activeTwoWay = state.dialog != null,
+        activeSpeech = state.automaticSpeech,
+        activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+        activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
+        if (state.currentSource != "auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay,
+            enabled = !state.busy && !state.recording, tag = "language.twoWay", action = state::changeTwoWay)
+        ToggleRow(tr("Автоматически озвучивать"), state.automaticSpeech,
+            tag = "language.automaticSpeech", action = state::changeAutomaticSpeech)
+        if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
+            enabled=state.qualitySwitch.enabled,tag="translation.highAccuracy",action=state::changeTranslationAccuracy)
+        if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"translation.tone")
+    }
     if(state.currentSource=="auto" && state.detectedSource!=null)Note(tr("Распознанный язык","Detected language")+": "+languageName(state.detectedSource!!))
 }
 @Composable private fun LanguageButton(id:String,source:Boolean,modifier:Modifier,enabled:Boolean=true,onClick:()->Unit) {
-    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Panel).clickable(enabled=enabled,onClick=onClick).padding(12.dp).testTag(if(source)"language.source" else "language.target")) {
+    val tag=if(source)"language.source" else "language.target"
+    val compact=stackSettingsLabels()
+    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Panel).clickable(enabled=enabled,onClick=onClick).padding(12.dp).testTag(tag)) {
         Text(if(source)tr("С языка") else tr("На язык"),fontSize=12.sp,color=Muted);Spacer(Modifier.height(4.dp))
-        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) { Text(flag(id),fontSize=15.sp);Text(languageName(id),fontSize=14.sp,fontWeight=FontWeight.SemiBold,color=KatAccent,maxLines=1,modifier=Modifier.weight(1f));KatIcon("down",modifier=Modifier.size(12.dp)) }
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+            if(!compact)Text(flag(id),fontSize=15.sp)
+            Text(languageName(id),fontSize=14.sp,fontWeight=FontWeight.SemiBold,color=KatAccent,
+                maxLines=if(compact)Int.MAX_VALUE else 1,modifier=Modifier.weight(1f).testTag("$tag.title"))
+            if(!compact)KatIcon("down",modifier=Modifier.size(12.dp))
+        }
     }
 }
-@Composable private fun TextPanel(state:TranslatorState,original:Boolean,expand:()->Unit) {
+@Composable private fun TextPanel(state:TranslatorState,original:Boolean,pronounce:()->Unit={},expand:()->Unit) {
     val content=if(original)state.input else state.output;val suffix=if(original)"source" else "target";val context=LocalContext.current
+    val preview=if(!original && state.mode=="text")state.provisionalTextPreview else null
+    val displayed=preview ?: content
     val audioPanel=state.mode=="voice"
     val recordedOriginal=original && audioPanel
     val playing=state.isTextPlaying(original)
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Panel).padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             Text(if(recordedOriginal)tr("Оригинал")+" · "+state.resultSource.uppercase() else if(original)state.resultSource.uppercase() else state.resultTarget.uppercase(),fontSize=12.sp,fontWeight=FontWeight.SemiBold,color=Muted,modifier=Modifier.weight(1f))
-            GlyphButton("expand",tr("Показать полностью"),"text.$suffix.expand",content.isNotBlank(),40,expand)
+            GlyphButton("expand",tr("Показать полностью"),"text.$suffix.expand",content.isNotBlank() && preview==null,40,expand)
             if(!recordedOriginal)PlaybackSpeed(state,"text.$suffix.speed")
             GlyphButton(if(playing)"close" else "speaker",if(playing)tr("Остановить","Stop") else if(recordedOriginal)tr("Прослушать запись","Play recording") else if(original)tr("Озвучить оригинал") else tr("Озвучить перевод"),"text.$suffix.playback",playing || ((if(recordedOriginal)state.hasOriginalAudio else content.isNotBlank()) && !state.busy && !state.recording),40) { state.readText(original) }
-            GlyphButton("copy",if(original)tr("Скопировать оригинал") else tr("Скопировать перевод"),"text.copy.$suffix",content.isNotBlank(),40) { copy(context,content) }
-            GlyphButton("share",if(recordedOriginal)tr("Поделиться записью","Share recording") else if(audioPanel)tr("Поделиться аудио перевода","Share translated audio") else tr("Поделиться текстом","Share text"),"text.share.$suffix",if(audioPanel)(if(original)state.hasOriginalAudio else state.hasTranslatedAudio) && !state.busy && !state.recording else content.isNotBlank(),40) {
+            GlyphButton("copy",if(original)tr("Скопировать оригинал") else tr("Скопировать перевод"),"text.copy.$suffix",content.isNotBlank() && preview==null,40) { copy(context,content) }
+            GlyphButton("share",if(recordedOriginal)tr("Поделиться записью","Share recording") else if(audioPanel)tr("Поделиться аудио перевода","Share translated audio") else tr("Поделиться текстом","Share text"),"text.share.$suffix",if(audioPanel)(if(original)state.hasOriginalAudio else state.hasTranslatedAudio) && !state.busy && !state.recording else content.isNotBlank() && preview==null,40) {
                 if(audioPanel)state.exportAudio(original) { shareFile(context,it,"audio/wav") } else share(context,content)
             }
-            GlyphButton("clear",if(original)tr("Очистить оригинал") else tr("Очистить перевод"),"text.clear.$suffix",content.isNotEmpty(),40) { if(original)state.clear() else state.clearOutput() }
+            // A file can be decoded even when the speech pack needed for a transcript is missing.
+            val clearableAudio = recordedOriginal && state.hasOriginalAudio && !state.busy && !state.recording
+            GlyphButton("clear", if (original) tr("Очистить оригинал") else tr("Очистить перевод"),
+                "text.clear.$suffix", (content.isNotEmpty() || clearableAudio) && preview==null, 40) {
+                if (original) state.clear() else state.clearOutput()
+            }
         }
+        if(preview!=null)Text(tr("Предварительный перевод"),fontSize=12.sp,color=Muted,modifier=Modifier.testTag("text.online.preview"))
         if(!original && state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
         val inputLabel=tr("Текст оригинала","Original text")
         if(original && state.mode=="text")BasicTextField(value=state.input,onValueChange={state.input=it},textStyle=LabelStyle.copy(color=Color.White),cursorBrush=SolidColor(KatAccent),modifier=Modifier.fillMaxWidth().heightIn(min=88.dp).testTag("text.source.input").semantics { contentDescription=inputLabel })
+        else if(preview!=null)Text(preview,color=Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag("text.translation.text"))
         else SelectionContainer { Text(if(content.isEmpty()) { if(original)tr("Здесь появится распознанный текст","Recognized text will appear here") else tr("Здесь появится перевод") } else content,color=if(content.isEmpty())Muted else Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag(if(original)"voice.original.text" else "text.translation.text")) }
+        if(!original && !state.busy && !state.recording && content.isNotBlank()) PronunciationAction(pronounce)
         if(!original && state.showTechnical)state.timing?.let { TimingSummary(it) }
-        Text("${countCharacters(content)} "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
+        Text("${countCharacters(displayed)} "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
     }
 }
-@Composable private fun VoiceWorkspace(state:TranslatorState,open:(String)->Unit,reader:(String,Boolean)->Unit) {
+@Composable private fun VoiceWorkspace(state:TranslatorState,open:(String)->Unit,reader:(Boolean)->Unit) {
     val context=LocalContext.current
     var holding by remember { mutableStateOf(false) };var permissionRequiresHold by remember { mutableStateOf(false) }
     var reverse by remember { mutableStateOf(false) }
@@ -314,19 +537,13 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         @Composable fun microphoneButton(id:String?) {
         val other=id!=null && id==pair?.second
         val activity = if (state.activeMicrophone(id)) state.microphoneActivity else null
-        val description = if (activity == null) null else when {
-            state.recordingPaused -> tr("Запись на паузе")
-            activity.speechDetected -> tr("Слышу речь")
-            activity.levels.last() > .08f -> tr("Слышу звук")
-            else -> tr("Тихо")
-        }
         // In two-button mode the inactive button must stay above the active waveform.
         Column(Modifier.zIndex(if (activity == null) 1f else 0f), horizontalAlignment=Alignment.CenterHorizontally) {
-        Box(Modifier.size(if(id==null)144.dp else 92.dp).testTag(if(id==null)"voice.record" else "voice.record.$id").semantics {
-            contentDescription=if(id==null)label else label+" · "+state.languageName(id)
-            if (description != null) stateDescription = description
-            role=Role.Button;onClick { if(state.recording)state.finishRecording() else begin(other=other);true }
-        }
+        Box(Modifier.size(if(id==null)144.dp else 92.dp).testTag(if(id==null)"voice.record" else "voice.record.$id")
+            .recordingButtonSemantics(if (id == null) label else "$label · ${state.languageName(id)}",
+                state.recordingPaused, activity) {
+                if (state.recording) state.finishRecording() else begin(other = other)
+            }
             .then(if(state.recordingMode=="hold")Modifier.pointerInteropFilter(holdTouchOwner) { event ->
                 // Raw Android actions retain CANCEL, which Compose pointer changes can
                 // represent as an up. Own the stream so scrolling cannot cancel a hold.
@@ -356,16 +573,43 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         Text(if(state.recording)"%02d:%02d".format(state.recordingMillis/60000,state.recordingMillis/1000%60) else if(state.recordingMode=="hold")tr("Удерживать для записи") else tr("Нажать для старта / остановки"),fontSize=15.sp,color=Muted)
         }
         if(state.recording) {
-            Row { TextButton(onClick=state::pauseRecording) { Text(if(state.recordingPaused)tr("Продолжить","Resume") else tr("Пауза","Pause")) };TextButton(onClick=state::finishRecording) { Text(tr("Перевести")) };TextButton(onClick=state::discardRecording) { Text(tr("Отменить")) } }
+            RecordingActions(state.recordingPaused, state::pauseRecording, state::finishRecording, state::discardRecording)
         } else TextButton(onClick={audioImport.launch(arrayOf("audio/*"))},modifier=Modifier.testTag("voice.import")) { Text(tr("Открыть аудиофайл…","Open audio file…")) }
-        if(!microphone.granted && microphone.asked)PermissionAccessNotice(tr("микрофону","microphone"),microphone,"voice.permission")
+        if(!microphone.granted && microphone.asked)PermissionAccessNotice(tr("Для записи разрешите доступ к микрофону. Аудиофайл можно открыть без него."),microphone,"voice.permission")
         state.previewMessage?.let { Note(it) }
         if(state.previewProcessing)Text(tr("Обрабатываю фразу…","Processing phrase…"),color=Muted,modifier=Modifier.testTag("voice.preview.processing"))
-        TextPanel(state,false) { reader(state.output,false) }
-        TextPanel(state,true) { reader(state.input,true) }
+        TextPanel(state,false,pronounce={open("pronunciation")}) { reader(false) }
+        TextPanel(state,true) { reader(true) }
+        state.importedRetrySource?.let { source ->
+            TextButton(onClick=state::retryImportedAudio,modifier=Modifier.testTag("voice.retryImportedAudio")) {
+                Text(tr("Сменить направление")+" · "+languageName(source),color=KatAccent)
+            }
+        }
         PlaybackControls(state);ErrorText(state)
     }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun RecordingActions(paused: Boolean, pauseOrResume: () -> Unit, translate: () -> Unit, cancel: () -> Unit) {
+    // Reserve the wider label so pausing never moves Translate or Cancel under the finger.
+    val pause = tr("Пауза", "Pause")
+    val resume = tr("Продолжить", "Resume")
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val width = remember(measurer, style, pause, resume) {
+        measurer.measure("$pause\n$resume", style).size.width
+    }
+    val labelWidth = with(LocalDensity.current) { width.toDp() }
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        TextButton(onClick = pauseOrResume) {
+            Text(if (paused) resume else pause, Modifier.widthIn(min = labelWidth), textAlign = TextAlign.Center)
+        }
+        TextButton(onClick = translate) { Text(tr("Перевести")) }
+        TextButton(onClick = cancel) { Text(tr("Отмена", "Cancel")) }
+    }
+}
+
 @Composable internal fun PlaybackControls(state:TranslatorState) { if(state.playing)Row { TextButton(onClick=state::pausePlayback) { Text(if(state.playbackPaused)tr("Продолжить","Resume") else tr("Пауза","Pause")) };TextButton(onClick=state::stopPlayback) { Text(tr("Остановить","Stop")) };PlaybackSpeed(state,"playback.speed") } }
 @Composable private fun PlaybackSpeed(state:TranslatorState,tag:String) {
     var expanded by remember { mutableStateOf(false) }
@@ -381,9 +625,17 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         }
     }
 }
-@Composable internal fun PermissionAccessNotice(access:String,gate:RuntimePermissionGate,tag:String) {
-    Text(if(gate.settingsRequired)tr("Нет доступа к %@. Нажмите, чтобы разрешить в настройках Android.", "No access to %@. Tap to allow it in Android settings.", (access)) else tr("Нужен доступ к %@. Нажмите, чтобы разрешить.", "Access to %@ is required. Tap to allow.", (access)),
-        color=KatAccent,fontSize=15.sp,modifier=Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Panel).clickable(onClick=gate.request).padding(14.dp).testTag(tag))
+@Composable internal fun PermissionAccessNotice(reason:String,gate:RuntimePermissionGate,tag:String) {
+    val action=if(gate.settingsRequired)tr("Открыть настройки Android") else tr("Разрешить доступ")
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Panel).padding(12.dp)) {
+        Text(reason, color=Color.White, fontSize=15.sp, modifier=Modifier.testTag("$tag.reason"))
+        TextButton(
+            onClick=gate.allow,
+            modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)
+        ) {
+            Text(action, color=KatAccent, textAlign=TextAlign.Center, softWrap=true, maxLines=Int.MAX_VALUE, modifier=Modifier.fillMaxWidth())
+        }
+    }
 }
 @Composable internal fun ErrorText(state:TranslatorState) {
     state.pendingPair?.let { pair ->
@@ -457,14 +709,21 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 @Composable internal fun TimingSummary(timing:ProcessingTiming) {
     val unit=tr(" с"," s")
     fun seconds(value:Double?)=value?.let { "%.2f".format(it)+unit } ?: "—"
-    Text(listOf(tr("Распознавание","Recognition")+": "+seconds(timing.recognition),
+    val online=timing.online
+    val summary=if(online!=null) {
+        val model=listOfNotNull(online.model,online.reasoningEffort).joinToString(" · ")
+        "ChatGPT · "+model+"\n"+
+            tr("Подготовка: %@",null,seconds(online.preparationSeconds))+" · "+tr("Каталог: %@",null,seconds(online.catalogSeconds))+"\n"+
+            tr("Первый фрагмент: %@",null,seconds(online.firstTextSeconds))+" · "+tr("Полный ответ: %@",null,seconds(online.responseSeconds))+"\n"+
+            (online.completionTailSeconds?.let { tr("После строки завершения: %@",null,seconds(it))+"\n" } ?: "")+
+            tr("Разбор ответа: %@",null,seconds(online.decodeSeconds))+" · "+tr("Всего","Total")+": "+seconds(timing.total)
+    } else listOf(tr("Распознавание","Recognition")+": "+seconds(timing.recognition),
         tr("Перевод","Translation")+": "+seconds(timing.translation),
         tr("Озвучка","Speech synthesis")+": "+seconds(timing.synthesis),
-        tr("Всего","Total")+": "+seconds(timing.total)).joinToString(" · "),
-        fontSize=12.sp,color=Muted,modifier=Modifier.testTag("processing.timing"))
+        tr("Всего","Total")+": "+seconds(timing.total)).joinToString(" · ")
+    Text(summary,fontSize=12.sp,color=Muted,modifier=Modifier.testTag("processing.timing"))
 }
 @Composable internal fun Pill(title:String,tag:String,enabled:Boolean=true,action:()->Unit) { Box(Modifier.heightIn(min=44.dp).clip(CircleShape).background(if(enabled)KatAccent else KatAccent.copy(alpha=.12f)).clickable(enabled=enabled,role=Role.Button,onClick=action).testTag(tag).padding(horizontal=24.dp,vertical=12.dp),contentAlignment=Alignment.Center) { Text(title,color=if(enabled)Color.Black else KatAccent.copy(alpha=.65f),fontSize=17.sp,fontWeight=FontWeight.SemiBold) } }
-@Composable private fun IosSwitch(value:Boolean,enabled:Boolean=true,tag:String="",changed:(Boolean)->Unit) { Box(Modifier.size(51.dp,31.dp).clip(CircleShape).background(if(value)KatAccent else Color(0xFF39393D)).toggleable(value,enabled=enabled,role=Role.Switch,onValueChange=changed).testTag(tag).padding(2.dp),contentAlignment=if(value)Alignment.CenterEnd else Alignment.CenterStart) { Box(Modifier.size(27.dp).background(Color.White,CircleShape)) } }
 /** Text actions inside a Group start at the card's text edge, not 12 dp further in. */
 internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
 /** Short state labels (recommended, selected, ready) share one size. */
@@ -474,10 +733,54 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     val word=when { count%100 in 11..14 -> "языков";count%10==1 -> "язык";count%10 in 2..4 -> "языка";else -> "языков" }
     return "$count $word"
 }
-@Composable internal fun Note(text:String) { Text(text,fontSize=13.sp,color=Muted,lineHeight=18.sp) }
-@Composable internal fun Group(title:String,content:@Composable ColumnScope.()->Unit) { Column(verticalArrangement=Arrangement.spacedBy(8.dp)) { if(title.isNotEmpty())Text(title,fontSize=17.sp,fontWeight=FontWeight.SemiBold,color=Color.White);Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(LocalGroupBackground.current).testTag("ui.group").padding(16.dp),verticalArrangement=Arrangement.spacedBy(14.dp),content=content) } }
-@Composable internal fun SettingRow(title:String,value:String="",action:(()->Unit)?=null) { Row(Modifier.fillMaxWidth().heightIn(min=34.dp).then(if(action!=null)Modifier.clickable(onClick=action) else Modifier),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) { Text(title,fontSize=16.sp,modifier=Modifier.weight(1f));if(value.isNotEmpty())Text(value,fontSize=14.sp,color=Muted,textAlign=TextAlign.End);if(action!=null)KatIcon("next",Muted,Modifier.size(13.dp)) } }
-@Composable internal fun ToggleRow(title:String,value:Boolean,enabled:Boolean=true,tag:String="",action:(Boolean)->Unit) { Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) { Text(title,fontSize=16.sp,color=if(enabled)Color.White else Muted,modifier=Modifier.weight(1f));IosSwitch(value,enabled,tag,action) } }
+@Composable internal fun Note(text:String) { Text(text,fontSize=KatType.note,color=Muted,lineHeight=18.sp) }
+@Composable internal fun Group(title:String,content:@Composable ColumnScope.()->Unit) { Column(verticalArrangement=Arrangement.spacedBy(8.dp)) { if(title.isNotEmpty())Text(title,fontSize=KatType.sectionTitle,fontWeight=FontWeight.SemiBold,color=Color.White);Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(LocalGroupBackground.current).testTag("ui.group").padding(16.dp),verticalArrangement=Arrangement.spacedBy(14.dp),content=content) } }
+// Reserve room for complete words when the window narrows or Android text size increases.
+@Composable internal fun stackSettingsLabels() =
+    LocalConfiguration.current.screenWidthDp < 380 * LocalDensity.current.fontScale
+
+@Composable private fun RowScope.SettingLabel(title: String, value: String, valueModifier: Modifier = Modifier) {
+    val stack = value.isNotEmpty() && stackSettingsLabels()
+    Column(Modifier.weight(1f)) {
+        Text(title, fontSize = KatType.settingsLabel)
+        if (stack) Text(value, fontSize = KatType.settingsValue, color = Muted)
+    }
+    if (!stack && value.isNotEmpty()) {
+        Text(value, fontSize = KatType.settingsValue, color = Muted, textAlign = TextAlign.End, modifier = valueModifier)
+    }
+}
+
+@Composable internal fun SettingRow(title:String,value:String="",action:(()->Unit)?=null) {
+    Row(Modifier.fillMaxWidth().heightIn(min=34.dp).then(if(action!=null)Modifier.clickable(onClick=action) else Modifier),
+        verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        SettingLabel(title, value)
+        if(action!=null)KatIcon("next",Muted,Modifier.size(13.dp))
+    }
+}
+@Composable internal fun ToggleRow(
+    title: String,
+    value: Boolean,
+    enabled: Boolean = true,
+    tag: String = "",
+    action: (Boolean) -> Unit
+) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value, enabled = enabled, role = Role.Switch, onValueChange = action)
+            .testTag(tag),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(title, fontSize = KatType.settingsLabel, color = if (enabled) Color.White else Muted, modifier = Modifier.weight(1f))
+        Box(
+            Modifier.size(51.dp, 31.dp).clip(CircleShape)
+                .background(if (value) KatAccent else Color(0xFF39393D)).padding(2.dp),
+            contentAlignment = if (value) Alignment.CenterEnd else Alignment.CenterStart
+        ) {
+            Box(Modifier.size(27.dp).background(Color.White, CircleShape))
+        }
+    }
+}
 @Composable internal fun LanguageLegendRow(icon:String,label:String,id:String,badge:String?=null,available:Boolean=true) {
     Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(32.dp,28.dp),contentAlignment=Alignment.Center) {
@@ -496,24 +799,42 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     val restored by state.packages.restored.collectAsState()
     val catalog=state.packages.catalog
     val online = if (state.mode == "voice") state.onlineVoice else state.planEnabled
-    val rows = TranslationLanguages.choices(online).sortedBy { state.languageName(it.id) }
-    val matches=rows.filter { query.isBlank() || it.id.contains(query,true) || it.russian.contains(query,true) || it.english.contains(query,true) || state.languageName(it.id).contains(query,true) }
-    val favoriteRows=matches.filter { it.id in state.favorites }
+    val uiLanguage = LocalUiLanguage.current
+    val index = remember(online, uiLanguage) {
+        LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage, LanguagePickerIndex.Order.DISPLAY)
+    }
+    val favorites = state.favorites
+    val groups = remember(index, query, favorites) { index.groups(query, favorites) }
+    val availableById = remember(catalog) { catalog.filter { it.unavailableReason == null }.associateBy { it.id } }
+    val recognitionIDs = remember(catalog) {
+        catalog.asSequence().filter { it.category == PackageCategory.RECOGNITION && it.unavailableReason == null }
+            .flatMap { it.languages.asSequence() }.toSet()
+    }
+    val ocrIDs = remember(catalog) {
+        catalog.asSequence().filter { it.category == PackageCategory.OCR && it.backend == "ocr" }
+            .flatMap { it.languages.asSequence() }.toSet()
+    }
     val favoriteTitle=tr("Избранные");val allTitle=tr("Все языки")
+    // Like the model's language search and the iOS picker, prioritize actual
+    // results over the explanatory card when typing on a small screen.
+    val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val showOverview = query.isBlank() && !keyboardVisible
+    val listState = rememberLazyListState()
+    LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
     Column(Modifier.fillMaxSize().padding(horizontal=20.dp)) {
         Row(Modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp)).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             KatIcon("search",Muted,Modifier.size(18.dp))
-            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=15.sp);inner() })
+            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
         }
-        LazyColumn(Modifier.weight(1f).testTag("language.list"),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            if(source && state.mode=="text")item {
+        LazyColumn(Modifier.weight(1f).testTag("language.list"),state=listState,verticalArrangement=Arrangement.spacedBy(4.dp)) {
+            if(showOverview && source && state.mode=="text")item {
                 Row(Modifier.fillMaxWidth().heightIn(min=56.dp).clickable { state.chooseLanguage("auto",true);done() }.testTag("language.row.auto"),verticalAlignment=Alignment.CenterVertically) {
-                    Text("◎",fontSize=23.sp,modifier=Modifier.width(36.dp));Text(tr("Авто"),modifier=Modifier.weight(1f));if(state.source=="auto")KatIcon("check")
+                    Text("◎",fontSize=23.sp,modifier=Modifier.width(36.dp));Text(tr("Авто"),fontSize=KatType.languageRowTitle,modifier=Modifier.weight(1f));if(state.source=="auto")KatIcon("check")
                 }
             }
-            item {
+            if(showOverview)item {
                 Column(Modifier.fillMaxWidth().background(Grouped,RoundedCornerShape(12.dp)).padding(12.dp)) {
-                    Note((if(online)"ChatGPT" else translationChoiceName(state.translationModel))+tr(" · в текстовом режиме: %@", " · text mode: %@", (rows.size)))
+                    Note((if(online)"ChatGPT" else translationChoiceName(state.translationModel))+tr(" · в текстовом режиме: %@", " · text mode: %@", (index.rows.size)))
                     TextButton(contentPadding=GroupActionPadding,onClick={legend=!legend},modifier=Modifier.testTag("language.legend")) { Text((if(legend)"⌄ " else "› ")+tr("О значках и поддержке языков")) }
                     if(legend) {
                         LanguageLegendRow("mic",tr("Распознавание речи поддерживается"),"recognition")
@@ -526,32 +847,42 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
                     }
                 }
             }
-            if(matches.isEmpty())item { Note(tr("Язык не найден")) }
-            listOf(favoriteRows to favoriteTitle,matches.filterNot { it.id in state.favorites } to allTitle).forEach { (languages,title) ->
+            if(groups.isEmpty)item { Note(tr("Язык не найден")) }
+            listOf(groups.favorites to favoriteTitle,groups.others to allTitle).forEach { (languages,title) ->
                 if(languages.isNotEmpty())item { Text(title,color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=16.dp,bottom=8.dp)) }
                 items(languages,key={it.id}) { language ->
                     val id=language.id
-                    val recognition=catalog.any { it.category==PackageCategory.RECOGNITION && it.unavailableReason==null && it.supports(id) }
-                    val voice=catalog.firstOrNull { it.id==state.selectedVoice(id) && it.unavailableReason==null }
+                    val recognition = id in recognitionIDs
+                    // selectedVoice itself evaluates the installed candidates. Do it
+                    // once, not again for each package examined by firstOrNull.
+                    val voice = state.selectedVoice(id)?.let(availableById::get)
                     val voiceReady=voice!=null && states[voice.id]?.phase==PackagePhase.INSTALLED
                     val candidateSource=if(source)id else state.currentSource
                     val limitation=when {
-                        state.mode=="voice" && candidateSource!="auto" && catalog.none { it.category==PackageCategory.RECOGNITION && it.unavailableReason==null && it.supports(candidateSource) } -> tr("Голосовой ввод недоступен · используйте текст")
-                        !state.planEnabled && state.mode=="camera" && candidateSource!="auto" && OcrRouting.mlKitScript(candidateSource)==null && catalog.none { it.category==PackageCategory.OCR && it.backend=="ocr" && it.supports(candidateSource) } -> tr("Камера не распознаёт · используйте текст")
+                        state.mode=="voice" && candidateSource!="auto" && candidateSource !in recognitionIDs -> tr("Голосовой ввод недоступен · используйте текст")
+                        !state.planEnabled && state.mode=="camera" && candidateSource!="auto" && OcrRouting.mlKitScript(candidateSource)==null && candidateSource !in ocrIDs -> tr("Камера не распознаёт · используйте текст")
                         else -> null
                     }
                     Row(Modifier.fillMaxWidth().heightIn(min=64.dp),verticalAlignment=Alignment.CenterVertically) {
                         Row(Modifier.weight(1f).clickable(enabled=limitation==null) { state.chooseLanguage(id,source);done() }.padding(vertical=8.dp).testTag("language.row.$id"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                            Text(flag(id),fontSize=23.sp)
-                            Column(Modifier.weight(1f)) { Text(languageName(id),fontSize=17.sp,color=if(limitation==null)Color.White else Muted);Text(language.english,fontSize=12.sp,color=Muted);limitation?.let { Note(it) } }
+                            Text(language.language.flag,fontSize=23.sp)
+                            val primary = language.title
+                            Column(Modifier.weight(1f)) {
+                                Text(primary, fontSize = KatType.languageRowTitle, color = if(limitation == null) Color.White else Muted,
+                                    modifier = Modifier.testTag("language.row.$id.title"))
+                                language.subtitle?.let {
+                                    Text(it, fontSize = KatType.languageRowSubtitle, color = Muted)
+                                }
+                                limitation?.let { Note(it) }
+                            }
                             if(id==(if(source)state.currentSource else state.target))KatIcon("check",modifier=Modifier.size(16.dp))
                         }
                         KatIcon("mic",if(recognition)KatAccent else Muted.copy(alpha=.4f),Modifier.size(22.dp).testTag("language.speech.$id"))
                         Box {
-                            GlyphButton("speaker",(if(voiceReady)tr("Голоса: ") else tr("Скачать голос: "))+languageName(id),"language.voice.$id",voice!=null && restored,size=40) { if(voiceReady)openVoice(id) else if(voice!=null) { pendingVoice=id;download(listOf(voice.id)) } }
+                            GlyphButton("speaker",(if(voiceReady)tr("Голоса: ") else tr("Скачать голос: "))+language.title,"language.voice.$id",voice!=null && restored,size=40) { if(voiceReady)openVoice(id) else if(voice!=null) { pendingVoice=id;download(listOf(voice.id)) } }
                             if(voice!=null && !voiceReady)Text(if(restored)"↓" else "◷",fontSize=11.sp,modifier=Modifier.align(Alignment.BottomEnd).background(Color.Black,CircleShape))
                         }
-                        TextButton(onClick={state.toggleFavorite(id)},contentPadding=PaddingValues(0.dp),modifier=Modifier.size(40.dp).testTag("language.favorite.$id")) { Text(if(id in state.favorites)"★" else "☆",fontSize=22.sp) }
+                        TextButton(onClick={state.toggleFavorite(id)},contentPadding=PaddingValues(0.dp),modifier=Modifier.size(40.dp).testTag("language.favorite.$id")) { Text(if(id in favorites)"★" else "☆",fontSize=22.sp) }
                     }
                 }
             }
@@ -593,8 +924,16 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
             }
         }
         if(state.mode=="voice" && state.planEnabled) Text(if(state.onlineVoice)tr("Речь распознаётся на устройстве. В ChatGPT отправляется только текст.") else tr("Голос")+" · "+tr("Офлайн"),fontSize=12.sp,color=Muted)
-        if(state.mode=="camera" && state.currentSource!="auto") {
-            ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=enabled,tag="camera.twoWay",action=state::changeTwoWay)
+        if(state.mode=="camera" && (state.currentSource!="auto" || state.planMode==PlanMode.ONLINE || state.qualitySwitch.visible)) {
+            AdditionalTranslationOptions("camera.additional", activeTwoWay = state.dialog != null,
+                activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+                activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
+                if(state.currentSource!="auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay, enabled = enabled,
+                    tag = "camera.twoWay", action = state::changeTwoWay)
+                if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
+                    enabled=state.qualitySwitch.enabled,tag="camera.highAccuracy",action=state::changeTranslationAccuracy)
+                if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"camera.tone")
+            }
         }
         if(state.planEnabled && !state.chatConnected) {
             TextButton(enabled=enabled,onClick={ state.chatLogin(false) },modifier=Modifier.testTag("translation.access.connect")) {
@@ -615,6 +954,10 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
             if(state.consent.requires(mode))proposed=mode else state.choosePlan(mode)
         }
         if(setup && !state.planEnabled)return@Group
+        if(!setup && state.planEnabled) {
+            ToggleRow(tr("Быстрый онлайн-перевод текста"),state.fastOnlineText,!state.busy && !state.recording && !state.chatBusy,tag="chatgpt.fastText",action=state::changeFastOnlineText)
+            Note(tr("Меньше рассуждений; качество сложных переводов может отличаться."))
+        }
         if(state.consent.content)TextButton(onClick=state::forgetConsent,enabled=!state.busy && !state.recording) {
             Text(tr("Забыть разрешение и перейти в офлайн"))
         }
@@ -670,8 +1013,11 @@ private const val settingsPrefix = "settings."
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SettingsLinks {
+            SettingsLink("setup", "setup", "", navigate, tr("Быстрая настройка"))
             SettingsLink("plan", "swap", plan, navigate)
-            SettingsLink("models", "models", translation, navigate, tr("Модели"), last = true)
+            SettingsLink("models", "models", translation, navigate, tr("Модели"))
+            SettingsLink("ocr", "image", "", navigate, tr("Распознавание текста"))
+            SettingsLink("downloads", "download", "", navigate, tr("Загрузки"), last = true)
         }
         SettingsLinks {
             SettingsLink("record", "mic", if (state.recordingMode == "hold") tr("Удержание") else tr("Нажатие"), navigate)
@@ -685,7 +1031,7 @@ private const val settingsPrefix = "settings."
         SettingsLinks {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).heightIn(min = 56.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                KatIcon("globe", KatAccent, Modifier.size(21.dp))
+                SettingsCategoryIcon("language", "globe")
                 MenuSetting(tr("Язык приложения"),state.interfaceLanguage,listOf("system" to tr("Как в системе"),"ru" to "Русский","en" to "English","es" to "Español","tr" to "Türkçe"),"settings.interfaceLanguage",state::changeInterfaceLanguage)
             }
             LinkDivider()
@@ -699,21 +1045,39 @@ private const val settingsPrefix = "settings."
 }
 
 @Composable private fun LinkDivider() {
-    HorizontalDivider(Modifier.padding(start = 49.dp), thickness = .5.dp, color = Color.White.copy(alpha = .12f))
+    HorizontalDivider(Modifier.padding(start = 60.dp), thickness = .5.dp, color = Color.White.copy(alpha = .12f))
+}
+
+/** Same category badge and title column for every root settings destination. */
+@Composable private fun SettingsCategoryIcon(id: String, icon: String) {
+    val color = when (id) {
+        "setup" -> Color(0xFF5856D6)
+        "models", "downloads" -> Color(0xFF007AFF)
+        "plan", "ocr", "device" -> Color(0xFF168A92)
+        "record", "speech" -> Color(0xFFE84248)
+        "voices", "language" -> Color(0xFF9B51CF)
+        "history" -> Color(0xFFD78016)
+        else -> Color(0xFF68686D)
+    }
+    Box(Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(color),
+        contentAlignment = Alignment.Center) {
+        KatIcon(icon, Color.White, Modifier.size(18.dp).clearAndSetSemantics {})
+    }
 }
 
 @Composable private fun SettingsLink(
     id: String, icon: String, value: String, navigate: (String) -> Unit, label: String? = null, last: Boolean = false
 ) {
-    val route = if (id == "models" || id == "voices") id else settingsPrefix + id
-    Row(Modifier.fillMaxWidth().testTag("settings.open.$id").clickable { navigate(route) }
+    val route = when(id) {
+        "setup","models","voices","downloads" -> id
+        "ocr" -> "ocrModels"
+        else -> settingsPrefix + id
+    }
+    Row(Modifier.fillMaxWidth().testTag("settings.open.$id").clickable(role = Role.Button) { navigate(route) }
         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        KatIcon(icon, KatAccent, Modifier.size(21.dp))
-        Column(Modifier.weight(1f)) {
-            Text(label ?: sectionTitle(route), fontSize = 16.sp)
-        }
-        if (value.isNotEmpty()) Text(value, fontSize = 14.sp, color = Muted, modifier = Modifier.widthIn(max = 124.dp))
+        SettingsCategoryIcon(id, icon)
+        SettingLabel(label ?: sectionTitle(route), value, Modifier.widthIn(max = 124.dp))
         KatIcon("next", Muted, Modifier.size(14.dp))
     }
     if (!last) LinkDivider()
@@ -860,7 +1224,7 @@ private const val settingsPrefix = "settings."
     Box(Modifier.testTag(tag)) {
         SettingRow(title,options.firstOrNull { it.first==value }?.second.orEmpty()) { expanded=true }
         DropdownMenu(expanded,onDismissRequest={expanded=false}) {
-            options.forEach { (id,label) -> DropdownMenuItem(text={Text(label)},onClick={choose(id);expanded=false},modifier=Modifier.testTag("$tag.$id"),trailingIcon={if(id==value)KatIcon("check")}) }
+            options.forEach { (id,label) -> DropdownMenuItem(text={Text(label,fontSize=KatType.settingsLabel)},onClick={choose(id);expanded=false},modifier=Modifier.testTag("$tag.$id"),trailingIcon={if(id==value)KatIcon("check")}) }
         }
     }
 }
@@ -890,9 +1254,18 @@ private const val settingsPrefix = "settings."
     }
 }
 @Composable private fun RetentionEditor(title:String,kind:String,count:Int,days:Int,changeCount:(Int)->Unit,changeDays:(Int)->Unit) {
+    val focus = LocalFocusManager.current
     Row(verticalAlignment=Alignment.CenterVertically) {
         Text(title,modifier=Modifier.weight(1f))
-        BasicTextField(count.toString(),{it.toIntOrNull()?.let { number -> changeCount(number.coerceIn(0,10000)) }},singleLine=true,textStyle=LabelStyle.copy(color=Color.White,textAlign=TextAlign.End),keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number),modifier=Modifier.width(80.dp).testTag("settings.${kind}Count"))
+        BasicTextField(
+            value = count.toString(),
+            onValueChange = { it.toIntOrNull()?.let { number -> changeCount(number.coerceIn(0, 10000)) } },
+            singleLine = true,
+            textStyle = LabelStyle.copy(color = Color.White, textAlign = TextAlign.End),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+            modifier = Modifier.width(80.dp).testTag("settings.${kind}Count")
+        )
     }
     StepperSetting(if(count==0)tr("Без ограничения") else tr("Последние %@", "Last %@", (count)),count,0,10000,"settings.${kind}Count.stepper",changeCount,"")
     Text(if(days==0)tr("Не удалять по возрасту") else tr("Хранить %@ дней", "Keep for %@ days", (days)),fontSize=15.sp)
@@ -951,6 +1324,68 @@ private const val settingsPrefix = "settings."
 }
 @Composable private fun categoryName(category:PackageCategory)=when(category) { PackageCategory.TRANSLATION->tr("Перевод");PackageCategory.RECOGNITION->tr("Распознавание речи");PackageCategory.VOICE->tr("Голоса","Voices");PackageCategory.OCR->"OCR" }
 @Composable internal fun phaseName(phase:PackagePhase)=when(phase) { PackagePhase.ABSENT->tr("Не установлено","Not installed");PackagePhase.QUEUED->tr("В очереди","Queued");PackagePhase.DOWNLOADING->tr("Скачивание","Downloading");PackagePhase.PAUSED->tr("Пауза","Paused");PackagePhase.VERIFYING->tr("Проверка","Verifying");PackagePhase.INSTALLING->tr("Установка","Installing");PackagePhase.INSTALLED->tr("Установлено","Installed");PackagePhase.ERROR->tr("Ошибка","Error") }
+/** Shared images never instantiate a live camera or a runtime camera permission
+ * gate. The host can return directly to the sharing activity. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable private fun SharedPhotoWorkspace(state:TranslatorState,open:(String)->Unit,visible:Boolean,onClose:()->Unit) {
+    val context=LocalContext.current
+    fun close() { state.cancel();onClose() }
+    BackHandler(enabled=visible) { close() }
+    var original by remember(state.image) { mutableStateOf(false) }
+    val ready=state.output.isNotBlank() && !state.busy
+    // Restore/install updates come from a StateFlow, not Compose state in
+    // installedPath(). Observe them here even when the parent skips recomposition.
+    val packageStatuses by state.packages.states.collectAsState()
+    val packagesRestored by state.packages.restored.collectAsState()
+    val resolved=remember(packageStatuses,packagesRestored,state.cameraSource,state.target,state.translationModel) {
+        state.resolvedPairModel
+    }
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).testTag("sharedImage.workspace")) {
+        val columnHeight=maxHeight
+        Column(Modifier.fillMaxSize()) {
+            Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
+                GlyphButton("close",tr("Закрыть"),"sharedImage.close") { close() }
+                Text(tr("Перевод снимка"),fontSize=KatType.sectionTitle,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center,modifier=Modifier.weight(1f))
+                Spacer(Modifier.size(44.dp))
+            }
+            Column(Modifier.fillMaxWidth().heightIn(max=columnHeight*.32f).verticalScroll(rememberScrollState()).padding(horizontal=14.dp)) {
+                QuickPlanSwitch(state)
+                LanguagePairControls(state,open,camera=true)
+            }
+            Box(Modifier.weight(1f).fillMaxWidth().padding(8.dp),contentAlignment=Alignment.Center) {
+                state.image?.let { bitmap ->
+                    ZoomablePicture(bitmap,state.ocrBlocks,state.translatedBlocks,Modifier.fillMaxSize().testTag("sharedImage.preview"),original || !ready)
+                }
+                if(state.busy && state.image==null) CircularProgressIndicator()
+            }
+            Column(Modifier.fillMaxWidth().heightIn(max=columnHeight*.35f).verticalScroll(rememberScrollState())
+                .padding(horizontal=20.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(state.planEnabled && (state.sharedPhotoPending || !ready)) Note(tr("В режимах «Авто» и «Онлайн» Kat отправляет в OpenAI текст или выбранное изображение целиком, включая скриншоты. Используются лимиты вашего плана ChatGPT."))
+                if(state.sharedPhotoPending && state.image!=null) Note(tr("Выберите языки и нажмите «Перевести»."))
+                if(state.busy) Text(state.status,fontSize=KatType.note)
+                if(ready) FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                    TextButton(onClick={original=!original},modifier=Modifier.testTag("sharedImage.original")) { Text(if(original)tr("Перевод") else tr("Оригинал")) }
+                    TextButton(onClick={open("cameraText")},modifier=Modifier.testTag("sharedImage.text")) { Text(tr("Перевод снимка")) }
+                    GlyphButton("share",tr("Поделиться снимком"),"sharedImage.share",!original) {
+                        state.exportPicture { shareFile(context,it,"image/png") }
+                    }
+                }
+                if(state.image!=null && !ready) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
+                    // Preserve the preview and open the model list only on explicit request
+                    // if the selected offline language pair has no available translator.
+                    val canTranslate=state.planEnabled || resolved!=null
+                    Pill(if(canTranslate)tr("Перевести") else tr("Скачать модели"),
+                        if(canTranslate)"sharedImage.translate" else "sharedImage.models",!state.busy) {
+                        if(canTranslate) { original=false;state.confirmSharedPhoto() }
+                        else open("models")
+                    }
+                }
+                ErrorText(state)
+            }
+        }
+    }
+}
+
 @Composable private fun CameraWorkspace(state:TranslatorState,open:(String)->Unit,visible:Boolean) {
     val context=LocalContext.current
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
@@ -965,9 +1400,6 @@ private const val settingsPrefix = "settings."
     }
     val cameraPermission=rememberRuntimePermission(Manifest.permission.CAMERA)
     val permissionGranted=cameraPermission.granted
-    LaunchedEffect(Unit) {
-        if(!permissionGranted && !cameraPermission.settingsRequired && state.image==null)cameraPermission.request()
-    }
     DisposableEffect(camera) { onDispose { state.stopLiveCamera();camera.close();cameraRef=null } }
     DisposableEffect(camera,lifecycle,permissionGranted,state.image) {
         val observer=androidx.lifecycle.LifecycleEventObserver { _,event ->
@@ -983,10 +1415,11 @@ private const val settingsPrefix = "settings."
     fun close() { state.cancel();state.stopLiveCamera();camera.stop();state.mode=state.previousMode }
     BackHandler { close() }
     val frozen=state.image!=null
+    var showOriginal by rememberSaveable(state.image) { mutableStateOf(false) }
     val shutter:@Composable ()->Unit={
         Column(Modifier.width(80.dp).clickable(enabled=!state.busy && !cameraStatus.capturing) {
-            if(!permissionGranted)cameraPermission.request()
-            else if(frozen)state.resumeCamera()
+            if(frozen)state.resumeCamera()
+            else if(!permissionGranted)cameraPermission.request()
             else if(!cameraStatus.active)camera.start()
             else camera.capture { result -> result.onSuccess(state::acceptCameraPhoto).onFailure { if(lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED))state.reportError(state.text("Не удалось сделать снимок. Повторите попытку.","Could not take a photo. Try again.")) } }
         }.testTag("camera.capture"),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)) {
@@ -1007,29 +1440,46 @@ private const val settingsPrefix = "settings."
         LanguageButton(state.target,false,Modifier.weight(1f),!state.busy) { open("target") }
     }
     val actions:@Composable ()->Unit={
-        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            TextButton(onClick=state::saveCameraToGallery,enabled=state.output.isNotBlank() && !state.busy,modifier=Modifier.testTag("camera.save")) { Text(tr("Сохранить")) }
-            Spacer(Modifier.weight(1f))
-            GlyphButton("share",tr("Поделиться снимком"),"camera.share",state.output.isNotBlank() && !state.busy) { state.exportPicture { shareFile(context,it,"image/png") } }
-            TextButton(onClick={open("cameraText")},enabled=state.output.isNotBlank(),modifier=Modifier.testTag("camera.text")) { Text("≡",fontSize=28.sp) }
+        val ready = state.output.isNotBlank() && !state.busy
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceBetween) {
+            TextButton(onClick=state::saveCameraToGallery,enabled=ready && !showOriginal, contentPadding=GroupActionPadding,
+                modifier=Modifier.align(Alignment.CenterVertically).testTag("camera.save")) { Text(tr("Сохранить")) }
+            TextButton(onClick={ showOriginal = !showOriginal }, enabled=ready, contentPadding=PaddingValues(4.dp),
+                modifier=Modifier.align(Alignment.CenterVertically).testTag("camera.original")) {
+                Text(if (showOriginal) tr("Перевод") else tr("Оригинал"))
+            }
+            Row(Modifier.align(Alignment.CenterVertically), verticalAlignment=Alignment.CenterVertically) {
+                GlyphButton("share",tr("Поделиться снимком"),"camera.share",ready && !showOriginal) {
+                    state.exportPicture { shareFile(context,it,"image/png") }
+                }
+                val readText = tr("Перевод снимка")
+                TextButton(onClick={open("cameraText")},enabled=ready, contentPadding=PaddingValues(0.dp),
+                    modifier=Modifier.width(48.dp).testTag("camera.text").semantics { contentDescription=readText }) {
+                    Text("≡",fontSize=28.sp)
+                }
+            }
         }
     }
     val status:@Composable ()->Unit={
         if(frozen && state.checkAmounts) Note(tr("Сверьте с оригиналом сумму, валюту, вес или время."))
-        Text(if(state.busy)state.status else if(frozen) { state.cameraNotice ?: if(state.output.isBlank())tr("Текст не найден") else tr("Перевод снимка готов") } else if(state.planEnabled)tr("Сделайте или выберите снимок для отправки в ChatGPT.") else state.liveCameraMessage ?: tr("Наведите камеру на текст"),fontSize=12.sp,maxLines=2,modifier=Modifier.testTag("camera.status"))
+        if(permissionGranted || frozen || state.busy)Text(if(state.busy)state.status else if(frozen) { state.cameraNotice ?: if(state.output.isBlank())tr("Текст не найден") else tr("Перевод снимка готов") } else if(state.planEnabled)tr("Сделайте или выберите снимок для отправки в ChatGPT.") else state.liveCameraMessage ?: tr("Наведите камеру на текст"),fontSize=12.sp,maxLines=2,modifier=Modifier.testTag("camera.status"))
         if(state.planEnabled && frozen)state.chatNotice?.let { Note(it) }
         if(cameraStatus.error!=null)Text(tr("Камера недоступна. Повторите попытку или откройте галерею.","Camera unavailable. Try again or open the gallery."),fontSize=12.sp,color=Color(0xFFFFB65C),maxLines=2)
-        if(!permissionGranted)PermissionAccessNotice(tr("камере","camera"),cameraPermission,"camera.permission")
+        if(!permissionGranted && !frozen)PermissionAccessNotice(tr("Для съёмки разрешите доступ к камере. Галерея доступна без него."),cameraPermission,"camera.permission")
         ErrorText(state)
     }
     val zoomButtons:@Composable ()->Unit={
         listOf(1f,2f).forEach { factor -> TextButton(onClick={zoom=factor;camera.setZoom(factor)},enabled=factor<=cameraStatus.maxZoom,modifier=Modifier.size(44.dp).clip(CircleShape).background(if(zoom==factor)Color.White.copy(alpha=.25f) else Color.Transparent).testTag(if(factor==1f)"camera.zoom1" else "camera.zoom2")) { Text("${factor.toInt()}×",color=Color.White) } }
     }
+    // Only the live viewfinder belongs under the toolbars. Keep the entire frozen photo in view.
+    val photo: @Composable (Modifier) -> Unit = { frame ->
+        state.image?.let {
+            ZoomablePicture(it, state.ocrBlocks, state.translatedBlocks, frame.testTag("camera.frozen"), showOriginal)
+        }
+    }
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
         val landscape=maxWidth>maxHeight
-        if(frozen) {
-            ZoomablePicture(state.image!!,state.ocrBlocks,state.translatedBlocks,Modifier.fillMaxSize().testTag("camera.frozen"))
-        } else {
+        if (!frozen) {
             AndroidView(factory={camera.preview},modifier=Modifier.fillMaxSize().testTag("camera.preview").pointerInput(camera) { detectTapGestures { point -> camera.focus(point.x/size.width,point.y/size.height) } })
             state.liveCameraOverlay?.let { Image(it.asImageBitmap(),tr("Перевод"),contentScale=androidx.compose.ui.layout.ContentScale.Crop,modifier=Modifier.fillMaxSize()) }
         }
@@ -1041,15 +1491,33 @@ private const val settingsPrefix = "settings."
                         GlyphButton("history",tr("История переводов"),"camera.history") { open("history") }
                         GlyphButton("settings",tr("Настройки распознавания"),"camera.models") { open("ocrModels") }
                     }
-                    QuickPlanSwitch(state,locked=cameraStatus.capturing)
-                    Spacer(Modifier.weight(1f))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.Black.copy(alpha=.7f)).padding(8.dp)) {
-                        if(frozen) { status();actions() } else Row(verticalAlignment=Alignment.CenterVertically) { zoomButtons();Column(Modifier.weight(1f)) { status() } }
+                    if (frozen) {
+                        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            photo(Modifier.weight(1f).fillMaxHeight())
+                            Column(Modifier.weight(1f).fillMaxHeight()) {
+                                actions()
+                                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                                    status()
+                                    QuickPlanSwitch(state, locked = cameraStatus.capturing)
+                                }
+                            }
+                        }
+                    } else {
+                        QuickPlanSwitch(state,locked=cameraStatus.capturing)
+                        Spacer(Modifier.weight(1f))
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.Black.copy(alpha=.7f)).padding(8.dp),
+                            verticalAlignment=Alignment.CenterVertically) { zoomButtons();Column(Modifier.weight(1f)) { status() } }
                     }
                 }
                 Column(Modifier.width(88.dp).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(Color.Black.copy(alpha=.7f)),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(20.dp,Alignment.CenterVertically)) { shutter();galleryButton() }
             }
         } else {
+            // At large font scales the two control panels can consume the entire portrait photo.
+            val compactPhoto = frozen && maxHeight < 480.dp * LocalDensity.current.fontScale
+            val compactLive = !frozen && maxHeight < 480.dp * LocalDensity.current.fontScale
+            val compactControlsHeight = maxHeight * .40f
+            val footer = if (compactPhoto || compactLive) Modifier.heightIn(max=maxHeight * .48f)
+                .verticalScroll(rememberScrollState()) else Modifier
             Column(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha=.75f)).padding(horizontal=14.dp).padding(bottom=10.dp)) {
                     Row(verticalAlignment=Alignment.CenterVertically) {
@@ -1058,21 +1526,35 @@ private const val settingsPrefix = "settings."
                         GlyphButton("history",tr("История переводов"),"camera.history") { open("history") }
                         GlyphButton("settings",tr("Настройки распознавания"),"camera.models") { open("ocrModels") }
                     }
-                    QuickPlanSwitch(state,locked=cameraStatus.capturing)
-                    Row(verticalAlignment=Alignment.CenterVertically,content=languages)
+                    if(compactLive) {
+                        Column(Modifier.fillMaxWidth().heightIn(max=compactControlsHeight)
+                            .verticalScroll(rememberScrollState()).testTag("camera.compact.controls")) {
+                            QuickPlanSwitch(state,locked=cameraStatus.capturing)
+                            LanguagePairControls(state,open,camera=true)
+                        }
+                    } else {
+                        if (!compactPhoto) QuickPlanSwitch(state,locked=cameraStatus.capturing)
+                        LanguagePairControls(state,open,camera=true)
+                    }
                 }
-                Spacer(Modifier.weight(1f))
-                Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha=.8f)).padding(horizontal=20.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    if(frozen)Note(tr("Разведите пальцы, чтобы увеличить снимок")) else Row(verticalAlignment=Alignment.CenterVertically) { Text(tr("Коснитесь текста для фокуса"),fontSize=11.sp,modifier=Modifier.weight(1f));zoomButtons() }
+                if (frozen) photo(Modifier.weight(1f).fillMaxWidth()) else Spacer(Modifier.weight(1f))
+                Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha=.8f)).then(footer)
+                    .padding(horizontal=20.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    if(frozen && !compactPhoto) Note(tr("Разведите пальцы, чтобы увеличить снимок"))
+                    if(!frozen) Row(verticalAlignment=Alignment.CenterVertically) { Text(tr("Коснитесь текста для фокуса"),fontSize=11.sp,modifier=Modifier.weight(1f));zoomButtons() }
                     status()
                     if(frozen)actions()
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) { galleryButton();shutter();Spacer(Modifier.width(80.dp)) }
+                    if (compactPhoto) {
+                        QuickPlanSwitch(state, locked=cameraStatus.capturing)
+                        Note(tr("Разведите пальцы, чтобы увеличить снимок"))
+                    }
                 }
             }
         }
     }
 }
-@Composable private fun ZoomablePicture(bitmap:android.graphics.Bitmap,blocks:List<org.openoffline.translator.inference.OcrBlock> = emptyList(),translations:List<String> = emptyList(),modifier:Modifier=Modifier) {
+@Composable internal fun ZoomablePicture(bitmap:android.graphics.Bitmap,blocks:List<org.openoffline.translator.inference.OcrBlock> = emptyList(),translations:List<String> = emptyList(),modifier:Modifier=Modifier,showOriginal:Boolean=false) {
     var scale by remember(bitmap) { mutableFloatStateOf(1f) }
     var offset by remember(bitmap) { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
     BoxWithConstraints(modifier.clip(androidx.compose.ui.graphics.RectangleShape).pointerInput(bitmap) {
@@ -1082,9 +1564,33 @@ private const val settingsPrefix = "settings."
     },contentAlignment=Alignment.Center) {
         val ratio=bitmap.width.toFloat()/bitmap.height
         val imageWidth=minOf(maxWidth,maxHeight*ratio)
-        BoxWithConstraints(Modifier.width(imageWidth).aspectRatio(ratio).graphicsLayer(scaleX=scale,scaleY=scale,translationX=offset.x,translationY=offset.y)) {
-            Image(bitmap.asImageBitmap(),tr("Изображение с переводом"),modifier=Modifier.fillMaxSize())
-            blocks.zip(translations).forEach { (block,text) -> Text(text,fontSize=12.sp,color=Color.Black,modifier=Modifier.offset(x=maxWidth*block.left,y=maxHeight*block.top).width((maxWidth*(block.right-block.left)).coerceAtLeast(24.dp)).background(Color.White.copy(alpha=.93f))) }
+        BoxWithConstraints(Modifier.width(imageWidth).aspectRatio(ratio).graphicsLayer(scaleX=scale,scaleY=scale,translationX=offset.x,translationY=offset.y)) picture@{
+            Image(bitmap.asImageBitmap(), if (showOriginal) tr("Оригинал") else tr("Изображение с переводом"),
+                modifier=Modifier.fillMaxSize())
+            if (showOriginal || translations.isEmpty()) return@picture
+            val spaces = remember(blocks) { photoSpaces(blocks) }
+            val autoSize = remember { TextAutoSize.StepBased(1.sp, 12.sp, .25.sp) }
+            val lineHeight = with(LocalDensity.current) { 15.sp.toDp() }
+            blocks.zip(translations).forEachIndexed { index, (block, text) ->
+                if (text.isBlank()) return@forEachIndexed
+                val border = 1.dp
+                val left = (maxWidth * block.left - border).coerceIn(0.dp, maxWidth)
+                val space = spaces[index]
+                val right = maxWidth * space.right - border * 2
+                val bottom = maxHeight * space.bottom - border
+                // Shift up into the row gap before reducing the size of a label near the bottom.
+                val top = minOf(maxHeight * block.top - border, bottom - lineHeight)
+                    .coerceIn(maxHeight * space.top, maxHeight)
+                val availableWidth = (maxOf(right, maxWidth * block.right) - left).coerceIn(0.dp, maxWidth - left)
+                val availableHeight = (maxOf(bottom, maxHeight * block.bottom) - top).coerceIn(0.dp, maxHeight - top)
+                val width = (maxWidth * block.right + border - left).coerceIn(0.dp, availableWidth)
+                val height = (maxHeight * block.bottom + border - top).coerceIn(0.dp, availableHeight)
+                BasicText(text, style=TextStyle(color=Color.Black, fontSize=12.sp), autoSize=autoSize,
+                    maxLines=if (singlePhotoWord(text)) 1 else Int.MAX_VALUE,
+                    modifier=Modifier.absoluteOffset(left, top)
+                        .widthIn(min=width, max=availableWidth).width(IntrinsicSize.Max)
+                        .heightIn(min=height, max=availableHeight).background(Color.White).padding(border))
+            }
         }
     }
 }

@@ -974,6 +974,26 @@
     "es": "Eligiendo modelos",
     "tr": "Modeller seçiliyor"
   },
+  "Не удалось измерить скорость чтения памяти.": {
+    "en": "Couldn’t measure memory read speed.",
+    "es": "No se pudo medir la velocidad de lectura de la memoria.",
+    "tr": "Bellek okuma hızı ölçülemedi."
+  },
+  "Не удалось оценить скорость перевода.": {
+    "en": "Couldn’t estimate translation speed.",
+    "es": "No se pudo estimar la velocidad de traducción.",
+    "tr": "Çeviri hızı tahmin edilemedi."
+  },
+  "Не удалось оценить скорость распознавания речи.": {
+    "en": "Couldn’t estimate speech recognition speed.",
+    "es": "No se pudo estimar la velocidad del reconocimiento de voz.",
+    "tr": "Konuşma tanıma hızı tahmin edilemedi."
+  },
+  "Можно нажать «Позже». Для текущей пары языков уже доступен перевод без интернета на вкладке «Текст».": {
+    "en": "You can tap Later. The Text tab works offline with your current languages.",
+    "es": "Puedes pulsar «Más tarde». La pestaña «Texto» funciona sin conexión con tus idiomas actuales.",
+    "tr": "«Daha sonra» seçeneğine dokunabilirsiniz. «Metin» sekmesi mevcut dillerinizle çevrimdışı çalışır."
+  },
   "Не все проверки завершились. Можно повторить их позже.": {
     "en": "Some checks could not finish. You can try again later.",
     "es": "No se completaron todas las pruebas. Puedes repetirlas más tarde.",
@@ -1048,5 +1068,55 @@
     "en": "Index 9B supports 150 languages.",
     "es": "Index 9B admite 150 idiomas.",
     "tr": "Index 9B 150 dili destekler."
+  },
+  "Для съёмки разрешите доступ к камере. Галерея доступна без него.": {
+    "en": "Allow camera access to take photos. You can still use the gallery.",
+    "es": "Permite el acceso a la cámara para hacer fotos. Puedes usar la galería sin permiso.",
+    "tr": "Fotoğraf çekmek için kamera erişimine izin verin. Galeriyi izin vermeden de kullanabilirsiniz."
+  },
+  "Для записи разрешите доступ к микрофону. Аудиофайл можно открыть без него.": {
+    "en": "Allow microphone access to record. You can still open an audio file.",
+    "es": "Permite el acceso al micrófono para grabar. Puedes abrir un archivo de audio sin permiso.",
+    "tr": "Kayıt için mikrofon erişimine izin verin. İzin vermeden de ses dosyası açabilirsiniz."
+  },
+  "Открыть настройки Android": {
+    "en": "Open Android settings",
+    "es": "Abrir ajustes de Android",
+    "tr": "Android ayarlarını aç"
+  },
+  "Разрешить доступ": {
+    "en": "Allow access",
+    "es": "Permitir acceso",
+    "tr": "Erişime izin ver"
+  },
+  "Настройки сети": {
+    "en": "Network settings",
+    "es": "Ajustes de red",
+    "tr": "Ağ ayarları"
+  },
+  "Подключитесь к Wi-Fi или мобильной сети. Вернитесь в Kat и нажмите «Скачать».": {
+    "en": "Connect to Wi-Fi or mobile data. Return to Kat and tap Download.",
+    "es": "Conéctate a una red Wi-Fi o móvil. Vuelve a Kat y pulsa Descargar.",
+    "tr": "Wi-Fi veya mobil ağa bağlanın. Kat’a dönüp İndir’e dokunun."
+  },
+  "Уведомить о готовности моделей": {
+    "en": "Notify me when models are ready",
+    "es": "Avisarme cuando los modelos estén listos",
+    "tr": "Modeller hazır olduğunda bana bildir"
+  },
+  "Уведомления о готовности моделей необязательны.": {
+    "en": "Model downloads work without notifications.",
+    "es": "Puedes descargar modelos sin activar las notificaciones.",
+    "tr": "Modelleri bildirimleri açmadan indirebilirsiniz."
+  },
+  "Можно свернуть приложение. Пока идёт загрузка, не смахивайте его из списка недавних.": {
+    "en": "You can leave the app. Keep it in Recents until the download finishes.",
+    "es": "Puedes salir de la aplicación. No la quites de Recientes hasta que termine la descarga.",
+    "tr": "Uygulamadan çıkabilirsiniz. İndirme bitene kadar uygulamayı son kullanılanlardan kaldırmayın."
+  },
+  "Нет активных загрузок": {
+    "en": "No active downloads",
+    "es": "No hay descargas activas",
+    "tr": "Etkin indirme yok"
   }
 }

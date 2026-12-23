@@ -18,6 +18,7 @@ import OfflineCore
     @Published var forceOpenOCR = false
     @Published private(set) var frozen: UIImage?
     @Published private(set) var overlay: UIImage?
+    @Published private(set) var cameraDenied = false
     @Published private(set) var error: String?
     @Published private(set) var message: String?
     @Published private(set) var engine = ""
@@ -78,7 +79,10 @@ import OfflineCore
         overlayTask = Task {
             while let job = pendingOverlay {
                 pendingOverlay = nil
-                let image = await Task.detached(priority: .userInitiated) { CameraOverlay.render(size: job.size, blocks: job.blocks) }.value
+                let screen = isSharedScreen ? frame : nil
+                let image = await Task.detached(priority: .userInitiated) {
+                    CameraOverlay.render(size: job.size, blocks: job.blocks, screenshot: screen)
+                }.value
                 if job.revision == overlayRevision && job.scene == scene { overlay = image }
             }
             overlayTask = nil
@@ -94,6 +98,7 @@ import OfflineCore
     }
     private var missingTranslator: String { L10n.text("Сначала скачайте модель перевода в разделе «Модели».") }
     var status: String {
+        if cameraDenied && frozen == nil { return CameraError.cameraDenied.localizedDescription }
         if router.enabled {
             if frozen == nil { return L10n.text("Сделайте или выберите снимок для отправки в ChatGPT.") }
             if recognizing { return L10n.text("Распознаю текст…") }
@@ -127,8 +132,7 @@ import OfflineCore
             guard translation.ready || router.enabled else { active = false; return }
             // Closing invalidates any pending raster. Rebuild a retained photo's overlay on return.
             if frozen != nil { scheduleOverlay(translation.translated) }
-            do { if frozen == nil { try await capture.start() }; if id != generation || Task.isCancelled { await capture.stop() } }
-            catch { if id == generation { self.error = error.localizedDescription } }
+            if frozen == nil { await startCapture() }
         }
         startup = task; await task.value
     }
@@ -141,6 +145,53 @@ import OfflineCore
         if needsOpenModel && packages.ocr(source)?.installedURL == nil { return }
         recognize(image, signature: signature)
     }
+    @Published private(set) var screenID: UUID?
+    private var screenPending = false
+    var isSharedScreen: Bool { screenID != nil }
+    var screenNeedsPermission: Bool { isSharedScreen && router.enabled && selectedGeneration != router.generation }
+
+    /// The screen is already frozen when open() starts. No permission request,
+    /// live capture, automatic photo export or automatic history snapshot.
+    func stageScreen(_ image: CGImage) {
+        cameraDenied = false
+        screenID = UUID()
+        screenPending = true
+        selectedGeneration = nil
+        scene += 1
+        frame = image
+        frozen = UIImage(cgImage: image)
+        frameSignature = []
+        overlay = nil
+        error = nil
+        message = nil
+        needsDirection = false
+        translation.clearScene()
+    }
+
+    func discardScreen() {
+        guard isSharedScreen else { return }
+        screenID = nil
+        screenPending = false
+        selectedGeneration = nil
+        scene += 1
+        frame = nil
+        frozen = nil
+        overlay = nil
+        needsDirection = false
+        translation.clearScene()
+    }
+
+    func translatePendingScreen(confirmed: Bool = false) async {
+        guard active, isSharedScreen, !opening else { return }
+        if screenNeedsPermission {
+            guard confirmed else { screenPending = true; return }
+            selectedGeneration = router.generation
+        }
+        guard screenPending || confirmed else { return }
+        screenPending = false
+        await changedOptions()
+    }
+
     func chooseDirection(_ language: SpeechLanguage) {
         guard needsDirection, let pair, pair.other(than: language) != nil,
               let image = frozen?.cgImage, !recognizing, active else { return }
@@ -256,6 +307,9 @@ import OfflineCore
     }
     private func usePicture(_ image: CGImage) async {
         guard active else { return }
+        cameraDenied = false
+        screenID = nil
+        screenPending = false
         selectedGeneration = router.generation
         scene += 1; let sceneID = scene; frozen = UIImage(cgImage: image); frame = image; frameSignature = []; overlay = nil; message = nil; translation.clearScene()
         ocrTask?.cancel(); await ocrTask?.value
@@ -284,21 +338,40 @@ import OfflineCore
         needsDirection = false
         scene += 1; let sceneID = scene; ocrTask?.cancel(); await ocrTask?.value
         guard active, sceneID == scene else { return }
+        screenID = nil
+        screenPending = false
         frozen = nil; frame = nil; overlay = nil; error = nil; message = nil; anchor = []; readingOrderFallback = false; translation.clearScene()
-        do { try await capture.start(); if !active { await capture.stop() } } catch { self.error = error.localizedDescription }
+        await startCapture()
+    }
+    private func startCapture() async {
+        let id = generation
+        cameraDenied = false
+        do {
+            try await capture.start()
+            if id != generation || !active || frozen != nil || Task.isCancelled { await capture.stop() }
+        } catch {
+            guard id == generation, active, frozen == nil, !Task.isCancelled else { return }
+            // Keep the translator active so PhotosPicker can still import a single image.
+            if case CameraError.cameraDenied = error { cameraDenied = true }
+            else { self.error = error.localizedDescription }
+        }
     }
     private func archiveResultIfNeeded() {
-        guard let history, frozen != nil, translation.complete, archivedScene != scene, let frame, !translation.translated.isEmpty else { return }
+        guard !isSharedScreen, let history, frozen != nil, translation.complete, archivedScene != scene, let frame, !translation.translated.isEmpty else { return }
         let id = scene, blocks = translation.translated, source = source, target = target, previous = archiving
         archivedScene = id
+        let recording = history.imageArchiveOptions
+        guard recording.text || recording.image else { return }
         archiving = Task {
-            // Compositing and PNG encoding of a photo up to 3072 px held the main actor for hundreds of ms.
-            // Render from the final blocks (the shown overlay may still be rendering) and keep archive order (audit 22.10, iOS C1).
+            // Render from immutable final blocks, off the main actor, only if image
+            // retention is enabled. Preserve text history even without a JPEG.
             await previous?.value
-            let png = await Task.detached(priority: .utility) {
-                CameraOverlay.composite(frame, overlay: CameraOverlay.render(size: CGSize(width: frame.width, height: frame.height), blocks: blocks)).jpegData(compressionQuality: CameraOverlay.photoQuality)
-            }.value
-            guard let png else { return }
+            let png: Data?
+            if recording.image && history.imageArchiveOptions.image {
+                png = await Task.detached(priority: .utility) {
+                    CameraOverlay.composite(frame, overlay: CameraOverlay.render(size: CGSize(width: frame.width, height: frame.height), blocks: blocks)).jpegData(compressionQuality: CameraOverlay.photoQuality)
+                }.value
+            } else { png = nil }
             do { try await history.saveImage(png, blocks: blocks, source: source, target: target) }
             catch { if scene == id { self.error = error.localizedDescription } }
         }
@@ -306,9 +379,9 @@ import OfflineCore
     /// Export the completed blocks, independently of a preview raster that may still be rendering.
     func renderedPicture() async throws -> UIImage {
         guard canSave, let frame else { throw CameraError.image }
-        let blocks = translation.translated
+        let blocks = translation.translated, screen = isSharedScreen ? frame : nil
         return await Task.detached(priority: .userInitiated) {
-            let overlay = CameraOverlay.render(size: CGSize(width: frame.width, height: frame.height), blocks: blocks)
+            let overlay = CameraOverlay.render(size: CGSize(width: frame.width, height: frame.height), blocks: blocks, screenshot: screen)
             return CameraOverlay.composite(frame, overlay: overlay)
         }.value
     }
@@ -333,7 +406,12 @@ import OfflineCore
         activation.invalidate()
         if let closing { await closing.value; return }
         archiveResultIfNeeded()
+        if isSharedScreen, !translation.complete || translation.working || recognizing {
+            screenPending = true
+            selectedGeneration = nil
+        }
         let retained = archivedScene == scene
+        cameraDenied = false
         active = false; generation += 1; scene += 1; if retained { archivedScene = scene }; startup?.cancel(); ocrTask?.cancel()
         let starting = startup, recognizing = ocrTask
         let task = Task {

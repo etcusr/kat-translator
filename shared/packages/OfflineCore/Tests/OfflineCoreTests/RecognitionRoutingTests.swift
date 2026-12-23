@@ -152,3 +152,26 @@ final class ModelMemoryAdviceTests: XCTestCase {
         XCTAssertFalse(ModelMemoryAdvice.recommended(.gemma4B, physicalMemory: 4_000_000_000))
     }
 }
+
+final class TranslationQualitySwitchTests: XCTestCase {
+    func testVisibilityAndModelReadiness() {
+        func option(_ desktop:Bool,_ probe:Bool,_ ready:Bool,_ compact:Bool=true,
+                    _ selected:Bool=false,_ online:Bool=false,_ busy:Bool=false) -> TranslationQualitySwitch {
+            TranslationQualitySwitch(desktop:desktop,mobileProbePassed:probe,indexSelected:selected,
+                indexReady:ready,compactReady:compact,online:online,busy:busy)
+        }
+        XCTAssertFalse(option(false,false,true).visible)
+        XCTAssertFalse(option(false,false,true).enabled)
+        XCTAssertTrue(option(true,false,false).visible)
+        XCTAssertFalse(option(true,false,false).enabled)
+        XCTAssertTrue(option(false,true,false).visible)
+        XCTAssertFalse(option(false,true,false).enabled)
+        XCTAssertTrue(option(false,true,true).enabled)
+        XCTAssertFalse(option(false,true,true,false).enabled)
+        XCTAssertFalse(option(true,false,true,true,true,true).enabled)
+        XCTAssertFalse(option(true,false,true,true,true,false,true).enabled)
+        XCTAssertTrue(option(true,false,true,true,true).checked)
+        XCTAssertEqual(option(true,false,true,true,true).selection,.index9B)
+        XCTAssertEqual(option(true,false,true).selection,.voxNexus)
+    }
+}

@@ -1,0 +1,59 @@
+# Each section starts with its name and expected sequence of block identifiers.
+# The following lines give the input order. Coordinates are left, top, right, bottom in thousandths.
+# Source strings are literal except for \n, a line break within a single OCR block.
+
+document H A B C D F
+H 60 20 940 90 Daily transport bulletin
+A 60 170 430 270 First paragraph on the left.\nIt continues here.
+B 60 370 440 445 Next paragraph on the left.
+C 550 169 925 240 Start of the right column.
+D 550 360 930 437 End of the right column.
+F 60 835 940 895 All routes open on Sunday.
+
+single A B C D E F
+A 80 35 835 93 Chapter one
+B 85 122 940 192 Ordinary text with 12.50 and 3,25.\nA line break.
+C 89 275 769 340 Coffee
+D 80 390 310 430 Tea
+E 90 565 275 601 Water
+F 86 675 250 719 Rice
+
+grid A B C D E F
+B 600 101 755 149 Tea
+A 90 105 270 153 Coffee
+C 93 236 210 285 Milk
+D 601 238 762 289 Water
+F 603 373 706 424 Rice
+E 95 377 278 425 Bread
+
+mild-tilt A B C D E F
+B 604 100 705 151 12.50
+A 91 115 252 164 Coffee
+D 597 235 744 289 1,30
+C 84 249 222 299 Tea
+F 590 364 729 414 03:05
+E 77 378 259 429 Milk
+
+rtl B A D C F E
+A 205 100 403 150 ١٢٫٥٠
+B 640 104 897 153 قهوة
+D 722 232 898 282 حليب
+C 260 237 401 283 2.75
+E 244 361 404 411 2026/12
+F 730 365 890 414 شاي
+
+steep-tilt A B C D E F
+A 142 48 442 112 Coffee
+B 715 83 890 141 Tea
+C 147 450 338 507 Milk
+D 618 480 879 543 Water
+E 66 853 314 910 Bread
+F 610 880 798 939 Rice
+
+column-major A B C D E F
+A 81 90 286 140 Coffee
+B 88 220 190 273 Milk
+C 87 365 275 413 Bread
+D 587 88 709 137 Tea
+E 589 215 762 264 Water
+F 592 362 723 410 Rice

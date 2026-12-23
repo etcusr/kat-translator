@@ -103,9 +103,54 @@ public extension ImageTextLayout {
 
         switch order {
         case .standard: return nil
-        case .table: return tableOrder(input)
+        case .table: return shortGridRows(input) ?? tableOrder(input)
         case .columns: return columnOrder(input)
         }
+    }
+
+    /// Small, complete two-cell rows can have differently sized glyph bounds.
+    /// Keep a strict geometry and script gate: do not infer tables from prose,
+    /// numbers alone, separate columns, or scripts whose direction is uncertain.
+    static func shortGridRows(_ input: [ImageTextBlock]) -> [ImageTextBlock]? {
+        guard (6...256).contains(input.count), input.count.isMultiple(of: 2) else { return nil }
+        var hasLetter = false
+        for block in input {
+            let b = block.box, text = block.text
+            guard !text.isEmpty, text.utf16.count <= 32, !text.contains(where: \.isWhitespace),
+                  b.x.isFinite, b.y.isFinite, b.width.isFinite, b.height.isFinite,
+                  b.width > 0, b.height > 0 else { return nil }
+            for scalar in text.unicodeScalars {
+                if unsupportedReadingDirection(scalar) { return nil }
+                if scalar.properties.isAlphabetic {
+                    switch scalar.value {
+                    case 0x0041...0x024F, 0x0370...0x052F, 0x1E00...0x1FFF, 0xA640...0xA69F:
+                        hasLetter = true
+                    default: return nil
+                    }
+                }
+            }
+        }
+        guard hasLetter else { return nil }
+        let sorted = input.sorted { $0.box.y == $1.box.y ? byX($0, $1) : $0.box.y < $1.box.y }
+        var left: [ImageTextBlock] = [], right: [ImageTextBlock] = []
+        var previousBottom = 0.0
+        for i in stride(from: 0, to: sorted.count, by: 2) {
+            let a = sorted[i], b = sorted[i+1]
+            let top = min(a.box.y, b.box.y)
+            let bottom = max(a.box.y+a.box.height, b.box.y+b.box.height)
+            let overlap = min(a.box.y+a.box.height, b.box.y+b.box.height) - max(a.box.y,b.box.y)
+            guard top >= previousBottom, overlap >= max(a.box.height,b.box.height)*0.5 else { return nil }
+            previousBottom = bottom
+            if a.box.x < b.box.x { left.append(a); right.append(b) }
+            else { left.append(b); right.append(a) }
+        }
+        func aligned(_ column: [ImageTextBlock]) -> Bool {
+            let starts = column.map { $0.box.x }, ends = column.map { $0.box.x+$0.box.width }
+            return min(starts.max()!-starts.min()!, ends.max()!-ends.min()!) < 0.025
+        }
+        guard left.map({ $0.box.x+$0.box.width }).max()! < right.map({ $0.box.x }).min()!,
+              aligned(left), aligned(right) else { return nil }
+        return zip(left, right).flatMap { [$0.0, $0.1] }
     }
 
     private static func centerY(_ b: ImageTextBlock) -> Double { b.box.y + b.box.height / 2 }

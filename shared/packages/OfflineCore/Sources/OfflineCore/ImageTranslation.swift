@@ -28,9 +28,31 @@ public struct TranslatedImageBlock: Sendable {
     private var displayPartials = false
     public private(set) var model: TranslationModel = .index9B
     private var partialRequest: UUID?
+    private struct DisplayKey: Hashable {
+        let text: String
+        let x: Double, y: Double, width: Double, height: Double
+        init(_ text: String, _ box: ImageTextBox) {
+            self.text = text; x = box.x; y = box.y; width = box.width; height = box.height
+        }
+    }
     public var displayedBlocks: [TranslatedImageBlock] {
-        blocks.compactMap { block in
-            if let finished = translated.first(where: { $0.original == block.text && $0.box == block.box }) { return finished }
+        // A small scene avoids hash-table allocation. Dense OCR pages should
+        // not scan every finished box again for every displayed box.
+        if blocks.count <= 64 || translated.count <= 64 {
+            return blocks.compactMap { block in
+                if let finished = translated.first(where: { $0.original == block.text && $0.box == block.box }) { return finished }
+                if let partialTranslation, partialTranslation.original == block.text, partialTranslation.box == block.box { return partialTranslation }
+                return nil
+            }
+        }
+        var finished: [DisplayKey: TranslatedImageBlock] = [:]
+        finished.reserveCapacity(translated.count)
+        for block in translated {
+            let key = DisplayKey(block.original, block.box)
+            if finished[key] == nil { finished[key] = block } // Preserve first-match semantics.
+        }
+        return blocks.compactMap { block in
+            if let result = finished[DisplayKey(block.text, block.box)] { return result }
             if let partialTranslation, partialTranslation.original == block.text, partialTranslation.box == block.box { return partialTranslation }
             return nil
         }

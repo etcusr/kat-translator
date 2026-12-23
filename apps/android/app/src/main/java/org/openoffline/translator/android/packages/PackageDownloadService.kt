@@ -57,9 +57,9 @@ class PackageDownloadService : Service() {
         latestStartId = startId
         val id = intent?.getStringExtra(PACKAGE_ID)
         when (intent?.action) {
-            START -> if (id != null) { requested += id; repository.start(id) }
+            START -> if (id != null) { requested += id; repository.start(id, DownloadAccess.allowCellular(this)) }
             START_BATCH -> intent.getStringArrayListExtra(PACKAGE_IDS)?.distinct()?.forEach {
-                requested += it; repository.start(it)
+                requested += it; repository.start(it, intent.getBooleanExtra(ALLOW_METERED, false))
             }
             IMPORT -> if (id != null && intent.data != null) { requested += id; repository.importFile(id, intent.data!!) }
             PAUSE_ALL -> pauseAll()
@@ -165,6 +165,7 @@ class PackageDownloadService : Service() {
         const val CANCEL_ALL = "org.openoffline.packages.CANCEL_ALL"
         const val PACKAGE_ID = "packageId"
         const val PACKAGE_IDS = "packageIds"
+        const val ALLOW_METERED = "allowMetered"
         private const val CHANNEL = "model-downloads"
         private const val ONGOING_ID = 7410
     }

@@ -73,6 +73,11 @@ final class RoutedTranslationBackend: TranslationBackend, @unchecked Sendable {
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
         try await active.translate(text: text, source: source, target: target, progress: progress, partial: partial)
     }
+    func translateProvisional(text: String, source: SpeechLanguage, target: SpeechLanguage,
+                              progress: @escaping @Sendable (TranslationProgress) -> Void,
+                              partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
+        try await active.translateProvisional(text: text, source: source, target: target, progress: progress, partial: partial)
+    }
     func translate(text: String, source: SpeechLanguage, target: SpeechLanguage, document: TranslationDocument,
                    progress: @escaping @Sendable (TranslationProgress) -> Void,
                    partial: @escaping @Sendable (String) -> Void) async throws -> TranslationResult {
