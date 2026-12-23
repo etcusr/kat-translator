@@ -81,7 +81,7 @@ To translate a saved screenshot in the current iOS source build, open Settings �
 - History of text, original recordings, synthesized speech and images, depending on settings. On iOS, tap Show full text to expand a long entry. Both copy buttons include the entire text even while collapsed.
 - Original and translated audio playback, pause/speed controls, copying and system sharing.
 - Russian, English, Spanish and Turkish interfaces.
-- In the [direct Mac build](docs/macos/README.md), press **⌥1** for selected text, **⌥2** for a screen region or **⌥3** for clipboard text. Customize these shortcuts in Kat. On first use, Kat helps you allow selection access for the apps you choose.
+- In the [direct Mac build](docs/macos/README.md), **⌥1** translates selected text or opens quick entry/dictation when nothing is selected; **⌥2** translates a screen region. The final quick translation is copied automatically. In the Mac App Store build, selection is passed through macOS Services; use the service menu if the source app does not honor its shortcut. Customize the available shortcuts in Kat.
 
 The main voice workflow processes a recording after it stops. Recognition previews do not imply verified simultaneous conversation translation. Speed, quality and features are not guaranteed to be identical across all three platforms.
 

@@ -12,9 +12,9 @@
 
 [Mac working checklist](ROADMAP.md)
 
-**Direct build from source.** Already copied the text? Click the clipboard translation button in the guide to stop waiting for access and translate the current clipboard. Otherwise close the guide, return to your text and press ⌘C, then ⌥3 or your custom shortcut. You can also paste into Text in Kat with ⌘V. If the clipboard is empty or contains only whitespace, open **Text** and type in the left field, **Original text**. With the translator ready, press Enter or your configured shortcut, or click Translate.
+**Direct quick entry.** If the text is already copied, open ⌥1 with no selection, paste with ⌘V, and press Enter or Translate. A separate clipboard translation shortcut is no longer needed. You can also use Text in the main window.
 
-**Manual check on macOS 27.3.** Use an isolated direct build with a local model. Copy test phrase A, select B in an editor and press ⌥1. On first use without access, expect no automatic translation. Click the clipboard button and expect one translation of A. Returning from Settings must not translate B. Separately decline access and try ⌘C then ⌥3. With existing editor access, ⌥1 should translate B without changing the clipboard. Do not reset permissions.
+**Manual check on macOS 27.3 (1.6.0).** Use an isolated direct build with a local model. Select the synthetic phrase in an editor, press ⌥1, and grant the requested source-app permission if necessary. Check that the completed translation is copied. Then clear the selection, press ⌥1, enter another phrase, and translate. Do not reset permissions.
 
 **20 December 2026 · [Mac App Store 1.5.0 (97)](../publication/kat-apple-1.5.0-90-97-2026-12-20.md) · Waiting for Review.** Build 97 replaced 96 in App Review. It includes the optional MakHam voice, better handling of hotel names and check-in times for Russian to Thai, sentence-by-sentence playback of long translations and a larger menu bar icon.
 
@@ -30,7 +30,7 @@ The original [1.5.0 (96)](../publication/kat-1.5.0-2026-12-20.md) submission was
 
 **Brave check.** With access revoked on macOS 27.3, ⌥1 opened Settings. After approval, Kat translated the selected text automatically. Pressing ⌥1 again during setup keeps the original request. Other apps may expose selections differently.
 
-The 1.4.1 (93) store build receives selections through [macOS Services](../KAT_DEVELOPMENT.md#permissions-on-mac). Some browsers display a service without handling ⌥1. In that case, use the menu command or copy the text and press ⌥3.
+The Mac App Store build receives selections through [macOS Services](../KAT_DEVELOPMENT.md#permissions-on-mac). Some browsers display a service without handling ⌥1. In that case, use the service menu command, or copy text and paste it into the Text workspace. The 1.6.0 Kat menu can also open quick input. Earlier ⌥3 guidance applied to older releases.
 
 **17 December 2026 · Image and Voice.** Mac App Store package 1.4.1 (93) includes the updates to both screens.
 
