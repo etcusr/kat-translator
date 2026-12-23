@@ -398,7 +398,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
-| Android | **0.7.0 / code30**, кандидат | Android 12+, arm64-v8a | Публичная 0.6.1 (29) остаётся до публикации подписанного APK. |
+| Android | **0.7.0 / code30**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
 | iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Кандидат; публичная 1.5.0 подтверждена 23 декабря, новая загрузка впереди. |
 | Mac современный | **1.6.0 / build132** | macOS 27+, Apple Silicon | Кандидаты Store и Direct, ещё не опубликованы. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). Автоматический выпуск. |

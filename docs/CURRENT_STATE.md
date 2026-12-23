@@ -398,7 +398,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.7.0 / code30**, source candidate | Android 12+, arm64-v8a | Public 0.6.1 (29) remains available until the new signed APK is published. |
+| Android | **0.7.0 / code30**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
 | iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Candidate; public 1.5.0 verified 23 December, new upload pending. |
 | Mac modern | **1.6.0 / build132** | macOS 27+, Apple Silicon | Store and direct candidates; neither published yet. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-apple-1.5.0-90-97-2026-12-20.md). Automatic release. |

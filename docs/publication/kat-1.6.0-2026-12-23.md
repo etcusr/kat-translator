@@ -2,7 +2,7 @@
 
 **English** | [Русский](kat-1.6.0-2026-12-23.ru.md)
 
-Candidates: iPhone/iPad and Mac App Store 1.6.0 (132), Android 0.7.0 (30), direct Mac 1.6.0. Builds, signing, upload and public availability are separate gates; this is not yet a publication confirmation.
+Candidates: iPhone/iPad and Mac App Store 1.6.0 (132), Android 0.7.0 (30), direct Mac 1.6.0. Builds, signing, upload and availability are separate gates. **Android published:** [APK and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). Same signing certificate as 0.6.1; in-place upgrade and launch checked on an isolated emulator. Apple builds remain candidates.
 
 ## What's new
 - Mac: translate a selection in a floating window, without replacing the main workspace. Use Option-1 in the direct build with permission; in the App Store build use the source app's Translate in Kat translator Service (Option-1 when the app honors that shortcut). Without a selection, Quick translation has an editable text field and an optional microphone for dictation. Translate or Enter copies the completed translation. The movable/resizable panel remembers position, manual size, languages and automatic playback; selected text sizing adapts to content.

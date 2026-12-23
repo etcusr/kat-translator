@@ -4,7 +4,7 @@
 
 **Новые кандидаты — [что нового](docs/publication/kat-1.6.0-2026-12-23.ru.md).** Apple 1.6.0 (132), Android 0.7.0 (30). Ссылки ниже ведут на последние опубликованные выпуски до проверки новых пакетов.
 
-**Android 0.6.1 (29)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+**Android 0.7.0 (30)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

@@ -2,13 +2,13 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.6.1 (29)](https://github.com/etcusr/kat-translator/releases/download/android-v0.6.1/kat-translator-0.6.1-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.6.1)
+[Download Kat 0.7.0 (30)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.0/kat-translator-0.7.0-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0)
 
-Install the APK over the official 0.6.0 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
+Install the APK over the official 0.6.1 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
-Requires Android 12 or later and 64-bit ARM. The APK is about 546 MB. Leave extra space for language and voice downloads.
+Requires Android 12 or later and 64-bit ARM. The APK is about 548 MB. Leave extra space for language and voice downloads.
 
 1. Open the downloaded APK. If Android asks, allow installs from the app that opened this file. You can revoke that permission after installation.
 2. A development build with a different signature may block an in-place update. Save important translations before changing builds. Uninstalling can erase history and downloaded models.
@@ -22,7 +22,7 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`1f6b6fbc5098f92849b3c499a5a8deb5964953aa1b829d404f2f6077288c6878`
+`5f0c1c29b007bd521f2b51c8925bab7f916df1343c147978bf03fdc68e413cc6`
 
 ## Building on Apple Silicon
 
