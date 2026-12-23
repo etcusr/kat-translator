@@ -62,7 +62,6 @@ const androidFeatures = {
 };
 const iosFeatures = {
   "ios-paragraphs": "02-en-paragraphs-result-with-source.png",
-  "ios-screen": "08-en-actual-screen-translation-overlay.png",
   "ios-screen-text": "09-en-actual-screen-translation-text.png",
   "ios-screen-setup": "04-en-screen-shortcut-setup.png",
   "ios-shortcuts": "06-en-shortcuts-text-speech.png",
