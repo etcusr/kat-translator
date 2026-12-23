@@ -1478,6 +1478,64 @@ final class MacUITests: XCTestCase {
         app.terminate()
     }
 
+    @MainActor func testDesktopTwoWayToggleSharesHeaderAcrossModes() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO",
+            "-ApplePersistenceIgnoreState", "YES", "-appInterfaceLanguage", "en",
+            "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-twoWayTranslation", "YES", "-recognitionPreference", "whisper",
+            "-selectedTranslationModel", "voxnexus-mt-06b-q4-0", "-automaticSpeechVoice", "NO", "-automaticSpeechText", "NO",
+            "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-historyRecordImages", "NO"]
+        app.launch()
+        defer { app.terminate() }
+        XCTAssertTrue(app.buttons["mode.voice"].waitForExistence(timeout: 30))
+        for mode in ["voice", "text", "camera", "voice"] {
+            app.buttons["mode." + mode].click()
+            let toggle = app.checkBoxes.matching(identifier: "language.twoWay")
+            let speech = app.checkBoxes["language.automaticSpeech"]
+            let quality = app.checkBoxes["translation.highAccuracy"]
+            let source = app.buttons["language.source"]
+            let target = app.buttons["language.target"]
+            XCTAssertTrue(toggle.firstMatch.waitForExistence(timeout: 10), mode)
+            XCTAssertEqual(toggle.count, 1, mode + ": no duplicate direction control")
+            XCTAssertEqual(speech.exists, mode != "camera", mode)
+            XCTAssertTrue(quality.exists, mode)
+            XCTAssertTrue(source.exists && target.exists, mode)
+            XCTAssertLessThanOrEqual(toggle.firstMatch.frame.maxY, source.frame.minY, mode + ": header above languages")
+            XCTAssertLessThanOrEqual(toggle.firstMatch.frame.maxY, target.frame.minY, mode + ": header above languages")
+            // At a wide window the controls form a left-aligned vertical group;
+            // the supported narrow window instead uses a single horizontal row.
+            if mode == "camera" {
+                if abs(toggle.firstMatch.frame.midY - quality.frame.midY) > 4 {
+                    XCTAssertEqual(toggle.firstMatch.frame.minX, quality.frame.minX, accuracy: 3, mode)
+                    XCTAssertLessThan(toggle.firstMatch.frame.midY, quality.frame.midY, mode)
+                } else {
+                    XCTAssertLessThan(toggle.firstMatch.frame.minX, quality.frame.minX, mode)
+                }
+            } else if abs(speech.frame.midY - quality.frame.midY) > 4 {
+                XCTAssertEqual(toggle.firstMatch.frame.minX, speech.frame.minX, accuracy: 3, mode)
+                XCTAssertEqual(toggle.firstMatch.frame.minX, quality.frame.minX, accuracy: 3, mode)
+                XCTAssertGreaterThan(toggle.firstMatch.frame.midY, speech.frame.midY, mode)
+                XCTAssertLessThan(toggle.firstMatch.frame.midY, quality.frame.midY, mode)
+            } else {
+                XCTAssertEqual(toggle.firstMatch.frame.midY, speech.frame.midY, accuracy: 4, mode)
+                XCTAssertEqual(toggle.firstMatch.frame.midY, quality.frame.midY, accuracy: 4, mode)
+            }
+        }
+        app.buttons["mode.camera"].click()
+        XCTAssertTrue(app.buttons["Open image…"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.checkBoxes["language.automaticSpeech"].exists)
+        let cameraToggle = app.checkBoxes["language.twoWay"]
+        XCTAssertTrue(cameraToggle.isEnabled)
+        let oldValue = String(describing: cameraToggle.value ?? "")
+        cameraToggle.click()
+        let changed = String(describing: cameraToggle.value ?? "")
+        XCTAssertNotEqual(changed, oldValue)
+        app.buttons["mode.text"].click()
+        XCTAssertEqual(String(describing: app.checkBoxes["language.twoWay"].value ?? ""), changed)
+    }
+
     func testDesktopPolish() {
         let app = XCUIApplication()
         app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-AppleLanguages", "(en)"]

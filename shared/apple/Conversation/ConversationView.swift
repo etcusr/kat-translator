@@ -801,13 +801,13 @@ struct ConversationView: View {
     @ViewBuilder private func desktopOptions(horizontal: Bool = false) -> some View {
         let layout = horizontal ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
         layout {
-            if input != .camera {
-                automaticSpeechControl
-                if input == .voice && model.offersTwoWay(model.languages, mode: .voice) {
-                    Toggle(L10n.text("Перевод в обе стороны"), isOn: $model.languages.twoWay).font(AppPlatform.settingsRowFont)
-                        .accessibilityIdentifier("language.twoWay")
-                        .disabled(busy)
-                }
+            if input != .camera { automaticSpeechControl }
+            let directionMode: TranslationInput = input == .camera ? .camera : (input == .voice ? .voice : .text)
+            if (input != .camera || !imageModel.detectsForPrimary),
+               model.offersTwoWay(model.languages, mode: directionMode) {
+                Toggle(L10n.text("Перевод в обе стороны"), isOn: $model.languages.twoWay).font(AppPlatform.settingsRowFont)
+                    .accessibilityIdentifier("language.twoWay")
+                    .disabled(input == .camera ? (imageModel.opening || imageModel.recognizing || imageTranslation.working) : busy)
             }
             qualitySwitchControl
         }.toggleStyle(.checkbox).controlSize(.regular).font(AppPlatform.settingsRowFont)
@@ -870,7 +870,7 @@ struct ConversationView: View {
     private var languageControls: some View {
         Group {
                     #if os(macOS)
-                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsDetails: false, detectedSource: input == .text ? textSource : nil, showsTwoWayToggle: input != .voice).disabled(busy)
+                    LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsDetails: false, detectedSource: input == .text ? textSource : nil, showsTwoWayToggle: false).disabled(busy)
                     #else
                     LanguagePairPicker(selection: $model.languages, mode: input == .voice ? .voice : .text, model: packages.selectedTranslation, app: model, packages: packages, compact: true, showsCaptions: input != .voice || !voiceLanguageCaptionsHidden, showsTwoWayToggle: false).disabled(busy)
                     #endif

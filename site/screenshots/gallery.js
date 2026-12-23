@@ -2,7 +2,7 @@
 
 const labels = {
   en: {
-    "mac-paragraphs": "Offline translation preserves paragraphs", "mac-image": "Recognize and translate an imported image", "macNote": "Mac 1.6.0: the first two captures show real offline VoxNexus translation in the current English interface. The three older localized reference screenshots come from 1.3.1.",
+    "mac-paragraphs": "Offline translation preserves paragraphs", "mac-image": "Recognize and translate an imported image", "macNote": "Mac 1.6.0 (build 134): four real screenshots of the revised English interface, including real offline VoxNexus text and image translation.",
     "ios-paragraphs": "Offline translation preserves paragraphs", "ios-screen": "Translate a screenshot directly on the image", "ios-screen-text": "Copy translated screenshot text", "ios-screen-setup": "Set up screen translation", "ios-shortcuts": "Shortcuts for text, languages and speech", "ios-shortcuts-media": "Shortcuts for screenshots and audio", iosNote: "iPhone 1.6.0: new screenshots show real offline translation and the current English interface. Older localized reference screenshots come from 1.3.1.",
     settings: 'Settings', androidNote: 'Android 0.7.0 · real offline VoxNexus translation; the three new captures use the English interface and synthetic example text. The four localized reference screens are from Android 0.5.0.',
     'android-paragraphs': 'Offline translation preserves paragraphs', 'android-draft': 'Draft appears while translation is still running', 'android-complete': 'Completed translation with all three paragraphs',
@@ -15,7 +15,7 @@ const labels = {
     note: 'Captured in the iOS simulator and the Mac app. The examples use prepared text. The ChatGPT screen shows the app before sign-in.'
   },
   ru: {
-    "mac-paragraphs": "Офлайн-перевод сохраняет абзацы", "mac-image": "Распознавание и перевод импортированного изображения", "macNote": "Mac 1.6.0: первые два снимка показывают реальный офлайн-перевод VoxNexus в актуальном английском интерфейсе. Три старых локализованных справочных снимков относятся к 1.3.1.",
+    "mac-paragraphs": "Офлайн-перевод сохраняет абзацы", "mac-image": "Распознавание и перевод импортированного изображения", "macNote": "Mac 1.6.0 (сборка 134): четыре реальных снимка обновлённого английского интерфейса, включая офлайн-перевод текста и изображения через VoxNexus.",
     "ios-paragraphs": "Офлайн-перевод сохраняет абзацы", "ios-screen": "Перевод снимка прямо на изображении", "ios-screen-text": "Копирование переведённого текста со снимка", "ios-screen-setup": "Настройка перевода экрана", "ios-shortcuts": "Команды для текста, языков и озвучивания", "ios-shortcuts-media": "Команды для снимков экрана и аудио", iosNote: "iPhone 1.6.0: новые снимки показывают реальный офлайн-перевод и актуальный английский интерфейс. Старые локализованные справочные снимки относятся к 1.3.1.",
     settings: 'Настройки', androidNote: 'Android 0.7.0: реальный офлайн-перевод VoxNexus; три новых снимка сделаны с английским интерфейсом и учебным текстом. Четыре локализованных справочных снимка относятся к Android 0.5.0.',
     'android-paragraphs': 'Офлайн-перевод сохраняет абзацы', 'android-draft': 'Черновик появляется ещё до завершения перевода', 'android-complete': 'Готовый перевод со всеми тремя абзацами',
@@ -28,7 +28,7 @@ const labels = {
     note: 'Снимки сделаны в симуляторе iOS и в приложении на Mac. Тексты для примеров подготовлены заранее. На экране ChatGPT показан шаг до входа в аккаунт.'
   },
   es: {
-    "mac-paragraphs": "Traducción sin conexión que conserva los párrafos", "mac-image": "Reconocimiento y traducción de una imagen importada", "macNote": "Mac 1.6.0: las dos primeras capturas muestran traducciones reales sin conexión con VoxNexus y la interfaz actual en inglés. Las tres capturas de referencia localizadas anteriores son de la versión 1.3.1.",
+    "mac-paragraphs": "Traducción sin conexión que conserva los párrafos", "mac-image": "Reconocimiento y traducción de una imagen importada", "macNote": "Mac 1.6.0 (compilación 134): cuatro capturas reales de la interfaz actualizada en inglés, con traducción de texto e imágenes sin conexión mediante VoxNexus.",
     "ios-paragraphs": "Traducción sin conexión que conserva los párrafos", "ios-screen": "Traduce la captura directamente en la imagen", "ios-screen-text": "Copia el texto traducido de la captura", "ios-screen-setup": "Configura la traducción de pantalla", "ios-shortcuts": "Atajos para texto, idiomas y voz", "ios-shortcuts-media": "Atajos para capturas y audio", iosNote: "iPhone 1.6.0: las nuevas capturas muestran traducciones reales sin conexión y la interfaz actual en inglés. Las capturas de referencia localizadas anteriores son de la versión 1.3.1.",
     settings: 'Ajustes', androidNote: 'Android 0.7.0: traducción real sin conexión con VoxNexus; las tres nuevas capturas muestran la interfaz en inglés y un texto de ejemplo. Las cuatro capturas de referencia localizadas son de Android 0.5.0.',
     'android-paragraphs': 'Traducción sin conexión que conserva los párrafos', 'android-draft': 'El borrador aparece durante la traducción', 'android-complete': 'Traducción final con los tres párrafos',
@@ -41,7 +41,7 @@ const labels = {
     note: 'Capturas del simulador de iOS y de la app para Mac. Los ejemplos usan textos preparados. La pantalla de ChatGPT muestra la app antes de iniciar sesión.'
   },
   tr: {
-    "mac-paragraphs": "Paragrafları koruyan çevrimdışı çeviri", "mac-image": "İçe aktarılan görseli tanıma ve çevirme", "macNote": "Mac 1.6.0: ilk iki görüntü VoxNexus ile gerçek çevrimdışı çeviriyi ve güncel İngilizce arayüzü gösterir. Üç eski yerelleştirilmiş referans görüntüsü 1.3.1 sürümündendir.",
+    "mac-paragraphs": "Paragrafları koruyan çevrimdışı çeviri", "mac-image": "İçe aktarılan görseli tanıma ve çevirme", "macNote": "Mac 1.6.0 (derleme 134): güncellenen İngilizce arayüzün dört gerçek ekran görüntüsü; VoxNexus ile çevrimdışı metin ve görsel çevirisi.",
     "ios-paragraphs": "Paragrafları koruyan çevrimdışı çeviri", "ios-screen": "Ekran görüntüsünü doğrudan görsel üzerinde çevirin", "ios-screen-text": "Çevrilen ekran görüntüsü metnini kopyalayın", "ios-screen-setup": "Ekran çevirisini ayarlayın", "ios-shortcuts": "Metin, dil ve ses için kestirmeler", "ios-shortcuts-media": "Ekran görüntüleri ve ses için kestirmeler", iosNote: "iPhone 1.6.0: yeni görüntüler gerçek çevrimdışı çeviriyi ve güncel İngilizce arayüzü gösterir. Eski yerelleştirilmiş referans görüntüleri 1.3.1 sürümündendir.",
     settings: 'Ayarlar', androidNote: 'Android 0.7.0: VoxNexus ile gerçek çevrimdışı çeviri. Üç yeni ekran görüntüsünde İngilizce arayüz ve örnek metin kullanılıyor. Dört yerelleştirilmiş referans görüntüsü Android 0.5.0 sürümünden.',
     'android-paragraphs': 'Paragrafları koruyan çevrimdışı çeviri', 'android-draft': 'Çeviri sürerken taslak görüntülenir', 'android-complete': 'Üç paragrafın tamamını içeren bitmiş çeviri',
@@ -68,8 +68,10 @@ const iosFeatures = {
   "ios-shortcuts-media": "07-en-shortcuts-screen-voice.png"
 };
 const macFeatures = {
-  "mac-paragraphs": "01-mac-paragraphs.png",
-  "mac-image": "02-mac-image-translation.png"
+  "mac-paragraphs": "134-paragraphs.png",
+  "mac-image": "134-image.png",
+  "languages": "134-languages.png",
+  "models": "134-models.png"
 };
 const devices = {
   android: [1080, 2400],
@@ -91,13 +93,13 @@ const template = document.querySelector('#shot');
 function render() {
   const lang = language.value;
   const copy = { ...labels[lang] };
-  const version = device === 'android' ? '0.7.0 / 0.5.0' : device === 'iphone' || device === 'mac' ? '1.6.0 / 1.3.1' : '1.3.1';
+  const version = device === 'android' ? '0.7.0 / 0.5.0' : device === 'mac' ? '1.6.0 (134)' : device === 'iphone' ? '1.6.0 / 1.3.1' : '1.3.1';
   document.querySelector('#version').textContent = version;
   if (device === 'android') copy.note = copy.androidNote;
   if (device === 'iphone') copy.note = copy.iosNote;
   if (device === 'mac') copy.note = copy.macNote;
   const screenNames = device === 'android' ? [...Object.keys(androidFeatures), 'voice', 'text', 'settings', 'models'] : device === 'mac'
-    ? [...Object.keys(macFeatures), 'text', 'voice', 'online']
+    ? Object.keys(macFeatures)
     : ['voice', 'text', 'online', 'setup', 'languages'];
   if (device === 'iphone') screenNames.unshift(...Object.keys(iosFeatures));
   if (device === 'iphone-duo') screenNames.push('unfolded-voice', 'unfolded-text', 'unfolded-online');

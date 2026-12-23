@@ -627,7 +627,7 @@ struct CameraView: View {
                     .katCancelShortcut()
             }
             if !model.detectsForPrimary {
-                LanguagePairPicker(selection: $app.languages, mode: .camera, model: app.packages.selectedTranslation, app: app, packages: app.packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil)
+                LanguagePairPicker(selection: $app.languages, mode: .camera, model: app.packages.selectedTranslation, app: app, packages: app.packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil, showsTwoWayToggle: false)
                     .disabled(model.opening || translation.working || model.recognizing)
             }
             HStack {
