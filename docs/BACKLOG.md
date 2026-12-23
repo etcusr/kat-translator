@@ -4,6 +4,13 @@
 
 Deferred tasks, not completed changes or release promises.
 
+## Source text preparation · 23 December 2026
+
+- [ ] **Grammar and punctuation.** Optionally correct entered text before translation, preserving meaning, numbers, names and paragraph structure.
+- [ ] **Light rephrasing.** A separate optional mode for awkward wording: make the text clearer and more natural without adding facts or changing tone unless requested.
+- [ ] Preview the original and suggested revision; provide explicit apply/cancel and the option to translate the unmodified original. Both modes are off by default. Explore macOS (main window and Option+1 quick input), iOS and Android; evaluate local models, quality and latency independently. Keep text on-device in Offline mode and respect existing online consent. Planned work, not a release promise.
+
+
 ## Distribution and testing
 
 [Android 0.5.0 and Apple 1.4.0 candidates](publication/kat-2026-12-16.md)
