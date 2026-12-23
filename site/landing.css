@@ -15,7 +15,7 @@
 .landing .phone-scene .orbit{max-width:calc(100% - 34px);height:auto;aspect-ratio:1}
 
 /* Direct links to the builds available for each platform. */
-.downloads{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px;max-width:530px}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:26px 0 14px;max-width:530px}
 .downloads a{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 1 auto;padding:14px 12px;border:1px solid #494d43;border-radius:17px;background:#1a1d17;color:#fff;text-decoration:none;min-height:66px;transition:background .16s ease,color .16s ease}
 .downloads a span{display:grid;gap:4px;text-align:left;font-size:16px;font-weight:650;line-height:1.12;letter-spacing:-.02em}
 .downloads a small{font-size:12px;line-height:1.2;font-weight:500;letter-spacing:0;color:#c9cdbf}

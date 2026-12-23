@@ -2,9 +2,11 @@
 
 [English](README.md) | **Русский**
 
-**Новые кандидаты — [что нового](docs/publication/kat-1.6.0-2026-12-23.ru.md).** Apple 1.6.0 (132), Android 0.7.0 (30). Ссылки ниже ведут на последние опубликованные выпуски до проверки новых пакетов.
+**Выпуск 23 декабря — [что нового](docs/publication/kat-1.6.0-2026-12-23.ru.md).** Android 0.7.0 (30) и macOS Direct 1.6.0 (132) опубликованы. Магазинные сборки Apple 1.6.0 (132) загружены в App Store Connect, но ещё не доступны в App Store.
 
 **Android 0.7.0 (30)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+
+**macOS Direct 1.6.0 (132)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

@@ -399,9 +399,10 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
 | Android | **0.7.0 / code30**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
-| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Кандидат; публичная 1.5.0 подтверждена 23 декабря, новая загрузка впереди. |
-| Mac современный | **1.6.0 / build132** | macOS 27+, Apple Silicon | Кандидаты Store и Direct, ещё не опубликованы. |
-| Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). Автоматический выпуск. |
+| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Загружена в App Store Connect; ещё не отправлена на ревью. Публичная 1.5.0 подтверждена 23 декабря. |
+| Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); подпись и Gatekeeper проверены после распаковки. |
+| Mac App Store | **1.6.0 / build132** | macOS 27+, Apple Silicon, sandbox | Загружена в App Store Connect, ещё не отправлена на ревью. |
+| Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, подтверждено 23 декабря. [История подачи](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). |
 | Mac совместимый | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, подписи и аудит 83 Mach-O прошли; не установлена, запуск на macOS 15–26 не проверен. |
 
 Историческое состояние пакетов/установки на 18 октября (заменено таблицей выше): На Pixel установлен Android code21 с добавленным Whisper Q8. Установленное приложение Mac обновлено 18 октября исправлениями вкладки «Изображение», сохранив версию 0.6.7 (60). Актуальные основные и совместимые DMG/ZIP имеют версию 0.6.8 (61); их проверки и хэши приведены в [отчёте пакетов](publication/mac-direct-2026-10-18.md).
@@ -413,7 +414,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 Суммы Android — в `dist/android/SHA256SUMS`; Mac — в файлах `*-SHA256SUMS.txt` рядом с DMG/ZIP. Состав `dist` локальный, не включён в Git.
 
-Публикации в магазинах нет: сборки iOS/Mac загружены в App Store Connect, на ревью не отправлялись. Android APK подписан debug-ключом. Прямая Mac-сборка использует существующий Apple Development certificate; Developer ID/notarization отсутствуют. Публикационный ZIP — материалы для подготовки, не готовая магазинная сборка.
+Исторический статус пакетов 13–18 октября (не актуальный выпуск): сборки iOS/Mac загружены в App Store Connect, на ревью не отправлялись. Android APK подписан debug-ключом. Прямая Mac-сборка использует существующий Apple Development certificate; Developer ID/notarization отсутствуют. Публикационный ZIP — материалы для подготовки, не готовая магазинная сборка.
 
 ## Что внедрено сейчас
 

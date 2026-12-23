@@ -399,9 +399,10 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.7.0 / code30**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
-| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Candidate; public 1.5.0 verified 23 December, new upload pending. |
-| Mac modern | **1.6.0 / build132** | macOS 27+, Apple Silicon | Store and direct candidates; neither published yet. |
-| Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | [Waiting for Review](publication/kat-apple-1.5.0-90-97-2026-12-20.md). Automatic release. |
+| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Uploaded to App Store Connect; not yet submitted for review. Public 1.5.0 verified 23 December. |
+| Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); signature and Gatekeeper verified after extraction. |
+| Mac App Store | **1.6.0 / build132** | macOS 27+, Apple Silicon, sandbox | Uploaded to App Store Connect, not yet submitted for review. |
+| Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, verified 23 December. [Submission history](publication/kat-apple-1.5.0-90-97-2026-12-20.md). |
 | Mac compatible | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, signatures and 83-Mach-O dependency audit passed; not installed or runtime-tested on macOS 15–26. |
 
 Historical 18 October package/installation snapshot (superseded by the table above): Android code21 with the later Whisper Q8 option is installed on Pixel. The installed Mac application received the Image fixes on 18 October, retaining version 0.6.7 (60). Current modern and compatible DMG/ZIP packages are 0.6.8 (61); verification and hashes are in the [package report](publication/mac-direct-2026-10-18.md).
@@ -413,7 +414,7 @@ Artifacts (Mac packages checked 18.10; Android/iOS entries below describe the 13
 
 Android checksums are in `dist/android/SHA256SUMS`; Mac checksums in the `*-SHA256SUMS.txt` files next to the DMG/ZIP. The contents of `dist` are local and not part of Git.
 
-There is no store publication: the iOS/Mac builds are uploaded to App Store Connect but not submitted for review. The Android APK is signed with a debug key. The direct Mac build uses the existing Apple Development certificate; there is no Developer ID/notarization. The publication ZIP is preparation material, not a finished store build.
+Historical package status of 13–18 October (not the current release): the iOS/Mac builds are uploaded to App Store Connect but not submitted for review. The Android APK is signed with a debug key. The direct Mac build uses the existing Apple Development certificate; there is no Developer ID/notarization. The publication ZIP is preparation material, not a finished store build.
 
 ## What is implemented now
 

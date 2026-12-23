@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**Current source candidates — [release notes](docs/publication/kat-1.6.0-2026-12-23.md).** Apple 1.6.0 (132), Android 0.7.0 (30). Download links below remain the last published releases until new packages are verified.
+**23 December release — [what’s new](docs/publication/kat-1.6.0-2026-12-23.md).** Android 0.7.0 (30) and macOS Direct 1.6.0 (132) are published. Apple Store 1.6.0 (132) builds are uploaded to App Store Connect, not yet available in the App Store.
 
 **Android 0.7.0 (30)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+**macOS Direct 1.6.0 (132)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
