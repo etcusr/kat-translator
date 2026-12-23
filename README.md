@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**23 December release — [what’s new](docs/publication/kat-1.6.0-2026-12-23.md).** Android 0.7.0 (30) and macOS Direct 1.6.0 (132) are published. Apple Store 1.6.0 (132) builds are uploaded to App Store Connect, not yet available in the App Store.
+**23 December release — [what’s new](docs/publication/kat-1.6.0-2026-12-23.md).** Android 0.7.0 (30) and macOS Direct 1.6.0 (132) are published. Apple Store 1.6.0 (132) builds are submitted for App Review and are Waiting for Review; not yet available in the App Store.
 
 **Android 0.7.0 (30)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 

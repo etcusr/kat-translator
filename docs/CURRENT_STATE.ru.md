@@ -399,9 +399,9 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
 | Android | **0.7.0 / code30**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
-| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Загружена в App Store Connect; ещё не отправлена на ревью. Публичная 1.5.0 подтверждена 23 декабря. |
+| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Waiting for Review, подтверждено 23 декабря. Автоматический выпуск после одобрения. Публичная 1.5.0 подтверждена 23 декабря. |
 | Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); подпись и Gatekeeper проверены после распаковки. |
-| Mac App Store | **1.6.0 / build132** | macOS 27+, Apple Silicon, sandbox | Загружена в App Store Connect, ещё не отправлена на ревью. |
+| Mac App Store | **1.6.0 / build132** | macOS 27+, Apple Silicon, sandbox | Waiting for Review, подтверждено 23 декабря. Автоматический выпуск после одобрения. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, подтверждено 23 декабря. [История подачи](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). |
 | Mac совместимый | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, подписи и аудит 83 Mach-O прошли; не установлена, запуск на macOS 15–26 не проверен. |
 
