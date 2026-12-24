@@ -1,3 +1,5 @@
+import Observation
+
 /// Hides the floating recording control when reading further down a result.
 /// Passive layout changes and automatic scroll-to-result must not count as gestures.
 public struct VoiceReadingScrollState: Equatable, Sendable {
@@ -17,5 +19,30 @@ public struct VoiceReadingScrollState: Equatable, Sendable {
         travel += delta
         if travel >= 18 { isHidden = true; travel = 0 }
         else if travel <= -28 { isHidden = false; travel = 0 }
+    }
+}
+
+/// Keeps high-frequency scroll bookkeeping out of SwiftUI's observation graph.
+/// Only an actual change in visibility invalidates views reading this object.
+@Observable
+public final class VoiceReadingScrollPresentation {
+    @ObservationIgnored private var state = VoiceReadingScrollState()
+    @ObservationIgnored private var interacting = false
+    public private(set) var isHidden = false
+
+    public init() {}
+
+    public func setInteracting(_ value: Bool) {
+        interacting = value
+    }
+
+    public func update(offset: Double, hasResults: Bool) {
+        state.update(offset: offset, userScrolling: interacting && hasResults)
+        if isHidden != state.isHidden { isHidden = state.isHidden }
+    }
+
+    public func reset() {
+        state = VoiceReadingScrollState()
+        if isHidden { isHidden = false }
     }
 }

@@ -96,6 +96,7 @@ internal object UiStringsTr {
         "Авто: обычный Whisper для поддерживаемых им языков, включая русский и английский; Meta — для дополнительных. Ultra доступен вручную в настройках. Скачиваются только пакеты для выбранных языков." to "Otomatik: Rusça ve İngilizce dahil desteklenen diller için klasik Whisper; ek diller için Meta. Ultra, Ayarlar'dan elle seçilebilir. Yalnızca seçtiğiniz dillerin paketleri indirilir.",
         "Автовыбор учитывает пару языков и установленные модели." to "Otomatik seçim dil çiftini ve yüklü modelleri dikkate alır.",
         "Автоматически озвучивать" to "Otomatik seslendir",
+        "Автоматически проверять обновления" to "Güncellemeleri otomatik denetle",
         "Автоматический словарь терминов" to "Otomatik terim sözlüğü",
         "Автонаправление для речи доступно с Whisper." to "Whisper ile konuşma dili otomatik algılanır.",
         "Автоопределение языка" to "Dili otomatik algıla",
@@ -116,9 +117,9 @@ internal object UiStringsTr {
         "Балийский · словарь голоса" to "Bali dili · ses sözlüğü",
         "Балийский голос · Meta MMS" to "Bali dilinde ses · Meta MMS",
         "Без ограничения" to "Sınırsız",
-        "Без озвучки: " to "Ses bulunmuyor: ",
     )
     private fun part1() = mapOf(
+        "Без озвучки: " to "Ses bulunmuyor: ",
         "Без распознавания: " to "Konuşma tanıma yok: ",
         "Без скачивания моделей и записи звука" to "Model indirilmez ve ses kaydedilmez",
         "Более длинный текст, другие приложения и одновременная работа с речью могут увеличить нагрузку. Качество оценивайте на нужных вам языках." to "Uzun metinler, diğer uygulamalar ve ses işleme bellek kullanımını artırabilir. İhtiyacınız olan dillerde kaliteyi değerlendirin.",
@@ -218,9 +219,9 @@ internal object UiStringsTr {
         "Выделенный текст" to "Seçili metin",
         "Выделенный текст недоступен." to "Seçili metne erişilemiyor.",
         "Выделенный текст читается через «Универсальный доступ», снимок — через «Запись экрана». Служба в контекстном меню и явный перевод из буфера не требуют доступа к другим приложениям." to "Seçili metin için Erişilebilirlik; ekran görüntüleri için Ekran Kaydı izni gerekir. Bağlam menüsü servisi ve panodan açıkça başlatılan çeviri, diğer uygulamalara erişim gerektirmez.",
-        "Выделите область для перевода." to "Çevrilecek alanı seçin.",
     )
     private fun part2() = mapOf(
+        "Выделите область для перевода." to "Çevrilecek alanı seçin.",
         "Выделите текст в другом приложении и нажмите «Перевести», если этот пункт доступен." to "Başka bir uygulamada metin seçin ve varsa Çevir'e dokunun.",
         "Выделите текст в приложении и нажмите сочетание для перевода." to "Uygulamada metni seçin ve çevirmek için kestirmeye basın.",
         "Выделите текст и нажмите сочетание для перевода. Если приложение не передаёт выделенный текст или выделения нет, Kat откроет поле быстрого ввода. Скопируйте текст в исходном приложении (⌘C), откройте быстрый перевод, вставьте (⌘V) и нажмите Enter." to "Metni seçip çevirmek için kısayola basın. Uygulama seçilen metni iletmiyorsa veya seçim yoksa Kat hızlı giriş alanını açar. Kaynak uygulamada metni kopyalayın (⌘C), Hızlı Çeviri’yi açın, yapıştırın (⌘V) ve Enter’a basın.",
@@ -296,6 +297,8 @@ internal object UiStringsTr {
         "Доступ macOS" to "macOS izinleri",
         "Доступ к выделению" to "Seçili metne erişim",
         "Доступ разрешён" to "Erişim verildi",
+        "Доступна версия Kat %@" to "Kat %@ mevcut",
+        "Доступно обновление" to "Güncelleme mevcut",
         "Доступные языки" to "Kullanılabilir diller",
         "Дружелюбный" to "Samimi",
         "Если macOS попросит выбрать приложения, нажмите «Choose Apps» и укажите «%@». Доступ ко всему Mac не нужен." to "macOS sorarsa Uygulamaları Seç’i tıklayın ve “%@” uygulamasını seçin. Kat’in tüm Mac’i denetlemesi gerekmez.",
@@ -318,11 +321,11 @@ internal object UiStringsTr {
         "Завершить запись" to "Kaydı bitir",
         "Загружать модель при запуске" to "Açılışta modeli yükle",
         "Загружаю голос…" to "Ses yükleniyor…",
+    )
+    private fun part3() = mapOf(
         "Загружаю перевод…" to "Çeviri yükleniyor…",
         "Загружаю распознавание…" to "Konuşma tanıma yükleniyor…",
         "Загрузить языки" to "Dilleri indir",
-    )
-    private fun part3() = mapOf(
         "Загрузка" to "İndirme boyutu",
         "Загрузка без обычного Wi-Fi" to "Sınırsız Wi-Fi olmadan indir",
         "Загрузка моделей" to "Modeller indiriliyor",
@@ -420,11 +423,11 @@ internal object UiStringsTr {
         "Конфиденциальность и точность" to "Gizlilik ve doğruluk",
         "Копировать" to "Kopyala",
         "Коснитесь слова, чтобы его прослушать." to "Dinlemek için bir sözcüğe dokunun.",
+    )
+    private fun part4() = mapOf(
         "Коснитесь слова, чтобы повторить его голосом iPhone." to "iPhone sesiyle tekrar dinlemek için bir sözcüğe dokunun.",
         "Коснитесь текста для фокуса" to "Odaklamak için metne dokunun",
         "Латиницей" to "Latin harfleri",
-    )
-    private fun part4() = mapOf(
         "Лимит записи" to "Kayıt sınırı",
         "Лицензии компонентов" to "Bileşen lisansları",
         "Лишние данные в архиве" to "Arşivde beklenmeyen veri",
@@ -511,6 +514,7 @@ internal object UiStringsTr {
         "Не удалось воспроизвести файл." to "Dosya oynatılamadı.",
         "Не удалось выйти из ChatGPT. Повторите попытку." to "ChatGPT oturumu kapatılamadı. Tekrar deneyin.",
         "Не удалось выполнить перевод." to "Çeviri başarısız.",
+        "Не удалось завершить установку. Повторите попытку." to "Kurulum tamamlanamadı. Yeniden deneyin.",
         "Не удалось загрузить Whisper. Освободите память и повторите." to "Whisper yüklenemedi. Belleği boşaltıp yeniden deneyin.",
         "Не удалось загрузить модель. Попробуйте режим экономии памяти в настройках." to "Model yüklenemedi. Ayarlar'dan bellek tasarrufu modunu deneyin.",
         "Не удалось запустить загрузку." to "İndirme başlatılamadı.",
@@ -521,12 +525,12 @@ internal object UiStringsTr {
         "Не удалось определить направление. Добавьте текст на русском или английском либо выберите язык вручную." to "Çeviri yönü belirlenemedi. Rusça veya İngilizce metin girin ya da dili elle seçin.",
         "Не удалось определить русский или английский язык. Повторите фразу или выберите направление вручную." to "Rusça veya İngilizce algılanamadı. Yeniden deneyin veya yönü elle seçin.",
         "Не удалось определить язык текста. Добавьте больше текста или выберите исходный язык вручную." to "Metnin dili belirlenemedi. Daha fazla metin ekleyin veya kaynak dili elle seçin.",
+    )
+    private fun part5() = mapOf(
         "Не удалось определить язык. Повторите фразу или выберите исходный язык вручную." to "Dil belirlenemedi. Başka bir cümle deneyin veya kaynak dili elle seçin.",
         "Не удалось открыть защищённое хранилище входа. Разблокируйте устройство и повторите." to "Güvenli oturum açma deposuna erişilemedi. Cihazın kilidini açıp tekrar deneyin.",
         "Не удалось открыть изображение. Выберите другое фото." to "Görüntü açılamadı. Başka bir fotoğraf seçin.",
         "Не удалось открыть настройки. Используйте путь выше." to "Ayarlar açılamadı. Yukarıdaki yolu izleyin.",
-    )
-    private fun part5() = mapOf(
         "Не удалось открыть файл" to "Dosya açılamadı",
         "Не удалось открыть файл лицензий." to "Lisans dosyası açılamadı.",
         "Не удалось оценить скорость перевода." to "Çeviri hızı tahmin edilemedi.",
@@ -537,8 +541,10 @@ internal object UiStringsTr {
         "Не удалось подготовить экспериментальный словарь. Отключите его в настройках и повторите перевод." to "Deneysel sözlük hazırlanamadı. Ayarlardan kapatıp çeviriyi yeniden deneyin.",
         "Не удалось полностью очистить историю: " to "Geçmiş tamamen temizlenemedi: ",
         "Не удалось получить снимок области экрана." to "Seçili ekran alanı yakalanamadı.",
+        "Не удалось проверить или скачать обновление. Повторите попытку." to "Güncelleme denetlenemedi veya indirilemedi. Yeniden deneyin.",
         "Не удалось проверить ответ ChatGPT." to "ChatGPT yanıtı doğrulanamadı.",
         "Не удалось проверить пакет распознавания. Скачайте его заново." to "Konuşma tanıma paketi doğrulanamadı. Yeniden indirin.",
+        "Не удалось проверить целостность или подпись обновления. Установка заблокирована." to "Güncellemenin bütünlüğü veya imzası doğrulanamadı. Kurulum engellendi.",
         "Не удалось продолжить загрузку: %@" to "İndirme sürdürülemedi: %@",
         "Не удалось продолжить запись. Попробуйте снова." to "Kayıt sürdürülemedi. Yeniden deneyin.",
         "Не удалось прочитать аудиофайл. Выберите другую запись, например MP3, M4A или WAV." to "Bu ses dosyası okunamadı. MP3, M4A veya WAV gibi başka bir kayıt seçin.",
@@ -567,6 +573,7 @@ internal object UiStringsTr {
         "Неверная папка архива" to "Geçersiz arşiv klasörü",
         "Неверный размер файла" to "Geçersiz dosya boyutu",
         "Недопустимый путь файла" to "Geçersiz dosya yolu",
+        "Недостаточно места для скачивания и установки обновления." to "Güncellemeyi indirmek ve yüklemek için yeterli alan yok.",
         "Недостаточно памяти." to "Bellek yetersiz.",
         "Недостаточно свободного места для модели." to "Model için yeterli depolama alanı yok.",
         "Недостаточно свободного места. Нужно ещё %@ МБ" to "Boş alan yetersiz. %@ MB daha gerekiyor",
@@ -580,6 +587,7 @@ internal object UiStringsTr {
         "Нет доступа к %@. Нажмите, чтобы разрешить в настройках Android." to "%@ erişimi yok. Android ayarlarından izin vermek için dokunun.",
         "Нет подключения к интернету" to "İnternet bağlantısı yok",
         "Нет связи с ChatGPT. Проверьте подключение." to "ChatGPT’ye erişilemiyor. Bağlantınızı kontrol edin.",
+        "Новая версия %@ (%@)" to "Yeni sürüm %@ (%@)",
         "Новые языки подключены по списку модели. Качество перевода на телефоне ещё не проверено для каждой пары." to "Yeni diller modelin yayımlanmış listesine dayanır. Telefondaki çeviri kalitesi her dil çifti için doğrulanmamıştır.",
         "Нужен доступ к %@. Нажмите, чтобы разрешить." to "%@ erişimi gerekiyor. İzin vermek için dokunun.",
         "Нужна повторная установка" to "Yeniden yükleme gerekiyor",
@@ -588,6 +596,7 @@ internal object UiStringsTr {
         "О значках и поддержке языков" to "Simgeler ve dil desteği",
         "О модели и лицензии" to "Model ve lisans",
         "О приложении" to "Hakkında",
+        "Обновления приложения" to "Uygulama güncellemeleri",
         "Обрабатывать во время записи" to "Kayıt sırasında işle",
         "Обрабатываю фразу…" to "Cümle işleniyor…",
         "Обработано %@ из %@ символов оригинала" to "Kaynak metnin %@ / %@ karakteri işlendi",
@@ -603,6 +612,7 @@ internal object UiStringsTr {
         "Обычный порядок" to "Normal sıra",
         "Обычный режим" to "Standart mod",
         "Одна модель Index 9B для 150 языков. Для работы требуется больше памяти." to "Tek bir Index 9B modeli 150 dili destekler. Daha fazla bellek gerektirir.",
+        "Ожидаем подтверждение установки. Если окно не появилось, отмените и повторите попытку." to "Kurulum onayı bekleniyor. İletişim kutusu görünmezse iptal edip yeniden deneyin.",
         "Озвученные переводы" to "Sesli çeviriler",
         "Озвучивание перевода" to "Sesli çeviriler",
         "Озвучивать перевод" to "Çevirileri seslendir",
@@ -617,6 +627,8 @@ internal object UiStringsTr {
         "Озвучка для языка «%@» скачана. Нажмите динамик для воспроизведения." to "%@ sesi indirildi. Oynatmak için hoparlöre dokunun.",
         "Озвучка доступна — голос нужно скачать" to "Seslendirme destekleniyor — sesi indirin",
         "Озвучка на паузе" to "Oynatma duraklatıldı",
+    )
+    private fun part6() = mapOf(
         "Озвучка не сохранена: " to "Ses kaydedilmedi: ",
         "Озвучка недоступна" to "Seslendirme kullanılamıyor",
         "Озвучка недоступна для выбранного языка или голос не скачан" to "Bu dilde seslendirme desteklenmiyor veya ses indirilmemiş",
@@ -627,8 +639,6 @@ internal object UiStringsTr {
         "Определение языка предоставляется системным TextClassifier Android. Модели и лицензии управляются операционной системой." to "Dil algılama Android sisteminin TextClassifier bileşeniyle sağlanır. Modellerini ve lisanslarını işletim sistemi yönetir.",
         "Определение языка — лицензии" to "Dil tanıma — lisanslar",
         "Определять язык автоматически" to "Dili otomatik algıla",
-    )
-    private fun part6() = mapOf(
         "Определяю язык и распознаю…" to "Dil algılanıyor ve konuşma tanınıyor…",
         "Оригинал" to "Orijinal",
         "Оригинал и перевод законченных фраз появляются во время записи. Озвучка начнётся после остановки. Для Whisper с Index без экономии памяти. Экспериментальный режим: возможны пропуски, повторы и ошибки распознавания." to "Tamamlanan cümlelerin özgün metni ve çevirisi kayıt sırasında görünür. Seslendirme kayıt durduktan sonra başlar. Bellek tasarrufu kapalıyken Whisper ve Index ile çalışır. Deneysel mod: sözcükler atlanabilir, tekrarlanabilir veya yanlış tanınabilir.",
@@ -671,6 +681,7 @@ internal object UiStringsTr {
         "Открыть текст в Kat" to "Kat'ta metin aç",
         "Отмена" to "İptal",
         "Отмена / закрыть всплывающее окно" to "İptal et / açılır pencereyi kapat",
+        "Отмена…" to "İptal ediliyor…",
         "Отменено" to "İptal edildi",
         "Отменить" to "İptal edildi",
         "Отменить всё" to "Tümünü iptal et",
@@ -718,6 +729,8 @@ internal object UiStringsTr {
         "Перевести" to "Çevir",
         "Перевести \${audio} в Kat" to "\${audio} dosyasını Kat’te çevir",
         "Перевести \${screenshot} без открытия Kat" to "\${screenshot} dosyasını Kat’i açmadan çevir",
+    )
+    private fun part7() = mapOf(
         "Перевести \${screenshot} в Kat" to "\${screenshot} dosyasını Kat’te çevir",
         "Перевести выделенный текст" to "Seçili metni çevir",
         "Перевести голосовое сообщение в Kat" to "Sesli mesajı Kat’te çevir",
@@ -729,8 +742,6 @@ internal object UiStringsTr {
         "Перевести текст" to "Metni çevir",
         "Перевести текст из буфера" to "Pano metnini çevir",
         "Перевод" to "Çeviri",
-    )
-    private fun part7() = mapOf(
         "Перевод в обе стороны" to "Çift yönlü çeviri",
         "Перевод выделения использует системные языковые пакеты Apple, отдельно от моделей Kat и ChatGPT. При необходимости окно предложит скачать языки." to "Seçili metin, Kat modellerinden ve ChatGPT'den ayrı olarak Apple'ın sistem dil paketlerini kullanır. Gerektiğinde çeviri paneli indirme seçeneği sunar.",
         "Перевод выделенного текста" to "Seçili metni çevir",
@@ -783,6 +794,7 @@ internal object UiStringsTr {
         "Подготовка озвучки…" to "Ses hazırlanıyor…",
         "Подготовка перевода…" to "Çeviri hazırlanıyor…",
         "Подготовка текста…" to "Metin hazırlanıyor…",
+        "Подготовка установки…" to "Kurulum hazırlanıyor…",
         "Подготовка: %@" to "Hazırlık: %@",
         "Подготовка…" to "Hazırlanıyor…",
         "Поделиться" to "Paylaş",
@@ -802,6 +814,7 @@ internal object UiStringsTr {
         "Подробнее" to "Ayrıntılar",
         "Подробнее о " to "Daha fazla bilgi: ",
         "Подсказка по произношению для этого языка недоступна." to "Bu dil için telaffuz kılavuzu bulunmuyor.",
+        "Подтвердите установку в системном окне Android." to "Android sistem iletişim kutusunda kurulumu onaylayın.",
         "Подходящая модель ChatGPT недоступна." to "Uygun bir ChatGPT modeli bulunamadı.",
         "Позже" to "Daha sonra",
         "Поиск языка" to "Dil bul",
@@ -818,6 +831,8 @@ internal object UiStringsTr {
         "После действия «Сделать снимок экрана» добавьте это действие. Kat откроет перевод поверх снимка." to "Bu eylemi Ekran Görüntüsü Al eyleminden sonra ekleyin. Kat çeviriyi ekran görüntüsünün üzerinde gösterir.",
         "После добавления нажмите стрелку рядом с Kat-preview, затем «Выбрать значок» → «Приложения» → Kat translator." to "Kestirmeyi ekledikten sonra Kat-preview’ın yanındaki oka dokunun. Simge Seç → Uygulamalar → Kat translator yolunu izleyin.",
         "После добавления откройте «Настройки» iPhone → «Кнопка действия». Смахните до «Быстрой команды», нажмите кнопку под ней и выберите Kat-preview." to "Ekledikten sonra iPhone’da Ayarlar → Eylem Düğmesi bölümünü açın. Kestirme’ye kaydırın, altındaki düğmeye dokunun ve Kat-preview’ı seçin.",
+    )
+    private fun part8() = mapOf(
         "После строки завершения: %@" to "Tamamlanma satırından sonra: %@",
         "Последние %@" to "Son %@",
         "Послушать" to "Dinle",
@@ -831,8 +846,6 @@ internal object UiStringsTr {
         "Предварительный перевод" to "Taslak çeviri",
         "Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую." to "Önceki otomatik yükleme tamamlanmadı. Modeli elle hazırlayın veya başka bir model seçin.",
         "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти." to "Önceki başlatma yarıda kesildi. Kat modelleri yeniden hazırlarken daha az bellek kullanacak.",
-    )
-    private fun part8() = mapOf(
         "Преобразование в ONNX: Will Wade" to "ONNX dönüşümü: Will Wade",
         "При использовании MiLMMT-46 12B на iPhone 17 Pro iOS закрывала приложение из-за нехватки памяти. Для повседневного перевода выберите Index 9B или Qwen 9B. На других устройствах устойчивость 12B не подтверждена." to "iPhone 17 Pro'da MiLMMT-46 12B kullanılırken iOS uygulamayı bellek yetersizliğinden kapattı. Günlük çeviri için Index 9B veya Qwen 9B'yi seçin. 12B'nin diğer cihazlardaki kararlılığı doğrulanmadı.",
         "При ограниченной RAM начните с 4B. Они требуют меньше памяти, но могут ошибаться чаще." to "RAM sınırlıysa 4B ile başlayın. Bu modeller daha az bellek kullanır ancak daha fazla hata yapabilir.",
@@ -849,11 +862,14 @@ internal object UiStringsTr {
         "Приостановить скачивание голосов" to "Ses indirmelerini duraklat",
         "Приостановленную загрузку можно продолжить, если сервер сохранил данные. Изменение мобильной сети применяется только к новой загрузке. Выбор, скачивание и удаление голосов доступны в настройках → Голоса и образцы." to "Sunucuda veriler duruyorsa duraklatılan indirmeler sürdürülebilir. Mobil veri erişimindeki değişiklikler yalnızca yeni indirmeleri etkiler. Ses seçmek, indirmek veya silmek için Ayarlar → Sesler ve örnekler'i açın.",
         "Приостановленную загрузку можно продолжить, если сервер сохранил данные. Изменение мобильной сети применяется только к новой загрузке. Выбор, скачивание и удаление голосов доступны в разделе «Модели и голоса» → «Голоса и образцы»." to "Sunucu verileri koruyorsa duraklatılan indirme sürdürülebilir. Hücresel ağ değişiklikleri yalnızca yeni indirmelere uygulanır. Sesleri Modeller ve sesler → Sesler ve örnekler bölümünden seçin, indirin veya silin.",
+        "Проверить обновления" to "Güncellemeleri denetle",
+        "Проверить обновления…" to "Güncellemeleri Denetle…",
         "Проверить снова" to "Yeniden kontrol et",
         "Проверка" to "Doğrulanıyor",
         "Проверка Index не пройдена. Установите модель заново." to "Index doğrulaması başarısız. Modeli yeniden yükleyin.",
         "Проверка SHA-256" to "SHA-256 doğrulanıyor",
         "Проверка SHA-256 не пройдена. Скачайте файл заново" to "SHA-256 doğrulaması başarısız. Dosyayı yeniden indirin",
+        "Проверка включена по умолчанию, не чаще раза в сутки при открытии Kat. Повторное предложение этой версии — не раньше чем через 7 дней. Загрузка и установка — по вашему выбору." to "Denetim varsayılan olarak açıktır; Kat açıldığında günde en fazla bir kez yapılır. Aynı sürüm en erken 7 gün sonra tekrar önerilir. İndirme ve kurulum sizin seçiminizdir.",
         "Проверка моделей" to "Modeller kontrol ediliyor",
         "Проверка моделей обычно занимает около 30 секунд. При следующих запусках неизменённые файлы будут проверяться быстрее." to "Modelleri kontrol etmek genellikle yaklaşık 30 saniye sürer. Değişmeyen dosyalar sonraki açılışlarda daha hızlı kontrol edilir.",
         "Проверка модели…" to "Model kontrol ediliyor…",
@@ -865,8 +881,11 @@ internal object UiStringsTr {
         "Проверьте адрес или номер в переводе." to "Çevirideki adresi veya numarayı kontrol edin.",
         "Проверьте числа, время, валюту и единицы измерения." to "Sayıları, saati, para birimini ve ölçü birimlerini kontrol edin.",
         "Проверьте, сохранилось ли отрицание." to "Olumsuzluğun korunup korunmadığını kontrol edin.",
+        "Проверяем обновления…" to "Güncellemeler denetleniyor…",
         "Проверяем системные и известные стандартные сочетания браузеров и Telegram. Пользовательские сочетания и расширения других приложений могут потребовать переназначения." to "Sistem kısayollarını ve tarayıcılarla Telegram'ın bilinen varsayılanlarını kontrol eder. Diğer uygulamaların özel kısayolları ve eklentileri yeniden atama gerektirebilir.",
+        "Проверяем скачанное обновление…" to "İndirilen güncelleme doğrulanıyor…",
         "Проверяем скачанные файлы озвучки" to "İndirilen ses dosyaları doğrulanıyor",
+        "Проверять обновления при запуске" to "Başlangıçta güncellemeleri denetle",
         "Проверять текст после записи" to "Kayıttan sonra metni doğrula",
         "Проверяю голос…" to "Ses doğrulanıyor…",
         "Проверяю модели…" to "Modeller doğrulanıyor…",
@@ -885,6 +904,7 @@ internal object UiStringsTr {
         "Продолжить запись" to "Kayda devam et",
         "Продолжить озвучку" to "Oynatmaya devam et",
         "Продолжить скачивание" to "İndirmeye devam et",
+        "Продолжить установку в Android" to "Android'de kuruluma devam et",
         "Прослушать запись" to "Kaydı oynat",
         "Прослушать медленно" to "Yavaş dinle",
         "Процессор" to "İşlemci",
@@ -895,6 +915,7 @@ internal object UiStringsTr {
         "Развёрнуто" to "Genişletildi",
         "Разговор в Kat" to "Kat’ta konuşma",
         "Разговорный" to "Gündelik",
+        "Размер загрузки: %@ МБ" to "İndirme boyutu: %@ MB",
         "Размер областей изображения" to "Görüntü paneli boyutu",
         "Размер ответа не совпадает с каталогом" to "Yanıt boyutu katalogla eşleşmiyor",
         "Размер файла не совпадает с каталогом" to "Dosya boyutu katalogla eşleşmiyor",
@@ -903,6 +924,7 @@ internal object UiStringsTr {
         "Разработчик Kat не получает ваши переводы." to "Kat geliştiricisi çevirilerinizi almaz.",
         "Разрешено" to "İzin verildi",
         "Разрешены только HTTPS-загрузки" to "Yalnızca HTTPS indirmelerine izin verilir",
+        "Разрешите Kat устанавливать приложения в настройках Android, затем снова нажмите «Установить обновление»." to "Android ayarlarında Kat'e uygulama yükleme izni verin, ardından Güncellemeyi yükle'ye yeniden dokunun.",
         "Разрешите добавление снимков в Фото в настройках iPhone." to "iPhone Ayarlar'ında fotoğraf eklemeye izin verin.",
         "Разрешите доступ к микрофону в настройках iPhone." to "iPhone Ayarlar'ında mikrofon erişimine izin verin.",
         "Разрешите доступ к микрофону в настройках macOS." to "macOS ayarlarından mikrofon erişimine izin verin.",
@@ -911,6 +933,8 @@ internal object UiStringsTr {
         "Разрешить" to "İzin ver",
         "Разрешить доступ" to "Erişime izin ver",
         "Разрешить доступ к выделенному тексту…" to "Seçili metne erişime izin ver…",
+    )
+    private fun part9() = mapOf(
         "Разрешить запись экрана…" to "Ekran Kaydı izni ver…",
         "Разрешить и войти" to "İzin ver ve giriş yap",
         "Разрешить мобильный интернет" to "Mobil veriye izin ver",
@@ -933,8 +957,6 @@ internal object UiStringsTr {
         "Распознаватель" to "Tanıma motoru",
         "Распознанный язык" to "Algılanan dil",
         "Распознать и перевести аудиофайл на этом устройстве." to "Ses dosyasını bu aygıtta yazıya döküp çevirin.",
-    )
-    private fun part9() = mapOf(
         "Распознаю речь на устройстве…" to "Konuşma cihazda tanınıyor…",
         "Распознаю речь…" to "Konuşma tanınıyor…",
         "Распознаю текст…" to "Metin tanınıyor…",
@@ -985,6 +1007,7 @@ internal object UiStringsTr {
         "Скачайте распознавание для выбранного языка в разделе «Модели»." to "Modeller'den seçili dilin konuşma tanıma paketini indirin.",
         "Скачан и проверен" to "İndirildi ve doğrulandı",
         "Скачано и проверено" to "İndirildi ve doğrulandı",
+        "Скачано и проверено. Установка сохранит настройки, модели и историю." to "İndirildi ve doğrulandı. Kurulum ayarları, modelleri ve geçmişi korur.",
         "Скачать" to "İndir",
         "Скачать OCR-пакет" to "OCR paketini indir",
         "Скачать голос" to "Ses indir",
@@ -994,10 +1017,12 @@ internal object UiStringsTr {
         "Скачать модели · " to "Modelleri indir · ",
         "Скачать модели для перевода" to "Çeviri modellerini indir",
         "Скачать недостающие голоса" to "Eksik sesleri indir",
+        "Скачать обновление" to "Güncellemeyi indir",
         "Скачать переводчик" to "Çevirmeni indir",
         "Скачать по Wi-Fi" to "Wi-Fi ile indir",
         "Скачать распознавание речи" to "Konuşma tanımayı indir",
         "Скачать распознавание текста" to "Metin tanımayı indir",
+        "Скачиваем обновление: %@%" to "Güncelleme indiriliyor: %@%",
         "Скачивание" to "İndiriliyor",
         "Скачивание направлений…" to "Yönler indiriliyor…",
         "Скачивание этого направления пока недоступно; установите файлы вручную" to "Bu yön henüz indirilemiyor; dosyaları elle yükleyin",
@@ -1010,6 +1035,8 @@ internal object UiStringsTr {
         "Скопировано" to "Kopyalandı",
         "Скопировать" to "Kopyala",
         "Скопировать версию и сборку" to "Sürüm ve derlemeyi kopyala",
+    )
+    private fun part10() = mapOf(
         "Скопировать оригинал" to "Orijinali kopyala",
         "Скопировать перевод" to "Çeviriyi kopyala",
         "Скорость " to "Hız ",
@@ -1035,8 +1062,6 @@ internal object UiStringsTr {
         "Снимок экрана" to "Ekran görüntüsü",
         "Снимок экрана → Перевести снимок без открытия Kat → Быстрый просмотр. Работает на устройстве через VoxNexus." to "Ekran Görüntüsü Al → Kat’i açmadan ekran görüntüsünü çevir → Hızlı Bak. VoxNexus ile aygıtta çalışır.",
         "Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения." to "Ekran Görüntüsü Al → Ekran görüntüsünü Kat’te çevir. Yakınlaştırabilir veya metni kopyalayabilirsiniz. Görüntüyü ChatGPT’ye göndermek için onay gerekir.",
-    )
-    private fun part10() = mapOf(
         "Снять" to "Çek",
         "Снять и перевести" to "Çek ve çevir",
         "Создание озвучки" to "Ses oluşturma",
@@ -1083,6 +1108,7 @@ internal object UiStringsTr {
         "Только Index 9B, с русского на английский. Подбирает общие термины для частей текста и изображения. Добавляет ожидание перед переводом и может ошибаться. Применяется к следующему переводу." to "Yalnızca Index 9B, Rusçadan İngilizceye. Metin ve görsel bölümleri için ortak terimler seçer. Çeviri öncesinde bekleme süresi ekler ve hata yapabilir. Sonraki çeviride uygulanır.",
         "Только Index 9B. Первые части могут появляться раньше, но контекст между ними может теряться, а полный перевод — занимать больше времени. Применяется к следующему переводу." to "Yalnızca Index 9B. İlk parçalar daha erken görünebilir ancak aralarındaki bağlam kaybolabilir ve çevirinin tamamı daha uzun sürebilir. Sonraki çeviriye uygulanır.",
         "Точность перевода" to "Çeviri doğruluğu",
+        "У вас последняя версия." to "En son sürümü kullanıyorsunuz.",
         "У этой сборки Kat нет права на защищённое хранилище входа. Обновите приложение до корректно подписанной версии." to "Kat’ın bu derlemesinin güvenli oturum açma deposuna erişim izni yok. Doğru imzalanmış bir sürüme güncelleyin.",
         "Убрать из избранных: " to "Favorilerden çıkar: ",
         "Уведомить о готовности моделей" to "Modeller hazır olduğunda bana bildir",
@@ -1100,6 +1126,7 @@ internal object UiStringsTr {
         "Удалить запись" to "Kaydı sil",
         "Удалить запись?" to "Kayıt silinsin mi?",
         "Удалить пакет?" to "Paket silinsin mi?",
+        "Удалить скачанный файл" to "İndirilen dosyayı sil",
         "Удалить текст и аудио этой записи?" to "Bu kaydın metni ve sesi silinsin mi?",
         "Удалить файлы этой загрузки" to "Bu indirme grubunun dosyalarını sil",
         "Удалить эту запись и сохранённые файлы?" to "Bu kayıt ve kaydedilmiş dosyaları silinsin mi?",
@@ -1110,6 +1137,8 @@ internal object UiStringsTr {
         "Уже установленные файлы не скачиваются повторно." to "Yüklü dosyalar yeniden indirilmez.",
         "Уменьшить" to "Uzaklaştır",
         "Уменьшить изображение" to "Uzaklaştır",
+    )
+    private fun part11() = mapOf(
         "Уместить изображение" to "Görseli sığdır",
         "Управление записью" to "Kayıt kontrolleri",
         "Условия VoxNexus и Gemma" to "VoxNexus ve Gemma koşulları",
@@ -1119,7 +1148,9 @@ internal object UiStringsTr {
         "Установите OCR-пакет в разделе «Модели»." to "Modeller'den bir OCR paketi yükleyin.",
         "Установите выбранную модель в разделе «Модели» или выберите другую." to "Seçili modeli Modeller'den yükleyin veya başka bir model seçin.",
         "Установите модель поиска текста OCR в разделе «Модели»." to "Modeller'den OCR metin algılayıcısını yükleyin.",
+        "Установить обновление" to "Güncellemeyi yükle",
         "Установка" to "Yükleniyor",
+        "Установка передана Android." to "Kurulum Android'e devredildi.",
         "Установленные пакеты не скачиваются повторно. При продолжении прерванной загрузки может потребоваться скачать файл заново." to "Yüklü paketler yeniden indirilmez. Kesilen bir indirme baştan başlamak zorunda kalabilir.",
         "Установлено" to "Yüklü",
         "Установлено %@ из %@" to "Yüklü: %@ / %@",
@@ -1137,8 +1168,6 @@ internal object UiStringsTr {
         "Фрагмент слишком длинный для модели. Перевод не был обрезан — разделите реплику." to "Bu bölüm model için çok uzun. Çeviri kesilmedi; cümleyi daha küçük parçalara bölün.",
         "Хранение в днях" to "Saklama süresi (gün)",
         "Хранилище" to "Depolama",
-    )
-    private fun part11() = mapOf(
         "Хранилище приложения недоступно" to "Uygulama depolama alanı kullanılamıyor",
         "Хранилище уже открыто другим загрузчиком" to "Depolama alanı başka bir indirici tarafından açılmış",
         "Хранилище: всего" to "Depolama: toplam",
@@ -1155,6 +1184,7 @@ internal object UiStringsTr {
         "Читать на весь экран" to "Tam ekranda oku",
         "Читаю аудиофайл…" to "Ses dosyası okunuyor…",
         "Чтение аудиофайла…" to "Ses dosyası okunuyor…",
+        "Что нового" to "Yenilikler",
         "Чтобы заменить выделение, подтвердите действие в окне перевода." to "Seçili metni değiştirmek için çeviri panelinde onaylayın.",
         "Чтобы использовать одно сочетание с выделением и без него, создайте команду «Быстрый перевод в Kat», передайте входные данные типа «Текст» и выберите «Продолжить», если входных данных нет. Назначьте сочетание в «Командах» вместо сочетания службы." to "Seçimli veya seçimsiz tek kısayol için Kat'ta hızlı çeviri eylemini kullanan bir kısayol oluşturun, Metin girdisi seçin ve girdi yoksa Devam Et'i seçin. Klavye kısayolunu Hizmetler yerine Kestirmeler'de atayın.",
         "Экономия памяти" to "Bellek tasarrufu",
@@ -1164,6 +1194,7 @@ internal object UiStringsTr {
         "Экспериментальный балийский голос для текста латиницей и некоммерческого использования. Произношение пока не проверено носителем языка." to "Latin harfli metinler ve ticari olmayan kullanım için deneysel Bali dili sesi. Telaffuz henüz ana dili konuşuru tarafından incelenmedi.",
         "Экспериментальный голос. Синтез проверен; произношение пока не проверено носителем языка." to "Deneysel ses. Sentez test edildi; telaffuz henüz ana dili konuşuru tarafından incelenmedi.",
         "Экспортировать отчёт" to "Raporu dışa aktar",
+        "Эта версия не подходит для устройства." to "Bu sürüm cihazınızla uyumlu değil.",
         "Эта запись уже удалена из истории." to "Bu kayıt geçmişten zaten silinmiş.",
         "Эта модель требует много памяти. Для поддерживаемых языков можно выбрать VoxNexus." to "Bu model çok fazla bellek gerektirir. Desteklenen diller için VoxNexus seçebilirsiniz.",
         "Эта пара языков не подключена для выбранной модели. Выберите другую модель или языки." to "Bu dil çifti seçili modelde kullanılamıyor. Başka bir model veya dil çifti seçin.",

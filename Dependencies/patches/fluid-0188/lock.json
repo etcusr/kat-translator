@@ -1,0 +1,23 @@
+{
+  "version": "v0.18.8",
+  "base": "7e73ea3099706a21cf06e478c4440d1e9cdd0830",
+  "license": "Apache-2.0",
+  "patch_sha256": "a58afca79288b717aaee9ac77bd269c454ee7fa320da041e421f679a7e140ad1",
+  "files": [
+    {
+      "path": "Package@swift-6.2.swift",
+      "original_sha256": "6d30dbe7941520e8a22ab0401aa8548c1074d3a647dc6bb6755fa51fbaa867cc",
+      "sha256": "63a31177a3595a5c317e98fcfac295a4c08b83132dbd9d7aa60607d64d91bfe8"
+    },
+    {
+      "path": "Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift",
+      "original_sha256": "cd24f16dd96099291a15fb172c576130f54e6cc7734d16ed01e35b607da93e25",
+      "sha256": "4cf7397fc934a75464d0382896618798ec68a4a3e60ae12e4916a028c828c5f4"
+    },
+    {
+      "path": "Sources/LuxTtsG2pResources/Resources/PrivacyInfo.xcprivacy",
+      "original_sha256": null,
+      "sha256": "10da67f217824f019288ec328ababc290ab0399c52e9be77a24d494339137da2"
+    }
+  ]
+}

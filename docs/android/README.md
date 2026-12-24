@@ -4,6 +4,8 @@
 
 **0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
+**0.7.2 (32) candidate:** [Speech runtime, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Publication pending; 0.7.1 remains the verified public release.
+
 [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
@@ -38,7 +40,7 @@ Open **Settings → Models** to choose an offline translator, configure language
 
 **Settings → Speech recognition → Recognition models** shows speech packages only. Back and Done return from this list to speech recognition. In the full Models screen, Back returns to Settings and Done returns to the workspace.
 
-In Voice, the swap button and language lists reuse the loaded recognizer when the same package covers both inputs. For example, Russian and English can share TinyASR or Whisper. System speech recognition still depends on the selected locale. Switching to a different package or freeing the model under memory pressure can require a new preparation. Pixel 9 Pro measurements ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)).
+In Voice, the swap button and language lists reuse the loaded recognizer when the same package covers both inputs. For example, Russian and English can share TinyASR or Whisper. System speech recognition still depends on the selected locale. Switching to a different package or freeing the model under memory pressure can require a new preparation. Pixel 9 Pro measurements.
 
 The main settings screen shows the current translation mode, model choice, recording gesture and recognizer. Open a row to change related options. Select Learn more next to an option to read its explanation. OpenAI consent, sign-in warnings and the confirmation for clearing history remain visible when relevant.
 
@@ -48,7 +50,7 @@ Verified on 16 December 2026 in Kat Acceptance on a Pixel 9 Pro. Four UI scenari
 
 ## Previous version archive
 
-**13 December 2026.** The new Android build offers Economy mode · tinyasr during language setup. On first run, Auto chooses tinyasr for the compact device profile or OPUS Tiny. Languages outside the five packs retain standard routing. The packs cover 13 languages, with one 33.4 MB file for RU/EN/UK. Existing installations retain previous choices until reconfigured. The October 21 routing below describes standard mode. Build and checks ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)) (Russian).
+**13 December 2026.** The new Android build offers Economy mode · tinyasr during language setup. On first run, Auto chooses tinyasr for the compact device profile or OPUS Tiny. Languages outside the five packs retain standard routing. The packs cover 13 languages, with one 33.4 MB file for RU/EN/UK. Existing installations retain previous choices until reconfigured. The October 21 routing below describes standard mode. Build and checks (Russian).
 
 **October 23 archive.** [Current differences and resume checklist](DEFERRED_PARITY.md).
 
@@ -165,7 +167,7 @@ Core ML `.mlmodelc` is marked `apple-only`; a shared ONNX file is marked as a po
 | Component and project version | Android path | Status / required work |
 |---|---|---|
 | llama.cpp `d81235049384534c167caea52b85a694f6103d14` (`v0.6.0`) | NDK/CMake, CPU ARM64, then Vulkan | Upstream has an Android binding. Build exactly the pinned commit. Our `TranslationRuntime.cpp` sets `n_gpu_layers=99` and forced Flash Attention: move backend, offload and FA into configuration; CPU baseline uses offload=0 |
-| whisper.cpp `927cfce34f31707e17f2bff35c349632fb9e2c3a` (`v1.9.4`) | NDK; same GGML file | There is an official Android example. Do not blindly carry over Apple `use_gpu=true`; CPU baseline and a separate Vulkan assessment |
+| whisper.cpp `96ec4d9823e9d0211944172da35f9f29134af990` (`v1.9.6`) | NDK; same GGML file | There is an official Android example. Do not blindly carry over Apple `use_gpu=true`; CPU baseline and a separate Vulkan assessment |
 | sherpa-onnx `v1.13.8`, commit `11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf` | Android JNI/C API | Android apps exist, including Supertonic. Needs an Android artifact instead of the XCFramework, operator checks, data files and 16 KB ELF |
 | ONNX Runtime: iOS lock `1.28.1`, Mac script uses `1.30.0` | One consistent Android ORT CPU build | These are already different versions in the project. Align the version with sherpa, pin commit and SHA of the Android AAR/so; check Wayu/OCR/ASR. Do not package two conflicting `libonnxruntime.so` |
 | Piper/VITS, eSpeak NG, phonemization | sherpa C API and its dependencies, data directory | ONNX ports; do not forget dictionaries, espeak-ng-data and notices. The runtime license does not replace each voice's license |

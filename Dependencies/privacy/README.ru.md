@@ -20,7 +20,7 @@
 ## API и объём сбора
 
 - iOS ONNX/Sherpa: `FileTimestamp / C617.1`. Их подключённые пути `stat`/`fstat` открывают локальные файлы моделей/токенизаторов в контейнере приложения. Причина «место на диске» не выводится из dylib другой платформы.
-- iOS FluidAudio: `FileTimestamp / C617.1` для `ModelCache.attributesIfPresent`, `FileDownloader` и временных аудиофайлов. Kat использует `AsrModels.loadLocal`, а не удобный сетевой API загрузки SDK. Декларация устанавливается в существующий `FluidAudio_FluidAudio.bundle`.
+- iOS FluidAudio: `FileTimestamp / C617.1` для `ModelCache.attributesIfPresent`, `FileDownloader` и временных аудиофайлов. Kat использует `AsrModels.loadLocal`, а не удобный сетевой API загрузки SDK. Одна и та же проверенная декларация входит в исходные ресурсы `FluidAudio_LuxTtsG2pResources.bundle` для iOS и macOS; упаковочный скрипт сверяет её, в том числе при инкрементальной сборке.
 - OfflineCore: манифест ресурса SwiftPM декларирует `SystemBootTime / 35F9.1` для прошедшего времени синтеза/обработки и `UserDefaults / CA92.1` для собственных настроек Kat. Эти значения остаются локальными. Ресурсы пакета включаются SwiftPM на обеих платформах.
 - У нативного macOS отдельная декларация сбора данных с пустым списком обязательных причин — для приложения (`macos/App.xcprivacy`) и для обёрток runtime из списка (`macos/NoCollection.xcprivacy`). Apple ограничивает требование обязательных причин платформами iOS/iPadOS/tvOS/visionOS/watchOS; это не освобождает Mac от деклараций SDK/сбора данных. Общий ресурс OfflineCore остаётся правдивым на обеих платформах.
 - Существующие декларации iOS для Python/TranslationRuntime/OmniVoice и оговорка о неиспользуемом символе места на диске Python остаются в [ios/README.ru.md](ios/README.ru.md).

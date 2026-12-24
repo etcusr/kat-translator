@@ -92,6 +92,31 @@ class RecognitionRoutingFlowTest {
         ui.runOnIdle { assertEquals(1,clicks);status.value=PackageStatus(PackagePhase.DOWNLOADING,50,100) }
         ui.onNodeWithTag("recognition.download.notice").assertTextContains("50%",substring=true).assertIsNotEnabled()
     }
+    @Test fun versionedParakeetCanBeSelectedOnlyAfterVerifiedInstall() {
+        org.junit.Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("parakeetV3Upgrade") == "1")
+        lateinit var state:TranslatorState
+        ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        ui.waitUntil(120000) { state.packages.restored.value }
+        val previous=PackageCatalog.PARAKEET_V3_PREVIOUS_ID
+        val current=PackageCatalog.PARAKEET_V3_ID
+        ui.runOnIdle {
+            assertNotNull(state.packages.installedPath(previous))
+            assertNotNull(state.packages.installedPath(current))
+            state.selectRecognition(previous)
+            assertEquals(previous,state.selectedRecognition())
+        }
+        ui.openModels()
+        val updatedTag="recognition.$current.select"
+        ui.onNodeWithTag("models.list").performScrollToNode(hasTestTag(updatedTag))
+        ui.onNodeWithTag(updatedTag).performClick()
+        ui.runOnIdle {
+            assertEquals(current,state.selectedRecognition())
+            assertNotNull(state.packages.installedPath(previous))
+            assertNotNull(state.packages.installedPath(current))
+            // Return to the previous model after the isolated test without deleting either.
+            state.selectRecognition(previous)
+        }
+    }
     @Test fun parakeetCanBeSelectedFromModelsScreen() {
         lateinit var state:TranslatorState
         ui.runOnIdle { state=ViewModelProvider(ui.activity)[TranslatorState::class.java] }

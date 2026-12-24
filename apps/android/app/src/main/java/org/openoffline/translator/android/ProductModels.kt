@@ -241,7 +241,7 @@ private fun openNetworkSettings(context: Context): Boolean {
     val catalog=state.packages.catalog
     // The recognition settings link shows just the speech packages, with the same actions.
     val speech = listOf("tinyasr", "whisper", "gigaam", "parakeet", "coreml").flatMap { backend ->
-        catalog.filter { it.backend == backend }
+        catalog.filter { it.backend == backend && PackageCatalog.showRecognitionPackage(it,states[it.id],state.selectedRecognition()) }
     }
     LazyColumn(Modifier.fillMaxSize().testTag("models.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         if (!showRecognition) {
@@ -737,7 +737,9 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                         val own=if(selected)setup.primaryIds-language.id else setup.primaryIds+language.id
                         if(own.isEmpty())setup else setup.copy(primaryId=own.first(),extraPrimaryIds=own.drop(1),targetIds=setup.targetIds-language.id)
                     } else setup.copy(targetIds=if(selected)setup.targetIds-language.id else setup.targetIds+language.id))
-                }.testTag((if(primary)"setup.primary." else "setup.target.")+language.id),verticalAlignment=Alignment.CenterVertically) {
+                }.testTag((if(primary)"setup.primary." else "setup.target.")+language.id),
+                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    LanguageFlag(language.id,(if(primary)"setup.primary." else "setup.target.")+language.id+".flag")
                     Column(Modifier.weight(1f)) {
                         Text(language.title,fontSize=14.sp)
                         if (compact && TinySpeechPack.entries.any { language.id in it.languages }) {

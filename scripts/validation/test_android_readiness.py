@@ -1,11 +1,14 @@
 """Host-side contract/artifact checks. These do not execute Android inference."""
 import copy
 import io
+import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import shutil
 import struct
 import tempfile
+import tarfile
 import unittest
 import zipfile
 
@@ -65,11 +68,64 @@ class ManifestValidation(unittest.TestCase):
         self.assertTrue(check_files([]))
 
 
+class AndroidWhisperSourceCache(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location(
+            "android_setup_media", ROOT / "scripts/android/setup-media.py")
+        self.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.module)
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.module.CACHE = Path(self.directory.name)
+        self.name = "whisper.cpp-" + "a" * 40
+        self.archive = self.module.CACHE / "whisper.tar.gz"
+
+    def write_archive(self, unsafe=None):
+        data = b"pinned-source"
+        with tarfile.open(self.archive, "w:gz") as tar:
+            info = tarfile.TarInfo(self.name + "/src/whisper.cpp")
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+            if unsafe:
+                tar.addfile(unsafe)
+        self.module.LOCK = {"whisper": {
+            "url": "https://example.org/whisper.tar.gz",
+            "archive": self.archive.name,
+            "sha256": hashlib.sha256(self.archive.read_bytes()).hexdigest(),
+            "commit": "a" * 40, "sourceDirectory": self.name}}
+
+    def test_pinned_cache_repaired_on_change_or_extra_file(self):
+        self.write_archive()
+        self.module.install_whisper()
+        source = self.module.CACHE / self.name
+        path = source / "src/whisper.cpp"
+        self.assertEqual(path.read_bytes(), b"pinned-source")
+        path.write_bytes(b"modified")
+        (source / "extra").write_bytes(b"extra")
+        self.module.install_whisper()
+        self.assertEqual(path.read_bytes(), b"pinned-source")
+        self.assertFalse((source / "extra").exists())
+        self.module.install_whisper()
+
+    def test_unsafe_members_rejected_before_target_creation(self):
+        for info in (tarfile.TarInfo(self.name + "/../escape"),
+                     tarfile.TarInfo("/absolute"),
+                     tarfile.TarInfo(self.name + "/link")):
+            with self.subTest(member=info.name):
+                if info.name.endswith("link"):
+                    info.type = tarfile.SYMTYPE
+                    info.linkname = "/outside"
+                self.write_archive(info)
+                with self.assertRaises(RuntimeError):
+                    self.module.install_whisper()
+                self.assertFalse((self.module.CACHE / self.name).exists())
+
+
 class SourceContracts(unittest.TestCase):
     def copy_contract_tree(self, root):
         paths = ["docs/android/portability-contract.json", "shared/packages/OfflineCore/Sources/OfflineCore/SharedModelAssets.swift",
                  "shared/packages/OfflineCore/Sources/OfflineCore/ModelStore.swift",
-                 "Dependencies/runtime.lock.json", "Dependencies/whisper.lock.json"]
+                 "Dependencies/runtime.lock.json", "Dependencies/android-media.lock.json"]
         paths += ["assets/catalogs/" + name + ".json" for name in
                   ["voice-manifests", "additional-voices", "recognition-packages"]]
         for name in paths:

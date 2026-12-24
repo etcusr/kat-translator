@@ -4874,6 +4874,14 @@
       "scope": "Native checked-out source; Kat patches and build scripts are separate"
     },
     {
+      "name": "whisper.cpp Android v1.9.6",
+      "url": "https://codeload.github.com/ggml-org/whisper.cpp/tar.gz/96ec4d9823e9d0211944172da35f9f29134af990",
+      "file": "whisper-v1.9.6.tar.gz",
+      "sha256": "4d46e659151f31535b3947e322a58b0c604d3cbe93dfb284294e989a19d25ad7",
+      "bytes": 10070481,
+      "scope": "Android-only native source and bundled ggml; Kat first-window/cancellation patches and build scripts separate. Apple remains pinned to v1.9.4."
+    },
+    {
       "name": "windows-link@0.2.1",
       "file": "rust-windows-link-0.2.1.crate",
       "url": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",

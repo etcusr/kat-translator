@@ -8,6 +8,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
+import org.openoffline.translator.android.updates.UpdateController
 
 // Text shares use only provided text, never stream URIs or the clipboard.
 internal fun Intent.incomingText(): String? {
@@ -81,7 +82,20 @@ class MainActivity : ComponentActivity() {
             android.widget.Toast.LENGTH_SHORT).show()
     }
 
-    override fun onStart() { super.onStart();if(::translator.isInitialized)translator.foreground() }
+    override fun onStart() {
+        super.onStart()
+        if (::translator.isInitialized) translator.foreground()
+    }
+    override fun onResume() {
+        super.onResume()
+        val updates = UpdateController.get(this)
+        updates.activityResumed(this)
+        if (intent.action == Intent.ACTION_MAIN) updates.foreground()
+    }
+    override fun onPause() {
+        UpdateController.get(this).activityPaused(this)
+        super.onPause()
+    }
     override fun onTrimMemory(level:Int) {
         super.onTrimMemory(level)
         if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && ::translator.isInitialized)translator.trimMemory()

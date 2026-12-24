@@ -29,6 +29,7 @@ private actor CoreMLRecognitionWorker {
         SpeechMemoryTrace.record("asr-unload-complete", model: url.lastPathComponent)
         do {
             guard url.lastPathComponent == RecognitionCatalog.ultraID else { throw PipelineError.modelLoad }
+            KatFluidAudio.ensureLocalOnly()
             AppLogger.minimumLevel = .error; AppLogger.mirrorsToConsole = false
             let models = try await Task.detached(priority: .userInitiated) { try AsrModels.loadLocal(from: url, version: .ultra) }.value
             SpeechMemoryTrace.record("asr-local-models-ready", model: url.lastPathComponent)

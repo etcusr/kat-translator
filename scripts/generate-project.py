@@ -217,7 +217,7 @@ def attach_tinyasr(configs, platforms):
         return
     resources_to_add = ('tinyasr-vad.onnx', 'TinyASR-Notices.txt')
     required = [*resources_to_add, 'tinyasr.h', *(p + '/libtinyasr.a' for p in platforms)]
-    if (base / 'revision').read_text().strip() != '70ba462fabf7683f1da0252f8223a94396aca4f6' or not all((base / p).is_file() for p in required):
+    if (base / 'revision').read_text().strip() != '39021c5372df3d311c9968583c60331e03ab097b' or not all((base / p).is_file() for p in required):
         raise SystemExit('Incomplete tinyasr runtime. Run python3 scripts/build-tinyasr.py')
     for name in resources_to_add:
         ref = obj('tinyspeech:' + name, isa='PBXFileReference', lastKnownFileType='file',

@@ -358,6 +358,7 @@ private final class ProductPocketBackend: SpeechSynthesisBackend, @unchecked Sen
                       directory.standardizedFileURL.path == root.appendingPathComponent(self.fallbackID).standardizedFileURL.path
                 else { throw PipelineError.voiceUnavailable }
                 try Task.checkCancellation()
+                KatFluidAudio.ensureLocalOnly()
                 let m = PocketTtsSmallManager(model: .english2m, defaultVoice: "alba", computeUnits: .cpuAndNeuralEngine, mimiPrecision: .fp32)
                 try await m.load(from: verified)
                 try Task.checkCancellation()

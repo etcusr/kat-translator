@@ -4,6 +4,9 @@ import OfflineCore
 
 @MainActor final class MacAppDelegate: NSObject, NSApplicationDelegate {
     var model: AppModel?
+    #if KAT_DIRECT_UPDATES
+    var directUpdater: MacDirectUpdater?
+    #endif
     private let termination = MacTerminationCoordinator()
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let model else { return .terminateNow }
@@ -14,6 +17,9 @@ import OfflineCore
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     func applicationDidFinishLaunching(_ notification: Notification) {
         model?.integration.start()
+        #if KAT_DIRECT_UPDATES
+        directUpdater?.start()
+        #endif
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
     }
@@ -38,6 +44,9 @@ import OfflineCore
 @main struct KatMacApp: App {
     @NSApplicationDelegateAdaptor(MacAppDelegate.self) var delegate
     @StateObject private var model: AppModel
+    #if KAT_DIRECT_UPDATES
+    @StateObject private var directUpdater: MacDirectUpdater
+    #endif
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
     static let menuBarIcon: NSImage = {
@@ -76,6 +85,11 @@ import OfflineCore
         }
         let appModel = AppModel()
         _model = StateObject(wrappedValue: appModel)
+        #if KAT_DIRECT_UPDATES
+        let updater = MacDirectUpdater()
+        _directUpdater = StateObject(wrappedValue: updater)
+        delegate.directUpdater = updater
+        #endif
         delegate.model = appModel
         MacQuickIntentInbox.shared.deliver = { [weak appModel] selection in
             guard let integration = appModel?.integration, !integration.unavailable else { return false }
@@ -117,6 +131,11 @@ import OfflineCore
                 integrationCommands
             }
             CommandGroup(after: .appInfo) {
+                #if KAT_DIRECT_UPDATES
+                MacDirectUpdateMenu(updater: directUpdater, blocked: model.isShuttingDown,
+                    checkTitle: L10n.text("Проверить обновления…"),
+                    automaticTitle: L10n.text("Автоматически проверять обновления"))
+                #endif
                 Button(L10n.text("Папка моделей")) { NSWorkspace.shared.open(ModelDownloader.root) }
             }
         }

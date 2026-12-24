@@ -1118,5 +1118,150 @@
     "en": "No active downloads",
     "es": "No hay descargas activas",
     "tr": "Etkin indirme yok"
+  },
+  "Обновления приложения": {
+    "en": "App updates",
+    "es": "Actualizaciones de la aplicación",
+    "tr": "Uygulama güncellemeleri"
+  },
+  "Проверять обновления при запуске": {
+    "en": "Check for updates on launch",
+    "es": "Buscar actualizaciones al iniciar",
+    "tr": "Başlangıçta güncellemeleri denetle"
+  },
+  "Проверить обновления": {
+    "en": "Check for updates",
+    "es": "Buscar actualizaciones",
+    "tr": "Güncellemeleri denetle"
+  },
+  "Проверяем обновления…": {
+    "en": "Checking for updates…",
+    "es": "Buscando actualizaciones…",
+    "tr": "Güncellemeler denetleniyor…"
+  },
+  "У вас последняя версия.": {
+    "en": "You have the latest version.",
+    "es": "Tienes la versión más reciente.",
+    "tr": "En son sürümü kullanıyorsunuz."
+  },
+  "Новая версия %@ (%@)": {
+    "en": "New version %@ (%@)",
+    "es": "Nueva versión %@ (%@)",
+    "tr": "Yeni sürüm %@ (%@)"
+  },
+  "Размер загрузки: %@ МБ": {
+    "en": "Download size: %@ MB",
+    "es": "Tamaño de descarga: %@ MB",
+    "tr": "İndirme boyutu: %@ MB"
+  },
+  "Скачать обновление": {
+    "en": "Download update",
+    "es": "Descargar actualización",
+    "tr": "Güncellemeyi indir"
+  },
+  "Скачиваем обновление: %@%": {
+    "en": "Downloading update: %@%",
+    "es": "Descargando actualización: %@%",
+    "tr": "Güncelleme indiriliyor: %@%"
+  },
+  "Проверяем скачанное обновление…": {
+    "en": "Verifying downloaded update…",
+    "es": "Verificando la actualización descargada…",
+    "tr": "İndirilen güncelleme doğrulanıyor…"
+  },
+  "Скачано и проверено. Установка сохранит настройки, модели и историю.": {
+    "en": "Downloaded and verified. Installation keeps your settings, models and history.",
+    "es": "Descargada y verificada. La instalación conserva los ajustes, los modelos y el historial.",
+    "tr": "İndirildi ve doğrulandı. Kurulum ayarları, modelleri ve geçmişi korur."
+  },
+  "Установить обновление": {
+    "en": "Install update",
+    "es": "Instalar actualización",
+    "tr": "Güncellemeyi yükle"
+  },
+  "Удалить скачанный файл": {
+    "en": "Discard downloaded file",
+    "es": "Eliminar archivo descargado",
+    "tr": "İndirilen dosyayı sil"
+  },
+  "Подготовка установки…": {
+    "en": "Preparing installation…",
+    "es": "Preparando la instalación…",
+    "tr": "Kurulum hazırlanıyor…"
+  },
+  "Продолжить установку в Android": {
+    "en": "Continue installation in Android",
+    "es": "Continuar la instalación en Android",
+    "tr": "Android'de kuruluma devam et"
+  },
+  "Подтвердите установку в системном окне Android.": {
+    "en": "Confirm installation in the Android system dialog.",
+    "es": "Confirma la instalación en el diálogo del sistema Android.",
+    "tr": "Android sistem iletişim kutusunda kurulumu onaylayın."
+  },
+  "Ожидаем подтверждение установки. Если окно не появилось, отмените и повторите попытку.": {
+    "en": "Waiting for installation confirmation. If the dialog does not appear, cancel and retry.",
+    "es": "Esperando la confirmación de instalación. Si no aparece el diálogo, cancela y vuelve a intentarlo.",
+    "tr": "Kurulum onayı bekleniyor. İletişim kutusu görünmezse iptal edip yeniden deneyin."
+  },
+  "Установка передана Android.": {
+    "en": "Installation handed to Android.",
+    "es": "Instalación transferida a Android.",
+    "tr": "Kurulum Android'e devredildi."
+  },
+  "Отмена…": {
+    "en": "Cancelling…",
+    "es": "Cancelando…",
+    "tr": "İptal ediliyor…"
+  },
+  "Эта версия не подходит для устройства.": {
+    "en": "This version is incompatible with your device.",
+    "es": "Esta versión no es compatible con tu dispositivo.",
+    "tr": "Bu sürüm cihazınızla uyumlu değil."
+  },
+  "Не удалось проверить или скачать обновление. Повторите попытку.": {
+    "en": "Could not check or download the update. Please try again.",
+    "es": "No se pudo comprobar o descargar la actualización. Vuelve a intentarlo.",
+    "tr": "Güncelleme denetlenemedi veya indirilemedi. Yeniden deneyin."
+  },
+  "Не удалось проверить целостность или подпись обновления. Установка заблокирована.": {
+    "en": "The update failed integrity or signature verification. Installation was blocked.",
+    "es": "No se pudo verificar la integridad o la firma de la actualización. Se ha bloqueado la instalación.",
+    "tr": "Güncellemenin bütünlüğü veya imzası doğrulanamadı. Kurulum engellendi."
+  },
+  "Недостаточно места для скачивания и установки обновления.": {
+    "en": "Not enough space to download and install the update.",
+    "es": "No hay espacio suficiente para descargar e instalar la actualización.",
+    "tr": "Güncellemeyi indirmek ve yüklemek için yeterli alan yok."
+  },
+  "Не удалось завершить установку. Повторите попытку.": {
+    "en": "Installation could not finish. Please try again.",
+    "es": "No se pudo completar la instalación. Vuelve a intentarlo.",
+    "tr": "Kurulum tamamlanamadı. Yeniden deneyin."
+  },
+  "Разрешите Kat устанавливать приложения в настройках Android, затем снова нажмите «Установить обновление».": {
+    "en": "Allow Kat to install apps in Android settings, then tap Install update again.",
+    "es": "Permite que Kat instale aplicaciones en los ajustes de Android y luego toca Instalar actualización de nuevo.",
+    "tr": "Android ayarlarında Kat'e uygulama yükleme izni verin, ardından Güncellemeyi yükle'ye yeniden dokunun."
+  },
+  "Доступно обновление": {
+    "en": "Update available",
+    "es": "Actualización disponible",
+    "tr": "Güncelleme mevcut"
+  },
+  "Что нового": {
+    "en": "What's new",
+    "es": "Novedades",
+    "tr": "Yenilikler"
+  },
+  "Проверка включена по умолчанию, не чаще раза в сутки при открытии Kat. Повторное предложение этой версии — не раньше чем через 7 дней. Загрузка и установка — по вашему выбору.": {
+    "en": "Checking is on by default, at most once a day when Kat opens. The same version is offered again no sooner than 7 days later. Downloading and installing are your choice.",
+    "es": "La comprobación está activada por defecto, como máximo una vez al día al abrir Kat. La misma versión se vuelve a ofrecer como mínimo 7 días después. Tú decides si descargar e instalar.",
+    "tr": "Denetim varsayılan olarak açıktır; Kat açıldığında günde en fazla bir kez yapılır. Aynı sürüm en erken 7 gün sonra tekrar önerilir. İndirme ve kurulum sizin seçiminizdir."
+  },
+  "Доступна версия Kat %@": {
+    "en": "Kat %@ is available",
+    "es": "Kat %@ está disponible",
+    "tr": "Kat %@ mevcut"
   }
 }

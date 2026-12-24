@@ -53,6 +53,18 @@ data class OfflinePackage(
 
 /** The JSON assets are the same physical catalogs packaged by the Apple apps. */
 object PackageCatalog {
+    const val PARAKEET_V3_PREVIOUS_ID = "parakeet-v3-int8"
+    const val PARAKEET_V3_ID = "parakeet-v3-int8-20261214"
+
+    /** The previous immutable package remains addressable, but is not offered to fresh installs. */
+    fun showRecognitionPackage(pack: OfflinePackage, status: PackageStatus?, selectedId: String?): Boolean {
+        if (pack.id != PARAKEET_V3_PREVIOUS_ID) return true
+        // Keep any selected, installed, incomplete or failed previous package visible so its owner
+        // can still download/resume/use/remove it. Never silently remove or rewrite it.
+        return selectedId == pack.id || status?.phase?.let { it != PackagePhase.ABSENT } == true ||
+            (status?.downloadedBytes ?: 0L) > 0L
+    }
+
     const val INDEX_ID = "index-translate-9b-q4km"
     const val INDEX_FILENAME = "Index-Translate-9B.Q4_K_M.gguf"
     val INDEX_MODELS = mapOf("index" to Triple("indexTranslation", INDEX_ID, INDEX_FILENAME))

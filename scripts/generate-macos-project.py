@@ -4,13 +4,22 @@ from pathlib import Path
 import plistlib, shutil, sys, subprocess, os, runpy
 root=Path(__file__).resolve().parent.parent
 store_project=os.environ.get('KAT_MAC_STORE_PROJECT')
-if not store_project:
-    signing_identity=runpy.run_path(str(root/'scripts/mac-signing.py'))['resolve_identity']()
-    signing_config=root/'.build/macos-signing.xcconfig'
-    signing_config.parent.mkdir(parents=True,exist_ok=True)
-    signing_config.write_text('// Local signing identity; regenerate with generate-macos-project.py.\nKAT_MAC_SIGNING_IDENTITY = '+signing_identity+'\n')
 profile_name=os.environ.get('KAT_MAC_PROFILE','modern')
 project_dir=os.environ.get('KAT_MAC_PROJECT_DIR')
+direct_updates=os.environ.get('KAT_MAC_DIRECT_UPDATES') == '1'
+if direct_updates and (store_project or profile_name != 'modern' or not project_dir):
+    raise SystemExit('Direct updates require an isolated modern public Direct project')
+if direct_updates:
+    update_dir=Path(project_dir).resolve()
+    if update_dir.parent != root/'.build':
+        raise SystemExit('Direct updater project must be in .build/')
+
+if not store_project:
+    signing_identity=runpy.run_path(str(root/'scripts/mac-signing.py'))['resolve_identity']()
+    signing_config=(update_dir/'macos-signing.xcconfig' if direct_updates else root/'.build/macos-signing.xcconfig')
+    signing_config.parent.mkdir(parents=True,exist_ok=True)
+    signing_config.write_text('// Local signing identity; regenerate with generate-macos-project.py.\nKAT_MAC_SIGNING_IDENTITY = '+signing_identity+'\n')
+
 # The tracked project is always the modern one; other profiles are generated into an untracked directory,
 # so an interrupted compatibility build cannot leave apps/macos modified.
 if profile_name != 'modern' and not store_project and not project_dir:
@@ -25,6 +34,21 @@ if profile_name != 'modern':
     data['KatBuildProfile']=profile_name
     generated.write_bytes(plistlib.dumps(data,sort_keys=False))
     mac_info='$(KAT_REPO_ROOT)/.build/macos15-config/Info.plist' 
+if direct_updates:
+    config=runpy.run_path(str(root/'scripts/macos-direct-update.py'))
+    sparkle=root/'Dependencies/build/sparkle/2.11.1'
+    if not (sparkle/'Sparkle.xcframework').is_dir() or not (sparkle/'Sparkle-LICENSE.txt').is_file():
+        raise SystemExit('Run scripts/prepare-sparkle.sh first.')
+    config['verify_sparkle_artifact'](sparkle)
+    data=config['direct_update_info'](plistlib.loads((root/'apps/macos/Info.plist').read_bytes()), os.environ.get('KAT_MAC_DIRECT_UPDATE_PUBLIC_KEY',''))
+    if os.environ.get('KAT_MAC_DIRECT_UPDATE_BUILD'):
+        data['CFBundleVersion']=os.environ['KAT_MAC_DIRECT_UPDATE_BUILD']
+    if os.environ.get('KAT_MAC_DIRECT_UPDATE_VERSION'):
+        data['CFBundleShortVersionString']=os.environ['KAT_MAC_DIRECT_UPDATE_VERSION']
+    update_dir.mkdir(parents=True,exist_ok=True)
+    generated=update_dir/'DirectUpdateInfo.plist'
+    generated.write_bytes(plistlib.dumps(data,sort_keys=False))
+    mac_info='$(KAT_REPO_ROOT)/'+str(generated.relative_to(root))
 ns={'__file__':str(root/'scripts/generate-project.py')}
 source=(root/'scripts/generate-project.py').read_text().split('# WRITE_IOS_PROJECT')[0]
 exec(compile(source,ns['__file__'],'exec'),ns)
@@ -49,13 +73,23 @@ for name,path in [('Whisper','macos/libwhisper.a'),('Translation','macos/libTran
 objects[ns['frameworks']]['files']=[ns['packagebuild'],uid('recognition-build')]+frameworks
 bundle=obj('macbundle',isa='PBXShellScriptBuildPhase',buildActionMask='2147483647',files=[],inputPaths=[],outputPaths=[],name='Bundle standalone Mac runtimes',shellPath='/bin/bash',shellScript='python3 "$KAT_REPO_ROOT/scripts/bundle-macos-runtimes.py" "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH"',alwaysOutOfDate='1',runOnlyForDeploymentPostprocessing='0')
 objects[ns['target']]['buildPhases']=[ns['sources'],ns['frameworks'],ns['resources'],bundle,ns['identity_phase']]
+if direct_updates:
+ ref=obj('sparklefw',isa='PBXFileReference',lastKnownFileType='wrapper.xcframework',path='Dependencies/build/sparkle/2.11.1/Sparkle.xcframework',sourceTree='<group>')
+ objects[ns['main']]['children'].append(ref)
+ objects[ns['frameworks']]['files'].append(obj('sparklelink',isa='PBXBuildFile',fileRef=ref))
+ embed=obj('sparkleembed',isa='PBXBuildFile',fileRef=ref,settings={'ATTRIBUTES':['CodeSignOnCopy','RemoveHeadersOnCopy']})
+ phase=obj('sparklephase',isa='PBXCopyFilesBuildPhase',buildActionMask='2147483647',files=[embed],name='Embed Sparkle',dstPath='',dstSubfolderSpec='10',runOnlyForDeploymentPostprocessing='0')
+ objects[ns['target']]['buildPhases'].insert(-1,phase)
+ ref=obj('sparklelicense',isa='PBXFileReference',lastKnownFileType='text',path='Dependencies/build/sparkle/2.11.1/Sparkle-LICENSE.txt',sourceTree='<group>')
+ objects[ns['main']]['children'].append(ref)
+ objects[ns['resources']]['files'].append(obj('sparklelicensebuild',isa='PBXBuildFile',fileRef=ref))
 objects[ns['target']]['dependencies']=[];objects[ns['target']]['name']='KatTranslatorMac';objects[ns['target']]['productName']='Kat translator'
 objects[ns['product']]['path']='Kat translator.app'
 objects[ns['project']]['targets']=[ns['target']]
 objects[ns['products']]['children']=[ns['product']]
 python_include='$(KAT_REPO_ROOT)/'+mac_profile['python']+'/include/python3.11'
 if not store_project:
- signing_ref=obj('mac-signing-config',isa='PBXFileReference',lastKnownFileType='text.xcconfig',path='.build/macos-signing.xcconfig',sourceTree='<group>')
+ signing_ref=obj('mac-signing-config',isa='PBXFileReference',lastKnownFileType='text.xcconfig',path=str(signing_config.relative_to(root)),sourceTree='<group>')
  objects[ns['main']]['children'].append(signing_ref)
 for name in ['Debug','Release']:
  settings=objects[uid('project'+name)]['buildSettings'];settings.pop('IPHONEOS_DEPLOYMENT_TARGET',None);settings.update(SDKROOT='macosx',MACOSX_DEPLOYMENT_TARGET=mac_profile['deployment'],ARCHS='arm64')
@@ -69,6 +103,10 @@ for name in ['Debug','Release']:
  'OTHER_LDFLAGS':['$(inherited)','-lc++','-framework','Accelerate','-framework','Metal','-framework','Foundation','-framework','CoreML'],
  'LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/../Frameworks']}
 ns['attach_tinyasr']([objects[uid('target'+n)]['buildSettings'] for n in ('Debug','Release')], ['macosx'])
+if direct_updates:
+ for name in ['Debug','Release']:
+  settings=objects[uid('target'+name)]['buildSettings']
+  settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS']=settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS','$(inherited)')+' KAT_DIRECT_UPDATES'
 # Hosted runtime tests and native UI tests exercise the actual packaged application.
 for name in ['Debug','Release']:
  objects[uid('target'+name)]['buildSettings']['ENABLE_TESTABILITY']='YES'

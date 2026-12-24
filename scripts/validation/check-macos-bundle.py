@@ -36,6 +36,19 @@ def team(path):
     match = re.search(r'^TeamIdentifier=(.+)$', detail, re.M)
     return match.group(1).strip() if match else None
 app_team = team(root)
+# The pinned Sparkle release embeds these universal helpers; Kat itself remains ARM64.
+sparkle_paths = set()
+sparkle_base = Path('Contents/Frameworks/Sparkle.framework/Versions/B')
+sparkle_info = root/sparkle_base/'Resources/Info.plist'
+if (info.get('CFBundleIdentifier') == 'org.openoffline.translator.mac'
+    and info.get('SURequireSignedFeed') is True
+    and info.get('SUVerifyUpdateBeforeExtraction') is True
+    and sparkle_info.is_file()
+    and plistlib.loads(sparkle_info.read_bytes()).get('CFBundleShortVersionString') == '2.11.1'):
+    sparkle_paths = {sparkle_base/p for p in (
+        'Sparkle', 'Autoupdate', 'Updater.app/Contents/MacOS/Updater',
+        'XPCServices/Downloader.xpc/Contents/MacOS/Downloader',
+        'XPCServices/Installer.xpc/Contents/MacOS/Installer')}
 images = {}
 for path in root.rglob('*'):
     if path.is_symlink() or not path.is_file(): continue
@@ -51,7 +64,7 @@ for path in root.rglob('*'):
     images[path.resolve()] = {'path': path, 'rpaths': [expand(r, path) for r in re.findall(r'cmd LC_RPATH\n.*?\n\s*path (.*?) \(offset', commands)],
                               'dependencies': [d for d in dependencies if d not in own_id and d.startswith('@')]}
     archs = subprocess.check_output(['lipo', '-archs', str(path)], text=True).split()
-    if archs != ['arm64']: foreign_architectures.append({'file': str(relative), 'architectures': archs})
+    if archs != ['arm64'] and not (relative in sparkle_paths and set(archs) == {'arm64', 'x86_64'}): foreign_architectures.append({'file': str(relative), 'architectures': archs})
     # With a real identity every nested binary must carry the same team (no stray ad-hoc signatures).
     if app_team and team(path) != app_team: team_issues.append({'file': str(relative), 'team': team(path)})
 # dyld searches @rpath through the LC_RPATH of the image and of every image that loaded it, so a

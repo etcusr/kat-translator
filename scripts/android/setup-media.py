@@ -3,6 +3,8 @@
 import hashlib
 import json
 import pathlib
+import shutil
+import tempfile
 import tarfile
 import urllib.request
 
@@ -29,7 +31,61 @@ def download(url, relative, sha):
     temp.replace(path)
     return path
 
+def install_whisper():
+    """Verify every file against the pinned archive before selecting this source."""
+    whisper = LOCK['whisper']
+    archive = download(whisper['url'], whisper['archive'], whisper['sha256'])
+    name = whisper['sourceDirectory']
+    if name != 'whisper.cpp-' + whisper['commit']:
+        raise RuntimeError('Invalid Whisper source directory')
+    target = CACHE / name
+    with tarfile.open(archive, 'r:gz') as tar:
+        entries = {}
+        for member in tar.getmembers():
+            parts = pathlib.PurePosixPath(member.name).parts
+            if (not parts or parts[0] != name or any(p in ('.', '..') for p in parts)
+                    or not (member.isfile() or member.isdir())):
+                raise RuntimeError('Unsafe Whisper source member')
+            if member.isfile():
+                relative = pathlib.Path(*parts[1:])
+                if relative in entries or member.size > 100_000_000:
+                    raise RuntimeError('Invalid Whisper source member')
+                entries[relative] = member
+        if not entries:
+            raise RuntimeError('Empty Whisper source archive')
+
+        def matches():
+            if target.is_symlink() or not target.is_dir():
+                return False
+            actual = {p.relative_to(target) for p in target.rglob('*') if p.is_file()}
+            if actual != set(entries) or any(p.is_symlink() for p in target.rglob('*')):
+                return False
+            return all(digest(target / relative) ==
+                       hashlib.sha256(tar.extractfile(member).read()).hexdigest()
+                       for relative, member in entries.items())
+
+        if matches():
+            return
+        with tempfile.TemporaryDirectory(dir=CACHE, prefix='.whisper-source-') as temporary:
+            staged = pathlib.Path(temporary) / name
+            staged.mkdir()
+            for relative, member in entries.items():
+                dest = staged / relative
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                with tar.extractfile(member) as source, dest.open('wb') as output:
+                    shutil.copyfileobj(source, output)
+                dest.chmod(member.mode & 0o777)
+            if target.is_symlink() or target.is_file():
+                raise RuntimeError('Unsafe Whisper source cache target')
+            if target.exists():
+                shutil.rmtree(target)
+            staged.replace(target)
+        if not matches():
+            raise RuntimeError('Whisper source verification failed')
+
+
 def main():
+    install_whisper()
     sherpa = LOCK['sherpa']; ort = LOCK['onnxruntime']
     archive = download(sherpa['url'], 'sherpa.tar.bz2', sherpa['sha256'])
     entries = {

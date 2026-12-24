@@ -37,11 +37,12 @@
     },
     {
       "name": "whisper.cpp",
-      "source": "Dependencies/whisper.lock.json",
+      "source": "Dependencies/android-media.lock.json",
       "key": [
+        "whisper",
         "commit"
       ],
-      "commit": "927cfce34f31707e17f2bff35c349632fb9e2c3a"
+      "commit": "96ec4d9823e9d0211944172da35f9f29134af990"
     }
   ]
 }

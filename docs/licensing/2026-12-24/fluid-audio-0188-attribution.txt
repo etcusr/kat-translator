@@ -1,0 +1,16 @@
+Current Kat Apple FluidAudio runtime — v0.18.8
+FluidInference contributors; Apache License 2.0
+https://github.com/FluidInference/FluidAudio
+Source revision: 7e73ea3099706a21cf06e478c4440d1e9cdd0830
+Corresponding upstream source:
+https://github.com/FluidInference/FluidAudio/tree/7e73ea3099706a21cf06e478c4440d1e9cdd0830
+License:
+https://github.com/FluidInference/FluidAudio/blob/7e73ea3099706a21cf06e478c4440d1e9cdd0830/LICENSE
+The Apache 2.0 license text is unchanged from the historical source notice above.
+Kat's reviewed changes are in Dependencies/patches/fluid-0188: enable the TTS
+trait without Diarizer or the NeMo binary; retain diagnostic counts/timings while
+omitting Pocket input text; embed the reviewed SDK privacy manifest so SwiftPM
+resource copies cannot remove it. The application uses verified local model packages
+and explicitly enables offline-only SDK mode. Existing optional Pocket TTS 2M
+model/voice files, source revision, CC BY 4.0 attribution and license are unchanged.
+The historical 2026-12-11 compatibility overlay is not used by this runtime.

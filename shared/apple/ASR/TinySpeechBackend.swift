@@ -117,21 +117,33 @@ actor TinySpeechBackend: ASRBackend {
         let beam: UInt32 = compactEnglish ? 3 : 4
         func decode(_ input: [Float]) throws -> [Word] {
             try cancellation.check(token)
-            let handle = input.withUnsafeBufferPointer { pcm in
-                tinyasr_file_new(model.pointer, pcm.baseAddress, pcm.count, code, beam)
+            var error = [CChar](repeating: 0, count: 512)
+            guard let handle = tinyasr_file_new(model.pointer, code, beam, &error, 512) else {
+                throw PipelineError.modelLoad
             }
-            guard let handle else { throw PipelineError.modelLoad }
-            defer { withExtendedLifetime(input) { tinyasr_file_free(handle) } }
+            defer { tinyasr_file_free(handle) }
             guard let actual = tinyasr_file_lang(handle), String(cString: actual) == code else {
                 throw PipelineError.recognitionUnavailable
             }
             let decoder = JSONDecoder()
             var words = [Word]()
-            while let result = tinyasr_file_next(handle) {
-                try cancellation.check(token)
-                let json = Data(bytes: result, count: strlen(result))
-                words += try decoder.decode([Word].self, from: json)
+            func drain() throws {
+                while true {
+                    try cancellation.check(token)
+                    guard let result = tinyasr_file_next(handle) else { break }
+                    let json = Data(bytes: result, count: strlen(result))
+                    words += try decoder.decode([Word].self, from: json)
+                }
             }
+            // The input is a finished recording, not live audio. The v10
+            // incremental drain can omit speech at a chunk onset; supply the
+            // complete recording before requesting any finalized words.
+            try cancellation.check(token)
+            input.withUnsafeBufferPointer { pcm in
+                tinyasr_file_push(handle, pcm.baseAddress, pcm.count)
+            }
+            tinyasr_file_finish(handle)
+            try drain()
             return words
         }
         var words = try decode(samples)

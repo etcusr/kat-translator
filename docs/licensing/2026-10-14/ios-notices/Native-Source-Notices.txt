@@ -10232,6 +10232,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 llama.cpp — llama.cpp-d81235049384534c167caea52b85a694f6103d14/LICENSE
 omnivoice-mobile--ggml — ggml-40e16e4a814f7fe851a0c486fb9e8c722e957830/LICENSE
 whisper.cpp — whisper.cpp-927cfce34f31707e17f2bff35c349632fb9e2c3a/LICENSE
+whisper.cpp Android v1.9.6 — whisper.cpp-96ec4d9823e9d0211944172da35f9f29134af990/LICENSE
 
 MIT License
 

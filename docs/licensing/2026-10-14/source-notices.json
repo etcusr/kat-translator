@@ -63264,6 +63264,11 @@
           "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
         },
         {
+          "archive": "whisper-v1.9.6.tar.gz",
+          "member": "whisper.cpp-96ec4d9823e9d0211944172da35f9f29134af990/LICENSE",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
           "archive": "xz-5.4.6.tar.gz",
           "member": "xz-5.4.6/COPYING",
           "sha256": "29a1e305b2e34eefe5d4602d00cde1d528b71c5d9f2eec5106972cf6ddb6f73f"

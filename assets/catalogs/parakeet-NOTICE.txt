@@ -4,4 +4,7 @@ License: Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
 This application uses the sherpa-onnx ONNX export with INT8 encoder, decoder and joiner by csukuangfj.
 Export: https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
-Revision: 2bda32ec70b097a55adaa07d9a7173915b43cc78
+Previous export revision (installed packages remain supported): 2bda32ec70b097a55adaa07d9a7173915b43cc78
+Current export revision: 47ae16ffe8296c615b38407145d645adf5f9e8c0
+Current export retains 24 depthwise and 5 subsampling convolutions in FP32 while other encoder convolutions remain quantized. Decoder and joiner are INT8.
+Exporter change: https://github.com/k2-fsa/sherpa-onnx/pull/4510

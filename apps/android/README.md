@@ -16,6 +16,10 @@ Install the APK over the official 0.6.1 app to keep your models, voices and hist
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
+## More accurate optional speech recognition in the development build
+
+The new optional Parakeet TDT v3 export (2026-12-14) improves speech recognition in the existing 25 languages. Open Settings → Models → Speech recognition and download the new Parakeet TDT v3. Your installed previous export and chosen recognition model remain unchanged until you explicitly select the newly verified package. On an ARM64 Android emulator, public-speech WER improved from 7.51% to 4.93% and processing was about 16% faster; sampled peak process PSS increased by about 195 MiB. Physical Android memory and timing have not been verified. Auto routing is unchanged. [A/B evidence](../../docs/android/benchmarks/2026-12-24-parakeet-v3-ab.md).
+
 ## Memory-saving mode in the development build
 
 For on-demand loading, open Settings → Memory and diagnostics and turn on Memory-saving mode. The text translator loads when you tap Translate and unloads after the result. You can leave Load model at launch on for later. Your choice under Settings → Models is preserved. Prepare model appears in Text only when the model has yet to load and the app can keep it in memory.
@@ -76,13 +80,13 @@ On a fresh Android 36 AOSP ARM64 emulator with a virtual camera, set ANDROID_SER
 
 ## Build and verify
 
-For cold starts and memory use ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), use a dedicated offline AOSP 36 ARM64 emulator with bundled VoxNexus. Run `bash apps/android/check-low-memory.sh` with ANDROID_SERIAL set after dismissing initial setup. It restarts the acceptance app, adds synthetic history and leaves VoxNexus selected with automatic loading on and memory saving off.
+For cold starts and memory use, use a dedicated offline AOSP 36 ARM64 emulator with bundled VoxNexus. Run `bash apps/android/check-low-memory.sh` with ANDROID_SERIAL set after dismissing initial setup. It restarts the acceptance app, adds synthetic history and leaves VoxNexus selected with automatic loading on and memory saving off.
 
-For the debug upgrade check from 28 to 29 ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), prepare both source trees with a shared debug key and a fresh offline AOSP 36 ARM64 emulator. Run `bash apps/android/check-debug-upgrade.sh /path/to/prepared-0.6.0-checkout` from the newer repository root.
+For the debug upgrade check from 28 to 29, prepare both source trees with a shared debug key and a fresh offline AOSP 36 ARM64 emulator. Run `bash apps/android/check-debug-upgrade.sh /path/to/prepared-0.6.0-checkout` from the newer repository root.
 
-For local package recovery checks ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), install the debug acceptance and test APKs on a dedicated disconnected AOSP 36 ARM64 emulator, set ANDROID_SERIAL and run `bash apps/android/check-local-packages.sh` from the repository root. With bundled VoxNexus, add `--with-vox` to test the service with notifications denied. That check declines the Android prompt if needed.
+For local package recovery checks, install the debug acceptance and test APKs on a dedicated disconnected AOSP 36 ARM64 emulator, set ANDROID_SERIAL and run `bash apps/android/check-local-packages.sh` from the repository root. With bundled VoxNexus, add `--with-vox` to test the service with notifications denied. That check declines the Android prompt if needed.
 
-Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally. Android requires VoxNexus engine v0.1.3 (commit `356d5e133bf24fa831c792bbe7996dfb415f37af`) at `Dependencies/vendor/voxnexus-mt-android` or an explicit `KAT_VOX_SOURCE`. Preserve the Apple runtime checkout at its separate pin. [Android A/B evidence](../../docs/publication/android-0.7.1-2026-12-24.md).
+Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally. Android requires VoxNexus engine v0.1.3 (commit `356d5e133bf24fa831c792bbe7996dfb415f37af`) at `Dependencies/vendor/voxnexus-mt-android` or an explicit `KAT_VOX_SOURCE`. Preserve the Apple runtime checkout at its separate pin. Android A/B evidence.
 
 ```sh
 source scripts/android/env.sh

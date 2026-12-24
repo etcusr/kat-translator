@@ -23,8 +23,8 @@ def plan(platform):
         return [
             (['OfflineTranslator'], f'{name}Privacy.bundle/PrivacyInfo.xcprivacy', f'ios/{name}.xcprivacy', f'{name}Privacy.bundle')
             for name in ('ONNXRuntime', 'SherpaOnnx')
-        ] + [(['FluidAudio_FluidAudio.bundle/Info.plist'],
-              'FluidAudio_FluidAudio.bundle/PrivacyInfo.xcprivacy', 'ios/FluidAudio.xcprivacy', None)]
+        ] + [(['FluidAudio_LuxTtsG2pResources.bundle/Info.plist'],
+              'FluidAudio_LuxTtsG2pResources.bundle/PrivacyInfo.xcprivacy', 'ios/FluidAudio.xcprivacy', None)]
     if platform != 'macos':
         raise ValueError('Unsupported platform')
     resources = 'Contents/Resources/'
@@ -41,8 +41,8 @@ def plan(platform):
         for name, inputs in sdks.items()
     ] + [
         (['Contents/MacOS/Kat translator'], resources + 'PrivacyInfo.xcprivacy', 'macos/App.xcprivacy', None),
-        ([resources + 'FluidAudio_FluidAudio.bundle/Contents/Info.plist'],
-         resources + 'FluidAudio_FluidAudio.bundle/Contents/Resources/PrivacyInfo.xcprivacy', 'macos/NoCollection.xcprivacy', None),
+        ([resources + 'FluidAudio_LuxTtsG2pResources.bundle/Contents/Info.plist'],
+         resources + 'FluidAudio_LuxTtsG2pResources.bundle/Contents/Resources/PrivacyInfo.xcprivacy', 'ios/FluidAudio.xcprivacy', None),
     ]
 
 
@@ -83,7 +83,7 @@ def install(app, platform, *, identity, runner=subprocess.run):
     if platform == 'macos':
         # Normal Mac builds may leave a signed SwiftPM resource bundle; store
         # packaging already strips these seals. Adding a manifest invalidates it.
-        fluid = app / 'Contents/Resources/FluidAudio_FluidAudio.bundle/Contents'
+        fluid = app / 'Contents/Resources/FluidAudio_LuxTtsG2pResources.bundle/Contents'
         signature = fluid / '_CodeSignature'
         if signature.exists():
             if plistlib.loads((fluid / 'Info.plist').read_bytes()).get('CFBundleExecutable'):

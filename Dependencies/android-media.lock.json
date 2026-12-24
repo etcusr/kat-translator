@@ -17,10 +17,14 @@
     "headerSHA256": "7e47eb78563da119f740dc0ddfda96800e779e0bcbd169a9a49e9c10746c4cd5"
   },
   "whisper": {
-    "sourceLock": "Dependencies/whisper.lock.json",
-    "commit": "927cfce34f31707e17f2bff35c349632fb9e2c3a",
+    "version": "1.9.6",
+    "commit": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "url": "https://codeload.github.com/ggml-org/whisper.cpp/tar.gz/96ec4d9823e9d0211944172da35f9f29134af990",
+    "sha256": "4d46e659151f31535b3947e322a58b0c604d3cbe93dfb284294e989a19d25ad7",
+    "archive": "whisper-v1.9.6.tar.gz",
+    "sourceDirectory": "whisper.cpp-96ec4d9823e9d0211944172da35f9f29134af990",
     "backend": "cpu",
-    "note": "Separate hidden-symbol DSO with its own pinned ggml avoids mixing Index and Whisper ABIs"
+    "note": "Android only; separate hidden-symbol DSO and pinned ggml. Apple retains Dependencies/whisper.lock.json; Kat first-window/cancellation patches are applied to a generated source."
   },
   "abi": "arm64-v8a",
   "minimumELFLoadAlignment": 16384,

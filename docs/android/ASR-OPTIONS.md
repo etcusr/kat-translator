@@ -22,7 +22,7 @@ Sizes below are exact uncompressed inference-file bytes from official Hugging Fa
 
 | Candidate | Language and mode | Inference files / deployed total | Runtime and license | Practical assessment |
 |---|---|---|---|---|
-| Whisper tiny multilingual | RU, EN and other Whisper languages; utterance decoding | `ggml-tiny.bin`: **77,691,713 B** | Existing whisper.cpp v1.9.4 CPU; MIT | First latency baseline; accuracy must be checked on real Russian speech. |
+| Whisper tiny multilingual | RU, EN and other Whisper languages; utterance decoding | `ggml-tiny.bin`: **77,691,713 B** | Existing whisper.cpp v1.9.6 CPU; MIT | First latency baseline; accuracy must be checked on real Russian speech. |
 | Whisper base multilingual | Same language family; utterance decoding | `ggml-base.bin`: **147,951,465 B** | Same backend; MIT | Compare quality/latency with tiny; no new ASR native engine. |
 | T-one | Russian, streaming CTC, 8 kHz telephony model | `model.onnx` 144,193,702 B + `tokens.txt` 202 B = **144,193,904 B**; retain LICENSE separately | Existing sherpa online CTC API; Apache-2.0 | Russian streaming candidate. Telephony specialization and downsampling may affect wideband microphone accuracy. |
 | Zipformer EN 20M | English, streaming transducer | INT8 encoder 42,845,182 B + FP32 decoder 2,092,272 B + INT8 joiner 259,572 B + tokens 5,048 B = **45,202,074 B** | Existing sherpa online transducer API; Apache-2.0 | Small English companion to T-one. No Russian support. |

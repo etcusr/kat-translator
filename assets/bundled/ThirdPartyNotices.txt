@@ -34883,6 +34883,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 llama.cpp — llama.cpp-d81235049384534c167caea52b85a694f6103d14/LICENSE
 omnivoice-mobile--ggml — ggml-40e16e4a814f7fe851a0c486fb9e8c722e957830/LICENSE
 whisper.cpp — whisper.cpp-927cfce34f31707e17f2bff35c349632fb9e2c3a/LICENSE
+whisper.cpp Android v1.9.6 — whisper.cpp-96ec4d9823e9d0211944172da35f9f29134af990/LICENSE
 
 MIT License
 
@@ -76895,7 +76896,6 @@ Corresponding adapted source and Apache license are in
 Dependencies/patches/fluid-pocket2m of the Kat source tree.
 
 
-
 ========================================================================
 
 CMU Pronouncing Dictionary (American English display guide)
@@ -76935,3 +76935,24 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+========================================================================
+
+Current Kat Apple FluidAudio runtime — v0.18.8
+FluidInference contributors; Apache License 2.0
+https://github.com/FluidInference/FluidAudio
+Source revision: 7e73ea3099706a21cf06e478c4440d1e9cdd0830
+Corresponding upstream source:
+https://github.com/FluidInference/FluidAudio/tree/7e73ea3099706a21cf06e478c4440d1e9cdd0830
+License:
+https://github.com/FluidInference/FluidAudio/blob/7e73ea3099706a21cf06e478c4440d1e9cdd0830/LICENSE
+The Apache 2.0 license text is unchanged from the historical source notice above.
+Kat's reviewed changes are in Dependencies/patches/fluid-0188: enable the TTS
+trait without Diarizer or the NeMo binary; retain diagnostic counts/timings while
+omitting Pocket input text; embed the reviewed SDK privacy manifest so SwiftPM
+resource copies cannot remove it. The application uses verified local model packages
+and explicitly enables offline-only SDK mode. Existing optional Pocket TTS 2M
+model/voice files, source revision, CC BY 4.0 attribution and license are unchanged.
+The historical 2026-12-11 compatibility overlay is not used by this runtime.
+

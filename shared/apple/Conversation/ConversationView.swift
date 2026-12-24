@@ -121,8 +121,7 @@ struct ConversationView: View {
     @State private var originalExpanded = AppPlatform.expandOriginal
     @State private var voiceResultRevealed = false
     @State private var voiceHeaderHeight: CGFloat = 220
-    @State private var voiceReadingScroll = VoiceReadingScrollState()
-    @State private var voiceScrollInteracting = false
+    @State private var voiceReadingScroll = VoiceReadingScrollPresentation()
     @State private var voiceLanguageCaptionsHidden = false
     @State private var readingField: ReadingField?
     init(model: AppModel) {
@@ -383,7 +382,25 @@ struct ConversationView: View {
         input != .camera && session.activeMode != .quick && showWizard && !session.isSpeaking
     }
     private var preparingModels: Bool { !packages.restored || (!session.isReady && busy && !(input == .text && planRouter.enabled)) }
-    private var fields: ConversationFields { session.fields(for: input == .text ? .text : .voice) }
+    #if targetEnvironment(simulator) && KAT_VOICE_SCROLL_FIXTURE
+    // Synthetic UI test only: keep speech recognition and models out of frame pacing checks.
+    private static let voiceScrollFixture: ConversationFields = {
+        var value = ConversationFields()
+        value.sourceText = (1...14).map { "Original paragraph \($0). A walk through the city and a visit to the museum." }.joined(separator: "\n\n") + "\nORIGINAL-END"
+        value.translatedText = (1...14).map { "Translated paragraph \($0). The museum opens in the morning and the library closes in the evening." }.joined(separator: "\n\n") + "\nTRANSLATION-END"
+        value.resolvedSource = .english
+        value.resolvedTarget = .english
+        return value
+    }()
+    #endif
+    private var fields: ConversationFields {
+        #if targetEnvironment(simulator) && KAT_VOICE_SCROLL_FIXTURE
+        if input == .voice && ProcessInfo.processInfo.environment["KAT_VOICE_SCROLL_FIXTURE"] == "1" {
+            return Self.voiceScrollFixture
+        }
+        #endif
+        return session.fields(for: input == .text ? .text : .voice)
+    }
     private var textTarget: SpeechLanguage? {
         textSource.flatMap { model.languages.pair?.other(than: $0) } ?? model.languages.runtimeTarget
     }
@@ -1168,18 +1185,18 @@ struct ConversationView: View {
                             voiceLanguageCaptionsHidden = scrolled
                         }
                         .onScrollPhaseChange { _, phase in
-                            voiceScrollInteracting = phase == .interacting || phase == .decelerating
+                            voiceReadingScroll.setInteracting(phase == .interacting || phase == .decelerating)
                         }
                         .onScrollGeometryChange(for: Double.self) { geometry in
                             Double(geometry.contentOffset.y + geometry.contentInsets.top)
                         } action: { _, offset in
-                            voiceReadingScroll.update(offset: offset, userScrolling: voiceScrollInteracting && voiceShowsResults)
+                            voiceReadingScroll.update(offset: offset, hasResults: voiceShowsResults)
                         }
                         .onChange(of: voiceShowsResults, initial: true) { _, visible in
                             if visible && !voiceResultRevealed {
                                 originalExpanded = true
                                 voiceResultRevealed = true
-                                voiceReadingScroll = VoiceReadingScrollState()
+                                voiceReadingScroll.reset()
                                 scroll.scrollTo("voice.result", anchor: .top)
                             }
                         }
@@ -1206,7 +1223,7 @@ struct ConversationView: View {
                 if text.isEmpty && !session.hasOriginalRecording { voiceResultRevealed = false; originalExpanded = AppPlatform.expandOriginal }
             }
             .onChange(of: recorder.starting || recorder.isRecording || model.preparingRecording || model.importingAudio) { _, active in
-                if active { voiceResultRevealed = false; voiceReadingScroll = VoiceReadingScrollState() }
+                if active { voiceResultRevealed = false; voiceReadingScroll.reset() }
             }
     }
     private func voiceAction(compact: Bool, availableSize: CGSize) -> some View {

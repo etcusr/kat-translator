@@ -151,6 +151,62 @@ class PackageRepositoryLifecycleTest {
         }
     }
 
+    @Test fun versionedParakeetKeepsPreviousPackageThroughFailedAndSuccessfulNewInstall() {
+        val root = Files.createTempDirectory(context.cacheDir.toPath(), "parakeet-revision-").toFile()
+        val transfer = FixtureTransport(multipart = true)
+        val (previous, current) = transfer.packages
+        var repository = newRepository(root, transfer, listOf(previous))
+        try {
+            repository.start(previous.id)
+            await("Previous revision must install") { repository.states.value[previous.id]?.phase == PackagePhase.INSTALLED }
+            val oldPath = requireNotNull(repository.installedPath(previous.id))
+            val oldReceipt = File(root, "packages/${previous.id}.receipt.json")
+            val receiptBytes = oldReceipt.readBytes()
+            PackageIntegrity.verifyDirectory(oldPath, previous.files)
+            repository.close()
+            awaitClosed(root)
+            // App/catalog update: old identity and path must survive restoration exactly.
+            repository = newRepository(root, transfer)
+            fun previousIntact() {
+                assertEquals(oldPath, repository.installedPath(previous.id))
+                assertEquals(PackagePhase.INSTALLED, repository.states.value[previous.id]?.phase)
+                PackageIntegrity.verifyDirectory(oldPath, previous.files)
+                assertArrayEquals(receiptBytes, oldReceipt.readBytes())
+            }
+            previousIntact()
+            assertNull(repository.installedPath(current.id))
+            val gate = transfer.blockNext(current)
+            transfer.corrupted.add(current.parts.last().id)
+            repository.start(current.id)
+            assertTrue(gate.entered.await(10, TimeUnit.SECONDS))
+            previousIntact()
+            // The old recognizer can lease its model while an independent revision downloads.
+            repository.acquire(previous.id).use { previousIntact() }
+            gate.release.countDown()
+            await("Invalid final component must fail") { repository.states.value[current.id]?.phase == PackagePhase.ERROR }
+            previousIntact()
+            assertNull(repository.installedPath(current.id))
+            assertFalse(File(root, "packages/${current.id}").exists())
+            transfer.corrupted.remove(current.parts.last().id)
+            repository.start(current.id)
+            await("Retry must verify and publish all new parts") { repository.states.value[current.id]?.phase == PackagePhase.INSTALLED }
+            val newPath = requireNotNull(repository.installedPath(current.id))
+            PackageIntegrity.verifyDirectory(newPath, current.files)
+            previousIntact()
+            repository.close()
+            awaitClosed(root)
+            repository = newRepository(root, transfer)
+            previousIntact()
+            assertEquals(newPath, repository.installedPath(current.id))
+            PackageIntegrity.verifyDirectory(newPath, current.files)
+        } finally {
+            transfer.releaseAll()
+            repository.close()
+            awaitClosed(root)
+            root.deleteRecursively()
+        }
+    }
+
     private fun withFixture(test: (File, FixtureTransport, List<OfflinePackage>, PackageRepository) -> Unit) {
         val root = Files.createTempDirectory(context.cacheDir.toPath(), "package-lifecycle-").toFile()
         val transfer = FixtureTransport()
@@ -164,8 +220,8 @@ class PackageRepositoryLifecycleTest {
         }
     }
 
-    private fun newRepository(root: File, transfer: FixtureTransport): PackageRepository =
-        PackageRepository(context, root, transfer.packages) { ResumableDownload(openConnection = transfer::connect) }
+    private fun newRepository(root: File, transfer: FixtureTransport, catalog: List<OfflinePackage> = transfer.packages): PackageRepository =
+        PackageRepository(context, root, catalog) { ResumableDownload(openConnection = transfer::connect) }
             .also { repo -> await("Isolated catalog restoration did not finish") { repo.restored.value } }
 
     private fun awaitClosed(root: File) {
@@ -183,16 +239,30 @@ class PackageRepositoryLifecycleTest {
         val release = CountDownLatch(1)
     }
     private data class Request(val id: String, val offset: Long, val etag: String?)
-    private class FixtureTransport {
-        private val bytes = mapOf(
+    private class FixtureTransport(multipart: Boolean = false) {
+        private val modelIds = listOf(PackageCatalog.PARAKEET_V3_PREVIOUS_ID, PackageCatalog.PARAKEET_V3_ID)
+        private val modelParts = listOf("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
+        private val bytes = if (multipart) buildMap {
+            modelIds.forEachIndexed { rev,id -> modelParts.forEachIndexed { i,name ->
+                put("$id-$i", ByteArray(128 * 1024 + i * 1024) { (it * (17 + rev) + i).toByte() })
+            } }
+        } else mapOf(
             "fixture-first" to ByteArray(512 * 1024) { (it * 17).toByte() },
             "fixture-second" to ByteArray(256 * 1024) { (it * 31 + 1).toByte() },
         )
-        val packages = bytes.map { (id, data) ->
+        private fun part(id: String, path: String): PackagePart {
+            val data = bytes.getValue(id)
             val sha = PackageIntegrity.hex(MessageDigest.getInstance("SHA-256").digest(data))
+            return PackagePart(id, path, "https://fixture.invalid/$id", data.size.toLong(), sha)
+        }
+        val packages = if (multipart) modelIds.map { id ->
+            val parts = modelParts.mapIndexed { i,name -> part("$id-$i", name) }
+            OfflinePackage(id,id,PackageCategory.RECOGNITION,"parakeet",setOf("en","ru"),PackageKind.FILES,
+                parts,parts.map { PackageEntry(it.path,it.byteCount,it.sha256) })
+        } else bytes.map { (id, _) ->
+            val part = part(id,"model.bin")
             OfflinePackage(id, id, PackageCategory.OCR, "ocr", setOf("en"), PackageKind.FILE,
-                listOf(PackagePart(id, "model.bin", "https://fixture.invalid/$id", data.size.toLong(), sha)),
-                listOf(PackageEntry("model.bin", data.size.toLong(), sha)))
+                listOf(part),listOf(PackageEntry(part.path,part.byteCount,part.sha256)))
         }
         val requests = CopyOnWriteArrayList<Request>()
         val corrupted: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -201,7 +271,7 @@ class PackageRepositoryLifecycleTest {
         fun payload(pack: OfflinePackage) = bytes.getValue(pack.id)
         fun blockNext(pack: OfflinePackage): Gate = Gate().also {
             gates += it
-            pending.getOrPut(pack.id) { ConcurrentLinkedQueue() }.add(it)
+            pending.getOrPut(pack.parts.first().id) { ConcurrentLinkedQueue() }.add(it)
         }
         fun releaseAll() = gates.forEach { it.release.countDown() }
         fun connect(url: URL): HttpURLConnection {

@@ -1,0 +1,2982 @@
+{
+  "runtime": {
+    "baseline": "70ba462fabf7683f1da0252f8223a94396aca4f6",
+    "baselineAPI": 9,
+    "candidate": "39021c5372df3d311c9968583c60331e03ab097b",
+    "candidateAPI": 10,
+    "candidateAdapter": "whole recorded input, finish, then drain",
+    "modelCatalogChanged": false,
+    "vadSha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+    "noticeSha256": "f91c883ecb3a8c2ab63ca37d01b1ed9b2ad3f34f73a9ccff0a316ab825582040",
+    "staticLibrarySha256": {
+      "macosx": "ddcb901687b4cdb7026f392e9967bb9473736b9b9c4308bfdb50d9f6e6b5357f",
+      "iphoneos": "59f9182e46b40938900c9573e05404c1025f9b7703b27caa79188fa1b006d589",
+      "iphonesimulator": "9bf507b05c65ae0a6bc497a7b21c2a86cc24ea716aaa7fb15db8109eddb8c6e0",
+      "android-arm64": "aeb7f1b9fddfd18792376b12599de75f50034669eb182834ad2d2b8a8c5e7879"
+    },
+    "sourceManifestSha256": "82ec8d21002eec2ca587b10eade37322c19cace7993b8f41392ef83a4ab3bb36"
+  },
+  "fixtureSha256": {
+    "originalManifest": "dbee614c862fca3a87e0573fdbc8d26b23c7ecddda699e325486790c57340039",
+    "independentManifest": "3981aab82e2b799fd3f0614a1b412acc686209730c1ac15cbb5a8cd29b4fa0e3"
+  },
+  "wholeMac": {
+    "baseline1": {
+      "original": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+      "independent": "e8f9556b698e839618ca16769c72f5468412e2464351432c24c04dc94cd08c02"
+    },
+    "baseline2": {
+      "original": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+      "independent": "e8f9556b698e839618ca16769c72f5468412e2464351432c24c04dc94cd08c02"
+    },
+    "candidate1": {
+      "original": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+      "independent": "e8f9556b698e839618ca16769c72f5468412e2464351432c24c04dc94cd08c02"
+    },
+    "candidate2": {
+      "original": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+      "independent": "e8f9556b698e839618ca16769c72f5468412e2464351432c24c04dc94cd08c02"
+    }
+  },
+  "wholeAndroid": {
+    "baseline1": "c790721ab670a073ad8009efda99aa4aacd11d3019ccdca5315591dfc1415df8",
+    "baseline2": "c790721ab670a073ad8009efda99aa4aacd11d3019ccdca5315591dfc1415df8",
+    "candidate1": "c790721ab670a073ad8009efda99aa4aacd11d3019ccdca5315591dfc1415df8",
+    "candidate2": "c790721ab670a073ad8009efda99aa4aacd11d3019ccdca5315591dfc1415df8",
+    "default": "c790721ab670a073ad8009efda99aa4aacd11d3019ccdca5315591dfc1415df8"
+  },
+  "iOSCandidate": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+  "multilingual": {
+    "variantOrder": [
+      "v9",
+      "v10-drain-1sec",
+      "v10-whole",
+      "v10-drain-5sec",
+      "v10-drain-20sec"
+    ],
+    "cases": [
+      {
+        "pack": "ar",
+        "lang": "ar",
+        "decoder": "ar",
+        "audioLanguage": "ar",
+        "file": "ar.wav",
+        "textDigest": [
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 15,
+        "charUnits": 85,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "ar",
+        "lang": "ary",
+        "decoder": "ar-MA",
+        "audioLanguage": "ar",
+        "file": "ary.wav",
+        "textDigest": [
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "pack": "ar",
+        "lang": "arz",
+        "decoder": "ar-EG",
+        "audioLanguage": "ar",
+        "file": "arz.wav",
+        "textDigest": [
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "pack": "ar",
+        "lang": "apc",
+        "decoder": "ar-Levantine",
+        "audioLanguage": "ar",
+        "file": "apc.wav",
+        "textDigest": [
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738",
+          "8795b9727985aeb8e8f14aaa601af544b8dc08487500877c6c15578ba39c1738"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "bg",
+        "decoder": "bg",
+        "audioLanguage": "bg",
+        "file": "bg.wav",
+        "textDigest": [
+          "d3890d6423171d5f65bb5ad6c4775848818726f0e719fb16d3b9256c256997e3",
+          "d3890d6423171d5f65bb5ad6c4775848818726f0e719fb16d3b9256c256997e3",
+          "d3890d6423171d5f65bb5ad6c4775848818726f0e719fb16d3b9256c256997e3",
+          "d3890d6423171d5f65bb5ad6c4775848818726f0e719fb16d3b9256c256997e3",
+          "d3890d6423171d5f65bb5ad6c4775848818726f0e719fb16d3b9256c256997e3"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 34,
+        "charUnits": 157,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "bs",
+        "decoder": "bs",
+        "audioLanguage": "bs",
+        "file": "bs.wav",
+        "textDigest": [
+          "c2117165598a413fbecf486172fe6f3f8c83d1f56f6ebd03f7efe216dd8328a6",
+          "0a232d696859f2b6a2ca14588b435bcdd5dfa0f87768be7e24686edc8090f348",
+          "c2117165598a413fbecf486172fe6f3f8c83d1f56f6ebd03f7efe216dd8328a6",
+          "c2117165598a413fbecf486172fe6f3f8c83d1f56f6ebd03f7efe216dd8328a6",
+          "c2117165598a413fbecf486172fe6f3f8c83d1f56f6ebd03f7efe216dd8328a6"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 22,
+        "charUnits": 129,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          15,
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "hr",
+        "decoder": "hr",
+        "audioLanguage": "hr",
+        "file": "hr.wav",
+        "textDigest": [
+          "6edd7213d85bc9177bf2b918abae12dad7465199d010844982bf7ded7cca2c05",
+          "4af547d7368153eb1f2baff4175f409daae7b45e945d6d0a3470d2c2ed6fb7d2",
+          "e7b6aa11d229ad1d6901206e6a3334d0708dccb15eac075b4e895286d0fd4cf1",
+          "e7b6aa11d229ad1d6901206e6a3334d0708dccb15eac075b4e895286d0fd4cf1",
+          "e7b6aa11d229ad1d6901206e6a3334d0708dccb15eac075b4e895286d0fd4cf1"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 17,
+        "charUnits": 83,
+        "wordEdits": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          2,
+          4,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "mk",
+        "decoder": "mk",
+        "audioLanguage": "mk",
+        "file": "mk.wav",
+        "textDigest": [
+          "2668be069bc1729241f9cb336821ee0caad2fd97ce0f04210cd46ca8a4e45e05",
+          "2668be069bc1729241f9cb336821ee0caad2fd97ce0f04210cd46ca8a4e45e05",
+          "2668be069bc1729241f9cb336821ee0caad2fd97ce0f04210cd46ca8a4e45e05",
+          "2668be069bc1729241f9cb336821ee0caad2fd97ce0f04210cd46ca8a4e45e05",
+          "2668be069bc1729241f9cb336821ee0caad2fd97ce0f04210cd46ca8a4e45e05"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 89,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "sl",
+        "decoder": "sl",
+        "audioLanguage": "sl",
+        "file": "sl.wav",
+        "textDigest": [
+          "41ab64bd2766cac9680030792d5a29d415df3bd3e25d109e5cf82f54991be52c",
+          "41ab64bd2766cac9680030792d5a29d415df3bd3e25d109e5cf82f54991be52c",
+          "41ab64bd2766cac9680030792d5a29d415df3bd3e25d109e5cf82f54991be52c",
+          "41ab64bd2766cac9680030792d5a29d415df3bd3e25d109e5cf82f54991be52c",
+          "41ab64bd2766cac9680030792d5a29d415df3bd3e25d109e5cf82f54991be52c"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 86,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "sr",
+        "decoder": "sr",
+        "audioLanguage": "sr",
+        "file": "sr.wav",
+        "textDigest": [
+          "9d013e24efe4846f2af0e135f3c2e54300ef5c0843833908cca98d01d4ed4256",
+          "9d013e24efe4846f2af0e135f3c2e54300ef5c0843833908cca98d01d4ed4256",
+          "cb8e48e2c15f80109a7d68a763c02ee2a0cf518092bdb7020b8e010f66333eb2",
+          "cb8e48e2c15f80109a7d68a763c02ee2a0cf518092bdb7020b8e010f66333eb2",
+          "cb8e48e2c15f80109a7d68a763c02ee2a0cf518092bdb7020b8e010f66333eb2"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 24,
+        "charUnits": 122,
+        "wordEdits": [
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          9,
+          9,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pack": "bg-sr-hr-bs-sl-mk",
+        "lang": "sr-Latn",
+        "decoder": "sr_latn",
+        "audioLanguage": "sr",
+        "file": "sr-Latn.wav",
+        "textDigest": [
+          "7703ca136bb7950c1c4f94cab07edde6dc5399676b843da8150ad0ef392d483e",
+          "7703ca136bb7950c1c4f94cab07edde6dc5399676b843da8150ad0ef392d483e",
+          "7703ca136bb7950c1c4f94cab07edde6dc5399676b843da8150ad0ef392d483e",
+          "7703ca136bb7950c1c4f94cab07edde6dc5399676b843da8150ad0ef392d483e",
+          "7703ca136bb7950c1c4f94cab07edde6dc5399676b843da8150ad0ef392d483e"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "pack": "el",
+        "lang": "el",
+        "decoder": "el",
+        "audioLanguage": "el",
+        "file": "el.wav",
+        "textDigest": [
+          "9b80c3bc96370c3a701deed914cec15588b049f9642c87dedf2f136ea12470ca",
+          "9b80c3bc96370c3a701deed914cec15588b049f9642c87dedf2f136ea12470ca",
+          "9b80c3bc96370c3a701deed914cec15588b049f9642c87dedf2f136ea12470ca",
+          "9b80c3bc96370c3a701deed914cec15588b049f9642c87dedf2f136ea12470ca",
+          "9b80c3bc96370c3a701deed914cec15588b049f9642c87dedf2f136ea12470ca"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 123,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "en-es-it-pt",
+        "lang": "en",
+        "decoder": "en",
+        "audioLanguage": "en",
+        "file": "en.wav",
+        "textDigest": [
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 81,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "en-es-it-pt",
+        "lang": "es",
+        "decoder": "es",
+        "audioLanguage": "es",
+        "file": "es.wav",
+        "textDigest": [
+          "e3fc053041eca8f124e460353611bde9f5a3421e29dba187178209416a0da1d9",
+          "e3fc053041eca8f124e460353611bde9f5a3421e29dba187178209416a0da1d9",
+          "e3fc053041eca8f124e460353611bde9f5a3421e29dba187178209416a0da1d9",
+          "e3fc053041eca8f124e460353611bde9f5a3421e29dba187178209416a0da1d9",
+          "e3fc053041eca8f124e460353611bde9f5a3421e29dba187178209416a0da1d9"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 29,
+        "charUnits": 141,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "en-es-it-pt",
+        "lang": "it",
+        "decoder": "it",
+        "audioLanguage": "it",
+        "file": "it.wav",
+        "textDigest": [
+          "7330ae5a1356c6eef34270077ed03fd0660d18c7e33cc2efdc77be668f78074b",
+          "7330ae5a1356c6eef34270077ed03fd0660d18c7e33cc2efdc77be668f78074b",
+          "7330ae5a1356c6eef34270077ed03fd0660d18c7e33cc2efdc77be668f78074b",
+          "7330ae5a1356c6eef34270077ed03fd0660d18c7e33cc2efdc77be668f78074b",
+          "7330ae5a1356c6eef34270077ed03fd0660d18c7e33cc2efdc77be668f78074b"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 24,
+        "charUnits": 135,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "en-es-it-pt",
+        "lang": "pt",
+        "decoder": "pt",
+        "audioLanguage": "pt",
+        "file": "pt.wav",
+        "textDigest": [
+          "554876bd2e4471e97f2ebdb23bb124be7d3b93e524cc0521d3db34c6a64fa840",
+          "554876bd2e4471e97f2ebdb23bb124be7d3b93e524cc0521d3db34c6a64fa840",
+          "554876bd2e4471e97f2ebdb23bb124be7d3b93e524cc0521d3db34c6a64fa840",
+          "554876bd2e4471e97f2ebdb23bb124be7d3b93e524cc0521d3db34c6a64fa840",
+          "554876bd2e4471e97f2ebdb23bb124be7d3b93e524cc0521d3db34c6a64fa840"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 36,
+        "charUnits": 190,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "en-fa",
+        "lang": "en",
+        "decoder": "en",
+        "audioLanguage": "en",
+        "file": "en.wav",
+        "textDigest": [
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 81,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "en-fa",
+        "lang": "fa",
+        "decoder": "fa",
+        "audioLanguage": "fa",
+        "file": "fa.wav",
+        "textDigest": [
+          "85adabcce4e2d1a8978fe3a1dd7c32261b305e209b70146bd0725a93616b07b5",
+          "85adabcce4e2d1a8978fe3a1dd7c32261b305e209b70146bd0725a93616b07b5",
+          "85adabcce4e2d1a8978fe3a1dd7c32261b305e209b70146bd0725a93616b07b5",
+          "85adabcce4e2d1a8978fe3a1dd7c32261b305e209b70146bd0725a93616b07b5",
+          "85adabcce4e2d1a8978fe3a1dd7c32261b305e209b70146bd0725a93616b07b5"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 30,
+        "charUnits": 107,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "en-km",
+        "lang": "en",
+        "decoder": "en",
+        "audioLanguage": "en",
+        "file": "en.wav",
+        "textDigest": [
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64",
+          "2226dab26de694e2bb52e0abacc19fa60d3023c75b6b6002aff32b2020615a64"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 81,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "en-km",
+        "lang": "km",
+        "decoder": "km",
+        "audioLanguage": "km",
+        "file": "km.wav",
+        "textDigest": [
+          "660dda442692874de5a4f205dc799de0525aa9cac769e995c45168046cb86e44",
+          "7543d89e39604b13705bae976403f4bd135a911f3421e4dc59c19b0a3e83af13",
+          "660dda442692874de5a4f205dc799de0525aa9cac769e995c45168046cb86e44",
+          "660dda442692874de5a4f205dc799de0525aa9cac769e995c45168046cb86e44",
+          "660dda442692874de5a4f205dc799de0525aa9cac769e995c45168046cb86e44"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 32,
+        "charUnits": 161,
+        "wordEdits": [
+          31,
+          31,
+          31,
+          31,
+          31
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "en-ru-uk",
+        "lang": "en",
+        "decoder": "en",
+        "audioLanguage": "en",
+        "file": "en.wav",
+        "textDigest": [
+          "2e2f82e7cb7e86797c6a6ff472f970c56621e29e59bb6ca3172c896aa8011d21",
+          "2e2f82e7cb7e86797c6a6ff472f970c56621e29e59bb6ca3172c896aa8011d21",
+          "2e2f82e7cb7e86797c6a6ff472f970c56621e29e59bb6ca3172c896aa8011d21",
+          "2e2f82e7cb7e86797c6a6ff472f970c56621e29e59bb6ca3172c896aa8011d21",
+          "2e2f82e7cb7e86797c6a6ff472f970c56621e29e59bb6ca3172c896aa8011d21"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 81,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "en-ru-uk",
+        "lang": "ru",
+        "decoder": "ru",
+        "audioLanguage": "ru",
+        "file": "ru.wav",
+        "textDigest": [
+          "518f0353226bbcde530b005dce01e2091f75f850d1e18960a15f8051330eb8d6",
+          "518f0353226bbcde530b005dce01e2091f75f850d1e18960a15f8051330eb8d6",
+          "518f0353226bbcde530b005dce01e2091f75f850d1e18960a15f8051330eb8d6",
+          "518f0353226bbcde530b005dce01e2091f75f850d1e18960a15f8051330eb8d6",
+          "518f0353226bbcde530b005dce01e2091f75f850d1e18960a15f8051330eb8d6"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 21,
+        "charUnits": 134,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "en-ru-uk",
+        "lang": "uk",
+        "decoder": "uk",
+        "audioLanguage": "uk",
+        "file": "uk.wav",
+        "textDigest": [
+          "5cf3c2a5b451a0f2dc4f0b31ef1a0c46e8cf90c6bf64db7877dcac8d84cf54e4",
+          "5cf3c2a5b451a0f2dc4f0b31ef1a0c46e8cf90c6bf64db7877dcac8d84cf54e4",
+          "5cf3c2a5b451a0f2dc4f0b31ef1a0c46e8cf90c6bf64db7877dcac8d84cf54e4",
+          "5cf3c2a5b451a0f2dc4f0b31ef1a0c46e8cf90c6bf64db7877dcac8d84cf54e4",
+          "5cf3c2a5b451a0f2dc4f0b31ef1a0c46e8cf90c6bf64db7877dcac8d84cf54e4"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 14,
+        "charUnits": 87,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "fr-de",
+        "lang": "de",
+        "decoder": "de",
+        "audioLanguage": "de",
+        "file": "de.wav",
+        "textDigest": [
+          "86cf2db5293afadb21b24ba6ca3365ea4b15cce55b657700209da1ffe5828910",
+          "86cf2db5293afadb21b24ba6ca3365ea4b15cce55b657700209da1ffe5828910",
+          "86cf2db5293afadb21b24ba6ca3365ea4b15cce55b657700209da1ffe5828910",
+          "86cf2db5293afadb21b24ba6ca3365ea4b15cce55b657700209da1ffe5828910",
+          "86cf2db5293afadb21b24ba6ca3365ea4b15cce55b657700209da1ffe5828910"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 18,
+        "charUnits": 104,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "fr-de",
+        "lang": "fr",
+        "decoder": "fr",
+        "audioLanguage": "fr",
+        "file": "fr.wav",
+        "textDigest": [
+          "c8773bc951eff5d6c5a3c74fc77b656bc5ad29d11588496409935cac3adc5f20",
+          "c8773bc951eff5d6c5a3c74fc77b656bc5ad29d11588496409935cac3adc5f20",
+          "c8773bc951eff5d6c5a3c74fc77b656bc5ad29d11588496409935cac3adc5f20",
+          "c8773bc951eff5d6c5a3c74fc77b656bc5ad29d11588496409935cac3adc5f20",
+          "c8773bc951eff5d6c5a3c74fc77b656bc5ad29d11588496409935cac3adc5f20"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 91,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "as",
+        "decoder": "as",
+        "audioLanguage": "as",
+        "file": "as.wav",
+        "textDigest": [
+          "e70c07c315edfd947acc04da4980fadcade5d0e63724752cea6b08593fe44c6c",
+          "e70c07c315edfd947acc04da4980fadcade5d0e63724752cea6b08593fe44c6c",
+          "e70c07c315edfd947acc04da4980fadcade5d0e63724752cea6b08593fe44c6c",
+          "e70c07c315edfd947acc04da4980fadcade5d0e63724752cea6b08593fe44c6c",
+          "e70c07c315edfd947acc04da4980fadcade5d0e63724752cea6b08593fe44c6c"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 21,
+        "charUnits": 120,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "bn",
+        "decoder": "bn",
+        "audioLanguage": "bn",
+        "file": "bn.wav",
+        "textDigest": [
+          "d709f4931250a2d88f84e7b4fb4822191e9359cba2ed28857910c524949a6871",
+          "37dee5e0380e03a5df81478ef671759866d93f687d7dd1bd90e89ffa806483a6",
+          "d709f4931250a2d88f84e7b4fb4822191e9359cba2ed28857910c524949a6871",
+          "d709f4931250a2d88f84e7b4fb4822191e9359cba2ed28857910c524949a6871",
+          "d709f4931250a2d88f84e7b4fb4822191e9359cba2ed28857910c524949a6871"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 23,
+        "charUnits": 127,
+        "wordEdits": [
+          4,
+          3,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          2,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "gu",
+        "decoder": "gu",
+        "audioLanguage": "gu",
+        "file": "gu.wav",
+        "textDigest": [
+          "6e46365d895a160dcd258425cc72b9d9aaca58b746fd1a5d3f5b25ef6f14c67a",
+          "6e46365d895a160dcd258425cc72b9d9aaca58b746fd1a5d3f5b25ef6f14c67a",
+          "6e46365d895a160dcd258425cc72b9d9aaca58b746fd1a5d3f5b25ef6f14c67a",
+          "6e46365d895a160dcd258425cc72b9d9aaca58b746fd1a5d3f5b25ef6f14c67a",
+          "6e46365d895a160dcd258425cc72b9d9aaca58b746fd1a5d3f5b25ef6f14c67a"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 26,
+        "charUnits": 110,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "or",
+        "decoder": "or",
+        "audioLanguage": "or",
+        "file": "or.wav",
+        "textDigest": [
+          "bdf84ecc24664f048babd806b7d73bbc46be864f3de3cfadacb5a4ddb53f2fb3",
+          "62277d08ea0a447bfadfc4ce9cd15e7baf5e4b4073c7e5ae35e91eb5b3b08859",
+          "bdf84ecc24664f048babd806b7d73bbc46be864f3de3cfadacb5a4ddb53f2fb3",
+          "bdf84ecc24664f048babd806b7d73bbc46be864f3de3cfadacb5a4ddb53f2fb3",
+          "bdf84ecc24664f048babd806b7d73bbc46be864f3de3cfadacb5a4ddb53f2fb3"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 21,
+        "charUnits": 109,
+        "wordEdits": [
+          7,
+          9,
+          7,
+          7,
+          7
+        ],
+        "charEdits": [
+          37,
+          37,
+          37,
+          37,
+          37
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "pa",
+        "decoder": "pa",
+        "audioLanguage": "pa",
+        "file": "pa.wav",
+        "textDigest": [
+          "068de1e8a6612a320472a381fe45742016ec714682dd16e361f10f856e4d033b",
+          "ad8377a1349506e89a2bcfdbc5403bd4f5d2b95555591b8f3c0144b915adbdab",
+          "068de1e8a6612a320472a381fe45742016ec714682dd16e361f10f856e4d033b",
+          "068de1e8a6612a320472a381fe45742016ec714682dd16e361f10f856e4d033b",
+          "068de1e8a6612a320472a381fe45742016ec714682dd16e361f10f856e4d033b"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 81,
+        "wordEdits": [
+          2,
+          3,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          3,
+          6,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "gu-bn-pa-si-or-as",
+        "lang": "si",
+        "decoder": "si",
+        "audioLanguage": "si",
+        "file": "si.wav",
+        "textDigest": [
+          "087fa2c36dcdcf0a7f9bd8a3146e55c8f2416dff5657bd1d16008b09839afee1",
+          "087fa2c36dcdcf0a7f9bd8a3146e55c8f2416dff5657bd1d16008b09839afee1",
+          "087fa2c36dcdcf0a7f9bd8a3146e55c8f2416dff5657bd1d16008b09839afee1",
+          "087fa2c36dcdcf0a7f9bd8a3146e55c8f2416dff5657bd1d16008b09839afee1",
+          "087fa2c36dcdcf0a7f9bd8a3146e55c8f2416dff5657bd1d16008b09839afee1"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 6,
+        "charUnits": 24,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "he",
+        "lang": "he",
+        "decoder": "he",
+        "audioLanguage": "he",
+        "file": "he.wav",
+        "textDigest": [
+          "46eeebd3404edd5857780584ba32ff8054c6f09a6e4d28fefb14af1c44a29e85",
+          "774d748edacf051cc2e82cf820842c4610ced05e46933d93e15340edd27dde9c",
+          "46eeebd3404edd5857780584ba32ff8054c6f09a6e4d28fefb14af1c44a29e85",
+          "46eeebd3404edd5857780584ba32ff8054c6f09a6e4d28fefb14af1c44a29e85",
+          "46eeebd3404edd5857780584ba32ff8054c6f09a6e4d28fefb14af1c44a29e85"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 11,
+        "charUnits": 48,
+        "wordEdits": [
+          3,
+          4,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          6,
+          11,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "pack": "hi-mr-ur",
+        "lang": "hi",
+        "decoder": "hi",
+        "audioLanguage": "hi",
+        "file": "hi.wav",
+        "textDigest": [
+          "73e6ffd407d35f80f5c77a404710f11bd326af88529b4a1c4deb015c1996473b",
+          "73e6ffd407d35f80f5c77a404710f11bd326af88529b4a1c4deb015c1996473b",
+          "73e6ffd407d35f80f5c77a404710f11bd326af88529b4a1c4deb015c1996473b",
+          "73e6ffd407d35f80f5c77a404710f11bd326af88529b4a1c4deb015c1996473b",
+          "73e6ffd407d35f80f5c77a404710f11bd326af88529b4a1c4deb015c1996473b"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 24,
+        "charUnits": 93,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "hi-mr-ur",
+        "lang": "mr",
+        "decoder": "mr",
+        "audioLanguage": "mr",
+        "file": "mr.wav",
+        "textDigest": [
+          "37a7ddad7415211f7e5eba036a429baa859c9a981e1007888174a0dd54bf114b",
+          "5f620fb30478fd489c18d32980a2dced524bfc70a8f70792351867e47501c67a",
+          "5f620fb30478fd489c18d32980a2dced524bfc70a8f70792351867e47501c67a",
+          "5f620fb30478fd489c18d32980a2dced524bfc70a8f70792351867e47501c67a",
+          "5f620fb30478fd489c18d32980a2dced524bfc70a8f70792351867e47501c67a"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 15,
+        "charUnits": 75,
+        "wordEdits": [
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "hi-mr-ur",
+        "lang": "ur",
+        "decoder": "ur",
+        "audioLanguage": "ur",
+        "file": "ur.wav",
+        "textDigest": [
+          "287dcedc156087ca875f58c229f7709eac94bb02179962caaa6f227b4a13a4aa",
+          "287dcedc156087ca875f58c229f7709eac94bb02179962caaa6f227b4a13a4aa",
+          "287dcedc156087ca875f58c229f7709eac94bb02179962caaa6f227b4a13a4aa",
+          "287dcedc156087ca875f58c229f7709eac94bb02179962caaa6f227b4a13a4aa",
+          "287dcedc156087ca875f58c229f7709eac94bb02179962caaa6f227b4a13a4aa"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 44,
+        "charUnits": 145,
+        "wordEdits": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "charEdits": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "pack": "hu-fi-et",
+        "lang": "et",
+        "decoder": "et",
+        "audioLanguage": "et",
+        "file": "et.wav",
+        "textDigest": [
+          "21816138fdbe8748acba54818ad6345e1c213f0f36cb9a5d3224b32ef22b94aa",
+          "21816138fdbe8748acba54818ad6345e1c213f0f36cb9a5d3224b32ef22b94aa",
+          "21816138fdbe8748acba54818ad6345e1c213f0f36cb9a5d3224b32ef22b94aa",
+          "21816138fdbe8748acba54818ad6345e1c213f0f36cb9a5d3224b32ef22b94aa",
+          "21816138fdbe8748acba54818ad6345e1c213f0f36cb9a5d3224b32ef22b94aa"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 128,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "hu-fi-et",
+        "lang": "fi",
+        "decoder": "fi",
+        "audioLanguage": "fi",
+        "file": "fi.wav",
+        "textDigest": [
+          "ca255b03c46014e6d911c9d5a5cbf5e61e5c7fce0c4308dd6000445b3dd3a68a",
+          "1c6c89716f00b7a07830080dd6cc92299524469629b97a352ebc842436ef8155",
+          "ca255b03c46014e6d911c9d5a5cbf5e61e5c7fce0c4308dd6000445b3dd3a68a",
+          "ca255b03c46014e6d911c9d5a5cbf5e61e5c7fce0c4308dd6000445b3dd3a68a",
+          "ca255b03c46014e6d911c9d5a5cbf5e61e5c7fce0c4308dd6000445b3dd3a68a"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 22,
+        "charUnits": 194,
+        "wordEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "hu-fi-et",
+        "lang": "hu",
+        "decoder": "hu",
+        "audioLanguage": "hu",
+        "file": "hu.wav",
+        "textDigest": [
+          "045f92dfc74994c00898d207cdb0eb59ac6486b308d97bb7a01a13f0f4da068d",
+          "045f92dfc74994c00898d207cdb0eb59ac6486b308d97bb7a01a13f0f4da068d",
+          "045f92dfc74994c00898d207cdb0eb59ac6486b308d97bb7a01a13f0f4da068d",
+          "045f92dfc74994c00898d207cdb0eb59ac6486b308d97bb7a01a13f0f4da068d",
+          "045f92dfc74994c00898d207cdb0eb59ac6486b308d97bb7a01a13f0f4da068d"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 17,
+        "charUnits": 88,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "id-ms",
+        "lang": "id",
+        "decoder": "id",
+        "audioLanguage": "id",
+        "file": "id.wav",
+        "textDigest": [
+          "954fd608e1474d20d05a471856bba481557963ec559472af90c5db35ab7584bd",
+          "954fd608e1474d20d05a471856bba481557963ec559472af90c5db35ab7584bd",
+          "954fd608e1474d20d05a471856bba481557963ec559472af90c5db35ab7584bd",
+          "954fd608e1474d20d05a471856bba481557963ec559472af90c5db35ab7584bd",
+          "954fd608e1474d20d05a471856bba481557963ec559472af90c5db35ab7584bd"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 15,
+        "charUnits": 92,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "id-ms",
+        "lang": "ms",
+        "decoder": "ms",
+        "audioLanguage": "ms",
+        "file": "ms.wav",
+        "textDigest": [
+          "c9e76533972f325ac48d5b4756bc22c95aa2c884cc0e6b1e588a45017fd81a5a",
+          "c9e76533972f325ac48d5b4756bc22c95aa2c884cc0e6b1e588a45017fd81a5a",
+          "c9e76533972f325ac48d5b4756bc22c95aa2c884cc0e6b1e588a45017fd81a5a",
+          "c9e76533972f325ac48d5b4756bc22c95aa2c884cc0e6b1e588a45017fd81a5a",
+          "c9e76533972f325ac48d5b4756bc22c95aa2c884cc0e6b1e588a45017fd81a5a"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 16,
+        "charUnits": 100,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "ja",
+        "lang": "ja",
+        "decoder": "ja",
+        "audioLanguage": "ja",
+        "file": "ja.wav",
+        "textDigest": [
+          "cf00858d0893d2bca5855a201e0c835954b24b6344c5caecaa64ddfcf6c7f6cf",
+          "cf00858d0893d2bca5855a201e0c835954b24b6344c5caecaa64ddfcf6c7f6cf",
+          "cf00858d0893d2bca5855a201e0c835954b24b6344c5caecaa64ddfcf6c7f6cf",
+          "cf00858d0893d2bca5855a201e0c835954b24b6344c5caecaa64ddfcf6c7f6cf",
+          "cf00858d0893d2bca5855a201e0c835954b24b6344c5caecaa64ddfcf6c7f6cf"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 4,
+        "charUnits": 45,
+        "wordEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "ka-hy",
+        "lang": "hy",
+        "decoder": "hy",
+        "audioLanguage": "hy",
+        "file": "hy.wav",
+        "textDigest": [
+          "c9f92a27a26703411bdd6ec1e44a97581875134c63721d2b9a9f189630b5aaf5",
+          "c9f92a27a26703411bdd6ec1e44a97581875134c63721d2b9a9f189630b5aaf5",
+          "c9f92a27a26703411bdd6ec1e44a97581875134c63721d2b9a9f189630b5aaf5",
+          "c9f92a27a26703411bdd6ec1e44a97581875134c63721d2b9a9f189630b5aaf5",
+          "c9f92a27a26703411bdd6ec1e44a97581875134c63721d2b9a9f189630b5aaf5"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 11,
+        "charUnits": 51,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "ka-hy",
+        "lang": "ka",
+        "decoder": "ka",
+        "audioLanguage": "ka",
+        "file": "ka.wav",
+        "textDigest": [
+          "4613bfcfebd89449021bcfea5adff7c57499d7a06a37d2428b33f2e0a58351ec",
+          "4613bfcfebd89449021bcfea5adff7c57499d7a06a37d2428b33f2e0a58351ec",
+          "4613bfcfebd89449021bcfea5adff7c57499d7a06a37d2428b33f2e0a58351ec",
+          "4613bfcfebd89449021bcfea5adff7c57499d7a06a37d2428b33f2e0a58351ec",
+          "4613bfcfebd89449021bcfea5adff7c57499d7a06a37d2428b33f2e0a58351ec"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 24,
+        "charUnits": 151,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "kk-ky",
+        "lang": "kk",
+        "decoder": "kk",
+        "audioLanguage": "kk",
+        "file": "kk.wav",
+        "textDigest": [
+          "55b3489bf78fba191a5ded924ef04c87aa2447b0c4360975aeaf48a8880b48f6",
+          "55b3489bf78fba191a5ded924ef04c87aa2447b0c4360975aeaf48a8880b48f6",
+          "55b3489bf78fba191a5ded924ef04c87aa2447b0c4360975aeaf48a8880b48f6",
+          "55b3489bf78fba191a5ded924ef04c87aa2447b0c4360975aeaf48a8880b48f6",
+          "55b3489bf78fba191a5ded924ef04c87aa2447b0c4360975aeaf48a8880b48f6"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 21,
+        "charUnits": 164,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "kk-ky",
+        "lang": "ky",
+        "decoder": "ky",
+        "audioLanguage": "ky",
+        "file": "ky.wav",
+        "textDigest": [
+          "28f37c587ffa64d952f7319f11e5dca1d8b5078d6c7db7876c8256b5408e6586",
+          "28f37c587ffa64d952f7319f11e5dca1d8b5078d6c7db7876c8256b5408e6586",
+          "28f37c587ffa64d952f7319f11e5dca1d8b5078d6c7db7876c8256b5408e6586",
+          "28f37c587ffa64d952f7319f11e5dca1d8b5078d6c7db7876c8256b5408e6586",
+          "28f37c587ffa64d952f7319f11e5dca1d8b5078d6c7db7876c8256b5408e6586"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 136,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "ko",
+        "lang": "ko",
+        "decoder": "ko",
+        "audioLanguage": "ko",
+        "file": "ko.wav",
+        "textDigest": [
+          "c5b0d5b2551f3dedc5569cfb9f2a646840e9bd8770b8a2185634ad11e6d982be",
+          "75b98c088bb3d1930e7c10d4e599ab49f3baf3d480bef4ab395b7f29cf4764ac",
+          "c5b0d5b2551f3dedc5569cfb9f2a646840e9bd8770b8a2185634ad11e6d982be",
+          "c5b0d5b2551f3dedc5569cfb9f2a646840e9bd8770b8a2185634ad11e6d982be",
+          "c5b0d5b2551f3dedc5569cfb9f2a646840e9bd8770b8a2185634ad11e6d982be"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 14,
+        "charUnits": 53,
+        "wordEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "ku",
+        "lang": "ku",
+        "decoder": "kmr",
+        "audioLanguage": "ku",
+        "file": "ku.wav",
+        "textDigest": [
+          "6d2a1bc9749301ed198bc21dbb1d84ac310977c0577244b0c2965c696632809d",
+          "6d2a1bc9749301ed198bc21dbb1d84ac310977c0577244b0c2965c696632809d",
+          "6d2a1bc9749301ed198bc21dbb1d84ac310977c0577244b0c2965c696632809d",
+          "6d2a1bc9749301ed198bc21dbb1d84ac310977c0577244b0c2965c696632809d",
+          "6d2a1bc9749301ed198bc21dbb1d84ac310977c0577244b0c2965c696632809d"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 28,
+        "charUnits": 146,
+        "wordEdits": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "charEdits": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      {
+        "pack": "ku",
+        "lang": "ckb",
+        "decoder": "ckb",
+        "audioLanguage": "ckb",
+        "file": "ckb.wav",
+        "textDigest": [
+          "29e931bbd866d566681271a8f302a653b0b60b6a4fb0141af521bbc9b99a42c4",
+          "a841ae12a75148c83d4071d8e2067442f7eb9f6ff10ec34aa73adb898fa6c93d",
+          "a841ae12a75148c83d4071d8e2067442f7eb9f6ff10ec34aa73adb898fa6c93d",
+          "a841ae12a75148c83d4071d8e2067442f7eb9f6ff10ec34aa73adb898fa6c93d",
+          "a841ae12a75148c83d4071d8e2067442f7eb9f6ff10ec34aa73adb898fa6c93d"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 23,
+        "charUnits": 120,
+        "wordEdits": [
+          10,
+          11,
+          11,
+          11,
+          11
+        ],
+        "charEdits": [
+          9,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "pack": "lt-lv",
+        "lang": "lt",
+        "decoder": "lt",
+        "audioLanguage": "lt",
+        "file": "lt.wav",
+        "textDigest": [
+          "0ab08f081e17d95c1e3033a82f7ce53d850f01050dfb11c436b26546e7914e4b",
+          "0ab08f081e17d95c1e3033a82f7ce53d850f01050dfb11c436b26546e7914e4b",
+          "0ab08f081e17d95c1e3033a82f7ce53d850f01050dfb11c436b26546e7914e4b",
+          "0ab08f081e17d95c1e3033a82f7ce53d850f01050dfb11c436b26546e7914e4b",
+          "0ab08f081e17d95c1e3033a82f7ce53d850f01050dfb11c436b26546e7914e4b"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 8,
+        "charUnits": 58,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "lt-lv",
+        "lang": "lv",
+        "decoder": "lv",
+        "audioLanguage": "lv",
+        "file": "lv.wav",
+        "textDigest": [
+          "60c2c4560f2acf15443a16a7f1208f86b477280e3cb58e495b3dcd432c2a3ada",
+          "a0dac5e1cf6a7467b5a679a5856f3dff1f520b1822c0ae028abd881c35c2e79a",
+          "60c2c4560f2acf15443a16a7f1208f86b477280e3cb58e495b3dcd432c2a3ada",
+          "60c2c4560f2acf15443a16a7f1208f86b477280e3cb58e495b3dcd432c2a3ada",
+          "60c2c4560f2acf15443a16a7f1208f86b477280e3cb58e495b3dcd432c2a3ada"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 17,
+        "charUnits": 89,
+        "wordEdits": [
+          5,
+          4,
+          5,
+          5,
+          5
+        ],
+        "charEdits": [
+          4,
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "mn",
+        "lang": "mn",
+        "decoder": "mn",
+        "audioLanguage": "mn",
+        "file": "mn.wav",
+        "textDigest": [
+          "95ae103caee72d0d9f4f3e6c7608df7fda31b51ceb3dbb17f590b39744b5d39f",
+          "95ae103caee72d0d9f4f3e6c7608df7fda31b51ceb3dbb17f590b39744b5d39f",
+          "95ae103caee72d0d9f4f3e6c7608df7fda31b51ceb3dbb17f590b39744b5d39f",
+          "95ae103caee72d0d9f4f3e6c7608df7fda31b51ceb3dbb17f590b39744b5d39f",
+          "95ae103caee72d0d9f4f3e6c7608df7fda31b51ceb3dbb17f590b39744b5d39f"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 10,
+        "charUnits": 77,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "my",
+        "lang": "my",
+        "decoder": "my",
+        "audioLanguage": "my",
+        "file": "my.wav",
+        "textDigest": [
+          "762428c65df73c8a966dff1c143fcc2d57a11df79ba69444099612de0a4043a0",
+          "762428c65df73c8a966dff1c143fcc2d57a11df79ba69444099612de0a4043a0",
+          "762428c65df73c8a966dff1c143fcc2d57a11df79ba69444099612de0a4043a0",
+          "762428c65df73c8a966dff1c143fcc2d57a11df79ba69444099612de0a4043a0",
+          "762428c65df73c8a966dff1c143fcc2d57a11df79ba69444099612de0a4043a0"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 7,
+        "charUnits": 116,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "af",
+        "decoder": "af",
+        "audioLanguage": "af",
+        "file": "af.wav",
+        "textDigest": [
+          "39022b41180b32c40647c438e12a9af0965bc4ddd01b6b88cfda34d3c9ffefc2",
+          "86b44e0f65830cbc6f62b56f3efaf69e56396bc0ade11fba80c4c23aacaeaf9d",
+          "39022b41180b32c40647c438e12a9af0965bc4ddd01b6b88cfda34d3c9ffefc2",
+          "39022b41180b32c40647c438e12a9af0965bc4ddd01b6b88cfda34d3c9ffefc2",
+          "39022b41180b32c40647c438e12a9af0965bc4ddd01b6b88cfda34d3c9ffefc2"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 29,
+        "charUnits": 129,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          5,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "da",
+        "decoder": "da",
+        "audioLanguage": "da",
+        "file": "da.wav",
+        "textDigest": [
+          "53b602832dcb15769675aeaf7d1f8ce6a55b3164d466d78dd28ae5e496a77a18",
+          "53b602832dcb15769675aeaf7d1f8ce6a55b3164d466d78dd28ae5e496a77a18",
+          "53b602832dcb15769675aeaf7d1f8ce6a55b3164d466d78dd28ae5e496a77a18",
+          "53b602832dcb15769675aeaf7d1f8ce6a55b3164d466d78dd28ae5e496a77a18",
+          "53b602832dcb15769675aeaf7d1f8ce6a55b3164d466d78dd28ae5e496a77a18"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 12,
+        "charUnits": 56,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "is",
+        "decoder": "is",
+        "audioLanguage": "is",
+        "file": "is.wav",
+        "textDigest": [
+          "efd290746ccc8b7093d4df6cdd0860802cb3d011c620bf47ab310794d9ddf2de",
+          "dced12bc8248b17740d545eac17f583d03d9791b9c685b0b6357f2655a99bd3e",
+          "96f0fdce94887f6b58d5f47906281ae1ab52bdcb97914f8d90d86277f3e333d2",
+          "96f0fdce94887f6b58d5f47906281ae1ab52bdcb97914f8d90d86277f3e333d2",
+          "96f0fdce94887f6b58d5f47906281ae1ab52bdcb97914f8d90d86277f3e333d2"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 19,
+        "charUnits": 124,
+        "wordEdits": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          2,
+          4,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "nl",
+        "decoder": "nl",
+        "audioLanguage": "nl",
+        "file": "nl.wav",
+        "textDigest": [
+          "31cca2feb651c2b146e30bc6f9d57b41e48137b1fe1211d9a105c8e7f4f95ffa",
+          "31cca2feb651c2b146e30bc6f9d57b41e48137b1fe1211d9a105c8e7f4f95ffa",
+          "31cca2feb651c2b146e30bc6f9d57b41e48137b1fe1211d9a105c8e7f4f95ffa",
+          "31cca2feb651c2b146e30bc6f9d57b41e48137b1fe1211d9a105c8e7f4f95ffa",
+          "31cca2feb651c2b146e30bc6f9d57b41e48137b1fe1211d9a105c8e7f4f95ffa"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 15,
+        "charUnits": 87,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "no",
+        "decoder": "no-Bokmål",
+        "audioLanguage": "no",
+        "file": "no.wav",
+        "textDigest": [
+          "c5190387d33983207d55fc039a8f48f36d6a61263e4785d922c40931662ce48e",
+          "c5190387d33983207d55fc039a8f48f36d6a61263e4785d922c40931662ce48e",
+          "c5190387d33983207d55fc039a8f48f36d6a61263e4785d922c40931662ce48e",
+          "c5190387d33983207d55fc039a8f48f36d6a61263e4785d922c40931662ce48e",
+          "c5190387d33983207d55fc039a8f48f36d6a61263e4785d922c40931662ce48e"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 37,
+        "charUnits": 177,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "sv",
+        "decoder": "sv",
+        "audioLanguage": "sv",
+        "file": "sv.wav",
+        "textDigest": [
+          "be88a21e9b575d1768b1d760c705d303fb84493b2e3b1228b878cff805d4495b",
+          "7e908aede4d13b97e6c7efac7c14b443ea8af8f19cbdbc8030e9a3f64937374d",
+          "be88a21e9b575d1768b1d760c705d303fb84493b2e3b1228b878cff805d4495b",
+          "be88a21e9b575d1768b1d760c705d303fb84493b2e3b1228b878cff805d4495b",
+          "be88a21e9b575d1768b1d760c705d303fb84493b2e3b1228b878cff805d4495b"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 12,
+        "charUnits": 60,
+        "wordEdits": [
+          2,
+          3,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          4,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "pack": "nl-sv-no-da-is-af",
+        "lang": "nn",
+        "decoder": "no-Nynorsk",
+        "audioLanguage": "no",
+        "file": "nn.wav",
+        "textDigest": [
+          "6bc73bb6f9b041823e8aafc1339115400ecfef46249acd323778a1fa4639c03f",
+          "b3db7778fca87883e5a55b31fce217c637cb418d5d0c98889866f2ad8af8b610",
+          "b3db7778fca87883e5a55b31fce217c637cb418d5d0c98889866f2ad8af8b610",
+          "b3db7778fca87883e5a55b31fce217c637cb418d5d0c98889866f2ad8af8b610",
+          "b3db7778fca87883e5a55b31fce217c637cb418d5d0c98889866f2ad8af8b610"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "pack": "pl-cs-sk",
+        "lang": "cs",
+        "decoder": "cs",
+        "audioLanguage": "cs",
+        "file": "cs.wav",
+        "textDigest": [
+          "20a76bde2014409297f69a0d5ccac11ff3c9d8fd00a57c219c7630b19ba02253",
+          "40987f7408857e10897ce717ccb66deda07edaf2448f040e5e278f46dd9eee9d",
+          "20a76bde2014409297f69a0d5ccac11ff3c9d8fd00a57c219c7630b19ba02253",
+          "20a76bde2014409297f69a0d5ccac11ff3c9d8fd00a57c219c7630b19ba02253",
+          "20a76bde2014409297f69a0d5ccac11ff3c9d8fd00a57c219c7630b19ba02253"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 22,
+        "charUnits": 109,
+        "wordEdits": [
+          2,
+          8,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          5,
+          51,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "pack": "pl-cs-sk",
+        "lang": "pl",
+        "decoder": "pl",
+        "audioLanguage": "pl",
+        "file": "pl.wav",
+        "textDigest": [
+          "9205fcb8c0d510814d12a3e8de0f87d1c4aeac43fc771d62075edb861aa8a738",
+          "9205fcb8c0d510814d12a3e8de0f87d1c4aeac43fc771d62075edb861aa8a738",
+          "9205fcb8c0d510814d12a3e8de0f87d1c4aeac43fc771d62075edb861aa8a738",
+          "9205fcb8c0d510814d12a3e8de0f87d1c4aeac43fc771d62075edb861aa8a738",
+          "9205fcb8c0d510814d12a3e8de0f87d1c4aeac43fc771d62075edb861aa8a738"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 141,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "pl-cs-sk",
+        "lang": "sk",
+        "decoder": "sk",
+        "audioLanguage": "sk",
+        "file": "sk.wav",
+        "textDigest": [
+          "46081f560d164eb6c1c2e8db691e56b4b5da8d3f11b4113cf357dbc7169b3c1e",
+          "46081f560d164eb6c1c2e8db691e56b4b5da8d3f11b4113cf357dbc7169b3c1e",
+          "46081f560d164eb6c1c2e8db691e56b4b5da8d3f11b4113cf357dbc7169b3c1e",
+          "46081f560d164eb6c1c2e8db691e56b4b5da8d3f11b4113cf357dbc7169b3c1e",
+          "46081f560d164eb6c1c2e8db691e56b4b5da8d3f11b4113cf357dbc7169b3c1e"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 16,
+        "charUnits": 73,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "ro-sq",
+        "lang": "ro",
+        "decoder": "ro",
+        "audioLanguage": "ro",
+        "file": "ro.wav",
+        "textDigest": [
+          "c68e8571907d4efac923e5e78f7ba7c1a8eb60cec25e89247032e761ae18ee64",
+          "c68e8571907d4efac923e5e78f7ba7c1a8eb60cec25e89247032e761ae18ee64",
+          "c68e8571907d4efac923e5e78f7ba7c1a8eb60cec25e89247032e761ae18ee64",
+          "c68e8571907d4efac923e5e78f7ba7c1a8eb60cec25e89247032e761ae18ee64",
+          "c68e8571907d4efac923e5e78f7ba7c1a8eb60cec25e89247032e761ae18ee64"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 15,
+        "charUnits": 73,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "ro-sq",
+        "lang": "sq",
+        "decoder": "sq",
+        "audioLanguage": "sq",
+        "file": "sq.wav",
+        "textDigest": [
+          "60263270cfa169b4c717372f698e5b7495c0ae230e93fd843f2699cb867b52a1",
+          "60263270cfa169b4c717372f698e5b7495c0ae230e93fd843f2699cb867b52a1",
+          "60263270cfa169b4c717372f698e5b7495c0ae230e93fd843f2699cb867b52a1",
+          "60263270cfa169b4c717372f698e5b7495c0ae230e93fd843f2699cb867b52a1",
+          "60263270cfa169b4c717372f698e5b7495c0ae230e93fd843f2699cb867b52a1"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 3,
+        "charUnits": 15,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "ta-te-kn-ml",
+        "lang": "kn",
+        "decoder": "kn",
+        "audioLanguage": "kn",
+        "file": "kn.wav",
+        "textDigest": [
+          "b0081acfad22272c445dfc5a74f1bd229d84c44388c9bc95ad2195c357171150",
+          "b0081acfad22272c445dfc5a74f1bd229d84c44388c9bc95ad2195c357171150",
+          "b0081acfad22272c445dfc5a74f1bd229d84c44388c9bc95ad2195c357171150",
+          "b0081acfad22272c445dfc5a74f1bd229d84c44388c9bc95ad2195c357171150",
+          "b0081acfad22272c445dfc5a74f1bd229d84c44388c9bc95ad2195c357171150"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 16,
+        "charUnits": 85,
+        "wordEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "ta-te-kn-ml",
+        "lang": "ml",
+        "decoder": "ml",
+        "audioLanguage": "ml",
+        "file": "ml.wav",
+        "textDigest": [
+          "3bb67cab69da73e5dc7af838ce0012f0effe485974039158ce5f35beea52b987",
+          "3bb67cab69da73e5dc7af838ce0012f0effe485974039158ce5f35beea52b987",
+          "3bb67cab69da73e5dc7af838ce0012f0effe485974039158ce5f35beea52b987",
+          "3bb67cab69da73e5dc7af838ce0012f0effe485974039158ce5f35beea52b987",
+          "3bb67cab69da73e5dc7af838ce0012f0effe485974039158ce5f35beea52b987"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 14,
+        "charUnits": 106,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "pack": "ta-te-kn-ml",
+        "lang": "ta",
+        "decoder": "ta",
+        "audioLanguage": "ta",
+        "file": "ta.wav",
+        "textDigest": [
+          "f16ea06495adf47e60077b22506e81c80ec0e88870c0504aaba50e878102ee9b",
+          "2b37c51b61277a36e24ca528030fc369c45848eb12d9a84660ba0f97a56fb0af",
+          "f16ea06495adf47e60077b22506e81c80ec0e88870c0504aaba50e878102ee9b",
+          "f16ea06495adf47e60077b22506e81c80ec0e88870c0504aaba50e878102ee9b",
+          "f16ea06495adf47e60077b22506e81c80ec0e88870c0504aaba50e878102ee9b"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 13,
+        "charUnits": 104,
+        "wordEdits": [
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          8,
+          3,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pack": "ta-te-kn-ml",
+        "lang": "te",
+        "decoder": "te",
+        "audioLanguage": "te",
+        "file": "te.wav",
+        "textDigest": [
+          "42f40ce35e5840e07cefb3e7d5897034fafe8772d30007f08622025bbaa68e7e",
+          "42f40ce35e5840e07cefb3e7d5897034fafe8772d30007f08622025bbaa68e7e",
+          "42f40ce35e5840e07cefb3e7d5897034fafe8772d30007f08622025bbaa68e7e",
+          "42f40ce35e5840e07cefb3e7d5897034fafe8772d30007f08622025bbaa68e7e",
+          "42f40ce35e5840e07cefb3e7d5897034fafe8772d30007f08622025bbaa68e7e"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 20,
+        "charUnits": 111,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "pack": "tg",
+        "lang": "tg",
+        "decoder": "tg",
+        "audioLanguage": "tg",
+        "file": "tg.wav",
+        "textDigest": [
+          "d68ddec293cb92cb61b0d5a6e6c4898996ca3a169e6cc04761fd936dc760977d",
+          "d68ddec293cb92cb61b0d5a6e6c4898996ca3a169e6cc04761fd936dc760977d",
+          "d68ddec293cb92cb61b0d5a6e6c4898996ca3a169e6cc04761fd936dc760977d",
+          "d68ddec293cb92cb61b0d5a6e6c4898996ca3a169e6cc04761fd936dc760977d",
+          "d68ddec293cb92cb61b0d5a6e6c4898996ca3a169e6cc04761fd936dc760977d"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 15,
+        "charUnits": 82,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "th-lo",
+        "lang": "lo",
+        "decoder": "lo",
+        "audioLanguage": "lo",
+        "file": "lo.wav",
+        "textDigest": [
+          "aa30d69acae64ae8e9690a744e6ea5ce81bb3ef8251a8b4719038990f063825c",
+          "aa30d69acae64ae8e9690a744e6ea5ce81bb3ef8251a8b4719038990f063825c",
+          "aa30d69acae64ae8e9690a744e6ea5ce81bb3ef8251a8b4719038990f063825c",
+          "aa30d69acae64ae8e9690a744e6ea5ce81bb3ef8251a8b4719038990f063825c",
+          "aa30d69acae64ae8e9690a744e6ea5ce81bb3ef8251a8b4719038990f063825c"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 3,
+        "charUnits": 90,
+        "wordEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "charEdits": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "pack": "th-lo",
+        "lang": "th",
+        "decoder": "th",
+        "audioLanguage": "th",
+        "file": "th.wav",
+        "textDigest": [
+          "7ec539308dd7ffb43d4c540eb69427337cffb67fdc7ba88d9376e74a5ff035a8",
+          "ea1a8b560236a1db6dcfad16357b0b4c869bf28460195bcae640a2362e44f8c1",
+          "ea1a8b560236a1db6dcfad16357b0b4c869bf28460195bcae640a2362e44f8c1",
+          "ea1a8b560236a1db6dcfad16357b0b4c869bf28460195bcae640a2362e44f8c1",
+          "ea1a8b560236a1db6dcfad16357b0b4c869bf28460195bcae640a2362e44f8c1"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wordUnits": 4,
+        "charUnits": 127,
+        "wordEdits": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "charEdits": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "pack": "tr-az",
+        "lang": "az",
+        "decoder": "az",
+        "audioLanguage": "az",
+        "file": "az.wav",
+        "textDigest": [
+          "6b8a9224a32f7b3813fbfe69a7280b4a55d648d85d70a2a1b528405a9b31aec2",
+          "6b8a9224a32f7b3813fbfe69a7280b4a55d648d85d70a2a1b528405a9b31aec2",
+          "6b8a9224a32f7b3813fbfe69a7280b4a55d648d85d70a2a1b528405a9b31aec2",
+          "6b8a9224a32f7b3813fbfe69a7280b4a55d648d85d70a2a1b528405a9b31aec2",
+          "6b8a9224a32f7b3813fbfe69a7280b4a55d648d85d70a2a1b528405a9b31aec2"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 22,
+        "charUnits": 135,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "tr-az",
+        "lang": "tr",
+        "decoder": "tr",
+        "audioLanguage": "tr",
+        "file": "tr.wav",
+        "textDigest": [
+          "2770e2f5b393fc12d5a3c4c8501129465a6922ff16d06802ab82f5611a967db0",
+          "7ee5a376ed1f0ed412969c4e2ec427a25590491af02957e970c9ce79928147b7",
+          "2770e2f5b393fc12d5a3c4c8501129465a6922ff16d06802ab82f5611a967db0",
+          "2770e2f5b393fc12d5a3c4c8501129465a6922ff16d06802ab82f5611a967db0",
+          "2770e2f5b393fc12d5a3c4c8501129465a6922ff16d06802ab82f5611a967db0"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 21,
+        "charUnits": 94,
+        "wordEdits": [
+          2,
+          4,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          3,
+          9,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "tt-ba",
+        "lang": "ba",
+        "decoder": "ba",
+        "audioLanguage": "ba",
+        "file": "ba.wav",
+        "textDigest": [
+          "b17af8b48a108238b01340cd51b5a92782a68dc4b61130396e0c9a3339e99a31",
+          "b17af8b48a108238b01340cd51b5a92782a68dc4b61130396e0c9a3339e99a31",
+          "b17af8b48a108238b01340cd51b5a92782a68dc4b61130396e0c9a3339e99a31",
+          "b17af8b48a108238b01340cd51b5a92782a68dc4b61130396e0c9a3339e99a31",
+          "b17af8b48a108238b01340cd51b5a92782a68dc4b61130396e0c9a3339e99a31"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 23,
+        "charUnits": 116,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "pack": "tt-ba",
+        "lang": "tt",
+        "decoder": "tt",
+        "audioLanguage": "tt",
+        "file": "tt.wav",
+        "textDigest": [
+          "89a82abc6fb10b83d572ae8c25a4a4bbb671afa990f3085d1c5e0c7f7758a3f2",
+          "89a82abc6fb10b83d572ae8c25a4a4bbb671afa990f3085d1c5e0c7f7758a3f2",
+          "89a82abc6fb10b83d572ae8c25a4a4bbb671afa990f3085d1c5e0c7f7758a3f2",
+          "89a82abc6fb10b83d572ae8c25a4a4bbb671afa990f3085d1c5e0c7f7758a3f2",
+          "89a82abc6fb10b83d572ae8c25a4a4bbb671afa990f3085d1c5e0c7f7758a3f2"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 1,
+        "charUnits": 8,
+        "wordEdits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "charEdits": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pack": "uz",
+        "lang": "en",
+        "decoder": "en",
+        "audioLanguage": "en",
+        "file": "en.wav",
+        "textDigest": [
+          "35c18fb23f93f9783497f21cb9c4521f92b5caf8c0883d7f70ae35d37d2061b3",
+          "35c18fb23f93f9783497f21cb9c4521f92b5caf8c0883d7f70ae35d37d2061b3",
+          "35c18fb23f93f9783497f21cb9c4521f92b5caf8c0883d7f70ae35d37d2061b3",
+          "35c18fb23f93f9783497f21cb9c4521f92b5caf8c0883d7f70ae35d37d2061b3",
+          "35c18fb23f93f9783497f21cb9c4521f92b5caf8c0883d7f70ae35d37d2061b3"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 81,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "pack": "uz",
+        "lang": "uz",
+        "decoder": "uz-Latn",
+        "audioLanguage": "uz",
+        "file": "uz.wav",
+        "textDigest": [
+          "3e5fd3853e90bf6bb0bcc281725cb5e68e14bbf074aa4f0663c8df0d970b82b3",
+          "7f429f71ec933512b0198a4ef77eb0ca1993f951a7bd23c67a58d4dc5c2d470b",
+          "3e5fd3853e90bf6bb0bcc281725cb5e68e14bbf074aa4f0663c8df0d970b82b3",
+          "3e5fd3853e90bf6bb0bcc281725cb5e68e14bbf074aa4f0663c8df0d970b82b3",
+          "3e5fd3853e90bf6bb0bcc281725cb5e68e14bbf074aa4f0663c8df0d970b82b3"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 19,
+        "charUnits": 138,
+        "wordEdits": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "charEdits": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ]
+      },
+      {
+        "pack": "uz",
+        "lang": "uz-Cyrl",
+        "decoder": "uz-Cyrl",
+        "audioLanguage": "uz",
+        "file": "uz-Cyrl.wav",
+        "textDigest": [
+          "e8b535f78cd94ee04f9726f2a10b571cb3f3814400f0e20b9ea4c435ee4ae175",
+          "2297255f3deec6aa35dcc1fdb51f94ee921be688a4ba89465a2b739b4af2fcef",
+          "e8b535f78cd94ee04f9726f2a10b571cb3f3814400f0e20b9ea4c435ee4ae175",
+          "e8b535f78cd94ee04f9726f2a10b571cb3f3814400f0e20b9ea4c435ee4ae175",
+          "e8b535f78cd94ee04f9726f2a10b571cb3f3814400f0e20b9ea4c435ee4ae175"
+        ],
+        "exactVersusV9": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "pack": "vi",
+        "lang": "vi",
+        "decoder": "vi",
+        "audioLanguage": "vi",
+        "file": "vi.wav",
+        "textDigest": [
+          "9e913b38c21dd59b322f6b6c003e19c0f1c381d05acea23e3e6d832758907ed6",
+          "9e913b38c21dd59b322f6b6c003e19c0f1c381d05acea23e3e6d832758907ed6",
+          "9e913b38c21dd59b322f6b6c003e19c0f1c381d05acea23e3e6d832758907ed6",
+          "9e913b38c21dd59b322f6b6c003e19c0f1c381d05acea23e3e6d832758907ed6",
+          "9e913b38c21dd59b322f6b6c003e19c0f1c381d05acea23e3e6d832758907ed6"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 23,
+        "charUnits": 64,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "yue",
+        "lang": "yue",
+        "decoder": "yue",
+        "audioLanguage": "yue",
+        "file": "yue.wav",
+        "textDigest": [
+          "f0534cd4cb91814e040969de5cca5b171aefea84d733f5eb6ed420fa99c02a6b",
+          "f0534cd4cb91814e040969de5cca5b171aefea84d733f5eb6ed420fa99c02a6b",
+          "f0534cd4cb91814e040969de5cca5b171aefea84d733f5eb6ed420fa99c02a6b",
+          "f0534cd4cb91814e040969de5cca5b171aefea84d733f5eb6ed420fa99c02a6b",
+          "f0534cd4cb91814e040969de5cca5b171aefea84d733f5eb6ed420fa99c02a6b"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 3,
+        "charUnits": 25,
+        "wordEdits": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pack": "zh",
+        "lang": "zh",
+        "decoder": "zh-Hans",
+        "audioLanguage": "zh",
+        "file": "zh.wav",
+        "textDigest": [
+          "e2e078855e68e05dd47fedfdaa20a34e90211900ef758bc1d82e3f1e59f6c467",
+          "e2e078855e68e05dd47fedfdaa20a34e90211900ef758bc1d82e3f1e59f6c467",
+          "e2e078855e68e05dd47fedfdaa20a34e90211900ef758bc1d82e3f1e59f6c467",
+          "e2e078855e68e05dd47fedfdaa20a34e90211900ef758bc1d82e3f1e59f6c467",
+          "e2e078855e68e05dd47fedfdaa20a34e90211900ef758bc1d82e3f1e59f6c467"
+        ],
+        "exactVersusV9": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "wordUnits": 3,
+        "charUnits": 23,
+        "wordEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "charEdits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "defaultBuild": {
+    "macOS": "modern Release build, 46 exact product backend results",
+    "macTranscriptDigest": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+    "iOS": "hosted simulator XCTest 1/1, 46 exact",
+    "iOSTranscriptDigest": "7c8b23dc6a28ecb839d55d5130dc0832a6c1b2995bcb225e202d8f3ea2971478",
+    "android": "production native build, acceptance 108 exact + long, import, cancel and negative controls",
+    "androidAppUnit": {
+      "total": 188,
+      "skips": 1,
+      "failures": 0
+    },
+    "androidInferenceUnit": {
+      "total": 69,
+      "skips": 2,
+      "failures": 0
+    },
+    "androidElfOnlyBuildIdDiff": true,
+    "androidNativeUserPathMatches": 0,
+    "resourceChecksPassedAcrossAllThreeArtifacts": 8,
+    "spacedPathBuildStaticLibraryExact": true
+  }
+}

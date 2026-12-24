@@ -210,7 +210,7 @@
     "file": "Native-Source-Notices.txt",
     "source": "../source-notices.json (archive/member SHA-256 provenance)",
     "scope": "All platforms; native and Python source/build/optional dependencies",
-    "sha256": "35576cd8fc6bd87088d07367f1cf187937b7ae46c9bc4a91c74fe6cfd439d324"
+    "sha256": "ab1bbe85ae70a50318f9524e97fa9c210f8a506b4b39ea9b5e6d8ad7adf591d7"
   },
   {
     "file": "Android-Source-Notices.txt",

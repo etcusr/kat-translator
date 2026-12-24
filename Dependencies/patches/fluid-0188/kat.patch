@@ -1,0 +1,88 @@
+diff --git a/Package@swift-6.2.swift b/Package@swift-6.2.swift
+index 0721139..55f417d 100644
+--- a/Package@swift-6.2.swift
++++ b/Package@swift-6.2.swift
+@@ -48,7 +48,7 @@ let package = Package(
+             name: "Diarizer",
+             description: "Speaker diarization (pyannote, Sortformer, LS-EEND, Nemotron 3)."
+         ),
+-        .default(enabledTraits: ["NemoTextProcessing", "TTS", "Diarizer"]),
++        .default(enabledTraits: ["TTS"]),
+     ],
+     dependencies: [],
+     targets: [
+@@ -58,10 +58,6 @@ let package = Package(
+                 "FastClusterWrapper",
+                 "MachTaskSelfWrapper",
+                 // The prebuilt xcframework has no visionOS or tvOS slice.
+-                .target(
+-                    name: "NemoTextProcessing",
+-                    condition: .when(platforms: [.macOS, .iOS, .macCatalyst], traits: ["NemoTextProcessing"])
+-                ),
+                 .target(name: "LuxTtsG2pResources", condition: .when(traits: ["TTS"])),
+             ],
+             path: "Sources/FluidAudio",
+@@ -79,12 +75,6 @@ let package = Package(
+         // Byte-exact NeMo text normalization (FST engine, all 7 languages).
+         // Prebuilt xcframework from FluidInference/text-processing-rs v0.3.4
+         // (macOS, iOS, iOS Simulator and Mac Catalyst slices).
+-        .binaryTarget(
+-            name: "NemoTextProcessing",
+-            url:
+-                "https://github.com/FluidInference/text-processing-rs/releases/download/v0.3.4/NemoTextProcessing.xcframework.zip",
+-            checksum: "fdfebc5ce0938624435aa217d5425394f0b946cc0dd47bd01b66917e671be851"
+-        ),
+         .target(
+             name: "FastClusterWrapper",
+             path: "Sources/FastClusterWrapper",
+diff --git a/Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift b/Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift
+index faa14be..ce47bc2 100644
+--- a/Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift
++++ b/Sources/FluidAudio/TTS/PocketTTS/Small/PocketTtsSmallSession.swift
+@@ -103,7 +103,7 @@ public actor PocketTtsSmallSession {
+                     text, tokenizer: constants.tokenizer, maxTokens: maxTokens,
+                     preferredMaxTokens: min(PocketTtsConstants.preferredTokensPerChunk, maxTokens),
+                     voiceCachePosition: voicePosition, language: .english, cacheLen: cacheLen)
+-                Self.logger.info("Small session enqueued '\(text)', \(chunks.count) chunk(s)")
++                Self.logger.info("Small session enqueued \(text.count) characters, \(chunks.count) chunk(s)")
+                 // Fresh Mimi decoder per utterance (upstream semantics).
+                 try await engine.beginUtterance()
+                 for (chunkIndex, chunk) in chunks.enumerated() {
+@@ -131,7 +131,7 @@ public actor PocketTtsSmallSession {
+         try await engine.reset(with: voiceSnapshot)
+         try await engine.prefill(flatConditioning: flat, tokenCount: tokenIds.count)
+         let prefilled = Int(await engine.position)
+-        Self.logger.info("Small chunk \(chunkIndex): '\(normalized)' (\(tokenIds.count) tokens, KV at \(prefilled))")
++        Self.logger.info("Small chunk \(chunkIndex): \(normalized.count) characters (\(tokenIds.count) tokens, KV at \(prefilled))")
+
+         let cacheLen = constants.state.kvCacheLen
+         let maxGenLen = PocketTtsSynthesizer.boundedGenerationFrameCount(
+diff --git a/Sources/LuxTtsG2pResources/Resources/PrivacyInfo.xcprivacy b/Sources/LuxTtsG2pResources/Resources/PrivacyInfo.xcprivacy
+new file mode 100644
+index 0000000..64e785c
+--- /dev/null
++++ b/Sources/LuxTtsG2pResources/Resources/PrivacyInfo.xcprivacy
+@@ -0,0 +1,23 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++	<key>NSPrivacyTracking</key>
++	<false/>
++	<key>NSPrivacyTrackingDomains</key>
++	<array/>
++	<key>NSPrivacyCollectedDataTypes</key>
++	<array/>
++	<key>NSPrivacyAccessedAPITypes</key>
++	<array>
++		<dict>
++			<key>NSPrivacyAccessedAPIType</key>
++			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
++			<key>NSPrivacyAccessedAPITypeReasons</key>
++			<array>
++				<string>C617.1</string>
++			</array>
++		</dict>
++	</array>
++</dict>
++</plist>

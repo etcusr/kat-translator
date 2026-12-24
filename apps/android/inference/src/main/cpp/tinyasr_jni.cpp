@@ -42,7 +42,14 @@ extern "C" JNIEXPORT jlong TINY_JNI(begin)(JNIEnv *env, jobject, jlong model, jf
     if (!lang) return 0;
     jsize n = env->GetArrayLength(samples);
     jfloat *pcm = env->GetFloatArrayElements(samples, nullptr);
-    auto *f = pcm ? tinyasr_file_new(reinterpret_cast<tinyasr_models *>(model), pcm, n, lang, beam) : nullptr;
+    char error[512]{};
+    auto *f = pcm ? tinyasr_file_new(reinterpret_cast<tinyasr_models *>(model), lang, beam, error, sizeof(error)) : nullptr;
+    if (f) {
+        // This is a finished recording. Drain only after all audio has been
+        // supplied; v10 incremental drain can drop speech at chunk onset.
+        tinyasr_file_push(f, pcm, n);
+        tinyasr_file_finish(f);
+    }
     if (pcm) env->ReleaseFloatArrayElements(samples, pcm, JNI_ABORT);
     if (f) {
         const auto *actual = tinyasr_file_lang(f);

@@ -2458,6 +2458,37 @@ final class TranslatorUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["model.current"].label, current, "Reading advice must not select or unload another model")
     }
 
+    #if targetEnvironment(simulator) && KAT_VOICE_SCROLL_FIXTURE
+    @MainActor func testLongVoiceResultReadingScroll() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchEnvironment["KAT_VOICE_SCROLL_FIXTURE"] = "1"
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "en", "-AppleLanguages", "(en)",
+            "-automaticModelLoad", "NO", "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO",
+            "-automaticSpeechVoice", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO",
+            "-historyRecordImages", "NO", "-chatGPTTranslationMode", "offline"]
+        app.launch()
+        let reading = app.scrollViews["voice.reading"].firstMatch
+        XCTAssertTrue(reading.waitForExistence(timeout: 90))
+        let translated = app.staticTexts["voice.translation.text"]
+        XCTAssertTrue(translated.waitForExistence(timeout: 60))
+        XCTAssertTrue(translated.label.hasSuffix("TRANSLATION-END"))
+        let original = app.buttons["voice.original.disclosure"]
+        // Read forward into the original and then backwards into the translation.
+        for _ in 0..<12 where !original.isHittable { reading.swipeUp() }
+        XCTAssertTrue(original.isHittable)
+        let text = app.staticTexts["voice.original.text"]
+        if !text.exists { original.tap() }
+        XCTAssertTrue(text.exists)
+        XCTAssertTrue(text.label.hasSuffix("ORIGINAL-END"))
+        for _ in 0..<12 where !app.buttons["voice.copy.target"].isHittable { reading.swipeDown() }
+        XCTAssertTrue(app.buttons["voice.copy.target"].isHittable)
+        XCTAssertTrue(translated.label.hasSuffix("TRANSLATION-END"))
+        print("IOS_LONG_VOICE_READING_SCROLL_PASS")
+    }
+    #endif
+
     @MainActor func testVoiceRecordingPauseAndSpeedDrag() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait

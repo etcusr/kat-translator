@@ -6,9 +6,9 @@
 
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 
-**When Kat is busy.** In the local source candidate ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)), wait for the current operation to finish, then select the text and run Translate in Kat translator again from Services. Kat keeps the first request and returns an error to the sending app. The sender controls how that message appears.
+**When Kat is busy.** In the local source candidate, wait for the current operation to finish, then select the text and run Translate in Kat translator again from Services. Kat keeps the first request and returns an error to the sending app. The sender controls how that message appears.
 
-**Keyboard shortcuts.** In Settings the accessible name of each shortcut button includes the action and current key or Disabled. The Services button names the selected-text action. Checks and remaining VoiceOver test ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)).
+**Keyboard shortcuts.** In Settings the accessible name of each shortcut button includes the action and current key or Disabled. The Services button names the selected-text action. Checks and remaining VoiceOver test.
 
 **Screen region from source.** If ⌥2 cannot access the screen, use **Image → Open Image** to choose a file without screen access. The notice lists the configured shortcut. To allow capture, use the notice to open macOS Settings. Back in Kat, press ⌥2 or your configured shortcut to start a new selection.
 
@@ -83,7 +83,7 @@ In Image, open a file, paste a picture or capture a screen region. Offline recog
 
 In Voice, enable “Two-way translation” beside “Speak automatically”. Whisper detects the direction within supported pairs with one microphone. TinyASR uses two buttons to choose the spoken language. Before recording, click “Detect language automatically · Whisper” below the microphones. If Whisper is missing, Kat offers to download it. Missing voices are available next to the language selection. The override applies to the current pair and leaves the saved recognition preference intact. Auto in the source language menu remains a separate mode.
 
-**Wrong direction in Voice.** After a recorded turn, choose “Reverse direction” to reuse the current recording. If Kat asks which language was spoken, choose the source language. For an imported file that already has a result in the wrong direction, turn off Two-way translation, choose the source explicitly and open the file again. Whisper reports no speech if every audio sample is zero. Isolated test and limits ([local evidence summary](../publication/kat-1.6.0-2026-12-23.md)).
+**Wrong direction in Voice.** After a recorded turn, choose “Reverse direction” to reuse the current recording. If Kat asks which language was spoken, choose the source language. For an imported file that already has a result in the wrong direction, turn off Two-way translation, choose the source explicitly and open the file again. Whisper reports no speech if every audio sample is zero. Isolated test and limits.
 
 ## Mac App Store build
 
@@ -286,3 +286,57 @@ Mac22 is installed and normally launched; installed executable/runtime match the
 
 
 [Release51/70 package checks and upload evidence](../publication/signed-sdks-release-2026-10-14.md).
+
+
+### In-app updates (Direct, staged implementation)
+
+The public modern Direct build can include Sparkle 2.11.1. In the Kat app menu,
+**Check for Updates…** opens the standard update UI. Automatic *checks* are
+enabled by default in new updater-enabled installations, approximately once
+a day while Kat is running; the app menu toggle preserves an explicit opt-out.
+After the update alert receives user attention (or **Remind Me Later**),
+background offers for the exact same build are deferred for seven days, even
+if the user exits after seeing the alert without installing; a different available build can be offered on the
+normal daily check. A manual check bypasses this reminder cooldown, and Sparkle's
+**Skip This Version** still skips that version until a manual check or newer
+release. Downloads/installation always require explicit user confirmation.
+Existing installations without the updater need a one-time manual installation
+of a notarized bootstrap release. No change to iOS, Mac App Store, local
+development builds or the macOS 15–26 compatibility profile.
+
+Maintainers: run `scripts/prepare-sparkle.sh` (official artifact, pinned SHA-256).
+Use an isolated `.build/macos-direct-updater` generated project, with
+`KAT_MAC_DIRECT_UPDATES=1`, `KAT_MAC_PROJECT_DIR=.build/macos-direct-updater`,
+`KAT_MAC_DIRECT_UPDATE_PUBLIC_KEY` (public key only), and the numeric
+`KAT_MAC_DIRECT_UPDATE_BUILD` and `KAT_MAC_DIRECT_UPDATE_VERSION`.
+Obtain the public key from the dedicated Sparkle Keychain account
+`kat-direct-modern` using its official `generate_keys --account kat-direct-modern -p`.
+Never export or commit its private key. Create the account once, if absent,
+using the official tool on the designated signing Mac.
+Use Developer ID, hardened runtime, notarization and stapling for the public
+release. Never substitute an ad-hoc/local or Mac App Store app.
+
+After notarization and signature validation, run
+`scripts/macos-direct-update.py --app PATH --output NEW_DIRECTORY --team TEAM_ID --previous-build N --published-at ISO8601_WITH_ZONE --notes NOTES_FILE`.
+It stages a full ZIP, signed appcast and release manifest; it does not publish.
+Publish the exact ZIP under the versioned GitHub release URL, verify its bytes
+and SHA-256, then publish the unchanged signed feed to
+`updates/macos-direct-modern.xml` on GitHub Pages. Do not edit the signed XML.
+Never publish an update feed before a compatible notarized bootstrap exists.
+Run `python3 scripts/validation/test-macos-direct-update.py` for offline
+configuration tests and `scripts/validation/test-macos-direct-update-reminder-policy.sh`
+for deterministic seven-day, per-build, persisted preference and manual-bypass
+checks. On M1 Max, the signed loopback
+`scripts/validation/test-macos-direct-update-fixture.sh` verified fresh automatic
+daily checks, native user-attention and Later callbacks, suppression of the
+same build and the unchanged next check delay (86400 seconds), a newer build's
+offer, persistent opt-out, manual override and update installation only after
+native confirmation. The inactive test desktop could not independently exercise
+focus-only quit; the same documented attention callback records that first
+focus, and the persisted seven-day boundary is covered by the policy test. Synthetic build 1 updated to 2 and its test
+preference and explicit opt-out survived relaunch. The native menu's automated dispatch was
+unavailable, so this test used the documented controller API to initiate the
+check. Both appcast and archive signature checks passed with a separate
+ephemeral test key; altered signed bytes were rejected in the CLI checks.
+A real Developer ID/notarized Kat upgrade, native menu interaction and
+preservation of real app history/models remain acceptance gates before publication.

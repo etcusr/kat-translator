@@ -68,6 +68,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.android.packages.*
+import org.openoffline.translator.android.updates.AppUpdateBadge
+import org.openoffline.translator.android.updates.AppUpdateOffer
+import org.openoffline.translator.android.updates.AppUpdateSettings
 import java.io.File
 import java.text.BreakIterator
 import java.text.DateFormat
@@ -92,7 +95,7 @@ private val LocalGroupBackground=compositionLocalOf { Grouped }
 internal val LocalUiLanguage=compositionLocalOf { "en" }
 @Composable internal fun tr(ru:String,en:String?=null,vararg args:Any?)=UiStrings.text(ru,en,LocalUiLanguage.current,*args)
 @Composable internal fun languageName(id:String)=TranslationLanguages.byId[id]?.let { UiStrings.languageName(it.id,it.russian,it.english,LocalUiLanguage.current) } ?: tr("Авто","Auto")
-private fun flag(id:String)=TranslationLanguages.byId[id]?.flag ?: "◎"
+private fun flag(id:String)=languageFlagSymbol(id)
 private fun countCharacters(text:String):Int { val iterator=BreakIterator.getCharacterInstance();iterator.setText(text);var n=0;while(iterator.next()!=BreakIterator.DONE)n++;return n }
 private fun copy(context:Context,text:String) { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Kat translator",text)) }
 private fun share(context: Context, text: String) {
@@ -192,6 +195,11 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             GlyphButton("history",tr("История переводов"),"toolbar.history",!state.busy && !state.recording) { open("history") }
                             GlyphButton("settings",tr("Настройки"),"toolbar.settings",!state.busy && !state.recording) { open("settings") }
                         }
+                    }
+                    if (!openedWithText && restored && initialSetupChecked && sheet.isEmpty() &&
+                        !state.busy && !state.recording && !state.probing &&
+                        WindowInsets.ime.getBottom(LocalDensity.current) == 0) {
+                        AppUpdateOffer { open("settings"); open("settings.about") }
                     }
                     ModePicker(state) { leaveInput();if(it=="camera")state.previousMode=state.mode;state.mode=it }
                     QuickPlanSwitch(state,Modifier.padding(horizontal=20.dp))
@@ -458,9 +466,19 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     val tag=if(source)"language.source" else "language.target"
     val compact=stackSettingsLabels()
     Column(modifier.clip(RoundedCornerShape(12.dp)).background(Panel).clickable(enabled=enabled,onClick=onClick).padding(12.dp).testTag(tag)) {
-        Text(if(source)tr("С языка") else tr("На язык"),fontSize=12.sp,color=Muted);Spacer(Modifier.height(4.dp))
+        val label=if(source)tr("С языка") else tr("На язык")
+        if(compact) {
+            // Reserve the entire title width for localized words at narrow/large-text sizes.
+            // The chosen language flag stays visible in the card's small header.
+            Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
+                horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                Text(label,fontSize=12.sp,color=Muted,modifier=Modifier.weight(1f))
+                LanguageFlag(id,"$tag.flag")
+            }
+        } else Text(label,fontSize=12.sp,color=Muted)
+        Spacer(Modifier.height(4.dp))
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-            if(!compact)Text(flag(id),fontSize=15.sp)
+            if(!compact)LanguageFlag(id,"$tag.flag")
             Text(languageName(id),fontSize=14.sp,fontWeight=FontWeight.SemiBold,color=KatAccent,
                 maxLines=if(compact)Int.MAX_VALUE else 1,modifier=Modifier.weight(1f).testTag("$tag.title"))
             if(!compact)KatIcon("down",modifier=Modifier.size(12.dp))
@@ -865,7 +883,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
                     }
                     Row(Modifier.fillMaxWidth().heightIn(min=64.dp),verticalAlignment=Alignment.CenterVertically) {
                         Row(Modifier.weight(1f).clickable(enabled=limitation==null) { state.chooseLanguage(id,source);done() }.padding(vertical=8.dp).testTag("language.row.$id"),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                            Text(language.language.flag,fontSize=23.sp)
+                            LanguageFlag(id,"language.row.$id.flag",size=23.sp)
                             val primary = language.title
                             Column(Modifier.weight(1f)) {
                                 Text(primary, fontSize = KatType.languageRowTitle, color = if(limitation == null) Color.White else Muted,
@@ -1035,7 +1053,7 @@ private const val settingsPrefix = "settings."
                 MenuSetting(tr("Язык приложения"),state.interfaceLanguage,listOf("system" to tr("Как в системе"),"ru" to "Русский","en" to "English","es" to "Español","tr" to "Türkçe"),"settings.interfaceLanguage",state::changeInterfaceLanguage)
             }
             LinkDivider()
-            SettingsLink("about", "info", "", navigate, last = true)
+            SettingsLink("about", "info", AppUpdateBadge(), navigate, last = true)
         }
     }
 }
@@ -1212,6 +1230,7 @@ private const val settingsPrefix = "settings."
                     SettingRow(tr("Определение языка — лицензии"),action={navigate("licenses")})
                     SettingRow(tr("Конфиденциальность и точность"),action={navigate("privacy")})
                 }
+                AppUpdateSettings()
             }
         }
     }

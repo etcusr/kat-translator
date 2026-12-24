@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import urllib.request
 
-REVISION = "70ba462fabf7683f1da0252f8223a94396aca4f6"
+REVISION = "39021c5372df3d311c9968583c60331e03ab097b"
 SOURCE = f"https://raw.githubusercontent.com/dkaraush/tinyasr/{REVISION}/"
 SILERO_LICENSE = "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE"
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,10 +23,11 @@ TARGETS = {"iphoneos": "aarch64-apple-ios", "iphonesimulator": "aarch64-apple-io
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, help="Local copy of the exact tinyasr revision")
+    parser.add_argument("--output", type=Path, help="Build into an isolated output directory")
     parser.add_argument("--android", action="store_true", help="Build for Android arm64-v8a instead of Apple")
     args = parser.parse_args()
     targets = {"arm64-v8a": "aarch64-linux-android"} if args.android else TARGETS
-    output = ROOT / ".build/android-tinyasr" if args.android else OUT
+    output = args.output.resolve() if args.output else (ROOT / ".build/android-tinyasr" if args.android else OUT)
     files = json.loads(Path(__file__).with_name("tinyasr-files.json").read_text())
     files["SILERO-LICENSE"] = "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
     output.parent.mkdir(exist_ok=True, parents=True)
@@ -53,6 +54,14 @@ def main():
             ["rustup", "which", "--toolchain", "stable", "rustc"], text=True).strip(),
             IPHONEOS_DEPLOYMENT_TARGET="18.0", MACOSX_DEPLOYMENT_TARGET="15.0",
             CARGO_TARGET_DIR=str(src / "target"))
+        # Preserve Cargo's flag precedence while keeping a repository path
+        # containing spaces one rustc argument, and remove build-home paths
+        # from the static library's recorded source locations.
+        encoded = env.pop("CARGO_ENCODED_RUSTFLAGS", None)
+        plain = env.pop("RUSTFLAGS", "")
+        flags = (encoded.split("\x1f") if encoded else []) if encoded is not None else plain.split()
+        flags.append(f"--remap-path-prefix={src}=upstream/tinyasr")
+        env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(flags)
         for target in targets.values():
             subprocess.run(["rustup", "run", "stable", "cargo", "build", "--release", "--offline",
                             "--features", "c-api", "--target", target], cwd=src, env=env, check=True)
