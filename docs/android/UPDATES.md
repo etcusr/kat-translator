@@ -29,3 +29,7 @@ The feed generator separately verified the exact already-published signed 0.7.1/
 ### Quiet periodic-offer verification
 
 The updated acceptance build compiled; 194 JVM tests ran without failures/errors (one previous conditional skip), including six deterministic cadence tests in addition to the eleven updater integrity/transport tests. The cadence tests cover the fresh default, explicit opt-out, manual override, one-day boundary, seven-day same-code boundary after dismissal, higher/older and installed versions, restart/reboot, legacy wall timestamps and clock corrections. Five offline API 36 ARM64 instrumentation tests passed: actual acceptance-route gating and APK archive validation, the production settings controls with opt-out/manual check, the actual offer-card controls with Details/Later, and real updater preference-store recreation retaining explicit opt-out, daily and dismissal stamps. These are isolated tests with synthetic metadata; no live feed or production/physical installation was changed.
+
+### Published 0.7.2 (32)
+
+The exact signed package and supplemental source archive were published and their downloaded byte counts and SHA-256 values matched. The official live descriptor was verified on the signed production 32 in an isolated ARM64 emulator: manual check with automatic checks explicitly off returned “You have the latest version”; the off setting was retained and no download or installation was offered. The emulator was restored offline. A physical phone upgrade remains untested.

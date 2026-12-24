@@ -14,3 +14,5 @@ Published 24 December 2026 for Android Direct, ARM64, Android 12+. [Download sig
 These benchmark results are from matched emulator or recorded-audio tests, not physical-device performance. Existing offline models and automatic recognition routes are unchanged except for the separately verified runtime/optional model updates. Corresponding source inputs include exact Android Whisper 1.9.6 and TinyASR v10 source files; see the supplemental source-input manifest delivered with the release.
 
 APK: 547671333 bytes, SHA-256 `5869f1319de4abc7e23a6ee14bf33cb32d092f73ed079c27c91eadbb4608365f`.
+
+The official update feed is live; signed production build 32 on an isolated ARM64 emulator reported up to date from the live feed with automatic checking disabled, without offering a download or install. Both public asset downloads matched SHA-256 and exact sizes.
