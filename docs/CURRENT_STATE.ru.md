@@ -400,10 +400,10 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
-| Android | **0.7.0 / code30**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0). |
-| iPhone | **1.6.0 / build132** | iOS/iPadOS 18+, iPhone/iPad ARM64 | Waiting for Review, подтверждено 23 декабря. Автоматический выпуск после одобрения. Публичная 1.5.0 подтверждена 23 декабря. |
-| Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); подпись и Gatekeeper проверены после распаковки. |
-| Mac App Store | **1.6.0 / build132** | macOS 27+, Apple Silicon, sandbox | Waiting for Review, подтверждено 23 декабря. Автоматический выпуск после одобрения. |
+| Android | **0.7.1 / code31**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1). |
+| iPhone | **1.6.0 / build132**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), подтверждено 24 декабря. |
+| Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); сборка 134 ожидает нотариализации. |
+| Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Отправлено на проверку; публичная 1.5.0 подтверждена 24 декабря. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, подтверждено 23 декабря. [История подачи](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). |
 | Mac совместимый | **0.7.0 / build69 / macos15-26** | macOS 15+, Apple Silicon | DMG/ZIP, подписи и аудит 83 Mach-O прошли; не установлена, запуск на macOS 15–26 не проверен. |
 
