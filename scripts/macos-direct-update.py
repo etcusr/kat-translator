@@ -132,6 +132,7 @@ def prepare(args):
         raise ValueError("Not notarized")
     run("xcrun", "stapler", "validate", app)
     run("python3", ROOT/"scripts/validation/check-macos-bundle.py", app)
+    run("python3", ROOT/"scripts/validation/check-macos-public-bundle.py", app)
     framework = app/"Contents/Frameworks/Sparkle.framework/Resources/Info.plist"
     if plistlib.loads(framework.read_bytes()).get("CFBundleShortVersionString") != "2.11.1":
         raise ValueError("Unexpected Sparkle version")

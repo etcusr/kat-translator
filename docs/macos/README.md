@@ -316,6 +316,23 @@ using the official tool on the designated signing Mac.
 Use Developer ID, hardened runtime, notarization and stapling for the public
 release. Never substitute an ad-hoc/local or Mac App Store app.
 
+For a public Direct release, first set `KAT_MAC_PUBLIC_NATIVE_ROOT` to a
+fresh directory below `.build/` and `KAT_VOX_SOURCE` to the verified
+Apple Vox 0.1.2 source checkout at commit
+`4b240b7379474e3a508ff7e4bd8b8014ec736705`; run
+`scripts/build-macos-public-runtimes.sh`. This offline Mac-only build uses the
+pinned llama, Whisper (including the existing Apple first-window patch), Vox,
+and OmniVoice sources with compiler prefix remapping. Keep
+`KAT_MAC_PUBLIC_NATIVE_ROOT` set when generating the isolated public project:
+the linker and packaging phase use those exact artifacts without changing
+other platforms or local build caches. Python checked-hash bytecode in that
+profile has reproducible source paths. Before notarization, run
+`scripts/validation/check-macos-public-bundle.py APP` to reject builder-home
+paths in files and symlink targets; repeat after export/stapling.
+`python3 scripts/validation/test-macos-public-bundle.py` exercises the gate
+and Python bytecode remapping. Release staging repeats the path check.
+
+
 After notarization and signature validation, run
 `scripts/macos-direct-update.py --app PATH --output NEW_DIRECTORY --team TEAM_ID --previous-build N --published-at ISO8601_WITH_ZONE --notes NOTES_FILE`.
 It stages a full ZIP, signed appcast and release manifest; it does not publish.

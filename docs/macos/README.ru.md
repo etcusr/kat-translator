@@ -308,6 +308,21 @@ iOS, Mac App Store, локальные сборки и профиль macOS 15�
 и не помещать в репозиторий. Публичная сборка требует Developer ID,
 hardened runtime, нотарификации и stapling.
 
+Для публичной Direct-сборки задайте `KAT_MAC_PUBLIC_NATIVE_ROOT` (новый
+каталог внутри `.build/`) и `KAT_VOX_SOURCE` (проверенные исходники Apple
+Vox 0.1.2, коммит `4b240b7379474e3a508ff7e4bd8b8014ec736705`), затем
+запустите `scripts/build-macos-public-runtimes.sh`. Этот офлайн-сценарий
+собирает фиксированные версии llama, Whisper (с существующим Apple-патчем),
+Vox и OmniVoice с заменой путей сборщика. При генерации отдельного публичного
+проекта оставьте `KAT_MAC_PUBLIC_NATIVE_ROOT`: компоновка и упаковка
+используют эти артефакты, не меняя локальные и другие платформенные сборки.
+Пути в Python bytecode с проверяемым хешем также воспроизводимы.
+Перед нотарификацией и после экспорта/stapling выполните
+`scripts/validation/check-macos-public-bundle.py APP` для проверки путей
+домашнего каталога в файлах и ссылках; сценарий подготовки релиза повторит
+проверку. Тест: `python3 scripts/validation/test-macos-public-bundle.py`.
+
+
 После проверки используйте
 `scripts/macos-direct-update.py --app PATH --output NEW_DIRECTORY --team TEAM_ID --previous-build N --published-at ISO8601_WITH_ZONE --notes NOTES_FILE`.
 Сценарий готовит ZIP, подписанный appcast и манифест, но не публикует.

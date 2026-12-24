@@ -14,6 +14,16 @@ if direct_updates:
     if update_dir.parent != root/'.build':
         raise SystemExit('Direct updater project must be in .build/')
 
+public_native_value=os.environ.get('KAT_MAC_PUBLIC_NATIVE_ROOT')
+public_native=None
+if public_native_value:
+    public_native=Path(public_native_value).resolve()
+    if not direct_updates or root/'.build' not in public_native.parents:
+        raise SystemExit('Public remapped runtimes require an isolated modern Direct project under .build/')
+    for item in ('libwhisper.a','libTranslationRuntime.dylib','vox/macosx/KatVoxRuntime','OmniVoiceRuntime.xcframework'):
+        if not (public_native/item).exists():
+            raise SystemExit('Missing public remapped runtime: '+item)
+
 if not store_project:
     signing_identity=runpy.run_path(str(root/'scripts/mac-signing.py'))['resolve_identity']()
     signing_config=(update_dir/'macos-signing.xcconfig' if direct_updates else root/'.build/macos-signing.xcconfig')
@@ -68,7 +78,10 @@ for p in sorted((root/'apps/macos').rglob('*')):
 frameworks=[]
 for name,path in [('Whisper','macos/libwhisper.a'),('Translation','macos/libTranslationRuntime.dylib'),('Sherpa','speech-macos/sherpa-onnx.xcframework'),('Onnx','macos/libonnxruntime.dylib'),('Python','macos/libpython3.11.dylib'),('Omni','omnivoice/OmniVoiceRuntime.xcframework')]:
  if name=='Python':path=mac_profile['python'].removeprefix('Dependencies/build/')+'/lib/libpython3.11.dylib'
- ref=obj('macfw:'+name,isa='PBXFileReference',lastKnownFileType='wrapper.xcframework' if path.endswith('.xcframework') else 'archive.ar' if path.endswith('.a') else 'compiled.mach-o.dylib',path='Dependencies/build/'+path,sourceTree='<group>')
+ path='Dependencies/build/'+path
+ if public_native and name in ('Whisper','Translation','Omni'):
+  path=str((public_native/Path(path).name).relative_to(root))
+ ref=obj('macfw:'+name,isa='PBXFileReference',lastKnownFileType='wrapper.xcframework' if path.endswith('.xcframework') else 'archive.ar' if path.endswith('.a') else 'compiled.mach-o.dylib',path=path,sourceTree='<group>')
  objects[ns['main']]['children'].append(ref);frameworks.append(obj('maclink:'+name,isa='PBXBuildFile',fileRef=ref))
 objects[ns['frameworks']]['files']=[ns['packagebuild'],uid('recognition-build')]+frameworks
 bundle=obj('macbundle',isa='PBXShellScriptBuildPhase',buildActionMask='2147483647',files=[],inputPaths=[],outputPaths=[],name='Bundle standalone Mac runtimes',shellPath='/bin/bash',shellScript='python3 "$KAT_REPO_ROOT/scripts/bundle-macos-runtimes.py" "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH"',alwaysOutOfDate='1',runOnlyForDeploymentPostprocessing='0')
@@ -107,6 +120,13 @@ if direct_updates:
  for name in ['Debug','Release']:
   settings=objects[uid('target'+name)]['buildSettings']
   settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS']=settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS','$(inherited)')+' KAT_DIRECT_UPDATES'
+  if public_native:
+   settings['KAT_MAC_PUBLIC_NATIVE_ROOT']='$(KAT_REPO_ROOT)/'+str(public_native.relative_to(root))
+   # Xcode converts static/dylib file references into -l flags. Put the
+   # remapped artifacts first, not the pre-existing local native cache.
+   settings['LIBRARY_SEARCH_PATHS'].insert(1,'$(KAT_MAC_PUBLIC_NATIVE_ROOT)')
+   settings['OTHER_SWIFT_FLAGS']='$(inherited) -debug-prefix-map $(KAT_REPO_ROOT)=/KatBuild/source -file-prefix-map $(KAT_REPO_ROOT)=/KatBuild/source'
+
 # Hosted runtime tests and native UI tests exercise the actual packaged application.
 for name in ['Debug','Release']:
  objects[uid('target'+name)]['buildSettings']['ENABLE_TESTABILITY']='YES'

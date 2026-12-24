@@ -6,6 +6,12 @@ root=Path(__file__).resolve().parent.parent
 store_sandbox=os.environ.get('ENABLE_APP_SANDBOX') == 'YES'
 profile_name=os.environ.get('KAT_MAC_PROFILE','modern')
 mac_profile=runpy.run_path(str(root/'scripts/mac-build-profile.py'))['profile'](profile_name, store=store_sandbox)
+public_native_value=os.environ.get('KAT_MAC_PUBLIC_NATIVE_ROOT')
+public_native=Path(public_native_value).resolve() if public_native_value else None
+if public_native and (store_sandbox or profile_name!='modern' or root/'.build' not in public_native.parents
+                      or 'KAT_DIRECT_UPDATES' not in os.environ.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS','').split()):
+ raise RuntimeError('Remapped native inputs are for isolated public modern Direct builds only')
+
 # Fail before changing a build product when a frozen runtime is missing, stale, or mixed.
 index_checks=runpy.run_path(str(root/'scripts/prepare-index-mlx.py'))
 try:
@@ -74,8 +80,10 @@ for row in json.loads((glossary/'files.json').read_text()):
  target.parent.mkdir(parents=True,exist_ok=True)
  copyfile(source,target)
 
-subprocess.run(['rsync','-a',str(root/'Dependencies/build/omnivoice/OmniVoiceRuntime.xcframework/macos-arm64/OmniVoiceRuntime.framework')+'/',str(fw/'OmniVoiceRuntime.framework')+'/'],check=True)
-inputs=[(root/'Dependencies/build/macos/libTranslationRuntime.dylib','libTranslationRuntime.dylib'),(root/'Dependencies/build/speech-macos/sherpa-onnx.xcframework/macos-arm64_x86_64/libsherpa-onnx-c-api.dylib','libsherpa-onnx-c-api.dylib'),(root/'.build/wayu-env/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.1.30.0.dylib','libonnxruntime.dylib'),(py_library,'libpython3.11.dylib')]
+omni_root=(public_native/'OmniVoiceRuntime.xcframework' if public_native else root/'Dependencies/build/omnivoice/OmniVoiceRuntime.xcframework')
+translation_root=public_native if public_native else root/'Dependencies/build/macos'
+subprocess.run(['rsync','-a',str(omni_root/'macos-arm64/OmniVoiceRuntime.framework')+'/',str(fw/'OmniVoiceRuntime.framework')+'/'],check=True)
+inputs=[(translation_root/'libTranslationRuntime.dylib','libTranslationRuntime.dylib'),(root/'Dependencies/build/speech-macos/sherpa-onnx.xcframework/macos-arm64_x86_64/libsherpa-onnx-c-api.dylib','libsherpa-onnx-c-api.dylib'),(root/'.build/wayu-env/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.1.30.0.dylib','libonnxruntime.dylib'),(py_library,'libpython3.11.dylib')]
 queue=[];known={}
 for src,name in inputs:
  copyfile(src,fw/name);queue.append((src,fw/name));known[str(src.resolve())]=name
@@ -127,14 +135,18 @@ subprocess.run(['codesign','--force','--sign',os.environ.get('EXPANDED_CODE_SIGN
 
 # Precompile the embedded Python trees with checked-hash invalidation.
 compile_env=dict(os.environ, PYTHONHOME=str(py), PYTHONNOUSERSITE='1')
+compile_prefix=['-s',str(res),'-p','/KatResources'] if public_native else []
 compiled=subprocess.run([str(py/'bin/python3.11'),'-S','-m','compileall','-q','-j0','--invalidation-mode','checked-hash',
+  *compile_prefix,
   str(res/'python/lib/python3.11'),str(res/'IndexPython'),str(res/'WayuPython')],
   env=compile_env,capture_output=True,text=True)
 # Third-party trees contain a few intentionally invalid test/template files; report, do not fail.
 if compiled.returncode: print('compileall: some files were skipped\n'+compiled.stdout[-2000:]+compiled.stderr[-2000:])
 
 if (root/'Dependencies/build/compact-translation/NOTICE').is_file():
- subprocess.run([sys.executable, str(root/'scripts/compact-translation.py'), 'bundle', str(contents.parent), 'macosx'], check=True)
+ compact_env=dict(os.environ)
+ if public_native: compact_env['KAT_VOX_RUNTIME_ROOT']=str(public_native/'vox')
+ subprocess.run([sys.executable, str(root/'scripts/compact-translation.py'), 'bundle', str(contents.parent), 'macosx'], check=True, env=compact_env)
 
 # Declare repackaged SDKs after all runtime copies, before the app is signed.
 subprocess.run([sys.executable, str(root/"scripts/install-sdk-privacy-manifests.py"),
