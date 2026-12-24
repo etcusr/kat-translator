@@ -1,12 +1,12 @@
-# Android 0.7.1 (31) · ARM64 · Android 12+
+# Android 0.7.2 (32) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
-**0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
+**Previous 0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
-**0.7.2 (32) candidate:** [Speech runtime, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Publication pending; 0.7.1 remains the verified public release.
+**0.7.2 (32) release:** [Speech runtimes, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Signed APK published; in-place upgrade from 31 and real offline translation passed on an ARM64 emulator.
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
@@ -14,7 +14,7 @@ TinyASR receives 300 ms of silence before speech without delaying recording. Sup
 
 Spoken translations start sooner. Kat suggests Irina for Russian and Lessac for English and remembers your manual choices. The bars around the microphone follow your voice. ChatGPT text translation now covers 151 languages and variants, including Balinese.
 
-Install the APK over the official 0.7.0 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
+Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
 [Version 0.5.1 on Pixel 9 Pro](../benchmarks/android-vox-after-2026-12-16/README.md)
 

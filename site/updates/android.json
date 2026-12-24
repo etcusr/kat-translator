@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "platform": "android",
+  "package": "org.openoffline.translator.android",
+  "version": "0.7.2",
+  "versionCode": 32,
+  "minSdk": 31,
+  "abi": "arm64-v8a",
+  "size": 547671333,
+  "sha256": "5869f1319de4abc7e23a6ee14bf33cb32d092f73ed079c27c91eadbb4608365f",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.2/kat-translator-0.7.2-arm64.apk",
+  "notes": {
+    "en": "Restored language flags and improved large-text layouts. Faster offline speech recognition with updated Whisper and TinyASR runtimes, plus an improved optional Parakeet v3 model. Check for app updates in Settings; automatic checks and reminders can be disabled. Existing models and translation settings stay intact.",
+    "ru": "Восстановлены флаги языков и улучшено отображение при большом шрифте. Офлайн-распознавание речи ускорено благодаря обновлённым Whisper и TinyASR; улучшена дополнительная модель Parakeet v3. Проверка обновлений в настройках, автопроверку и напоминания можно отключить. Модели и настройки перевода сохраняются.",
+    "es": "Se restauraron las banderas de idioma y se mejoró el diseño con texto grande. Reconocimiento de voz sin conexión más rápido con Whisper y TinyASR actualizados y un modelo Parakeet v3 opcional mejorado. Consulta las actualizaciones en Ajustes; puedes desactivar las comprobaciones y avisos automáticos. Se conservan tus modelos y ajustes de traducción.",
+    "tr": "Dil bayrakları geri getirildi ve büyük yazı görünümü iyileştirildi. Güncellenen Whisper ve TinyASR ile çevrimdışı konuşma tanıma hızlandı; isteğe bağlı Parakeet v3 modeli geliştirildi. Güncellemeleri Ayarlar'dan denetleyebilir, otomatik kontrolleri ve hatırlatmaları kapatabilirsin. Modeller ve çeviri ayarları korunur."
+  }
+}

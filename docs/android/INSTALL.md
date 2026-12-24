@@ -2,9 +2,9 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.7.1 (31)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.1/kat-translator-0.7.1-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1)
+[Download Kat 0.7.2 (32)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.2/kat-translator-0.7.2-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2)
 
-Install the APK over the official 0.7.0 app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
+Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
@@ -16,13 +16,15 @@ Requires Android 12 or later and 64-bit ARM. The APK is about 548 MB. Leave extr
 4. Try a text translation in Offline. For voice, download the suggested recognition and voice packs. Turn on Two-way translation for a conversation. Whisper detects the language. TinyASR gives each speaker a button.
 5. To translate online, choose Auto or Online, sign in with ChatGPT and allow sharing. You can withdraw permission without signing out.
 
+After manually installing 0.7.2, further updates are available in Settings → About → App updates. Automatic checks are on by default and can be disabled. [More details](UPDATES.md).
+
 Auto can fall back to a local model for text and images. Online requests send the text or the entire selected image. Microphone translation in Online requires separate permission to share the final transcript. Audio and imported recordings stay on your device.
 
 [Model terms and build instructions](../../apps/android/README.md) · [Privacy](https://etcusr.github.io/kat-translator/privacy/#en)
 
 SHA-256
 
-`41598d8be086ee4c9ad3738209eab502f15b806519fcdf0cedad76c2d00e1ff9`
+`5869f1319de4abc7e23a6ee14bf33cb32d092f73ed079c27c91eadbb4608365f`
 
 ## Building on Apple Silicon
 

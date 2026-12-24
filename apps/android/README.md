@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-[Download 0.7.1 (31) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+[Download 0.7.2 (32) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
@@ -16,7 +16,7 @@ Install the APK over the official 0.6.1 app to keep your models, voices and hist
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
-## More accurate optional speech recognition in the development build
+## More accurate optional speech recognition in 0.7.2
 
 The new optional Parakeet TDT v3 export (2026-12-14) improves speech recognition in the existing 25 languages. Open Settings → Models → Speech recognition and download the new Parakeet TDT v3. Your installed previous export and chosen recognition model remain unchanged until you explicitly select the newly verified package. On an ARM64 Android emulator, public-speech WER improved from 7.51% to 4.93% and processing was about 16% faster; sampled peak process PSS increased by about 195 MiB. Physical Android memory and timing have not been verified. Auto routing is unchanged. [A/B evidence](../../docs/android/benchmarks/2026-12-24-parakeet-v3-ab.md).
 

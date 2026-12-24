@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**24 December 2026 · [Android 0.7.1 (31)](publication/android-0.7.1-2026-12-24.md).** Signed APK with VoxNexus 0.1.3 published. iOS 1.6.0 is live in the App Store; Mac Store 134 and Direct 134 notarization are pending.
+**24 December 2026 · [Android 0.7.2 (32)](publication/android-0.7.2-2026-12-24.md).** Signed APK with in-app updates, flags and speech runtime improvements published. iOS 1.6.0 is live in App Store; Mac Store 134 awaits review and Direct 136 is in preparation.
 
 **23 December 2026 · [Release preparation](publication/kat-1.6.0-2026-12-23.md).** New source versions, compact Mac translation, progressive long text, paragraph preservation and quality controls. The following dated entries describe historical checks.
 
@@ -400,7 +400,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.7.1 / code31**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1). |
+| Android | **0.7.2 / code32**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2). |
 | iPhone | **1.6.0 / build132**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), verified 24 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

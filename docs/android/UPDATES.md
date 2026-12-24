@@ -1,6 +1,6 @@
 # Android Direct updates (design and release procedure)
 
-This updater applies only to the official ARM64 Android Direct package `org.openoffline.translator.android` (Android 12 or later), not acceptance/test packages or Google Play installs. It is not part of the already published 0.7.1 (31); an updater-enabled release must first be installed normally. The existing published release and website links remain valid. The first updater-enabled candidate is 0.7.2 (32); install it manually over the official 0.7.1 APK. The production feed remains a separate publication gate.
+This updater applies only to the official ARM64 Android Direct package `org.openoffline.translator.android` (Android 12 or later), not acceptance/test packages or Google Play installs. The first updater-enabled release is [0.7.2 (32)](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2); install it manually over the previous official APK. The production feed is published.
 
 ## In the app
 
