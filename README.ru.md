@@ -2,11 +2,11 @@
 
 [English](README.md) | **Русский**
 
-**Выпуск 24 декабря.** [Android 0.7.2 (32)](docs/publication/android-0.7.2-2026-12-24.ru.md) с обновлениями внутри приложения, флагами и улучшениями распознавания речи и [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) опубликованы. macOS Direct 1.6.0 (132) доступна; новая Direct 1.6.1 (136) готовится. Mac App Store 1.6.0 (134) на проверке.
+**Выпуск 24 декабря.** [Android 0.7.2 (32)](docs/publication/android-0.7.2-2026-12-24.ru.md) с обновлениями внутри приложения, флагами и улучшениями распознавания речи и [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) опубликованы. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.ru.md) опубликована с обновлятором. В Mac App Store пока 1.5.0; iOS и Mac Store 1.6.1 (136) загружены, но не опубликованы.
 
 **Android 0.7.2 (32)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
-**macOS Direct 1.6.0 (132)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
+**macOS Direct 1.6.1 (136)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

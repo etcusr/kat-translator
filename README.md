@@ -2,11 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**24 December release.** [Android 0.7.2 (32)](docs/publication/android-0.7.2-2026-12-24.md) with in-app updates, restored flags and speech recognition improvements and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. macOS Direct 1.6.0 (132) remains available; Direct 1.6.1 (136) is being prepared. Mac App Store 1.6.0 (134) is awaiting review.
+**24 December release.** [Android 0.7.2 (32)](docs/publication/android-0.7.2-2026-12-24.md) with in-app updates, restored flags and speech recognition improvements and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.md) is published with in-app updates. Mac App Store remains 1.5.0; iOS and Mac Store 1.6.1 (136) have been uploaded, not published.
 
 **Android 0.7.2 (32)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
-**macOS Direct 1.6.0 (132)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
+**macOS Direct 1.6.1 (136)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
 

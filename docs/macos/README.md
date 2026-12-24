@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**macOS Direct 1.6.0 (132): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+**macOS Direct 1.6.1 (136): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
 
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 
@@ -288,9 +288,9 @@ Mac22 is installed and normally launched; installed executable/runtime match the
 [Release51/70 package checks and upload evidence](../publication/signed-sdks-release-2026-10-14.md).
 
 
-### In-app updates (Direct, staged implementation)
+### In-app updates (Direct 1.6.1 and later)
 
-The public modern Direct build can include Sparkle 2.11.1. In the Kat app menu,
+The public modern Direct build 1.6.1 (136) includes Sparkle 2.11.1. In the Kat app menu,
 **Check for Updates…** opens the standard update UI. Automatic *checks* are
 enabled by default in new updater-enabled installations, approximately once
 a day while Kat is running; the app menu toggle preserves an explicit opt-out.

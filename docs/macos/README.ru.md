@@ -2,7 +2,7 @@
 
 [English](README.md) | **Русский**
 
-**macOS Direct 1.6.0 (132): [скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [контрольная сумма и установка](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0).** Apple Silicon, macOS 27+. Архив распакован и вновь проверен Gatekeeper; не отключайте системную защиту. Для обновления заменяйте только Kat translator.app, не модели и настройки.
+**macOS Direct 1.6.1 (136): [скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [контрольная сумма и установка](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1).** Apple Silicon, macOS 27+. Архив распакован и вновь проверен Gatekeeper; не отключайте системную защиту. Для обновления заменяйте только Kat translator.app, не модели и настройки.
 
 **Функции 1.6.0:** [новые функции и ограничения](../publication/kat-1.6.0-2026-12-23.ru.md). Option-1 — выделенный текст в Direct или через службу в Store, либо быстрый ввод/диктовка без выделения. Option-2 — перевод области экрана в режиме изображения. Готовый перевод копируется, окно перемещается и растягивается, запоминает положение, размер, языки и автоозвучку. Закрывается по Escape, крестику или клику снаружи. Старые инструкции ниже исторические; Option-3 удалён.
 
@@ -281,7 +281,7 @@ Mac 22 установлен и запущен обычным способом; �
 [Release51/70 package checks and upload evidence](../publication/signed-sdks-release-2026-10-14.md).
 
 
-### Обновления из приложения (Direct, подготовленная реализация)
+### Обновления из приложения (Direct 1.6.1 и новее)
 
 В современной публичной Direct-сборке используется Sparkle 2.11.1.
 «Проверить обновления…» находится в меню Kat. В новых установках с обновлятором
