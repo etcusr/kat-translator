@@ -3,8 +3,18 @@
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$KAT_ROOT"
-src="${KAT_VOX_SOURCE:-$KAT_ROOT/Dependencies/vendor/voxnexus-mt.cpp}"
-test "$(git -C "$src" rev-parse HEAD)" = 4b240b7379474e3a508ff7e4bd8b8014ec736705
+# Android stays on the portable ARMv8 backend; Apple retains its own runtime pin.
+src="${KAT_VOX_SOURCE:-$KAT_ROOT/Dependencies/vendor/voxnexus-mt-android}"
+rev=356d5e133bf24fa831c792bbe7996dfb415f37af
+if [[ ! -d "$src" ]]; then
+    echo "Missing VoxNexus Android source at $src; prepare v0.1.3 ($rev) or set KAT_VOX_SOURCE." >&2
+    exit 1
+fi
+src="$(cd "$src" && pwd -P)"
+# git -C can otherwise walk up into the parent Kat repository.
+repo="$(git -C "$src" rev-parse --show-toplevel)"
+test "$(cd "$repo" && pwd -P)" = "$src"
+test "$(git -C "$src" rev-parse HEAD)" = "$rev"
 git -C "$src" diff --quiet HEAD
 out="${KAT_ANDROID_VOX_ROOT:-$KAT_ROOT/.build/android-vox}"
 cmake -S apps/android/inference/src/main/cpp/vox -B "$out/build" -G Ninja \

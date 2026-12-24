@@ -9,6 +9,7 @@ foreach(opt WHISPER_BUILD_TESTS WHISPER_BUILD_EXAMPLES WHISPER_BUILD_SERVER WHIS
  set(${opt} OFF CACHE BOOL "" FORCE)
 endforeach()
 get_filename_component(KAT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../.." ABSOLUTE)
+include("${KAT_ROOT}/apps/android/inference/src/main/cpp/reproducible-paths.cmake")
 option(KAT_WHISPER_ARM82 "Build the optional FP16/dotprod Whisper library" OFF)
 option(KAT_WHISPER_I8MM "Build the optional Q8 i8mm Whisper library" OFF)
 if(KAT_WHISPER_I8MM)

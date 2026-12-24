@@ -82,7 +82,7 @@ For the debug upgrade check from 28 to 29 ([local evidence summary](../../docs/p
 
 For local package recovery checks ([local evidence summary](../../docs/publication/kat-1.6.0-2026-12-23.md)), install the debug acceptance and test APKs on a dedicated disconnected AOSP 36 ARM64 emulator, set ANDROID_SERIAL and run `bash apps/android/check-local-packages.sh` from the repository root. With bundled VoxNexus, add `--with-vox` to test the service with notifications denied. That check declines the Android prompt if needed.
 
-Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally.
+Use the pinned Android SDK, NDK, JDK and native dependencies expected by [the build scripts](../../scripts/android/). Prepare the standard media libraries first. The following example is for a configured build host with the licensed VoxNexus files and pinned runtime available locally. Android requires VoxNexus engine v0.1.3 (commit `356d5e133bf24fa831c792bbe7996dfb415f37af`) at `Dependencies/vendor/voxnexus-mt-android` or an explicit `KAT_VOX_SOURCE`. Preserve the Apple runtime checkout at its separate pin. [Android A/B evidence](../../docs/publication/android-0.7.1-2026-12-24.md).
 
 ```sh
 source scripts/android/env.sh

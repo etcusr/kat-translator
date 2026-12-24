@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(kat_index LANGUAGES C CXX)
 get_filename_component(KAT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../.." ABSOLUTE)
+include("${KAT_ROOT}/apps/android/inference/src/main/cpp/reproducible-paths.cmake")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_C_VISIBILITY_PRESET hidden)

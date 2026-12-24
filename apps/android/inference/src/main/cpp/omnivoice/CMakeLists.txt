@@ -10,6 +10,7 @@ foreach(opt GGML_BUILD_TESTS GGML_BUILD_EXAMPLES GGML_METAL GGML_BLAS GGML_ACCEL
  set(${opt} OFF CACHE BOOL "" FORCE)
 endforeach()
 get_filename_component(KAT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../.." ABSOLUTE)
+include("${KAT_ROOT}/apps/android/inference/src/main/cpp/reproducible-paths.cmake")
 set(OV_SOURCE "${KAT_ROOT}/Dependencies/vendor/omnivoice-mobile")
 add_compile_definitions(GGML_MAX_NAME=128)
 add_subdirectory("${OV_SOURCE}/ggml" ggml)
