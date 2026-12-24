@@ -2,9 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-**23 December release — [what’s new](docs/publication/kat-1.6.0-2026-12-23.md).** Android 0.7.0 (30) and macOS Direct 1.6.0 (132) are published. iOS/iPadOS 1.6.0 (132) and Mac App Store 1.6.0 (134) are Waiting for Review with refreshed screenshots in all four existing localizations; not yet available in the App Store. Mac Direct 134 is signed and submitted for notarization.
+**24 December release.** [Android 0.7.1 (31)](docs/publication/android-0.7.1-2026-12-24.md) with VoxNexus 0.1.3 and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. macOS Direct 1.6.0 (132) is available; build 134 is signed and awaiting notarization. Mac App Store 1.6.0 (134) is awaiting review. [What’s new in 1.6.0](docs/publication/kat-1.6.0-2026-12-23.md).
 
-**Android 0.7.0 (30)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+**Android 0.7.1 (31)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 **macOS Direct 1.6.0 (132)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.0/Kat-translator-1.6.0-build132-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 

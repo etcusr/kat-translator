@@ -2,9 +2,9 @@
 
 [English](INSTALL.md) | **Русский**
 
-[Скачать Kat 0.7.0 (30)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.0/kat-translator-0.7.0-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.0)
+[Скачать Kat 0.7.1 (31)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.1/kat-translator-0.7.1-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.1)
 
-Установите APK поверх официальной версии 0.6.1. Модели, голоса и история останутся на устройстве. В режиме «Авто» Kat выбирает встроенную VoxNexus для поддерживаемых пар. Для остальных доступных офлайн-направлений требуется Index 9B. При переходе с 0.5.1 Kat удалит устаревшие пакеты OPUS и заменит выбор OPUS на «Авто».
+Установите APK поверх официальной версии 0.7.0. Модели, голоса и история останутся на устройстве. В режиме «Авто» Kat выбирает встроенную VoxNexus для поддерживаемых пар. Для остальных доступных офлайн-направлений требуется Index 9B. При переходе с 0.5.1 Kat удалит устаревшие пакеты OPUS и заменит выбор OPUS на «Авто».
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](../benchmarks/thai-voices-2026-12-20/integration.ru.md).
 
@@ -22,7 +22,7 @@ Wayu остаётся основным тайским голосом. Kat ста
 
 SHA-256
 
-`5f0c1c29b007bd521f2b51c8925bab7f916df1343c147978bf03fdc68e413cc6`
+`41598d8be086ee4c9ad3738209eab502f15b806519fcdf0cedad76c2d00e1ff9`
 
 ## Воспроизведение на Apple Silicon
 

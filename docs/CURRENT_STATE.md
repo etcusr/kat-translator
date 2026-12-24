@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**24 December 2026 · [Android 0.7.1 (31)](publication/android-0.7.1-2026-12-24.md).** Signed APK with VoxNexus 0.1.3 published. iOS 1.6.0 is live in the App Store; Mac Store 134 and Direct 134 notarization are pending.
+
 **23 December 2026 · [Release preparation](publication/kat-1.6.0-2026-12-23.md).** New source versions, compact Mac translation, progressive long text, paragraph preservation and quality controls. The following dated entries describe historical checks.
 
 **Mac · Local Store profile ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)).** A sandboxed, locally signed Release client showed the injected server error and retried a 1 MiB test download in the same hidden panel. The separate bundled Vox pack translated a synthetic sentence. The Store delivery check remains open in the [Mac roadmap](macos/ROADMAP.md). The cause of the 5 December report is unknown.
