@@ -77,7 +77,9 @@ object PackageCatalog {
         listOf(PackageEntry(VOX_FILE, 362850848L, VOX_HASH)), license = "VoxNexus MT Community License 1.0")
     fun load(assets: AssetManager): List<OfflinePackage> {
         val base = load { name -> assets.open(name).bufferedReader().use { it.readText() } }
-        return if (assets.list("vox")?.contains(VOX_FILE) == true) base + voxPackage else base
+        val ordinary=if (assets.list("vox")?.contains(VOX_FILE) == true) base + voxPackage else base
+        // This Android-only optional package is visible in all normal builds; weights are downloaded on explicit request.
+        return ordinary + FluidExperimentPackage.descriptor
     }
 
     internal fun load(read: (String) -> String): List<OfflinePackage> {

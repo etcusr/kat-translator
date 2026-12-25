@@ -30,6 +30,7 @@ class WhisperDateTimeRepairDeviceTest {
             WhisperBackend.BASELINE -> MediaNative.whisperCreate(path)
             WhisperBackend.ARM82 -> MediaNative.whisperArm82Create(path)
             WhisperBackend.I8MM -> MediaNative.whisperI8mmCreate(path)
+            WhisperBackend.KAI_ARM82 -> error("Debug encoder experiment does not support date/time repair")
         }
         assertTrue(handle!=0L)
         var flag=MediaNative.flagCreate()
@@ -42,6 +43,7 @@ class WhisperDateTimeRepairDeviceTest {
                 WhisperBackend.BASELINE -> if(words)MediaNative.whisperWordsRun(handle,samples,language,flag) else MediaNative.whisperRun(handle,samples,language,flag)
                 WhisperBackend.ARM82 -> if(words)MediaNative.whisperArm82WordsRun(handle,samples,language,flag) else MediaNative.whisperArm82Run(handle,samples,language,flag)
                 WhisperBackend.I8MM -> if(words)MediaNative.whisperI8mmWordsRun(handle,samples,language,flag) else MediaNative.whisperI8mmRun(handle,samples,language,flag)
+                WhisperBackend.KAI_ARM82 -> error("Debug encoder experiment does not support date/time repair")
             }
             val seconds=(SystemClock.elapsedRealtimeNanos()-start)/1e9
             InstrumentationRegistry.getInstrumentation().sendStatus(0,Bundle().apply {
@@ -76,6 +78,7 @@ class WhisperDateTimeRepairDeviceTest {
                 WhisperBackend.BASELINE -> MediaNative.whisperFree(handle)
                 WhisperBackend.ARM82 -> MediaNative.whisperArm82Free(handle)
                 WhisperBackend.I8MM -> MediaNative.whisperI8mmFree(handle)
+                WhisperBackend.KAI_ARM82 -> MediaNative.whisperKaiFree(handle)
             }
         }
     }

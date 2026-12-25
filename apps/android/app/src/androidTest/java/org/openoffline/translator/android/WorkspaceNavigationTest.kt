@@ -19,7 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /** UI-only regressions for the user's models-list oscillation video and focused-input navigation.
- * These do not run model inference, download models or change installed packages. */
+ * These do not download models or change installed packages; landscape requires real prepared voice fixtures. */
 @RunWith(AndroidJUnit4::class)
 class WorkspaceNavigationTest {
     val ui=createAndroidComposeRule<MainActivity>()
@@ -138,6 +138,17 @@ class WorkspaceNavigationTest {
         ui.onNodeWithTag("text.source.input").assertIsDisplayed()
     }
     @Test fun landscapeVoiceControlsRemainReachable() {
+        // This is a readiness-dependent control: establish actual voice readiness first.
+        // UiTestEnvironment disables automatic model loading to isolate every other UI test.
+        val state=ui.runOnIdle { androidx.lifecycle.ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        ui.waitUntil(30000) { state.packages.restored.value && !state.busy }
+        ui.runOnIdle {
+            assertNotNull("Requires verified TinyASR EN/RU/UK test fixture",state.packages.installedPath("asr-tinyasr-en-ru-uk-v8"))
+            state.mode="voice";state.changeTwoWay(false);state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
+            state.selectTranslation("vox");state.changeRecognitionPreference("tinyasr");state.prepare()
+        }
+        ui.waitUntil(60000) { !state.busy && (state.voiceReady || state.error!=null) }
+        ui.runOnIdle { assertNull(state.error,state.error);assertTrue(state.voiceReady) }
         val original=ui.activity.requestedOrientation
         ui.runOnUiThread { ui.activity.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
         try {

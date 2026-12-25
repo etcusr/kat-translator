@@ -23,6 +23,15 @@ internal object MediaNative {
             System.loadLibrary("kat_whisper_i8mm");true
         } catch(_:UnsatisfiedLinkError) { false }
     }
+    // Separate debug-only library. Ordinary inference never loads it or changes backend.
+    val kaiEncoderAvailable: Boolean by lazy {
+        if (!whisperArm82Supported()) false else try {
+            System.loadLibrary("kat_whisper_kai_arm82");true
+        } catch (_: UnsatisfiedLinkError) { false }
+    }
+    external fun whisperKaiCreate(path:ByteArray):Long
+    external fun whisperKaiRun(handle:Long,samples:FloatArray,language:ByteArray,flag:Long):ByteArray?
+    external fun whisperKaiFree(handle:Long)
     external fun whisperI8mm(path:ByteArray,samples:FloatArray,language:ByteArray,flag:Long):ByteArray?
     external fun whisperI8mmCreate(path:ByteArray):Long
     external fun whisperI8mmRun(handle:Long,samples:FloatArray,language:ByteArray,flag:Long):ByteArray?
@@ -53,6 +62,8 @@ internal object MediaNative {
     external fun wayuTokens(runtime: ByteArray, text: ByteArray): LongArray
     external fun omniVoice(directory: ByteArray, text: ByteArray, language: ByteArray, flag: Long): FloatArray?
     external fun nemoCreate(directory:ByteArray,parakeet:Boolean):Long
+    external fun fluidSpeechCreate(directory:ByteArray):Long
+    external fun fluidSpeechAvailable():Boolean
     external fun nemoFree(handle:Long)
     external fun nemoRun(handle:Long,samples:FloatArray,flag:Long):ByteArray?
     external fun omniCreate(path:ByteArray,tokens:ByteArray):Long
@@ -69,7 +80,7 @@ internal object MediaNative {
 }
 /** Native calls synchronously on the synthesis thread; consumers must not retain native buffers. */
 fun interface SpeechChunkCallback { fun onChunk(samples:FloatArray,sampleRate:Int) }
-data class Transcript(val text: String, val language: String)
+data class Transcript(val text: String, val language: String, val recognitionRuntime: String? = null)
 /** Wall-clock phases of the last native Piper/Supertonic call; contains no text or audio. */
 data class SpeechSynthesisTiming(val load:Double,val generate:Double,val copy:Double,val release:Double)
 data class SpeechAudio(val samples: FloatArray, val sampleRate: Int) {
@@ -104,6 +115,7 @@ class OfflineMedia : AutoCloseable {
     fun cancel() = synchronized(flagLock) { cancelled = true; if (flag != 0L) MediaNative.flagCancel(flag) }
     private val whisperCache=WhisperModelCache { backend,handle ->
         when(backend) {
+            WhisperBackend.KAI_ARM82 -> MediaNative.whisperKaiFree(handle)
             WhisperBackend.I8MM -> MediaNative.whisperI8mmFree(handle)
             WhisperBackend.ARM82 -> MediaNative.whisperArm82Free(handle)
             WhisperBackend.BASELINE -> MediaNative.whisperFree(handle)
@@ -145,7 +157,7 @@ class OfflineMedia : AutoCloseable {
         if(nemoHandle!=0L)MediaNative.nemoFree(nemoHandle)
         nemoHandle=0;nemoKey=""
     }
-    @Synchronized override fun close() { closed = true;releaseModels() }
+    @Synchronized override fun close() { closed = true;fluidVerifiedIdentity=null;releaseModels() }
     private fun switchToTiny() {
         if (nemoHandle != 0L || whisperCache.backend != null || omniLoaded) releaseRecognition()
     }
@@ -187,14 +199,52 @@ class OfflineMedia : AutoCloseable {
             nemoFamily=if(parakeet)"parakeet" else "gigaam";nemoLoads++
         }
     }
-    private fun ensureWhisper(modelPath:String):Pair<WhisperBackend,Long> {
+    private var fluidVerifiedIdentity:String?=null
+    private fun ensureFluidSpeech(directory:String,guard:()->Unit) {
+        check(MediaNative.fluidSpeechAvailable()) { "Fluid Speech is not available in this build" }
+        val model=File(directory)
+        val id=FluidSpeechExperiment.identity(model)
+        val key="fluid-experiment:"+id
+        if(key!=nemoKey || nemoHandle==0L) {
+            // Cache exact verification only while all app-owned file identities/stamps remain unchanged.
+            if(fluidVerifiedIdentity!=id) {
+                val checked=FluidSpeechExperiment.verifyDirectory(model,guard)
+                check(checked==id);fluidVerifiedIdentity=checked
+            }
+            guard();releaseRecognition()
+            nemoHandle=MediaNative.fluidSpeechCreate(utf8(directory));check(nemoHandle!=0L)
+            nemoKey=key;nemoFamily=FluidSpeechExperiment.runtime;nemoLoads++
+        }
+        guard()
+    }
+    // Same pre-existing voice preparation policy as other manually selected recognizers;
+    // no new warmup scheduling.
+    @Synchronized fun preloadFluidSpeechPro(directory:String,language:String,isCancelled:()->Boolean={false}) = operation(isCancelled) {
+        FluidSpeechExperiment.requireRequest(language,1)
+        ensureFluidSpeech(directory) { checkCancellation();if(isCancelled())throw CancellationException("Recognition cancelled") }
+    }
+    /** Optional preview recognition. The selected language is a caller choice, not audio LID. */
+    @Synchronized fun transcribeFluidSpeechPro(directory:String,samples:FloatArray,language:String,isCancelled:()->Boolean={false}):Transcript = operation(isCancelled) { f ->
+        FluidSpeechExperiment.requireRequest(language,samples.size)
+        validatePcm(samples)
+        fun guard() { checkCancellation();if(isCancelled())throw CancellationException("Recognition cancelled") }
+        ensureFluidSpeech(directory,::guard)
+        guard()
+        val raw=MediaNative.nemoRun(nemoHandle,samples,f) ?: throw CancellationException()
+        guard()
+        val text=String(raw,Charsets.UTF_8).trim()
+        check(text.isNotBlank()) { "No speech detected" }
+        Transcript(text,language,FluidSpeechExperiment.runtime)
+    }
+    private fun ensureWhisper(modelPath:String,encoderExperiment:Boolean=false,guard:()->Unit={}):Pair<WhisperBackend,Long> {
         val path=file(modelPath)
         if(nemoHandle!=0L || omniLoaded || tiny.loaded)releaseRecognition()
         val name=File(modelPath).name
-        val backend=whisperBackendFor(name,MediaNative.acceleratedWhisper,
+        val backend=if(encoderExperiment) WhisperBackend.KAI_ARM82 else whisperBackendFor(name,MediaNative.acceleratedWhisper,
             name=="ggml-large-v3-turbo-q8_0.bin" && MediaNative.acceleratedWhisper && MediaNative.i8mmWhisper)
         val handle=whisperCache.acquire(identity(modelPath),backend) {
             when(it) {
+                WhisperBackend.KAI_ARM82 -> { verifyWhisperEncoderModel(File(modelPath),guard); MediaNative.whisperKaiCreate(path) }
                 WhisperBackend.I8MM -> MediaNative.whisperI8mmCreate(path)
                 WhisperBackend.ARM82 -> MediaNative.whisperArm82Create(path)
                 WhisperBackend.BASELINE -> MediaNative.whisperCreate(path)
@@ -228,12 +278,18 @@ class OfflineMedia : AutoCloseable {
         check(text.isNotBlank()) { "No speech detected" }
         Transcript(text,language)
     }
-    @Synchronized fun transcribe(modelPath: String, samples: FloatArray, language: String = "auto", whisperDateTimeRepair: Boolean = false, isCancelled: () -> Boolean = { false }): Transcript = operation(isCancelled) { f ->
+    @Synchronized fun transcribe(modelPath: String, samples: FloatArray, language: String = "auto", whisperDateTimeRepair: Boolean = false, whisperEncoderExperiment:Boolean=false, isCancelled: () -> Boolean = { false }): Transcript = operation(isCancelled) { f ->
         validatePcm(samples)
         val lang=utf8(language)
-        val (backend,handle)=ensureWhisper(modelPath)
-        checkCancellation();if(isCancelled())throw CancellationException()
+        fun guard() { checkCancellation();if(isCancelled())throw CancellationException() }
+        if(whisperEncoderExperiment) {
+            requireWhisperEncoderExperiment(File(modelPath).name,File(modelPath).length(),samples.size,whisperDateTimeRepair,MediaNative.kaiEncoderAvailable)
+            guard()
+        }
+        val (backend,handle)=ensureWhisper(modelPath,whisperEncoderExperiment,::guard)
+        guard()
         val raw = when(backend) {
+            WhisperBackend.KAI_ARM82 -> MediaNative.whisperKaiRun(handle,samples,lang,f)
             WhisperBackend.I8MM -> MediaNative.whisperI8mmRun(handle,samples,lang,f)
             WhisperBackend.ARM82 -> MediaNative.whisperArm82Run(handle,samples,lang,f)
             WhisperBackend.BASELINE -> MediaNative.whisperRun(handle,samples,lang,f)
@@ -247,6 +303,7 @@ class OfflineMedia : AutoCloseable {
             { cancelled || isCancelled() }) {
             val retryLanguage = utf8("ru")
             val retry = when(backend) {
+                WhisperBackend.KAI_ARM82 -> error("Encoder experiment does not support number repair")
                 WhisperBackend.I8MM -> MediaNative.whisperI8mmWordsRun(handle,samples,retryLanguage,f)
                 WhisperBackend.ARM82 -> MediaNative.whisperArm82WordsRun(handle,samples,retryLanguage,f)
                 WhisperBackend.BASELINE -> MediaNative.whisperWordsRun(handle,samples,retryLanguage,f)

@@ -1,5 +1,6 @@
 #include "media_jni_util.h"
 #include "whisper.h"
+#include "whisper_threads.h"
 extern "C" {
 #include "ASR/WhisperCancellation.h"
 }
@@ -10,7 +11,9 @@ extern "C" {
 #include <cmath>
 #include <vector>
 #include "ggml-cpu.h"
-#if defined(KAT_WHISPER_I8MM)
+#if defined(KAT_WHISPER_KAI_EXPERIMENT)
+#define WHISPER_JNI(name) Java_org_openoffline_translator_inference_MediaNative_whisperKai##name
+#elif defined(KAT_WHISPER_I8MM)
 #define WHISPER_JNI(name) Java_org_openoffline_translator_inference_MediaNative_whisperI8mm##name
 #elif defined(KAT_WHISPER_ARM82)
 #define WHISPER_JNI(name) Java_org_openoffline_translator_inference_MediaNative_whisperArm82##name
@@ -21,7 +24,8 @@ extern "C" {
 // thread count and CPU extension dispatch as recognition. No audio or weights.
 extern "C" JNIEXPORT jdouble JNICALL WHISPER_JNI(Probe)(JNIEnv *, jobject) {
  try {
-  constexpr int width=1280, frames=128, threads=4;
+  constexpr int width=1280, frames=128;
+  const int threads=kat_whisper_threads();
   using Clock=std::chrono::steady_clock;
   ggml_cpu_init();
   std::unique_ptr<ggml_context,decltype(&ggml_free)> ctx(
@@ -57,6 +61,10 @@ extern "C" JNIEXPORT jdouble JNICALL WHISPER_JNI(Probe)(JNIEnv *, jobject) {
 static jbyteArray whisper_run(JNIEnv *e,jlong handle,jfloatArray samples,jbyteArray language,jlong flag,bool words) {
  try {
   auto lang=media_string(e,language); auto pcm=media_samples(e,samples);
+#if defined(KAT_WHISPER_KAI_EXPERIMENT)
+  if(pcm.empty() || pcm.size()>30*16000 || words)
+      throw std::runtime_error("Encoder experiment supports 30s or less, without number repair");
+#endif
   auto *ctx=reinterpret_cast<whisper_context *>(handle);if(!ctx)throw std::runtime_error("Whisper model not loaded");
   auto *cancel=reinterpret_cast<wt_cancel_flag *>(flag); if(!cancel)throw std::runtime_error("Missing cancellation");
   if(lang!="auto"&&whisper_lang_id(lang.c_str())<0)throw std::runtime_error("Whisper does not support this language");
@@ -65,7 +73,7 @@ static jbyteArray whisper_run(JNIEnv *e,jlong handle,jfloatArray samples,jbyteAr
   auto params=whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
   params.translate=false;params.no_context=true;params.detect_language=false;params.language=lang.c_str();
   params.print_realtime=false;params.print_progress=false;params.print_timestamps=false;params.print_special=false;
-  params.temperature=0;params.temperature_inc=0;params.n_threads=4;
+  params.temperature=0;params.temperature_inc=0;params.n_threads=kat_whisper_threads();
   // The optional confirmation pass spells numbers, with the same constraints as Apple.
   if(words){params.suppress_regex=".*[0-9].*";params.no_timestamps=true;params.max_tokens=256;}
   params.abort_callback=[](void *p){return wt_abort(p);};params.abort_callback_user_data=cancel;

@@ -14,6 +14,16 @@ class ProcessingTimerTest {
         assertEquals(3.0,timer.snapshot().total,1e-9)
         assertNull(timer.snapshot().synthesis)
     }
+    @Test fun actualRuntimeSurvivesContinuationWithoutLeakingToNextResult() {
+        val timer=ProcessingTimer()
+        timer.recognitionRuntime("arm82")
+        timer.recognitionRuntime("arm82")
+        timer.recognitionRuntime("tinyasr")
+        val previous=timer.snapshot()
+        assertEquals(listOf("arm82","tinyasr"),previous.recognitionRuntimes)
+        assertEquals(previous.recognitionRuntimes,ProcessingTimer(previous).snapshot().recognitionRuntimes)
+        assertTrue(ProcessingTimer().snapshot().recognitionRuntimes.isEmpty())
+    }
     @Test fun manualSpeechAddsProcessingTimeWithoutCountingUserWaitOrPlayback() {
         val previous=ProcessingTiming(recognition=.5,translation=.3,total=1.0)
         var now=99_000_000_000L

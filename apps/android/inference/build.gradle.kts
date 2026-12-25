@@ -19,6 +19,12 @@ androidComponents {
     onVariants { variant ->
         // Loaded only after a baseline HWCAP check; never a DT_NEEDED dependency.
         variant.sources.jniLibs?.addStaticSourceDirectory("../../../.build/android-media/whisper-optimized")
+        // Explicit debug packaging only; no release or normal build contains the candidate.
+        if (variant.buildType == "debug" && providers.gradleProperty("katWhisperEncoderExperiment").orNull == "true") {
+            val dir = file("../../../.build/android-media/whisper-kai-experiment")
+            check(dir.resolve("arm64-v8a/libkat_whisper_kai_arm82.so").isFile) { "Build the experimental native library first" }
+            variant.sources.jniLibs?.addStaticSourceDirectory(dir.absolutePath)
+        }
     }
 }
 dependencies {

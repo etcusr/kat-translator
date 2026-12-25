@@ -1,0 +1,52 @@
+{
+  "id": "fluid-speech-pro-accuracy4-experimental",
+  "archiveBytes": 726424587,
+  "archiveSHA256": "a1dab28f73422ceea211f5167a2d53d21761a042aea2e72f2e8e457657c3fb83",
+  "entries": [
+    {
+      "name": "NOTICE.txt",
+      "bytes": 494,
+      "sha256": "8786bc4857cd7194d8914d1c9514229cedf6e05d5564978d3b596b001a36444e"
+    },
+    {
+      "name": "config.json",
+      "bytes": 98,
+      "sha256": "21565538716b1cb134a096e3df9fa3f27f0470bc09c596d9faa578dc27d945d5"
+    },
+    {
+      "name": "decoder.accuracy4.int8.onnx",
+      "bytes": 4797,
+      "sha256": "0bd3e225124a8a90373e500f62516270fd85fdf42237aa569489b232d21cac08"
+    },
+    {
+      "name": "decoder.int8.onnx.data",
+      "bytes": 47251456,
+      "sha256": "632c3cbf59d3e52d2f7f4dda3bf8e28c045f7a3bb3dbef0f44529ba63926efaa"
+    },
+    {
+      "name": "encoder-model.accuracy4.int8.onnx",
+      "bytes": 961733,
+      "sha256": "4d8be755db6226acd73c62d2bcc29d35fe6789ad9d048c0b86fbca1e10c58d58"
+    },
+    {
+      "name": "encoder-model.int8.onnx.data",
+      "bytes": 745971712,
+      "sha256": "d2f8bfbb1fa399f207cde85aa3fabee0d67f6730cb31cbf31832c10de69f9c3c"
+    },
+    {
+      "name": "joiner.accuracy4.int8.onnx",
+      "bytes": 2823,
+      "sha256": "8a165011b50db5ade3b5b7ba31a8005910b339b102cc8513732e9d0d967f22c5"
+    },
+    {
+      "name": "joiner.int8.onnx.data",
+      "bytes": 6564352,
+      "sha256": "7473427ab99417fae8cf7025ba11507cb5dcc223194bae2f79064dde0936d0af"
+    },
+    {
+      "name": "vocab.txt",
+      "bytes": 93939,
+      "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+  ]
+}

@@ -312,7 +312,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun changeTwoWay(enabled:Boolean) {
         if (recording || busy) return
         if(mode=="camera")stopLiveCamera()
+        val priorKey=recognitionKey()
         twoWay=enabled;bool("dialog.twoWay",enabled);retry=null;importedAudioRetry=null
+        if(recognitionKey()!=priorKey)invalidateRecognition()
     }
     private fun rememberDirection(workspace:String,from:String,to:String) {
         directions[workspace]=from to to
@@ -321,6 +323,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         retry=null
     }
     var recognitionBackend by mutableStateOf<String?>(null); private set
+    var recognitionRouteNotice by mutableStateOf<String?>(null); private set
     var busy by mutableStateOf(false); private set
     var ready by mutableStateOf(false); private set
     private fun modelInstalled(model:String)=when(model) {
@@ -1038,7 +1041,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun selectedRecognition():String? { audioRevision;return prefs.getString("recognitionModel",null) }
     fun selectRecognition(id:String) { if(prefs.getString("recognitionModel",null)!=id)invalidateRecognition();recognitionPreference="automatic";prefs.edit().putString("recognitionPreference","automatic").putString("recognitionModel",id).apply();audioRevision++ }
     private fun installedPackage(category:PackageCategory,language:String,preferred:String?=null):Pair<OfflinePackage,File> {
-        val candidates=packages.catalog.filter { it.category==category && (category!=PackageCategory.RECOGNITION || recognitionPreference!="whisper" || it.backend=="whisper") && it.unavailableReason==null && it.backend!="ocr-detector" && (language=="auto" || it.supports(language) || it.languages.isEmpty()) && !(it.backend=="omnilingual" && language=="auto") }
+        val candidates=packages.catalog.filter { it.category==category && (category!=PackageCategory.RECOGNITION || recognitionPreference!="whisper" || it.backend=="whisper") && it.unavailableReason==null && it.backend!="ocr-detector" && (language=="auto" || it.supports(language) || it.languages.isEmpty()) && !(it.backend in setOf("omnilingual",FluidExperimentPackage.BACKEND) && language=="auto") }
         val selected=if(preferred!=null)candidates.firstOrNull { it.id==preferred }
             else if(category==PackageCategory.RECOGNITION)candidates.firstOrNull { it.backend=="whisper" } ?: candidates.firstOrNull()
             else candidates.firstOrNull()
@@ -1279,7 +1282,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     fun beginRecording(reverse:Boolean=false) {
         if(busy || recording || previewProcessing || !voiceReady || (reverse && manualPair==null))return
         if(!canRecord(if(reverse)target else currentSource))return
-        try { cancelled.set(false);recordingPreview?.cancel();recordingPreview=null;previewMessage=null;stopPlayback();translatedAudio.remove("voice");audioRevision++;inputs["voice"]="";outputs["voice"]="";originalAudio=null
+        try { cancelled.set(false);recordingPreview?.cancel();recordingPreview=null;previewMessage=null;stopPlayback();translatedAudio.remove("voice");audioRevision++;inputs["voice"]="";outputs["voice"]="";originalAudio=null;recognitionRouteNotice=null;recognitionBackend=null
             retry=null;importedAudioRetry=null;detectedSource=null
             val previous=directions.remove("voice")?.first
             recordedPair=whisperPair;recordedVersion=planRevision;recordedOnline=onlineVoice
@@ -1398,6 +1401,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun importAudio(uri:Uri) {
         if(busy || recording)return
+        recognitionRouteNotice=null;recognitionBackend=null
         stopPlayback();originalAudio=null;inputs["voice"]="";outputs["voice"]="";translatedAudio.remove("voice");audioRevision++
         val from=currentSource;val language=target;val pair=whisperPair;val version=planRevision
         retry=null;importedAudioRetry=null;detectedSource=null;directions.remove("voice")
@@ -1438,6 +1442,12 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val language=actual ?: from
         val destination=pair?.other(language) ?: to
         ui { if(!cancelled.get()) { rememberDirection("voice",language,destination);inputs["voice"]=original } }
+        // Gate the actual Fluid result (not the planned engine): a long Auto recording may have used Whisper.
+        // Keep the original visible for review, do not silently repeat recognition or discard unknown words.
+        if(raw.recognitionRuntime==org.openoffline.translator.inference.FluidSpeechExperiment.runtime && org.openoffline.translator.inference.FluidSpeechExperiment.hasUnknownToken(original)) {
+            error(text("Fluid Speech не распознал часть текста (<unk>). Исходный текст сохранён; для повторного распознавания выберите Whisper и снова откройте аудиофайл.",
+                "Fluid Speech could not recognize part of the text (<unk>). The original text is preserved; choose Whisper and open the audio file again to retry."))
+        }
         val prepared=if(online) {
             check(version==planRevision && onlineVoice && consent.transcript && chatConnected)
             val answer=checkNotNull(planResult(original,null,language,destination))
@@ -1502,6 +1512,15 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     /** GigaAM spells numbers out; dates and clock times become digits, as Whisper writes them, before translation. */
     private fun spokenNumbers(text:String,language:String)=if(language=="ru")RussianSpokenNumbers.normalize(text) else text
     private fun recognitionPackageId(from: String): String? {
+        val baseline=baselineRecognitionPackageId(from)
+        // Static admission avoids changing the planned route midway through speech preparation.
+        // Actual memory pressure is checked before loading a Fluid handle below.
+        return if(RecognitionRouting.fluidAutoCandidate(setupRecognizer,from,
+                mode=="voice" && dialog==null && source!="auto",!memorySaving && totalMemory>=5_500_000_000L,
+                packages.restored.value && packages.installedPath(FluidExperimentPackage.ID)!=null,
+                baseline,baseline!=null && packages.installedPath(baseline)!=null)) FluidExperimentPackage.ID else baseline
+    }
+    private fun baselineRecognitionPackageId(from: String): String? {
         val scope = languageSetup.withActivePair(from, target).languages
         val installed = if (from == "en") TinySpeechPack.entries.mapNotNull { pack ->
             pack.id.takeIf { from in pack.languages && packages.installedPath(it) != null }
@@ -1528,6 +1547,15 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         recognitionPackageId(from) else null
     val automaticRecognitionPackage get()=automaticRecognition(currentSource)?.let { id -> packages.catalog.first { it.id==id } }
     private fun useSystemRecognition()=recognitionPreference=="system"
+    private fun requireFluidMemory() {
+        val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
+        // Measured peak standalone RAM is ~1.3 GB. Require headroom for the remaining application.
+        require(info.totalMem>=3_000_000_000L && !info.lowMemory &&
+            (media.recognitionRuntime==org.openoffline.translator.inference.FluidSpeechExperiment.runtime || info.availMem>=1_500_000_000L)) {
+            text("Недостаточно свободной памяти для Fluid Speech. Выберите более компактную модель распознавания.",
+                "Not enough available memory for Fluid Speech. Choose a smaller recognition model.")
+        }
+    }
     private fun prepareRecognition(from:String) {
         val automatic=automaticRecognition(from)
         if(automatic==null && useSystemRecognition()) {
@@ -1536,10 +1564,16 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             return
         }
         systemSpeech.releasePrepared()
-        val (pack,path)=installedPackage(PackageCategory.RECOGNITION,from,recognitionPackageId(from))
+        val selectedId=recognitionPackageId(from)
+        if(selectedId==FluidExperimentPackage.ID)require(from in org.openoffline.translator.inference.FluidSpeechExperiment.languages) {
+            text("Fluid Speech требует выбранного вручную поддерживаемого языка. Для автоопределения выберите Whisper.",
+                "Fluid Speech requires a manually selected supported language. Choose Whisper for Auto.")
+        }
+        val (pack,path)=installedPackage(PackageCategory.RECOGNITION,from,selectedId)
         packages.acquire(pack.id).use {
             checkCancelled()
             when(pack.backend) {
+                FluidExperimentPackage.BACKEND -> { requireFluidMemory();media.preloadFluidSpeechPro(path.path,from) { cancelled.get() || closed.get() } }
                 "tinyasr" -> media.preloadTiny(TinySpeechPack.fromId(pack.id), path.path, ::tinyDetector) { cancelled.get() || closed.get() }
                 "gigaam","parakeet" -> media.preloadNemo(path.path,pack.backend=="parakeet") { cancelled.get() || closed.get() }
                 "omnilingual" -> media.preloadOmnilingual(findFile(path) { it.extension=="onnx" }.path,findFile(path) { it.name=="tokens.txt" }.path) { cancelled.get() || closed.get() }
@@ -1557,7 +1591,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val automatic=automaticRecognition(from)
         if(packageId==null && automatic==null && useSystemRecognition()) {
             ui { recognitionBackend="android";status=text("Распознаю речь на устройстве…","Recognizing speech on device…") }
-            try { return systemSpeech.transcribe(samples,from) { cancelled.get() || closed.get() } }
+            try { return systemSpeech.transcribe(samples,from) { cancelled.get() || closed.get() }
+                .also { activeTiming?.recognitionRuntime("android") } }
             catch(e:java.util.concurrent.CancellationException) { throw e }
             catch(e:Exception) {
                 checkCancelled()
@@ -1569,11 +1604,35 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val title=packages.catalog.first { it.id==automatic }.title
             error(text("Модель распознавания %@ не скачана. Нажмите «Скачать распознавание».", "The %@ recognition model is not downloaded. Tap Download recognition.", (title)))
         }
-        val (pack,path)=installedPackage(PackageCategory.RECOGNITION,from,packageId ?: recognitionPackageId(from))
-        ui { recognitionBackend=pack.backend }
+        val plannedId=packageId ?: recognitionPackageId(from)
+        val longFluidAuto=packageId==null && setupRecognizer=="automatic" && plannedId==FluidExperimentPackage.ID &&
+            samples.size>org.openoffline.translator.inference.FluidSpeechExperiment.maxFrames
+        val selectedId=if(longFluidAuto) {
+            RecognitionRouting.fluidLongFallback(RecognitionRouting.whisperIds.filter { packages.installedPath(it)!=null }.toSet())
+                ?: error(text("Авто: для записи длиннее 30 секунд скачайте Whisper в разделе «Модели» или выберите другую модель.",
+                    "Auto: for recordings longer than 30 seconds, download Whisper in Models or choose a different recognition model."))
+        } else plannedId
+        if(selectedId==FluidExperimentPackage.ID) {
+            require(from in org.openoffline.translator.inference.FluidSpeechExperiment.languages && samples.size<=30*16000) {
+                text("Fluid Speech — предварительная версия для выбранного вручную языка и записи до 30 секунд. Для автоопределения или длинной записи выберите Whisper.",
+                    "Fluid Speech is a preview: manually select a supported language and use audio up to 30 seconds. Choose Whisper for automatic language detection or longer audio.")
+            }
+        }
+        val (pack,path)=installedPackage(PackageCategory.RECOGNITION,from,selectedId)
+        ui {
+            recognitionBackend=pack.backend
+            recognitionRouteNotice=when {
+                longFluidAuto -> text("Whisper · Авто: запись длиннее 30 секунд", "Whisper · Auto: recording longer than 30 seconds")
+                pack.backend==FluidExperimentPackage.BACKEND -> if(setupRecognizer=="automatic") text("Fluid Speech Pro · Авто", "Fluid Speech Pro · Auto") else "Fluid Speech Pro"
+                else -> null
+            }
+        }
         return packages.acquire(pack.id).use {
             checkCancelled()
-            if (pack.backend == "tinyasr") {
+            val result=if(pack.backend==FluidExperimentPackage.BACKEND) {
+                requireFluidMemory()
+                media.transcribeFluidSpeechPro(path.path,samples,from) { cancelled.get() || closed.get() }
+            } else if (pack.backend == "tinyasr") {
                 media.transcribeTiny(TinySpeechPack.fromId(pack.id), path.path, ::tinyDetector, samples, from) {
                     cancelled.get() || closed.get()
                 }
@@ -1581,14 +1640,19 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 val vad=File(getApplication<Application>().noBackupFilesDir,"silero_vad.onnx")
                 if(!vad.isFile)getApplication<Application>().assets.open("silero_vad.onnx").use { input -> vad.outputStream().use { input.copyTo(it) } }
                 try {
-                    if(pack.backend=="parakeet")media.transcribeParakeet(path.path,samples,vad.path,from) { cancelled.get() || closed.get() }
-                    else media.transcribeGigaAM(path.path,samples,vad.path) { cancelled.get() || closed.get() }.let { it.copy(text=spokenNumbers(it.text,it.language)) }
+                    (if(pack.backend=="parakeet")media.transcribeParakeet(path.path,samples,vad.path,from) { cancelled.get() || closed.get() }
+                    else media.transcribeGigaAM(path.path,samples,vad.path) { cancelled.get() || closed.get() }.let { it.copy(text=spokenNumbers(it.text,it.language)) }).also {
+                        media.recognitionRuntime?.let { activeTiming?.recognitionRuntime(it) }
+                    }
                 }
                 finally { if(!retainMediaModels())releaseRecognition() }
             } else if(pack.backend=="omnilingual") {
                 val model=findFile(path) { it.extension=="onnx" };val tokens=findFile(path) { it.name=="tokens.txt" }
                 media.transcribeOmnilingual(model.path,tokens.path,samples,from) { cancelled.get() || closed.get() }
             } else { val model=if(path.isFile)path else findFile(path) { it.extension=="bin" };media.transcribe(model.path,samples,pack.runtimeLanguage(from),whisperDateTimeRepair) { cancelled.get() || closed.get() } }
+            if(pack.backend !in setOf("gigaam","parakeet"))
+                media.recognitionRuntime?.let { activeTiming?.recognitionRuntime(it) }
+            result
         }
     }
     private val cameraEpoch=java.util.concurrent.atomic.AtomicLong(0)

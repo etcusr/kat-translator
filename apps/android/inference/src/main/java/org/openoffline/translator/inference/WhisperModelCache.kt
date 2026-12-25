@@ -1,7 +1,7 @@
 package org.openoffline.translator.inference
 
 /** Native Whisper library that owns a model handle. A handle is freed only by the library that created it. */
-enum class WhisperBackend { BASELINE, ARM82, I8MM }
+enum class WhisperBackend { BASELINE, ARM82, I8MM, KAI_ARM82 }
 
 /** The verified i8mm path applies only to the measured Q8 model file; everything else keeps the existing selection. */
 private const val I8MM_VERIFIED_MODEL = "ggml-large-v3-turbo-q8_0.bin"

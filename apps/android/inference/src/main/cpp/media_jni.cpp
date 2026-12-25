@@ -1,4 +1,5 @@
 #include "media_jni_util.h"
+#include "whisper_threads.h"
 extern "C" {
 #include "Speech/SpeechRuntime.h"
 #include "Camera/OCRRuntime.h"
@@ -159,6 +160,24 @@ JNI(nemoCreate) jlong JNICALL Java_org_openoffline_translator_inference_MediaNat
   c.model_config.transducer.encoder=enc.c_str();c.model_config.transducer.decoder=dec.c_str();c.model_config.transducer.joiner=join.c_str();
   c.model_config.tokens=tokens.c_str();c.model_config.num_threads=2;c.model_config.provider="cpu";c.model_config.model_type="nemo_transducer";c.decoding_method="greedy_search";
   auto *engine=SherpaOnnxCreateOfflineRecognizer(&c);if(!engine)throw std::runtime_error("Speech recognition model could not be loaded");
+  return reinterpret_cast<jlong>(engine);
+ }catch(const std::exception &ex){media_error(e,ex.what());return 0;}
+}
+JNI(fluidSpeechAvailable) jboolean JNICALL Java_org_openoffline_translator_inference_MediaNative_fluidSpeechAvailable(JNIEnv *,jobject) {
+ return JNI_TRUE;
+}
+// Optional Fluid preview graph uses the pinned official 128-bin input and normal TDT decoder.
+// The caller verifies every asset before load; no network or new runtime.
+JNI(fluidSpeechCreate) jlong JNICALL Java_org_openoffline_translator_inference_MediaNative_fluidSpeechCreate(JNIEnv *e,jobject,jbyteArray directory) {
+ try {
+  auto d=media_string(e,directory),enc=d+"/encoder-model.accuracy4.int8.onnx",
+      dec=d+"/decoder.accuracy4.int8.onnx",join=d+"/joiner.accuracy4.int8.onnx",tokens=d+"/vocab.txt";
+  SherpaOnnxOfflineRecognizerConfig c{};c.feat_config.sample_rate=16000;c.feat_config.feature_dim=128;
+  c.model_config.transducer.encoder=enc.c_str();c.model_config.transducer.decoder=dec.c_str();c.model_config.transducer.joiner=join.c_str();
+  c.model_config.tokens=tokens.c_str();c.model_config.num_threads=kat_whisper_threads();
+  c.model_config.provider="cpu";c.model_config.model_type="nemo_transducer";c.decoding_method="greedy_search";
+  auto *engine=SherpaOnnxCreateOfflineRecognizer(&c);
+  if(!engine)throw std::runtime_error("Fluid Speech model could not be loaded");
   return reinterpret_cast<jlong>(engine);
  }catch(const std::exception &ex){media_error(e,ex.what());return 0;}
 }

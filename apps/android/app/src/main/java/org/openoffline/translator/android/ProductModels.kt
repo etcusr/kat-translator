@@ -240,7 +240,7 @@ private fun openNetworkSettings(context: Context): Boolean {
     val plan=state.setupPlan(state.languageSetup.withActivePair(state.source,state.target));val progress=plan.summary(states)
     val catalog=state.packages.catalog
     // The recognition settings link shows just the speech packages, with the same actions.
-    val speech = listOf("tinyasr", "whisper", "gigaam", "parakeet", "coreml").flatMap { backend ->
+    val speech = listOf("tinyasr", "whisper", "gigaam", "parakeet", "coreml", FluidExperimentPackage.BACKEND).flatMap { backend ->
         catalog.filter { it.backend == backend && PackageCatalog.showRecognitionPackage(it,states[it.id],state.selectedRecognition()) }
     }
     LazyColumn(Modifier.fillMaxSize().testTag("models.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
@@ -350,6 +350,7 @@ private fun openNetworkSettings(context: Context): Boolean {
             else -> tr("Источник и условия голоса")
         }) }
         if(pack.license.isNotEmpty())Note(pack.license)
+        if(pack.id==FluidExperimentPackage.ID)Note(tr("Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. После скачивания режим Авто может использовать Fluid для русского и украинского при подходящем устройстве; для длинных записей нужен Whisper. Неясные слова требуют проверки.","Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. Once downloaded, Auto may use Fluid for Russian and Ukrainian on compatible devices; longer recordings require Whisper. Uncertain words need review."))
         if(voiceLanguage!=null && pack.backend=="wayu")Note(tr("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам."))
         if(voiceLanguage!=null && pack.backend=="omnivoice")Note(tr("Общий пакет OmniVoice скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Даже короткая фраза может обрабатываться больше минуты.","The shared OmniVoice package downloads once. It uses more memory and time than lightweight voices; quality depends on the language. Even a short phrase may take more than a minute."))
         if(voiceLanguage=="ban") {

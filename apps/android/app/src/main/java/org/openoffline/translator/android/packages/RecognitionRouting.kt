@@ -8,6 +8,19 @@ object RecognitionRouting {
     const val CLASSIC = "classic"
     val preferences = setOf("automatic", CLASSIC, ECONOMY, "system", "whisper")
 
+    /** Only the matched RU/UK short corpus had no additional edits or unknown-token markers vs Q8.
+     * Do not substitute Fluid for an installed compact/language-specific decoder (or explicit manual choice).
+     * A selected language is a user instruction, not a detected label or proof of monolingual audio. */
+    val fluidAutoLanguages = setOf("ru", "uk")
+    val whisperIds = listOf("whisper-large-v3-turbo-q8_0", "whisper-large-v3-turbo-f16")
+    fun fluidAutoCandidate(request:String, language:String, singleDirection:Boolean, capable:Boolean,
+                           verifiedFluid:Boolean, baselineId:String?, baselineInstalled:Boolean):Boolean =
+        request=="automatic" && language in fluidAutoLanguages && singleDirection && capable && verifiedFluid &&
+            (baselineId in whisperIds || !baselineInstalled)
+
+    /** Long requests cannot reach Fluid. Prefer an already verified Whisper, never queue a download. */
+    fun fluidLongFallback(installed:Set<String>):String? = whisperIds.firstOrNull { it in installed }
+
     fun requiredId(language: String): String = when (language) {
         "ru" -> "gigaam-v3-int8"
         "en" -> "parakeet-v2-en-int8"
@@ -57,7 +70,7 @@ object RecognitionRouting {
 
     fun recommended(catalog: List<OfflinePackage>, language: String, id: String = requiredId(language)): OfflinePackage? {
         return catalog.firstOrNull { it.id == id && it.category == PackageCategory.RECOGNITION &&
-            (language != "auto" || it.backend != ECONOMY) && (language == "auto" || it.supports(language)) &&
+            (language != "auto" || (it.backend != ECONOMY && it.backend != FluidExperimentPackage.BACKEND)) && (language == "auto" || it.supports(language)) &&
             it.unavailableReason == null }
     }
 }

@@ -4,6 +4,7 @@ package org.openoffline.translator.android
 data class ProcessingTiming(
     val recognition:Double?=null, val translation:Double?=null, val synthesis:Double?=null,
     val modelLoad:Double?=null, val total:Double=0.0, val online:PlanNetworkTiming?=null,
+    val recognitionRuntimes:List<String> = emptyList(),
 )
 internal enum class ProcessingStage { RECOGNITION, TRANSLATION, SYNTHESIS, MODEL_LOAD }
 internal class ProcessingTimer(private val previous:ProcessingTiming=ProcessingTiming(),private val clock:()->Long=System::nanoTime) {
@@ -16,6 +17,10 @@ internal class ProcessingTimer(private val previous:ProcessingTiming=ProcessingT
             ProcessingStage.SYNTHESIS -> value.copy(synthesis=(value.synthesis ?: 0.0)+seconds)
             ProcessingStage.MODEL_LOAD -> value.copy(modelLoad=(value.modelLoad ?: 0.0)+seconds)
         }
+    }
+    @Synchronized fun recognitionRuntime(runtime:String) {
+        if(runtime !in value.recognitionRuntimes)
+            value=value.copy(recognitionRuntimes=value.recognitionRuntimes+runtime)
     }
     @Synchronized fun online(timing:PlanNetworkTiming) { value=value.copy(online=timing) }
     @Synchronized fun snapshot()=value.copy(total=previous.total+(clock()-start).coerceAtLeast(0)/1e9)

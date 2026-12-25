@@ -594,6 +594,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
             RecordingActions(state.recordingPaused, state::pauseRecording, state::finishRecording, state::discardRecording)
         } else TextButton(onClick={audioImport.launch(arrayOf("audio/*"))},modifier=Modifier.testTag("voice.import")) { Text(tr("Открыть аудиофайл…","Open audio file…")) }
         if(!microphone.granted && microphone.asked)PermissionAccessNotice(tr("Для записи разрешите доступ к микрофону. Аудиофайл можно открыть без него."),microphone,"voice.permission")
+        state.recognitionRouteNotice?.let { Text(it,color=Muted,fontSize=13.sp,modifier=Modifier.testTag("voice.recognitionRoute")) }
         state.previewMessage?.let { Note(it) }
         if(state.previewProcessing)Text(tr("Обрабатываю фразу…","Processing phrase…"),color=Muted,modifier=Modifier.testTag("voice.preview.processing"))
         TextPanel(state,false,pronounce={open("pronunciation")}) { reader(false) }
@@ -728,14 +729,18 @@ internal fun RecordingActions(paused: Boolean, pauseOrResume: () -> Unit, transl
     val unit=tr(" с"," s")
     fun seconds(value:Double?)=value?.let { "%.2f".format(it)+unit } ?: "—"
     val online=timing.online
+    val recognitionLabel=tr("Распознавание","Recognition")+
+        timing.recognitionRuntimes.takeIf { it.isNotEmpty() }?.joinToString("/",prefix=" (",postfix=")").orEmpty()+
+        ": "+seconds(timing.recognition)
     val summary=if(online!=null) {
         val model=listOfNotNull(online.model,online.reasoningEffort).joinToString(" · ")
+        (if(timing.recognitionRuntimes.isNotEmpty()) recognitionLabel+"\n" else "")+
         "ChatGPT · "+model+"\n"+
             tr("Подготовка: %@",null,seconds(online.preparationSeconds))+" · "+tr("Каталог: %@",null,seconds(online.catalogSeconds))+"\n"+
             tr("Первый фрагмент: %@",null,seconds(online.firstTextSeconds))+" · "+tr("Полный ответ: %@",null,seconds(online.responseSeconds))+"\n"+
             (online.completionTailSeconds?.let { tr("После строки завершения: %@",null,seconds(it))+"\n" } ?: "")+
             tr("Разбор ответа: %@",null,seconds(online.decodeSeconds))+" · "+tr("Всего","Total")+": "+seconds(timing.total)
-    } else listOf(tr("Распознавание","Recognition")+": "+seconds(timing.recognition),
+    } else listOf(recognitionLabel,
         tr("Перевод","Translation")+": "+seconds(timing.translation),
         tr("Озвучка","Speech synthesis")+": "+seconds(timing.synthesis),
         tr("Всего","Total")+": "+seconds(timing.total)).joinToString(" · ")
