@@ -1,12 +1,14 @@
-# Android 0.7.2 (32) · ARM64 · Android 12+
+# Android 0.7.3 (33) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
 **Previous 0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
-**0.7.2 (32) release:** [Speech runtimes, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Signed APK published; in-place upgrade from 31 and real offline translation passed on an ARM64 emulator.
+**Previous 0.7.2 (32) release:** [Speech runtimes, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Signed APK published; in-place upgrade from 31 and real offline translation passed on an ARM64 emulator.
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+**0.7.3 (33) release:** [Fluid Speech Pro and Auto](../publication/android-0.7.3-2026-12-25.md). Signed in-place update 32→33 passed on ARM64 emulator, preserving preferences, models and history.
+
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.3) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 

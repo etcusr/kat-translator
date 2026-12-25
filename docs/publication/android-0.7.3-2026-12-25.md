@@ -1,0 +1,12 @@
+# Android 0.7.3 (33) — optional fast offline recognition
+
+**English** | [Русский](android-0.7.3-2026-12-25.ru.md)
+
+[Signed APK](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.3/kat-translator-0.7.3-arm64.apk) · [Release and checksums](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.3) · Android 12+, ARM64. Install over the previous official APK. The application version is signed with the same publisher certificate as 0.7.2.
+
+- Optional Fluid Speech Pro preview: 25 explicitly selected languages, recordings no longer than 30 seconds. [Separate verified model package](https://github.com/etcusr/kat-translator/releases/tag/models-fluid-speech-pro-accuracy4-v1) (~726 MB, user-initiated download). No model weights bundled in the APK.
+- Auto admits verified installed Fluid only for explicitly selected Russian/Ukrainian single-direction voice and adequate memory, when other preferred installed paths are not available. Long recordings route to a verified Whisper model or show a clear instruction. Existing manual choices, history and models are retained. Literal unknown tokens remain visible and stop downstream translation; retry explicitly with Whisper.
+- Matched ARM64 emulator research: 36 short/medium clips, 190.182 → 12.999 seconds (14.63×); WER 25/607 → 27/607 (4.12% → 4.45%), public FLEURS 16/560 → 23/560. This is not a physical phone performance claim or quality equivalence in every language.
+- Full JVM: 273 tests, zero failures/errors, four skips; 51 actual native/JNI language cases; real signed 32→33 in-place update preserving settings, history and verified GigaAM files, exact archive verification, manual controls, unknown-token gate, Auto short Russian → Fluid and real 64.44s long Russian → Whisper. Supplementary emulator group 31/32 accepted; remaining Index9B cancel test requires unavailable exact model and was not accepted. [Detailed acceptance evidence](../android/benchmarks/2026-12-24-whisper-latency-current/fluid-speech-pro/production-acceptance.md).
+
+APK: 547720485 bytes, SHA-256 `db9e0e0d0ee9bd346d5df81119c196ccb39b575cd3caa068da3c61aee05ab0e0`. Model distributed under CC BY 4.0 with publisher and base-model attribution and explicit graph modification; see the model release. Corresponding Kat source and supplemental verified upstream source inputs are attached to the GitHub release. Physical Android tests remain a separate gate.

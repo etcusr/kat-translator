@@ -2,9 +2,9 @@
 
 [English](README.md) | **Русский**
 
-**Выпуск 24 декабря.** [Android 0.7.2 (32)](docs/publication/android-0.7.2-2026-12-24.ru.md) с обновлениями внутри приложения, флагами и улучшениями распознавания речи и [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) опубликованы. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.ru.md) опубликована с обновлятором. В Mac App Store пока 1.5.0; iOS и Mac Store 1.6.1 (136) загружены, но не опубликованы.
+**Выпуск 25 декабря.** [Android 0.7.3 (33)](docs/publication/android-0.7.3-2026-12-25.ru.md) с опциональным быстрым распознавателем Fluid Speech Pro и [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) опубликованы. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.ru.md) опубликована с обновлятором. В Mac App Store пока 1.5.0; iOS и Mac Store 1.6.1 (136) загружены, но не опубликованы.
 
-**Android 0.7.2 (32)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.2) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+**Android 0.7.3 (33)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.3) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 **macOS Direct 1.6.1 (136)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
