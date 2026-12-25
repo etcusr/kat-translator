@@ -48,6 +48,23 @@ class AudioImportTest {
             assertTrue("Opposite stereo channels should cancel",result.all { abs(it)<.0001f })
         } finally { file.delete() }
     }
+    @Test fun exactMonoPcm16IncludesQuietAndFullScaleSamples() {
+        val file=File.createTempFile("pcm16-exact-",".wav",context.cacheDir)
+        try {
+            val values=shortArrayOf(-32768,-32767,-100,-2,-1,0,1,2,100,32766,32767)
+            val frames=8192
+            file.outputStream().use { out ->
+                fun word(v:Int) { out.write(v and 255);out.write((v ushr 8) and 255) }
+                fun int(v:Int) { word(v and 65535);word(v ushr 16) }
+                fun str(v:String) { out.write(v.toByteArray(Charsets.US_ASCII)) }
+                str("RIFF");int(36+frames*2);str("WAVEfmt ");int(16);word(1);word(1);int(16000);int(32000);word(2);word(16);str("data");int(frames*2)
+                repeat(frames) { i -> word(values[i%values.size].toInt()) }
+            }
+            val decoded=AudioImport.decode(context,Uri.fromFile(file)){false}
+            assertEquals(frames,decoded.size)
+            assertTrue(decoded.indices.all{decoded[it]==values[it%values.size]/32768f})
+        } finally { file.delete() }
+    }
     @Test fun cancellationRemovesPrivatePcmSpool() {
         val file=File.createTempFile("cancel-fixture-",".wav",context.cacheDir)
         val before=context.cacheDir.listFiles().orEmpty().filter { it.name.startsWith("audio-import-") }.map { it.name }.toSet()

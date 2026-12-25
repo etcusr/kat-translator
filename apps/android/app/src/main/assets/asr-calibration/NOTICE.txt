@@ -1,0 +1,7 @@
+Calibration speech samples from Google FLEURS, CC BY 4.0.
+Contributors: Google FLEURS dataset authors and recording contributors.
+Dataset: https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd
+License: https://creativecommons.org/licenses/by/4.0/
+Original IDs, references and exact converted PCM hashes are in manifest.json.
+Modifications: selected short utterances, decoded/resampled to mono 16kHz signed PCM.
+No synthetic system-voice recordings or user audio are distributed.

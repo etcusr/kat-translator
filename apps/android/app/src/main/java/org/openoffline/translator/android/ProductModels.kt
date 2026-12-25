@@ -231,6 +231,36 @@ private fun openNetworkSettings(context: Context): Boolean {
         }
     )
 }
+/** Shared discoverability surface. No download starts without the ordinary size/network confirmation. */
+@Composable internal fun FluidRecommendation(state:TranslatorState, surface:String, languages:Set<String> = setOf(state.currentSource),
+                                               requestAuto:Boolean=state.automaticRecognitionRequested, compact:Boolean=false) {
+    val states by state.packages.states.collectAsState()
+    val restored by state.packages.restored.collectAsState()
+    val pack=state.packages.catalog.firstOrNull { it.id==FluidExperimentPackage.ID } ?: return
+    val status=states[pack.id] ?: PackageStatus()
+    val recommended=state.fluidRecommendationFor(languages,requestAuto)
+    if(compact && (!recommended || status.phase==PackagePhase.INSTALLED))return
+    val download=rememberPackageDownload(state)
+    Column(Modifier.fillMaxWidth().testTag("fluid.$surface.card"),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        Text(if(recommended)tr("Рекомендуется: Fluid Speech Pro","Recommended: Fluid Speech Pro") else "Fluid Speech Pro · Preview",
+            color=KatAccent,fontSize=15.sp,fontWeight=FontWeight.SemiBold)
+        if(!compact) {
+            Note(tr("Быстрое распознавание коротких записей вместо тяжёлого Whisper. 25 языков, до 30 секунд. Размер: ","Fast short utterance recognition as an alternative to heavyweight Whisper. 25 languages, up to 30 seconds. Size: ")+bytes(pack.downloadBytes))
+            if(!state.fluidDeviceEligible)Note(tr("Для Авто нужна совместимая память и выключенная экономия памяти.","Auto requires sufficient device memory and memory saving disabled."))
+            else if(!requestAuto)Note(tr("Ручной выбор не меняется автоматически.","Your manual model selection will not change automatically."))
+            else if(!recommended)Note(tr("Автовыбор зависит от языка и направления; требуется явно выбранный поддерживаемый язык.","Auto depends on the selected language and direction; a supported explicit language is required."))
+        }
+        if(recommended && !compact)Note(tr("После проверки загрузки Авто выберет подходящий распознаватель само. Модели и настройки сохраняются.","After download and verification, Auto selects the suitable recognizer itself. Existing models and settings remain."))
+        if(status.phase==PackagePhase.INSTALLED)Status(tr("Скачано и проверено"))
+        else if(status.busy) { CatProgress(status.progress);Note(bytes(status.downloadedBytes)+" / "+bytes(status.totalBytes)) }
+        else TextButton(onClick=download.reviewed(listOf(pack.id),pack.downloadBytes),enabled=restored && !state.busy && !state.recording,
+            modifier=Modifier.testTag("fluid.$surface.download")) {
+            Text(if(status.phase==PackagePhase.PAUSED)tr("Продолжить скачивание") else tr("Скачать Fluid Speech Pro · ","Download Fluid Speech Pro · ")+bytes(pack.downloadBytes))
+        }
+        PackageMessages.display(status.message,state.uiLanguage)?.let { Note(it) }
+    }
+}
+
 @Composable private fun rememberDownload(state:TranslatorState)=rememberPackageDownload(state)
 @Composable internal fun ModelsSheet(state:TranslatorState, showRecognition:Boolean, navigate:(String)->Unit) {
     val context=LocalContext.current
@@ -240,7 +270,7 @@ private fun openNetworkSettings(context: Context): Boolean {
     val plan=state.setupPlan(state.languageSetup.withActivePair(state.source,state.target));val progress=plan.summary(states)
     val catalog=state.packages.catalog
     // The recognition settings link shows just the speech packages, with the same actions.
-    val speech = listOf("tinyasr", "whisper", "gigaam", "parakeet", "coreml", FluidExperimentPackage.BACKEND).flatMap { backend ->
+    val speech = listOf(FluidExperimentPackage.BACKEND, "tinyasr", "whisper", "gigaam", "parakeet", "coreml").flatMap { backend ->
         catalog.filter { it.backend == backend && PackageCatalog.showRecognitionPackage(it,states[it.id],state.selectedRecognition()) }
     }
     LazyColumn(Modifier.fillMaxSize().testTag("models.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
@@ -310,7 +340,7 @@ private fun openNetworkSettings(context: Context): Boolean {
         item {
             Column(Modifier.testTag("models.speech")) {
                 Group(tr("Распознавание речи")) {
-                    Note(tr("«Авто» выбирает Whisper на подходящих устройствах и tinyasr для экономии памяти. Ручной выбор действует во всех режимах."))
+                    Note(tr("Авто выбирает установленную модель по языку, устройству и записи. Ручной выбор сохраняется.","Auto selects an installed model according to language, device and recording. Manual choices are preserved."))
                     if (showRecognition) ErrorText(state)
                 }
             }
@@ -350,7 +380,7 @@ private fun openNetworkSettings(context: Context): Boolean {
             else -> tr("Источник и условия голоса")
         }) }
         if(pack.license.isNotEmpty())Note(pack.license)
-        if(pack.id==FluidExperimentPackage.ID)Note(tr("Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. После скачивания режим Авто может использовать Fluid для русского и украинского при подходящем устройстве; для длинных записей нужен Whisper. Неясные слова требуют проверки.","Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. Once downloaded, Auto may use Fluid for Russian and Ukrainian on compatible devices; longer recordings require Whisper. Uncertain words need review."))
+        if(pack.id==FluidExperimentPackage.ID)Note(tr("Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. После скачивания Авто сравнит Fluid с другими проверенными моделями для русского и украинского на подходящем устройстве. Ручной выбор сохраняется. Для длинных записей или неясного текста Авто использует другой проверенный распознаватель, если он установлен.","Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. Once downloaded, Auto compares Fluid with other verified recognizers for Russian and Ukrainian on compatible devices; manual choices remain. For long or uncertain recognition, Auto uses another verified installed recognizer if available."))
         if(voiceLanguage!=null && pack.backend=="wayu")Note(tr("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам."))
         if(voiceLanguage!=null && pack.backend=="omnivoice")Note(tr("Общий пакет OmniVoice скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Даже короткая фраза может обрабатываться больше минуты.","The shared OmniVoice package downloads once. It uses more memory and time than lightweight voices; quality depends on the language. Even a short phrase may take more than a minute."))
         if(voiceLanguage=="ban") {
@@ -613,6 +643,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                 },enabled=!state.busy && setup.pairs.isNotEmpty()) { Text(tr("Продолжить без скачивания моделей")) }
             }
             Note(tr("Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже."))
+            if(setup.recognition && !started)FluidRecommendation(state,"setup",setup.languages.toSet(),recognizer=="automatic")
             ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=!started && !state.busy,tag="setup.twoWay",action=state::changeTwoWay)
             val compact = setup.recognition && state.compactRecognition(recognizer)
             @Composable fun languages(primary: Boolean, modifier: Modifier) {
@@ -637,7 +668,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                 }
                 state.packages.catalog.firstOrNull { it.id == recognizer }?.let { choices += it.id to it.title }
                 MenuSetting(tr("Модель распознавания"), recognizer, choices, "setup.recognition.picker") { recognizer = it }
-                Note(tr("«Авто» выбирает Whisper на подходящих устройствах и tinyasr для экономии памяти. Ручной выбор действует во всех режимах."))
+                Note(tr("«Авто» оценивает совместимость и проверяет скорость и качество скачанных моделей на реальных образцах речи. Локальная проверка доступна для русского, украинского и английского с явно выбранным языком. Для остальных языков используются проверенные правила. Ручной выбор не меняется.","Auto checks compatibility and measures speed and quality of downloaded models using real speech samples. Local calibration supports Russian, Ukrainian and English with an explicit language. Other languages use validated rules. Manual choices remain unchanged."))
                 if(state.twoWay && plan.packages.none { it.backend=="whisper" })Note(tr("Автонаправление для речи доступно с Whisper."))
                 if (plan.packages.any { it.backend == "tinyasr" }) {
                     Note(tr("Для нескольких языков может хватить одного пакета tinyasr. Для остальных языков мастер добавит другие модели."))

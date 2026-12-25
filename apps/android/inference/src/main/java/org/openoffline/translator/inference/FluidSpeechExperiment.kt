@@ -31,6 +31,12 @@ object FluidSpeechExperiment {
     }
     /** The publisher emits a literal unknown-token sentinel. Preserve it; never feed it to translation. */
     fun hasUnknownToken(text:String):Boolean = text.contains("<unk>")
+    /** A wholly Latin-script result for explicitly selected RU/UK is uncertain (e.g. noisy Нет -> Yeah).
+     * This is not language detection: mixed-script names and numeric-only utterances are allowed. */
+    fun wrongScript(language:String,text:String):Boolean = language in setOf("ru","uk") &&
+        text.any { it.isLetter() && Character.UnicodeScript.of(it.code)==Character.UnicodeScript.LATIN } &&
+        text.none { it.isLetter() && Character.UnicodeScript.of(it.code)==Character.UnicodeScript.CYRILLIC }
+    fun requiresReview(language:String,text:String):Boolean = hasUnknownToken(text) || wrongScript(language,text)
     private fun sha256(file:File,guard:()->Unit):String {
         val digest=MessageDigest.getInstance("SHA-256")
         file.inputStream().buffered(1024*1024).use { input ->

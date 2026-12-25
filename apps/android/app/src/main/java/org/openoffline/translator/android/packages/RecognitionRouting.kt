@@ -8,18 +8,23 @@ object RecognitionRouting {
     const val CLASSIC = "classic"
     val preferences = setOf("automatic", CLASSIC, ECONOMY, "system", "whisper")
 
-    /** Only the matched RU/UK short corpus had no additional edits or unknown-token markers vs Q8.
-     * Do not substitute Fluid for an installed compact/language-specific decoder (or explicit manual choice).
-     * A selected language is a user instruction, not a detected label or proof of monolingual audio. */
+    /** RU/UK verified preview after explicit download: compared on the 137-case corpus.
+     * Prefer quality over TinyASR speed when guard/fallback is available. Preserve installed GigaAM
+     * and Parakeet specialization and explicit manual choice. Language choice is not audio LID. */
     val fluidAutoLanguages = setOf("ru", "uk")
     val whisperIds = listOf("whisper-large-v3-turbo-q8_0", "whisper-large-v3-turbo-f16")
     fun fluidAutoCandidate(request:String, language:String, singleDirection:Boolean, capable:Boolean,
                            verifiedFluid:Boolean, baselineId:String?, baselineInstalled:Boolean):Boolean =
         request=="automatic" && language in fluidAutoLanguages && singleDirection && capable && verifiedFluid &&
-            (baselineId in whisperIds || !baselineInstalled)
+            (baselineId in whisperIds || baselineId?.startsWith("asr-tinyasr-")==true || !baselineInstalled)
 
     /** Long requests cannot reach Fluid. Prefer an already verified Whisper, never queue a download. */
-    fun fluidLongFallback(installed:Set<String>):String? = whisperIds.firstOrNull { it in installed }
+    fun fluidLongFallback(installed:Set<String>,baselineId:String?=null):String? =
+        whisperIds.firstOrNull { it in installed } ?: baselineId?.takeIf { it!=FluidExperimentPackage.ID && it in installed }
+
+    /** For uncertain short Fluid output, prefer the existing compatible compact/specialized baseline. */
+    fun fluidReviewFallback(installed:Set<String>,baselineId:String?):String? =
+        baselineId?.takeIf { it!=FluidExperimentPackage.ID && it in installed } ?: whisperIds.firstOrNull { it in installed }
 
     fun requiredId(language: String): String = when (language) {
         "ru" -> "gigaam-v3-int8"

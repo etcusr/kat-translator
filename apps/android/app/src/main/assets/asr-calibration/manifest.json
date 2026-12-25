@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "fixtures": [
+    {
+      "id": "pk-en-fleurs-000",
+      "language": "en",
+      "gold": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 168960,
+      "pcmsha256": "16d38208baf4f5d87e4794ac354072531699b1a7c48e8292844726cade45599d",
+      "originalID": "en-fleurs-000",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-en-fleurs-001",
+      "language": "en",
+      "gold": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 140160,
+      "pcmsha256": "91a6f9a9166a09cdceafb608b4ecaea8c6fbe3cd2a29671d73cd0a586b04ce7b",
+      "originalID": "en-fleurs-001",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-en-fleurs-002",
+      "language": "en",
+      "gold": "To the north and within easy reach is the romantic and fascinating town of Sintra and which was made famous to foreigners after a glowing account of its splendours recorded by Lord Byron.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 183360,
+      "pcmsha256": "7add28775798a82c18292f15d9825bb28e87c6df826c5eff16e001675d04849a",
+      "originalID": "en-fleurs-002",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-ru-fleurs-000",
+      "language": "ru",
+      "gold": "В древнем Китае использовали уникальный способ обозначения периодов времени; каждый этап Китая или каждая семья, находившаяся у власти, были особой династией.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 270720,
+      "pcmsha256": "10976a3ff911404549c259c6966253561f99d9a704b49979d7a63731bf1f09cf",
+      "originalID": "ru-fleurs-000",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-ru-fleurs-001",
+      "language": "ru",
+      "gold": "Мадагаскар намного больше других и  является самобытным континентом в том, что касается дикой природы.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 184320,
+      "pcmsha256": "ada4e9abae21403f5ffa845c8ec809ee2185fa9ec6458e49a702edaa549e625c",
+      "originalID": "ru-fleurs-001",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-ru-fleurs-002",
+      "language": "ru",
+      "gold": "Во всех научных вопросах, включая психологию, были приняты взгляды Аристотеля.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 138240,
+      "pcmsha256": "a58d2301db64215edefbe52f17ab998dd4d89df2cda196a1333309463002c559",
+      "originalID": "ru-fleurs-002",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-uk-fleurs-000",
+      "language": "uk",
+      "gold": "Жінки: усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 118080,
+      "pcmsha256": "44913a315a71e22a90ab2c71382e0b5180f38b990e109c427fc8bc2e26fb7237",
+      "originalID": "uk-fleurs-000",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-uk-fleurs-001",
+      "language": "uk",
+      "gold": "Такі батьки можуть вирішити створити для своєї дитини план всиновлення.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 113280,
+      "pcmsha256": "6e97380db2329c549c2546901e9f77763d8380b3e3b4bf49f27263790898254e",
+      "originalID": "uk-fleurs-001",
+      "critical": false,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": []
+    },
+    {
+      "id": "pk-uk-fleurs-002",
+      "language": "uk",
+      "gold": "Місячна кора становить приблизно 70 км у товщину на ближній стороні та 100 км у товщину на дальній стороні.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 151680,
+      "pcmsha256": "b62fdf014ee4df2be70412353bd503f5d67b37dc713ef2f204a12bce7065e6cf",
+      "originalID": "uk-fleurs-002",
+      "critical": true,
+      "license": "CC BY 4.0",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "criticalTokens": [
+        "70",
+        "100"
+      ]
+    },
+    {
+      "id": "pk-ru-fleurs-009",
+      "language": "ru",
+      "gold": "Не оскверняйте это место, нанося или выцарапывая граффити на объекты вокруг.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 95040,
+      "pcmsha256": "f5593d9a4220dd4ce9acb03535b7475327bfb8108fcd8441b5308fda1c3dc601",
+      "originalID": "ru-fleurs-009",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "license": "CC BY 4.0",
+      "critical": true,
+      "criticalTokens": [
+        "не"
+      ]
+    },
+    {
+      "id": "pk-en-fleurs-006",
+      "language": "en",
+      "gold": "The Northern Marianas emergency management office said that there were no damages reported in the nation.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 172800,
+      "pcmsha256": "29b861e84d459e5db913b1aa9454ae9cc3ebe0d60fefe590f5be10db09611745",
+      "originalID": "en-fleurs-006",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "license": "CC BY 4.0",
+      "critical": true,
+      "criticalTokens": [
+        "no"
+      ]
+    },
+    {
+      "id": "pk-uk-fleurs-011",
+      "language": "uk",
+      "gold": "Люди тепер пишуть повідомлення на екрані комп'ютера, не маючи жодної необхідності наближатися до стругачки.",
+      "condition": "read",
+      "source": "FLEURS",
+      "frames": 113280,
+      "pcmsha256": "4139f7ecb731aba5876925779809512915aef60467ae316ded892c3af452191b",
+      "originalID": "uk-fleurs-011",
+      "sourceURL": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "license": "CC BY 4.0",
+      "critical": true,
+      "criticalTokens": [
+        "не"
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ object AudioImport {
             BufferedOutputStream(spool.outputStream(),65536).use { output ->
                 fun writeSample(value:Float) {
                     check(total<16000*60*30) { "Audio exceeds the 30-minute limit" }
-                    val n=(value.coerceIn(-1f,1f)*32767).toInt()
+                    val n=kotlin.math.round(value.coerceIn(-1f,1f)*32768f).toInt().coerceIn(-32768,32767)
                     output.write(n and 255);output.write((n ushr 8) and 255);total++
                 }
                 while(!outputDone) {

@@ -27,13 +27,17 @@ class FluidExperimentPackageTest {
             RecognitionRouting.fluidAutoCandidate(request,lang,single,capable,verified,base,installed)
         assertTrue(route());assertTrue(route(lang="uk"));assertTrue(route(base="gigaam-v3-int8",installed=false))
         assertTrue(route(base=null,installed=false))
-        assertFalse(route(base="gigaam-v3-int8"));assertFalse(route(base="parakeet-v2-en-int8"));assertFalse(route(base="tinyasr-en-ru-uk"))
+        assertFalse(route(base="gigaam-v3-int8"));assertFalse(route(base="parakeet-v2-en-int8"));assertTrue(route(base="asr-tinyasr-en-ru-uk-v8"));assertFalse(route(lang="en",base="asr-tinyasr-en-ru-uk-v8"))
         for(lang in FluidSpeechExperiment.languages-setOf("ru","uk"))assertFalse(lang,route(lang=lang))
         assertFalse(route(lang="auto"));assertFalse(route(lang="vi"));assertFalse(route(single=false));assertFalse(route(capable=false));assertFalse(route(verified=false))
         for(request in listOf("whisper","classic","tinyasr","system",FluidExperimentPackage.ID))assertFalse(request,route(request=request))
         assertEquals(RecognitionRouting.requiredId("auto"),RecognitionRouting.fluidLongFallback(RecognitionRouting.whisperIds.toSet()))
         assertEquals("whisper-large-v3-turbo-f16",RecognitionRouting.fluidLongFallback(setOf("whisper-large-v3-turbo-f16")))
         assertNull(RecognitionRouting.fluidLongFallback(setOf(FluidExperimentPackage.ID,"gigaam-v3-int8")))
+        val tiny="asr-tinyasr-en-ru-uk-v8"
+        assertEquals(tiny,RecognitionRouting.fluidLongFallback(setOf(tiny),tiny))
+        assertEquals(tiny,RecognitionRouting.fluidReviewFallback(setOf(tiny,RecognitionRouting.requiredId("auto")),tiny))
+        assertNull(RecognitionRouting.fluidReviewFallback(setOf(FluidExperimentPackage.ID),FluidExperimentPackage.ID))
     }
     @Test fun priorVersionPreferencesNeverGetSilentlyRewritten() {
         val id=FluidExperimentPackage.ID
@@ -58,6 +62,12 @@ class FluidExperimentPackageTest {
         assertFalse(FluidSpeechExperiment.hasUnknownToken("Здравствуйте! Так звучит мой голос."))
         assertFalse(FluidSpeechExperiment.hasUnknownToken("unknown words"))
         assertEquals(4,Regex("<unk>").findAll(raw).count())
+        assertTrue(FluidSpeechExperiment.requiresReview("ru","Yeah."))
+        assertTrue(FluidSpeechExperiment.requiresReview("ru","Možno gatka?"))
+        assertFalse(FluidSpeechExperiment.requiresReview("ru","Нет."))
+        assertFalse(FluidSpeechExperiment.requiresReview("ru","Станция New York"))
+        assertFalse(FluidSpeechExperiment.requiresReview("uk","25"))
+        assertFalse(FluidSpeechExperiment.requiresReview("en","Yeah."))
     }
     /** Optional local archive acceptance; ordinary tests do not need 800 MB of model material. */
     @Test fun verifiedLocalArchiveUsesExactExistingImporter() {
