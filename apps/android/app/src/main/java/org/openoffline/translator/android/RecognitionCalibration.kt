@@ -14,11 +14,10 @@ import java.nio.ByteOrder
 import java.security.MessageDigest
 import java.text.Normalizer
 import java.util.Locale
-import kotlin.math.max
 
 /** Small on-device validation, not a population-wide quality claim. Only admitted real-language sets. */
 internal object CalibrationPolicy {
-    const val revision=1
+    const val revision=2
     val languages=setOf("en","ru","uk")
     data class Score(val id:String,val errors:Int,val words:Int,val critical:Int,
                      val completed:Int,val expected:Int,val warmMillis:Long,val coldMillis:Long)
@@ -34,16 +33,65 @@ internal object CalibrationPolicy {
         }
         return row.last()
     }
-    /** Critical meaning and completeness first; at most 2 additional word edits within the
-     * known-reference sample are traded for latency. Cold startup matters for short use. */
-    fun choose(scores:List<Score>,baseline:String?):String? {
-        val safe=scores.filter { it.critical==0 && it.completed==it.expected && it.words>0 &&
-            it.errors.toDouble()/it.words<=.20 && it.warmMillis<=6000 }
+    /** Exact paired corpus qualification; a changed package digest has no inherited score.
+     * Raw Fluid RU errors are deliberately used, not optimistic simulated fallback results. */
+    fun broadQuality(language:String,models:List<OfflinePackage>):Map<String,Double> {
+        val tiny="asr-tinyasr-en-ru-uk-v8"
+        val fluid=FluidExperimentPackage.ID
+        val giga="gigaam-v3-int8"
+        val pins=mapOf(
+            tiny to setOf("5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"),
+            fluid to setOf("a1dab28f73422ceea211f5167a2d53d21761a042aea2e72f2e8e457657c3fb83"),
+            giga to setOf(
+                "0ec54e5f130a91c0f228d21795ede10b31c992a1f73e45dcd827e843a71a9b50",
+                "5d1cfef155d8e07f213bd2f3229b5f6c5c29355c7fa5c1b9eb62cb1925725254",
+                "fd1d02f45c2ad3d6b67cc149811ad794ab4b020ed49a0e2790a8619d1cddd8",
+                "17cc514451bcceac9c280068c71502f8448f99e9fb1456b8d0761651fd0392f2",
+                "f00de6715714c7a63d08639cdbfaa40224eefc407302614bd19f1a8b98c875aa"))
+        val qualified=when(language) {
+            "ru"->mapOf(tiny to 58.0/786,fluid to 54.0/786,giga to 61.0/786)
+            "uk"->mapOf(tiny to 14.0/200,fluid to 9.0/200)
+            else->emptyMap()
+        }
+        return qualified.filterKeys { id->models.any { it.id==id && it.parts.map{p->p.sha256}.toSet()==pins[id] } }
+    }
+    private fun errorRate(s:Score)=s.errors.toDouble()/s.words
+    private fun first(s:Score)=s.warmMillis+s.coldMillis
+    // Approximate four short utterances per model load, without ignoring first-response cost.
+    private fun cost(s:Score)=s.warmMillis+s.coldMillis/4.0
+    private fun meaningfulSlower(slow:Long,fast:Long,minDelta:Long)=
+        slow>=2L*maxOf(1L,fast) && slow-fast>=minDelta
+    private fun materialSlow(slow:Score,fast:Score)=
+        meaningfulSlower(slow.warmMillis,fast.warmMillis,150) ||
+            meaningfulSlower(first(slow),first(fast),500)
+    private fun extremeSlow(slow:Score,fast:Score)=
+        meaningfulSlower(slow.warmMillis,fast.warmMillis,1000) ||
+            meaningfulSlower(first(slow),first(fast),3000)
+    private fun chooseGroup(scores:List<Score>,baseline:String?,quality:(Score)->Double):Score {
+        val order=compareBy<Score>{cost(it)}.thenBy{quality(it)}.thenBy{if(it.id==baseline)0 else 1}.thenBy{it.id}
+        val qualityBest=scores.minWith(compareBy<Score>{quality(it)}.then(order))
+        return scores.filter { candidate ->
+            val gap=quality(candidate)-quality(qualityBest)
+            // An equal quality result uses minimum actual latency. Inferior quality only
+            // trades for material speed, and not by moving a large delay to another phase.
+            gap<=1e-9 || (cost(candidate)<cost(qualityBest) &&
+                !materialSlow(candidate,qualityBest) &&
+                ((gap<=.020000001 && materialSlow(qualityBest,candidate)) ||
+                    (gap<=.050000001 && extremeSlow(qualityBest,candidate))))
+        }.minWith(order)
+    }
+    /** Semantic/completeness gates precede quality and latency. Paired broad values are a
+     * conservative quality floor, not a weighted WER claim. Unmatched candidates retain
+     * admission and local scoring, without inventing their unknown population WER. */
+    fun choose(scores:List<Score>,baseline:String?,broad:Map<String,Double> = emptyMap()):String? {
+        val safe=scores.filter { it.critical==0 && it.expected>0 && it.completed==it.expected &&
+            it.words>0 && it.errors>=0 && errorRate(it)<=.20 &&
+            it.warmMillis in 0..6000 && it.coldMillis in 0..45000 }
         if(safe.isEmpty())return null
-        val best=safe.minOf { it.errors }
-        return safe.filter { it.errors<=best+minOf(2,max(0,it.words/50)) }
-            .minWithOrNull(compareBy<Score> { it.warmMillis + it.coldMillis/4 }.thenBy { it.errors }
-                .thenBy { if(it.id==baseline)0 else 1 })?.id
+        val matched=safe.filter{it.id in broad}
+        if(matched.size<2)return chooseGroup(safe,baseline,::errorRate).id
+        val representative=chooseGroup(matched,baseline){maxOf(errorRate(it),broad.getValue(it.id))}
+        return chooseGroup(safe.filter { it.id !in broad }+representative,baseline,::errorRate).id
     }
     fun digest(text:String):String=MessageDigest.getInstance("SHA-256")
         .digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
@@ -174,6 +222,6 @@ internal class RecognitionCalibration(private val context:Context,private val pa
             CalibrationPolicy.Score(run.id,errors,words,critical,complete,clips.size,
                 latencies.sorted().let { if(it.isEmpty())Long.MAX_VALUE/2 else it[it.size/2] },run.cold)
         }
-        return CalibrationResult(key,CalibrationPolicy.choose(scores,baseline),scores)
+        return CalibrationResult(key,CalibrationPolicy.choose(scores,baseline,CalibrationPolicy.broadQuality(language,models)),scores)
     }
 }

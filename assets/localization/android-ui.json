@@ -1263,5 +1263,20 @@
     "en": "Kat %@ is available",
     "es": "Kat %@ está disponible",
     "tr": "Kat %@ mevcut"
+  },
+  "Рекомендуется: Fluid Speech Pro": {
+    "en": "Recommended: Fluid Speech Pro",
+    "es": "Recomendado: Fluid Speech Pro",
+    "tr": "Önerilen: Fluid Speech Pro"
+  },
+  "Fluid Speech Pro · установлена": {
+    "en": "Fluid Speech Pro · installed",
+    "es": "Fluid Speech Pro · instalado",
+    "tr": "Fluid Speech Pro · yüklü"
+  },
+  "Fluid Speech Pro · предварительная версия": {
+    "en": "Fluid Speech Pro · Preview",
+    "es": "Fluid Speech Pro · versión preliminar",
+    "tr": "Fluid Speech Pro · önizleme"
   }
 }

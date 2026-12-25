@@ -19,6 +19,22 @@ class UiStringsTest {
         assertEquals("Descargado y verificado", UiStrings.text("Скачано и проверено", language="es"))
         assertEquals("Konuşma tanıma paketi indirilemedi. İndirmeye devam edebilirsiniz.", UiStrings.text("Не удалось скачать пакет распознавания. Можно продолжить загрузку.", language="tr"))
     }
+    @Test fun fluidInstalledHeadingDoesNotConflictWithDeviceRecommendation() {
+        val installed=org.openoffline.translator.android.packages.PackagePhase.INSTALLED
+        val missing=org.openoffline.translator.android.packages.PackagePhase.ABSENT
+        val expected=mapOf("en" to "Fluid Speech Pro · installed","ru" to "Fluid Speech Pro · установлена",
+            "es" to "Fluid Speech Pro · instalado","tr" to "Fluid Speech Pro · yüklü")
+        for((lang,title) in expected) {
+            assertEquals(title,fluidRecommendationTitle(installed,true,lang))
+            assertEquals(title,fluidRecommendationTitle(installed,false,lang))
+            assertNotEquals(title,fluidRecommendationTitle(missing,true,lang))
+            assertNotEquals(fluidRecommendationTitle(missing,true,lang),fluidRecommendationTitle(missing,false,lang))
+        }
+        assertEquals("Recommended: Fluid Speech Pro",fluidRecommendationTitle(missing,true,"en"))
+        assertEquals("Рекомендуется: Fluid Speech Pro",fluidRecommendationTitle(missing,true,"ru"))
+        assertEquals("Recomendado: Fluid Speech Pro",fluidRecommendationTitle(missing,true,"es"))
+        assertEquals("Önerilen: Fluid Speech Pro",fluidRecommendationTitle(missing,true,"tr"))
+    }
     @Test fun interpolationPreservesUserDataAndPercentSigns() {
         assertEquals("Caracteres: 17", UiStrings.text("Символов: %@", null, "es", 17))
         assertEquals("%@ 100% indirilemedi. Yeniden denemek için dokunun.", UiStrings.text("Не удалось скачать %@. Нажмите, чтобы повторить.", null, "tr", "%@ 100%"))

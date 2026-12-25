@@ -231,6 +231,14 @@ private fun openNetworkSettings(context: Context): Boolean {
         }
     )
 }
+/** A downloaded model is available for comparison, not a second conflicting Auto recommendation. */
+internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,language:String):String =
+    UiStrings.text(when {
+        phase==PackagePhase.INSTALLED -> "Fluid Speech Pro · установлена"
+        recommended -> "Рекомендуется: Fluid Speech Pro"
+        else -> "Fluid Speech Pro · предварительная версия"
+    },language=language)
+
 /** Shared discoverability surface. No download starts without the ordinary size/network confirmation. */
 @Composable internal fun FluidRecommendation(state:TranslatorState, surface:String, languages:Set<String> = setOf(state.currentSource),
                                                requestAuto:Boolean=state.automaticRecognitionRequested, compact:Boolean=false) {
@@ -242,7 +250,7 @@ private fun openNetworkSettings(context: Context): Boolean {
     if(compact && (!recommended || status.phase==PackagePhase.INSTALLED))return
     val download=rememberPackageDownload(state)
     Column(Modifier.fillMaxWidth().testTag("fluid.$surface.card"),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-        Text(if(recommended)tr("Рекомендуется: Fluid Speech Pro","Recommended: Fluid Speech Pro") else "Fluid Speech Pro · Preview",
+        Text(fluidRecommendationTitle(status.phase,recommended,state.uiLanguage),
             color=KatAccent,fontSize=15.sp,fontWeight=FontWeight.SemiBold)
         if(!compact) {
             Note(tr("Быстрое распознавание коротких записей вместо тяжёлого Whisper. 25 языков, до 30 секунд. Размер: ","Fast short utterance recognition as an alternative to heavyweight Whisper. 25 languages, up to 30 seconds. Size: ")+bytes(pack.downloadBytes))
@@ -250,7 +258,7 @@ private fun openNetworkSettings(context: Context): Boolean {
             else if(!requestAuto)Note(tr("Ручной выбор не меняется автоматически.","Your manual model selection will not change automatically."))
             else if(!recommended)Note(tr("Автовыбор зависит от языка и направления; требуется явно выбранный поддерживаемый язык.","Auto depends on the selected language and direction; a supported explicit language is required."))
         }
-        if(recommended && !compact)Note(tr("После проверки загрузки Авто выберет подходящий распознаватель само. Модели и настройки сохраняются.","After download and verification, Auto selects the suitable recognizer itself. Existing models and settings remain."))
+        if(recommended && !compact && status.phase!=PackagePhase.INSTALLED)Note(tr("После проверки загрузки Авто выберет подходящий распознаватель само. Модели и настройки сохраняются.","After download and verification, Auto selects the suitable recognizer itself. Existing models and settings remain."))
         if(status.phase==PackagePhase.INSTALLED)Status(tr("Скачано и проверено"))
         else if(status.busy) { CatProgress(status.progress);Note(bytes(status.downloadedBytes)+" / "+bytes(status.totalBytes)) }
         else TextButton(onClick=download.reviewed(listOf(pack.id),pack.downloadBytes),enabled=restored && !state.busy && !state.recording,

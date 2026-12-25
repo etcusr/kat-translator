@@ -10,6 +10,51 @@ class RecognitionCalibrationPolicyTest {
         assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",0,10,critical=1),score("better",2,500)), "fast"))
         assertNull(CalibrationPolicy.choose(listOf(score("partial",0,10,complete=1)),null))
     }
+    @Test fun qualityFirstUnlessMeaningfulMultiplesSlower() {
+        // Better quality wins against a moderately faster route, even for one word.
+        assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",2,300),score("better",1,500)), "fast"))
+        assertEquals("fast",CalibrationPolicy.choose(listOf(score("fast",1,300),score("better",1,500)), "better"))
+        // A 2x ratio of a few milliseconds isn't a meaningful delay.
+        assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",2,10),score("better",1,25)), "fast"))
+        // Speed trade is restricted to comparable quality unless delay is in seconds.
+        assertEquals("fast",CalibrationPolicy.choose(listOf(score("fast",2,100),score("better",1,400)), "better"))
+        assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",5,100),score("better",1,400)), "fast"))
+        assertEquals("fast",CalibrationPolicy.choose(listOf(score("fast",5,100),score("better",1,3000)), "better"))
+        assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",12,100),score("better",1,3000)), "fast"))
+    }
+    @Test fun coldAndWarmAreMeaningfulAndQualityIsNormalized() {
+        fun sample(id:String,errors:Int,words:Int,warm:Long,cold:Long)=
+            CalibrationPolicy.Score(id,errors,words,0,4,4,warm,cold)
+        assertEquals("better",CalibrationPolicy.choose(listOf(sample("faster",2,50,100,150),sample("better",3,100,160,180)),null))
+        assertEquals("faster",CalibrationPolicy.choose(listOf(sample("faster",2,100,100,150),sample("better",1,100,160,2000)),null))
+        // Do not trade quality for cold speed when warm latency becomes materially slower.
+        assertEquals("better",CalibrationPolicy.choose(listOf(sample("faster",2,100,450,0),sample("better",1,100,100,2000)),null))
+    }
+    @Test fun broaderPairedQualityCannotBeOverwrittenByTinyCalibration() {
+        val tiny="asr-tinyasr-en-ru-uk-v8"
+        val fluid="fluid-speech-pro-accuracy4-experimental"
+        val ru=mapOf(tiny to 58.0/786,fluid to 54.0/786)
+        val uk=mapOf(tiny to 14.0/200,fluid to 9.0/200)
+        fun sample(id:String,e:Int,w:Int,t:Long,c:Long)=CalibrationPolicy.Score(id,e,w,0,4,4,t,c)
+        val ruScores=listOf(sample(tiny,0,56,115,335),sample(fluid,0,56,397,1825))
+        val ukScores=listOf(sample(tiny,5,58,100,346),sample(fluid,0,58,308,1825))
+        assertEquals(tiny,CalibrationPolicy.choose(ruScores,tiny,ru))
+        assertEquals(fluid,CalibrationPolicy.choose(ukScores,tiny,uk))
+        // Equal local transcripts with similar latency still use the independently qualified quality.
+        assertEquals(fluid,CalibrationPolicy.choose(listOf(sample(tiny,0,56,300,335),sample(fluid,0,56,350,400)),tiny,ru))
+        // Unrelated/local-only candidate cannot erase the paired cohort's ranking.
+        assertEquals(fluid,CalibrationPolicy.choose(listOf(sample(tiny,0,56,300,335),sample(fluid,0,56,350,400),sample("other",8,56,20,20)),tiny,ru))
+    }
+    @Test fun broadQualificationOnlyAppliesToExactPinnedPackages() {
+        val fluid=org.openoffline.translator.android.packages.FluidExperimentPackage.descriptor
+        val tiny=fluid.copy(id="asr-tinyasr-en-ru-uk-v8",
+            parts=listOf(fluid.parts.single().copy(sha256=org.openoffline.translator.inference.TinySpeechPack.EAST.sha256)))
+        assertEquals(2,CalibrationPolicy.broadQuality("ru",listOf(fluid,tiny)).size)
+        assertEquals(2,CalibrationPolicy.broadQuality("uk",listOf(fluid,tiny)).size)
+        assertTrue(CalibrationPolicy.broadQuality("en",listOf(fluid,tiny)).isEmpty())
+        val changed=fluid.copy(parts=listOf(fluid.parts.single().copy(sha256="0".repeat(64))))
+        assertEquals(setOf(tiny.id),CalibrationPolicy.broadQuality("ru",listOf(changed,tiny)).keys)
+    }
     @Test fun normalizedUnicodeWordsAndCriticalTokens() {
         assertEquals(listOf("нет","70","км"),CalibrationPolicy.tokens("Нет, 70 км!"))
         assertEquals(1,CalibrationPolicy.edits(listOf("не","разрешено"),listOf("разрешено")))

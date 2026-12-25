@@ -19,6 +19,11 @@ class FluidCalibrationDeviceTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("fluidCalibration")=="1")
         assumeTrue(inst.targetContext.packageName.endsWith(".acceptance") && Build.HARDWARE=="ranchu")
         val state=ui.runOnIdle { ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        // A synthetic decision oracle on actual ART (not a speech benchmark).
+        val slightlySlower=CalibrationPolicy.Score("higher-quality",1,100,0,4,4,500,100)
+        val slightlyFaster=CalibrationPolicy.Score("faster",2,100,0,4,4,300,100)
+        assertEquals("higher-quality",CalibrationPolicy.choose(listOf(slightlyFaster,slightlySlower),"faster"))
+        println("ART_QUALITY_FIRST_ORACLE PASS")
         val fluid=FluidExperimentPackage.ID
         val tiny="asr-tinyasr-en-ru-uk-v8"
         ui.waitUntil(120000){state.packages.restored.value && !state.busy}
