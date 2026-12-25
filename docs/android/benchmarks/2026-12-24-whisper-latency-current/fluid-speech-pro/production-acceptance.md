@@ -133,3 +133,7 @@ translation model paths. Not accepted, no download or production bypass.
 This does not represent every Android test requiring physical hardware/other
 model sets. Separate Fluid short+long product test, 51 native cases and
 signed update migration passed as described above.
+
+### Published production smoke
+
+Public source commit 5561b040b22a308339962342f16762d808087a79, Android release 0.7.3 (33), model release models-fluid-speech-pro-accuracy4-v1, site and update feed commit 385a6eda16af5f4769710c7edba91a011e8996b6. Public GitHub asset digests/byte counts and HTTPS 200 length matched both exact APK and model. All four guides and both site download buttons verified. Fresh isolated signed 33 emulator with automatic update checks disabled opened the live feed on explicit manual check and displayed “You have the latest version”. New model appeared as optional Preview, 726.4 MB, Not installed, Download and Import. No download initiated; no Fluid payload, no install offered. Only the test AVD was removed. No physical device or personal data touched.
