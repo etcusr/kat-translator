@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.4",
-  "versionCode": 34,
+  "version": "0.7.5",
+  "versionCode": 35,
   "minSdk": 31,
   "abi": "arm64-v8a",
-  "size": 550121970,
-  "sha256": "0324599f46586157da8a0b039459f1c9a21a7097ae274f3c1653714222950922",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.4/kat-translator-0.7.4-arm64.apk",
+  "size": 550138354,
+  "sha256": "c09518f1edae242831baff40a0d47155f26b204f435865194295ea1d1a4b13e4",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.5/kat-translator-0.7.5-arm64.apk",
   "notes": {
-    "en": "Automatic local speech-model calibration on eligible devices (EN/RU/UK): compares verified installed models using bundled reference speech, measured accuracy and speed. Fluid Speech Pro download is easier to find; no mandatory download. Guarded recognition fallback, improved quiet/PCM16 audio import, manual selections and settings retained. Other languages and untested routes retain safe defaults.",
-    "ru": "Автокалибровка моделей распознавания на устройстве (EN/RU/UK): сравнение проверенных установленных моделей на эталонной речи по точности и скорости. Fluid Speech Pro проще найти и скачать по желанию. Проверенный резервный распознаватель, исправление тихих аудиозаписей/PCM16. Ручной выбор и настройки сохраняются; для непроверенных языков действуют прежние маршруты.",
-    "es": "Calibración local automática del reconocimiento (EN/RU/UK): compara modelos instalados y verificados con audio de referencia, precisión y velocidad medidas. Descarga opcional de Fluid Speech Pro más visible. Recuperación segura, mejor importación de audio silencioso/PCM16 y conservación de preferencias. Los idiomas no verificados mantienen las rutas anteriores.",
-    "tr": "Otomatik yerel konuşma modeli kalibrasyonu (EN/RU/UK): kurulu doğrulanmış modeller referans konuşma, doğruluk ve hızla karşılaştırılır. İsteğe bağlı Fluid Speech Pro indirmesi daha görünür. Güvenli yedekleme, sessiz/PCM16 ses içe aktarma düzeltmesi ve manuel ayarların korunması. Doğrulanmamış diller önceki yolları kullanır."
+    "en": "Auto speech recognition now prioritizes measured accuracy, taking speed into account when the quality is comparable. It avoids excessive delays and keeps critical recognition errors out of automatic selection. The local model test uses verified real speech samples; your models, manual choices and history remain unchanged. The installed Fluid Speech Pro model is shown separately from the result recommended by the device test.",
+    "ru": "Автовыбор распознавания речи теперь отдаёт приоритет измеренному качеству, учитывая скорость при сопоставимой точности. Он избегает чрезмерных задержек и не выбирает модели с критическими ошибками распознавания. Локальный тест использует проверенные реальные образцы речи; модели, ручной выбор и история сохраняются. Установленная Fluid Speech Pro теперь обозначается отдельно от рекомендации теста устройства.",
+    "es": "La selección automática del reconocimiento de voz ahora prioriza la precisión medida, teniendo en cuenta la velocidad cuando la calidad es comparable. Evita las demoras excesivas y excluye los modelos con errores críticos de reconocimiento. La prueba local utiliza muestras de voz reales verificadas; se conservan los modelos, las opciones manuales y el historial. El modelo Fluid Speech Pro instalado se muestra por separado del resultado recomendado por la prueba del dispositivo.",
+    "tr": "Otomatik konuşma tanıma artık ölçülen doğruluğa öncelik verir ve kalite benzer olduğunda hızı dikkate alır. Aşırı gecikmeleri önler ve kritik tanıma hataları olan modelleri otomatik seçim dışında bırakır. Yerel test doğrulanmış gerçek konuşma örneklerini kullanır; modelleriniz, manuel seçimleriniz ve geçmişiniz korunur. Yüklü Fluid Speech Pro modeli, cihaz testinin önerdiği sonuçtan ayrı gösterilir."
   }
 }

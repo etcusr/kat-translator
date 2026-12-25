@@ -2,6 +2,8 @@
 
 [English](CURRENT_STATE.md) | **Русский**
 
+**25 декабря 2026 · [Android 0.7.5 (35)](publication/android-0.7.5-2026-12-25.ru.md).** Подписанный APK с приоритетом качества Auto и уточнённым статусом моделей. Обновление с сохранением проверенных моделей проверено на ARM64-эмуляторе.
+
 **25 декабря 2026 · [Android 0.7.4 (34)](publication/android-0.7.4-2026-12-25.ru.md).** Подписанный APK с адаптивным Auto. Установка 33→34 с сохранением настроек проверена на ARM64-эмуляторе.
 
 **25 декабря 2026 · [Android 0.7.3 (33)](publication/android-0.7.3-2026-12-25.ru.md).** Подписанный APK с опциональным Fluid Speech Pro. Установка 32→33 с сохранением данных проверена на ARM64-эмуляторе. macOS Direct 1.6.1 (136) опубликована; iOS Store 1.6.0 и Mac Store 1.5.0.
@@ -404,7 +406,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
-| Android | **0.7.4 / code34**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.4). |
+| Android | **0.7.5 / code35**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.5). |
 | iPhone | **1.6.0 / build132**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), подтверждено 24 декабря. |
 | Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); сборка 134 ожидает нотариализации. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Отправлено на проверку; публичная 1.5.0 подтверждена 24 декабря. |

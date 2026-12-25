@@ -16,3 +16,5 @@
 .guide-page .note{padding:16px;border-left:3px solid var(--lime);background:#161c10;color:#d2dbc8;margin:18px 0}
 .guide-page footer{border-top:1px solid #293022}.guide-page a[aria-current=page]{font-weight:750;text-decoration:none}
 @media(max-width:670px){.guide-page main{padding:30px 18px}.guide-page section{margin:45px 0}.guide-page .steps{grid-template-columns:1fr}.guide-page header,.guide-page footer{padding:18px}}
+
+.guide-page .video.android-demo{max-width:420px;margin:18px auto 10px;aspect-ratio:9/20;object-fit:contain}
