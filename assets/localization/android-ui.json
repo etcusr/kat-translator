@@ -1293,5 +1293,60 @@
     "en": "Warm installed models on opening or returning to the app. If disabled or memory saving is on, models load automatically on the first request.",
     "es": "Preparar los modelos instalados al abrir o volver a la aplicación. Si se desactiva o se activa el ahorro de memoria, los modelos se cargan automáticamente con la primera solicitud.",
     "tr": "Uygulamayı açarken veya uygulamaya dönerken yüklü modelleri önceden hazırla. Bu seçenek kapalıysa veya bellek tasarrufu açıksa modeller ilk istekte otomatik yüklenir."
+  },
+  "Нет совместимой проверенной модели распознавания. Откройте быструю настройку.": {
+    "en": "No compatible qualified recognition model. Open Quick Setup.",
+    "es": "No hay un modelo de reconocimiento compatible validado. Abre Configuración rápida.",
+    "tr": "Uyumlu ve doğrulanmış konuşma tanıma modeli yok. Hızlı Kurulumu açın."
+  },
+  "Недостаточно свободной памяти или устройство нагрето. Повторите проверку позже.": {
+    "en": "Not enough free memory or the device is warm. Try again later.",
+    "es": "Memoria libre insuficiente o dispositivo caliente. Inténtalo más tarde.",
+    "tr": "Yeterli boş bellek yok veya cihaz sıcak. Daha sonra tekrar deneyin."
+  },
+  "Ни одна модель не прошла проверку качества.": {
+    "en": "No model passed the quality check.",
+    "es": "Ningún modelo superó la prueba de calidad.",
+    "tr": "Hiçbir model kalite testini geçemedi."
+  },
+  "Проверка не завершена. Предыдущий результат сохранён.": {
+    "en": "Test incomplete. Previous result retained.",
+    "es": "Prueba incompleta. Se conserva el resultado anterior.",
+    "tr": "Test tamamlanmadı. Önceki sonuç korundu."
+  },
+  "«Авто» использует результаты проверки в быстрой настройке или проверенные правила совместимости. Проверки не запускаются во время перевода. Ручной выбор сохраняется.": {
+    "en": "Auto uses Quick Setup test results or validated compatibility rules. Tests never start during translation. Manual choices remain unchanged.",
+    "es": "Auto usa las pruebas de Configuración rápida o reglas de compatibilidad validadas. No se hacen pruebas durante la traducción. Se conservan las elecciones manuales.",
+    "tr": "Otomatik mod Hızlı Kurulum test sonuçlarını veya doğrulanmış uyumluluk kurallarını kullanır. Çeviri sırasında test başlamaz. Manuel seçimler korunur."
+  },
+  "Проверить устройство": {
+    "en": "Check device",
+    "es": "Comprobar dispositivo",
+    "tr": "Cihazı test et"
+  },
+  "Проверка распознавания": {
+    "en": "Recognition test",
+    "es": "Prueba de reconocimiento",
+    "tr": "Konuşma tanıma testi"
+  },
+  "Скачанные модели сравниваются по скорости и качеству на образцах речи. Тест запускается только здесь.": {
+    "en": "Downloaded models are compared on speed and quality using speech samples. Tests run only here.",
+    "es": "Se comparan la velocidad y la calidad de los modelos descargados con muestras de voz. Las pruebas solo se ejecutan aquí.",
+    "tr": "İndirilen modeller konuşma örnekleriyle hız ve kalite açısından karşılaştırılır. Testler yalnızca burada çalışır."
+  },
+  "Для сравнения нужны две совместимые скачанные модели.": {
+    "en": "Two compatible downloaded models are required for comparison.",
+    "es": "Se necesitan dos modelos descargados compatibles para compararlos.",
+    "tr": "Karşılaştırma için iki uyumlu indirilmiş model gerekir."
+  },
+  "Для обратного направления нет совместимой модели распознавания.": {
+    "en": "No compatible recognizer for the reverse direction.",
+    "es": "No hay un modelo de reconocimiento compatible para la dirección inversa.",
+    "tr": "Ters yön için uyumlu konuşma tanıma modeli yok."
+  },
+  "Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. В быстрой настройке можно сравнить Fluid с другими скачанными моделями для русского и украинского на подходящем устройстве. Ручной выбор сохраняется. Для длинных записей или неясного текста Авто использует другой проверенный распознаватель, если он установлен.": {
+    "en": "Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. In Quick Setup you can compare Fluid with other downloaded recognizers for Russian and Ukrainian on compatible devices; manual choices remain. For long or uncertain recognition, Auto uses another verified installed recognizer if available.",
+    "es": "Modelo rápido preliminar: 25 idiomas, grabaciones de hasta 30 segundos con idioma explícito. No detecta el idioma automáticamente. En Configuración rápida puedes comparar Fluid con otros reconocedores descargados para ruso y ucraniano en dispositivos compatibles. Se conservan las elecciones manuales. Para grabaciones largas o inciertas, Auto usa otro reconocedor validado instalado si está disponible.",
+    "tr": "Hızlı önizleme modeli: 25 dil, açıkça seçilen dilde 30 saniyeye kadar kayıt. Otomatik dil algılama yok. Hızlı Kurulumda uyumlu cihazlarda Rusça ve Ukraynaca için Fluid'i diğer indirilmiş modellerle karşılaştırabilirsiniz. Manuel seçimler korunur. Uzun veya belirsiz kayıtlarda Otomatik mod varsa başka doğrulanmış yüklü bir model kullanır."
   }
 }

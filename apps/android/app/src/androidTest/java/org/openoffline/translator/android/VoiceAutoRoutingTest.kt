@@ -30,7 +30,7 @@ class VoiceAutoRoutingTest {
             state.changeAutomaticSpeech(true); state.changeMemorySaving(false)
             state.changeRecognitionPreference("automatic"); state.selectTranslation(AUTO_TRANSLATION)
         }
-        ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass != null }
+        ui.waitUntil(120_000) { state.packages.restored.value }
         ui.runOnIdle { assertFalse(state.strongDevice) }
         return state
     }

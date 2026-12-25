@@ -388,7 +388,7 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
             else -> tr("Источник и условия голоса")
         }) }
         if(pack.license.isNotEmpty())Note(pack.license)
-        if(pack.id==FluidExperimentPackage.ID)Note(tr("Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. После скачивания Авто сравнит Fluid с другими проверенными моделями для русского и украинского на подходящем устройстве. Ручной выбор сохраняется. Для длинных записей или неясного текста Авто использует другой проверенный распознаватель, если он установлен.","Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. Once downloaded, Auto compares Fluid with other verified recognizers for Russian and Ukrainian on compatible devices; manual choices remain. For long or uncertain recognition, Auto uses another verified installed recognizer if available."))
+        if(pack.id==FluidExperimentPackage.ID)Note(tr("Быстрая модель (предварительная версия): 25 языков, одна запись до 30 секунд с явно выбранным языком. Автоопределение языка недоступно. В быстрой настройке можно сравнить Fluid с другими скачанными моделями для русского и украинского на подходящем устройстве. Ручной выбор сохраняется. Для длинных записей или неясного текста Авто использует другой проверенный распознаватель, если он установлен.","Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. In Quick Setup you can compare Fluid with other downloaded recognizers for Russian and Ukrainian on compatible devices; manual choices remain. For long or uncertain recognition, Auto uses another verified installed recognizer if available."))
         if(voiceLanguage!=null && pack.backend=="wayu")Note(tr("12 голосов. Незнакомые имена на латинице звучат приблизительно. Коды и сложные сочетания читаются по буквам."))
         if(voiceLanguage!=null && pack.backend=="omnivoice")Note(tr("Общий пакет OmniVoice скачивается один раз. Требует больше памяти и времени, чем лёгкие голоса; качество зависит от языка. Даже короткая фраза может обрабатываться больше минуты.","The shared OmniVoice package downloads once. It uses more memory and time than lightweight voices; quality depends on the language. Even a short phrase may take more than a minute."))
         if(voiceLanguage=="ban") {
@@ -525,7 +525,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable private fun DeviceCheck(state: TranslatorState, plan: PackageSetupPlan, started: Boolean) {
-    val running=state.probing || state.deviceClass==null
+    val running=state.probing
     var inspect by rememberSaveable { mutableIntStateOf(-1) }
     val step=state.deviceStage.ordinal
     val names=listOf(tr("Память"),tr("Перевод"),tr("Речь"))
@@ -550,8 +550,8 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
             }
             if(running)Text("${step+1} / 3",fontSize=14.sp,color=Muted,modifier=Modifier.align(Alignment.CenterVertically))
             else TextButton(contentPadding=GroupActionPadding,onClick={ inspect=-1;state.runDeviceProbe() },
-                enabled=!started && !state.busy && !state.chatBusy,modifier=Modifier.testTag("setup.probe")) {
-                Text(tr("Проверить снова"),fontSize=13.sp)
+                enabled=!started && !state.busy && !state.chatBusy && !state.calibrating,modifier=Modifier.testTag("setup.probe")) {
+                Text(if(state.deviceClass==null)tr("Проверить устройство","Check device") else tr("Проверить снова"),fontSize=13.sp)
             }
         }
         // Give equal columns room for the longest localized word, the status icon and its spacing.
@@ -621,6 +621,10 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
 }
 
 @Composable internal fun LanguageSetupSheet(state:TranslatorState,done:()->Unit) {
+    DisposableEffect(state) {
+        state.enterCalibrationSetup()
+        onDispose {state.leaveCalibrationSetup()}
+    }
     var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.cameraSource,state.target)) }
     var started by rememberSaveable { mutableStateOf(false) }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
@@ -640,7 +644,30 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
             DeviceCheck(state,plan,started)
-            if(state.probing || state.deviceClass==null)return@Column
+            if(state.probing)return@Column
+            if(setup.recognition && recognizer=="automatic" && !started) {
+                val languages=setup.languages.filter { it in CalibrationPolicy.languages }
+                Group(tr("Проверка распознавания","Recognition test")) {
+                    Note(tr("Скачанные модели сравниваются по скорости и качеству на образцах речи. Тест запускается только здесь.","Downloaded models are compared on speed and quality using speech samples. Tests run only here."))
+                    if(state.calibrating) {
+                        Note(languageName(state.calibrationLanguage ?: setup.primaryId)+" · "+tr("Проверка моделей: ","Testing recognition models: ")+state.calibrationProgress)
+                        TextButton(onClick=state::cancelRecognitionTest,modifier=Modifier.testTag("setup.recognition.cancel")) {Text(tr("Отменить"))}
+                    } else {
+                        TextButton(onClick={state.startRecognitionTestsInSetup(languages)},enabled=!state.busy && languages.any(state::canTestRecognition),
+                            modifier=Modifier.testTag("setup.recognition.calibration")) {Text(tr("Проверить скорость и качество моделей","Test model speed and accuracy"))}
+                        if(languages.none(state::canTestRecognition))Note(tr("Для сравнения нужны две совместимые скачанные модели.","Two compatible downloaded models are required for comparison."))
+                    }
+                    languages.forEach { lang ->
+                        state.savedCalibration(lang)?.let { result ->
+                            val name=result.winner?.let { id->state.packages.catalog.firstOrNull { it.id==id }?.title ?: id }
+                                ?: tr("Ни одна модель не прошла проверку качества.","No model passed the quality check.")
+                            SettingRow(languageName(lang),name)
+                        }
+                    }
+                    state.calibrationMessage?.let { Note(it) }
+                }
+            }
+            if(state.calibrating)return@Column
             ChatPlanSettings(state,setup=true)
             if(state.planEnabled && !started) {
                 TextButton(onClick={
@@ -676,7 +703,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                 }
                 state.packages.catalog.firstOrNull { it.id == recognizer }?.let { choices += it.id to it.title }
                 MenuSetting(tr("Модель распознавания"), recognizer, choices, "setup.recognition.picker") { recognizer = it }
-                Note(tr("«Авто» оценивает совместимость и проверяет скорость и качество скачанных моделей на реальных образцах речи. Локальная проверка доступна для русского, украинского и английского с явно выбранным языком. Для остальных языков используются проверенные правила. Ручной выбор не меняется.","Auto checks compatibility and measures speed and quality of downloaded models using real speech samples. Local calibration supports Russian, Ukrainian and English with an explicit language. Other languages use validated rules. Manual choices remain unchanged."))
+                Note(tr("«Авто» использует результаты проверки в быстрой настройке или проверенные правила совместимости. Проверки не запускаются во время перевода. Ручной выбор сохраняется.","Auto uses Quick Setup test results or validated compatibility rules. Tests never start during translation. Manual choices remain unchanged."))
                 if(state.twoWay && plan.packages.none { it.backend=="whisper" })Note(tr("Автонаправление для речи доступно с Whisper."))
                 if (plan.packages.any { it.backend == "tinyasr" }) {
                     Note(tr("Для нескольких языков может хватить одного пакета tinyasr. Для остальных языков мастер добавит другие модели."))
@@ -714,7 +741,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         }
         // Leave space for search matches above the keyboard. Selecting a row clears focus.
         val searching = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-        if(!state.probing && state.deviceClass!=null && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        if(!state.probing && !state.calibrating && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
             if(started)CatProgress(progress.fraction)
             // Everything for this plan is installed and no download was started: Download is inactive.
             val alreadyInstalled=restored && !started && progress.ready

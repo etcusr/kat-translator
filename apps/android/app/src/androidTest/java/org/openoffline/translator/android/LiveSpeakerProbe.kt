@@ -35,7 +35,7 @@ class LiveSpeakerProbe {
             state.mode = "voice"; state.setHistory(false); state.changeRecordAudio(false)
             state.changeAutomaticSpeech(false); state.changeMemorySaving(false)
         }
-        ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass != null }
+        ui.waitUntil(120_000) { state.packages.restored.value }
         ui.runOnIdle {
             state.chooseLanguage(source, true); state.chooseLanguage(target, false)
             state.setSilence(30); state.changeRecordingPreprocessing(true); state.changeRecordingVerification(verify)

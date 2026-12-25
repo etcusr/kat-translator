@@ -47,7 +47,8 @@ class SetupProbeTest {
                 ui.onNodeWithTag("toolbar.settings").performClick()
                 ui.onNodeWithTag("settings.open.setup").performScrollTo().performClick()
             }
-            ui.onNodeWithTag("setup.probe").assertIsEnabled()
+            ui.onNodeWithTag("setup.probe").assertIsEnabled().performClick()
+            ui.waitUntil(30_000) { !state.probing }
             val thermal = context.getSystemService(PowerManager::class.java).currentThermalStatus
             val gpu = IndexEngine.gpuName().isNotBlank()
             ui.runOnIdle {

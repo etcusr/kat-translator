@@ -1,6 +1,8 @@
 package org.openoffline.translator.android
 
 import android.os.Build
+import androidx.compose.ui.test.*
+import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -33,33 +35,82 @@ class FluidCalibrationDeviceTest {
             state.changeAutomaticLoad(false);state.changeRecognitionPreference("automatic")
             state.chooseLanguage("ru",true);state.chooseLanguage("en",false)
         }
-        ui.waitUntil(90000) { !state.calibrating && state.currentCalibration!=null }
+        fun openSetup() {
+            ui.onNodeWithTag("toolbar.settings").performClick()
+            ui.onNodeWithTag("settings.open.setup").performScrollTo().performClick()
+        }
+        fun closeSetup() {
+            ui.onNodeWithTag("sheet.close").performClick()
+            if(ui.onAllNodesWithTag("settings.open.setup").fetchSemanticsNodes().isNotEmpty())
+                ui.onNodeWithTag("sheet.close").performClick()
+        }
+        fun assertNoMainTest() {
+            ui.onNodeWithTag("voice.recognitionCurrent").assertDoesNotExist()
+            ui.onNodeWithTag("fluid.voice.card").assertDoesNotExist()
+            ui.onNodeWithTag("setup.recognition.calibration").assertDoesNotExist()
+            ui.runOnIdle{assertFalse(state.calibrating)}
+        }
+        // Beyond the previous 2.5s main-workspace debounce, no real trial.
+        Thread.sleep(3500)
+        assertNoMainTest()
         ui.runOnIdle {
-            val result=state.currentCalibration!!
+            assertEquals(0,state.calibrationRuns)
+            val chosen=state.automaticRecognitionPackage?.id
+            state.changeTwoWay(true);assertEquals(chosen,state.automaticRecognitionPackage?.id)
+            state.changeTwoWay(false);assertEquals(chosen,state.automaticRecognitionPackage?.id)
+            state.startRecognitionTestsInSetup(listOf("ru")) // no setup ownership
+            assertEquals(0,state.calibrationRuns)
+        }
+        Thread.sleep(3500)
+        ui.runOnIdle {assertEquals(0,state.calibrationRuns)}
+        openSetup()
+        ui.onNodeWithTag("setup.recognition.calibration").assertIsEnabled().performClick()
+        ui.waitUntil(120000) { !state.calibrating && state.savedCalibration("ru")!=null }
+        val ru=ui.runOnIdle {
+            val result=state.savedCalibration("ru")!!
             println("REAL_CALIBRATION_RESULT "+result)
             assertEquals(setOf(fluid,tiny),result.scores.map{it.id}.toSet())
             assertTrue(result.scores.all{it.expected==4 && it.completed==4 && it.words>0})
             assertNotNull(result.winner);assertEquals(result.winner,state.automaticRecognitionPackage?.id)
             assertEquals(result,RecognitionCalibration(inst.targetContext,state.packages).cached("ru",result.key))
-            state.selectRecognition(fluid);assertEquals(fluid,state.selectedRecognition())
-            state.changeRecognitionPreference("automatic");assertNull(state.selectedRecognition())
-            assertEquals(result.winner,state.automaticRecognitionPackage?.id)
-            state.chooseLanguage("uk",true)
+            result
         }
-        ui.waitUntil(90000) { !state.calibrating && state.currentCalibration!=null }
+        closeSetup()
+        assertNoMainTest()
         ui.runOnIdle {
-            val result=state.currentCalibration!!
-            println("REAL_CALIBRATION_UK_RESULT "+result)
-            assertEquals(setOf(fluid,tiny),result.scores.map{it.id}.toSet())
-            assertTrue(result.scores.all{it.expected==4 && it.completed==4 && it.words>0})
-            val validator=RecognitionCalibration(inst.targetContext,state.packages)
-            assertEquals(result,validator.cached("uk",result.key))
-            val models=state.packages.catalog.filter{it.id in setOf(fluid,tiny)}
-            assertNull(validator.run("uk",result.key,models,tiny,false,{true},{_,_->}))
-            assertNull(validator.run("uk",result.key,models,tiny,false,{false},{_,_->},budget=0L))
-            assertEquals(result,validator.cached("uk",result.key))
-            if(result.winner!=null)assertEquals(result.winner,state.automaticRecognitionPackage?.id)
-            state.changeTwoWay(true);assertNotEquals(fluid,state.automaticRecognitionPackage?.id)
+            state.changeTwoWay(true);assertEquals(ru.winner,state.automaticRecognitionPackage?.id)
+            assertNotNull(state.manualPair)
+            state.selectRecognition(fluid);assertEquals(fluid,state.selectedRecognition())
+            state.changeTwoWay(false);state.changeTwoWay(true);assertEquals(fluid,state.selectedRecognition())
+            state.changeRecognitionPreference("automatic");assertNull(state.selectedRecognition())
+            assertEquals(ru.winner,state.automaticRecognitionPackage?.id)
         }
+        ui.onNodeWithTag("voice.record.ru").assertExists()
+        ui.onNodeWithTag("voice.record.en").assertExists()
+        val files=inst.targetContext.getExternalFilesDir(null)!!
+        val ruFile=java.io.File(files,"fluid-good-ru.wav")
+        require(ruFile.isFile)
+        val enFile=java.io.File(files,"auto-quick-en.wav")
+        inst.context.assets.open("media-asr-en.fixture").use { input->enFile.outputStream().use { input.copyTo(it) } }
+        fun recognize(file:java.io.File,lang:String,to:String) {
+            ui.runOnIdle{state.chooseLanguage(lang,true);state.chooseLanguage(to,false)}
+            ui.runOnUiThread{state.importAudio(android.net.Uri.fromFile(file))}
+            ui.waitUntil(120000){!state.busy && (state.output.isNotBlank() || state.error!=null)}
+            ui.runOnIdle{assertNull(state.error,state.error);assertTrue(state.input.isNotBlank());assertTrue(state.output.isNotBlank());assertEquals(lang,state.detectedSource)}
+        }
+        recognize(ruFile,"ru","en");recognize(enFile,"en","ru")
+        ui.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        ui.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        Thread.sleep(3500)
+        ui.runOnIdle{assertEquals(1,state.calibrationRuns);assertFalse(state.calibrating);assertEquals(ru,state.savedCalibration("ru"))}
+        for(locale in listOf("en","ru","es","tr")) {
+            ui.runOnIdle{state.changeInterfaceLanguage(locale);state.chooseLanguage("ru",true);state.chooseLanguage("en",false)}
+            assertNoMainTest()
+            openSetup()
+            ui.onNodeWithTag("setup.recognition.calibration").assertIsEnabled()
+            closeSetup()
+        }
+        ui.runOnIdle{assertEquals(1,state.calibrationRuns);assertNull(state.selectedRecognition());state.changeInterfaceLanguage("en")}
+        enFile.delete()
     }
 }

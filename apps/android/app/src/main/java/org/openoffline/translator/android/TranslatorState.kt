@@ -247,16 +247,27 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     private val calibration by lazy { RecognitionCalibration(getApplication<Application>(),packages) }
     private val calibrationCancelled=java.util.concurrent.atomic.AtomicBoolean(false)
-    private val calibrationAttempts=mutableSetOf<String>()
-    private var calibrationResults by mutableStateOf<Map<String,CalibrationResult>>(emptyMap())
-    private var calibrationKeys by mutableStateOf<Map<String,String>>(emptyMap())
+    private var calibrationRevision by mutableIntStateOf(0)
+    @Volatile private var calibrationSetupVisible=false
+    private val probeCancelled=java.util.concurrent.atomic.AtomicBoolean(false)
+    private val calibrationPending=ArrayDeque<String>()
     var calibrating by mutableStateOf(false);private set
     var calibrationProgress by mutableStateOf("");private set
-    internal val currentCalibration get()=calibrationResults[currentSource]?.takeIf { it.key==calibrationKeys[currentSource] }
+    var calibrationLanguage by mutableStateOf<String?>(null);private set
+    var calibrationMessage by mutableStateOf<String?>(null);private set
+    internal var calibrationRuns=0;private set
+    internal val currentCalibration get()=savedCalibration(currentSource)
+    /** Scope real tests to the Quick Setup lifetime. No rendering, route switch,
+     * package arrival or foreground transition can start a benchmark. */
+    internal fun enterCalibrationSetup() { calibrationSetupVisible=true }
+    internal fun leaveCalibrationSetup() {
+        calibrationSetupVisible=false
+        calibrationCancelled.set(true);probeCancelled.set(true);calibrationPending.clear()
+    }
     private fun calibrationCandidates(from:String):List<OfflinePackage> {
         val installed=packages.catalog.filter { it.category==PackageCategory.RECOGNITION && it.supports(from) &&
             it.unavailableReason==null && packages.installedPath(it.id)!=null }
-        val baseline=baselineRecognitionPackageId(from)
+        val baseline=baselineRecognitionPackageId(from,"automatic")
         return installed.filter {
             when(it.backend) {
                 "tinyasr" -> it.id==baseline || installed.none { other->other.id==baseline && other.backend=="tinyasr" }
@@ -270,34 +281,43 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             "tinyasr"->1;FluidExperimentPackage.BACKEND->2;"gigaam","parakeet"->3;else->4
         }}.thenBy { it.id }).distinctBy { it.backend }.take(4)
     }
+    internal fun savedCalibration(from:String):CalibrationResult? {
+        calibrationRevision
+        if(from !in CalibrationPolicy.languages || !packages.restored.value)return null
+        val models=calibrationCandidates(from)
+        if(models.size<2)return null
+        return calibration.cachedCompatible(from,totalMemory,models,whisperDateTimeRepair)
+    }
+    internal fun canTestRecognition(from:String)=from in CalibrationPolicy.languages && fluidDeviceEligible &&
+        packages.restored.value && calibrationCandidates(from).size>=2
     private fun calibrationSafe():Boolean {
         val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
         return !info.lowMemory && info.availMem>=2_000_000_000L &&
             getApplication<Application>().getSystemService(android.os.PowerManager::class.java).currentThermalStatus<android.os.PowerManager.THERMAL_STATUS_MODERATE
     }
-    fun tryAutomaticCalibration(force:Boolean=false) {
-        val from=currentSource
-        if(!automaticRecognitionRequested || !fluidDeviceEligible || mode!="voice" || twoWay || dialog!=null ||
-            from !in CalibrationPolicy.languages || !packages.restored.value || recording || busy || probing || calibrating ||
-            !inForeground || !setupCompleted || playing || !calibrationSafe())return
-        val models=calibrationCandidates(from)
-        val key=calibration.key(from,totalMemory,models,whisperDateTimeRepair)
-        calibrationKeys=calibrationKeys+(from to key)
-        if(models.size<2)return
-        if(!force)calibration.cached(from,key)?.let { cached ->
-            if(calibrationResults[from]?.key!=key) {
-                val prior=recognitionKey()
-                calibrationResults=calibrationResults+(from to cached)
-                if(prior!=recognitionKey())invalidateRecognition()
-            }
+    internal fun startRecognitionTestsInSetup(languages:List<String>) {
+        if(!calibrationSetupVisible || calibrating || probing || busy || recording)return
+        calibrationPending.clear()
+        calibrationPending.addAll(languages.distinct().filter(::canTestRecognition))
+        calibrationPending.removeFirstOrNull()?.let(::testRecognitionInSetup)
+    }
+    private fun testRecognitionInSetup(from:String) {
+        if(!calibrationSetupVisible || !canTestRecognition(from) || recording || busy || probing || calibrating ||
+            !inForeground || playing)return
+        calibrationLanguage=from
+        if(!calibrationSafe()) {
+            calibrationPending.clear()
+            calibrationMessage=text("Недостаточно свободной памяти или устройство нагрето. Повторите проверку позже.","Not enough free memory or the device is warm. Try again later.")
             return
         }
-        if(force)calibrationAttempts.remove(key)
-        if(!calibrationAttempts.add(key))return
-        val baseline=baselineRecognitionPackageId(from)
+        val models=calibrationCandidates(from)
+        val key=calibration.key(from,totalMemory,models,whisperDateTimeRepair)
+        val baseline=baselineRecognitionPackageId(from,"automatic")
         val repair=whisperDateTimeRepair
-        calibrationCancelled.set(false);calibrating=true
+        calibrationCancelled.set(false);calibrating=true;calibrationRuns++;calibrationMessage=null
         worker.execute {
+            // Release idle production caches; the trial uses independent handles.
+            releaseTranslation();releaseRecognition();media.releaseSpeech()
             var lastSafety=0L;var safe=true
             val result=try {
                 calibration.run(from,key,models,baseline,repair,
@@ -307,27 +327,28 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     { number,total->ui { calibrationProgress="$number / $total" } })
             } catch(_:Exception){null}
             ui {
-                if(result!=null && !calibrationCancelled.get() && !busy && !recording &&
-                    automaticRecognitionRequested && !twoWay && mode=="voice" && fluidDeviceEligible && inForeground && currentSource==from &&
-                    calibration.key(from,totalMemory,calibrationCandidates(from),whisperDateTimeRepair)==key) {
+                val completed=result!=null && !calibrationCancelled.get() && !busy && !recording &&
+                    calibrationSetupVisible && inForeground &&
+                    calibration.key(from,totalMemory,calibrationCandidates(from),whisperDateTimeRepair)==key
+                if(completed && result!=null) {
                     val prior=recognitionKey()
-                    calibration.save(from,result);calibrationResults=calibrationResults+(from to result)
+                    calibration.save(from,result);calibrationRevision++
                     if(prior!=recognitionKey())invalidateRecognition()
-                }
-                if(calibrationCancelled.get())calibrationAttempts.remove(key)
+                    calibrationMessage=if(result.winner==null)text("Ни одна модель не прошла проверку качества.","No model passed the quality check.") else null
+                } else calibrationMessage=text("Проверка не завершена. Предыдущий результат сохранён.","Test incomplete. Previous result retained.")
                 calibrating=false;calibrationProgress=""
+                if(completed)calibrationPending.removeFirstOrNull()?.let(::testRecognitionInSetup)
+                else calibrationPending.clear()
+                if(!calibrating)requestWarmup()
             }
         }
     }
-    fun rerunRecognitionCalibration() {
-        if(busy || recording || calibrating)return
-        tryAutomaticCalibration(force=true)
-    }
+    internal fun cancelRecognitionTest() {calibrationCancelled.set(true);calibrationPending.clear()}
     val fluidDeviceEligible get() = !memorySaving && totalMemory>=5_500_000_000L
-    val automaticRecognitionRequested get() = recognitionPreference=="automatic" && selectedRecognition()==null
+    val automaticRecognitionRequested get() = setupRecognizer=="automatic" && selectedRecognition()==null
     val effectiveRecognitionPackage get()=recognizer(currentSource)
     fun fluidRecommendationFor(languages:Set<String>,requestAuto:Boolean=automaticRecognitionRequested):Boolean =
-        requestAuto && fluidDeviceEligible && !twoWay && languages.any { it in RecognitionRouting.fluidAutoLanguages }
+        requestAuto && fluidDeviceEligible && languages.any { it in RecognitionRouting.fluidAutoLanguages }
     fun compactRecognition(choice: String) = policy(choice) == RecognitionRouting.ECONOMY
     fun setupPlan(setup: PackageLanguageSetup = languageSetup, choice: String = setupRecognizer) =
         setup.plan(packages.catalog, TranslationLanguages.online.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap(),
@@ -614,14 +635,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     )); private set
     var probeIncomplete by mutableStateOf(false); private set
     fun runDeviceProbe() {
-        if(probing || busy || recording || chatBusy)return
+        if(!calibrationSetupVisible || probing || calibrating || busy || recording || chatBusy)return
         calibrationCancelled.set(true)
-        deviceStage=DeviceStage.MEMORY
+        probeCancelled.set(false);deviceStage=DeviceStage.MEMORY
         probing=true
         worker.execute { probeDevice() }
     }
     private fun probeDevice() {
-        fun sample(test:()->Double):Double = try { test().takeIf { it.isFinite() } ?: -1.0 }
+        fun sample(test:()->Double):Double = try { if(probeCancelled.get() || !calibrationSetupVisible)-1.0 else test().takeIf { it.isFinite() } ?: -1.0 }
             catch(_:Exception) { -1.0 } catch(_:LinkageError) { -1.0 }
         releaseTranslation()
         val memory=sample { IndexEngine.readBandwidthGbps(1.0) }
@@ -635,9 +656,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         val value=if(estimate>=STRONG_TOKENS_PER_SECOND && totalMemory>=11_500_000_000L)"strong" else "weak"
         ui {
             probeSamples = deviceSamples(memory, gpu, speech)
-            val valid=probeSamples.values.none { it == null } && inForeground && !hot
+            val valid=probeSamples.values.none { it == null } && inForeground && calibrationSetupVisible && !probeCancelled.get() && !hot
             probeIncomplete=!valid
-            if(valid || deviceClass==null) {
+            if(valid || (deviceClass==null && calibrationSetupVisible && !probeCancelled.get())) {
                 val previous=recognitionKey()
                 deviceClass=value
                 deviceBandwidth=memory.toFloat()
@@ -663,8 +684,6 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
         setupCompleted = true
     }
-    // Declared after the probe state it uses; Kotlin runs init blocks in declaration order.
-    init { if(deviceClass==null || prefs.getString("probeKey",null)!=probeKey || deviceProjectionGflops<0)runDeviceProbe() }
     private fun bool(key:String,value:Boolean) { prefs.edit().putBoolean(key,value).apply() }
     fun changeInterfaceLanguage(value:String) { interfaceLanguage=value.takeIf { it in UiStrings.supportedLanguages } ?: "system"; prefs.edit().putString("interfaceLanguage",interfaceLanguage).apply() }
     fun toggleFavorite(id:String) { favorites=if(id in favorites)favorites-id else favorites+id;prefs.edit().putStringSet("favoriteLanguages",favorites).apply() }
@@ -1669,27 +1688,30 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun spokenNumbers(text:String,language:String)=if(language=="ru")RussianSpokenNumbers.normalize(text) else text
     private fun recognitionPackageId(from: String): String? {
         val baseline=baselineRecognitionPackageId(from)
-        if(automaticRecognitionRequested && mode=="voice" && source!="auto" && !twoWay && dialog==null && fluidDeviceEligible) {
-            val tested=calibrationResults[from]?.takeIf { it.key==calibrationKeys[from] }?.winner
-            if(tested!=null && packages.installedPath(tested)!=null &&
-                packages.catalog.any { it.id==tested && it.supports(from) && it.unavailableReason==null }) return tested
+        val fixed=mode=="voice" && source!="auto" && from!="auto"
+        if(automaticRecognitionRequested && fixed && fluidDeviceEligible) {
+            // Separate fixed-direction requests (including two microphone buttons)
+            // remain exactly the same when two-way is enabled. Whisper alone may
+            // enter the distinct automatic language-detection path.
+            savedCalibration(from)?.let { profile ->
+                return profile.winner?.takeIf { id -> packages.installedPath(id)!=null &&
+                    packages.catalog.any { it.id==id && it.supports(from) && it.unavailableReason==null } }
+            }
         }
-        // Static admission avoids changing the planned route midway through speech preparation.
-        // Actual memory pressure is checked before loading a Fluid handle below.
         return if(RecognitionRouting.fluidAutoCandidate(if(automaticRecognitionRequested)"automatic" else setupRecognizer,from,
-                mode=="voice" && !twoWay && dialog==null && source!="auto",fluidDeviceEligible,
+                fixed,fluidDeviceEligible,
                 packages.restored.value && packages.installedPath(FluidExperimentPackage.ID)!=null,
                 baseline,baseline!=null && packages.installedPath(baseline)!=null)) FluidExperimentPackage.ID else baseline
     }
-    private fun baselineRecognitionPackageId(from: String): String? {
+    private fun baselineRecognitionPackageId(from: String,choice:String=setupRecognizer): String? {
         val scope = languageSetup.withActivePair(from, target).languages
         val installed = if (from == "en") TinySpeechPack.entries.mapNotNull { pack ->
             pack.id.takeIf { from in pack.languages && packages.installedPath(it) != null }
         }.toSet() else emptySet()
-        val selected = policy(setupRecognizer)
+        val selected = policy(choice)
         val desired = RecognitionRouting.compatibleId(packages.catalog, from, selected, translationPlanId,
-            scope, installed, setupRecognizer=="automatic")
-        if (setupRecognizer=="automatic" && packages.restored.value) {
+            scope, installed, choice=="automatic")
+        if (choice=="automatic" && packages.restored.value) {
             if (desired != null && packages.installedPath(desired)==null) {
                 val compact = RecognitionRouting.resolveId(from,"tinyasr",translationPlanId,scope,installed)
                 listOfNotNull(RecognitionRouting.requiredId("auto"),compact,RecognitionRouting.requiredId(from))
@@ -1707,11 +1729,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun automaticRecognition(from: String) = if (setupRecognizer in setOf("automatic", "classic", "tinyasr"))
         recognitionPackageId(from) else null
     val automaticRecognitionPackage get()=automaticRecognition(currentSource)?.let { id -> packages.catalog.first { it.id==id } }
-    private fun verifiedFluidFallbacks(from:String):Set<String> = packages.catalog.filter {
+    private fun verifiedFluidFallbacks(from:String):Set<String> {
+        val failed=savedCalibration(from)?.scores?.filterNot(CalibrationPolicy::qualified)?.map{it.id}.orEmpty().toSet()
+        return packages.catalog.filter { it.id !in failed &&
         it.category==PackageCategory.RECOGNITION && it.id!=FluidExperimentPackage.ID &&
             it.backend in setOf("tinyasr","whisper","gigaam","parakeet") && it.supports(from) &&
             it.unavailableReason==null && packages.installedPath(it.id)!=null
     }.map { it.id }.toSet()
+    }
     private fun useSystemRecognition()=recognitionPreference=="system"
     private fun requireFluidMemory() {
         val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
@@ -1771,6 +1796,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             error(text("Модель распознавания %@ не скачана. Нажмите «Скачать распознавание».", "The %@ recognition model is not downloaded. Tap Download recognition.", (title)))
         }
         val plannedId=packageId ?: recognitionPackageId(from)
+        if(packageId==null && automaticRecognitionRequested && plannedId==null)
+            error(text("Нет совместимой проверенной модели распознавания. Откройте быструю настройку.","No compatible qualified recognition model. Open Quick Setup."))
         val longFluidAuto=packageId==null && automaticRecognitionRequested && plannedId==FluidExperimentPackage.ID &&
             samples.size>org.openoffline.translator.inference.FluidSpeechExperiment.maxFrames
         val selectedId=if(longFluidAuto) {
@@ -2235,7 +2262,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         return "Kat translator Android\n${translationRuntimeLabel}\nMTP: $mtpActive\nPackage check: ${packages.restorationSeconds} s (${packages.startupCachedPackages} cached, ${packages.startupFullVerifications} full checks)\nPreparation: ${preparationSeconds ?: "—"} s\nWorkspace: $mode\nRecognition: ${timing?.recognition ?: "—"} s\nTranslation: ${seconds ?: "—"} s\nSpeech synthesis: ${timing?.synthesis ?: "—"} s\nModel load: ${timing?.modelLoad ?: "—"} s\nTotal processing (excludes recording/playback): ${timing?.total ?: "—"} s\nFirst token: ${firstToken ?: "—"} s\nRAM free: ${info.availMem/1024/1024} MiB / ${info.totalMem/1024/1024} MiB\nStorage free: ${archiveDir.usableSpace/1024/1024} MiB\nAndroid: ${android.os.Build.VERSION.RELEASE}\nDevice: ${android.os.Build.MODEL}"
     }
     fun background() {
-        calibrationCancelled.set(true)
+        calibrationCancelled.set(true);probeCancelled.set(true);calibrationPending.clear()
         inForeground=false
         main.removeCallbacks(memoryTicker)
         stopLiveCamera()

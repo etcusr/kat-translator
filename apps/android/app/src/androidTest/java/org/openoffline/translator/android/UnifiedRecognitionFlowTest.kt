@@ -53,7 +53,7 @@ class UnifiedRecognitionFlowTest {
             state.changeAutomaticSpeech(false);state.changeMemorySaving(false)
             state.changeRecognitionPreference("automatic");state.selectTranslation("index")
         }
-        ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass!=null }
+        ui.waitUntil(120_000) { state.packages.restored.value }
         for((language,id) in listOf("ru" to "gigaam-v3-int8","en" to "parakeet-v2-en-int8")) {
             val backend=if(language=="ru")"gigaam" else "parakeet"
             val file=File(inst.targetContext.cacheDir,"routing-$language.wav")

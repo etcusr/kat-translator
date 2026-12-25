@@ -41,14 +41,14 @@ class FluidAutoMigrationFlowTest {
             if(!resumed)assertEquals(tiny,state.automaticRecognitionPackage?.id)
         }
         if(!resumed) {
-        // Primary voice view offers discovery without navigating dozens of model rows.
-        ui.onNodeWithTag("fluid.voice.card").assertExists()
-        ui.onNodeWithTag("fluid.voice.download").performScrollTo().performClick()
+        // Discovery and explicit download consent belong to Quick Setup, not Voice.
+        ui.onNodeWithTag("fluid.voice.card").assertDoesNotExist()
+        ui.onNodeWithTag("toolbar.settings").performClick()
+        ui.onNodeWithTag("settings.open.setup").performScrollTo().performClick()
+        ui.onNodeWithTag("fluid.setup.download").performScrollTo().performClick()
         ui.onNodeWithTag("download.confirm.cancel").assertIsDisplayed().performClick()
         ui.runOnIdle { assertNull(state.packages.installedPath(id));assertFalse(state.packages.states.value[id]?.busy==true) }
-        ui.onNodeWithTag("toolbar.settings").performClick()
-        ui.onNodeWithTag("settings.open.speech").performScrollTo().performClick()
-        ui.onNodeWithTag("fluid.settings.download").assertExists()
+        ui.onNodeWithTag("sheet.close").performClick()
         ui.onNodeWithTag("sheet.close").performClick()
         // Actual package worker/import verification while existing Auto preference stays untouched.
         val archive=File(inst.targetContext.getExternalFilesDir(null),"fluid-experiment.tar.bz2")
@@ -99,7 +99,7 @@ class FluidAutoMigrationFlowTest {
         ui.runOnIdle {
             state.changeRecognitionPreference("tinyasr");assertEquals("tinyasr",state.setupRecognizer)
             state.changeRecognitionPreference("automatic");assertEquals(id,state.automaticRecognitionPackage?.id)
-            state.changeTwoWay(true);assertNotEquals(id,state.automaticRecognitionPackage?.id)
+            state.changeTwoWay(true);assertEquals(id,state.automaticRecognitionPackage?.id)
             state.changeTwoWay(false);state.chooseLanguage("en",true);state.chooseLanguage("ru",false)
             assertNotEquals(id,state.automaticRecognitionPackage?.id)
         }

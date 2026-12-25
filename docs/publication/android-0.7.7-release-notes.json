@@ -1,0 +1,6 @@
+{
+  "en": "Device performance and speech-model tests now run only when you start them in Quick Setup. Switching two-way translation or returning to the app no longer starts a test. Auto uses the saved compatible result or a verified default; manual choices remain unchanged. Installed models still prepare automatically.",
+  "ru": "Тесты производительности и распознавания теперь запускаются только по кнопке в Быстрой настройке. Переключение двустороннего перевода и возврат в приложение больше не запускают тест. Auto использует сохранённый совместимый результат или проверенный вариант; ручной выбор сохраняется. Установленные модели по-прежнему подготавливаются автоматически.",
+  "es": "Las pruebas de rendimiento y reconocimiento de voz solo se ejecutan al iniciarlas en Configuración rápida. Alternar la traducción bidireccional o volver a la aplicación ya no inicia pruebas. Auto utiliza el resultado compatible guardado o una opción verificada; se conservan las preferencias manuales. Los modelos instalados se preparan automáticamente.",
+  "tr": "Performans ve konuşma tanıma testleri yalnızca Hızlı Kurulum'da başlatıldığında çalışır. İki yönlü çeviriyi değiştirmek veya uygulamaya dönmek artık test başlatmaz. Otomatik mod, kayıtlı uyumlu sonucu veya doğrulanmış varsayılanı kullanır; manuel seçimler korunur. Yüklü modeller otomatik hazırlanır."
+}

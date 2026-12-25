@@ -26,7 +26,7 @@ class AutoRoutingRegressionTest {
             state.changeAutomaticSpeech(false); state.changeMemorySaving(false)
             state.selectTranslation(AUTO_TRANSLATION)
         }
-        ui.waitUntil(120_000) { state.packages.restored.value && state.deviceClass != null }
+        ui.waitUntil(120_000) { state.packages.restored.value }
         ui.runOnIdle {
             assertFalse("This acceptance fixture requires compact-device Auto", state.strongDevice)
             assertNotNull(state.packages.installedPath(PackageCatalog.INDEX_ID))

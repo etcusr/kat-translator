@@ -83,10 +83,11 @@ internal object CalibrationPolicy {
     /** Semantic/completeness gates precede quality and latency. Paired broad values are a
      * conservative quality floor, not a weighted WER claim. Unmatched candidates retain
      * admission and local scoring, without inventing their unknown population WER. */
+    fun qualified(s:Score)=s.critical==0 && s.expected>0 && s.completed==s.expected &&
+        s.words>0 && s.errors>=0 && errorRate(s)<=.20 &&
+        s.warmMillis in 0..6000 && s.coldMillis in 0..45000
     fun choose(scores:List<Score>,baseline:String?,broad:Map<String,Double> = emptyMap()):String? {
-        val safe=scores.filter { it.critical==0 && it.expected>0 && it.completed==it.expected &&
-            it.words>0 && it.errors>=0 && errorRate(it)<=.20 &&
-            it.warmMillis in 0..6000 && it.coldMillis in 0..45000 }
+        val safe=scores.filter(::qualified)
         if(safe.isEmpty())return null
         val matched=safe.filter{it.id in broad}
         if(matched.size<2)return chooseGroup(safe,baseline,::errorRate).id
@@ -108,8 +109,24 @@ internal data class CalibrationResult(val key:String,val winner:String?,val scor
  * worker acquires the same verified package owner as ordinary inference and closes every handle. */
 internal class RecognitionCalibration(private val context:Context,private val packages:PackageRepository) {
     private val cache=context.getSharedPreferences("kat.asr.calibration",Context.MODE_PRIVATE)
+    // Advance only when engine, decoder settings, shipped fixture or policy changes.
+    // UI-only release versions must not erase a valid measured profile.
+    private val runtimeContract="android-whisper1.9.6-sherpa1.13.8-ort1.28.2-tiny10-fluid-a4-v1"
     fun key(language:String,memory:Long,models:List<OfflinePackage>,repair:Boolean)=
-        CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,context.packageManager.getPackageInfo(context.packageName,0).longVersionCode.toString(),models,repair)
+        CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,runtimeContract,models,repair)
+    private data class Lookup(val key:String,val stored:String?,val result:CalibrationResult?)
+    private val lookup=java.util.concurrent.ConcurrentHashMap<String,Lookup>()
+    fun cachedCompatible(language:String,memory:Long,models:List<OfflinePackage>,repair:Boolean):CalibrationResult? {
+        val signature=key(language,memory,models,repair)
+        val stored=cache.getString(language,null)
+        lookup[language]?.takeIf{it.key==signature && it.stored==stored}?.let{return it.result}
+        val result=cached(language,signature) ?: listOf("36","35").firstNotNullOfOrNull { prior ->
+            // Builds 35/36 shipped precisely this runtime and revision-2 policy.
+            cached(language,CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,prior,models,repair))?.copy(key=signature)
+        }
+        lookup[language]=Lookup(signature,stored,result)
+        return result
+    }
     fun cached(language:String,key:String):CalibrationResult? {
         return try {
             val json=JSONObject(cache.getString(language,null) ?: return null)
@@ -119,7 +136,9 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                 val x=a.getJSONObject(i);CalibrationPolicy.Score(x.getString("id"),x.getInt("errors"),x.getInt("words"),
                     x.getInt("critical"),x.getInt("completed"),x.getInt("expected"),x.getLong("warm"),x.getLong("cold"))
             }
-            CalibrationResult(key,json.optString("winner").takeIf { it.isNotBlank() },scores)
+            val winner=json.optString("winner").takeIf { it.isNotBlank() }
+            if(winner!=null && scores.none{it.id==winner && CalibrationPolicy.qualified(it)})return null
+            CalibrationResult(key,winner,scores)
         } catch(_:Exception){null}
     }
     fun save(language:String,result:CalibrationResult) {
@@ -127,10 +146,11 @@ internal class RecognitionCalibration(private val context:Context,private val pa
         result.scores.forEach { s->a.put(JSONObject().put("id",s.id).put("errors",s.errors).put("words",s.words)
             .put("critical",s.critical).put("completed",s.completed).put("expected",s.expected)
             .put("warm",s.warmMillis).put("cold",s.coldMillis)) }
+        lookup.remove(language)
         cache.edit().putString(language,JSONObject().put("key",result.key).put("winner",result.winner.orEmpty())
             .put("scores",a).toString()).apply()
     }
-    fun clear(){cache.edit().clear().apply()}
+    fun clear(){lookup.clear();cache.edit().clear().apply()}
     private fun fixtures(language:String):List<CalibrationFixture> {
         val a=JSONObject(context.assets.open("asr-calibration/manifest.json").bufferedReader().use {it.readText()}).getJSONArray("fixtures")
         return (0 until a.length()).map { a.getJSONObject(it) }.filter { it.getString("language")==language }.map { x->

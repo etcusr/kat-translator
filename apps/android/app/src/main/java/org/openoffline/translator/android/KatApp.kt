@@ -136,12 +136,6 @@ internal fun shareFile(context:Context,file:File,mime:String) {
             }
         }
     }
-    // Debounce foreground activity and package completion; calibration never uses user audio.
-    LaunchedEffect(restored,packageStates,state.currentSource,state.mode,state.setupRecognizer,state.busy,state.recording,state.probing,sheet) {
-        if(!state.busy && !state.recording && !state.probing && sheet.isEmpty()) {
-            kotlinx.coroutines.delay(2500);state.tryAutomaticCalibration()
-        }
-    }
     var historyImage by rememberSaveable { mutableStateOf("") }
     var readColumns by rememberSaveable(state.image) { mutableStateOf(false) }
     var sheetStack by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -560,13 +554,6 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     }
     Column(Modifier.fillMaxWidth().testTag("voice.workspace").verticalScroll(rememberScrollState()).padding(20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(16.dp)) {
         LanguageControls(state,open)
-        if(!state.recording && !state.busy) {
-            if(state.recognitionRouteNotice==null)state.effectiveRecognitionPackage?.let { pack ->
-                Text(tr("Распознавание: ","Recognition: ")+pack.title+(if(state.packages.installedPath(pack.id)==null)tr(" · не скачана"," · not downloaded") else ""),color=Muted,fontSize=13.sp,modifier=Modifier.testTag("voice.recognitionCurrent"))
-            }
-            FluidRecommendation(state,"voice",compact=true)
-            if(state.calibrating)Text(tr("Тест моделей: ","Testing models: ")+state.calibrationProgress,color=Muted,fontSize=12.sp)
-        }
         if(state.onlineVoice && !state.consent.transcript) {
             var confirm by remember { mutableStateOf(false) }
             Pill(tr("Разрешить отправку текста речи в ChatGPT"),"voice.consent",!state.busy) { confirm=true }
@@ -575,9 +562,14 @@ internal fun shareFile(context:Context,file:File,mime:String) {
             if(!state.onlineVoice && state.resolvedPairModel==null) {
                 Pill(tr("Скачать модели для перевода","Download translation models"),"voice.downloadTranslation",true) { open("setup") }
             } else if(state.missingRecognition.isEmpty() && !state.canRecord(state.cameraSource)) {
-                Note(tr("Выбранная модель распознавания не поддерживает исходный язык.","The selected recognizer does not support the source language."))
-                TextButton(onClick={open("settings.speech")},modifier=Modifier.testTag("voice.recognitionSettings")) { Text(tr("Распознавание речи")) }
+                Note(tr("Нет совместимой проверенной модели распознавания. Откройте быструю настройку.","No compatible qualified recognition model. Open Quick Setup."))
+                TextButton(onClick={open("setup")},modifier=Modifier.testTag("voice.recognitionSettings")) { Text(tr("Быстрая настройка")) }
             }
+        }
+        if(state.voiceCanStart && !state.busy && !state.recording && state.twoWay &&
+            state.whisperPair==null && !state.canRecord(state.target)) {
+            Note(tr("Для обратного направления нет совместимой модели распознавания.","No compatible recognizer for the reverse direction."))
+            TextButton(onClick={open("setup")},modifier=Modifier.testTag("voice.reverseSetup")) {Text(tr("Быстрая настройка"))}
         }
         if(state.voiceCanStart || state.recording) {
         val pair=state.manualPair
@@ -1174,15 +1166,7 @@ private const val settingsPrefix = "settings."
                     val current=state.effectiveRecognitionPackage
                     if(current!=null)SettingRow(tr("Выбор распознавания","Recognition model"),current.title)
                     FluidRecommendation(state,"settings")
-                    if(state.calibrating)Note(tr("Проверка моделей: ","Testing recognition models: ")+state.calibrationProgress)
-                    state.currentCalibration?.let { result ->
-                        result.winner?.let { id ->
-                            val name=state.packages.catalog.firstOrNull { it.id==id }?.title ?: id
-                            Note(tr("По тесту на этом устройстве: ","Device test recommends: ")+name)
-                        }
-                    }
-                    TextButton(onClick=state::rerunRecognitionCalibration,enabled=!state.busy && !state.recording && !state.calibrating,
-                        modifier=Modifier.testTag("settings.recognition.calibration")) { Text(tr("Проверить скорость и качество моделей","Test model speed and accuracy")) }
+                    TextButton(onClick={navigate("setup")},modifier=Modifier.testTag("settings.recognition.setup")) { Text(tr("Быстрая настройка")) }
                     listOf("automatic" to tr("Авто"),"tinyasr" to "TinyASR","classic" to tr("Для каждого языка"),"system" to tr("Android — на устройстве","Android — on device"),"whisper" to "Whisper").forEach { (id,title) ->
                         val enabled=(id!="system" || state.systemRecognitionAvailable)
                         Row(Modifier.fillMaxWidth().heightIn(min=44.dp).clickable(enabled=enabled) { state.changeRecognitionPreference(id) }.testTag("settings.recognition.$id"),verticalAlignment=Alignment.CenterVertically) {
@@ -1194,7 +1178,7 @@ private const val settingsPrefix = "settings."
                     TextButton(contentPadding=GroupActionPadding,onClick={navigate("models")},modifier=Modifier.testTag("settings.recognition.models")) { Text(tr("Модели распознавания")) }
                 }
                 SettingsHelp("speech") {
-                    Note(tr("«Авто» оценивает совместимость и проверяет скорость и качество скачанных моделей на реальных образцах речи. Локальная проверка доступна для русского, украинского и английского с явно выбранным языком. Для остальных языков используются проверенные правила. Ручной выбор не меняется.","Auto checks compatibility and measures speed and quality of downloaded models using real speech samples. Local calibration supports Russian, Ukrainian and English with an explicit language. Other languages use validated rules. Manual choices remain unchanged."))
+                    Note(tr("«Авто» использует результаты проверки в быстрой настройке или проверенные правила совместимости. Проверки не запускаются во время перевода. Ручной выбор сохраняется.","Auto uses Quick Setup test results or validated compatibility rules. Tests never start during translation. Manual choices remain unchanged."))
                     Note(tr("Whisper повторно проверяет неоднозначные дату и время в русской речи. Может увеличить ожидание."))
                     Note(tr("Режим «Для каждого языка» выбирает GigaAM для русского, Parakeet для английского и Whisper для остальных языков."))
                     Note(tr("Parakeet Ultra использует Apple CoreML и недоступен на Android.","Parakeet Ultra requires Apple CoreML and is unavailable on Android."))
