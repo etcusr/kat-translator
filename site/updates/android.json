@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.6",
-  "versionCode": 36,
+  "version": "0.7.7",
+  "versionCode": 37,
   "minSdk": 31,
   "abi": "arm64-v8a",
-  "size": 550154738,
-  "sha256": "f8096d8ebef06840d7de8a74ff7264962333e323782975a840caae7b9ea38e6e",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.6/kat-translator-0.7.6-arm64.apk",
+  "size": 550171122,
+  "sha256": "66b29c7e6f6537effa45053fc6e433daa2a522f8687d10823c0a4bb8588d6601",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.7/kat-translator-0.7.7-arm64.apk",
   "notes": {
-    "en": "Installed models are prepared automatically when returning to the app or starting a translation, without tapping Prepare. Memory-saving mode loads models on demand; installed packages, preferences and history are retained. Previously approved interrupted downloads may resume on an eligible unmetered connection.",
-    "ru": "Установленные модели автоматически подготавливаются при возврате в приложение или начале перевода, без кнопки «Подготовить». В режиме экономии памяти модели загружаются по запросу; установленные пакеты, настройки и история сохраняются. Ранее одобренные прерванные загрузки могут продолжиться в подходящей безлимитной сети.",
-    "es": "Los modelos instalados se preparan automáticamente al volver a la aplicación o iniciar una traducción, sin pulsar Preparar. El modo de ahorro de memoria carga los modelos cuando se necesitan; se conservan los paquetes, las preferencias y el historial. Las descargas interrumpidas aprobadas previamente pueden continuar en una conexión sin límite elegible.",
-    "tr": "Yüklü modeller, Hazırla düğmesine basmadan uygulamaya dönüldüğünde veya çeviri başlatıldığında otomatik olarak hazırlanır. Bellek tasarrufu modunda modeller gerektiğinde yüklenir; paketler, tercihler ve geçmiş korunur. Önceden onaylanmış kesintiye uğrayan indirmeler uygun, ölçülmeyen bağlantıda devam edebilir."
+    "en": "Device performance and speech-model tests now run only when you start them in Quick Setup. Switching two-way translation or returning to the app no longer starts a test. Auto uses the saved compatible result or a verified default; manual choices remain unchanged. Installed models still prepare automatically.",
+    "ru": "Тесты производительности и распознавания теперь запускаются только по кнопке в Быстрой настройке. Переключение двустороннего перевода и возврат в приложение больше не запускают тест. Auto использует сохранённый совместимый результат или проверенный вариант; ручной выбор сохраняется. Установленные модели по-прежнему подготавливаются автоматически.",
+    "es": "Las pruebas de rendimiento y reconocimiento de voz solo se ejecutan al iniciarlas en Configuración rápida. Alternar la traducción bidireccional o volver a la aplicación ya no inicia pruebas. Auto utiliza el resultado compatible guardado o una opción verificada; se conservan las preferencias manuales. Los modelos instalados se preparan automáticamente.",
+    "tr": "Performans ve konuşma tanıma testleri yalnızca Hızlı Kurulum'da başlatıldığında çalışır. İki yönlü çeviriyi değiştirmek veya uygulamaya dönmek artık test başlatmaz. Otomatik mod, kayıtlı uyumlu sonucu veya doğrulanmış varsayılanı kullanır; manuel seçimler korunur. Yüklü modeller otomatik hazırlanır."
   }
 }

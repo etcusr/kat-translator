@@ -2,9 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-**25 December release.** [Android 0.7.6 (36)](docs/publication/android-0.7.6-2026-12-25.md) with automatic preparation of installed models and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.md) is published with in-app updates. Mac App Store remains 1.5.0; iOS and Mac Store 1.6.1 (136) have been uploaded, not published.
+**25 December release.** [Android 0.7.7 (37)](docs/publication/android-0.7.7-2026-12-25.md) with model tests only in Quick Setup and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. [macOS Direct 1.6.1 (136)](docs/publication/macos-direct-1.6.1-2026-12-24.md) is published with in-app updates. Mac App Store remains 1.5.0; iOS and Mac Store 1.6.1 (136) have been uploaded, not published.
 
-**Android 0.7.6 (36)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+**Android 0.7.7 (37)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 **macOS Direct 1.6.1 (136)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 

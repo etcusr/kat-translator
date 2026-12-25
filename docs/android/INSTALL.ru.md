@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) | **Русский**
 
-[Скачать Kat 0.7.6 (36)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.6/kat-translator-0.7.6-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6)
+[Скачать Kat 0.7.7 (37)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.7/kat-translator-0.7.7-arm64.apk) · [Контрольная сумма и описание](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7)
 
 Установите APK поверх предыдущей официальной версии. Модели, голоса и история останутся на устройстве. В режиме «Авто» Kat выбирает встроенную VoxNexus для поддерживаемых пар. Для остальных доступных офлайн-направлений требуется Index 9B. При переходе с 0.5.1 Kat удалит устаревшие пакеты OPUS и заменит выбор OPUS на «Авто».
 
@@ -24,7 +24,7 @@ Wayu остаётся основным тайским голосом. Kat ста
 
 SHA-256
 
-`f8096d8ebef06840d7de8a74ff7264962333e323782975a840caae7b9ea38e6e`
+`66b29c7e6f6537effa45053fc6e433daa2a522f8687d10823c0a4bb8588d6601`
 
 ## Воспроизведение на Apple Silicon
 

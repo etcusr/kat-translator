@@ -1,10 +1,12 @@
-# Android 0.7.6 (36) · ARM64 · Android 12+
+# Android 0.7.7 (37) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
 **Previous 0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
 **Previous 0.7.2 (32) release:** [Speech runtimes, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Signed APK published; in-place upgrade from 31 and real offline translation passed on an ARM64 emulator.
+
+**0.7.7 (37), release:** [Model tests only in Quick Setup](../publication/android-0.7.7-2026-12-25.md). Signed APK removes automatic model benchmarks from the main interface and preserves compatible saved profiles. In-place update and verified model preservation passed on ARM64 emulator.
 
 **0.7.6 (36), release:** [Automatic model readiness](../publication/android-0.7.6-2026-12-25.md). Signed APK fixes automatic model preparation after backgrounding, including on-demand loading in memory-saving mode. In-place update and verified model preservation passed on ARM64 emulator.
 
@@ -14,7 +16,7 @@
 
 **0.7.3 (33) release:** [Fluid Speech Pro and Auto](../publication/android-0.7.3-2026-12-25.md). Signed in-place update 32→33 passed on ARM64 emulator, preserving preferences, models and history.
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
