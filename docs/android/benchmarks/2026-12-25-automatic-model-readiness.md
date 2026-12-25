@@ -1,0 +1,22 @@
+# Android 0.7.6 (36): automatic model readiness
+
+## Reproduction and bounded fix
+
+The signed public 0.7.5 (35) APK (SHA-256 `c09518f1edae242831baff40a0d47155f26b204f435865194295ea1d1a4b13e4`) was reproduced on a disposable offline API 36 ARM64/8 GiB emulator. TinyASR and bundled VoxNexus were verified installed. Manually preparing voice on public build 35 showed both microphones. HOME and reopening the same process exposed “Prepare model” again, despite unchanged package hashes. The release-on-background path invalidated resident ASR but did not re-arm the one-shot preparation effect.
+
+The candidate distinguishes verified installed packages from resident handles. The user-facing text action/microphones are available cold; recognized speech and translation load on actual demand. Optional prewarming is bounded to the idle active route per foreground or route generation, with memory/thermal guards. A cancelled or interrupted preparation cannot create a repeated load loop. The app releases translation/speech resources in background or under critical pressure, but leaves package receipts and preferences intact. OCR and TTS already acquire verified packages by request; no additional eager model residency. A missing translation for the active pair opens the setup wizard with that pair and retained previously selected language coverage. No new or unapproved download is initiated automatically.
+
+An exact interrupted prior explicitly approved unmetered transfer can resume in the foreground for up to 24 h; stored approval is scoped to the package identity/digests and approved byte count. Resume checks current verified partial state, storage and known unmetered transport; a complete partial can install offline. Cellular/expensive/unknown transport, changed manifests, expired approvals, manual pause/cancel and errors do not silently retry. The ordinary service retains its existing foreground-service policy; no new background starts. The actual network acceptance is repository-controlled synthetic HTTPS transport, not public CDN transfer on a user's device.
+
+## Results
+
+- Candidate debug app and test APK built with existing runtime/model pins. Final localized debug APK SHA-256 `ca4e9ec83e00353db101061952e4a249f3ec6296f1c28d890da3ed24b7a15857` (version 35, private acceptance suffix, not the normal release).
+- JVM app 212 and inference 72 tests: total 284, four existing skips, 0 failures/errors. Exact approval, expiry, stale identity, network eligibility, and active pair setup tests included. EN/ES/TR generated localization check passed.
+- Actual ART Compose lifecycle: 2 Activity stop/start cycles with installed Tiny+Vox release and exactly one warm per return, no manual Prepare, no missing mic controls; pressure release suppresses rewarm loop; memory-saving/disabled warm mode real RU audio imported and translated on demand, Text action translates cold; verified Supertonic voice also synthesized on demand after background. PASS (1 test, 15.97 s whole scenario; not timing benchmark).
+- Cold process startup: installed VoxNexus restored and prepared exactly once; progress/hint UI PASS (1 test).
+- Exact verified package imports by app UID: Tiny, Q8 Whisper (SHA-256 `317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1`), detector/English/east-Slavic OCR, Supertonic (nine files), bundled Vox. Actual native OCR recognized HELLO WORLD and Supertonic generated finite non-silent PCM; 2/2 pass. Fixed-pair actual camera-import flows EN (Google ML Kit) and RU (PP-OCR) + Vox translation and language UI, 3/3 pass. An initial old test assumed a fixed pair while default two-way was enabled; explicitly selecting fixed pair makes its intended routing assertions deterministic. No production OCR routing was changed.
+- Repository controlled-transfer lifecycle 6/6 PASS: rapid resume, cancellation, process/repository reopen, corruption rejection, exact previously approved interrupted partial only, manual pause revokes approval and offline/cellular partial denial.
+- Exact Q8 Whisper active-recognition Cancel UI, measured 163 ms cancel to idle, no partial source/target text, then actual VoxNexus translation succeeds. 1/1 pass (isolated emulator, not phone performance).
+- No physical device workload, microphone recording, personal data or production device/app changes. No runtime/model replacement, new downloads, public distribution, or performance claims from these tests.
+
+Normal release 0.7.6 (36) build/signing and signed 35→36 state-preservation evidence tracked separately from the candidate app.

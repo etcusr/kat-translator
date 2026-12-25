@@ -31,7 +31,7 @@ class ModelLifecycleTest {
     }
     @Test fun manualPrepareKeepsWeightsAcrossTranslationsSpeechAndExplicitlyUnloads() {
         setup()
-        ui.onNodeWithTag("voice.prepare").performClick()
+        ui.runOnIdle { state.prepare() }
         ui.waitUntil(30_000) { !state.busy }
         ui.runOnIdle { assertNull(state.error);assertTrue(state.modelReady);assertEquals("vox",state.effectiveModel);assertEquals(1,state.voxLoadCount) }
         ui.onNodeWithTag("voice.prepare").assertDoesNotExist()
@@ -54,7 +54,7 @@ class ModelLifecycleTest {
     @Test fun automaticPreparationOnlyRunsOnceAfterRestoreAndCanBeDisabled() {
         setup()
         ui.runOnIdle { assertFalse(state.modelReady);state.tryAutomaticPrepare();assertFalse(state.busy);state.changeAutomaticLoad(true) }
-        ui.waitUntil(30_000) { !state.busy }
+        ui.waitUntil(30_000) { !state.busy && state.modelReady }
         ui.runOnIdle { assertTrue(state.modelReady);assertNull(state.error);state.tryAutomaticPrepare();assertFalse(state.busy);assertEquals(1,state.voxLoadCount) }
     }
 }

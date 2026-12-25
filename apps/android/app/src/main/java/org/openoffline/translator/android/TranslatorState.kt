@@ -191,21 +191,29 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     private val recognitionPreparation=RecognitionPreparation()
     private var recognitionRevision by mutableIntStateOf(0)
-    private var inForeground=true
+    private var inForeground by mutableStateOf(true)
+    internal val foregroundActive get()=inForeground
+    private var preparationGeneration by mutableIntStateOf(0)
     private fun recognitionKey(): String {
         val language = cameraSource
         val pack = if (useSystemRecognition()) null else recognizer(language)
         return RecognitionPreparation.key(language, recognitionPreference, pack?.id)
     }
-    internal val preparationKey get()="$mode|$planMode|$cameraSource|$target|$effectiveModel|${recognitionKey()}"
+    private val preparationRouteKey get()="$mode|$planMode|$cameraSource|$target|$effectiveModel|${recognitionKey()}"
+    internal val preparationKey get()="$preparationRouteKey|$preparationGeneration"
     val recognitionReady get():Boolean { recognitionRevision;return recognitionPreparation.isReady(recognitionKey()) }
-    val voiceReady get()=mode=="voice" && recognitionReady &&
-        (if(onlineVoice) chatConnected && consent.transcript else modelReady || (memorySaving && installed))
+    /** Valid installed assets make recording available even when native handles are cold.
+     * Recognition/translation are loaded on the first actual request, not by a manual button. */
+    val voiceCanStart get()=mode=="voice" && canRecord(cameraSource) &&
+        (if(onlineVoice) chatConnected && consent.transcript else resolvedPairModel!=null)
+    val voiceReady get()=voiceCanStart && recognitionReady &&
+        (onlineVoice || modelReady || memorySaving)
+    private fun requestWarmup() { automaticLoadAttempted=false;preparationGeneration++ }
     var preparingModel by mutableStateOf(false); private set
     var verificationProgress by mutableStateOf<Float?>(null); private set
     var preparationSeconds by mutableStateOf<Double?>(null);private set
     private var automaticLoadAttempted=false
-    private var automaticRecognitionAttemptKey:String?=null
+    private var automaticPreparationAttemptKey:String?=null
     private val media=OfflineMedia()
     private val systemSpeech=SystemSpeechRecognizer(app)
     private val mlKitOcr=MlKitOcr()
@@ -353,8 +361,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 if(recording)discardRecording()
                 cancel();invalidateRecognition()
             }
-            if(value=="voice" && (modelReady || onlineVoice) && (setupCompleted || !needsFirstSetup)) {
-                if(inForeground) { if(busy)recognitionPreparation.defer(recognitionKey()) else prepare() }
+            if(value=="voice" && automaticLoad && !memorySaving && (setupCompleted || !needsFirstSetup)) {
+                if(inForeground) { if(busy)recognitionPreparation.defer(recognitionKey()) else requestWarmup() }
             }
         }
     var previousMode="voice"
@@ -564,20 +572,29 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         !prefs.contains("source") && !prefs.contains("setup.completed"))
     fun tryAutomaticPrepare() {
         if(probing || calibrating || !inForeground || (!setupCompleted && needsFirstSetup))return
+        if(!automaticLoad || memorySaving || !packages.restored.value || busy || recording || mode=="camera" ||
+            packages.states.value.values.any { it.busy })return
         if(mode=="text" && planEnabled)return
-        if(mode=="voice" && !canRecord(cameraSource))return
+        if(mode=="voice" && !voiceCanStart)return
         val remote = mode=="voice" && onlineVoice
-        // A newly verified package can change the Auto route without touching preferences.
-        // Re-evaluate only when idle; never cancel a user's ongoing capture or import.
-        if(mode=="voice" && !busy && !recording && automaticRecognitionAttemptKey!=recognitionKey()) {
+        if(!remote && resolvedPairModel==null)return
+        // At most one idle warmup per foreground/route generation. Package/calibration
+        // changes can change the route; low-memory release deliberately does not.
+        val key=preparationKey
+        if(automaticPreparationAttemptKey!=key) {
             automaticLoadAttempted=false
-            automaticRecognitionAttemptKey=recognitionKey()
+            automaticPreparationAttemptKey=key
         }
-        if(!automaticLoad || automaticLoadAttempted || !packages.restored.value || (!remote && (!installed || memorySaving)) ||
-            busy || recording || mode=="camera" || ((remote || modelReady) && (mode!="voice" || recognitionReady)))return
+        if(automaticLoadAttempted || ((remote || modelReady) && (mode!="voice" || recognitionReady)))return
+        val info=ActivityManager.MemoryInfo()
+        getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
+        if(info.lowMemory || info.availMem<info.threshold*2 ||
+            getApplication<Application>().getSystemService(android.os.PowerManager::class.java).currentThermalStatus>=android.os.PowerManager.THERMAL_STATUS_MODERATE)return
         automaticLoadAttempted=true
         if(prefs.getString("unfinishedAutomaticModelLoad",null)==translationModel) {
-            error=text("Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую.","The previous automatic load did not finish. Prepare the model manually or select another one.");return
+            error=text("Предыдущая автозагрузка прервалась. Модель будет загружена при следующем запросе.",
+                "Previous automatic preparation was interrupted. The model will load on the next request.")
+            return
         }
         prefs.edit().putString("unfinishedAutomaticModelLoad",translationModel).apply()
         prepare()
@@ -672,10 +689,10 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         automaticLoad = v
         bool("automaticModelLoad", v)
         // Preserve the preference, but do not load weights that memory saving would immediately release.
-        if (v && !memorySaving && installed && (!modelReady || (mode == "voice" && !recognitionReady))) prepare()
+        if(v)requestWarmup()
     }
-    fun changeMtp(v:Boolean) { mtp=v;bool("mtpEnabled",v);unload() }
-    fun changeMemorySaving(v:Boolean) { if(v)calibrationCancelled.set(true);memorySaving=v;bool("memorySaving",v);if(v && !busy)unload() }
+    fun changeMtp(v:Boolean) { mtp=v;bool("mtpEnabled",v);unload();requestWarmup() }
+    fun changeMemorySaving(v:Boolean) { if(v)calibrationCancelled.set(true);memorySaving=v;bool("memorySaving",v);if(v && !busy)unload() else if(!v)requestWarmup() }
     fun changeRecognitionPreference(v: String) {
         require(v in RecognitionRouting.preferences)
         calibrationCancelled.set(true)
@@ -766,7 +783,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                 ui {
                     busy=false;chatBusy=false;streamingOutput=false;onlineTextPreview=null;offlineTextPreview=null;preparingModel=false;verificationProgress=null
                     if(cancelled.get())status=text("Отменено","Cancelled")
-                    if(recognitionPreparation.consumeDeferred(recognitionKey()) && inForeground && mode=="voice")prepare()
+                    if(recognitionPreparation.consumeDeferred(recognitionKey()) && inForeground && mode=="voice" && automaticLoad && !memorySaving && !cancelled.get())requestWarmup()
                 } } }
     }
     private fun descriptor():JSONObject {
@@ -797,6 +814,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             val model=measure(ProcessingStage.MODEL_LOAD) { VoxEngine(path.path) }
             if(cancelled.get() || closed.get()) { model.close();checkCancelled() }
             vox=model;voxLease=lease;voxLoadCount++
+            prefs.edit().remove("unfinishedAutomaticModelLoad").apply()
             ui { ready=true;preparingModel=false }
             return model
         } catch(e:Throwable) { lease.close(); throw e }
@@ -851,7 +869,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         ui { verificationProgress=null;status=text("Загрузка модели…","Loading model…") }
         val loaded=try { measure(ProcessingStage.MODEL_LOAD) { IndexEngine.open(path.path,gpu=true,flash=true,mtp=model=="index" && mtp) } } catch(e:Exception) { indexLease?.close();indexLease=null;throw e }
         if(cancelled.get() || closed.get()) { loaded.close();error(text("Отменено","Cancelled")) }
-        engine=loaded;engineModel=model;ui { ready=true;preparingModel=false };return loaded
+        engine=loaded;engineModel=model;prefs.edit().remove("unfinishedAutomaticModelLoad").apply();ui { ready=true;preparingModel=false };return loaded
     }
     fun prepare() {
         val voice=mode=="voice"
@@ -1073,8 +1091,30 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         media.cancel();systemSpeech.cancel()
         worker.execute { releaseRecognition(invalidate=false) }
     }
-    fun unload() { if(busy)return;recognitionPreparation.invalidate();recognitionRevision++;worker.execute { releaseTranslation();releaseRecognition(invalidate=false);media.releaseSpeech() } }
-    fun trimMemory() { if(!closed.get()) { recognitionPreparation.invalidate();recognitionRevision++;worker.execute { releaseRecognition(invalidate=false);media.releaseSpeech() } } }
+    private val pendingResourceRelease=java.util.concurrent.atomic.AtomicInteger(0)
+    private fun releaseRuntimeCaches(translation:Boolean) {
+        if(closed.get())return
+        recognitionPreparation.invalidate();recognitionRevision++
+        if(translation)ready=false
+        val flags=if(translation)3 else 1
+        if(pendingResourceRelease.getAndUpdate { it or flags }!=0)return
+        worker.execute {
+            while(true) {
+                val next=pendingResourceRelease.getAndSet(0)
+                if(next==0)break
+                if(next and 2!=0)releaseTranslation()
+                releaseRecognition(invalidate=false);media.releaseSpeech()
+            }
+        }
+    }
+    fun unload() { if(!busy)releaseRuntimeCaches(translation=true) }
+    fun trimMemory(releaseTranslation:Boolean=false) {
+        if(closed.get())return
+        // Do not immediately reload under pressure. A fresh foreground or changed
+        // route may warm again; a user request can always load compatible assets.
+        automaticPreparationAttemptKey=preparationKey;automaticLoadAttempted=true
+        releaseRuntimeCaches(releaseTranslation)
+    }
     private fun retainMediaModels():Boolean {
         val info=ActivityManager.MemoryInfo()
         getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
@@ -1085,14 +1125,17 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         if(closed.get())return
         if(!busy && !recording && !previewProcessing && !retainMediaModels()) {
             val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
-            if(!recognitionReady || info.lowMemory || info.availMem<info.threshold*2)trimMemory()
+            if(!recognitionReady || info.lowMemory || info.availMem<info.threshold*2)trimMemory(releaseTranslation=info.lowMemory || info.availMem<info.threshold*2)
         }
         main.postDelayed(this,15_000)
     } }
-    fun foreground() { inForeground=true;main.removeCallbacks(memoryTicker);main.postDelayed(memoryTicker,15_000) }
+    fun foreground() {
+        if(!inForeground) { inForeground=true;requestWarmup() }
+        main.removeCallbacks(memoryTicker);main.postDelayed(memoryTicker,15_000)
+    }
     /** Finish releasing native mappings first, then start the FGS on main only while the
      * originating screen is still visible. Leaving the app cancels this handoff. */
-    private fun packageAction(visible:()->Boolean,launch:()->Unit) {
+    private fun packageAction(visible:()->Boolean,automatic:Boolean=false,onCancelled:()->Unit={},launch:()->Unit) {
         if(busy || recording)return
         calibrationCancelled.set(true)
         busy=true;cancelled.set(false);error=null;status=text("Подготовка моделей…","Preparing models…")
@@ -1103,12 +1146,27 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
                     automaticLoadAttempted=false
                     busy=false
                     if(cancelled.get() || !visible()) {
-                        error=text("Вернитесь в приложение и повторите действие.","Return to the app and try again.")
+                        if(cancelled.get() && inForeground)onCancelled()
+                        if(!automatic)error=text("Вернитесь в приложение и повторите действие.","Return to the app and try again.")
                     } else {
                         try { launch() } catch(e:Exception) { error=PackageMessages.display(e.message, uiLanguage) ?: text("Не удалось запустить загрузку.","Could not start the download.") }
                     }
                 }
             } catch(e:Exception) { ui { busy=false;error=e.message } }
+        }
+    }
+    private var approvedResumeAttempt:String?=null
+    internal fun hasApprovedResumableDownloads()=packages.approvedResumableIds().isNotEmpty()
+    internal fun tryResumeApprovedDownloads() {
+        if(!inForeground || busy || recording || probing || calibrating || chatBusy || !packages.restored.value)return
+        val network=DownloadAccess.snapshot(getApplication<Application>())
+        val ids=packages.approvedResumableIds(network.state)
+        if(ids.isEmpty())return
+        val key="$preparationGeneration|${network.state}|${network.handle}|${ids.joinToString(",")}"
+        if(approvedResumeAttempt==key)return
+        approvedResumeAttempt=key
+        packageAction({inForeground},automatic=true,onCancelled={ids.forEach(packages::revokeResume)}) {
+            PackageDownloads.resumeApproved(getApplication(),ids,network)
         }
     }
     internal fun startPackages(ids: List<String>, approved: DownloadNetwork?, visible: () -> Boolean, afterStart: () -> Unit) {
@@ -1375,7 +1433,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     }
     fun beginRecording(reverse:Boolean=false) {
         calibrationCancelled.set(true)
-        if(busy || recording || previewProcessing || !voiceReady || (reverse && manualPair==null))return
+        if(busy || recording || previewProcessing || !voiceCanStart || (reverse && manualPair==null))return
         if(!canRecord(if(reverse)target else currentSource))return
         try { cancelled.set(false);recordingPreview?.cancel();recordingPreview=null;previewMessage=null;stopPlayback();translatedAudio.remove("voice");audioRevision++;inputs["voice"]="";outputs["voice"]="";originalAudio=null;recognitionRouteNotice=null;recognitionBackend=null
             retry=null;importedAudioRetry=null;detectedSource=null
@@ -2187,7 +2245,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         // Opening the system browser temporarily backgrounds this activity.
         if(!chatBusy)cancel()
         stopPlayback()
-        trimMemory()
+        trimMemory(releaseTranslation=true)
     }
     override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);recorder.stop();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
 }

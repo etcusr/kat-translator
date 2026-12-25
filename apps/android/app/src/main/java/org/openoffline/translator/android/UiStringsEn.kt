@@ -15,6 +15,7 @@ internal object UiStringsEn {
         putAll(part9())
         putAll(part10())
         putAll(part11())
+        putAll(part12())
     } }
     private fun part0() = mapOf(
         " (оценка Index 9B: ~%.0f ток/с)" to " (Index 9B estimate: ~%.0f tokens/s)",
@@ -211,6 +212,7 @@ internal object UiStringsEn {
         "Выбирать язык вручную" to "Choose language manually",
         "Выбор другой модели освобождает память предыдущей. Скачанные файлы остаются на телефоне; удалить их можно отдельной кнопкой ниже." to "Choosing another model frees the previous model's memory. Downloaded files stay on your phone; use the buttons below to delete them.",
         "Выбрана" to "Selected",
+        "Выбранная модель распознавания не поддерживает исходный язык." to "The selected recognizer does not support the source language.",
         "Выбрано" to "Selected",
         "Выбрать исходный язык" to "Choose source language",
         "Выбрать направления" to "Choose directions",
@@ -218,9 +220,9 @@ internal object UiStringsEn {
         "Выбрать снимок без быстрой команды" to "Choose a screenshot without a shortcut",
         "Выбрать язык перевода" to "Choose target language",
         "Выбрать языки" to "Choose languages",
-        "Выгружать модели между этапами. Меньше расход памяти, но больше ожидание загрузки." to "Unload models between stages. Uses less memory but adds loading time.",
     )
     private fun part2() = mapOf(
+        "Выгружать модели между этапами. Меньше расход памяти, но больше ожидание загрузки." to "Unload models between stages. Uses less memory but adds loading time.",
         "Выгружать переводчик после простоя" to "Unload translator after idle time",
         "Выгрузить из памяти" to "Unload from memory",
         "Выделенный текст" to "Selected text",
@@ -320,9 +322,9 @@ internal object UiStringsEn {
         "Женский · нейтральный" to "Female · neutral",
         "Женский · тёплый" to "Female · warm",
         "Женский · яркий" to "Female · bright",
-        "Забыть разрешение и перейти в офлайн" to "Forget permission and switch to Offline",
     )
     private fun part3() = mapOf(
+        "Забыть разрешение и перейти в офлайн" to "Forget permission and switch to Offline",
         "Завершаю запись…" to "Finishing recording…",
         "Завершаю работу…" to "Quitting…",
         "Завершить запись" to "Finish recording",
@@ -365,6 +367,7 @@ internal object UiStringsEn {
         "Запуск озвучки измеряется программно; физическая задержка динамика отдельно не измерена." to "Playback start is measured in software; the speaker's physical latency is not measured separately.",
         "Запустить" to "Start",
         "Запустить камеру" to "Start camera",
+        "Заранее подготавливать скачанные модели при открытии или возврате в приложение. Если отключено или включена экономия памяти, модели загружаются автоматически при первом запросе." to "Warm installed models on opening or returning to the app. If disabled or memory saving is on, models load automatically on the first request.",
         "Заявлено авторами: " to "Advertised by the authors: ",
         "Здесь показаны голосовые и текстовые переводы за текущий запуск приложения. Переводы изображений в эти замеры не входят." to "Voice and text translations from this app session are shown here. Image translations are not included.",
         "Здесь появится перевод" to "Translation will appear here",
@@ -421,10 +424,10 @@ internal object UiStringsEn {
         "Компактная · запас памяти ограничен" to "Compact · limited memory headroom",
         "Компактная · меньше расход памяти" to "Compact · uses less memory",
         "Компактная альтернатива · для сравнения" to "Compact alternative · for comparison",
-        "Компактная замена сопоставимого качества пока не найдена. Модель перевода общая для нескольких языков." to "No smaller replacement of comparable quality has been verified yet. The translation model is shared across languages.",
-        "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B." to "Compact offline translation between English and Russian or Belarusian. For complex texts, try Index 9B.",
     )
     private fun part4() = mapOf(
+        "Компактная замена сопоставимого качества пока не найдена. Модель перевода общая для нескольких языков." to "No smaller replacement of comparable quality has been verified yet. The translation model is shared across languages.",
+        "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B." to "Compact offline translation between English and Russian or Belarusian. For complex texts, try Index 9B.",
         "Компактный офлайн-переводчик · меньше загрузка и расход памяти" to "Compact offline translator · smaller download and memory use",
         "Компонент импортирован. Импортируйте остальные или продолжите загрузку" to "Component imported. Import the remaining files or resume downloading",
         "Конфиденциальность" to "Privacy",
@@ -523,10 +526,10 @@ internal object UiStringsEn {
         "Не удалось завершить установку. Повторите попытку." to "Installation could not finish. Please try again.",
         "Не удалось загрузить Whisper. Освободите память и повторите." to "Could not load Whisper. Free up memory and try again.",
         "Не удалось загрузить модель. Попробуйте режим экономии памяти в настройках." to "Could not load the model. Try memory-saving mode in Settings.",
-        "Не удалось запустить загрузку." to "Could not start the download.",
-        "Не удалось измерить скорость чтения памяти." to "Couldn’t measure memory read speed.",
     )
     private fun part5() = mapOf(
+        "Не удалось запустить загрузку." to "Could not start the download.",
+        "Не удалось измерить скорость чтения памяти." to "Couldn’t measure memory read speed.",
         "Не удалось обработать формат записи микрофона." to "Could not process the microphone recording format.",
         "Не удалось обработать фрагмент. Попробуйте более короткую реплику." to "Could not process this segment. Try a shorter phrase.",
         "Не удалось озвучить часть тайского текста. Перевод сохранён." to "Part of the Thai text could not be read aloud. The translation has been kept.",
@@ -625,10 +628,10 @@ internal object UiStringsEn {
         "Озвучиваю…" to "Speaking…",
         "Озвучить оригинал" to "Read original aloud",
         "Озвучить перевод" to "Read translation aloud",
-        "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat." to "Speak the last completed text or voice translation in the current Kat session.",
-        "Озвучить последний перевод Kat" to "Speak last translation in Kat",
     )
     private fun part6() = mapOf(
+        "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat." to "Speak the last completed text or voice translation in the current Kat session.",
+        "Озвучить последний перевод Kat" to "Speak last translation in Kat",
         "Озвучка" to "Speech playback",
         "Озвучка готова" to "Voice ready",
         "Озвучка для языка «%@» не скачана. Нажмите, чтобы скачать." to "The %@ voice is not downloaded. Tap to download.",
@@ -727,10 +730,10 @@ internal object UiStringsEn {
         "Память: %.0f ГБ/с · GPU: %s · Index 9B с учётом нагрева: ~%.1f ток/с" to "Memory: %.0f GB/s · GPU: %s · Index 9B with thermal margin: ~%.1f tokens/s",
         "Память: %@ ГБ/с · GPU: %@ ГБ/с · Index 9B: ~%@ ток/с" to "Memory: %@ GB/s · GPU: %@ GB/s · Index 9B: ~%@ tokens/s",
         "Папка моделей" to "Models folder",
-        "Пауза" to "Pause",
-        "Первая подготовка распознавания может занять несколько минут. При смене языка может понадобиться загрузка другого распознавания." to "Preparing speech recognition for the first time can take several minutes. Changing the language may require loading a different recognizer.",
     )
     private fun part7() = mapOf(
+        "Пауза" to "Pause",
+        "Первая подготовка распознавания может занять несколько минут. При смене языка может понадобиться загрузка другого распознавания." to "Preparing speech recognition for the first time can take several minutes. Changing the language may require loading a different recognizer.",
         "Первая полная проверка моделей может занять некоторое время. При следующих запусках неизменённые файлы проверяются быстрее." to "The first full model check can take a while. Unchanged files are checked faster on subsequent launches.",
         "Первый фрагмент: %@" to "First output: %@",
         "Переведите выделенный текст или откройте поле быстрого ввода, если текст не передан." to "Translate selected text, or open quick input if no text is provided.",
@@ -829,10 +832,10 @@ internal object UiStringsEn {
         "Показывать диагностику" to "Show diagnostics",
         "Показывать на главном экране значок с расходом памяти и времени обработки." to "Show an icon on the main screen for memory usage and processing times.",
         "Полная политика конфиденциальности" to "Full privacy policy",
-        "Полный ответ: %@" to "Full response: %@",
-        "Поменять исходный и целевой языки, когда Kat завершит текущую работу." to "Swap the source and target languages when Kat finishes its current task.",
     )
     private fun part8() = mapOf(
+        "Полный ответ: %@" to "Full response: %@",
+        "Поменять исходный и целевой языки, когда Kat завершит текущую работу." to "Swap the source and target languages when Kat finishes its current task.",
         "Поменять языки Kat местами" to "Swap languages in Kat",
         "Поменять языки местами" to "Swap languages",
         "Порядок чтения" to "Reading order",
@@ -851,6 +854,7 @@ internal object UiStringsEn {
         "Предварительная подготовка" to "Initial preparation",
         "Предварительный перевод" to "Draft translation",
         "Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую." to "The previous automatic load did not finish. Prepare the model manually or choose another one.",
+        "Предыдущая автозагрузка прервалась. Модель будет загружена при следующем запросе." to "Previous automatic preparation was interrupted. The model will load on the next request.",
         "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти." to "The previous startup was interrupted. Kat will use less memory next time you prepare the models.",
         "Преобразование в ONNX: Will Wade" to "ONNX conversion: Will Wade",
         "При использовании MiLMMT-46 12B на iPhone 17 Pro iOS закрывала приложение из-за нехватки памяти. Для повседневного перевода выберите Index 9B или Qwen 9B. На других устройствах устойчивость 12B не подтверждена." to "iOS closed the app due to memory pressure when using MiLMMT-46 12B on iPhone 17 Pro. Choose Index 9B or Qwen 9B for everyday translation. Stability of 12B on other devices has not been verified.",
@@ -930,11 +934,11 @@ internal object UiStringsEn {
         "Размер файла — место в хранилище, а не расход RAM. При работе нужна дополнительная память для перевода, распознавания и озвучки. Общая RAM телефона не равна лимиту приложения." to "File size is storage space, not RAM usage. Translation, recognition and speech playback need additional working memory. Total phone RAM is not the app's memory limit.",
         "Разработчик Kat translator не собирает пользовательские данные через приложение. Тексты, записи голоса, изображения и переводы обрабатываются на устройстве и автоматически разработчику не передаются." to "The developer of Kat translator does not collect user data through the app. Text, voice recordings, images and translations are processed on your device and are not automatically sent to the developer.",
         "Разработчик Kat не получает ваши переводы." to "The Kat developer does not receive your translations.",
+    )
+    private fun part9() = mapOf(
         "Разрешено" to "Allowed",
         "Разрешены только HTTPS-загрузки" to "Only HTTPS downloads are allowed",
         "Разрешите Kat устанавливать приложения в настройках Android, затем снова нажмите «Установить обновление»." to "Allow Kat to install apps in Android settings, then tap Install update again.",
-    )
-    private fun part9() = mapOf(
         "Разрешите добавление снимков в Фото в настройках iPhone." to "Allow adding photos in iPhone Settings.",
         "Разрешите доступ к микрофону в настройках iPhone." to "Allow microphone access in iPhone Settings.",
         "Разрешите доступ к микрофону в настройках macOS." to "Allow microphone access in macOS settings.",
@@ -1032,11 +1036,11 @@ internal object UiStringsEn {
         "Скачать распознавание речи" to "Download speech recognition",
         "Скачать распознавание текста" to "Download text recognition",
         "Скачиваем обновление: %@%" to "Downloading update: %@%",
+    )
+    private fun part10() = mapOf(
         "Скачивание" to "Downloading",
         "Скачивание направлений…" to "Downloading directions…",
         "Скачивание этого направления пока недоступно; установите файлы вручную" to "Downloading this direction is not available yet; install the files manually",
-    )
-    private fun part10() = mapOf(
         "Скачиваю %@ · %@%" to "Downloading %@ · %@%",
         "Скачиваю выбранные пакеты…" to "Downloading selected packages…",
         "Скачиваю голоса…" to "Downloading voices…",
@@ -1134,11 +1138,11 @@ internal object UiStringsEn {
         "Удалить голос?" to "Delete voice?",
         "Удалить запись" to "Delete entry",
         "Удалить запись?" to "Delete entry?",
+    )
+    private fun part11() = mapOf(
         "Удалить пакет?" to "Delete package?",
         "Удалить скачанный файл" to "Discard downloaded file",
         "Удалить текст и аудио этой записи?" to "Delete this entry's text and audio?",
-    )
-    private fun part11() = mapOf(
         "Удалить файлы этой загрузки" to "Delete this batch’s files",
         "Удалить эту запись и сохранённые файлы?" to "Delete this entry and its saved files?",
         "Удаляю историю…" to "Deleting history…",
@@ -1236,6 +1240,8 @@ internal object UiStringsEn {
         "с" to "s",
         "символов" to "characters",
         "скачивается" to "downloading",
+    )
+    private fun part12() = mapOf(
         "установлено" to "installed",
         "→ средний · ˩ низкий · ↘ нисходящий · ˥ высокий · ↗ восходящий. Двоеточие удлиняет гласную." to "→ mid · ˩ low · ↘ falling · ˥ high · ↗ rising. A colon lengthens a vowel.",
     )

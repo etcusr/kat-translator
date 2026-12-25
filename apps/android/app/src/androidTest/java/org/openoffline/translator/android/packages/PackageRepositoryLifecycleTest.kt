@@ -134,6 +134,36 @@ class PackageRepositoryLifecycleTest {
         }
     }
 
+    @Test fun priorUnmeteredApprovalSurvivesOnlyInterruptedPartial() {
+        val root = Files.createTempDirectory(context.cacheDir.toPath(), "package-resume-").toFile()
+        val transfer = FixtureTransport()
+        val pack = transfer.packages.first()
+        var repository = newRepository(root, transfer)
+        try {
+            repository.approveUnmeteredResume(listOf(pack.id))
+            assertTrue(repository.approvedResumableIds().isEmpty())
+            val gate = transfer.blockNext(pack)
+            repository.start(pack.id)
+            assertTrue(gate.entered.await(10, TimeUnit.SECONDS))
+            repository.close()
+            gate.release.countDown()
+            awaitClosed(root)
+            repository = newRepository(root, transfer)
+            assertEquals(PackagePhase.PAUSED, repository.states.value[pack.id]?.phase)
+            assertEquals(listOf(pack.id),repository.approvedResumableIds(DownloadNetworkState.WIFI))
+            assertTrue(repository.approvedResumableIds(DownloadNetworkState.CELLULAR).isEmpty())
+            assertTrue(repository.approvedResumableIds(DownloadNetworkState.OFFLINE).isEmpty())
+            repository.pause(pack.id)
+            assertTrue(repository.approvedResumableIds(DownloadNetworkState.WIFI).isEmpty())
+        } finally {
+            repository.revokeResume(pack.id)
+            transfer.releaseAll()
+            repository.close()
+            awaitClosed(root)
+            root.deleteRecursively()
+        }
+    }
+
     @Test fun digestFailureCannotPublishAndImmediateRetryCanRecover() {
         withFixture { root, transfer, packs, repository ->
             val pack = packs.first()

@@ -117,8 +117,24 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     var sheet by rememberSaveable { mutableStateOf("") }
     // A repeat check may release the current model. Keep the results interactive
     // and only warm up the final model once the user leaves the wizard.
-    LaunchedEffect(restored,packageStates,state.automaticLoad,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
-        if(sheet!="setup")state.tryAutomaticPrepare()
+    LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
+        // Let an Activity result (audio/photo picker, permission) finish first on
+        // return; automatic warming must never consume the pending real request.
+        if(sheet.isEmpty() && !state.busy) {
+            kotlinx.coroutines.delay(350)
+            state.tryAutomaticPrepare()
+        }
+    }
+    // Existing foreground-service downloads keep running. Only a verified partial
+    // left by an interrupted previously approved unmetered transfer can resume;
+    // a new model, paused/cancelled transfer or metered network never starts here.
+    LaunchedEffect(restored,state.foregroundActive,state.preparationKey,state.busy,state.recording,state.probing,sheet) {
+        if(restored && state.foregroundActive && sheet.isEmpty() && !state.busy && !state.recording) {
+            while(state.hasApprovedResumableDownloads() && state.foregroundActive && !state.busy && !state.recording) {
+                state.tryResumeApprovedDownloads()
+                kotlinx.coroutines.delay(5000)
+            }
+        }
     }
     // Debounce foreground activity and package completion; calibration never uses user audio.
     LaunchedEffect(restored,packageStates,state.currentSource,state.mode,state.setupRecognizer,state.busy,state.recording,state.probing,sheet) {
@@ -225,9 +241,8 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             horizontalArrangement=Arrangement.spacedBy(8.dp,Alignment.End),
                             verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             if(WindowInsets.ime.getBottom(LocalDensity.current)>0)GlyphButton("keyboard",tr("Скрыть клавиатуру"),"keyboard.hide") { leaveInput() }
-                            if(!state.planEnabled && state.installed && !state.memorySaving && !state.modelReady)TextButton(onClick=state::prepare,modifier=Modifier.testTag("text.prepare")) { Text(tr("Подготовить модель","Prepare model")) }
-                            val ready=state.planEnabled || state.installed
-                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",state.input.isNotBlank() || !ready) { leaveInput();if(ready)state.translate() else open("models") }
+                            val ready=state.planEnabled || state.resolvedPairModel!=null
+                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",state.input.isNotBlank() || !ready) { leaveInput();if(ready)state.translate() else open("setup") }
                         }
                     } else VoiceWorkspace(state,::open) { original -> open(if(original)"original" else "translation") }
                 }
@@ -556,13 +571,15 @@ internal fun shareFile(context:Context,file:File,mime:String) {
             var confirm by remember { mutableStateOf(false) }
             Pill(tr("Разрешить отправку текста речи в ChatGPT"),"voice.consent",!state.busy) { confirm=true }
             if(confirm)PlanConsent(state,PlanMode.ONLINE) { confirm=false }
-        } else if(!state.voiceReady && !state.recording && (!state.onlineVoice || state.chatConnected)) {
-            val canPrepare=state.installed || state.onlineVoice
-            if(state.missingRecognition.isEmpty()) Pill(if(canPrepare)tr("Подготовить модель","Prepare model") else tr("Скачать модели для перевода","Download translation models"),"voice.prepare",!state.busy) {
-                if(canPrepare)state.prepare() else open("models")
+        } else if(!state.voiceCanStart && !state.recording && !state.busy && (!state.onlineVoice || state.chatConnected)) {
+            if(!state.onlineVoice && state.resolvedPairModel==null) {
+                Pill(tr("Скачать модели для перевода","Download translation models"),"voice.downloadTranslation",true) { open("setup") }
+            } else if(state.missingRecognition.isEmpty() && !state.canRecord(state.cameraSource)) {
+                Note(tr("Выбранная модель распознавания не поддерживает исходный язык.","The selected recognizer does not support the source language."))
+                TextButton(onClick={open("settings.speech")},modifier=Modifier.testTag("voice.recognitionSettings")) { Text(tr("Распознавание речи")) }
             }
         }
-        if(state.voiceReady || state.recording) {
+        if(state.voiceCanStart || state.recording) {
         val pair=state.manualPair
         val label=if(state.recording)tr("Остановить запись","Stop recording") else tr("Начать запись","Start recording")
         @Composable fun microphoneButton(id:String?) {
@@ -1197,7 +1214,7 @@ private const val settingsPrefix = "settings."
                     ToggleRow(tr("Экономия памяти"),state.memorySaving,tag="settings.memorySaving",action=state::changeMemorySaving)
                 }
                 SettingsHelp("memory") {
-                    Note(tr("Подготовить выбранную скачанную модель при открытии приложения. В режиме экономии памяти перевод загружается только перед запросом."))
+                    Note(tr("Заранее подготавливать скачанные модели при открытии или возврате в приложение. Если отключено или включена экономия памяти, модели загружаются автоматически при первом запросе.","Warm installed models on opening or returning to the app. If disabled or memory saving is on, models load automatically on the first request."))
                     Note(tr("Выгружать модели между этапами. Меньше расход памяти, но больше ожидание загрузки."))
                 }
                 SettingsGroup(tr("Интерфейс")) { ToggleRow(tr("Показывать диагностику"),state.showTechnical,tag="settings.technical",action=state::setTechnical) }

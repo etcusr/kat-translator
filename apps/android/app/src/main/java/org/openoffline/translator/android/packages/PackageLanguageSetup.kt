@@ -13,6 +13,15 @@ data class PackageLanguageSetup(
     val languages: List<String> get() = (primaryIds + targetIds).distinct()
     val pairs: List<Pair<String, String>> get() = primaryIds.flatMap { p -> targetIds.filter { it !in primaryIds }.map { p to it } }
     fun withActivePair(source: String, target: String) = copy(targetIds = (targetIds + source + target).distinct().filter { it !in primaryIds })
+    /** A repair wizard starts with the pair the user just selected; retain previous
+     * language coverage and never silently switch the active pair back to an old one. */
+    fun forSelectedPair(source:String,target:String):PackageLanguageSetup {
+        if(source==target || source=="auto" || target=="auto")return this
+        val extras=primaryIds.filter{it!=source && it!=target}
+        return copy(primaryId=source,extraPrimaryIds=extras,
+            targetIds=(listOf(target)+targetIds).distinct().filter{it!=source && it !in extras})
+    }
+
 
     fun plan(
         catalog: List<OfflinePackage>,

@@ -1278,5 +1278,20 @@
     "en": "Fluid Speech Pro · Preview",
     "es": "Fluid Speech Pro · versión preliminar",
     "tr": "Fluid Speech Pro · önizleme"
+  },
+  "Предыдущая автозагрузка прервалась. Модель будет загружена при следующем запросе.": {
+    "en": "Previous automatic preparation was interrupted. The model will load on the next request.",
+    "es": "La preparación automática anterior se interrumpió. El modelo se cargará en la próxima solicitud.",
+    "tr": "Önceki otomatik hazırlık kesildi. Model sonraki istekte yüklenecek."
+  },
+  "Выбранная модель распознавания не поддерживает исходный язык.": {
+    "en": "The selected recognizer does not support the source language.",
+    "es": "El reconocedor seleccionado no admite el idioma de origen.",
+    "tr": "Seçilen konuşma tanıma modeli kaynak dili desteklemiyor."
+  },
+  "Заранее подготавливать скачанные модели при открытии или возврате в приложение. Если отключено или включена экономия памяти, модели загружаются автоматически при первом запросе.": {
+    "en": "Warm installed models on opening or returning to the app. If disabled or memory saving is on, models load automatically on the first request.",
+    "es": "Preparar los modelos instalados al abrir o volver a la aplicación. Si se desactiva o se activa el ahorro de memoria, los modelos se cargan automáticamente con la primera solicitud.",
+    "tr": "Uygulamayı açarken veya uygulamaya dönerken yüklü modelleri önceden hazırla. Bu seçenek kapalıysa veya bellek tasarrufu açıksa modeller ilk istekte otomatik yüklenir."
   }
 }

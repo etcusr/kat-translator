@@ -98,9 +98,9 @@ class MainActivity : ComponentActivity() {
     }
     override fun onTrimMemory(level:Int) {
         super.onTrimMemory(level)
-        if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && ::translator.isInitialized)translator.trimMemory()
+        if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && ::translator.isInitialized)translator.trimMemory(releaseTranslation=level>=android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
     }
-    override fun onLowMemory() { super.onLowMemory();if(::translator.isInitialized)translator.trimMemory() }
+    override fun onLowMemory() { super.onLowMemory();if(::translator.isInitialized)translator.trimMemory(releaseTranslation=true) }
     override fun onStop() {
         if (::translator.isInitialized && !isChangingConfigurations) translator.background()
         super.onStop()

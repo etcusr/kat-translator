@@ -18,7 +18,7 @@
 
 **Android Text task return.** MainActivity saves the Text tab flag, a matching translation ID and the amount review flag. TranslatorState checks the history preference and looks up that ID after retention cleanup. It restores the result direction without changing the selected pair. The reader uses live workspace content. A recreated process does not refill the editor from the launch intent.
 
-**Android model loading.** `TranslatorState.changeAutomaticLoad` saves the launch preference. With memory saving on, flipping that switch cannot initiate a load. The text path acquires the selected translator on demand and releases its runtime and package lease after each request.
+**Android model loading.** Installed and verified assets are actionable regardless of native residency. With automatic preparation enabled, the active offline translation/voice route warms once per foreground or route generation when idle and memory/thermal headroom permits. Background or severe pressure releases native caches without removing packages. Disabled preparation or memory saving keeps first-request loading automatic; OCR/TTS load on use. A package that is genuinely missing opens the language setup for the selected pair, not a manual Prepare action. New downloads require consent. An interrupted, exact previously approved unmetered partial may resume in the foreground for up to 24 hours, after checking package identity, remaining bytes, storage and current network; manual pause/cancel/errors revoke the approval. Memory saving releases runtime/package leases after requests.
 
 **Android history.** `RetentionEditor` clears focus on `ImeAction.Done`. Retention settings and cleanup keep their existing save points.
 

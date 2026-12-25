@@ -24,13 +24,14 @@ class VoicePreparationLifecycleTest {
     }
     @Test fun whisperPreparedBeforeMicAndReloadedAcrossTextCameraAndPressure() {
         setup()
-        ui.onNodeWithTag("voice.record").assertDoesNotExist()
-        ui.onNodeWithTag("voice.prepare").performClick()
+        ui.onNodeWithTag("voice.record").assertExists()
+        ui.onNodeWithTag("voice.prepare").assertDoesNotExist()
+        ui.runOnIdle { state.prepare() }
         ui.waitUntil(90_000) { !state.busy }
         var loads=0;var translationLoads=0
         ui.runOnIdle {
             assertNull(state.error);assertTrue(state.voiceReady);assertEquals("i8mm",state.recognitionRuntime)
-            loads=state.recognitionLoads;translationLoads=state.voxLoadCount
+            loads=state.recognitionLoads;translationLoads=state.voxLoadCount;state.changeAutomaticLoad(true)
         }
         ui.onNodeWithTag("voice.record").assertExists()
         ui.onNodeWithTag("mode.text").performClick()
@@ -44,7 +45,7 @@ class VoicePreparationLifecycleTest {
         ui.waitUntil(60_000) { !state.busy && state.voiceReady }
         ui.runOnIdle { assertEquals(loads+2,state.recognitionLoads);state.trimMemory() }
         ui.waitUntil(20_000) { state.recognitionRuntime==null }
-        ui.onNodeWithTag("voice.record").assertDoesNotExist()
+        ui.onNodeWithTag("voice.record").assertExists()
         ui.runOnIdle {
             assertTrue(state.modelReady);assertFalse(state.recognitionReady);assertEquals(translationLoads,state.voxLoadCount)
             state.prepare();state.mode="text";state.mode="voice"
@@ -55,7 +56,7 @@ class VoicePreparationLifecycleTest {
     }
     @Test fun missingSelectedRecognizerNeverShowsMicrophone() {
         setup("missing-recognizer")
-        ui.onNodeWithTag("voice.prepare").performClick()
+        ui.runOnIdle { state.prepare() }
         ui.waitUntil(90_000) { !state.busy }
         ui.runOnIdle { assertNotNull(state.error);assertFalse(state.voiceReady);assertFalse(state.recognitionReady);assertNull(state.recognitionRuntime) }
         ui.onNodeWithTag("voice.record").assertDoesNotExist()
@@ -63,7 +64,7 @@ class VoicePreparationLifecycleTest {
     @Test fun memorySavingKeepsOnlyPreparedRecognitionUntilTabExit() {
         setup()
         ui.runOnIdle { state.changeMemorySaving(true) }
-        ui.onNodeWithTag("voice.prepare").performClick()
+        ui.runOnIdle { state.prepare() }
         ui.waitUntil(90_000) { !state.busy }
         ui.runOnIdle { assertNull(state.error);assertTrue(state.voiceReady);assertFalse(state.modelReady);assertEquals("i8mm",state.recognitionRuntime);state.mode="text" }
         ui.waitUntil(20_000) { state.recognitionRuntime==null }

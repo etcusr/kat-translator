@@ -1,0 +1,6 @@
+{
+  "en": "Installed models are prepared automatically when returning to the app or starting a translation, without tapping Prepare. Memory-saving mode loads models on demand; installed packages, preferences and history are retained. Previously approved interrupted downloads may resume on an eligible unmetered connection.",
+  "ru": "Установленные модели автоматически подготавливаются при возврате в приложение или начале перевода, без кнопки «Подготовить». В режиме экономии памяти модели загружаются по запросу; установленные пакеты, настройки и история сохраняются. Ранее одобренные прерванные загрузки могут продолжиться в подходящей безлимитной сети.",
+  "es": "Los modelos instalados se preparan automáticamente al volver a la aplicación o iniciar una traducción, sin pulsar Preparar. El modo de ahorro de memoria carga los modelos cuando se necesitan; se conservan los paquetes, las preferencias y el historial. Las descargas interrumpidas aprobadas previamente pueden continuar en una conexión sin límite elegible.",
+  "tr": "Yüklü modeller, Hazırla düğmesine basmadan uygulamaya dönüldüğünde veya çeviri başlatıldığında otomatik olarak hazırlanır. Bellek tasarrufu modunda modeller gerektiğinde yüklenir; paketler, tercihler ve geçmiş korunur. Önceden onaylanmış kesintiye uğrayan indirmeler uygun, ölçülmeyen bağlantıda devam edebilir."
+}

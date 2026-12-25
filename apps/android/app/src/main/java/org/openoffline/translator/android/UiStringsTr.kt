@@ -15,6 +15,7 @@ internal object UiStringsTr {
         putAll(part9())
         putAll(part10())
         putAll(part11())
+        putAll(part12())
     } }
     private fun part0() = mapOf(
         " (оценка Index 9B: ~%.0f ток/с)" to " (Index 9B tahmini: ~%.0f belirteç/sn)",
@@ -211,6 +212,7 @@ internal object UiStringsTr {
         "Выбирать язык вручную" to "Dili elle seç",
         "Выбор другой модели освобождает память предыдущей. Скачанные файлы остаются на телефоне; удалить их можно отдельной кнопкой ниже." to "Başka bir model seçmek önceki modelin belleğini boşaltır. İndirilen dosyalar telefonda kalır; silmek için aşağıdaki düğmeleri kullanın.",
         "Выбрана" to "Seçili",
+        "Выбранная модель распознавания не поддерживает исходный язык." to "Seçilen konuşma tanıma modeli kaynak dili desteklemiyor.",
         "Выбрано" to "Seçili",
         "Выбрать исходный язык" to "Kaynak dili seç",
         "Выбрать направления" to "Yönleri seç",
@@ -218,9 +220,9 @@ internal object UiStringsTr {
         "Выбрать снимок без быстрой команды" to "Kestirme olmadan ekran görüntüsü seç",
         "Выбрать язык перевода" to "Hedef dili seç",
         "Выбрать языки" to "Dilleri seç",
-        "Выгружать модели между этапами. Меньше расход памяти, но больше ожидание загрузки." to "Aşamalar arasında modelleri bellekten çıkarır. Daha az bellek kullanır ancak yükleme süresi ekler.",
     )
     private fun part2() = mapOf(
+        "Выгружать модели между этапами. Меньше расход памяти, но больше ожидание загрузки." to "Aşamalar arasında modelleri bellekten çıkarır. Daha az bellek kullanır ancak yükleme süresi ekler.",
         "Выгружать переводчик после простоя" to "Boşta kaldıktan sonra çevirmeni bellekten kaldır",
         "Выгрузить из памяти" to "Bellekten çıkar",
         "Выделенный текст" to "Seçili metin",
@@ -320,9 +322,9 @@ internal object UiStringsTr {
         "Женский · нейтральный" to "Kadın · nötr",
         "Женский · тёплый" to "Kadın · sıcak",
         "Женский · яркий" to "Kadın · parlak",
-        "Забыть разрешение и перейти в офлайн" to "İzni unut ve çevrimdışı moda geç",
     )
     private fun part3() = mapOf(
+        "Забыть разрешение и перейти в офлайн" to "İzni unut ve çevrimdışı moda geç",
         "Завершаю запись…" to "Kayıt tamamlanıyor…",
         "Завершаю работу…" to "Kapatılıyor…",
         "Завершить запись" to "Kaydı bitir",
@@ -365,6 +367,7 @@ internal object UiStringsTr {
         "Запуск озвучки измеряется программно; физическая задержка динамика отдельно не измерена." to "Oynatma başlangıcı yazılımla ölçülür; hoparlörün fiziksel gecikmesi ayrıca ölçülmez.",
         "Запустить" to "Başlat",
         "Запустить камеру" to "Kamerayı başlat",
+        "Заранее подготавливать скачанные модели при открытии или возврате в приложение. Если отключено или включена экономия памяти, модели загружаются автоматически при первом запросе." to "Uygulamayı açarken veya uygulamaya dönerken yüklü modelleri önceden hazırla. Bu seçenek kapalıysa veya bellek tasarrufu açıksa modeller ilk istekte otomatik yüklenir.",
         "Заявлено авторами: " to "Geliştiricilerin belirttiği: ",
         "Здесь показаны голосовые и текстовые переводы за текущий запуск приложения. Переводы изображений в эти замеры не входят." to "Bu uygulama oturumundaki ses ve metin çevirileri burada gösterilir. Görüntü çevirileri dahil değildir.",
         "Здесь появится перевод" to "Çeviri burada görünecek",
@@ -421,10 +424,10 @@ internal object UiStringsTr {
         "Компактная · запас памяти ограничен" to "Küçük · sınırlı ek bellek",
         "Компактная · меньше расход памяти" to "Küçük · daha az bellek kullanır",
         "Компактная альтернатива · для сравнения" to "Küçük alternatif · karşılaştırma için",
-        "Компактная замена сопоставимого качества пока не найдена. Модель перевода общая для нескольких языков." to "Benzer kalitede daha küçük bir alternatif henüz doğrulanmadı. Çeviri modeli diller arasında ortaktır.",
-        "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B." to "İngilizce ile Rusça veya Belarusça arasında çevrimdışı çeviri. Karmaşık metinler için Index 9B deneyin.",
     )
     private fun part4() = mapOf(
+        "Компактная замена сопоставимого качества пока не найдена. Модель перевода общая для нескольких языков." to "Benzer kalitede daha küçük bir alternatif henüz doğrulanmadı. Çeviri modeli diller arasında ortaktır.",
+        "Компактный офлайн-перевод с английского на русский и белорусский и обратно. Для сложных текстов попробуйте Index 9B." to "İngilizce ile Rusça veya Belarusça arasında çevrimdışı çeviri. Karmaşık metinler için Index 9B deneyin.",
         "Компактный офлайн-переводчик · меньше загрузка и расход памяти" to "Küçük çevrimdışı çevirmen · daha az indirme ve bellek kullanımı",
         "Компонент импортирован. Импортируйте остальные или продолжите загрузку" to "Bileşen içe aktarıldı. Kalan dosyaları içe aktarın veya indirmeye devam edin",
         "Конфиденциальность" to "Gizlilik",
@@ -523,10 +526,10 @@ internal object UiStringsTr {
         "Не удалось завершить установку. Повторите попытку." to "Kurulum tamamlanamadı. Yeniden deneyin.",
         "Не удалось загрузить Whisper. Освободите память и повторите." to "Whisper yüklenemedi. Belleği boşaltıp yeniden deneyin.",
         "Не удалось загрузить модель. Попробуйте режим экономии памяти в настройках." to "Model yüklenemedi. Ayarlar'dan bellek tasarrufu modunu deneyin.",
-        "Не удалось запустить загрузку." to "İndirme başlatılamadı.",
-        "Не удалось измерить скорость чтения памяти." to "Bellek okuma hızı ölçülemedi.",
     )
     private fun part5() = mapOf(
+        "Не удалось запустить загрузку." to "İndirme başlatılamadı.",
+        "Не удалось измерить скорость чтения памяти." to "Bellek okuma hızı ölçülemedi.",
         "Не удалось обработать формат записи микрофона." to "Mikrofonun kayıt biçimi işlenemedi.",
         "Не удалось обработать фрагмент. Попробуйте более короткую реплику." to "Bu bölüm işlenemedi. Daha kısa bir cümle deneyin.",
         "Не удалось озвучить часть тайского текста. Перевод сохранён." to "Tayca metnin bir bölümü okunamadı. Çeviri korundu.",
@@ -625,10 +628,10 @@ internal object UiStringsTr {
         "Озвучиваю…" to "Seslendiriliyor…",
         "Озвучить оригинал" to "Orijinali seslendir",
         "Озвучить перевод" to "Çeviriyi seslendir",
-        "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat." to "Mevcut Kat oturumundaki son tamamlanmış metin veya ses çevirisini seslendir.",
-        "Озвучить последний перевод Kat" to "Kat'taki son çeviriyi seslendir",
     )
     private fun part6() = mapOf(
+        "Озвучить последний готовый текстовый или голосовой перевод текущего сеанса Kat." to "Mevcut Kat oturumundaki son tamamlanmış metin veya ses çevirisini seslendir.",
+        "Озвучить последний перевод Kat" to "Kat'taki son çeviriyi seslendir",
         "Озвучка" to "Seslendirme",
         "Озвучка готова" to "Ses hazır",
         "Озвучка для языка «%@» не скачана. Нажмите, чтобы скачать." to "%@ sesi indirilmemiş. İndirmek için dokunun.",
@@ -727,10 +730,10 @@ internal object UiStringsTr {
         "Память: %.0f ГБ/с · GPU: %s · Index 9B с учётом нагрева: ~%.1f ток/с" to "Bellek: %.0f GB/sn · GPU: %s · ısınma payıyla Index 9B: ~%.1f belirteç/sn",
         "Память: %@ ГБ/с · GPU: %@ ГБ/с · Index 9B: ~%@ ток/с" to "Bellek: %@ GB/sn · GPU: %@ GB/sn · Index 9B: ~%@ belirteç/sn",
         "Папка моделей" to "Modeller klasörü",
-        "Пауза" to "Duraklat",
-        "Первая подготовка распознавания может занять несколько минут. При смене языка может понадобиться загрузка другого распознавания." to "Konuşma tanımanın ilk hazırlığı birkaç dakika sürebilir. Dil değişikliği başka bir tanıma motorunun yüklenmesini gerektirebilir.",
     )
     private fun part7() = mapOf(
+        "Пауза" to "Duraklat",
+        "Первая подготовка распознавания может занять несколько минут. При смене языка может понадобиться загрузка другого распознавания." to "Konuşma tanımanın ilk hazırlığı birkaç dakika sürebilir. Dil değişikliği başka bir tanıma motorunun yüklenmesini gerektirebilir.",
         "Первая полная проверка моделей может занять некоторое время. При следующих запусках неизменённые файлы проверяются быстрее." to "İlk tam model kontrolü biraz sürebilir. Değişmeyen dosyalar sonraki açılışlarda daha hızlı kontrol edilir.",
         "Первый фрагмент: %@" to "İlk çıktı: %@",
         "Переведите выделенный текст или откройте поле быстрого ввода, если текст не передан." to "Seçili metni çevirin veya metin verilmediyse hızlı giriş alanını açın.",
@@ -829,10 +832,10 @@ internal object UiStringsTr {
         "Показывать диагностику" to "Tanılamayı göster",
         "Показывать на главном экране значок с расходом памяти и времени обработки." to "Ana ekranda bellek kullanımı ve işlem süreleri için bir simge gösterir.",
         "Полная политика конфиденциальности" to "Gizlilik politikasının tamamı",
-        "Полный ответ: %@" to "Tam yanıt: %@",
-        "Поменять исходный и целевой языки, когда Kat завершит текущую работу." to "Kat mevcut işlemi bitirdiğinde kaynak ve hedef dilleri değiştirin.",
     )
     private fun part8() = mapOf(
+        "Полный ответ: %@" to "Tam yanıt: %@",
+        "Поменять исходный и целевой языки, когда Kat завершит текущую работу." to "Kat mevcut işlemi bitirdiğinde kaynak ve hedef dilleri değiştirin.",
         "Поменять языки Kat местами" to "Kat'ta dilleri değiştir",
         "Поменять языки местами" to "Dilleri değiştir",
         "Порядок чтения" to "Okuma sırası",
@@ -851,6 +854,7 @@ internal object UiStringsTr {
         "Предварительная подготовка" to "İlk hazırlık",
         "Предварительный перевод" to "Taslak çeviri",
         "Предыдущая автозагрузка не завершилась. Подготовьте модель вручную или выберите другую." to "Önceki otomatik yükleme tamamlanmadı. Modeli elle hazırlayın veya başka bir model seçin.",
+        "Предыдущая автозагрузка прервалась. Модель будет загружена при следующем запросе." to "Önceki otomatik hazırlık kesildi. Model sonraki istekte yüklenecek.",
         "Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти." to "Önceki başlatma yarıda kesildi. Kat modelleri yeniden hazırlarken daha az bellek kullanacak.",
         "Преобразование в ONNX: Will Wade" to "ONNX dönüşümü: Will Wade",
         "При использовании MiLMMT-46 12B на iPhone 17 Pro iOS закрывала приложение из-за нехватки памяти. Для повседневного перевода выберите Index 9B или Qwen 9B. На других устройствах устойчивость 12B не подтверждена." to "iPhone 17 Pro'da MiLMMT-46 12B kullanılırken iOS uygulamayı bellek yetersizliğinden kapattı. Günlük çeviri için Index 9B veya Qwen 9B'yi seçin. 12B'nin diğer cihazlardaki kararlılığı doğrulanmadı.",
@@ -930,11 +934,11 @@ internal object UiStringsTr {
         "Размер файла — место в хранилище, а не расход RAM. При работе нужна дополнительная память для перевода, распознавания и озвучки. Общая RAM телефона не равна лимиту приложения." to "Dosya boyutu depolama alanıdır, RAM kullanımı değildir. Çeviri, tanıma ve seslendirme için ek çalışma belleği gerekir. Telefonun toplam RAM'i uygulamanın bellek sınırı değildir.",
         "Разработчик Kat translator не собирает пользовательские данные через приложение. Тексты, записи голоса, изображения и переводы обрабатываются на устройстве и автоматически разработчику не передаются." to "Kat translator geliştiricisi uygulama aracılığıyla kullanıcı verisi toplamaz. Metinler, ses kayıtları, görüntüler ve çeviriler cihazınızda işlenir ve geliştiriciye otomatik olarak gönderilmez.",
         "Разработчик Kat не получает ваши переводы." to "Kat geliştiricisi çevirilerinizi almaz.",
+    )
+    private fun part9() = mapOf(
         "Разрешено" to "İzin verildi",
         "Разрешены только HTTPS-загрузки" to "Yalnızca HTTPS indirmelerine izin verilir",
         "Разрешите Kat устанавливать приложения в настройках Android, затем снова нажмите «Установить обновление»." to "Android ayarlarında Kat'e uygulama yükleme izni verin, ardından Güncellemeyi yükle'ye yeniden dokunun.",
-    )
-    private fun part9() = mapOf(
         "Разрешите добавление снимков в Фото в настройках iPhone." to "iPhone Ayarlar'ında fotoğraf eklemeye izin verin.",
         "Разрешите доступ к микрофону в настройках iPhone." to "iPhone Ayarlar'ında mikrofon erişimine izin verin.",
         "Разрешите доступ к микрофону в настройках macOS." to "macOS ayarlarından mikrofon erişimine izin verin.",
@@ -1032,11 +1036,11 @@ internal object UiStringsTr {
         "Скачать распознавание речи" to "Konuşma tanımayı indir",
         "Скачать распознавание текста" to "Metin tanımayı indir",
         "Скачиваем обновление: %@%" to "Güncelleme indiriliyor: %@%",
+    )
+    private fun part10() = mapOf(
         "Скачивание" to "İndiriliyor",
         "Скачивание направлений…" to "Yönler indiriliyor…",
         "Скачивание этого направления пока недоступно; установите файлы вручную" to "Bu yön henüz indirilemiyor; dosyaları elle yükleyin",
-    )
-    private fun part10() = mapOf(
         "Скачиваю %@ · %@%" to "%@ indiriliyor · %@%",
         "Скачиваю выбранные пакеты…" to "Seçili paketler indiriliyor…",
         "Скачиваю голоса…" to "Sesler indiriliyor…",
@@ -1134,11 +1138,11 @@ internal object UiStringsTr {
         "Удалить голос?" to "Ses silinsin mi?",
         "Удалить запись" to "Kaydı sil",
         "Удалить запись?" to "Kayıt silinsin mi?",
+    )
+    private fun part11() = mapOf(
         "Удалить пакет?" to "Paket silinsin mi?",
         "Удалить скачанный файл" to "İndirilen dosyayı sil",
         "Удалить текст и аудио этой записи?" to "Bu kaydın metni ve sesi silinsin mi?",
-    )
-    private fun part11() = mapOf(
         "Удалить файлы этой загрузки" to "Bu indirme grubunun dosyalarını sil",
         "Удалить эту запись и сохранённые файлы?" to "Bu kayıt ve kaydedilmiş dosyaları silinsin mi?",
         "Удаляю историю…" to "Geçmiş siliniyor…",
@@ -1236,6 +1240,8 @@ internal object UiStringsTr {
         "с" to "sn",
         "символов" to "karakter",
         "скачивается" to "indiriliyor",
+    )
+    private fun part12() = mapOf(
         "установлено" to "yüklü",
         "→ средний · ˩ низкий · ↘ нисходящий · ˥ высокий · ↗ восходящий. Двоеточие удлиняет гласную." to "→ orta · ˩ alçak · ↘ düşen · ˥ yüksek · ↗ yükselen. İki nokta ünlüyü uzatır.",
     )

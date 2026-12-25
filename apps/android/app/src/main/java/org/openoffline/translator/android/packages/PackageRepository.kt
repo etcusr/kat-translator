@@ -42,6 +42,32 @@ class PackageRepository internal constructor(
     private val storageLock = requireNotNull(lockChannel.tryLock()) { "Хранилище уже открыто другим загрузчиком" }
     val catalog: List<OfflinePackage> = catalogOverride ?: PackageCatalog.load(app.assets)
     private val byId = catalog.associateBy { it.id }
+    private val resumeApprovals=app.getSharedPreferences(
+        if(rootOverride==null)"kat.package.resume" else "kat.package.resume.test."+rootOverride.path.hashCode(),
+        Context.MODE_PRIVATE)
+    /** Persist only explicit unmetered consent for exact package contents and upper byte bound. */
+    internal fun approveUnmeteredResume(ids:Collection<String>) {
+        val editor=resumeApprovals.edit()
+        for(id in ids) {
+            val pack=byId[id] ?: continue
+            if(installedPath(id)==null && pack.id!=PackageCatalog.VOX_ID && pack.downloadBytes>0)
+                editor.putString(id,ApprovedTransferResume.Approval(identity(pack),pack.downloadBytes,System.currentTimeMillis()).encode())
+        }
+        editor.commit()
+    }
+    internal fun revokeResume(id:String){if(resumeApprovals.contains(id))resumeApprovals.edit().remove(id).commit()}
+    internal fun approvedResumableIds(network:DownloadNetworkState?=null):List<String> {
+        if(!restored.value)return emptyList()
+        val now=System.currentTimeMillis()
+        return catalog.filter { pack ->
+            val approval=ApprovedTransferResume.Approval.parse(resumeApprovals.getString(pack.id,null)) ?: return@filter false
+            installedPath(pack.id)==null && pack.unavailableReason==null &&
+                ApprovedTransferResume.mayResume(approval,identity(pack),pack.downloadBytes,
+                    states.value[pack.id]?.phase ?: PackagePhase.ABSENT,now) &&
+                (network==null || ApprovedTransferResume.networkPermits(maximumDownloadBytes(listOf(pack.id)),network))
+        }.map{it.id}
+    }
+
     private val mutableStates = MutableStateFlow(catalog.associate { it.id to PackageStatus(totalBytes = it.downloadBytes) })
     val states: StateFlow<Map<String, PackageStatus>> = mutableStates.asStateFlow()
     private val mutableRestored = MutableStateFlow(false)
@@ -108,12 +134,13 @@ class PackageRepository internal constructor(
     fun checkSpace(ids: Collection<String>) {
         spaceWarning(ids)?.let { error(it) }
     }
-    @Synchronized fun pause(id: String) { operations[id]?.let {
+    @Synchronized fun pause(id: String) { revokeResume(id);operations[id]?.let {
         it.stop = PackagePhase.PAUSED; it.transfer.disconnect()
         if (!it.running) operations.remove(id, it)
         byId[id]?.let { pack -> state(pack, PackagePhase.PAUSED, downloaded(pack)) }
     } }
     @Synchronized fun cancel(id: String) {
+        revokeResume(id)
         val op = operations[id]
         if (op != null) {
             op.stop = PackagePhase.ABSENT; op.transfer.disconnect()
@@ -131,6 +158,7 @@ class PackageRepository internal constructor(
     }
 
     fun remove(id: String) {
+        revokeResume(id)
         enqueue(id, allowUnavailable = true) { pack, _ ->
             synchronized(this) { check((leases[id] ?: 0) == 0) { "Модель используется. Сначала остановите перевод или озвучку" } }
             verifiedPaths.remove(id)
@@ -146,6 +174,7 @@ class PackageRepository internal constructor(
 
     /** Import a single model/archive or one component of a multipart package via the system picker. */
     fun importFile(id: String, uri: Uri) {
+        revokeResume(id)
         enqueue(id) { pack, operation ->
             val directory = downloadDirectory(pack).apply { mkdirs() }
             ensureSpace(pack)
@@ -415,6 +444,7 @@ class PackageRepository internal constructor(
         Files.move(source.toPath(), destination.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
     }
     @Synchronized private fun state(pack: OfflinePackage, phase: PackagePhase, bytes: Long = 0, message: String? = null) {
+        if(phase==PackagePhase.INSTALLED || phase==PackagePhase.ERROR)revokeResume(pack.id)
         mutableStates.value = mutableStates.value + (pack.id to PackageStatus(phase, bytes, pack.downloadBytes, message))
     }
     @Synchronized override fun close() {

@@ -119,7 +119,9 @@ class ColdOfflineModelTest {
         ui.onNodeWithTag("settings.memorySaving").assertIsOn().performClick()
         ui.onNodeWithTag("sheet.close").performClick()
         ui.onNodeWithTag("mode.text").performClick()
-        ui.onNodeWithTag("text.prepare").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("text.prepare").assertDoesNotExist()
+        ui.onNodeWithTag("text.source.input").performTextReplacement("Coffee costs five dollars.")
+        ui.onNodeWithTag("text.translate").performClick()
         ui.waitUntil(30_000) { !state.busy && state.modelReady }
         ui.runOnIdle { assertEquals(1, state.voxLoadCount) }
         deviceSettings()
@@ -134,7 +136,7 @@ class ColdOfflineModelTest {
             assertEquals(1, state.voxLoadCount)
             assertFalse(state.modelReady)
         }
-        report("manual preparation retained VoxNexus once, saving released it and hid Prepare")
+        report("lazy translation retained VoxNexus once; saving released it; no Prepare button")
     }
 
     private fun compare(saving: Boolean) {

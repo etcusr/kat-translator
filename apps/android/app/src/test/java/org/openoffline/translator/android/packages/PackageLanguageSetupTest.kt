@@ -11,6 +11,15 @@ class PackageLanguageSetupTest {
         return PackageCatalog.load { File(root, "assets/catalogs/$it").readText() }
     }
 
+    @Test fun repairSetupPreservesTheCurrentPairAndPreviouslySelectedLanguages() {
+        val old=PackageLanguageSetup("ru",listOf("en","fr"),extraPrimaryIds=listOf("de"))
+        val plan=old.forSelectedPair("fr","de")
+        assertEquals("fr",plan.primaryId)
+        assertEquals("de",plan.targetIds.first())
+        assertTrue(plan.languages.containsAll(old.languages))
+        assertTrue(("fr" to "de") in plan.pairs)
+        assertEquals(old,old.forSelectedPair("auto","de"))
+    }
     @Test fun bundledVoxUsesOneRecognizerAndBothVoicesWithoutDownloadingIndex() {
         val catalog=catalog()+PackageCatalog.voxPackage
         val setup=PackageLanguageSetup("ru",listOf("en"))

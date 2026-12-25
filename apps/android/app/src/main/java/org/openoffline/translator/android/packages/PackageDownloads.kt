@@ -31,10 +31,28 @@ object PackageDownloads {
         if (repository.maximumDownloadBytes(unique) > 0) {
             DownloadAccess.requireApproved(DownloadAccess.snapshot(context), approved, DownloadAccess.allowCellular(context))
         }
+        // A persistent approval covers only the exact packages already authorized on
+        // unmetered transport; never reuse cellular approval after an interruption.
+        if(approved?.state?.canDownload(false)==true)repository.approveUnmeteredResume(unique)
+        else unique.forEach(repository::revokeResume)
+        try { launchBatch(context,unique,approved?.state?.requiresCellularConsent==true) }
+        catch(e:Exception) { unique.forEach(repository::revokeResume);throw e }
+    }
+
+    /** Invoked from a visible foreground, never a background service restart. */
+    internal fun resumeApproved(context:Context,ids:List<String>,approved:DownloadNetwork) {
+        val repository=repository(context)
+        require(ids.isNotEmpty() && ids.all { it in repository.approvedResumableIds(approved.state) })
+        repository.checkSpace(ids)
+        if(repository.maximumDownloadBytes(ids)>0)DownloadAccess.requireApproved(DownloadAccess.snapshot(context),approved,false)
+        launchBatch(context,ids,false)
+    }
+
+    private fun launchBatch(context:Context,ids:List<String>,allowMetered:Boolean) {
         ContextCompat.startForegroundService(context, Intent(context, PackageDownloadService::class.java)
             .setAction(PackageDownloadService.START_BATCH)
-            .putExtra(PackageDownloadService.ALLOW_METERED, approved?.state?.requiresCellularConsent == true)
-            .putStringArrayListExtra(PackageDownloadService.PACKAGE_IDS, ArrayList(unique)))
+            .putExtra(PackageDownloadService.ALLOW_METERED, allowMetered)
+            .putStringArrayListExtra(PackageDownloadService.PACKAGE_IDS, ArrayList(ids)))
     }
 
     private fun launch(context: Context, action: String, id: String, uri: Uri? = null) {

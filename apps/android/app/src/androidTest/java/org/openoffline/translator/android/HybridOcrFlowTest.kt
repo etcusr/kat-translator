@@ -30,7 +30,7 @@ class HybridOcrFlowTest {
             ui.runOnIdle {
                 state=ViewModelProvider(ui.activity)[TranslatorState::class.java]
                 state.mode="text";state.setHistory(false);state.changeRecordImages(false);state.changeAutomaticSpeech(false)
-                state.selectTranslation("vox");state.chooseLanguage(target,false);state.chooseLanguage(source,true)
+                state.selectTranslation("vox");state.changeTwoWay(false);state.chooseLanguage(target,false);state.chooseLanguage(source,true)
                 state.mode="camera"
             }
             ui.waitUntil(30_000) { state.packages.restored.value }
