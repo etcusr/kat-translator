@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-[Download 0.7.5 (35) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.5) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+[Download 0.7.6 (36) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
@@ -15,6 +15,10 @@ Install the APK over the previous official app to keep your models, voices and h
 [Version 0.5.1 on Pixel 9 Pro](../../docs/benchmarks/android-vox-after-2026-12-16/README.md)
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
+
+## 0.7.6: Automatic model readiness
+
+Installed models are prepared automatically when returning to the app or starting a translation, without tapping Prepare. Memory-saving mode loads models on demand; installed packages, preferences and history are retained. Previously approved interrupted downloads may resume on an eligible unmetered connection. [Details](../../docs/publication/android-0.7.6-2026-12-25.md).
 
 ## 0.7.5: Quality-first speech Auto
 

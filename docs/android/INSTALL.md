@@ -2,7 +2,7 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.7.5 (35)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.5/kat-translator-0.7.5-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.5)
+[Download Kat 0.7.6 (36)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.6/kat-translator-0.7.6-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6)
 
 Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
@@ -24,7 +24,7 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`c09518f1edae242831baff40a0d47155f26b204f435865194295ea1d1a4b13e4`
+`f8096d8ebef06840d7de8a74ff7264962333e323782975a840caae7b9ea38e6e`
 
 ## Building on Apple Silicon
 

@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**25 December 2026 · [Android 0.7.6 (36)](publication/android-0.7.6-2026-12-25.md).** Signed APK fixes automatic model preparation after backgrounding, including on-demand loading in memory-saving mode. In-place update and verified model preservation passed on ARM64 emulator.
+
 **25 December 2026 · [Android 0.7.5 (35)](publication/android-0.7.5-2026-12-25.md).** Signed APK with quality-first Auto and clearer installed-model status. In-place update and verified model preservation passed on ARM64 emulator.
 
 **25 December 2026 · [Android 0.7.4 (34)](publication/android-0.7.4-2026-12-25.md).** Signed APK with adaptive Auto. In-place 33→34 with preferences preserved passed on ARM64 emulator.
@@ -406,7 +408,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.7.5 / code35**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.5). |
+| Android | **0.7.6 / code36**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.6). |
 | iPhone | **1.6.0 / build132**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), verified 24 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

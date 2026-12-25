@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.5",
-  "versionCode": 35,
+  "version": "0.7.6",
+  "versionCode": 36,
   "minSdk": 31,
   "abi": "arm64-v8a",
-  "size": 550138354,
-  "sha256": "c09518f1edae242831baff40a0d47155f26b204f435865194295ea1d1a4b13e4",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.5/kat-translator-0.7.5-arm64.apk",
+  "size": 550154738,
+  "sha256": "f8096d8ebef06840d7de8a74ff7264962333e323782975a840caae7b9ea38e6e",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.6/kat-translator-0.7.6-arm64.apk",
   "notes": {
-    "en": "Auto speech recognition now prioritizes measured accuracy, taking speed into account when the quality is comparable. It avoids excessive delays and keeps critical recognition errors out of automatic selection. The local model test uses verified real speech samples; your models, manual choices and history remain unchanged. The installed Fluid Speech Pro model is shown separately from the result recommended by the device test.",
-    "ru": "Автовыбор распознавания речи теперь отдаёт приоритет измеренному качеству, учитывая скорость при сопоставимой точности. Он избегает чрезмерных задержек и не выбирает модели с критическими ошибками распознавания. Локальный тест использует проверенные реальные образцы речи; модели, ручной выбор и история сохраняются. Установленная Fluid Speech Pro теперь обозначается отдельно от рекомендации теста устройства.",
-    "es": "La selección automática del reconocimiento de voz ahora prioriza la precisión medida, teniendo en cuenta la velocidad cuando la calidad es comparable. Evita las demoras excesivas y excluye los modelos con errores críticos de reconocimiento. La prueba local utiliza muestras de voz reales verificadas; se conservan los modelos, las opciones manuales y el historial. El modelo Fluid Speech Pro instalado se muestra por separado del resultado recomendado por la prueba del dispositivo.",
-    "tr": "Otomatik konuşma tanıma artık ölçülen doğruluğa öncelik verir ve kalite benzer olduğunda hızı dikkate alır. Aşırı gecikmeleri önler ve kritik tanıma hataları olan modelleri otomatik seçim dışında bırakır. Yerel test doğrulanmış gerçek konuşma örneklerini kullanır; modelleriniz, manuel seçimleriniz ve geçmişiniz korunur. Yüklü Fluid Speech Pro modeli, cihaz testinin önerdiği sonuçtan ayrı gösterilir."
+    "en": "Installed models are prepared automatically when returning to the app or starting a translation, without tapping Prepare. Memory-saving mode loads models on demand; installed packages, preferences and history are retained. Previously approved interrupted downloads may resume on an eligible unmetered connection.",
+    "ru": "Установленные модели автоматически подготавливаются при возврате в приложение или начале перевода, без кнопки «Подготовить». В режиме экономии памяти модели загружаются по запросу; установленные пакеты, настройки и история сохраняются. Ранее одобренные прерванные загрузки могут продолжиться в подходящей безлимитной сети.",
+    "es": "Los modelos instalados se preparan automáticamente al volver a la aplicación o iniciar una traducción, sin pulsar Preparar. El modo de ahorro de memoria carga los modelos cuando se necesitan; se conservan los paquetes, las preferencias y el historial. Las descargas interrumpidas aprobadas previamente pueden continuar en una conexión sin límite elegible.",
+    "tr": "Yüklü modeller, Hazırla düğmesine basmadan uygulamaya dönüldüğünde veya çeviri başlatıldığında otomatik olarak hazırlanır. Bellek tasarrufu modunda modeller gerektiğinde yüklenir; paketler, tercihler ve geçmiş korunur. Önceden onaylanmış kesintiye uğrayan indirmeler uygun, ölçülmeyen bağlantıda devam edebilir."
   }
 }

@@ -20,3 +20,10 @@ An exact interrupted prior explicitly approved unmetered transfer can resume in 
 - No physical device workload, microphone recording, personal data or production device/app changes. No runtime/model replacement, new downloads, public distribution, or performance claims from these tests.
 
 Normal release 0.7.6 (36) build/signing and signed 35→36 state-preservation evidence tracked separately from the candidate app.
+
+## Normal signed release acceptance
+
+- Normal production package `org.openoffline.translator.android` ARM64, version 0.7.6 (36), minSdk 31 / targetSdk 36, no acceptance suffix. Unsigned 549,777,723 bytes, SHA-256 `6395b0ffbd21633bd5a04e0de02c1ca9cc35ef0727d734a04ce6a84bc6b2dd8e`; release assemble, lint, both configured debug JVM suites (284 / 4 skips), 16KiB alignment PASS. Exact same source/runtime/model pins as candidate (apart from release version/package).
+- Official signed APK 550,154,738 bytes, SHA-256 `f8096d8ebef06840d7de8a74ff7264962333e323782975a840caae7b9ea38e6e`, prior signing certificate, v3 and 16KiB alignment independently verified during signing.
+- Actual offline in-place installation from signed public 35 to signed 36 in the disposable ARM64 emulator: no uninstallation, two model files and two receipt JSON hashes identical before, after update and after process restart. EN→RU settings, TinyASR route, the existing English/Russian neutral coffee translation and history date retained. Two HOME→return cycles in the same process exposed Start recording with no Prepare action. After opening the system audio picker and returning, signed 36 imported neutral RU speech and correctly displayed “The train departs at 5 o'clock.” No microphone or download was used. Force-stop and cold start in a different process again exposed Start recording without preparation prompt; hashes remained unchanged. PASS.
+- The owned disposable emulator was shut down and deleted. No user device modification. Publication remains a separate action.
