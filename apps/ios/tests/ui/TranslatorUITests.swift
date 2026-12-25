@@ -162,14 +162,11 @@ final class TranslatorUITests: XCTestCase {
         }
         print("KAT_Q8_VERIFIED")
         app.buttons["Готово"].tap()
-        if app.buttons["voice.prepare"].waitForExistence(timeout: 3) { app.buttons["voice.prepare"].tap() }
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         let importer = app.buttons["voice.import"]
         XCTAssertTrue(importer.waitForExistence(timeout: 240), app.debugDescription)
         for (index, name) in ["01-date", "02-time-first", "03-date-first", "04-long"].enumerated() {
-            if !importer.waitForExistence(timeout: 2), app.buttons["voice.prepare"].exists {
-                print("KAT_Q8_MANUAL_PREPARE_\(index)")
-                app.buttons["voice.prepare"].tap()
-            }
+            XCTAssertFalse(app.buttons["voice.prepare"].exists)
             XCTAssertTrue(importer.waitForExistence(timeout: 240))
             importer.tap()
             let file = app.cells.matching(NSPredicate(format: "label BEGINSWITH %@", name + ",")).firstMatch
@@ -342,8 +339,7 @@ final class TranslatorUITests: XCTestCase {
             app.launchArguments = arguments + ["-recognitionPreference", recognizer]
             app.launch()
             let record = app.buttons["voice.record"]
-            let prepare = app.buttons["voice.prepare"]
-            if prepare.waitForExistence(timeout: 5), prepare.isEnabled { prepare.tap() }
+            XCTAssertFalse(app.buttons["voice.prepare"].exists)
             XCTAssertTrue(record.waitForExistence(timeout: 180))
             // Exercise the Metal inference path before capture, including residency after use.
             app.segmentedControls.buttons["Текст"].tap()
@@ -450,8 +446,7 @@ final class TranslatorUITests: XCTestCase {
         shot("1-text")
         app.segmentedControls.buttons[labels.voice].tap()
         let record = app.buttons["voice.record"]
-        let prepare = app.buttons["voice.prepare"]
-        if prepare.waitForExistence(timeout: 3) && prepare.isEnabled { prepare.tap() }
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         XCTAssertTrue(record.waitForExistence(timeout: 180))
         shot("2-voice")
         app.buttons[labels.models].firstMatch.tap()
@@ -598,13 +593,13 @@ final class TranslatorUITests: XCTestCase {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
-        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "NO", "-appInterfaceLanguage", "en",
+        app.launchArguments = ["-languageSetupCompleted", "YES", "-automaticModelLoad", "YES", "-appInterfaceLanguage", "en",
             "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru",
             "-automaticLanguage", "NO", "-automaticSpeechVoice", "NO", "-memorySaving", "NO",
             "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-historyRecordImages", "NO"]
         app.launch(); defer { app.terminate() }
         let prepare = app.buttons["voice.prepare"], record = app.buttons["voice.record"]
-        XCTAssertTrue(prepare.waitForExistence(timeout: 90)); prepare.tap()
+        XCTAssertFalse(prepare.exists)
         XCTAssertTrue(record.waitForExistence(timeout: 90)); XCTAssertTrue(record.isEnabled)
         for _ in 0..<2 {
             app.segmentedControls.buttons["Camera"].tap()
@@ -619,7 +614,7 @@ final class TranslatorUITests: XCTestCase {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "voice-ready-after-camera"; shot.lifetime = .keepAlways; add(shot)
     }
-    @MainActor func testCameraDoesNotPreparePreviouslyUnloadedVoice() throws {
+    @MainActor func testCameraReturnsToLazyVoiceWithoutPrepareControl() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
@@ -627,12 +622,14 @@ final class TranslatorUITests: XCTestCase {
             "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru",
             "-automaticLanguage", "NO", "-memorySaving", "NO", "-historyRecordImages", "NO"]
         app.launch(); defer { app.terminate() }
-        XCTAssertTrue(app.buttons["voice.prepare"].waitForExistence(timeout: 90))
+        XCTAssertTrue(app.buttons["voice.record"].waitForExistence(timeout: 90))
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         app.segmentedControls.buttons["Camera"].tap()
         XCTAssertTrue(app.buttons["camera.close"].waitForExistence(timeout: 15))
         app.buttons["camera.close"].tap()
-        XCTAssertTrue(app.buttons["voice.prepare"].waitForExistence(timeout: 45))
-        XCTAssertFalse(app.buttons["voice.record"].exists)
+        XCTAssertTrue(app.buttons["voice.record"].waitForExistence(timeout: 45))
+        XCTAssertTrue(app.buttons["voice.record"].isEnabled)
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
     }
     @MainActor func testShortGreetingAutomaticLanguageOnPhone() throws {
         continueAfterFailure = false
@@ -747,9 +744,7 @@ final class TranslatorUITests: XCTestCase {
             "-selectedTranslationModel", "index-translate-9b-q4km", "-translationSource", "en", "-translationTarget", "ru", "-automaticLanguage", "NO", "-automaticSpeechText", "NO", "-memorySaving", "NO", "-historyRecordText", "NO", "-historyRecordAudio", "NO"]
         app.launch(); defer { app.terminate() }
         XCTAssertTrue(app.segmentedControls.buttons["Text"].waitForExistence(timeout: 60))
-        let prepare = app.buttons["voice.prepare"]
-        XCTAssertTrue(prepare.waitForExistence(timeout: 90))
-        XCTAssertEqual(prepare.label, "Translate")
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         app.segmentedControls.buttons["Text"].tap()
         let action = app.buttons["text.translate"]
         XCTAssertTrue(action.waitForExistence(timeout: 10))
@@ -967,7 +962,8 @@ final class TranslatorUITests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(ru)", "-automaticModelLoad", "NO", "-translationSource", "ru", "-translationTarget", "en"]
         defer { app.terminate(); app.launchArguments = []; app.launch() }
         app.launch()
-        XCTAssertTrue(app.buttons["Подготовить перевод"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["voice.record"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         app.segmentedControls.buttons["Текст"].tap()
         let editor = app.textViews["Текст оригинала"]
         for _ in 0..<5 { if editor.isHittable { break }; app.swipeUp() }
@@ -995,8 +991,9 @@ final class TranslatorUITests: XCTestCase {
         for pass in 0..<2 {
             let started = Date()
             app.launch()
-            let ready = app.buttons["Подготовить перевод"]
+            let ready = app.buttons["voice.record"]
             XCTAssertTrue(ready.waitForExistence(timeout: pass == 0 ? 240 : 30))
+            XCTAssertFalse(app.buttons["voice.prepare"].exists)
             let report = XCTAttachment(string: "restore pass \(pass): \(Date().timeIntervalSince(started)) seconds including app launch")
             report.name = "startup-cache-\(pass)"; report.lifetime = .keepAlways; add(report)
             if pass == 0 { app.terminate() }
@@ -2253,8 +2250,7 @@ final class TranslatorUITests: XCTestCase {
         let editor = app.textViews["Текст оригинала"]
         for _ in 0..<6 { if editor.isHittable { break }; app.swipeUp() }
         editor.tap(); editor.typeText("Di mana apotek terdekat?")
-        let prepare = app.buttons["Подготовить перевод"]
-        XCTAssertTrue(prepare.waitForExistence(timeout: 180)); prepare.tap()
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         let translate = app.buttons["Перевести"]
         XCTAssertTrue(translate.waitForExistence(timeout: 180)); translate.tap()
         expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: app.buttons["text.copy.target"])
@@ -2367,11 +2363,7 @@ final class TranslatorUITests: XCTestCase {
                 for _ in 0..<5 { if editor.isHittable { break }; app.swipeUp() }
                 editor.tap(); editor.typeText(fixture)
                 XCTAssertEqual(editor.value as? String, fixture)
-                let prepare = app.buttons["Подготовить перевод"]
-                if number == 0 {
-                    XCTAssertTrue(prepare.waitForExistence(timeout: 180))
-                    prepare.tap()
-                }
+                XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
                 let translate = app.buttons["Перевести"]
                 XCTAssertTrue(translate.waitForExistence(timeout: 180))
                 expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: translate)
@@ -2409,8 +2401,7 @@ final class TranslatorUITests: XCTestCase {
         for _ in 0..<5 { if editor.isHittable { break }; app.swipeUp() }
         editor.tap(); editor.typeText(fixture)
         XCTAssertEqual(editor.value as? String, fixture)
-        let prepare = app.buttons["Подготовить перевод"]
-        XCTAssertTrue(prepare.waitForExistence(timeout: 180)); prepare.tap()
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         let translate = app.buttons["Перевести"]
         XCTAssertTrue(translate.waitForExistence(timeout: 180)); translate.tap()
         let progress = app.descendants(matching: .any).matching(identifier: "translation.progress").firstMatch
@@ -2496,10 +2487,8 @@ final class TranslatorUITests: XCTestCase {
         app.launchArguments = ["-automaticModelLoad", "NO", "-recordingMode", "toggle", "-recordingSilenceSeconds", "1", "-historyRecordText", "NO", "-historyRecordAudio", "NO", "-automaticSpeechVoice", "NO"]
         app.launch()
         defer { app.terminate(); app.launchArguments = []; app.launch() }
-        let prepare = app.buttons["Подготовить перевод"]
         let record = app.buttons["voice.record"]
-        XCTAssertTrue(prepare.waitForExistence(timeout: 30) || record.exists)
-        if prepare.exists { prepare.tap() }
+        XCTAssertFalse(app.buttons["voice.prepare"].exists)
         XCTAssertTrue(record.waitForExistence(timeout: 180))
         record.tap()
         let pause = app.buttons["voice.pauseResume"]
@@ -2566,9 +2555,9 @@ final class TranslatorUITests: XCTestCase {
         app.buttons["Выбрать исходный язык"].tap(); app.buttons["Русский"].tap()
         app.buttons["Выбрать язык перевода"].tap(); app.buttons["Английский"].tap()
         let action = app.buttons["text.translate"]
-        expectation(for: NSPredicate(format: "label == %@ OR label == %@", "Подготовить перевод", "Перевести"), evaluatedWith: action)
+        expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
-        if action.label == "Подготовить перевод" { action.tap() }
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
         func reveal(_ element: XCUIElement) {
@@ -2622,9 +2611,9 @@ final class TranslatorUITests: XCTestCase {
         app.buttons["Выбрать исходный язык"].tap(); app.buttons["Русский"].tap()
         app.buttons["Выбрать язык перевода"].tap(); app.buttons["Английский"].tap()
         let action = app.buttons["text.translate"]
-        expectation(for: NSPredicate(format: "label == %@ OR label == %@", "Подготовить перевод", "Перевести"), evaluatedWith: action)
+        expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
-        if action.label == "Подготовить перевод" { action.tap() }
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
         func reveal(_ element: XCUIElement) {
@@ -2784,7 +2773,7 @@ final class TranslatorUITests: XCTestCase {
             editor.typeText(fixture.1)
             XCTAssertEqual(editor.value as? String, fixture.1)
             app.swipeDown()
-            if app.buttons["Подготовить перевод"].exists { app.buttons["Подготовить перевод"].tap() }
+            XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
             let translate = app.buttons["Перевести"]
             XCTAssertTrue(translate.waitForExistence(timeout: 120))
             translate.tap()
@@ -2862,7 +2851,7 @@ final class TranslatorUITests: XCTestCase {
         editor.tap(); editor.typeText("Привет как дела?")
         XCTAssertEqual(editor.value as? String, "Привет как дела?")
         app.swipeDown()
-        if app.buttons["Подготовить перевод"].exists { app.buttons["Подготовить перевод"].tap() }
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         XCTAssertTrue(app.buttons["Перевести"].waitForExistence(timeout: 120))
         app.buttons["Перевести"].tap()
         expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: app.buttons["Скопировать перевод"])
@@ -2891,7 +2880,7 @@ final class TranslatorUITests: XCTestCase {
         let editor = app.textViews["Текст оригинала"]
         editor.tap(); editor.typeText("Hello, please tell me where the railway station is. I would like to buy a ticket for tomorrow morning.")
         app.swipeDown()
-        if app.buttons["Подготовить перевод"].exists { app.buttons["Подготовить перевод"].tap() }
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         let translate = app.buttons["Перевести"]
         XCTAssertTrue(translate.waitForExistence(timeout: 120)); translate.tap()
         expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: app.buttons["Скопировать перевод"])
@@ -2938,9 +2927,9 @@ final class TranslatorUITests: XCTestCase {
         app.buttons["Выбрать исходный язык"].tap(); app.buttons["Русский"].tap()
         app.buttons["Выбрать язык перевода"].tap(); app.buttons["Английский"].tap()
         let action = app.buttons["text.translate"]
-        expectation(for: NSPredicate(format: "label == %@ OR label == %@", "Подготовить перевод", "Перевести"), evaluatedWith: action)
+        expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
-        if action.label == "Подготовить перевод" { action.tap() }
+        XCTAssertFalse(app.buttons["Подготовить перевод"].exists)
         expectation(for: NSPredicate(format: "label == %@", "Перевести"), evaluatedWith: action)
         waitForExpectations(timeout: 180)
         let editor = app.textViews["Текст оригинала"]

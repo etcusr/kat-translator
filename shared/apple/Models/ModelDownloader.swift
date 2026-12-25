@@ -92,6 +92,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     @Published private(set) var allowCellular = false
     private var cellularObserver: AnyCancellable?
     private var taskAllowsCellular: Bool?
+    private var automaticWiFiOnly = false
     var compactPack: CompactPack? {
         guard model.remoteURL.scheme == "kat-pack", let name = model.remoteURL.host else { return nil }
         return CompactPack(rawValue: name)
@@ -114,6 +115,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         var taskID: Int?
         var allowCellular: Bool
         var taskAllowsCellular: Bool?
+        var automaticWiFiOnly: Bool?
     }
     init(model: ModelDescriptor) {
         self.model = model
@@ -126,6 +128,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             try Self.prepareTransferRoot(transferRoot, dataRoot: Self.root)
             if let data = try? Data(contentsOf: recordURL), let record = try? JSONDecoder().decode(Record.self, from: data) {
                 state = record.state; storedTaskID = record.taskID; taskAllowsCellular = record.taskAllowsCellular
+                automaticWiFiOnly = record.automaticWiFiOnly ?? false
             }
         } catch { state.fail(error.localizedDescription, generation: state.generation) }
         allowCellular = DownloadAccessSettings.shared.allowCellular
@@ -139,7 +142,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
     private func persist() {
         do {
-            try JSONEncoder().encode(Record(state: state, taskID: storedTaskID, allowCellular: allowCellular, taskAllowsCellular: taskAllowsCellular))
+            try JSONEncoder().encode(Record(state: state, taskID: storedTaskID, allowCellular: allowCellular, taskAllowsCellular: taskAllowsCellular, automaticWiFiOnly: automaticWiFiOnly))
                 .write(to: recordURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
             // Keep the active session usable; expose that restoration cannot be guaranteed.
@@ -213,18 +216,21 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
         guard restored, !isManaging, installedURL == nil, ![.downloading, .checking].contains(state.phase) else { return }
         do {
             try checkSpace()
+            automaticWiFiOnly = RequiredDownloadPolicy.wiFiOnly(previous: automaticWiFiOnly, initiation: DownloadStartContext.initiation)
+            let cellularForTask = allowCellular && !automaticWiFiOnly
             if let pack = compactPack {
                 guard CompactPack.voxAvailable else { throw PipelineError.modelLoad }
                 state.start()
+                taskAllowsCellular = cellularForTask
                 persist()
                 let ticket = state.generation
-                packTask = Task { await self.acquire(pack, generation: ticket) }
+                packTask = Task { await self.acquire(pack, generation: ticket, allowCellular: cellularForTask) }
                 return
             }
             var resume: Data?
             // Resume data embeds the old URLRequest. Recreate it if permission changed;
             // otherwise enabling cellular would leave the old Wi-Fi-only request waiting.
-            if resuming && DownloadAccessItem.canResume(previousCellular: taskAllowsCellular, allowCellular: allowCellular) {
+            if resuming && DownloadAccessItem.canResume(previousCellular: taskAllowsCellular, allowCellular: cellularForTask) {
                 resume = try? Data(contentsOf: resumeURL)
                 guard resume != nil else { state.phase = .restartRequired; persist(); return }
             }
@@ -234,11 +240,11 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             else {
                 try? FileManager.default.removeItem(at: resumeURL)
                 var request = URLRequest(url: model.remoteURL)
-                request.allowsCellularAccess = allowCellular
-                request.allowsExpensiveNetworkAccess = allowCellular
+                request.allowsCellularAccess = cellularForTask
+                request.allowsExpensiveNetworkAccess = cellularForTask
                 task = session.downloadTask(with: request)
             }
-            taskAllowsCellular = allowCellular
+            taskAllowsCellular = cellularForTask
             task.taskDescription = String(state.generation)
             currentTask = task; storedTaskID = task.taskIdentifier
             if TranslationModel(rawValue: model.id) != nil || model.id == ModelDescriptor.turbo.id { DownloadNotifications.started(model.id) }
@@ -246,7 +252,7 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             persist(); task.resume()
         } catch { state.fail(error.localizedDescription, generation: state.generation); persist() }
     }
-    private func acquire(_ pack: CompactPack, generation: Int) async {
+    private func acquire(_ pack: CompactPack, generation: Int, allowCellular: Bool) async {
         let destination = stagingURL(generation: generation)
         defer { if generation == state.generation { packTask = nil } }
         do {

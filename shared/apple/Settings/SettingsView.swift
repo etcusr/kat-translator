@@ -2,6 +2,9 @@ import SwiftUI
 import OfflineCore
 struct SettingsView: View {
     @ObservedObject var model: AppModel
+    #if os(macOS) && KAT_DIRECT_UPDATES
+    @Environment(\.macDirectUpdater) private var macDirectUpdater
+    #endif
     @Bindable private var interfaceLanguage = AppInterfaceLanguage.shared
     @AppStorage("recordingMode") private var mode: RecordingMode = .toggle
     @AppStorage("recordingSilenceSeconds") private var silenceSeconds = SilenceMonitor.defaultTimeout
@@ -200,7 +203,7 @@ struct SettingsView: View {
                     }.font(AppPlatform.settingsRowFont).accessibilityIdentifier("settings.translationIdleMinutes").disabled(memorySaving)
                     #endif
                     Toggle(L10n.text("Экономия памяти"), isOn: $memorySaving).font(AppPlatform.settingsRowFont)
-                        .onChange(of: memorySaving) { _, _ in Task { await model.unload() } }
+                        .onChange(of: memorySaving) { _, _ in Task { await model.unload(); await model.resumeAutomaticPreparation() } }
                 } header: {
                     SettingsSectionHeader(L10n.text("Память"))
                 } footer: {
@@ -342,6 +345,20 @@ struct SettingsView: View {
                 } header: {
                     SettingsSectionHeader(L10n.text("О приложении"))
                 }
+                #if os(macOS) && KAT_DIRECT_UPDATES
+                if let updater = macDirectUpdater, updater.available {
+                    Section {
+                        MacDirectUpdateControls(updater: updater,
+                                                blocked: model.isShuttingDown || model.externalOperation,
+                                                checkTitle: L10n.text("Проверить обновления…"),
+                                                automaticTitle: L10n.text("Автоматически проверять обновления"),
+                                                identifierPrefix: "settings.updates")
+                            .font(AppPlatform.settingsRowFont)
+                    } header: {
+                        SettingsSectionHeader(L10n.text("Обновления приложения"))
+                    }
+                }
+                #endif
         }.formStyle(.grouped).katSettingsBackground()
     }
     private var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—" }

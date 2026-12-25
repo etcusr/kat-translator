@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                         model.background()
                     } else if phase == .active {
                         DownloadLiveActivity.refreshAfterLifecycleChange()
-                        Task { await model.history.refresh(); await model.loadAutomaticallyIfNeeded(); await model.processDeferredRecording() }
+                        Task { await model.history.refresh(); await model.resumeAutomaticPreparation(); await model.processDeferredRecording() }
                     }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in

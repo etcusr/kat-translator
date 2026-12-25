@@ -3,14 +3,22 @@ import Combine
 import Network
 import OfflineCore
 
+enum DownloadStartContext {
+    @TaskLocal static var initiation: DownloadInitiation?
+}
+
 @MainActor final class DownloadAccessSettings: ObservableObject {
     static let shared = DownloadAccessSettings()
     private let defaults: UserDefaults
     @Published var allowCellular: Bool {
         didSet { defaults.set(allowCellular, forKey: "allowCellularDownloads") }
     }
+    @Published var automaticRequiredWiFi: Bool {
+        didSet { defaults.set(automaticRequiredWiFi, forKey: "automaticRequiredWiFiDownloads") }
+    }
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults; allowCellular = defaults.bool(forKey: "allowCellularDownloads")
+        automaticRequiredWiFi = defaults.bool(forKey: "automaticRequiredWiFiDownloads")
     }
 }
 
@@ -65,12 +73,12 @@ import OfflineCore
     func request(_ items: [DownloadAccessItem], action: @escaping () -> Void) async {
         guard !checking, prompt == nil, approvedAction == nil else { return }
         let bytes = DownloadAccessItem.maximumDownloadBytes(items)
-        guard bytes > 0 else { action(); return }
+        guard bytes > 0 else { DownloadStartContext.$initiation.withValue(.userConfirmed) { action() }; return }
         checking = true
         let state = await network.currentState()
         checking = false
         guard !Task.isCancelled else { return }
-        if !state.requiresConfirmation { action(); return }
+        if !state.requiresConfirmation { DownloadStartContext.$initiation.withValue(.userConfirmed) { action() }; return }
         pendingAction = action; prompt = Prompt(maximumBytes: bytes)
     }
     func confirm(allowCellular: Bool) {
@@ -82,7 +90,7 @@ import OfflineCore
     func didDismiss() {
         let action = approvedAction
         approvedAction = nil; pendingAction = nil; prompt = nil
-        action?() // Start only after the sheet closes, including a navigation action.
+        DownloadStartContext.$initiation.withValue(.userConfirmed) { action?() } // Start only after the sheet closes.
     }
 }
 

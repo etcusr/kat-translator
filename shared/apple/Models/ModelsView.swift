@@ -235,6 +235,38 @@ struct ModelsView: View {
                 } else { Text(issue) }
             }
         }
+        if recognitionPreference == .automatic, model.adaptiveCalibrationAvailable {
+            Section {
+                if let profile = model.adaptiveCalibrationProfile {
+                    ForEach(profile.scores, id: \.engine) { score in
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text(score.engine.name)
+                                Spacer()
+                                if score.engine == model.adaptiveCalibratedEngine {
+                                    Image(systemName: "checkmark").foregroundStyle(KatTheme.accent)
+                                }
+                            }
+                            Text(verbatim: "WER " + score.wordErrorRate.formatted(.percent.precision(.fractionLength(1))) +
+                                 " · " + score.medianSeconds.formatted(.number.precision(.fractionLength(2))) + " s")
+                                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Text(L10n.text("Проверка скорости и качества") + " · " + L10n.text("Быстрая настройка"))
+                    .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                #if os(iOS)
+                Text(L10n.text("Измерения не меняют распознавание до проверки на устройстве."))
+                    .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                #else
+                Text(L10n.text("Авто: прежние правила для других языков, двухсторонней речи и длинной записи."))
+                    .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                #endif
+            } header: {
+                Text(L10n.text("Авто: короткие законченные записи"))
+            }
+            .accessibilityIdentifier("settings.recognition.adaptiveCalibration")
+        }
         KatPanelSection(L10n.text("Распознавание речи")) {
             if TinySpeech.available {
                 Text(L10n.text("С VoxNexus режим «Авто» выбирает tinyasr для поддерживаемых языков. Для остальных используются Whisper или Meta."))
@@ -305,6 +337,10 @@ struct ModelsView: View {
             #else
             Text(L10n.text("Модели выполняют перевод на iPhone. После скачивания сеть для перевода не нужна."))
             #endif
+            Toggle(L10n.text("Автоматически скачивать необходимые модели по Wi-Fi"), isOn: $downloadAccess.automaticRequiredWiFi)
+                .font(AppPlatform.settingsRowFont).accessibilityIdentifier("models.automaticRequiredWiFi")
+            Text(L10n.text("Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок."))
+                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
             Toggle(L10n.text("Разрешить мобильный интернет"), isOn: $downloadAccess.allowCellular).font(AppPlatform.settingsRowFont)
                 .accessibilityIdentifier("models.allowCellular")
             if coordinator.autoTranslation ? coordinator.autoPlan(coordinator.activeDownloadSetup).contains(.voxNexus) : coordinator.selectedTranslation == .voxNexus && CompactPack.voxAvailable {

@@ -32,3 +32,26 @@ public struct DownloadAccessItem: Sendable {
         previousCellular == allowCellular
     }
 }
+
+public enum DownloadInitiation: Sendable { case automaticWiFiOnly, userConfirmed }
+
+/// An eager transfer is a one-time request for a freshly selected missing
+/// asset, not a way to undo Pause/Cancel/Remove or silently retry failure.
+public enum RequiredDownloadPolicy {
+    public static func canStart(fresh: Bool, allLocal: Bool, includesUncachedODR: Bool,
+                                approved: Bool, network: DownloadNetworkState) -> Bool {
+        guard fresh else { return false }
+        if allLocal { return true }
+        return approved && !includesUncachedODR && (network == .wifi || network == .wired)
+    }
+
+    /// Keep a previously automatic request Wi-Fi-only through queue restoration
+    /// and relaunch. Only a later explicit user-confirmed transfer may change it.
+    public static func wiFiOnly(previous: Bool, initiation: DownloadInitiation?) -> Bool {
+        switch initiation {
+        case .automaticWiFiOnly: true
+        case .userConfirmed: false
+        case nil: previous
+        }
+    }
+}

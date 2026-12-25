@@ -712,8 +712,7 @@ struct CameraView: View {
             }
             if let error = model.error ?? translation.error {
                 if error == ImagePreparationError.missingModel.localizedDescription {
-                    if app.packages.routesByPair,
-                       app.packages.resolvedTranslation(source: model.source, target: model.target) == nil {
+                    if app.packages.resolvedTranslation(source: model.source, target: model.target) == nil {
                         PairTranslationDownload(packages: app.packages, source: model.source, target: model.target) {
                             openModels(.translation)
                         }
@@ -793,7 +792,7 @@ struct CameraView: View {
 
         }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity).background(.black).tint(KatTheme.accent).katDesktopControls()
             .onChange(of: app.packages.resolvedTranslation(source: model.source, target: model.target)) { _, ready in
-                guard ready != nil, app.packages.routesByPair, !router.enabled,
+                guard ready != nil, !router.enabled,
                       model.error == ImagePreparationError.missingModel.localizedDescription else { return }
                 Task { @MainActor in model.recognize() }
             }

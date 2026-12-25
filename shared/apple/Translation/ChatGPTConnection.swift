@@ -21,9 +21,15 @@ private struct PlanRecord: Codable, Sendable {
 
 private enum PlanStore {
     private static var query: [String:Any] {
-        [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Kat") + ".chatgpt",
-         kSecAttrAccount as String: "primary", kSecUseDataProtectionKeychain as String: true]
+        protectedQuery(service: (Bundle.main.bundleIdentifier ?? "Kat") + ".chatgpt", account: "primary")
+    }
+    static func protectedQuery(service: String, account: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+         kSecAttrAccount as String: account, kSecUseDataProtectionKeychain as String: true]
+    }
+    static func protectedFields(_ bytes: Data) -> [String: Any] {
+        [kSecValueData as String: bytes,
+         kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly]
     }
 
     static func read() throws -> PlanRecord? {
@@ -43,10 +49,7 @@ private enum PlanStore {
 
     static func write(_ value: PlanRecord) throws {
         guard let bytes = try? JSONEncoder().encode(value) else { throw PlanFailure.credentialStorage }
-        let fields: [String:Any] = [
-            kSecValueData as String: bytes,
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        ]
+        let fields = protectedFields(bytes)
         let status = SecItemUpdate(query as CFDictionary, fields as CFDictionary)
         if status == errSecItemNotFound {
             let added = SecItemAdd(query.merging(fields) { _, b in b } as CFDictionary, nil)
@@ -54,6 +57,61 @@ private enum PlanStore {
         } else if status != errSecSuccess { throw PlanFailure.credentialStoreFailure(status) }
     }
 }
+
+#if os(macOS) && KAT_DIRECT_UPDATES
+/// Packaging acceptance only. This executes before account/history/GUI
+/// initialization, shares the real protected query configuration, and can
+/// address only a UUID-scoped synthetic service, never the account record.
+enum MacDirectKeychainCanary {
+    static func runIfRequested(_ arguments: [String]) -> Int32? {
+        guard arguments.count >= 2, arguments[1] == "--kat-direct-keychain-canary" else { return nil }
+        guard arguments.count == 4, let uuid = UUID(uuidString: arguments[3]),
+              Bundle.main.bundleIdentifier == "org.openoffline.translator.mac" else { return 64 }
+        let id = uuid.uuidString.lowercased()
+        let query = PlanStore.protectedQuery(service: "org.openoffline.translator.mac.keychain-canary." + id, account: "synthetic")
+        let first = Data(("Kat canary v1 " + id).utf8), second = Data(("Kat canary v2 " + id).utf8)
+        func read() -> (OSStatus, Data?) {
+            var request = query; request[kSecReturnData as String] = true
+            var value: CFTypeRef?
+            let status = SecItemCopyMatching(request as CFDictionary, &value)
+            return (status, value as? Data)
+        }
+        func verified(_ bytes: Data) -> Bool {
+            let (status, value) = read()
+            return status == errSecSuccess && value == bytes
+        }
+        func failed(_ step: String, _ status: OSStatus) -> Int32 {
+            print("Direct DP canary \(step): FAIL (\(status))")
+            return 1
+        }
+        switch arguments[2] {
+        case "create":
+            let (before, _) = read()
+            guard before == errSecItemNotFound else { return failed("initial absence", before) }
+            let added = SecItemAdd(query.merging(PlanStore.protectedFields(first)) { _, b in b } as CFDictionary, nil)
+            guard added == errSecSuccess else { return failed("create", added) }
+            guard verified(first) else {
+                _ = SecItemDelete(query as CFDictionary); return failed("first read", read().0)
+            }
+            let changed = SecItemUpdate(query as CFDictionary, PlanStore.protectedFields(second) as CFDictionary)
+            guard changed == errSecSuccess, verified(second) else {
+                _ = SecItemDelete(query as CFDictionary); return failed("update/read", changed)
+            }
+            print("Direct DP canary add/read/update PASS")
+            return 0
+        case "verify-delete":
+            guard verified(second) else { return failed("relaunch read", read().0) }
+            let removed = SecItemDelete(query as CFDictionary)
+            guard removed == errSecSuccess else { return failed("delete", removed) }
+            let (after, _) = read()
+            guard after == errSecItemNotFound else { return failed("final absence", after) }
+            print("Direct DP canary relaunch/read/delete/absence PASS")
+            return 0
+        default: return 64
+        }
+    }
+}
+#endif
 
 private final class PlanTransport: NSObject, URLSessionTaskDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,

@@ -147,7 +147,40 @@ import Sparkle
         automaticChecks = updater.automaticallyChecksForUpdates
     }
 }
-/// SwiftUI menu items observe updater KVO state independently of the App scene.
+/// An optional reference to the single controller owned by KatMacApp. A missing
+/// updater (for example previews or hosted tests) never creates another one.
+private struct MacDirectUpdaterEnvironmentKey: EnvironmentKey {
+    static let defaultValue: MacDirectUpdater? = nil
+}
+extension EnvironmentValues {
+    var macDirectUpdater: MacDirectUpdater? {
+        get { self[MacDirectUpdaterEnvironmentKey.self] }
+        set { self[MacDirectUpdaterEnvironmentKey.self] = newValue }
+    }
+}
+
+/// Menu and About settings share the same KVO-backed controls and actions.
+struct MacDirectUpdateControls: View {
+    @ObservedObject var updater: MacDirectUpdater
+    let blocked: Bool
+    let checkTitle: String
+    let automaticTitle: String
+    let identifierPrefix: String
+
+    var body: some View {
+        if updater.available {
+            Button(checkTitle) { updater.check() }
+                .disabled(!updater.canCheck || blocked)
+                .accessibilityIdentifier(identifierPrefix + ".check")
+            Toggle(automaticTitle, isOn: Binding(
+                get: { updater.automaticChecks },
+                set: { updater.setAutomaticChecks($0) }))
+                .disabled(!updater.canCheck || blocked)
+                .accessibilityIdentifier(identifierPrefix + ".automatic")
+        }
+    }
+}
+
 struct MacDirectUpdateMenu: View {
     @ObservedObject var updater: MacDirectUpdater
     let blocked: Bool
@@ -156,12 +189,9 @@ struct MacDirectUpdateMenu: View {
 
     var body: some View {
         if updater.available {
-            Button(checkTitle) { updater.check() }
-                .disabled(!updater.canCheck || blocked)
-            Toggle(automaticTitle, isOn: Binding(
-                get: { updater.automaticChecks },
-                set: { updater.setAutomaticChecks($0) }))
-                .disabled(blocked)
+            MacDirectUpdateControls(updater: updater, blocked: blocked,
+                                    checkTitle: checkTitle, automaticTitle: automaticTitle,
+                                    identifierPrefix: "menu.updates")
             Divider()
         }
     }

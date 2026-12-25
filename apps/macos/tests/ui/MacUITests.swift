@@ -141,22 +141,23 @@ final class MacUITests: XCTestCase {
             XCTFail("Sample text did not reach the editor; translation was not started")
             return
         }
-        // The first press may only prepare the model; never press a temporary Cancel action.
+        // A single real Translate action must prepare the installed model
+        // and deliver a translation. Do not mask a manual-preparation regression
+        // by tapping repeatedly or accepting a Prepare label.
         let translate = app.buttons["text.translate"]
         let output = app.staticTexts["text.translation.text"]
         func done() -> Bool { output.exists && ((output.value as? String ?? "") + " " + output.label).lowercased().contains(expected) }
-        let allowedActions = try XCTUnwrap([
-            "ru": ["Подготовить перевод", "Перевести"],
-            "en": ["Prepare translation", "Translate"],
-            "es": ["Preparar traducción", "Traducir"],
-            "tr": ["Çeviriyi hazırla", "Çevir"]][language])
-        let deadline = Date().addingTimeInterval(240)
-        while !done() && Date() < deadline {
-            if translate.exists && translate.isEnabled && translate.isHittable && allowedActions.contains(translate.label) { translate.click() }
-            Thread.sleep(forTimeInterval: 3)
-        }
-        if !done() { shot("diagnostic-translation") }
-        XCTAssertTrue(done(), "translation did not appear")
+        let expectedAction = try XCTUnwrap([
+            "ru": "Перевести", "en": "Translate", "es": "Traducir", "tr": "Çevir"][language])
+        let actionable = XCTNSPredicateExpectation(predicate: NSPredicate { _,_ in
+            translate.exists && translate.isEnabled && translate.isHittable && translate.label == expectedAction
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [actionable], timeout: 180), .completed)
+        translate.click()
+        let completed = XCTNSPredicateExpectation(predicate: NSPredicate { _,_ in done() }, object: nil)
+        let result = XCTWaiter.wait(for: [completed], timeout: 240)
+        if result != .completed { shot("diagnostic-translation") }
+        XCTAssertEqual(result, .completed, "one Translate action must produce a result")
         shot("1-text")
         app.buttons["mode.voice"].click()
         shot("2-voice")

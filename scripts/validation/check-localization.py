@@ -36,6 +36,13 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
             continue
         source = path.read_text()
         for start, end, key, raw, args in module.literals(source):
+            # WER normalization treats ё/е as equivalent; these are corpus
+            # characters, not labels. Retain the audit for all other literals.
+            if path.name == 'AdaptiveASRCalibration.swift' and (
+                key == 'ё' and source[:start].endswith('.replacingOccurrences(of: ') or
+                key == 'е' and source[:start].endswith('.replacingOccurrences(of: "ё", with: ')
+            ):
+                continue
             # The hotel-name check compares ASR tokens, including Russian prepositions.
             if path.name == 'TinySpeechBackend.swift' and (
                 source[:start].endswith('prefix.text == ') or

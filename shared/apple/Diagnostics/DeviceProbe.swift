@@ -1,4 +1,7 @@
 import Foundation
+import Darwin
+import os
+import OfflineCore
 import Metal
 import MetalPerformanceShaders
 
@@ -163,5 +166,89 @@ enum DeviceProbe {
             total += elapsed; read += Double(bytes * 8)
         }
         return total > 0 ? read / total / 1e9 : -1
+    }
+}
+
+/// App-specific admission and cache for the conservative adaptive complete-audio route.
+@MainActor enum AppleAdaptiveASR {
+    private static let hardwareClass: String = {
+        var machine = utsname(); uname(&machine)
+        let size = MemoryLayout.size(ofValue: machine.machine)
+        let hardware = withUnsafePointer(to: &machine.machine) { pointer in
+            pointer.withMemoryRebound(to: CChar.self, capacity: size) { String(cString: $0) }
+        }
+        let info = ProcessInfo.processInfo
+        #if os(iOS)
+        let platform = "ios"
+        #else
+        let platform = "mac"
+        #endif
+        #if targetEnvironment(simulator)
+        let execution = "sim"
+        #else
+        let execution = "native"
+        #endif
+        let gpu = MTLCreateSystemDefaultDevice()?.name ?? "cpu"
+        return "\(platform)/\(execution)/\(hardware)/\(gpu)/\(info.physicalMemory)/\(info.processorCount)/\(info.operatingSystemVersionString)"
+    }()
+    private static let appVersion = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+        + "/" + (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "")
+    static func key(language: SpeechLanguage) -> AdaptiveASRKey {
+        AdaptiveASRKey(language: language, platformClass: hardwareClass, appVersion: appVersion,
+                       settingsIdentity: "fixed-short/whisper-repair=\(WhisperDateTimeRepair.isEnabled())")
+    }
+    static func memoryHeadroom() -> UInt64 {
+        #if os(iOS)
+        return UInt64(os_proc_available_memory())
+        #else
+        var pages = vm_statistics64_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<vm_statistics64_data_t>.size / MemoryLayout<integer_t>.size)
+        let capacity = Int(count)
+        let host = mach_host_self()
+        defer { mach_port_deallocate(mach_task_self_, host) }
+        let result = withUnsafeMutablePointer(to: &pages) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: capacity) {
+                host_statistics64(host, HOST_VM_INFO64, $0, &count)
+            }
+        }
+        var pageSize: vm_size_t = 0
+        guard result == KERN_SUCCESS, host_page_size(host, &pageSize) == KERN_SUCCESS else { return 0 }
+        // Count only actually free pages, not an optimistic reclaimable cache.
+        return UInt64(pages.free_count) * UInt64(pageSize)
+        #endif
+    }
+    static func admitted() -> Bool {
+        #if targetEnvironment(simulator) || !arch(arm64)
+        return false
+        #else
+        let info = ProcessInfo.processInfo
+        #if os(iOS)
+        let minimum: UInt64 = 8_000_000_000, headroom: UInt64 = 3_500_000_000
+        #else
+        let minimum: UInt64 = 16_000_000_000, headroom: UInt64 = 4_000_000_000
+        #endif
+        return info.physicalMemory >= minimum && memoryHeadroom() >= headroom && info.thermalState == .nominal
+            && !info.isLowPowerModeEnabled && !UserDefaults.standard.bool(forKey: "memorySaving")
+            && AppPlatform.isActive
+        #endif
+    }
+    private static func storageKey(_ key: AdaptiveASRKey) -> String { "adaptiveASR.complete." + key.language.rawValue }
+    static func saved(_ key: AdaptiveASRKey, defaults: UserDefaults = .standard) -> AdaptiveASRProfile? {
+        guard let data = defaults.data(forKey: storageKey(key)),
+              let value = try? JSONDecoder().decode(AdaptiveASRProfile.self, from: data),
+              value.complete, value.key == key else { return nil }
+        return value
+    }
+    static func save(_ value: AdaptiveASRProfile, expected: AdaptiveASRKey, defaults: UserDefaults = .standard) {
+        guard value.complete, value.key == expected, let data = try? JSONEncoder().encode(value) else { return }
+        defaults.set(data, forKey: storageKey(expected))
+    }
+    static func qualifiedPrior(_ language: SpeechLanguage) -> [AdaptiveASREngine: Double]? {
+        #if os(macOS) && arch(arm64)
+        return !WhisperDateTimeRepair.isEnabled() ? AdaptiveASRPolicy.macPrior(language) : nil
+        #else
+        // Exact Apple Q8/Tiny physical comparison has not passed the product gate.
+        return nil
+        #endif
     }
 }

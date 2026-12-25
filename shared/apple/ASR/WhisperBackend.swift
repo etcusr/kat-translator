@@ -23,7 +23,18 @@ enum WhisperError: LocalizedError {
         }
     }
 }
+/// Metal's initial pipeline compile is not interruptible. The process-local
+/// marker permits opportunistic diagnostics only after an ordinary real load
+/// has warmed the runtime. Never infer this from an earlier application run.
+private final class WhisperLoadState: @unchecked Sendable {
+    private let lock = NSLock()
+    private var initialized = false
+    var isWarm: Bool { lock.lock(); defer { lock.unlock() }; return initialized }
+    func markInitialized() { lock.lock(); initialized = true; lock.unlock() }
+}
 final class WhisperBackend: ASRBackend, @unchecked Sendable {
+    private static let loadState = WhisperLoadState()
+    static var hasInitializedInProcess: Bool { loadState.isWarm }
     private let queue = DispatchQueue(label: "org.openoffline.whisper", qos: .userInitiated)
     private var context: OpaquePointer?
     private let lock = NSLock()
@@ -43,7 +54,7 @@ final class WhisperBackend: ASRBackend, @unchecked Sendable {
                 #endif
                 self.context = whisper_init_from_file_with_params(modelURL.path, params)
                 if self.context == nil { continuation.resume(throwing: WhisperError.load) }
-                else { continuation.resume() }
+                else { Self.loadState.markInitialized(); continuation.resume() }
             }
         }
     }

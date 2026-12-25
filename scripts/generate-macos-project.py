@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Generate a separate native macOS project without changing the iOS project."""
 from pathlib import Path
-import plistlib, shutil, sys, subprocess, os, runpy
+import plistlib, shutil, sys, subprocess, os, runpy, re
 root=Path(__file__).resolve().parent.parent
 store_project=os.environ.get('KAT_MAC_STORE_PROJECT')
 profile_name=os.environ.get('KAT_MAC_PROFILE','modern')
 project_dir=os.environ.get('KAT_MAC_PROJECT_DIR')
 direct_updates=os.environ.get('KAT_MAC_DIRECT_UPDATES') == '1'
+provisioned_direct=os.environ.get('KAT_MAC_PROVISIONED_DIRECT') == '1'
+if provisioned_direct:
+    direct_team=os.environ.get('KAT_APPLE_TEAM_ID', '')
+    if store_project or not project_dir or not re.fullmatch(r'[A-Z0-9]{10}',direct_team):
+        raise SystemExit('Provisioned Direct requires an isolated non-Store project and existing Apple team')
+    if Path(project_dir).resolve().parent != root/'.build':
+        raise SystemExit('Provisioned Direct must be generated in .build/')
 if direct_updates and (store_project or profile_name != 'modern' or not project_dir):
     raise SystemExit('Direct updates require an isolated modern public Direct project')
 if direct_updates:
@@ -24,7 +31,7 @@ if public_native_value:
         if not (public_native/item).exists():
             raise SystemExit('Missing public remapped runtime: '+item)
 
-if not store_project:
+if not store_project and not provisioned_direct:
     signing_identity=runpy.run_path(str(root/'scripts/mac-signing.py'))['resolve_identity']()
     signing_config=(update_dir/'macos-signing.xcconfig' if direct_updates else root/'.build/macos-signing.xcconfig')
     signing_config.parent.mkdir(parents=True,exist_ok=True)
@@ -101,13 +108,13 @@ objects[ns['product']]['path']='Kat translator.app'
 objects[ns['project']]['targets']=[ns['target']]
 objects[ns['products']]['children']=[ns['product']]
 python_include='$(KAT_REPO_ROOT)/'+mac_profile['python']+'/include/python3.11'
-if not store_project:
+if not store_project and not provisioned_direct:
  signing_ref=obj('mac-signing-config',isa='PBXFileReference',lastKnownFileType='text.xcconfig',path=str(signing_config.relative_to(root)),sourceTree='<group>')
  objects[ns['main']]['children'].append(signing_ref)
 for name in ['Debug','Release']:
  settings=objects[uid('project'+name)]['buildSettings'];settings.pop('IPHONEOS_DEPLOYMENT_TARGET',None);settings.update(SDKROOT='macosx',MACOSX_DEPLOYMENT_TARGET=mac_profile['deployment'],ARCHS='arm64')
  objects[uid('target'+name)].pop('baseConfigurationReference',None)
- if not store_project:objects[uid('target'+name)]['baseConfigurationReference']=signing_ref
+ if not store_project and not provisioned_direct:objects[uid('target'+name)]['baseConfigurationReference']=signing_ref
  objects[uid('target'+name)]['buildSettings']={
  'PRODUCT_NAME':'Kat translator','PRODUCT_BUNDLE_IDENTIFIER':'org.openoffline.translator.mac','INFOPLIST_FILE':mac_info,'KAT_MAC_PROFILE':profile_name,'GENERATE_INFOPLIST_FILE':'NO','CODE_SIGN_IDENTITY':'$(KAT_MAC_SIGNING_IDENTITY)','CODE_SIGN_STYLE':'Manual','ENABLE_HARDENED_RUNTIME':'NO','CODE_SIGN_ENTITLEMENTS':'$(KAT_REPO_ROOT)/apps/macos/KatMac.entitlements','SUPPORTED_PLATFORMS':'macosx','ENABLE_APP_SANDBOX':'NO','SWIFT_OBJC_BRIDGING_HEADER':'$(KAT_REPO_ROOT)/shared/apple/ASR/BridgingHeader.h','ENABLE_USER_SCRIPT_SANDBOXING':'NO',
  'HEADER_SEARCH_PATHS':['$(inherited)','$(KAT_REPO_ROOT)/Dependencies/build/headers','$(KAT_REPO_ROOT)/shared/native/TranslationRuntime','$(KAT_REPO_ROOT)/Dependencies/build/macos/headers','$(KAT_REPO_ROOT)/Dependencies/build/macos/headers',python_include],
@@ -116,6 +123,17 @@ for name in ['Debug','Release']:
  'OTHER_LDFLAGS':['$(inherited)','-lc++','-framework','Accelerate','-framework','Metal','-framework','Foundation','-framework','CoreML'],
  'LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/../Frameworks']}
 ns['attach_tinyasr']([objects[uid('target'+n)]['buildSettings'] for n in ('Debug','Release')], ['macosx'])
+if provisioned_direct:
+ for name in ('Debug','Release'):
+  objects[uid('target'+name)]['buildSettings'].update({
+    'CODE_SIGN_STYLE':'Automatic','CODE_SIGN_IDENTITY':'Apple Development',
+    'DEVELOPMENT_TEAM':direct_team,'ENABLE_HARDENED_RUNTIME':'YES',
+    'CODE_SIGN_ENTITLEMENTS':'$(KAT_REPO_ROOT)/apps/macos/KatMacDirectProvisioned.entitlements'})
+ # Official Direct archive only: unlink debug/OSO paths from the already
+ # generated main executable, after link/dSYM and before final CodeSign.
+ # Do not edit a previously signed artifact or remove global exports.
+ phase=objects[ns['identity_phase']]
+ phase['shellScript']='set -e\n'+phase['shellScript']+'\nif [ "$ACTION" = install ] && [ "$CONFIGURATION" = Release ]; then\n    binary="$TARGET_BUILD_DIR/$EXECUTABLE_PATH"\n    test -f "$binary"\n    /usr/bin/xcrun strip -S -x "$binary"\n    echo "Kat Direct main pre-sign privacy strip complete"\nfi\n'
 if direct_updates:
  for name in ['Debug','Release']:
   settings=objects[uid('target'+name)]['buildSettings']

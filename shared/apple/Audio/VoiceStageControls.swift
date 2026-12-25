@@ -53,7 +53,7 @@ struct VoiceStageControls: View {
     private func mic(reverse: Bool, language: SpeechLanguage?) -> some View {
         let diameter = micDiameter
         return VStack(spacing: 2) {
-            RecordButton(mode: recordingMode, enabled: !busy && model.isVoiceReady && model.voiceLanguageIssue == nil && (!model.onlineVoice || account.connected),
+            RecordButton(mode: recordingMode, enabled: !busy && model.canPrepareVoice && (!model.onlineVoice || account.connected),
                          recording: recorder.isRecording, starting: recorder.starting || model.preparingRecording,
                          processing: session.isBusy && !recorder.isRecording || model.finishing || model.importingAudio,
                          paused: recorder.isPaused, speaking: session.isSpeaking,
@@ -78,11 +78,7 @@ struct VoiceStageControls: View {
         #endif
     }
     private var needsRecognition: Bool {
-        #if os(iOS)
         model.voiceLanguageIssue != nil
-        #else
-        false
-        #endif
     }
     private var stageHeight: CGFloat {
         #if os(macOS)
@@ -100,7 +96,7 @@ struct VoiceStageControls: View {
     }
     var body: some View {
         VStack(spacing: 16) {
-            if !packages.restored || (!session.isReady && busy) || session.isPreparingRecognition {
+            if !packages.restored || (!model.preparingRecording && ((!session.isReady && busy) || session.isPreparingRecognition)) {
                 ModelPreparationView(checking: !packages.restored,
                     status: !packages.restored ? L10n.text("Проверяю модели…") : status,
                     canCancel: session.isBusy || model.importingAudio, cancel: model.cancel)
@@ -115,8 +111,7 @@ struct VoiceStageControls: View {
                 // The language section groups all downloads in one scrollable area.
                 EmptyView()
                 #else
-                if packages.routesByPair,
-                   let source = model.languages.runtimeSource, let target = model.languages.runtimeTarget {
+                if let source = model.languages.runtimeSource, let target = model.languages.runtimeTarget {
                     PairTranslationDownload(packages: packages, source: source, target: target, configure: showModels)
                 } else {
                     Button(L10n.text("Скачать модели для перевода"), action: showModels)
@@ -128,10 +123,6 @@ struct VoiceStageControls: View {
             } else if model.onlineVoice && account.onlineBlocked && !busy {
                 // ChatPlanSwitch above owns sign-in, progress and retries.
                 EmptyView()
-            } else if !session.isReady || (!model.isVoiceReady && !busy) {
-                Button(prepareTitle) { Task { await model.load(resultMode: .voice) } }
-                    .katPrimaryAction().foregroundStyle(.black).fontWeight(.semibold).disabled(busy)
-                    .accessibilityIdentifier("voice.prepare")
             } else {
                 HStack(spacing: actionSpacing) {
                     #if os(macOS)
@@ -218,7 +209,7 @@ struct VoiceStageControls: View {
             if packages.whisper.installedURL == nil {
                 InlineDownload(packages: packages, files: [packages.whisper],
                     title: L10n.text("Определять язык автоматически") + " · Whisper",
-                    id: "voice.downloadWhisper", progressTitle: "Whisper") {
+                    id: "voice.downloadWhisper", progressTitle: "Whisper", automaticRequired: false) {
                         requestedDialog = pair
                         packages.start(.recognition(.whisper))
                     }.frame(maxWidth: 420)
@@ -255,11 +246,5 @@ struct VoiceStageControls: View {
             .buttonStyle(.bordered).controlSize(.large)
             .accessibilityIdentifier("voice.cancel")
     }
-    private var prepareTitle: String {
-        #if os(iOS)
-        L10n.text("Подготовить микрофон")
-        #else
-        L10n.text("Подготовить перевод")
-        #endif
-    }
+
 }

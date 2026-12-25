@@ -616,7 +616,7 @@ public struct ConversationFields: Sendable {
         return !fallback || generation != id || request != router.generation || Task.isCancelled
     }
     public func run(audio: CapturedAudio?, text: String = "", source requestedSource: SpeechLanguage?, target requestedTarget: SpeechLanguage? = nil, speakResult: Bool = true, inputMode: String, thermal: String, preview: RecordingPreviewResult? = nil, stoppedAt: Double? = nil, recordedSeconds: Double? = nil, processingMode: String = "after-stop", fallbackReason: String? = nil, verifyPreview: Bool = false, resultMode: ConversationMode? = nil, originalRecording: CapturedAudio? = nil,
-                    microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, correcting: Correction? = nil) async {
+                    microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, correcting: Correction? = nil, adaptiveRecognition: AdaptiveASREngine? = nil) async {
         guard isReady, !isBusy, unloading == nil, let files else { return }
         generation += 1; let id = generation
         if correcting == nil, resultMode != .quick { discardDirectionRetry() }
@@ -688,17 +688,59 @@ public struct ConversationFields: Sendable {
                 if let audio, !audio.samples.isEmpty {
                     if memorySaving, mtLoaded { await translator.unload(); mtLoaded = false }
                     try check(id)
-                    let recognitionURL = try files.recognitionURL(for: source)
-                    if asrLoaded && loadedASRURL != recognitionURL { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
-                    try check(id)
-                    if !asrLoaded { let t = now; stage = L10n.text("Загружаю распознавание…"); try await asr.load(modelURL: recognitionURL); asrLoaded = true; loadedASRURL = recognitionURL; metric.asrLoadSeconds = now - t }
-                    try check(id); stage = requestedSource == nil ? L10n.text("Определяю язык и распознаю…") : L10n.text("Распознаю речь…")
-                    if verifyPreview { stage = L10n.text("Проверяю распознанный текст…") }
-                    let verificationStart = now
+                    let baselineURL = try files.recognitionURL(for: source)
+                    // The owner supplies a qualified, cached hint only for its
+                    // requested Auto mode. Recheck the entire request boundary here.
+                    let hint: AdaptiveASREngine? = AdaptiveASRPolicy.qualifiesForShortAudio(language: requestedSource,
+                        duration: originalRecording?.durationSeconds ?? audio.durationSeconds,
+                        fixedSingleDirection: pair == nil && activeMode == .voice && correcting == nil,
+                        local: microphone == nil, hasPreview: preview != nil || verifyPreview) ? adaptiveRecognition : nil
+                    let candidateURL: URL? = hint.flatMap {
+                        switch $0 {
+                        case .tinyEast: return files.compactASR[TinyASRPack.east.id]
+                        case .whisper: return files.asr
+                        }
+                    }
+                    let selectedURL = hint.flatMap { engine in candidateURL.flatMap { engine.matches($0) ? $0 : nil } } ?? baselineURL
+                    var verificationStart = now
+                    @MainActor func decode(_ url: URL, qualified: AdaptiveASREngine?) async throws -> ASRResult {
+                        if asrLoaded && loadedASRURL != url { await asr.unload(); asrLoaded = false; loadedASRURL = nil }
+                        try check(id)
+                        if !asrLoaded {
+                            let t = now; stage = L10n.text("Загружаю распознавание…")
+                            try await asr.load(modelURL: url); asrLoaded = true; loadedASRURL = url
+                            metric.asrLoadSeconds = (metric.asrLoadSeconds ?? 0) + now - t
+                        }
+                        try check(id)
+                        stage = requestedSource == nil ? L10n.text("Определяю язык и распознаю…") : L10n.text("Распознаю речь…")
+                        if verifyPreview { stage = L10n.text("Проверяю распознанный текст…") }
+                        verificationStart = now
+                        let result = try await asr.transcribe(audio, language: source)
+                        try check(id)
+                        if let qualified, let source {
+                            guard result.engineID == qualified.modelID, result.language == source,
+                                  AdaptiveASRPolicy.usable(result.text, language: source) else { throw PipelineError.noSpeech }
+                        }
+                        return result
+                    }
                     let result: ASRResult
-                    do { result = try await asr.transcribe(audio, language: source) }
-                    catch PipelineError.unsupportedLanguage where pair != nil {
+                    do {
+                        result = try await decode(selectedURL, qualified: hint.flatMap { $0.matches(selectedURL) ? $0 : nil })
+                    } catch PipelineError.unsupportedLanguage where pair != nil {
                         throw PipelineError.textNeedsLanguage
+                    } catch {
+                        try check(id)
+                        // No cross-route retries for ordinary/manual requests or
+                        // cancellation. A qualified short-audio route may retry
+                        // only the other already-installed exact baseline once.
+                        if case PipelineError.cancelled = error { throw error }
+                        guard !(error is CancellationError), hint != nil, selectedURL != baselineURL,
+                              let baseline = AdaptiveASREngine.allCases.first(where: { $0.matches(baselineURL) }) else { throw error }
+                        await asr.unload() // partial native load can retain state
+                        asrLoaded = false; loadedASRURL = nil
+                        try check(id)
+                        metric.fallbackReason = "adaptive-recognition-fallback"
+                        result = try await decode(baselineURL, qualified: baseline)
                     }
                     metric.recognitionModelID = result.engineID
                     try check(id)
@@ -878,6 +920,9 @@ public struct ConversationFields: Sendable {
                 if memorySaving, mtLoaded { await translator.unload(); mtLoaded = false }
                 try check(id)
                 if files.voice(target) == nil { speechNotice = target.hasVoice ? L10n.text("Скачайте голос в настройках, чтобы озвучить перевод.") : L10n.text("Для этого языка пока доступен перевод без озвучки.") }
+                if metric.fallbackReason == "adaptive-recognition-fallback" {
+                    speechNotice = [speechNotice, L10n.text("Авто: использована резервная модель распознавания.")].compactMap { $0 }.joined(separator: "\n")
+                }
                 if microphone == nil, files.translationModel == .voxNexus {
                     let findings = try await VoxReview.checkResponsive(sourceText, translation: translatedText,
                         source: source, target: target)
@@ -1329,7 +1374,7 @@ public extension ConversationPipeline {
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
                       requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool = false,
-                      microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil) async {
+                      microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, adaptiveRecognition: AdaptiveASREngine? = nil) async {
         let id = generation
         if let microphone, !microphone.isCurrent || recordingPreview != nil {
             if recordingPreview != nil { cancel() }
@@ -1346,7 +1391,7 @@ public extension ConversationPipeline {
         await run(audio: verifying ? audio : CapturedAudio(samples: tail), source: source, target: target, speakResult: speakResult,
                   inputMode: inputMode, thermal: thermal, preview: prepared, stoppedAt: stoppedAt,
                   recordedSeconds: audio.durationSeconds, processingMode: preview == nil ? (requestedPreview ? "preview-fallback" : "after-stop") : (verifying ? "during-recording-verified" : "during-recording"),
-                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone, pair: pair)
+                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone, pair: pair, adaptiveRecognition: preview == nil ? adaptiveRecognition : nil)
     }
 }
 

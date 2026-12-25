@@ -1,6 +1,210 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Авто: использована резервная модель распознавания.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: the fallback speech recognition model was used."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авто: использована резервная модель распознавания."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: se utilizó el modelo de reconocimiento de voz alternativo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik: yedek konuşma tanıma modeli kullanıldı."
+          }
+        }
+      }
+    },
+    "Проверяю установленные распознаватели…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing installed speech recognizers…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяю установленные распознаватели…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probando los reconocedores instalados…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklü konuşma tanıyıcıları test ediliyor…"
+          }
+        }
+      }
+    },
+    "Проверка скорости и качества": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test speed and quality"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка скорости и качества"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar velocidad y calidad"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız ve kaliteyi test et"
+          }
+        }
+      }
+    },
+    "Измерения не меняют распознавание до проверки на устройстве.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These measurements don’t change recognition until device testing is complete."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измерения не меняют распознавание до проверки на устройстве."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas mediciones no cambian el reconocimiento hasta completar las pruebas en el dispositivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz testleri tamamlanana kadar bu ölçümler tanımayı değiştirmez."
+          }
+        }
+      }
+    },
+    "Авто: прежние правила для других языков, двухсторонней речи и длинной записи.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: other languages, two-way speech, and long recordings use the existing rules."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авто: прежние правила для других языков, двухсторонней речи и длинной записи."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: los demás idiomas, la voz bidireccional y las grabaciones largas utilizan las reglas existentes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik: diğer diller, çift yönlü konuşma ve uzun kayıtlar mevcut kuralları kullanır."
+          }
+        }
+      }
+    },
+    "Авто: короткие законченные записи": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: short completed recordings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авто: короткие законченные записи"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto: grabaciones breves completas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik: kısa tamamlanmış kayıtlar"
+          }
+        }
+      }
+    },
+    "Обновления приложения": {
+      "comment": "macOS Direct About update section; same title as Android",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App updates"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновления приложения"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones de la aplicación"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama güncellemeleri"
+          }
+        }
+      }
+    },
     "Проверить обновления…": {
       "comment": "macOS Direct updater menu",
       "extractionState": "manual",
@@ -19502,6 +19706,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekran Kaydı izni ver…"
+          }
+        }
+      }
+    },
+    "Автоматически скачивать необходимые модели по Wi-Fi": {
+      "comment": "UI. Apple required model download consent",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically download required models over Wi-Fi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически скачивать необходимые модели по Wi-Fi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar automáticamente los modelos necesarios por Wi-Fi"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerekli modelleri Wi-Fi üzerinden otomatik indir"
+          }
+        }
+      }
+    },
+    "Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок.": {
+      "comment": "UI. Apple required model download consent",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected languages and models only. Automatic downloads do not use cellular data."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los idiomas y modelos seleccionados. Las descargas automáticas no usan datos móviles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçilen diller ve modeller. Otomatik indirmeler mobil veriyi kullanmaz."
           }
         }
       }

@@ -127,6 +127,9 @@ def prepare(args):
         raise ValueError("Unexpected Developer ID signing team")
     if not re.search(r"flags=0x[0-9a-f]+\([^)]*\bruntime\b[^)]*\)", detail):
         raise ValueError("Hardened runtime is required")
+    # Do not stage/sign an update that cannot access its protected sign-in
+    # record. A valid Developer ID signature alone is not sufficient.
+    run("python3", ROOT/"scripts/validation/check-macos-direct-keychain.py", app, "--team", args.team)
     assessment = run("spctl", "--assess", "--type", "execute", "-vv", app)
     if "source=Notarized Developer ID" not in assessment:
         raise ValueError("Not notarized")

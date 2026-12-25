@@ -169,7 +169,7 @@ struct CameraView: View, Equatable {
         // state change re-renders, resubscribes and replays forever (a 100% CPU loop seen on iPhone).
         .onReceive(packages.$selectedTranslation.dropFirst().removeDuplicates()) { _ in packageState &+= 1 }
         .onChange(of: packages.resolvedTranslation(source: model.source, target: model.target)) { _, ready in
-            guard ready != nil, packages.routesByPair, model.active, !access.enabled,
+            guard ready != nil, model.active, !access.enabled,
                   model.error == L10n.text("Сначала скачайте модель перевода в разделе «Модели».") else { return }
             Task { await model.changedOptions() }
         }

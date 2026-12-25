@@ -81,6 +81,9 @@ struct PackageHintButton: View {
     /// Opens the package's card; without it the hint downloads in place and shows progress itself.
     var open: ((PackageShortcut) -> Void)? = nil
     @StateObject private var request = DownloadRequest()
+    @ObservedObject private var consent = DownloadAccessSettings.shared
+    @ObservedObject private var network = DownloadNetworkMonitor.shared
+    @Environment(\.scenePhase) private var scenePhase
     var body: some View {
         let missing = packages.missingFiles(for: shortcut)
         let progress = packages.downloadProgress(for: shortcut)
@@ -95,10 +98,28 @@ struct PackageHintButton: View {
         .buttonStyle(.plain)
         .disabled(request.checking || !packages.restored || (open == nil && (progress != nil || missing.isEmpty)))
         .accessibilityIdentifier("hint.package")
+        .task(id: automaticTrigger(missing)) {
+            guard open != nil, case .recognition = shortcut else { return }
+            await packages.startAutomaticallyRequired(missing, blocked: progress != nil || packages.recognition.busyID != nil) {
+                packages.start(shortcut)
+            }
+        }
         .sheet(item: Binding(get: { request.prompt }, set: { if $0 == nil && request.prompt != nil { request.cancel() } }), onDismiss: request.didDismiss) { prompt in
             DownloadAccessPrompt(request: request, maximumBytes: prompt.maximumBytes)
         }
     }
+    private func automaticTrigger(_ files: [ModelDownloader]) -> String {
+        requiredDownloadTrigger(files, blocked: packages.recognition.busyID != nil || packages.downloadingAll || packages.cancellingBatch,
+                                restored: packages.restored, consent: consent.automaticRequiredWiFi,
+                                network: network.state, phase: scenePhase)
+    }
+}
+
+/// Only transfer identity/state changes wake the task, not every byte update.
+@MainActor private func requiredDownloadTrigger(_ files: [ModelDownloader], blocked: Bool, restored: Bool,
+                                     consent: Bool, network: DownloadNetworkState, phase: ScenePhase) -> String {
+    files.map { "\($0.model.id):\($0.state.phase.rawValue):\($0.state.generation):\($0.installedURL != nil)" }.joined(separator: "|")
+        + "|\(blocked)|\(restored)|\(consent)|\(network)|\(phase)"
 }
 
 /// The hint's look, separate from its actions so every state can be rendered without a download.
@@ -134,8 +155,12 @@ struct InlineDownload: View {
     let progressTitle: String
     var assembling = false
     var blocked = false
+    var automaticRequired = true
     let start: () -> Void
     @State private var spaceError: String?
+    @ObservedObject private var consent = DownloadAccessSettings.shared
+    @ObservedObject private var network = DownloadNetworkMonitor.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -149,7 +174,7 @@ struct InlineDownload: View {
         let networkBytes = DownloadAccessItem.maximumDownloadBytes(missing.map(\.downloadAccessItem))
         let localBytes = missing.filter { $0.compactPack?.bundledURL != nil }.reduce(Int64(0)) { $0 + $1.model.byteCount }
         let bytes = networkBytes > 0 ? networkBytes : localBytes
-        let detail = spaceError ?? missing.compactMap { $0.state.error ?? packages.errors[$0.model.id] }.first
+        let detail = spaceError ?? (automaticRequired ? packages.errors["downloadSpace"] : nil) ?? missing.compactMap { $0.state.error ?? packages.errors[$0.model.id] }.first
         let failed = detail != nil || missing.contains { packages.downloadPackageFailed($0) }
         VStack(alignment: .leading, spacing: 6) {
             if running {
@@ -198,6 +223,12 @@ struct InlineDownload: View {
                     .accessibilityIdentifier(id)
             }
         }.onChange(of: files.map { $0.model.id }) { _,_ in spaceError = nil }
+            .task(id: requiredDownloadTrigger(files, blocked: blocked || assembling || !automaticRequired || packages.downloadingAll || packages.cancellingBatch,
+                                              restored: packages.restored, consent: consent.automaticRequiredWiFi,
+                                              network: network.state, phase: scenePhase)) {
+                guard automaticRequired else { return }
+                await packages.startAutomaticallyRequired(files, blocked: blocked || assembling, start: start)
+            }
     }
 
     private func inlineLabel(symbol: String, bytes: Int64) -> some View {
@@ -216,6 +247,7 @@ struct PackageDownloadButton: View {
     let shortcut: PackageShortcut
     let title: String
     let id: String
+    var automaticRequired = true
 
     private var progressTitle: String {
         switch shortcut {
@@ -236,7 +268,7 @@ struct PackageDownloadButton: View {
     var body: some View {
         let active = packages.downloadProgress(for: shortcut) != nil
         InlineDownload(packages: packages, files: packages.files(for: shortcut), title: title, id: id,
-                       progressTitle: progressTitle, assembling: active, blocked: queued) {
+                       progressTitle: progressTitle, assembling: active, blocked: queued, automaticRequired: automaticRequired) {
             packages.start(shortcut)
         }
         if queued && !active {
@@ -266,7 +298,7 @@ struct PairTranslationDownload: View {
                 if selected == .voxNexus { VoxNoticeView() }
                 let name = selected.title
                 let local = files.contains { $0.compactPack?.bundledURL != nil }
-                let title = (local ? L10n.text("Подготовить") : L10n.text("Скачать")) + " " + name
+                let title = (local ? L10n.text("Продолжить скачивание") : L10n.text("Скачать")) + " " + name
                 if selected == .index9B && !packages.strongDevice {
                     Text(ModelMemoryAdvice.approximateRAM(.index9B)).font(.caption).foregroundStyle(.secondary)
                 }

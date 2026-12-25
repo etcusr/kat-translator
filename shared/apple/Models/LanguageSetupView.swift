@@ -46,6 +46,7 @@ struct LanguageSetupView: View {
     @State private var applying = false
     @State private var onlineSpaceError: String?
     @State private var draftChanged = false
+    @State private var automaticWiFiDraft: Bool
     @State private var probe: DeviceProbeResult? = DeviceProbe.saved
     @State private var probing = false
     @State private var stage: DeviceProbe.Stage = .memory
@@ -63,10 +64,19 @@ struct LanguageSetupView: View {
         #endif
     }
     @ViewBuilder private var setupActions: some View {
-        if chatRouter.access.onlineMicrophone {
-            onlineActions
-        } else if probe != nil && !probing {
-            localActions
+        if chatRouter.access.onlineMicrophone || (probe != nil && !probing) {
+            VStack(spacing: 0) {
+                if !started && !applying && !packages.downloadingAll {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Toggle(L10n.text("Автоматически скачивать необходимые модели по Wi-Fi"), isOn: $automaticWiFiDraft)
+                            .font(AppPlatform.settingsRowFont).accessibilityIdentifier("setup.automaticRequiredWiFi")
+                        Text(L10n.text("Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок."))
+                            .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                    }.padding(.horizontal, 20).padding(.vertical, 8)
+                }
+                if chatRouter.access.onlineMicrophone { onlineActions }
+                else { localActions }
+            }
         }
     }
 
@@ -77,6 +87,9 @@ struct LanguageSetupView: View {
         _setup = State(initialValue: model.packages.languageSetup)
         _recognizer = State(initialValue: model.packages.requestedRecognition)
         _draft = State(initialValue: model.packages.autoTranslation ? nil : model.packages.selectedTranslation)
+        let defaults = UserDefaults.standard
+        _automaticWiFiDraft = State(initialValue: defaults.object(forKey: "automaticRequiredWiFiDownloads") as? Bool
+            ?? !defaults.bool(forKey: "languageSetupCompleted"))
     }
     @State private var draft: TranslationModel?
     @State private var recognizer: RecognitionPreference
@@ -153,10 +166,17 @@ struct LanguageSetupView: View {
                 if !inlineActions { setupActions }
             }
         }.disabled(packages.cancellingBatch)
+        .onAppear { model.enterAdaptiveQuickSetup() }
+        .onDisappear { model.leaveAdaptiveQuickSetup() }
+        .onChange(of: setup.primaryID) { _,_ in model.cancelAdaptiveRecognitionCalibration() }
+        .onChange(of: setup.targetIDs) { _,_ in model.cancelAdaptiveRecognitionCalibration() }
+        .onChange(of: recognizer) { _,_ in model.cancelAdaptiveRecognitionCalibration() }
+        .onChange(of: twoWay) { _,_ in model.cancelAdaptiveRecognitionCalibration() }
         .task {
             if probe?.projectionGFLOPS == nil && !probing { await runProbe() }
         }
         .onChange(of: chatRouter.access.onlineMicrophone) { _, online in
+            model.cancelAdaptiveRecognitionCalibration()
             if online && (draftChanged || twoWay != model.languages.twoWay), let target = setup.languages.first(where: { $0.rawValue != setup.primaryID }) {
                 model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: target.rawValue, twoWay: twoWay)
             }
@@ -171,6 +191,8 @@ struct LanguageSetupView: View {
         }
         .katSheetClose(enabled: !applying && !account.busy, identifier: "setup.close") { dismiss() }
         .interactiveDismissDisabled(packages.downloadingAll || account.busy)
+        .onChange(of: complete) { _,_ in finishApprovedBatchIfReady() }
+        .onChange(of: packages.downloadingAll) { _,_ in finishApprovedBatchIfReady() }
         #if os(macOS)
         .onChange(of: setupActivity) { previous, current in
             if current == .interrupted { focusedColumn = .download }
@@ -182,6 +204,16 @@ struct LanguageSetupView: View {
         }
         #endif
         .preferredColorScheme(.dark).tint(KatTheme.accent)
+    }
+
+    private func saveAutomaticConsent() {
+        DownloadAccessSettings.shared.automaticRequiredWiFi = automaticWiFiDraft
+    }
+    private func finishApprovedBatchIfReady() {
+        guard started, complete, !packages.downloadingAll, !packages.cancellingBatch else { return }
+        started = false
+        dismiss()
+        Task { await model.applyAutoTranslation(); await model.resumeAutomaticPreparation() }
     }
 
     private func continueToTranslator() {
@@ -266,6 +298,7 @@ struct LanguageSetupView: View {
                     let required = files.map { DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: $0.installedURL != nil) }
                     guard packages.checkDownloadSpace(required) else { onlineSpaceError = packages.errors["downloadSpace"]; return }
                     onlineSpaceError = nil
+                    saveAutomaticConsent()
                     DownloadNotifications.$inlineSetup.withValue(true) {
                         var packs = Set<String>()
                         for shortcut in needed {
@@ -283,7 +316,7 @@ struct LanguageSetupView: View {
                     .accessibilityIdentifier("setup.online.download")
                 skipDownloads
             } else {
-                Button(L10n.text("Готово"), action: continueToTranslator)
+                Button(L10n.text("Готово")) { saveAutomaticConsent(); continueToTranslator() }
                     .disabled(account.signInRequired)
                     .buttonStyle(.borderedProminent).foregroundStyle(.black).accessibilityIdentifier("setup.done")
             }
@@ -421,7 +454,7 @@ struct LanguageSetupView: View {
         return .black
     }
     private var downloadTitle: String {
-        if onlyLocalPreparation { return L10n.text("Подготовить") }
+        if onlyLocalPreparation { return L10n.text("Готово") }
         #if os(macOS)
         if started { return L10n.text("Продолжить скачивание") }
         #endif
@@ -473,7 +506,7 @@ struct LanguageSetupView: View {
                         .disabled(true).accessibilityIdentifier("setup.download")
                     Button { Task { await finish() } } label: { Text(L10n.text("Готово")).frame(minWidth: 110) }
                         .buttonStyle(.borderedProminent).foregroundStyle(actionColor).fontWeight(.semibold)
-                        .disabled(!setup.isValid || applying || probe == nil || !termsAccepted)
+                        .disabled(!setup.isValid || applying || model.adaptiveCalibrationActive || probe == nil || !termsAccepted)
                         .accessibilityIdentifier("setup.done")
                 }
             } else {
@@ -484,7 +517,7 @@ struct LanguageSetupView: View {
                     #if os(macOS)
                     .focused($focusedColumn, equals: .download)
                     #endif
-                    .disabled(!setup.isValid || !packages.restored || applying || probe == nil || !termsAccepted)
+                    .disabled(!setup.isValid || !packages.restored || applying || model.adaptiveCalibrationActive || probe == nil || !termsAccepted)
                     .accessibilityIdentifier("setup.download")
             }
             CancelDownloadBatchButton(model: model, packages: packages)
@@ -560,7 +593,7 @@ struct LanguageSetupView: View {
                 } else {
                     Button { Task { await runProbe() } } label: {
                         Image(systemName: "arrow.clockwise").frame(width: 40, height: 40).contentShape(Rectangle())
-                    }.buttonStyle(.plain).disabled(started || applying || packages.downloadingAll || account.busy)
+                    }.buttonStyle(.plain).disabled(started || applying || packages.downloadingAll || account.busy || model.adaptiveCalibrationActive)
                         .accessibilityLabel(L10n.text("Проверить снова")).accessibilityIdentifier("setup.probe")
                 }
             }
@@ -586,10 +619,40 @@ struct LanguageSetupView: View {
                     Text(L10n.text("Память: \(cpu) ГБ/с · GPU: \(gpu) ГБ/с · Index 9B: ~\(speed) ток/с"))
                         .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
                 }
+                adaptiveSetupCheck
             }
         }.animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: stage)
             .padding().frame(maxWidth: .infinity, alignment: .leading)
             .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    @ViewBuilder private var adaptiveSetupCheck: some View {
+        let source = SpeechLanguage(rawValue: setup.primaryID)
+        if model.adaptiveCalibrationActive {
+            ProgressView(L10n.text("Проверяю установленные распознаватели…"))
+                .accessibilityIdentifier("setup.adaptiveASR.progress")
+            Button(L10n.text("Отмена")) { model.cancelAdaptiveRecognitionCalibration() }
+                .accessibilityIdentifier("setup.adaptiveASR.cancel")
+        } else if model.adaptiveSetupAvailable(source: source, preference: recognizer, twoWay: twoWay) {
+            if let profile = model.adaptiveSetupProfile(source: source, preference: recognizer, twoWay: twoWay) {
+                ForEach(profile.scores, id: \.engine) { score in
+                    Text(verbatim: score.engine.name + " · WER " + score.wordErrorRate.formatted(.percent.precision(.fractionLength(1))) +
+                         " · " + score.medianSeconds.formatted(.number.precision(.fractionLength(2))) + " s")
+                        .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                }
+            }
+            Button(L10n.text("Проверка скорости и качества")) {
+                model.startAdaptiveCalibrationFromQuickSetup(source: source, preference: recognizer, twoWay: twoWay)
+            }.disabled(started || applying || probing || packages.downloadingAll || account.busy ||
+                        !model.adaptiveSetupCanStart(source: source, preference: recognizer, twoWay: twoWay))
+                .accessibilityIdentifier("setup.adaptiveASR.test")
+            Text(L10n.text("Без скачивания моделей и записи звука"))
+                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+            #if os(iOS)
+            Text(L10n.text("Измерения не меняют распознавание до проверки на устройстве."))
+                .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+            #endif
+        }
     }
 
     @ViewBuilder private var recognitionPicker: some View {
@@ -608,7 +671,7 @@ struct LanguageSetupView: View {
     }
 
     @MainActor private func runProbe() async {
-        guard !probing else { return }
+        guard !probing, !model.adaptiveCalibrationActive else { return }
         expandedStage = nil
         stage = .memory
         probing = true
@@ -689,7 +752,7 @@ struct LanguageSetupView: View {
     private var alreadyInstalled: Bool { packages.restored && !started && complete }
     private func finish() async {
         guard await apply() else { return }
-        dismiss(); await model.applyAutoTranslation(); await model.loadAutomaticallyIfNeeded()
+        dismiss(); await model.applyAutoTranslation(); await model.resumeAutomaticPreparation()
     }
     private func begin() async {
         guard await apply() else { return }
@@ -704,7 +767,7 @@ struct LanguageSetupView: View {
         #endif
     }
     @discardableResult private func apply() async -> Bool {
-        guard setup.isValid, !applying, termsAccepted else { return false }
+        guard setup.isValid, !applying, termsAccepted, !model.adaptiveCalibrationActive else { return false }
         applying = true
         defer { applying = false }
         if automatic { packages.setAutoTranslation(true) }
@@ -718,6 +781,7 @@ struct LanguageSetupView: View {
         packages.saveLanguageSetup(plan)
         model.objectWillChange.send()
         model.languages = LanguageSelection(sourceID: setup.primaryID, targetID: setup.languages.first { $0.rawValue != setup.primaryID }!.rawValue, automaticRequested: false, twoWay: twoWay)
+        saveAutomaticConsent()
         UserDefaults.standard.set(true, forKey: "languageSetupCompleted")
         return true
     }

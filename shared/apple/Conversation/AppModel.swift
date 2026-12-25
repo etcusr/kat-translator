@@ -32,6 +32,125 @@ import OfflineCore
     // Current input surface, independent of the tab that owns the last pipeline result.
     @Published private(set) var inputMode: ConversationMode? = .voice
     @Published private(set) var acceptsExternalInput = false
+    // Calibration is an explicit Quick Setup operation only. Main translation
+    // consumes already qualified evidence; no launch/idle/toggle initiates a test.
+    @Published private(set) var adaptiveCalibrationActive = false
+    private var adaptiveCalibrationTask: Task<Void, Never>?
+    @Published private var adaptiveQuickSetupVisible = false
+    private let adaptiveCalibrationEnabled: Bool
+    private typealias AdaptiveContext = (key: AdaptiveASRKey, installed: [AdaptiveASREngine: URL])
+    private func adaptiveCandidates(for source: SpeechLanguage) -> AdaptiveContext? {
+        guard adaptiveCalibrationEnabled, packages.restored,
+              source == .english || source == .russian || source.rawValue == "uk",
+              TinySpeech.available, let tiny = packages.recognition.compactDirectories[TinyASRPack.east.id],
+              let whisper = packages.whisper.installedURL,
+              AdaptiveASREngine.tinyEast.matches(tiny), AdaptiveASREngine.whisper.matches(whisper) else { return nil }
+        return (AppleAdaptiveASR.key(language: source), [.tinyEast: tiny, .whisper: whisper])
+    }
+    private var adaptiveContext: AdaptiveContext? {
+        guard packages.requestedRecognition == .automatic, !languages.automaticRequested,
+              !languages.twoWay, !onlineVoice, let source = languages.runtimeSource else { return nil }
+        return adaptiveCandidates(for: source)
+    }
+    var adaptiveCalibrationProfile: AdaptiveASRProfile? {
+        adaptiveContext.flatMap { AppleAdaptiveASR.saved($0.key) }
+    }
+    var adaptiveCalibratedEngine: AdaptiveASREngine? {
+        guard let context = adaptiveContext, let prior = AppleAdaptiveASR.qualifiedPrior(context.key.language) else { return nil }
+        if let profile = AppleAdaptiveASR.saved(context.key) {
+            // A complete local profile with failed quality gates is not
+            // overwritten by the general prior.
+            return AdaptiveASRPolicy.winner(profile, prior: prior)
+        }
+        // No local measurements: choose only a deterministic, qualified
+        // quality prior for these exact installed packages. No inference here.
+        return AdaptiveASRPolicy.preferredQualifiedPrior(prior)
+    }
+    var adaptiveCalibrationAvailable: Bool { adaptiveContext != nil }
+    func enterAdaptiveQuickSetup() { adaptiveQuickSetupVisible = true }
+    func leaveAdaptiveQuickSetup() {
+        adaptiveQuickSetupVisible = false
+        cancelAdaptiveRecognitionCalibration()
+    }
+    private func adaptiveSetupContext(source: SpeechLanguage?, preference: RecognitionPreference,
+                                      twoWay: Bool) -> AdaptiveContext? {
+        guard preference == .automatic, !twoWay, !onlineVoice, let source else { return nil }
+        return adaptiveCandidates(for: source)
+    }
+    func adaptiveSetupProfile(source: SpeechLanguage?, preference: RecognitionPreference,
+                              twoWay: Bool) -> AdaptiveASRProfile? {
+        adaptiveSetupContext(source: source, preference: preference, twoWay: twoWay).flatMap {
+            AppleAdaptiveASR.saved($0.key)
+        }
+    }
+    func adaptiveSetupAvailable(source: SpeechLanguage?, preference: RecognitionPreference, twoWay: Bool) -> Bool {
+        adaptiveSetupContext(source: source, preference: preference, twoWay: twoWay) != nil
+    }
+    func adaptiveSetupCanStart(source: SpeechLanguage?, preference: RecognitionPreference, twoWay: Bool) -> Bool {
+        guard let context = adaptiveSetupContext(source: source, preference: preference, twoWay: twoWay) else { return false }
+        return adaptiveCalibrationTask == nil && adaptiveSetupIdle(context.key, installed: context.installed)
+    }
+    private func adaptiveSetupIdle(_ key: AdaptiveASRKey, installed: [AdaptiveASREngine: URL]) -> Bool {
+        guard adaptiveQuickSetupVisible, !isShuttingDown, acceptsExternalInput, !onlineVoice,
+              let current = adaptiveCandidates(for: key.language), current.key == key, current.installed == installed,
+              !session.isBusy, !session.isPreparingRecognition, !session.isSpeaking,
+              !usingCamera, !recorder.isRecording, !recorder.starting, !preparingRecording, !finishing,
+              !importingAudio, !changingTranslation, history.playingID == nil, voicePreview.playing == nil,
+              packages.recognition.busyID == nil, packages.recognition.localBusyID == nil,
+              packages.currentBatch.ids.isEmpty,
+              !packages.downloaders.contains(where: { [.checking, .downloading].contains($0.state.phase) }),
+              !recoverWithLessMemory, AppleAdaptiveASR.admitted() else { return false }
+        #if os(macOS)
+        guard !externalOperation else { return false }
+        #endif
+        return true
+    }
+    /// The only production caller is the Quick Setup speed/quality test action.
+    /// The draft defines the language without changing persistent manual choices.
+    func startAdaptiveCalibrationFromQuickSetup(source: SpeechLanguage?, preference: RecognitionPreference, twoWay: Bool) {
+        guard adaptiveCalibrationTask == nil,
+              let context = adaptiveSetupContext(source: source, preference: preference, twoWay: twoWay),
+              adaptiveSetupIdle(context.key, installed: context.installed) else { return }
+        let key = context.key
+        adaptiveCalibrationActive = true
+        adaptiveCalibrationTask = Task(priority: .utility) { [weak self] in
+            guard let self else { return }
+            defer { self.adaptiveCalibrationActive = false; self.adaptiveCalibrationTask = nil }
+            let started = ProcessInfo.processInfo.systemUptime
+            let watchdog = Task { @MainActor [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    guard !Task.isCancelled, let self else { return }
+                    if !self.adaptiveSetupIdle(key, installed: context.installed) ||
+                       ProcessInfo.processInfo.systemUptime - started >= 45 {
+                        self.cancelAdaptiveRecognitionCalibration()
+                        return
+                    }
+                }
+            }
+            defer { watchdog.cancel() }
+            do {
+                let profile = try await AdaptiveASRCalibration.run(key: key, installed: context.installed,
+                    backend: RoutedASRBackend()) { [weak self] in
+                    self?.adaptiveSetupIdle(key, installed: context.installed) == true
+                }
+                guard !Task.isCancelled, self.adaptiveSetupIdle(key, installed: context.installed) else { return }
+                AppleAdaptiveASR.save(profile, expected: key)
+            } catch {
+                // Incomplete/aborted runs retain previous complete profile.
+            }
+        }
+    }
+    func cancelAdaptiveRecognitionCalibration() { adaptiveCalibrationTask?.cancel() }
+    private func drainAdaptiveRecognitionCalibration() async {
+        let job = adaptiveCalibrationTask
+        job?.cancel(); await job?.value
+    }
+    private func adaptiveRecognition(for source: SpeechLanguage?) -> AdaptiveASREngine? {
+        guard let context = adaptiveContext, context.key.language == source,
+              AppleAdaptiveASR.admitted(), !recoverWithLessMemory else { return nil }
+        return adaptiveCalibratedEngine
+    }
     #if os(iOS)
     private var beforeConversation: LanguageSelection?
     private var temporaryDirection = false
@@ -59,6 +178,11 @@ import OfflineCore
     #endif
 
     func selectInputMode(_ mode: ConversationMode?) {
+        if mode != .voice {
+            cancelAdaptiveRecognitionCalibration()
+            if preparingRecording { recordingStart.cancel() }
+        }
+        if inputMode != mode { automaticPreparation.newOpportunity() }
         inputMode = mode
         #if os(iOS)
         if mode != .voice, let saved = beforeConversation {
@@ -75,7 +199,16 @@ import OfflineCore
             for: microphoneSource,
             preference: recognitionPreference)
     }
+    var canPrepareVoice: Bool {
+        inputMode == .voice && !usingCamera && packages.restored && !showLanguageSetup &&
+            voiceLanguageIssue == nil && (onlineVoice || (pairTranslationReady && packages.accepts(pairTranslation)))
+    }
+    private var inputPrepared: Bool {
+        if inputMode == .voice { return isVoiceReady }
+        return inputMode == .text && session.isReady && !session.preparedForOnlineVoice
+    }
     func synchronizeRecognition() async {
+        await drainAdaptiveRecognitionCalibration()
         guard !isShuttingDown, !recorder.isRecording, !recorder.starting else { return }
         if inputMode != .voice || usingCamera {
             await session.setRecognitionNeeded(false)
@@ -94,7 +227,10 @@ import OfflineCore
         guard !isShuttingDown, !Task.isCancelled else { return }
         await session.setRecognitionNeeded(inputMode == .voice && !usingCamera,
             source: microphoneSource)
-        if inputMode == .voice, let error = session.recognitionPreparationError { message = error }
+        if inputMode == .voice, let error = session.recognitionPreparationError {
+            message = error
+            automaticPreparation.suppress()
+        } else if inputPrepared { automaticPreparation.newOpportunity() }
     }
     @Published private(set) var isShuttingDown = false
     #if os(macOS)
@@ -159,15 +295,18 @@ import OfflineCore
             UserDefaults.standard.set(languages.automaticRequested, forKey: "automaticLanguage")
             UserDefaults.standard.set(languages.twoWay, forKey: "twoWayTranslation")
             if oldValue != languages {
+                cancelAdaptiveRecognitionCalibration()
                 #if os(macOS)
                 whisperDialog = nil
                 #endif
                 textLanguageChoice = nil
                 session.discardDirectionRetry()
                 let wasPrepared = session.isReady
+                automaticPreparation.newOpportunity()
                 Task {
                     await applyAutoTranslation()
                     if wasPrepared { await synchronizeRecognition() }
+                    await loadAutomaticallyIfNeeded()
                 }
             }
         }
@@ -289,10 +428,10 @@ import OfflineCore
             await session.unload()
         }
         if !onlineVoice { await applyAutoTranslation() }
-        guard inputMode == .voice, !Task.isCancelled else { return }
-        automaticLoadAttempted = false
-        if session.isReady { await synchronizeRecognition() }
-        else { await loadAutomaticallyIfNeeded() }
+        guard inputMode != nil, !Task.isCancelled else { return }
+        automaticPreparation.newOpportunity()
+        if inputMode == .voice && session.isReady { await synchronizeRecognition() }
+        await loadAutomaticallyIfNeeded()
     }
     @Published var showLanguageSetup = false
     var showTextAfterSetup = false
@@ -336,6 +475,7 @@ import OfflineCore
     private var deferredRecordingRetry: AnyCancellable?
     #endif
     init(session: ConversationPipeline? = nil, chatAccount: ChatAccount? = nil) {
+        adaptiveCalibrationEnabled = session == nil && !ProcessInfo.processInfo.environment.keys.contains(where: { $0.hasPrefix("XCTest") })
         self.chatAccount = chatAccount ?? .shared
         TemporarySpeechFiles.prepareForLaunch()
         let store = TranslationHistory(root: ModelDownloader.root.appendingPathComponent("History"))
@@ -392,12 +532,12 @@ import OfflineCore
         #endif
     }
     deinit { for observer in observers { NotificationCenter.default.removeObserver(observer) } }
-    private var automaticLoadAttempted = false
+    private var automaticPreparation = AutomaticPreparationGate()
     func prepare() async {
         guard !isShuttingDown else { return }
         #if DOWNLOAD_VALIDATION
         if ["1", "voice", "cleanup", "cleanup-voice"].contains(ProcessInfo.processInfo.environment["OT_DOWNLOAD_VALIDATION"] ?? "") {
-            automaticLoadAttempted = true
+            automaticPreparation.suppress()
             await DownloadValidationProbe.run { [weak self] in self?.message = $0 }
             return
         }
@@ -406,14 +546,14 @@ import OfflineCore
         guard !isShuttingDown else { return }
         #if APPLE_SPEECH_PROBE
         if ProcessInfo.processInfo.environment["OT_APPLE_ASR_PROBE"] == "1" {
-            automaticLoadAttempted = true
+            automaticPreparation.suppress()
             await AppleSpeechProbe.run(packages: packages) { [weak self] in self?.message = $0 }
             return
         }
         #endif
         #if ASR_COMPARISON_PROBE
         if ProcessInfo.processInfo.environment["OT_ASR_COMPARISON"] == "1" {
-            automaticLoadAttempted = true
+            automaticPreparation.suppress()
             do { try await ASRComparisonProbe.run(packages: packages) { [weak self] in self?.message = $0 } }
             catch {
                 message = "ASR probe: " + error.localizedDescription
@@ -425,7 +565,7 @@ import OfflineCore
         #endif
         #if os(iOS)
         if ProcessInfo.processInfo.environment["OT_RECORDING_PREVIEW_PROBE"] == "1" {
-            automaticLoadAttempted = true
+            automaticPreparation.suppress()
             do { try await RecordingPreviewProbe.run(packages: packages) { [weak self] in self?.message = $0 } }
             catch {
                 message = "probe-error: " + error.localizedDescription
@@ -447,33 +587,58 @@ import OfflineCore
         await loadAutomaticallyIfNeeded()
         acceptsExternalInput = true
     }
+    /// New foreground, successful download or actual configuration change.
+    /// No polling/retry loop on a failed or user-cancelled preparation.
+    func resumeAutomaticPreparation() async {
+        automaticPreparation.newOpportunity()
+        await loadAutomaticallyIfNeeded()
+    }
     func loadAutomaticallyIfNeeded() async {
         if inputMode == .text && chatAccount.router.enabled { return }
         #if os(macOS)
         guard !externalOperation else { return }
         #endif
         let online = inputMode == .voice && onlineVoice
-        guard !isShuttingDown, inputMode != nil, !showLanguageSetup, !automaticLoadAttempted, packages.restored,
-              online ? voiceLanguageIssue == nil : (pairTranslationReady && packages.accepts(pairTranslation)),
-              AppPlatform.isActive, !usingCamera, !session.isBusy, !session.isReady,
+        guard !isShuttingDown, inputMode != nil, !showLanguageSetup, packages.restored,
+              inputMode == .voice ? canPrepareVoice : (pairTranslationReady && packages.accepts(pairTranslation)),
+              AppPlatform.isActive, !usingCamera, !session.isBusy, !adaptiveCalibrationActive, !preparingRecording, !finishing,
               !changingTranslation, !importingAudio, !recorder.isRecording, !recorder.starting,
-              (UserDefaults.standard.object(forKey: "automaticModelLoad") == nil || UserDefaults.standard.bool(forKey: "automaticModelLoad")) else { return }
-        automaticLoadAttempted = true
-        if online { await load(resultMode: .voice); return }
+              UserDefaults.standard.boolPreference("automaticModelLoad", fallback: true),
+              !UserDefaults.standard.bool(forKey: "memorySaving"),
+              automaticPreparation.begin(needed: !inputPrepared) else { return }
+        defer { automaticPreparation.finish(ready: inputPrepared) }
+        if online || session.isReady { await load(); return }
+        let defaults = UserDefaults.standard
         let key = "unfinishedAutomaticModelLoad"
-        if UserDefaults.standard.string(forKey: key) == pairTranslation.rawValue {
+        let retry = "unfinishedAutomaticModelLoadReducedMemory"
+        let model = pairTranslation.rawValue
+        switch AutomaticPreparationRecovery.decision(model: model, unfinished: defaults.string(forKey: key),
+                                                      retriedWithLessMemory: defaults.string(forKey: retry)) {
+        case .normal: defaults.removeObject(forKey: retry)
+        case .reducedMemory:
+            recoverWithLessMemory = true
+            defaults.set(model, forKey: retry)
+            message = L10n.text("Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти.")
+        case .deferUntilUserAction:
             recoverWithLessMemory = true
             message = L10n.text("Предыдущий запуск прервался. При повторной подготовке Kat снизит расход памяти.")
-            return
+            return // Real Translate/Record request can still prepare with reduced memory.
         }
-        UserDefaults.standard.set(pairTranslation.rawValue, forKey: key)
+        defaults.set(model, forKey: key)
         await load()
-        UserDefaults.standard.removeObject(forKey: key)
+        defaults.removeObject(forKey: key)
+        defaults.removeObject(forKey: retry)
     }
     func load(resultMode: ConversationMode? = nil, localImport: Bool = false, quickMicrophone: Bool = false,
               quickSelection: LanguageSelection? = nil) async {
+        await drainAdaptiveRecognitionCalibration()
+        defer {
+            if resultMode != .quick {
+                if inputPrepared { automaticPreparation.newOpportunity() }
+            }
+        }
         guard !isShuttingDown else { return }
-        automaticLoadAttempted = true
+        automaticPreparation.suppress()
         let mode = resultMode ?? inputMode ?? .text
         let selection = mode == .quick ? (quickSelection ?? languages) : languages
         let recognitionSource = mode == .quick
@@ -501,6 +666,7 @@ import OfflineCore
         await session.prepare(PipelineFiles(asr: asr, translation: mt, voices: packages.selectedVoiceDirectories, voiceModelIDs: packages.selectedVoiceModelIDs, translationModel: translator, omnilingual: packages.omnilingualDirectory, ultra: packages.recognition.ultra, recognitionPreference: recognitionPreference, compactASR: packages.recognition.compactDirectories, translationResolver: online ? nil : packages.translationResolver(selectingModel: mode != .quick)), memorySaving: recoverWithLessMemory || UserDefaults.standard.bool(forKey: "memorySaving"), recognitionLanguage: recognitionSource, resultMode: mode)
         if mode != .quick, !online, UserDefaults.standard.string(forKey: "unfinishedAutomaticModelLoad") == pairTranslation.rawValue {
             UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoad")
+            UserDefaults.standard.removeObject(forKey: "unfinishedAutomaticModelLoadReducedMemory")
         }
     }
     func selectTranslation(_ selected: TranslationModel, keepAuto: Bool = false) async {
@@ -517,6 +683,7 @@ import OfflineCore
         guard !isShuttingDown else { return }
         packages.selectTranslation(selected)
         message = nil
+        automaticPreparation.newOpportunity()
     }
     /// Auto: switch to the best installed model for the current pair and this device; the
     /// preference stays Auto, only the loaded engine changes.
@@ -525,7 +692,7 @@ import OfflineCore
         let resolved = pairTranslation
         guard !usingCamera, resolved != packages.selectedTranslation else { return }
         await selectTranslation(resolved, keepAuto: true)
-        automaticLoadAttempted = false
+        automaticPreparation.newOpportunity()
         await loadAutomaticallyIfNeeded()
     }
     func selectVoice(_ item: ModelDownloader, language: SpeechLanguage) async {
@@ -597,7 +764,7 @@ import OfflineCore
         guard !online || (account.voiceApproved && account.connected) else { return }
         let microphone = online ? MicrophoneTranslation(router: account.router) : nil
         guard !online || microphone != nil else { return }
-        guard languages.isAvailable, isVoiceReady, !session.isBusy, !finishing, !importingAudio, !recorder.starting, !recorder.isRecording,
+        guard languages.isAvailable, canPrepareVoice, !session.isBusy, !finishing, !importingAudio, !recorder.starting, !recorder.isRecording,
               let request = recordingStart.begin() else { return }
         recordingReverse = reverse
         preparingRecording = true
@@ -606,8 +773,26 @@ import OfflineCore
             preparingRecording = false
             if !captureStarted { recordingStart.settle(request, succeeded: false) }
         }
+        // Acquire the capture token BEFORE the first suspension. Releasing
+        // hold while an idle calibration drains must invalidate this request
+        // just as when the selected recognizer is loading.
+        await drainAdaptiveRecognitionCalibration()
+        guard recordingStart.isCurrent(request), !Task.isCancelled, !isShuttingDown,
+              inputMode == .voice, AppPlatform.isActive else { return }
+        if !isVoiceReady { await load(resultMode: .voice) }
+        // A hold release, second tap, tab change or cancellation while a model
+        // initializes invalidates the original capture. Never start the mic late.
+        guard !isShuttingDown, inputMode == .voice, AppPlatform.isActive,
+              isVoiceReady, online == onlineVoice, microphone?.isCurrent != false,
+              recordingStart.isCurrent(request), !Task.isCancelled else {
+            if recordingStart.isCurrent(request), !Task.isCancelled {
+                message = session.recognitionPreparationError ?? session.voiceFields.error ?? L10n.text("Не удалось подготовить перевод.")
+            }
+            recordingStart.cancel(); return
+        }
         await refreshVoiceFiles(); await history.applyRecordingSettings()
-        guard !isShuttingDown, isVoiceReady, online == onlineVoice, microphone?.isCurrent != false,
+        guard !isShuttingDown, inputMode == .voice, AppPlatform.isActive,
+              isVoiceReady, online == onlineVoice, microphone?.isCurrent != false,
               recordingStart.isCurrent(request), !Task.isCancelled else { recordingStart.cancel(); return }
         capturedMicrophone = microphone
         history.stopPlayback(); voicePreview.stop()
@@ -754,7 +939,8 @@ import OfflineCore
             await session.runRecording(audio: audio, speechEnd: recorder.finalSpeechEnd, source: capturedLanguage, target: capturedTarget,
                 speakResult: capturedAutomaticSpeech, inputMode: capturedMode, thermal: Self.thermalState, stoppedAt: stoppedAt,
                 requestedPreview: capturedPreview, fallbackReason: previewFallback, verifyPreview: capturedVerification,
-                microphone: capturedMicrophone, pair: capturedPair)
+                microphone: capturedMicrophone, pair: capturedPair,
+                adaptiveRecognition: adaptiveRecognition(for: capturedLanguage))
             if id == interactionID { session.finishRecordingTelemetry(footprint: peakRecordingFootprint, resident: peakRecordingResident, thermal: Self.thermalState) }
             await history.refresh()
             // Memory-saving recognition may have been released after ASR. Restore it
@@ -785,6 +971,7 @@ import OfflineCore
         return retry
     }
     func importAudioFile(_ url: URL, retry: AudioFileDirectionRetry? = nil) async {
+        await drainAdaptiveRecognitionCalibration()
         guard !isShuttingDown, session.isReady, !usingCamera, !importingAudio, !preparingRecording, !finishing,
               !recorder.isRecording, !recorder.starting, !session.isBusy, !changingTranslation else { return }
         if let issue = languageIssue ?? voiceLanguageIssue { message = issue; return }
@@ -827,11 +1014,14 @@ import OfflineCore
             // Do not keep the import overlay over the completed text during speech.
             importingAudio = false; audioFileTask = nil
             session.experimentalIndex9BFileRecords = defaults.bool(forKey: "experimentalIndex9BFileRecords")
+            let adaptive = retry == nil ? adaptiveRecognition(for: source) : nil
             await session.run(audio: audio, source: source, target: target, speakResult: speak,
-                              inputMode: "audio-file", thermal: Self.thermalState, pair: pair)
+                              inputMode: "audio-file", thermal: Self.thermalState, pair: pair, adaptiveRecognition: adaptive)
             await history.refresh()
             #if os(iOS)
             if id == interactionID, inputMode == .voice { await synchronizeRecognition() }
+            #else
+            if adaptive != nil, id == interactionID, inputMode == .voice { await synchronizeRecognition() }
             #endif
         } catch is CancellationError {} catch { if id == interactionID { message = error.localizedDescription } }
     }
@@ -850,6 +1040,7 @@ import OfflineCore
                        quickSelection: LanguageSelection? = nil, quickSpeak: Bool? = nil,
                        quickError: (String) -> Void = { _ in },
                        quickDirection: @escaping @MainActor () -> Void = {}) async {
+        await drainAdaptiveRecognitionCalibration()
         let quick = resultMode == .quick
         let selection = quick ? (quickSelection ?? languages) : languages
         func fail(_ value: String) {
@@ -913,20 +1104,18 @@ import OfflineCore
             guard translationReady(for: selection) else { fail(PlanFailure.noLocalModel.localizedDescription); return }
         }
         if let issue = languageIssue(for: selection) { fail(issue); return }
-        #if os(macOS)
-        if (router.enabled && !session.isReady) || session.preparedForOnlineVoice || (quick && !session.isReady) {
+        // A real Translate action prepares the installed local model exactly
+        // as on iOS, including after an intentional unload or memory warning.
+        if !session.isReady || session.preparedForOnlineVoice {
             await load(resultMode: resultMode, quickSelection: quickSelection)
-            guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode), session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else {
-                if quick, !Task.isCancelled { fail(session.quickFields.error ?? L10n.text("Не удалось подготовить перевод.")) }
-                return
-            }
         }
-        #endif
-        #if os(iOS)
-        // The mobile Translate action also prepares models on its first use.
-        if !session.isReady || session.preparedForOnlineVoice { await load(resultMode: resultMode, quickSelection: quickSelection) }
-        guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode), session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
-        #endif
+        guard id == interactionID, !isShuttingDown, allowsConversationWork(resultMode),
+              session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else {
+            if id == interactionID, !Task.isCancelled {
+                fail(session.fields(for: resultMode).error ?? L10n.text("Не удалось подготовить перевод."))
+            }
+            return
+        }
         await refreshVoiceFiles(quick: quick)
         await history.applyRecordingSettings()
         guard id == interactionID, allowsConversationWork(resultMode) else { return }
@@ -1000,6 +1189,7 @@ import OfflineCore
         await history.refresh()
     }
     func openCamera() async {
+        await drainAdaptiveRecognitionCalibration()
         guard !isShuttingDown else { return }
         inputMode = nil
         #if os(iOS)
@@ -1011,7 +1201,7 @@ import OfflineCore
         #if os(iOS)
         // Camera has its own translator. Drain Voice before allocating it, but
         // remember readiness so returning to Voice/Text needs no preparation tap.
-        automaticLoadAttempted = true
+        automaticPreparation.suppress()
         cancel()
         let unloading = Task { await session.unload() }
         cameraConversationUnload = unloading
@@ -1080,6 +1270,7 @@ import OfflineCore
         #endif
     }
     func cancel() {
+        cancelAdaptiveRecognitionCalibration()
         previewHint = nil
         #if os(macOS)
         integration.cancel()
@@ -1092,12 +1283,13 @@ import OfflineCore
         if let shutdownTask { await shutdownTask.value; return }
         isShuttingDown = true
         integration.stop(); screenImageTask?.cancel()
-        automaticLoadAttempted = true
+        automaticPreparation.suppress()
         cameraSwitch += 1
         cancel()
         let task = Task {
             await camera.close()
             usingCamera = false
+            await drainAdaptiveRecognitionCalibration()
             await session.unload()
             // The download queue may be awaiting package installation (hashing gigabytes).
             await packages.indexMLX.cancelAssembly()
@@ -1136,10 +1328,11 @@ import OfflineCore
     }
     #endif
     func unload() async {
+        await drainAdaptiveRecognitionCalibration()
         #if os(iOS)
         restoreConversationAfterCamera = false
         #endif
-        automaticLoadAttempted = true; cancel(); await session.unload()
+        automaticPreparation.suppress(); cancel(); await session.unload()
     }
     func removeModel(_ item: ModelDownloader) async {
         #if os(macOS)
@@ -1148,6 +1341,7 @@ import OfflineCore
         await unload(); await packages.remove(item)
     }
     func memoryWarning() async {
+        await drainAdaptiveRecognitionCalibration()
         if !session.isBusy { session.discardDirectionRetry() }
         // Never discard a recording in progress: release what the pipeline can and keep capturing.
         if recorder.isRecording || recorder.starting {

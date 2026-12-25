@@ -381,7 +381,9 @@ struct ConversationView: View {
     private var showProcessingOverlay: Bool {
         input != .camera && session.activeMode != .quick && showWizard && !session.isSpeaking
     }
-    private var preparingModels: Bool { !packages.restored || (!session.isReady && busy && !(input == .text && planRouter.enabled)) }
+    private var preparingModels: Bool {
+        !packages.restored || (!session.isReady && busy && !model.preparingRecording && !(input == .text && planRouter.enabled))
+    }
     #if targetEnvironment(simulator) && KAT_VOICE_SCROLL_FIXTURE
     // Synthetic UI test only: keep speech recognition and models out of frame pacing checks.
     private static let voiceScrollFixture: ConversationFields = {
@@ -650,6 +652,7 @@ struct ConversationView: View {
                         await model.closeCamera(resumingConversation: true)
                         guard !Task.isCancelled else { return }
                         await model.synchronizeRecognition()
+                        await model.loadAutomaticallyIfNeeded()
                     }
                 }
                 .sheet(isPresented: $showReport) {
@@ -688,9 +691,15 @@ struct ConversationView: View {
                         input = .text
                         model.selectInputMode(.text)
                     }
-                    Task { await model.loadAutomaticallyIfNeeded() }
+                    Task { await model.resumeAutomaticPreparation() }
                 }) { LanguageSetupView(model: model) }
-                .onChange(of: packages.downloadingAll) { _, downloading in if !downloading { Task { await model.loadAutomaticallyIfNeeded() } } }
+                .onChange(of: packages.downloadingAll) { _, downloading in
+                    if !downloading { Task { await model.resumeAutomaticPreparation() } }
+                }
+                .onChange(of: model.pairTranslationReady) { before, after in
+                    guard !before, after, input != .camera else { return }
+                    Task { await model.resumeAutomaticPreparation() }
+                }
                 .onOpenURL { url in
                     if url.scheme == "kattranslator", url.host == "downloads" {
                         #if os(iOS)
@@ -765,7 +774,10 @@ struct ConversationView: View {
         // selection without clearing the visible image or loading it eagerly.
         if input == .camera { await model.openCamera() }
         #endif
-        if input != .camera { await model.synchronizeRecognition() }
+        if input != .camera {
+            await model.synchronizeRecognition()
+            await model.loadAutomaticallyIfNeeded()
+        }
     }
     private var automaticSpeechAvailable: Bool {
         #if targetEnvironment(simulator) && KAT_TYPOGRAPHY_TEST
@@ -838,7 +850,9 @@ struct ConversationView: View {
                     let name = TranslationLanguage.name(language.rawValue)
                     InlineDownload(packages: packages, files: packages.files(for: .voice(language)),
                         title: L10n.text("Скачать голос") + " · " + name,
-                        id: "download.voice." + language.rawValue, progressTitle: name) {
+                        id: "download.voice." + language.rawValue, progressTitle: name,
+                        automaticRequired: (input == .voice ? automaticSpeechVoice : automaticSpeechText) &&
+                            (model.languages.twoWay || language == model.languages.runtimeTarget)) {
                             packages.start(.voice(language))
                         }.frame(maxWidth: 340)
                 }
@@ -966,14 +980,15 @@ struct ConversationView: View {
                     if let first = model.languages.pair?.first, first.hasVoice, !packages.canSpeak(first) {
                         PackageDownloadButton(packages: packages, shortcut: .voice(first),
                             title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(first.rawValue),
-                            id: "download.voice.reverse")
+                            id: "download.voice.reverse", automaticRequired: model.languages.twoWay && (input == .voice ? automaticSpeechVoice : automaticSpeechText))
                     }
                     if targetVoiceMissing, let target = model.languages.runtimeTarget {
                         PackageDownloadButton(packages: packages, shortcut: .voice(target),
                             title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(target.rawValue),
-                            id: "download.voice")
+                            id: "download.voice", automaticRequired: input == .voice ? automaticSpeechVoice : automaticSpeechText)
                     }
                     #endif
+                    CancelDownloadBatchButton(model: model, packages: packages)
                     if !targetVoiceMissing && !packages.canSpeak(model.languages.runtimeTarget ?? .english) {
                         Text(L10n.text("Для этого языка пока доступен перевод без озвучки.")).font(.caption).foregroundStyle(.secondary)
                     }
@@ -1273,9 +1288,10 @@ struct ConversationView: View {
                 textPrimaryButton
             }
             #else
-            if !planRouter.enabled && !busy, let source = textSource ?? model.languages.runtimeSource,
-               let target = textTarget, packages.routesByPair,
-               packages.resolvedTranslation(source: source, target: target) == nil {
+            if !planRouter.enabled && !busy,
+               let source = packages.routesByPair ? textSource ?? model.languages.runtimeSource : model.languages.runtimeSource,
+               let target = textTarget,
+               model.needsPairTranslation || (packages.routesByPair && packages.resolvedTranslation(source: source, target: target) == nil) {
                 PairTranslationDownload(packages: packages, source: source, target: target) {
                     openModels(.translation)
                 }
@@ -1288,20 +1304,13 @@ struct ConversationView: View {
     private var textPrimaryTitle: String {
         if busy { return L10n.text("Отменить") }
         if !planRouter.enabled && !model.pairTranslationReady { return L10n.text("Скачать модели") }
-        #if os(macOS)
-        if !planRouter.enabled && !session.isReady { return L10n.text("Подготовить перевод") }
-        #endif
         return L10n.text("Перевести")
     }
     private var textPrimaryDisabled: Bool {
         if busy { return false }
         if planRouter.enabled { return account.onlineBlocked || typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if model.languageIssue != nil { return true }
-        #if os(iOS)
         return model.pairTranslationReady && typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        #else
-        return session.isReady && typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        #endif
     }
     private var textPrimaryButton: some View {
             Button(textPrimaryTitle, action: performTextPrimaryAction)
@@ -1319,9 +1328,6 @@ struct ConversationView: View {
         editingText = false
         if busy { model.cancel(); return }
         if !planRouter.enabled && !model.pairTranslationReady { modelsFocus = nil; settingsPage = .models; showSettings = true; return }
-        #if os(macOS)
-        if !planRouter.enabled && !session.isReady { Task { await model.load(resultMode: .text) }; return }
-        #endif
         let text = typedText
         Task { await model.translateText(text) }
     }
@@ -1464,7 +1470,7 @@ struct ConversationView: View {
                language != model.languages.runtimeTarget {
                 PackageDownloadButton(packages: packages, shortcut: .voice(language),
                                       title: L10n.text("Скачать голос") + " · " + TranslationLanguage.name(language.rawValue),
-                                      id: "download.resultVoice")
+                                      id: "download.resultVoice", automaticRequired: automaticSpeechVoice)
             }
             #endif
             TextCharacterCount(text: fields.displayedTranslation, identifier: "voice.translation.count")

@@ -72,6 +72,9 @@ import OfflineCore
         return ["XCTestConfigurationFilePath", "XCTestBundlePath", "XCTestSessionIdentifier"].contains { environment[$0] != nil }
     }
     init() {
+        #if KAT_DIRECT_UPDATES
+        if let status = MacDirectKeychainCanary.runIfRequested(ProcessInfo.processInfo.arguments) { exit(status) }
+        #endif
         // The embedded Index runtime must stay offline. Set these before any inference thread exists:
         // assigning os.environ later calls putenv() inside an already multithreaded process.
         for name in ["HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY"] { setenv(name, "1", 1) }
@@ -101,6 +104,9 @@ import OfflineCore
     var body: some Scene {
         Window("Kat translator", id: "main") {
             ConversationView(model: model)
+                #if KAT_DIRECT_UPDATES
+                .environment(\.macDirectUpdater, directUpdater)
+                #endif
                 .frame(minWidth: 780, minHeight: 680)
                 .katPanelHost()
                 .background(MacTitleBarZoom().frame(width: 0, height: 0))
@@ -120,7 +126,7 @@ import OfflineCore
                 // Automatic loading is skipped while Kat is inactive at launch; retry when it becomes active
                 // (iOS does the same on scene activation).
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-                    Task { await model.loadAutomaticallyIfNeeded() }
+                    Task { await model.resumeAutomaticPreparation() }
                 }
         }
         .defaultSize(width: 1040, height: 820)
@@ -132,14 +138,22 @@ import OfflineCore
             }
             CommandGroup(after: .appInfo) {
                 #if KAT_DIRECT_UPDATES
-                MacDirectUpdateMenu(updater: directUpdater, blocked: model.isShuttingDown,
+                MacDirectUpdateMenu(updater: directUpdater, blocked: model.isShuttingDown || model.externalOperation,
                     checkTitle: L10n.text("Проверить обновления…"),
                     automaticTitle: L10n.text("Автоматически проверять обновления"))
                 #endif
                 Button(L10n.text("Папка моделей")) { NSWorkspace.shared.open(ModelDownloader.root) }
             }
         }
-        Settings { SettingsView(model: model).disabled(model.isShuttingDown || model.externalOperation).preferredColorScheme(.dark).tint(KatTheme.accent) }
+        Settings {
+            SettingsView(model: model)
+                #if KAT_DIRECT_UPDATES
+                .environment(\.macDirectUpdater, directUpdater)
+                #endif
+                .disabled(model.isShuttingDown || model.externalOperation)
+                .preferredColorScheme(.dark)
+                .tint(KatTheme.accent)
+        }
         MenuBarExtra {
             integrationCommands
             Divider()

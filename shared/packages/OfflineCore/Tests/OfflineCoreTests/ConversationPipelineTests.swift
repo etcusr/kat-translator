@@ -22,6 +22,10 @@ private actor TestASR: ASRBackend {
     let calls: Calls
     init(_ calls: Calls) { self.calls = calls }
     var loadedURLs: [URL] = []
+    private var adaptiveTexts: [AdaptiveASREngine: String] = [:]
+    func configureAdaptive(tiny: String, whisper: String) {
+        adaptiveTexts = [.tinyEast: tiny, .whisper: whisper]
+    }
     var loadingContinuation: CheckedContinuation<Void, Never>?
     var delayLoading = false, failLoading = false
     var loading: Bool { loadingContinuation != nil }
@@ -37,6 +41,10 @@ private actor TestASR: ASRBackend {
         sampleCounts.append(audio.samples.count)
         if delayed { await withCheckedContinuation { continuation = $0 } }
         if detectionError { throw PipelineError.inference }
+        if let url = loadedURLs.last, let engine = AdaptiveASREngine.allCases.first(where: { $0.matches(url) }),
+           let adaptive = adaptiveTexts[engine] {
+            return ASRResult(text: adaptive, language: language ?? detected, processingSeconds: 0.1, engineID: engine.modelID)
+        }
         return ASRResult(text: text, language: language ?? detected, processingSeconds: 0.1)
     }
     nonisolated func cancel() {}
@@ -207,6 +215,39 @@ private actor StreamingMT: TranslationBackend {
     func unload() async {}
 }
 @MainActor final class ConversationPipelineTests: XCTestCase {
+    func testAdaptiveShortLocalRouteAndOneVisibleFallback() async {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let tiny = URL(fileURLWithPath: "/models/" + TinyASRPack.east.id, isDirectory: true)
+        let whisper = URL(fileURLWithPath: "/models/" + ModelDescriptor.turbo.id + ".bin")
+        let files = PipelineFiles(asr: whisper, translation: URL(fileURLWithPath: "/mt"), voices: [:],
+                                  recognitionPreference: .tinyASR, compactASR: [TinyASRPack.east.id: tiny])
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 16000))
+        await pipeline.prepare(files, memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
+        await asr.configureAdaptive(tiny: "Не добавляйте сахар", whisper: "Не добавляйте сахар")
+        await pipeline.run(audio: audio, source: .russian, target: .english, speakResult: false,
+                           inputMode: "audio-file", thermal: "nominal", adaptiveRecognition: .whisper)
+        XCTAssertEqual(pipeline.samples.last?.recognitionModelID, ModelDescriptor.turbo.id)
+        XCTAssertEqual(pipeline.sourceText, "Не добавляйте сахар")
+        let long = CapturedAudio(samples: Array(repeating: 0.1, count: 31 * 16000))
+        await pipeline.run(audio: long, source: .russian, target: .english, speakResult: false,
+                           inputMode: "audio-file", thermal: "nominal", adaptiveRecognition: .whisper)
+        XCTAssertEqual(pipeline.samples.last?.recognitionModelID, TinyASRPack.east.id)
+        // Explicit/manual request carries no adaptive hint.
+        await pipeline.run(audio: audio, source: .russian, target: .english, speakResult: false,
+                           inputMode: "audio-file", thermal: "nominal")
+        XCTAssertEqual(pipeline.samples.last?.recognitionModelID, TinyASRPack.east.id)
+        await asr.configureAdaptive(tiny: "Не добавляйте сахар", whisper: "<unk>")
+        await pipeline.run(audio: audio, source: .russian, target: .english, speakResult: false,
+                           inputMode: "audio-file", thermal: "nominal", adaptiveRecognition: .whisper)
+        XCTAssertEqual(pipeline.samples.last?.recognitionModelID, TinyASRPack.east.id)
+        XCTAssertEqual(pipeline.samples.last?.fallbackReason, "adaptive-recognition-fallback")
+        XCTAssertEqual(pipeline.sourceText, "Не добавляйте сахар")
+        XCTAssertTrue(pipeline.speechNotice?.contains(L10n.text("Авто: использована резервная модель распознавания.")) == true)
+        let urls = await asr.loadedURLs
+        XCTAssertEqual(Array(urls.suffix(2)), [whisper, tiny])
+    }
+
     func testVoicePreparationLoadsRecognitionBeforeReadyAndTextKeepsTranslation() async {
         let calls = Calls(), asr = TestASR(Calls())
         await asr.configureLoad(delay: true)

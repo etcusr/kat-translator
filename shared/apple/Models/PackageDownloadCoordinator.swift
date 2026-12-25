@@ -586,6 +586,43 @@ import OfflineCore
               checkDownloadSpace([DownloadRequirement(id: file.model.id, bytes: file.model.byteCount, installed: false)]) else { return }
         file.start(resuming: file.state.phase == .paused)
     }
+    /// Start only fresh assets required by the visible selected workflow.
+    /// Never undo an explicit cancellation/removal; the transfer generation
+    /// persists across launches. Remote transfers are captured Wi-Fi-only.
+    func startAutomaticallyRequired(_ files: [ModelDownloader], blocked: Bool,
+                                    start: () -> Void) async {
+        guard restored, !blocked, !cancellingBatch, !downloadingAll, AppPlatform.isActive else { return }
+        let needed = files.filter { $0.installedURL == nil }
+        guard !needed.isEmpty else { return }
+        func fresh() -> Bool {
+            needed.allSatisfy {
+                $0.restored && !$0.isManaging && $0.installedURL == nil &&
+                $0.state.phase == .idle && $0.state.generation == 0
+            }
+        }
+        let allLocal = needed.allSatisfy { $0.compactPack?.bundledURL != nil }
+        let uncachedODR = needed.contains { $0.compactPack != nil && $0.compactPack?.bundledURL == nil }
+        guard fresh(), allLocal || (DownloadAccessSettings.shared.automaticRequiredWiFi && !uncachedODR) else { return }
+        let network: DownloadNetworkState = allLocal ? .offline : await DownloadNetworkMonitor.shared.currentState()
+        guard !Task.isCancelled, AppPlatform.isActive, !cancellingBatch, !downloadingAll,
+              RequiredDownloadPolicy.canStart(fresh: fresh(), allLocal: allLocal,
+                                              includesUncachedODR: uncachedODR,
+                                              approved: DownloadAccessSettings.shared.automaticRequiredWiFi,
+                                              network: network) else { return }
+        let requirements = needed.map { DownloadRequirement(id: $0.model.id, bytes: $0.model.byteCount, installed: false) }
+        guard checkDownloadSpace(requirements) else { return }
+        DownloadStartContext.$initiation.withValue(.automaticWiFiOnly) {
+            DownloadNotifications.$inlineSetup.withValue(true) { start() }
+        }
+        // Expose the familiar batch cancellation flow for just newly started
+        // files, preserving unrelated installed components. A busy/no-op
+        // package start does not create an empty/phantom batch.
+        let started = Set(needed.filter { $0.state.generation != 0 }.map { $0.model.id })
+        if !started.isEmpty {
+            currentBatch.include(requirements.filter { started.contains($0.id) }); persistBatch()
+        }
+    }
+
     func checkDownloadSpace(_ files: [DownloadRequirement]) -> Bool {
         errors["downloadSpace"] = nil
         let required = DownloadRequirement.missingBytes(files) * 2 + 256 * 1024 * 1024
