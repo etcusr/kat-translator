@@ -2,7 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-**macOS Direct 1.6.1 (136): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.1).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+**macOS Direct 1.6.2 (137): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.2).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+
+Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
 
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 

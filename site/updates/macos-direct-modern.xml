@@ -6,17 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://etcusr.github.io/kat-translator/</link>
     <sparkle:bundleIdentifier>org.openoffline.translator.mac</sparkle:bundleIdentifier>
     <item>
-      <title>1.6.1</title>
-      <sparkle:version>136</sparkle:version>
-      <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
+      <title>1.6.2</title>
+      <sparkle:version>137</sparkle:version>
+      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <pubDate>Thu, 24 Dec 2026 13:47:56 GMT</pubDate>
-      <description>Kat Translator 1.6.1 (136) — macOS Direct&lt;br/&gt;&lt;br/&gt;• Check for Updates from the Kat menu. New installs check about once a day; the same deferred release will not be offered again for seven days. Installation always requires confirmation.&lt;br/&gt;• Faster TinyASR speech recognition with the same tested accuracy.&lt;br/&gt;• Updated offline speech engine and improved Pocket TTS end-of-utterance handling.&lt;br/&gt;• Smoother scrolling of voice translation results.&lt;br/&gt;• Public build packaging no longer embeds builder-home paths.&lt;br/&gt;</description>
-      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.1/Kat-translator-1.6.1-build136-mac-arm64.zip" sparkle:edSignature="o4dSG8ls8OtghGbROeqBWHhksE6zCVYj52LiH9SYDb7DIsI8pfDl6PA1P0LRog1CIsJrEEudfCxZaMhnYx7bBw==" length="630698311" type="application/octet-stream"></enclosure>
+      <pubDate>Fri, 25 Dec 2026 15:52:35 GMT</pubDate>
+      <description>Исправлен вход в ChatGPT в версии для установки с сайта: защищённое хранилище использует корректную подпись Apple.&lt;br/&gt;Установленные модели автоматически готовятся при возвращении в приложение или первом запросе; отдельное нажатие «Подготовить» не требуется. Загрузка отсутствующих необходимых пакетов по Wi-Fi доступна с согласия.&lt;br/&gt;Сравнение скорости и качества распознавания запускается только в Быстрой настройке. Авто использует проверенные результаты, ручной выбор сохраняется.&lt;br/&gt;Проверка обновлений доступна также в разделе «О приложении».&lt;br/&gt;</description>
+      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip" sparkle:edSignature="S9TF/3AXdiEXCEoNGtSsDt4tWtMkQIr1TOQzg9raPlHfidkZtDRyTl7CYIkTuglASm+PJdqLaRwOmLqney0kDg==" length="633622840" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: xgGbU3ZC+k3IdrBMyQunkwCZlrvDWFs3z2tZgBa8ehpVJgYyY1paWrBfAzzn6gxLMptc3y/O07sQ2L/mZOdmAQ==
-length: 1890
+edSignature: aURQMCILMULXGGU2lgo4J1m11aMSji09C5k0YrJ3zFsRMpdjGZYWANcilw84y8XkVEIETQWo+YuHePY2RQGQAA==
+length: 2341
 -->

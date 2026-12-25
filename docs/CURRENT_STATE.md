@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**25 December 2026 · [macOS Direct 1.6.2 (137)](publication/macos-direct-1.6.2-2026-12-25.md).** Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
+
 **25 December 2026 · [Android 0.7.7 (37)](publication/android-0.7.7-2026-12-25.md).** Signed APK removes automatic model benchmarks from the main interface and preserves compatible saved profiles. In-place update and verified model preservation passed on ARM64 emulator.
 
 **25 December 2026 · [Android 0.7.6 (36)](publication/android-0.7.6-2026-12-25.md).** Signed APK fixes automatic model preparation after backgrounding, including on-demand loading in memory-saving mode. In-place update and verified model preservation passed on ARM64 emulator.
