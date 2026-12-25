@@ -2,6 +2,10 @@
 
 **English** | [Русский](BACKLOG.ru.md)
 
+
+## Adaptive Auto · 25 December 2026
+
+- [ ] Implement the accepted [cross-platform adaptive model policy](AUTO_MODEL_SELECTION.md): Android ASR first, then Apple and Windows; expand language/task coverage using measured evidence.
 Deferred tasks, not completed changes or release promises.
 
 ## Source text preparation · 23 December 2026

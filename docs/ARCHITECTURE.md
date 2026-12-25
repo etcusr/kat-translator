@@ -2,6 +2,8 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+
+**Accepted 25 December 2026:** [Adaptive Auto model selection](AUTO_MODEL_SELECTION.md) is the common hardware + real quality/speed policy for Android, iOS/iPadOS, macOS and Windows. Acceptance is platform-specific.
 **Current quick translation and streaming.** MacIntegration owns the independent quick panel, explicit selection/service/region routes, voice state, cancellation and saved preferences. Translation draft events are separate from validated results; only completed validated text updates clipboard/history/speech. Offline structural whitespace survives preflight. Mobile quality switch uses an estimated device profile and ready model checks; the user can retain their manual model choice.
 
 **Android photo labels.** `photoSpaces` divides free space between rows and limits width at the next column. `ZoomablePicture` fits the text to those limits. Original hides labels while preserving recognition results and zoom. For PNGs and newly archived photos, `renderPhoto` fits the font with `StaticLayout`. The live viewfinder still uses `TranslatorState.renderImage`. In the text sheet and its Copy action, `photoSheetText` reorders whole cells only for aligned pairs of short labels with a consistent source direction. OCR blocks, raw output and history keep their original order. When a picker URI cannot be accessed or decoded, `loadImage` shows localized guidance. Decoding completes before replacing the previous photo. With a heading above two separated columns of prose, `photoColumnText` offers a manual order for the text sheet and copy action only. The choice is scoped to the current photo.

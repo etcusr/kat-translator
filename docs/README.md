@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+
+- [Adaptive Auto model selection — shared product decision](AUTO_MODEL_SELECTION.md) · 25 December 2026
 **Current release preparation:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.md).
 
 - Local voice transfer on M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.md)) · OmniVoice, Chatterbox, Supertonic 3 and Piper · 21 December 2026

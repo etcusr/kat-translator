@@ -2,6 +2,8 @@
 
 [English](README.md) | **Русский**
 
+
+- [Адаптивный выбор моделей Auto — единое решение для платформ](AUTO_MODEL_SELECTION.ru.md) · 25 декабря 2026
 **Подготовка текущего выпуска:** [1.6.0 Apple / 0.7.0 Android](publication/kat-1.6.0-2026-12-23.ru.md).
 
 - Озвучка своим голосом на M1 Max ([local evidence summary](publication/kat-1.6.0-2026-12-23.ru.md)) · OmniVoice, Chatterbox, Supertonic 3 и Piper · 21 декабря 2026
