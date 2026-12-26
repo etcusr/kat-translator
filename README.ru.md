@@ -2,11 +2,11 @@
 
 [English](README.md) | **Русский**
 
-**Выпуск 25 декабря.** [Android 0.7.7 (37)](docs/publication/android-0.7.7-2026-12-25.ru.md) с тестированием моделей только в Быстрой настройке и [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) опубликованы. [macOS Direct 1.6.2 (137)](docs/publication/macos-direct-1.6.2-2026-12-25.ru.md) опубликована с обновлятором. В Mac App Store пока 1.5.0; iOS и Mac Store 1.6.1 (136) загружены, но не опубликованы.
+**Выпуск 26 декабря.** [Android 0.7.8 (38)](docs/publication/android-0.7.8-2026-12-26.ru.md) и [macOS Direct 1.6.3 (138)](docs/publication/macos-direct-1.6.3-2026-12-26.ru.md) опубликованы. На момент проверки в App Store доступны iOS/iPadOS 1.6.0 и macOS 1.5.0; подписанные Store-сборки 1.6.3 (138) подготовлены, но не опубликованы.
 
-**Android 0.7.7 (37)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+**Android 0.7.8 (38)** · [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
-**macOS Direct 1.6.2 (137)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.2) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
+**macOS Direct 1.6.3 (138)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

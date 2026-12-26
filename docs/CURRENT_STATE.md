@@ -2,6 +2,10 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**26 December 2026 · [macOS Direct 1.6.3 (138)](publication/macos-direct-1.6.3-2026-12-26.md).** Developer ID signed, notarized and stapled; cold audio-file import, voice scrolling and image controls improved. Signed Sparkle feed verified.
+
+**26 December 2026 · [Android 0.7.8 (38)](publication/android-0.7.8-2026-12-26.md).** Signed update preserved 14 model/receipt digests and history; measured recognition routing and transactional audio import fixed. Actual ARM64 AVD upgrade and instrumentation passed.
+
 **25 December 2026 · [macOS Direct 1.6.2 (137)](publication/macos-direct-1.6.2-2026-12-25.md).** Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
 
 **25 December 2026 · [Android 0.7.7 (37)](publication/android-0.7.7-2026-12-25.md).** Signed APK removes automatic model benchmarks from the main interface and preserves compatible saved profiles. In-place update and verified model preservation passed on ARM64 emulator.
@@ -412,7 +416,7 @@ The build 45 signing candidate is kept separately in `dist/ios/signing-candidate
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.7.7 / code37**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7). |
+| Android | **0.7.8 / code38**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8). |
 | iPhone | **1.6.0 / build132**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), verified 24 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

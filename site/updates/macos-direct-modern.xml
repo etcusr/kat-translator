@@ -6,17 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://etcusr.github.io/kat-translator/</link>
     <sparkle:bundleIdentifier>org.openoffline.translator.mac</sparkle:bundleIdentifier>
     <item>
-      <title>1.6.2</title>
-      <sparkle:version>137</sparkle:version>
-      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+      <title>1.6.3</title>
+      <sparkle:version>138</sparkle:version>
+      <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <pubDate>Fri, 25 Dec 2026 15:52:35 GMT</pubDate>
-      <description>Исправлен вход в ChatGPT в версии для установки с сайта: защищённое хранилище использует корректную подпись Apple.&lt;br/&gt;Установленные модели автоматически готовятся при возвращении в приложение или первом запросе; отдельное нажатие «Подготовить» не требуется. Загрузка отсутствующих необходимых пакетов по Wi-Fi доступна с согласия.&lt;br/&gt;Сравнение скорости и качества распознавания запускается только в Быстрой настройке. Авто использует проверенные результаты, ручной выбор сохраняется.&lt;br/&gt;Проверка обновлений доступна также в разделе «О приложении».&lt;br/&gt;</description>
-      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip" sparkle:edSignature="S9TF/3AXdiEXCEoNGtSsDt4tWtMkQIr1TOQzg9raPlHfidkZtDRyTl7CYIkTuglASm+PJdqLaRwOmLqney0kDg==" length="633622840" type="application/octet-stream"></enclosure>
+      <pubDate>Sat, 26 Dec 2026 16:10:16 GMT</pubDate>
+      <description>Kat translator 1.6.3&lt;br/&gt;Audio files: installed local speech and translation models prepare automatically when an import starts, even after memory-saving unload. A cancelled preparation or an unreadable audio file does not replace the previous Voice result.&lt;br/&gt;Voice: the recording control now follows small deliberate scroll movements and no longer inherits the previous result&amp;#x27;s scrolling state.&lt;br/&gt;Image: removed the redundant heading and grouped opening, pasting and clearing an image; translation, sharing and reader controls remain available.&lt;br/&gt;&lt;br/&gt;Kat translator 1.6.3&lt;br/&gt;Аудиофайлы: установленные локальные модели автоматически подготавливаются при импорте, в том числе после выгрузки для экономии памяти. Отменённая подготовка или нечитаемый аудиофайл не заменяют предыдущий голосовой результат.&lt;br/&gt;Голос: кнопка записи учитывает небольшие намеренные перемещения при прокрутке и не наследует состояние прокрутки предыдущего результата.&lt;br/&gt;Изображение: убран повторяющийся заголовок; открытие, вставка и очистка изображения сгруппированы, перевод, отправка и просмотр остаются доступны.&lt;br/&gt;</description>
+      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip" sparkle:edSignature="DqqVy82XBAhwCUeaeq6togujrOlzDrsLbYmypuebwORNkF7ITtalq5R+ZPE3rVVnNk2h7SuVSABnOPmenLOsBg==" length="633623013" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: aURQMCILMULXGGU2lgo4J1m11aMSji09C5k0YrJ3zFsRMpdjGZYWANcilw84y8XkVEIETQWo+YuHePY2RQGQAA==
-length: 2341
+edSignature: 80c72r0ltdBohjTiLliUGqGfQW2uOu+7DA2SfIeBtNfFAwY2V7+LwWWjG5ze2yzeFnElzHhZFo+1Y+mv10hwCQ==
+length: 2925
 -->

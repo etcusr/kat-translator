@@ -2,11 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**25 December release.** [Android 0.7.7 (37)](docs/publication/android-0.7.7-2026-12-25.md) with model tests only in Quick Setup and [iOS/iPadOS 1.6.0](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone) are published. [macOS Direct 1.6.2 (137)](docs/publication/macos-direct-1.6.2-2026-12-25.md) is published with in-app updates. Mac App Store remains 1.5.0; iOS and Mac Store 1.6.1 (136) have been uploaded, not published.
+**26 December release.** [Android 0.7.8 (38)](docs/publication/android-0.7.8-2026-12-26.md) and [macOS Direct 1.6.3 (138)](docs/publication/macos-direct-1.6.3-2026-12-26.md) are published. The public App Store versions remain iOS/iPadOS 1.6.0 and macOS 1.5.0 at the latest check; signed Store 1.6.3 (138) builds are prepared, not published.
 
-**Android 0.7.7 (37)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.7) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+**Android 0.7.8 (38)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
-**macOS Direct 1.6.2 (137)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.2) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
+**macOS Direct 1.6.3 (138)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
 

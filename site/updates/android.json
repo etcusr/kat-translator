@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.7",
-  "versionCode": 37,
+  "version": "0.7.8",
+  "versionCode": 38,
   "minSdk": 31,
   "abi": "arm64-v8a",
   "size": 550171122,
-  "sha256": "66b29c7e6f6537effa45053fc6e433daa2a522f8687d10823c0a4bb8588d6601",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.7/kat-translator-0.7.7-arm64.apk",
+  "sha256": "50d161612d475b141ac205ce49f183a54727b1b71462a4fe870982bfc6e89ccd",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.8/kat-translator-0.7.8-arm64.apk",
   "notes": {
-    "en": "Device performance and speech-model tests now run only when you start them in Quick Setup. Switching two-way translation or returning to the app no longer starts a test. Auto uses the saved compatible result or a verified default; manual choices remain unchanged. Installed models still prepare automatically.",
-    "ru": "Тесты производительности и распознавания теперь запускаются только по кнопке в Быстрой настройке. Переключение двустороннего перевода и возврат в приложение больше не запускают тест. Auto использует сохранённый совместимый результат или проверенный вариант; ручной выбор сохраняется. Установленные модели по-прежнему подготавливаются автоматически.",
-    "es": "Las pruebas de rendimiento y reconocimiento de voz solo se ejecutan al iniciarlas en Configuración rápida. Alternar la traducción bidireccional o volver a la aplicación ya no inicia pruebas. Auto utiliza el resultado compatible guardado o una opción verificada; se conservan las preferencias manuales. Los modelos instalados se preparan automáticamente.",
-    "tr": "Performans ve konuşma tanıma testleri yalnızca Hızlı Kurulum'da başlatıldığında çalışır. İki yönlü çeviriyi değiştirmek veya uygulamaya dönmek artık test başlatmaz. Otomatik mod, kayıtlı uyumlu sonucu veya doğrulanmış varsayılanı kullanır; manuel seçimler korunur. Yüklü modeller otomatik hazırlanır."
+    "en": "Voice keeps the measured Auto speech-recognition choice after switching from Text. Interrupted model tests no longer replace a valid comparison, and a failed or cancelled audio-file import preserves the previous recording, translation and timing. Installed models prepare automatically; speech tests remain in Quick Setup. No new model downloads or changes to manual preferences are required.",
+    "ru": "Голосовой режим сохраняет проверенный автовыбор распознавателя при переходе из текста. Прерванное тестирование моделей больше не перезаписывает действующий результат, а при ошибке или отмене импорта аудио сохраняются прежняя запись, перевод и время обработки. Установленные модели подготавливаются автоматически; тесты распознавания остаются в быстрой настройке. Новые загрузки моделей и изменение ручных настроек не требуются.",
+    "es": "El modo de voz conserva la selección automática de reconocimiento medida al cambiar desde Texto. Las pruebas de modelos interrumpidas ya no sustituyen una comparación válida y, si falla o se cancela la importación de audio, se conservan la grabación, traducción y tiempos anteriores. Los modelos instalados se preparan automáticamente; las pruebas de voz siguen en Configuración rápida. No hacen falta nuevas descargas de modelos ni cambiar las preferencias manuales.",
+    "tr": "Ses modu, Metin modundan geçerken ölçülen otomatik konuşma tanıma seçimini korur. Kesintiye uğrayan model testleri geçerli karşılaştırmanın üzerine yazmaz; ses dosyası içe aktarma başarısız olur veya iptal edilirse önceki kayıt, çeviri ve süreler korunur. Yüklü modeller otomatik hazırlanır; konuşma testleri Hızlı Kurulum bölümünde kalır. Yeni model indirmek veya manuel tercihleri değiştirmek gerekmez."
   }
 }

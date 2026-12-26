@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**macOS Direct 1.6.2 (137): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.2/Kat-translator-1.6.2-build137-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.2).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+**macOS Direct 1.6.3 (138): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
 
 Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
 
