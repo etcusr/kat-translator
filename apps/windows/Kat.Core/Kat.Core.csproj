@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants Condition="'$(KatIsolatedPackageFixture)' == 'true'">$(DefineConstants);KAT_ISOLATED_PACKAGE_FIXTURE</DefineConstants>
+    <DefineConstants Condition="'$(KatDirectPreview)' == 'true'">$(DefineConstants);KAT_DIRECT_PREVIEW</DefineConstants>
+    <DefineConstants Condition="'$(KatDirectUpdateFixture)' == 'true'">$(DefineConstants);KAT_DIRECT_UPDATE_FIXTURE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kat.Smoke" /><InternalsVisibleTo Include="Kat.UiSmoke" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../android/app/src/main/assets/asr-calibration/manifest.json;../../android/app/src/main/assets/asr-calibration/*.pcm" LogicalName="Kat.AsrCalibration.%(Filename)%(Extension)" />
+    <Content Include="../../android/app/src/main/assets/asr-calibration/NOTICE.txt" Link="ASR-CALIBRATION-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Both canonical shared dictionaries are required in every publish output, not merely build-ocr.cmd staging. -->
+    <Content Include="../../../assets/bundled/OCR/ocr-english-characters.json;../../../assets/bundled/OCR/ocr-eslav-characters.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../ocr-dictionaries/ocr-*-characters.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

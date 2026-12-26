@@ -1,0 +1,13 @@
+LIBRARY KatWhisperRuntime
+EXPORTS
+ kat_whisper_version
+ kat_whisper_open
+ kat_whisper_close
+ kat_whisper_run
+ kat_whisper_release
+ kat_media_decode
+ kat_media_release
+ kat_capture_default
+ kat_capture_default_ex
+ kat_whisper_run_spelled
+ kat_whisper_run_auto

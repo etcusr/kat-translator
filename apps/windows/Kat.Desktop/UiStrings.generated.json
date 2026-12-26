@@ -1,0 +1,3657 @@
+{
+  " Fresh load headroom ": {
+    "ru": " Требуется свободной памяти для загрузки ",
+    "es": " Margen para carga nueva ",
+    "tr": " Yeni yükleme için boş bellek "
+  },
+  " MiB · available commit: ": {
+    "ru": " МиБ · доступный commit: ",
+    "es": " MiB · compromiso disponible: ",
+    "tr": " MiB · kullanılabilir taahhüt: "
+  },
+  " MiB · peak ": {
+    "ru": " МиБ · пик ",
+    "es": " MiB · máximo ",
+    "tr": " MiB · tepe "
+  },
+  " MiB · total usable RAM ": {
+    "ru": " МиБ · всего доступной RAM ",
+    "es": " MiB · RAM utilizable total ",
+    "tr": " MiB · toplam kullanılabilir RAM "
+  },
+  " More accurate translation remains selected.": {
+    "ru": " Точный перевод остаётся выбранным.",
+    "es": " La traducción más precisa sigue seleccionada.",
+    "tr": " Daha doğru çeviri seçili kalır."
+  },
+  " regions. Line-by-line translation; compare with full text.": {
+    "ru": " областей. Перевод по строкам; сравните с полным текстом.",
+    "es": " regiones. Traducción línea por línea; compara con el texto completo.",
+    "tr": " bölge. Satır satır çeviri; tam metinle karşılaştırın."
+  },
+  " text regions": {
+    "ru": " областей текста",
+    "es": " regiones de texto",
+    "tr": " metin bölgesi"
+  },
+  " · Auto fallback": {
+    "ru": " · Авто-резерв",
+    "es": " · Alternativa automática",
+    "tr": " · Otomatik seçenek"
+  },
+  " · History unavailable": {
+    "ru": " · История недоступна",
+    "es": " · Historial no disponible",
+    "tr": " · Geçmiş kullanılamıyor"
+  },
+  "0 means no time or entry limit; local storage safety limits still apply.": {
+    "ru": "0 — без ограничения срока или числа записей; действуют пределы безопасного локального хранения.",
+    "es": "0 significa sin límite de tiempo o entradas; siguen vigentes los límites de seguridad del almacenamiento local.",
+    "tr": "0, süre veya kayıt sayısı sınırı yok demektir; yerel depolama güvenlik sınırları yine geçerlidir."
+  },
+  "A verified local model is required. Kat never downloads the gated VoxNexus package automatically.": {
+    "ru": "Нужна проверенная локальная модель. Kat никогда не скачивает пакет VoxNexus с ограниченным доступом автоматически.",
+    "es": "Se requiere un modelo local verificado. Kat nunca descarga automáticamente el paquete VoxNexus de acceso restringido.",
+    "tr": "Doğrulanmış yerel bir model gerekir. Kat, erişimi kısıtlı VoxNexus paketini asla otomatik olarak indirmez."
+  },
+  "AI translation can contain errors, omissions, additions and altered numbers or names. Verify important information against the original.": {
+    "ru": "ИИ-перевод может содержать ошибки, пропуски, добавления и искажения чисел или имён. Проверяйте важную информацию по оригиналу.",
+    "es": "La traducción por IA puede contener errores, omisiones, añadidos y cambios en números o nombres. Contrasta la información importante con el original.",
+    "tr": "Yapay zekâ çevirisi hatalar, eksikler, eklemeler ve değişmiş sayılar veya adlar içerebilir. Önemli bilgileri özgün metinle doğrulayın."
+  },
+  "About": {
+    "ru": "О приложении",
+    "es": "Acerca de",
+    "tr": "Hakkında"
+  },
+  "About Kat": {
+    "ru": "О Kat",
+    "es": "Acerca de Kat",
+    "tr": "Kat hakkında"
+  },
+  "Accessible button activation still starts or stops recording.": {
+    "ru": "При активации кнопки средствами доступности запись запускается или останавливается.",
+    "es": "La activación accesible del botón sigue iniciando o deteniendo la grabación.",
+    "tr": "Erişilebilir düğme etkinleştirmesi kaydı başlatmaya veya durdurmaya devam eder."
+  },
+  "Active shortcut": {
+    "ru": "Активная комбинация",
+    "es": "Atajo activo",
+    "tr": "Etkin kısayol"
+  },
+  "Add target language": {
+    "ru": "Добавить язык перевода",
+    "es": "Añadir idioma de destino",
+    "tr": "Hedef dil ekle"
+  },
+  "All languages": {
+    "ru": "Все языки",
+    "es": "Todos los idiomas",
+    "tr": "Tüm diller"
+  },
+  "Also retain original image (PNG)": {
+    "ru": "Также сохранять исходное изображение (PNG)",
+    "es": "Conservar también la imagen original (PNG)",
+    "tr": "Orijinal görseli de sakla (PNG)"
+  },
+  "Also retain original voice input (normalized WAV)": {
+    "ru": "Также сохранять исходную речь (WAV)",
+    "es": "Conservar también el audio original (WAV normalizado)",
+    "tr": "Orijinal ses girişini de sakla (normalleştirilmiş WAV)"
+  },
+  "Also retain spoken translations (WAV)": {
+    "ru": "Также сохранять озвученные переводы (WAV)",
+    "es": "Guardar también las traducciones habladas (WAV)",
+    "tr": "Seslendirilen çevirileri de sakla (WAV)"
+  },
+  "Also retain translated image (PNG)": {
+    "ru": "Также сохранять изображение с переводом (PNG)",
+    "es": "Conservar también la imagen traducida (PNG)",
+    "tr": "Çevrilmiş görseli de sakla (PNG)"
+  },
+  "Alt+1 is already in use. Open Quick input instead.": {
+    "ru": "Alt+1 уже используется. Откройте быстрый ввод.",
+    "es": "Alt+1 ya está en uso. Abre la entrada rápida.",
+    "tr": "Alt+1 zaten kullanılıyor. Hızlı girişi açın."
+  },
+  "Alt+1 opens quick translation while Kat is running": {
+    "ru": "Alt+1 открывает быстрый перевод, пока запущен Kat",
+    "es": "Alt+1 abre la traducción rápida mientras Kat está abierto",
+    "tr": "Kat açıkken Alt+1 hızlı çeviriyi açar"
+  },
+  "Alt+2 already in use. Open Select region instead.": {
+    "ru": "Alt+2 уже используется. Откройте выбор области.",
+    "es": "Alt+2 ya está en uso. Abre Seleccionar región.",
+    "tr": "Alt+2 zaten kullanılıyor. Bölge seç'i açın."
+  },
+  "An update is available. Open About to review it?": {
+    "ru": "Есть обновление. Открыть раздел «О приложении»?",
+    "es": "Hay una actualización. ¿Abrir Acerca de para revisarla?",
+    "tr": "Bir güncelleme var. İncelemek için Hakkında açılsın mı?"
+  },
+  "App updates": {
+    "ru": "Обновления приложения",
+    "es": "Actualizaciones de la aplicación",
+    "tr": "Uygulama güncellemeleri"
+  },
+  "Application language": {
+    "ru": "Язык интерфейса",
+    "es": "Idioma de la aplicación",
+    "tr": "Uygulama dili"
+  },
+  "Apply first language pair": {
+    "ru": "Применить первую языковую пару",
+    "es": "Aplicar el primer par de idiomas",
+    "tr": "İlk dil çiftini uygula"
+  },
+  "Apply history retention settings? Entries older than the selected limits, and their saved media, are removed. Turning recording off does not delete existing entries.": {
+    "ru": "Применить ограничения истории? Записи за пределами выбранных лимитов и их медиа удаляются. Отключение сохранения не удаляет существующие записи.",
+    "es": "¿Aplicar los límites del historial? Se eliminan las entradas fuera de los límites elegidos y sus archivos multimedia. Desactivar el registro no elimina entradas existentes.",
+    "tr": "Geçmiş sınırları uygulansın mı? Seçilen sınırların dışında kalan kayıtlar ve medyaları silinir. Kaydı kapatmak mevcut kayıtları silmez."
+  },
+  "At least 11.5 GiB usable RAM is required.": {
+    "ru": "Требуется не менее 11,5 ГиБ доступной RAM.",
+    "es": "Se requieren al menos 11,5 GiB de RAM utilizable.",
+    "tr": "En az 11,5 GiB kullanılabilir RAM gerekir."
+  },
+  "At least one runtime model is loaded.": {
+    "ru": "В памяти загружена хотя бы одна модель.",
+    "es": "Hay al menos un modelo cargado.",
+    "tr": "En az bir çalışma zamanı modeli yüklü."
+  },
+  "Attach audio file": {
+    "ru": "Прикрепить аудиофайл",
+    "es": "Adjuntar archivo de audio",
+    "tr": "Ses dosyası ekle"
+  },
+  "Audio output unavailable. Check your Windows playback device.": {
+    "ru": "Аудиовыход недоступен. Проверьте устройство воспроизведения Windows.",
+    "es": "Salida de audio no disponible. Comprueba el dispositivo de reproducción de Windows.",
+    "tr": "Ses çıkışı kullanılamıyor. Windows oynatma aygıtınızı kontrol edin."
+  },
+  "Auto": {
+    "ru": "Авто",
+    "es": "Auto",
+    "tr": "Otomatik"
+  },
+  "Auto Image · local OCR, ChatGPT text when authorized; verified offline fallback.": {
+    "ru": "Авто-изображение · локальное OCR, текст в ChatGPT с разрешения; проверенный офлайн-резерв.",
+    "es": "Imagen automática · OCR local, texto a ChatGPT si se autoriza; alternativa local verificada.",
+    "tr": "Otomatik görsel · yerel OCR, onaylı ChatGPT metni; doğrulanmış çevrimdışı alternatif."
+  },
+  "Auto fallback · Draft translation · Offline": {
+    "ru": "Авто-резерв · Черновик перевода · Офлайн",
+    "es": "Alternativa automática · Borrador · Sin conexión",
+    "tr": "Otomatik seçenek · Çeviri taslağı · Çevrim dışı"
+  },
+  "Auto selects a measured verified local model when available. Until calibration completes, the safe prior is preferred EN/RU models, then Whisper, then tested TinyASR. Other languages use Whisper. Manual choices never change; Parakeet v3 is never Auto.": {
+    "ru": "Авто выбирает проверенную локальную модель по тестам. До завершения теста используются проверенные модели английского и русского, затем Whisper и протестированный TinyASR. Для остальных языков — Whisper. Ручной выбор не меняется; Parakeet v3 не используется в Авто.",
+    "es": "Auto selecciona un modelo local verificado y medido cuando está disponible. Antes de finalizar la calibración, usa los modelos EN/RU preferidos, luego Whisper y TinyASR probado. Los demás idiomas usan Whisper. Las opciones manuales no cambian; Parakeet v3 nunca es automático.",
+    "tr": "Otomatik, ölçülmüş ve doğrulanmış yerel modeli seçer. Kalibrasyon tamamlanana kadar tercih edilen EN/RU modelleri, sonra Whisper ve test edilmiş TinyASR kullanılır. Diğer diller Whisper kullanır. Elle seçim değişmez; Parakeet v3 otomatik değildir."
+  },
+  "Auto speech (measured): {0}": {
+    "ru": "Авто (по тестам): {0}",
+    "es": "Voz automática (medida): {0}",
+    "tr": "Otomatik konuşma (ölçülen): {0}"
+  },
+  "Auto speech calibration": {
+    "ru": "Автоподбор распознавания речи",
+    "es": "Calibración automática de reconocimiento",
+    "tr": "Otomatik konuşma tanıma kalibrasyonu"
+  },
+  "Auto speech fallback: {0}": {
+    "ru": "Резервное распознавание Auto: {0}",
+    "es": "Reconocimiento alternativo Auto: {0}",
+    "tr": "Auto yedek konuşma tanıma: {0}"
+  },
+  "Auto speech model selected. Test speed and quality for your chosen languages.": {
+    "ru": "Распознаватель подбирается автоматически. Проверьте скорость и качество для выбранных языков.",
+    "es": "Modelo de reconocimiento automático. Pruebe la velocidad y la calidad para los idiomas seleccionados.",
+    "tr": "Konuşma modeli otomatik seçilir. Seçilen diller için hız ve kaliteyi test edin."
+  },
+  "Auto speech: {0}": {
+    "ru": "Распознавание Auto: {0}",
+    "es": "Reconocimiento Auto: {0}",
+    "tr": "Auto konuşma tanıma: {0}"
+  },
+  "Auto tests installed verified fast EN/RU models while Kat is idle. No personal audio, downloads or history. Whisper remains a verified fallback; a full manual test includes installed Whisper. Other languages retain the verified prior.": {
+    "ru": "В простое Kat тестирует установленные быстрые модели английского и русского. Без личных записей, загрузок и истории. Whisper остаётся проверенным запасным вариантом; полный тест включает установленный Whisper. Остальные языки используют проверенный вариант.",
+    "es": "Kat prueba modelos rápidos EN/RU instalados y verificados mientras está inactivo. Sin audio personal, descargas ni historial. Whisper sigue siendo una alternativa verificada; la prueba manual completa incluye Whisper instalado. Los demás idiomas conservan la opción verificada.",
+    "tr": "Kat boşta iken kurulu ve doğrulanmış hızlı İngilizce/Rusça modelleri test eder. Kişisel ses, indirme veya geçmiş yoktur. Whisper doğrulanmış yedek olarak kalır; tam elle test kurulu Whisper'ı içerir. Diğer diller doğrulanmış seçeneği korur."
+  },
+  "Auto uses a ready compatible VoxNexus model first, otherwise Index9B. Manual choice is retained.": {
+    "ru": "Авто использует готовую совместимую VoxNexus, иначе Index9B. Ручной выбор сохраняется.",
+    "es": "Auto usa primero VoxNexus compatible y preparado; si no, Index9B. Se conserva la selección manual.",
+    "tr": "Otomatik mod önce hazır ve uyumlu VoxNexus, yoksa Index9B kullanır. Manuel seçim korunur."
+  },
+  "Auto · ChatGPT when authorized; verified offline fallback.": {
+    "ru": "Авто · ChatGPT при разрешении; проверенный офлайн-резерв.",
+    "es": "Auto · ChatGPT si está autorizado; alternativa sin conexión verificada.",
+    "tr": "Otomatik · Yetki varsa ChatGPT; doğrulanmış çevrim dışı seçenek."
+  },
+  "Automatic detection": {
+    "ru": "Автоопределение",
+    "es": "Detección automática",
+    "tr": "Otomatik algılama"
+  },
+  "Automatic speech applies only to complete translations in supported languages with verified offline voices. It is off by default.": {
+    "ru": "Автоматическая озвучка применяется только к завершённому переводу на поддерживаемом языке с проверенными офлайн-голосами. По умолчанию выключена.",
+    "es": "La lectura automática solo se aplica a traducciones completas en idiomas compatibles con voces sin conexión verificadas. Está desactivada por defecto.",
+    "tr": "Otomatik seslendirme yalnızca doğrulanmış çevrim dışı sesleri bulunan desteklenen dillerde tamamlanan çevirilere uygulanır. Varsayılan olarak kapalıdır."
+  },
+  "Automatic speech language checks the recording with verified Whisper; the current source choice is retained.": {
+    "ru": "Для автоопределения языка записи используется проверенный Whisper; текущий выбор исходного языка сохраняется.",
+    "es": "El idioma hablado se detecta con Whisper verificado; se conserva la selección del idioma de origen.",
+    "tr": "Otomatik konuşma dili kaydı doğrulanmış Whisper ile denetler; geçerli kaynak dil seçimi korunur."
+  },
+  "Automatic speech language requires Whisper or automatic recognition. Choose a language or change recognition in Settings.": {
+    "ru": "Для автоопределения языка речи нужен Whisper или автоматический выбор распознавателя. Выберите язык вручную или измените распознаватель в настройках.",
+    "es": "La detección automática del idioma hablado requiere Whisper o el reconocimiento automático. Elige un idioma o cambia el reconocedor en Ajustes.",
+    "tr": "Otomatik konuşma dili için Whisper veya otomatik tanıma gerekir. Bir dil seçin ya da Ayarlar'da tanıyıcıyı değiştirin."
+  },
+  "Automatic speech language requires the verified Whisper model and enough local memory.": {
+    "ru": "Для автоопределения языка речи нужны проверенная модель Whisper и достаточная свободная память.",
+    "es": "La detección automática del idioma hablado requiere el modelo Whisper verificado y suficiente memoria local.",
+    "tr": "Otomatik konuşma dili için doğrulanmış Whisper modeli ve yeterli yerel bellek gerekir."
+  },
+  "Automatic terminology glossary and translation during recording are not yet available on Windows.": {
+    "ru": "Автоматический словарь терминов и перевод во время записи пока недоступны в Windows.",
+    "es": "El glosario automático de términos y la traducción durante la grabación aún no están disponibles en Windows.",
+    "tr": "Otomatik terim sözlüğü ve kayıt sırasında çeviri henüz Windows'ta kullanılamıyor."
+  },
+  "Automatically check for updates": {
+    "ru": "Автоматически проверять обновления",
+    "es": "Buscar actualizaciones automáticamente",
+    "tr": "Güncellemeleri otomatik kontrol et"
+  },
+  "Available locally": {
+    "ru": "Доступно локально",
+    "es": "Disponible localmente",
+    "tr": "Yerelde kullanılabilir"
+  },
+  "Available physical RAM: ": {
+    "ru": "Доступная физическая RAM: ",
+    "es": "RAM física disponible: ",
+    "tr": "Kullanılabilir fiziksel RAM: "
+  },
+  "Back": {
+    "ru": "Назад",
+    "es": "Atrás",
+    "tr": "Geri"
+  },
+  "Benchmark Index9B locally": {
+    "ru": "Протестировать Index9B локально",
+    "es": "Probar Index9B localmente",
+    "tr": "Index9B'yi yerelde test et"
+  },
+  "Benchmark cancelled.": {
+    "ru": "Тест отменён.",
+    "es": "Prueba cancelada.",
+    "tr": "Test iptal edildi."
+  },
+  "Benchmark failed. Check exact verified model and memory.": {
+    "ru": "Ошибка теста. Проверьте модель и память.",
+    "es": "Error de prueba. Comprueba el modelo verificado exacto y la memoria.",
+    "tr": "Test başarısız. Doğrulanmış tam modeli ve belleği kontrol edin."
+  },
+  "Benchmark language pair: {0} → {1}.": {
+    "ru": "Языковая пара теста: {0} → {1}.",
+    "es": "Par de idiomas de la prueba: {0} → {1}.",
+    "tr": "Test dil çifti: {0} → {1}."
+  },
+  "Benchmark portable Index9B CPU": {
+    "ru": "Протестировать базовый Index9B CPU",
+    "es": "Probar Index9B CPU portátil",
+    "tr": "Taşınabilir Index9B CPU'yu test et"
+  },
+  "Build": {
+    "ru": "Сборка",
+    "es": "Compilación",
+    "tr": "Derleme"
+  },
+  "Build ID": {
+    "ru": "ID сборки",
+    "es": "ID de compilación",
+    "tr": "Derleme kimliği"
+  },
+  "Cancel": {
+    "ru": "Отмена",
+    "es": "Cancelar",
+    "tr": "İptal"
+  },
+  "Cancel / close a popup": {
+    "ru": "Отмена / закрыть всплывающее окно",
+    "es": "Cancelar / cerrar ventana emergente",
+    "tr": "İptal et / açılır pencereyi kapat"
+  },
+  "Cancel / close pop-up": {
+    "ru": "Отмена / закрыть всплывающее окно",
+    "es": "Cancelar / cerrar ventana emergente",
+    "tr": "İptal / açılır pencereyi kapat"
+  },
+  "Cancel benchmark": {
+    "ru": "Отменить тест",
+    "es": "Cancelar prueba",
+    "tr": "Testi iptal et"
+  },
+  "Cancelled.": {
+    "ru": "Отменено.",
+    "es": "Cancelado.",
+    "tr": "İptal edildi."
+  },
+  "Cancelled. Original retained.": {
+    "ru": "Отменено. Оригинал сохранён.",
+    "es": "Cancelado. Se conservó el original.",
+    "tr": "İptal edildi. Orijinal korundu."
+  },
+  "Cancelled. Verified installed files retained; verify again.": {
+    "ru": "Отменено. Проверенные установленные файлы сохранены; проверьте снова.",
+    "es": "Cancelado. Se conservan los archivos instalados verificados; verifica de nuevo.",
+    "tr": "İptal edildi. Doğrulanmış kurulu dosyalar korundu; yeniden doğrulayın."
+  },
+  "Cancelling…": {
+    "ru": "Отмена…",
+    "es": "Cancelando…",
+    "tr": "İptal ediliyor…"
+  },
+  "Cannot benchmark now. Free local memory; fresh load requires ": {
+    "ru": "Тест сейчас недоступен. Освободите память; для загрузки требуется ",
+    "es": "No se puede probar ahora. Libera memoria; la carga necesita ",
+    "tr": "Şimdi test edilemiyor. Belleği boşaltın; yeni yükleme için gereken "
+  },
+  "Cannot confidently detect a supported source. Choose the source language manually.": {
+    "ru": "Не удалось уверенно определить поддерживаемый исходный язык. Выберите его вручную.",
+    "es": "No se pudo detectar con certeza un idioma de origen compatible. Elige el idioma de origen manualmente.",
+    "tr": "Desteklenen kaynak dili güvenle algılanamadı. Kaynak dili elle seçin."
+  },
+  "Change reading order and replace the edited translation?": {
+    "ru": "Изменить порядок чтения и заменить исправленный перевод?",
+    "es": "¿Cambiar el orden de lectura y sustituir la traducción editada?",
+    "tr": "Okuma sırası değiştirilsin ve düzenlenen çeviri yenilensin mi?"
+  },
+  "Characters (source/result)": {
+    "ru": "Символов (исходный/результат)",
+    "es": "Caracteres (origen/resultado)",
+    "tr": "Karakterler (kaynak/sonuç)"
+  },
+  "Characters:": {
+    "ru": "Символов:",
+    "es": "Caracteres:",
+    "tr": "Karakter:"
+  },
+  "ChatGPT": {
+    "ru": "ChatGPT",
+    "es": "ChatGPT",
+    "tr": "ChatGPT"
+  },
+  "ChatGPT account flow failed. No alternative registration attempted.": {
+    "ru": "Ошибка авторизации ChatGPT. Альтернативная регистрация не выполнялась.",
+    "es": "Error en la cuenta de ChatGPT. No se intentó un registro alternativo.",
+    "tr": "ChatGPT hesap işlemi başarısız. Alternatif kayıt denenmedi."
+  },
+  "ChatGPT is not available for this account or region.": {
+    "ru": "ChatGPT недоступен для этого аккаунта или региона.",
+    "es": "ChatGPT no está disponible para esta cuenta o región.",
+    "tr": "ChatGPT bu hesap veya bölge için kullanılamıyor."
+  },
+  "ChatGPT refused the translation.": {
+    "ru": "ChatGPT отказался от перевода.",
+    "es": "ChatGPT rechazó la traducción.",
+    "tr": "ChatGPT çeviriyi reddetti."
+  },
+  "ChatGPT sign-in was not completed.": {
+    "ru": "Вход в ChatGPT не завершён.",
+    "es": "No se completó el inicio de sesión en ChatGPT.",
+    "tr": "ChatGPT oturumu açılmadı."
+  },
+  "ChatGPT unavailable · verified offline fallback…": {
+    "ru": "ChatGPT недоступен · проверенный офлайн-перевод…",
+    "es": "ChatGPT no disponible · alternativa sin conexión verificada…",
+    "tr": "ChatGPT kullanılamıyor · doğrulanmış çevrim dışı seçenek…"
+  },
+  "ChatGPT usage limit reached.": {
+    "ru": "Достигнут лимит использования ChatGPT.",
+    "es": "Se alcanzó el límite de uso de ChatGPT.",
+    "tr": "ChatGPT kullanım sınırına ulaşıldı."
+  },
+  "Check for a newer verified version.": {
+    "ru": "Проверить наличие новой проверенной версии.",
+    "es": "Buscar una versión verificada más reciente.",
+    "tr": "Daha yeni doğrulanmış bir sürümü kontrol et."
+  },
+  "Check for updates": {
+    "ru": "Проверить обновления",
+    "es": "Buscar actualizaciones",
+    "tr": "Güncellemeleri denetle"
+  },
+  "Check for updates daily while Kat is running; declined versions are offered at most weekly. Installation requires confirmation.": {
+    "ru": "Проверка обновлений раз в сутки, пока запущен Kat. Отклонённая версия предлагается не чаще раза в неделю. Установка требует подтверждения.",
+    "es": "Comprueba las actualizaciones a diario mientras Kat está abierto; si se rechazan, se ofrecen como máximo una vez a la semana. La instalación requiere confirmación.",
+    "tr": "Kat açıkken güncellemeler günlük kontrol edilir; reddedilen sürümler en fazla haftada bir önerilir. Kurulum onay gerektirir."
+  },
+  "Checking OCR model size and SHA-256…": {
+    "ru": "Проверка размера и SHA-256 модели OCR…",
+    "es": "Comprobando tamaño y SHA-256 del modelo OCR…",
+    "tr": "OCR model boyutu ve SHA-256 doğrulanıyor…"
+  },
+  "Checking exact voice package…": {
+    "ru": "Проверка пакета голосов…",
+    "es": "Verificando paquete de voces exacto…",
+    "tr": "Tam ses paketi doğrulanıyor…"
+  },
+  "Checking for updates…": {
+    "ru": "Проверяем обновления…",
+    "es": "Buscando actualizaciones…",
+    "tr": "Güncellemeler kontrol ediliyor…"
+  },
+  "Checking model size and SHA-256…": {
+    "ru": "Проверка размера и SHA-256 модели…",
+    "es": "Comprobando tamaño y SHA-256 del modelo…",
+    "tr": "Model boyutu ve SHA-256 doğrulanıyor…"
+  },
+  "Checking speech-model size and SHA-256…": {
+    "ru": "Проверка размера и SHA-256 модели речи…",
+    "es": "Comprobando tamaño y SHA-256 del modelo de voz…",
+    "tr": "Konuşma modelinin boyutu ve SHA-256 doğrulanıyor…"
+  },
+  "Choose English or Russian as OCR source language.": {
+    "ru": "Выберите английский или русский для OCR.",
+    "es": "Elige inglés o ruso como idioma de origen del OCR.",
+    "tr": "OCR kaynak dili olarak İngilizce veya Rusça seçin."
+  },
+  "Choose a global shortcut. Examples: Alt+1, Ctrl+Alt+3, Ctrl+Shift+F2. Windows-reserved shortcuts and F12 are not available. Kat only reads selected text or captures a screen region on an explicit action.": {
+    "ru": "Выберите глобальную комбинацию. Например: Alt+1, Ctrl+Alt+3, Ctrl+Shift+F2. Зарезервированные Windows сочетания и F12 недоступны. Kat читает выделенный текст или захватывает область экрана только по явному действию.",
+    "es": "Elige un atajo global. Por ejemplo: Alt+1, Ctrl+Alt+3, Ctrl+Shift+F2. No están disponibles los atajos reservados de Windows ni F12. Kat solo lee texto seleccionado o captura una región de pantalla mediante una acción explícita.",
+    "tr": "Global bir kısayol seçin. Örnek: Alt+1, Ctrl+Alt+3, Ctrl+Shift+F2. Windows'a ayrılmış kısayollar ve F12 kullanılamaz. Kat yalnızca açık bir işlemle seçili metni okur veya ekran bölgesini yakalar."
+  },
+  "Choose a supported OCR source language.": {
+    "ru": "Выберите поддерживаемый исходный язык OCR.",
+    "es": "Elige un idioma de origen compatible con OCR.",
+    "tr": "Desteklenen bir OCR kaynak dili seçin."
+  },
+  "Choose a supported explicit speech pair.": {
+    "ru": "Выберите поддерживаемую пару языков для речи.",
+    "es": "Selecciona un par de idiomas de voz compatible.",
+    "tr": "Desteklenen bir konuşma dil çifti seçin."
+  },
+  "Choose a supported online image language pair.": {
+    "ru": "Выберите поддерживаемую языковую пару для онлайн-перевода изображения.",
+    "es": "Elige un par de idiomas compatible para imágenes en línea.",
+    "tr": "Desteklenen bir çevrimiçi görsel dil çifti seçin."
+  },
+  "Choose a supported online language pair.": {
+    "ru": "Выберите языковую пару, поддерживаемую онлайн-переводом.",
+    "es": "Elige un par de idiomas compatible con la traducción en línea.",
+    "tr": "Çevrimiçi çevirinin desteklediği bir dil çifti seçin."
+  },
+  "Choose an image": {
+    "ru": "Выберите изображение",
+    "es": "Seleccione una imagen",
+    "tr": "Görsel seçin"
+  },
+  "Choose an image. Processing stays local.": {
+    "ru": "Выберите изображение. Обработка выполняется локально.",
+    "es": "Elige una imagen. El procesamiento es local.",
+    "tr": "Görsel seçin. İşleme yereldir."
+  },
+  "Choose at least one target language.": {
+    "ru": "Выберите хотя бы один язык перевода.",
+    "es": "Elige al menos un idioma de destino.",
+    "tr": "En az bir hedef dil seçin."
+  },
+  "Choose both languages and enter text.": {
+    "ru": "Выберите оба языка и введите текст.",
+    "es": "Elige ambos idiomas e introduce texto.",
+    "tr": "Her iki dili seçin ve metin girin."
+  },
+  "Choose language": {
+    "ru": "Выберите язык",
+    "es": "Elegir idioma",
+    "tr": "Dil seç"
+  },
+  "Choose source language": {
+    "ru": "Выбрать исходный язык",
+    "es": "Elegir idioma de origen",
+    "tr": "Kaynak dili seç"
+  },
+  "Choose supported speech and translation languages.": {
+    "ru": "Выберите поддерживаемые языки речи и перевода.",
+    "es": "Elige idiomas de voz y traducción compatibles.",
+    "tr": "Desteklenen konuşma ve çeviri dillerini seçin."
+  },
+  "Choose the language pair in the main window. Install translation first. Speech uses Whisper; screen/photo text currently supports English and Russian. Downloads are optional and require explicit confirmation.": {
+    "ru": "Выберите пару языков в главном окне. Сначала установите перевод. Для речи используется Whisper; текст изображений поддерживает английский и русский. Скачивания необязательны и требуют подтверждения.",
+    "es": "Elige el par de idiomas en la ventana principal. Instala primero la traducción. La voz usa Whisper; el texto de pantalla y fotos admite inglés y ruso. Las descargas son opcionales y requieren confirmación.",
+    "tr": "Ana pencerede dil çiftini seçin. Önce çeviriyi kurun. Konuşma için Whisper kullanılır; ekran ve fotoğraf metni İngilizce ve Rusçayı destekler. İndirmeler isteğe bağlıdır ve onay gerektirir."
+  },
+  "Choose the language pair in the main window. Install translation first. Speech uses Whisper; screen/photo text requires the matching verified OCR model. Downloads are optional and require explicit confirmation.": {
+    "ru": "Выберите языковую пару в основном окне. Сначала установите перевод. Для речи используется Whisper; для текста с экрана/фото нужна подходящая проверенная модель OCR. Загрузки необязательны и требуют подтверждения.",
+    "es": "Elige el par de idiomas en la ventana principal. Instala primero la traducción. La voz usa Whisper; el texto de pantalla o foto requiere el modelo OCR verificado correspondiente. Las descargas son opcionales y requieren confirmación explícita.",
+    "tr": "Ana pencerede dil çiftini seçin. Önce çeviriyi yükleyin. Konuşma Whisper kullanır; ekran/fotoğraf metni için uygun doğrulanmış OCR modeli gerekir. İndirmeler isteğe bağlıdır ve açık onay gerektirir."
+  },
+  "Clear history": {
+    "ru": "Очистить историю",
+    "es": "Borrar historial",
+    "tr": "Geçmişi temizle"
+  },
+  "Clear history…": {
+    "ru": "Очистить историю…",
+    "es": "Borrar historial…",
+    "tr": "Geçmişi temizle…"
+  },
+  "Clear image": {
+    "ru": "Очистить изображение",
+    "es": "Borrar imagen",
+    "tr": "Görüntüyü temizle"
+  },
+  "Clear original": {
+    "ru": "Очистить оригинал",
+    "es": "Borrar original",
+    "tr": "Orijinali temizle"
+  },
+  "Clear translation": {
+    "ru": "Очистить перевод",
+    "es": "Borrar traducción",
+    "tr": "Çeviriyi temizle"
+  },
+  "Click to start / stop": {
+    "ru": "Нажать для старта / остановки",
+    "es": "Pulsar para iniciar / detener",
+    "tr": "Başlatmak / durdurmak için tıkla"
+  },
+  "Clipboard busy.": {
+    "ru": "Буфер обмена занят.",
+    "es": "Portapapeles ocupado.",
+    "tr": "Pano meşgul."
+  },
+  "Clipboard busy. Try Copy again.": {
+    "ru": "Буфер обмена занят. Попробуйте скопировать снова.",
+    "es": "Portapapeles ocupado. Intenta copiar de nuevo.",
+    "tr": "Pano meşgul. Yeniden kopyalamayı deneyin."
+  },
+  "Clipboard busy. Try again.": {
+    "ru": "Буфер обмена занят. Повторите попытку.",
+    "es": "Portapapeles ocupado. Inténtalo de nuevo.",
+    "tr": "Pano meşgul. Tekrar deneyin."
+  },
+  "Close": {
+    "ru": "Закрыть",
+    "es": "Cerrar",
+    "tr": "Kapat"
+  },
+  "Close language picker": {
+    "ru": "Закрыть выбор языка",
+    "es": "Cerrar selector de idioma",
+    "tr": "Dil seçiciyi kapat"
+  },
+  "Close window": {
+    "ru": "Закрыть окно",
+    "es": "Cerrar ventana",
+    "tr": "Pencereyi kapat"
+  },
+  "Collapse": {
+    "ru": "Свернуть",
+    "es": "Contraer",
+    "tr": "Daralt"
+  },
+  "Connect your own ChatGPT account using the normal browser sign-in. Kat stores the local account grant encrypted for this Windows user. No imported browser cookies or API keys. Entered or selected text and separately approved recognized image text may be sent only in Online/Auto mode; image files and voice remain local.": {
+    "ru": "Подключите собственный аккаунт ChatGPT обычным входом через браузер. Kat хранит разрешение в зашифрованном виде для пользователя Windows. Без импорта cookies или API-ключей. Введённый или выделенный текст и отдельно разрешённый распознанный текст изображений отправляются только в Онлайн/Авто; файлы изображений и голос остаются локальными.",
+    "es": "Conecta tu cuenta de ChatGPT mediante el inicio de sesión normal en el navegador. Kat almacena la autorización cifrada para este usuario de Windows. Sin importar cookies ni claves API. El texto escrito o seleccionado y el texto reconocido autorizado por separado se envían solo en línea/automático; imágenes y voz permanecen locales.",
+    "tr": "Kendi ChatGPT hesabınızı tarayıcıda normal girişle bağlayın. Kat izni bu Windows kullanıcısı için şifreli saklar. Çerez veya API anahtarı içe aktarılmaz. Girilen veya seçilen metin ve ayrıca onaylanan tanınan görsel metni yalnızca Çevrimiçi/Otomatik modda gönderilir; görsel dosyaları ve ses yerel kalır."
+  },
+  "Connect your own ChatGPT account using the normal browser sign-in. Kat stores the local account grant encrypted for this Windows user. No imported browser cookies or API keys. Your text is sent only in approved Online/Auto mode; voice and images currently remain local.": {
+    "ru": "Войдите в свой аккаунт ChatGPT обычным способом через браузер. Kat хранит разрешение аккаунта в зашифрованном виде для этого пользователя Windows. Cookies и API-ключи браузера не импортируются. Текст отправляется только в разрешённом режиме Онлайн/Авто; голос и изображения остаются локальными.",
+    "es": "Conecta tu cuenta de ChatGPT mediante el inicio de sesión normal en el navegador. Kat almacena la autorización cifrada para este usuario de Windows. No importa cookies ni claves API del navegador. Tu texto solo se envía en el modo En línea/Auto autorizado; la voz y las imágenes permanecen locales.",
+    "tr": "Normal tarayıcı oturum açma işlemiyle kendi ChatGPT hesabınızı bağlayın. Kat hesap iznini bu Windows kullanıcısı için şifreli saklar. Tarayıcı çerezleri veya API anahtarları içe aktarılmaz. Metin yalnızca izin verilen Çevrim içi/Otomatik modda gönderilir; ses ve görüntüler yerel kalır."
+  },
+  "Copy": {
+    "ru": "Копировать",
+    "es": "Copiar",
+    "tr": "Kopyala"
+  },
+  "Copy automatically": {
+    "ru": "Копировать автоматически",
+    "es": "Copiar automáticamente",
+    "tr": "Otomatik kopyala"
+  },
+  "Copy complete quick translation automatically": {
+    "ru": "Автоматически копировать полный быстрый перевод",
+    "es": "Copiar automáticamente la traducción rápida completa",
+    "tr": "Tam hızlı çeviriyi otomatik kopyala"
+  },
+  "Copy diagnostics": {
+    "ru": "Копировать диагностику",
+    "es": "Copiar diagnóstico",
+    "tr": "Tanılamayı kopyala"
+  },
+  "Copy original": {
+    "ru": "Скопировать оригинал",
+    "es": "Copiar original",
+    "tr": "Orijinali kopyala"
+  },
+  "Copy translation": {
+    "ru": "Скопировать перевод",
+    "es": "Copiar traducción",
+    "tr": "Çeviriyi kopyala"
+  },
+  "Copy version and build": {
+    "ru": "Скопировать версию и сборку",
+    "es": "Copiar versión y compilación",
+    "tr": "Sürümü ve derlemeyi kopyala"
+  },
+  "Could not change the tray icon. Previous setting retained.": {
+    "ru": "Не удалось изменить значок в трее. Предыдущая настройка сохранена.",
+    "es": "No se pudo cambiar el icono de notificación. Se conservó el ajuste anterior.",
+    "tr": "Bildirim simgesi değiştirilemedi. Önceki ayar korundu."
+  },
+  "Could not clear history.": {
+    "ru": "Не удалось очистить историю.",
+    "es": "No se pudo borrar el historial.",
+    "tr": "Geçmiş temizlenemedi."
+  },
+  "Could not connect to ChatGPT. Check your connection.": {
+    "ru": "Не удалось подключиться к ChatGPT. Проверьте соединение.",
+    "es": "No se pudo conectar con ChatGPT. Comprueba la conexión.",
+    "tr": "ChatGPT'ye bağlanılamadı. Bağlantıyı kontrol edin."
+  },
+  "Could not delete entry.": {
+    "ru": "Не удалось удалить запись.",
+    "es": "No se pudo eliminar la entrada.",
+    "tr": "Kayıt silinemedi."
+  },
+  "Could not export history entry.": {
+    "ru": "Не удалось экспортировать запись истории.",
+    "es": "No se pudo exportar la entrada del historial.",
+    "tr": "Geçmiş kaydı dışa aktarılamadı."
+  },
+  "Could not open Kat text. Try again when Kat is available.": {
+    "ru": "Не удалось открыть текст в Kat. Повторите, когда Kat будет доступен.",
+    "es": "No se pudo abrir el texto en Kat. Inténtalo cuando Kat esté disponible.",
+    "tr": "Kat metni açılamadı. Kat hazır olduğunda yeniden deneyin."
+  },
+  "Could not open Quick setup.": {
+    "ru": "Не удалось открыть быструю настройку.",
+    "es": "No se pudo abrir la configuración rápida.",
+    "tr": "Hızlı kurulum açılamadı."
+  },
+  "Could not open link.": {
+    "ru": "Не удалось открыть ссылку.",
+    "es": "No se pudo abrir el enlace.",
+    "tr": "Bağlantı açılamadı."
+  },
+  "Could not open models folder.": {
+    "ru": "Не удалось открыть папку моделей.",
+    "es": "No se pudo abrir la carpeta de modelos.",
+    "tr": "Model klasörü açılamadı."
+  },
+  "Could not open retained image.": {
+    "ru": "Не удалось открыть сохранённое изображение.",
+    "es": "No se pudo abrir la imagen guardada.",
+    "tr": "Saklanan görsel açılamadı."
+  },
+  "Could not paste this local image.": {
+    "ru": "Не удалось вставить локальное изображение.",
+    "es": "No se pudo pegar esta imagen local.",
+    "tr": "Bu yerel görüntü yapıştırılamadı."
+  },
+  "Could not play retained recording. The local file may be missing or invalid.": {
+    "ru": "Не удалось воспроизвести запись. Возможно, локальный файл отсутствует или повреждён.",
+    "es": "No se pudo reproducir la grabación. Es posible que el archivo local no exista o sea inválido.",
+    "tr": "Kayıt oynatılamadı. Yerel dosya eksik veya geçersiz olabilir."
+  },
+  "Could not play retained translation audio. The local file may be missing or invalid.": {
+    "ru": "Не удалось воспроизвести сохранённую озвучку. Локальный файл может отсутствовать или быть повреждён.",
+    "es": "No se pudo reproducir el audio de traducción guardado. Es posible que el archivo local falte o no sea válido.",
+    "tr": "Saklanan çeviri sesi oynatılamadı. Yerel dosya eksik veya geçersiz olabilir."
+  },
+  "Could not prepare the verified offline model.": {
+    "ru": "Не удалось подготовить проверенную офлайн-модель.",
+    "es": "No se pudo preparar el modelo sin conexión verificado.",
+    "tr": "Doğrulanmış çevrimdışı model hazırlanamadı."
+  },
+  "Could not read retained audio.": {
+    "ru": "Не удалось прочитать сохранённое аудио.",
+    "es": "No se pudo leer el audio guardado.",
+    "tr": "Kaydedilen ses okunamadı."
+  },
+  "Could not remove the model package. Check local files and try again.": {
+    "ru": "Не удалось удалить пакет модели. Проверьте локальные файлы и повторите.",
+    "es": "No se pudo eliminar el paquete. Comprueba los archivos locales e inténtalo de nuevo.",
+    "tr": "Model paketi kaldırılamadı. Yerel dosyaları kontrol edip tekrar deneyin."
+  },
+  "Could not save or read local history settings.": {
+    "ru": "Не удалось сохранить или прочитать настройки истории.",
+    "es": "No se pudo guardar o leer la configuración del historial.",
+    "tr": "Yerel geçmiş ayarları okunamadı veya kaydedilemedi."
+  },
+  "Could not save setting.": {
+    "ru": "Не удалось сохранить настройку.",
+    "es": "No se pudo guardar el ajuste.",
+    "tr": "Ayar kaydedilemedi."
+  },
+  "Could not save update preferences.": {
+    "ru": "Не удалось сохранить настройки обновления.",
+    "es": "No se pudieron guardar las preferencias de actualización.",
+    "tr": "Güncelleme tercihleri kaydedilemedi."
+  },
+  "Could not validate ChatGPT response.": {
+    "ru": "Не удалось проверить ответ ChatGPT.",
+    "es": "No se pudo validar la respuesta de ChatGPT.",
+    "tr": "ChatGPT yanıtı doğrulanamadı."
+  },
+  "Critical failures": {
+    "ru": "Критические ошибки",
+    "es": "Fallos críticos",
+    "tr": "Kritik hatalar"
+  },
+  "Delete all locally saved translation text?": {
+    "ru": "Удалить все сохранённые локально переводы?",
+    "es": "¿Eliminar todas las traducciones guardadas localmente?",
+    "tr": "Yerelde kaydedilen tüm çeviriler silinsin mi?"
+  },
+  "Delete all locally saved translations and their retained media?": {
+    "ru": "Удалить все локально сохранённые переводы и их медиа?",
+    "es": "¿Eliminar todas las traducciones locales y sus archivos multimedia?",
+    "tr": "Yerel kayıtlı tüm çeviriler ve medyaları silinsin mi?"
+  },
+  "Delete entry": {
+    "ru": "Удалить запись",
+    "es": "Eliminar entrada",
+    "tr": "Kaydı sil"
+  },
+  "Delete this saved translation and its retained media?": {
+    "ru": "Удалить этот сохранённый перевод и его медиа?",
+    "es": "¿Eliminar esta traducción guardada y sus archivos multimedia?",
+    "tr": "Bu kayıtlı çeviri ve medyası silinsin mi?"
+  },
+  "Delete this saved translation?": {
+    "ru": "Удалить этот сохранённый перевод?",
+    "es": "¿Eliminar esta traducción guardada?",
+    "tr": "Kaydedilen bu çeviri silinsin mi?"
+  },
+  "Delete…": {
+    "ru": "Удалить…",
+    "es": "Eliminar…",
+    "tr": "Sil…"
+  },
+  "Detect text direction for this selected language pair": {
+    "ru": "Определять направление текста для выбранной пары языков",
+    "es": "Detectar la dirección del texto para este par de idiomas",
+    "tr": "Seçilen dil çifti için metin yönünü algıla"
+  },
+  "Detecting language locally…": {
+    "ru": "Локальное определение языка…",
+    "es": "Detectando idioma localmente…",
+    "tr": "Dil yerelde algılanıyor…"
+  },
+  "Development build": {
+    "ru": "Тестовая сборка",
+    "es": "Compilación de desarrollo",
+    "tr": "Geliştirme derlemesi"
+  },
+  "Device: {0} · {1} logical processors · {2:0.#} GiB RAM": {
+    "ru": "Устройство: {0} · {1} логических процессоров · {2:0.#} ГиБ ОЗУ",
+    "es": "Dispositivo: {0} · {1} procesadores lógicos · {2:0.#} GiB de RAM",
+    "tr": "Cihaz: {0} · {1} mantıksal işlemci · {2:0.#} GiB RAM"
+  },
+  "Diagnostics": {
+    "ru": "Диагностика",
+    "es": "Diagnóstico",
+    "tr": "Tanılama"
+  },
+  "Diagnostics copied.": {
+    "ru": "Диагностика скопирована.",
+    "es": "Diagnóstico copiado.",
+    "tr": "Tanılama kopyalandı."
+  },
+  "Direct Preview updates require the installed release and its pinned verification key.": {
+    "ru": "Для обновлений Direct Preview нужна установленная версия с закреплённым ключом проверки.",
+    "es": "Las actualizaciones de Direct Preview requieren la versión instalada y su clave de verificación fijada.",
+    "tr": "Direct Preview güncellemeleri, kurulu sürümü ve sabitlenmiş doğrulama anahtarını gerektirir."
+  },
+  "Disable": {
+    "ru": "Отключить",
+    "es": "Desactivar",
+    "tr": "Devre dışı bırak"
+  },
+  "Disabled": {
+    "ru": "Отключено",
+    "es": "Desactivado",
+    "tr": "Devre dışı"
+  },
+  "Done": {
+    "ru": "Готово",
+    "es": "Hecho",
+    "tr": "Tamamlandı"
+  },
+  "Download and open installer": {
+    "ru": "Скачать и открыть установщик",
+    "es": "Descargar y abrir el instalador",
+    "tr": "İndir ve kurucuyu aç"
+  },
+  "Download cancelled. Existing model retained.": {
+    "ru": "Скачивание отменено. Существующая модель сохранена.",
+    "es": "Descarga cancelada. Se conservó el modelo existente.",
+    "tr": "İndirme iptal edildi. Mevcut model korundu."
+  },
+  "Download failed. Existing model retained. Check publisher access, storage and retry.": {
+    "ru": "Ошибка скачивания. Существующая модель сохранена. Проверьте доступ и место на диске и повторите.",
+    "es": "Error de descarga. Se conservó el modelo existente. Comprueba el acceso y el espacio disponible.",
+    "tr": "İndirme başarısız. Mevcut model korundu. Erişimi ve depolamayı kontrol edip tekrar deneyin."
+  },
+  "Download missing selected packages…": {
+    "ru": "Скачать недостающие выбранные пакеты…",
+    "es": "Descargar paquetes seleccionados que faltan…",
+    "tr": "Eksik seçili paketleri indir…"
+  },
+  "Download model": {
+    "ru": "Скачать модель",
+    "es": "Descargar modelo",
+    "tr": "Modeli indir"
+  },
+  "Download models": {
+    "ru": "Скачать модели",
+    "es": "Descargar modelos",
+    "tr": "Modelleri indir"
+  },
+  "Download or import the verified Index9B model first.": {
+    "ru": "Сначала скачайте или импортируйте проверенную модель Index9B.",
+    "es": "Descarga o importa primero el modelo Index9B verificado.",
+    "tr": "Önce doğrulanmış Index9B modelini indirin veya içe aktarın."
+  },
+  "Download paused": {
+    "ru": "На паузе",
+    "es": "Descarga en pausa",
+    "tr": "İndirme duraklatıldı"
+  },
+  "Download progress": {
+    "ru": "Загрузка",
+    "es": "Progreso de descarga",
+    "tr": "İndirme ilerlemesi"
+  },
+  "Download the listed missing verified model packages from their pinned publishers? No translation text is sent. Cancel stops further downloads; verified files already installed are retained.": {
+    "ru": "Скачать перечисленные недостающие пакеты из закреплённых источников? Текст перевода не отправляется. Отмена остановит дальнейшую загрузку, проверенные файлы сохранятся.",
+    "es": "¿Descargar los paquetes faltantes de sus editores fijados? No se envía texto de traducción. Cancelar detiene las descargas restantes y conserva los archivos verificados.",
+    "tr": "Listelenen eksik model paketleri sabitlenmiş yayıncılardan indirilsin mi? Çeviri metni gönderilmez. İptal kalan indirmeleri durdurur, doğrulanmış dosyalar korunur."
+  },
+  "Download the pinned Supertonic package (123 MiB)? Only model files are transferred.": {
+    "ru": "Скачать проверенный пакет Supertonic (123 МиБ)? Передаются только файлы модели.",
+    "es": "¿Descargar el paquete Supertonic fijado (123 MiB)? Solo se transfieren archivos de modelos.",
+    "tr": "Sabit Supertonic paketi indirilsin mi (123 MiB)? Yalnızca model dosyaları aktarılır."
+  },
+  "Download the verified update and open the Windows installer? Kat will not install without your confirmation.": {
+    "ru": "Скачать проверенное обновление и открыть установщик Windows? Kat не установит обновление без подтверждения.",
+    "es": "¿Descargar la actualización verificada y abrir el instalador de Windows? Kat no instalará sin confirmación.",
+    "tr": "Doğrulanmış güncelleme indirilip Windows kurucusu açılsın mı? Kat onayınız olmadan kurulum yapmaz."
+  },
+  "Download verified voices…": {
+    "ru": "Скачать проверенные голоса…",
+    "es": "Descargar voces verificadas…",
+    "tr": "Doğrulanmış sesleri indir…"
+  },
+  "Download {0} ({1} MiB) from its pinned publisher? This uses your network. Existing verified files remain until the new file is checked.": {
+    "ru": "Скачать {0} ({1} МиБ) из проверенного источника? Используется сеть. Существующие проверенные файлы сохраняются до проверки нового.",
+    "es": "¿Descargar {0} ({1} MiB) de su editor fijado? Usa tu conexión. Los archivos verificados existentes se conservan hasta comprobar el nuevo.",
+    "tr": "{0} ({1} MiB) sabit yayıncısından indirilsin mi? Ağınız kullanılır. Yeni dosya doğrulanana kadar mevcut doğrulanmış dosyalar korunur."
+  },
+  "Downloaded ": {
+    "ru": "Скачано ",
+    "es": "Descargado ",
+    "tr": "İndirildi "
+  },
+  "Downloads": {
+    "ru": "Загрузки",
+    "es": "Descargas",
+    "tr": "İndirmeler"
+  },
+  "Download…": {
+    "ru": "Скачать…",
+    "es": "Descargar…",
+    "tr": "İndir…"
+  },
+  "Draft translation": {
+    "ru": "Предварительный перевод",
+    "es": "Borrador de traducción",
+    "tr": "Taslak çeviri"
+  },
+  "Draft translation · ChatGPT": {
+    "ru": "Черновик перевода · ChatGPT",
+    "es": "Borrador de traducción · ChatGPT",
+    "tr": "Çeviri taslağı · ChatGPT"
+  },
+  "Draft translation · Index9B offline": {
+    "ru": "Черновик перевода · Index9B офлайн",
+    "es": "Borrador de traducción · Index9B sin conexión",
+    "tr": "Çeviri taslağı · Index9B çevrim dışı"
+  },
+  "Draft translation · Offline": {
+    "ru": "Черновик перевода · Офлайн",
+    "es": "Borrador de traducción · Sin conexión",
+    "tr": "Çeviri taslağı · Çevrim dışı"
+  },
+  "Draft · ": {
+    "ru": "Черновик · ",
+    "es": "Borrador · ",
+    "tr": "Taslak · "
+  },
+  "Edited paragraphs cannot be matched safely to image regions. Use edited text or reset edits.": {
+    "ru": "Изменённые абзацы нельзя надёжно сопоставить с областями изображения. Используйте текст или сбросьте правки.",
+    "es": "No se pueden asociar los párrafos editados de forma fiable con las regiones de la imagen. Use el texto editado o restablezca los cambios.",
+    "tr": "Düzenlenen paragraflar görsel bölgeleriyle güvenli biçimde eşleştirilemiyor. Düzenlenen metni kullanın veya değişiklikleri sıfırlayın."
+  },
+  "Edited text. Image placement is checked before rendering.": {
+    "ru": "Текст изменён. Перед нанесением проверяется размещение на изображении.",
+    "es": "Texto editado. Se comprueba su ubicación antes de generar la imagen.",
+    "tr": "Metin düzenlendi. Görsel oluşturulmadan önce yerleşim kontrol edilir."
+  },
+  "Enable local text, audio and image retention in Settings.": {
+    "ru": "Сохранение текста, аудио и изображений можно включить в настройках.",
+    "es": "Puedes guardar texto, audio e imágenes en los ajustes.",
+    "tr": "Ayarlar’da metin, ses ve görsellerin kaydını etkinleştirebilirsiniz."
+  },
+  "Enabled": {
+    "ru": "Включено",
+    "es": "Activado",
+    "tr": "Etkin"
+  },
+  "Enter a supported shortcut combination.": {
+    "ru": "Введите поддерживаемую комбинацию.",
+    "es": "Introduce una combinación compatible.",
+    "tr": "Desteklenen bir kombinasyon girin."
+  },
+  "Enter text": {
+    "ru": "Введите текст",
+    "es": "Escriba texto",
+    "tr": "Metin girin"
+  },
+  "Enter text to translate offline.": {
+    "ru": "Введите текст для офлайн-перевода.",
+    "es": "Introduce texto para traducir sin conexión.",
+    "tr": "Çevrim dışı çevirmek için metin girin."
+  },
+  "Enter text · Auto (ChatGPT or offline).": {
+    "ru": "Введите текст · Авто (ChatGPT или офлайн).",
+    "es": "Introduce texto · Auto (ChatGPT o sin conexión).",
+    "tr": "Metin girin · Otomatik (ChatGPT veya çevrim dışı)."
+  },
+  "Enter text · Online (ChatGPT).": {
+    "ru": "Введите текст · Онлайн (ChatGPT).",
+    "es": "Introduce texto · En línea (ChatGPT).",
+    "tr": "Metin girin · Çevrim içi (ChatGPT)."
+  },
+  "Esc — cancel change": {
+    "ru": "Esc — отменить изменение",
+    "es": "Esc — cancelar cambio",
+    "tr": "Esc — değişikliği iptal et"
+  },
+  "Expand original": {
+    "ru": "Развернуть оригинал",
+    "es": "Ampliar original",
+    "tr": "Orijinali genişlet"
+  },
+  "Expand translation": {
+    "ru": "Развернуть перевод",
+    "es": "Ampliar traducción",
+    "tr": "Çeviriyi genişlet"
+  },
+  "Experimental": {
+    "ru": "Экспериментально",
+    "es": "Experimental",
+    "tr": "Deneysel"
+  },
+  "Explicit ChatGPT translation": {
+    "ru": "Перевод через ChatGPT",
+    "es": "Traducción explícita con ChatGPT",
+    "tr": "ChatGPT ile açık çeviri"
+  },
+  "Favorite": {
+    "ru": "Избранное",
+    "es": "Favorito",
+    "tr": "Favori"
+  },
+  "Favorites": {
+    "ru": "Избранные",
+    "es": "Favoritos",
+    "tr": "Favoriler"
+  },
+  "First visible output": {
+    "ru": "Первый видимый результат",
+    "es": "Primer resultado visible",
+    "tr": "İlk görünür çıktı"
+  },
+  "Fit image": {
+    "ru": "Уместить изображение",
+    "es": "Ajustar imagen",
+    "tr": "Görseli sığdır"
+  },
+  "Flags are decorative. Text support is listed here; speech and image recognition depend on their installed models. ★ marks favorites.": {
+    "ru": "Флаги служат для оформления. Здесь указана поддержка текста; распознавание речи и изображений зависит от установленных моделей. ★ отмечает избранное.",
+    "es": "Las banderas son decorativas. Aquí se indica la compatibilidad con texto; voz e imágenes dependen de sus modelos instalados. ★ indica favoritos.",
+    "tr": "Bayraklar dekoratiftir. Metin desteği burada gösterilir; ses ve görüntü tanıma kurulu modellere bağlıdır. ★ favorileri gösterir."
+  },
+  "Forget automatic download permissions": {
+    "ru": "Сбросить разрешения на автоматическую загрузку",
+    "es": "Olvidar los permisos de descarga automática",
+    "tr": "Otomatik indirme izinlerini unut"
+  },
+  "From": {
+    "ru": "С языка",
+    "es": "De",
+    "tr": "Kaynak"
+  },
+  "From other applications": {
+    "ru": "Из других приложений",
+    "es": "Desde otras aplicaciones",
+    "tr": "Diğer uygulamalardan"
+  },
+  "Full privacy policy": {
+    "ru": "Полная политика конфиденциальности",
+    "es": "Política de privacidad completa",
+    "tr": "Gizlilik politikasının tamamı"
+  },
+  "Full translation could not be matched safely to individual regions. Use the complete text or explicitly choose separate region translation.": {
+    "ru": "Не удалось надёжно сопоставить полный перевод с отдельными областями. Используйте полный текст или явно выберите построчный перевод.",
+    "es": "No se pudo asociar de forma fiable la traducción completa con las regiones. Usa el texto completo o elige explícitamente traducir por regiones.",
+    "tr": "Tam çeviri tek tek bölgelerle güvenli biçimde eşleştirilemedi. Tam metni kullanın veya ayrı bölge çevirisini açıkça seçin."
+  },
+  "Full translation matched by distinct text anchors. Review important text.": {
+    "ru": "Полный перевод сопоставлен по различимым фразам. Проверьте важный текст.",
+    "es": "La traducción completa se ha asociado mediante frases distintivas. Revise el texto importante.",
+    "tr": "Tam çeviri ayırt edici ifadelerle eşleştirildi. Önemli metni kontrol edin."
+  },
+  "Hide to notification area": {
+    "ru": "Скрыть в область уведомлений",
+    "es": "Ocultar en el área de notificación",
+    "tr": "Bildirim alanına gizle"
+  },
+  "History is empty": {
+    "ru": "История пока пуста",
+    "es": "El historial está vacío",
+    "tr": "Geçmiş henüz boş"
+  },
+  "History is empty. Enable local text retention in Settings → Translation history.": {
+    "ru": "История пуста. Включите сохранение текста в Настройки → История переводов.",
+    "es": "El historial está vacío. Activa el almacenamiento de texto en Ajustes → Historial de traducción.",
+    "tr": "Geçmiş boş. Ayarlar → Çeviri geçmişi bölümünden yerel metin saklamayı açın."
+  },
+  "History is stored locally according to your selected retention settings. Diagnostic reports contain measurements and versions, not translation text, images or audio.": {
+    "ru": "История хранится локально по выбранным настройкам. Диагностические отчёты содержат замеры и версии, но не тексты перевода, изображения или аудио.",
+    "es": "El historial se guarda localmente según tus ajustes. Los informes incluyen mediciones y versiones, no textos, imágenes ni audio.",
+    "tr": "Geçmiş seçilen saklama ayarlarına göre yerelde tutulur. Tanılama raporlarında ölçümler ve sürümler bulunur; çeviri metni, görsel veya ses bulunmaz."
+  },
+  "Hold the microphone button or Space; release to stop. Escape discards.": {
+    "ru": "Удерживайте микрофон или пробел; отпустите для остановки. Esc отменяет запись.",
+    "es": "Mantén pulsado el micrófono o Espacio; suelta para detener. Esc descarta la grabación.",
+    "tr": "Mikrofon düğmesini veya Boşluk tuşunu basılı tutun; durdurmak için bırakın. Esc kaydı iptal eder."
+  },
+  "Hold to record": {
+    "ru": "Удерживать для записи",
+    "es": "Mantener pulsado para grabar",
+    "tr": "Kaydetmek için basılı tut"
+  },
+  "How to use keyboard shortcuts": {
+    "ru": "Как пользоваться горячими клавишами",
+    "es": "Cómo usar los atajos de teclado",
+    "tr": "Klavye kestirmeleri nasıl kullanılır?"
+  },
+  "Icons and language support": {
+    "ru": "О значках и поддержке языков",
+    "es": "Iconos e idiomas compatibles",
+    "tr": "Simgeler ve dil desteği"
+  },
+  "Image": {
+    "ru": "Изображение",
+    "es": "Imagen",
+    "tr": "Görüntü"
+  },
+  "Image could not be saved.": {
+    "ru": "Не удалось сохранить изображение.",
+    "es": "No se pudo guardar la imagen.",
+    "tr": "Görüntü kaydedilemedi."
+  },
+  "Image destination unavailable.": {
+    "ru": "Место сохранения изображения недоступно.",
+    "es": "Destino de imagen no disponible.",
+    "tr": "Görüntü hedefi kullanılamıyor."
+  },
+  "Image maximum entries": {
+    "ru": "Максимум записей изображений",
+    "es": "Máximo de imágenes",
+    "tr": "En fazla görsel kaydı"
+  },
+  "Image pane sizes": {
+    "ru": "Размер областей изображения",
+    "es": "Tamaño de las áreas de imagen",
+    "tr": "Görsel paneli boyutları"
+  },
+  "Image retention days": {
+    "ru": "Дней хранения изображений",
+    "es": "Días de conservación de imágenes",
+    "tr": "Görsel saklama süresi (gün)"
+  },
+  "Image translation": {
+    "ru": "Перевод изображения",
+    "es": "Traducción de imagen",
+    "tr": "Görsel çevirisi"
+  },
+  "Image translation cancelled.": {
+    "ru": "Перевод изображения отменён.",
+    "es": "Traducción de imagen cancelada.",
+    "tr": "Görüntü çevirisi iptal edildi."
+  },
+  "Image translation complete": {
+    "ru": "Перевод изображения готов",
+    "es": "Traducción de imagen completada",
+    "tr": "Görüntü çevirisi tamamlandı"
+  },
+  "Image translation complete · Offline": {
+    "ru": "Перевод изображения завершён · Офлайн",
+    "es": "Traducción de imagen completada · Sin conexión",
+    "tr": "Görüntü çevirisi tamamlandı · Çevrim dışı"
+  },
+  "Image translation complete · Online": {
+    "ru": "Перевод изображения завершён · Онлайн",
+    "es": "Traducción de imagen completa · En línea",
+    "tr": "Görsel çevirisi tamamlandı · Çevrimiçi"
+  },
+  "Image translation failed. Nothing partial was saved.": {
+    "ru": "Ошибка перевода изображения. Частичные данные не сохранены.",
+    "es": "Error al traducir la imagen. No se guardaron datos parciales.",
+    "tr": "Görsel çevirisi başarısız. Kısmi veri kaydedilmedi."
+  },
+  "Import OCR model…": {
+    "ru": "Импорт модели OCR…",
+    "es": "Importar modelo OCR…",
+    "tr": "OCR modeli içe aktar…"
+  },
+  "Import a verified offline translation model.": {
+    "ru": "Импортируйте проверенную офлайн-модель перевода.",
+    "es": "Importa un modelo de traducción sin conexión verificado.",
+    "tr": "Doğrulanmış çevrim dışı çeviri modelini içe aktarın."
+  },
+  "Import speech model…": {
+    "ru": "Импорт модели распознавания речи…",
+    "es": "Importar modelo de voz…",
+    "tr": "Konuşma tanıma modeli içe aktar…"
+  },
+  "Import the verified PP-OCR detector and selected recognizer first.": {
+    "ru": "Сначала импортируйте проверенный детектор PP-OCR и выбранную модель распознавания.",
+    "es": "Primero importa el detector PP-OCR verificado y el reconocedor seleccionado.",
+    "tr": "Önce doğrulanmış PP-OCR algılayıcısı ve seçilen tanıyıcıyı içe aktarın."
+  },
+  "Import the verified detector and matching OCR model. Choose an image. Processing stays local.": {
+    "ru": "Импортируйте проверенный детектор и подходящую модель OCR. Выберите изображение. Обработка выполняется локально.",
+    "es": "Importa el detector verificado y el modelo OCR correspondiente. Elige una imagen. El procesamiento es local.",
+    "tr": "Doğrulanmış algılayıcıyı ve uygun OCR modelini içe aktarın. Görsel seçin. İşleme yereldir."
+  },
+  "Import the verified offline model first.": {
+    "ru": "Сначала импортируйте проверенную офлайн-модель.",
+    "es": "Importa primero el modelo sin conexión verificado.",
+    "tr": "Önce doğrulanmış çevrim dışı modeli içe aktarın."
+  },
+  "Import the verified offline model in the main Kat window first.": {
+    "ru": "Сначала импортируйте проверенную офлайн-модель в главном окне Kat.",
+    "es": "Importa primero el modelo sin conexión verificado en la ventana principal de Kat.",
+    "tr": "Önce Kat ana penceresinden doğrulanmış çevrim dışı modeli içe aktarın."
+  },
+  "Import the verified offline model to start.": {
+    "ru": "Для начала импортируйте проверенную офлайн-модель.",
+    "es": "Importa el modelo sin conexión verificado para empezar.",
+    "tr": "Başlamak için doğrulanmış çevrim dışı modeli içe aktarın."
+  },
+  "Import the verified speech model in main Kat first.": {
+    "ru": "Сначала импортируйте проверенную модель речи в главном Kat.",
+    "es": "Importa primero el modelo de voz verificado en Kat.",
+    "tr": "Önce Kat ana penceresinden doğrulanmış konuşma modelini içe aktarın."
+  },
+  "Import the verified translation package first.": {
+    "ru": "Сначала импортируйте проверенный пакет перевода.",
+    "es": "Importa primero el paquete de traducción verificado.",
+    "tr": "Önce doğrulanmış çeviri paketini içe aktarın."
+  },
+  "Import verified Vox model, PP-OCR detector and selected English/Russian recognizer first.": {
+    "ru": "Сначала импортируйте проверенную модель Vox, детектор PP-OCR и выбранную модель английского/русского OCR.",
+    "es": "Importa primero el modelo Vox verificado, el detector PP-OCR y el reconocedor inglés/ruso seleccionado.",
+    "tr": "Önce doğrulanmış Vox modelini, PP-OCR algılayıcısını ve seçili İngilizce/Rusça tanıyıcıyı içe aktarın."
+  },
+  "Import verified Vox, PP-OCR detector and the selected recognizer first.": {
+    "ru": "Сначала импортируйте проверенные Vox, детектор PP-OCR и выбранную модель распознавания.",
+    "es": "Primero importa Vox, el detector PP-OCR y el reconocedor seleccionado verificados.",
+    "tr": "Önce doğrulanmış Vox, PP-OCR algılayıcısı ve seçilen tanıyıcıyı içe aktarın."
+  },
+  "Import verified local translation model": {
+    "ru": "Импортировать проверенную локальную модель перевода",
+    "es": "Importar modelo local de traducción verificado",
+    "tr": "Doğrulanmış yerel çeviri modelini içe aktar"
+  },
+  "Import verified offline model": {
+    "ru": "Импортировать проверенную офлайн-модель",
+    "es": "Importar modelo sin conexión verificado",
+    "tr": "Doğrulanmış çevrim dışı modeli içe aktar"
+  },
+  "Import verified speech and translation models first.": {
+    "ru": "Сначала импортируйте проверенные модели речи и перевода.",
+    "es": "Importa primero los modelos de voz y traducción verificados.",
+    "tr": "Önce doğrulanmış konuşma ve çeviri modellerini içe aktarın."
+  },
+  "Import verified speech package": {
+    "ru": "Импорт проверенного пакета распознавания",
+    "es": "Importar paquete de voz verificado",
+    "tr": "Doğrulanmış konuşma paketini içe aktar"
+  },
+  "Import verified translation package": {
+    "ru": "Импорт проверенного пакета перевода",
+    "es": "Importar paquete de traducción verificado",
+    "tr": "Doğrulanmış çeviri paketini içe aktar"
+  },
+  "Import verified voice archive…": {
+    "ru": "Импортировать проверенный архив голосов…",
+    "es": "Importar archivo de voces verificado…",
+    "tr": "Doğrulanmış ses arşivini içe aktar…"
+  },
+  "Import…": {
+    "ru": "Импорт…",
+    "es": "Importar…",
+    "tr": "İçe aktar…"
+  },
+  "Index accuracy mode remains offline.": {
+    "ru": "Точный режим Index работает офлайн.",
+    "es": "El modo preciso Index funciona sin conexión.",
+    "tr": "Index doğruluk modu çevrim dışı kalır."
+  },
+  "Index accuracy selection applies to local Text and Image.": {
+    "ru": "Повышенная точность Index применяется к локальному тексту и изображениям.",
+    "es": "La precisión de Index se aplica al texto y las imágenes locales.",
+    "tr": "Index doğruluk seçimi yerel Metin ve Görsel için geçerlidir."
+  },
+  "Index accuracy selection applies to local Text in this development slice.": {
+    "ru": "Точный режим Index применяется к локальному тексту в этой сборке.",
+    "es": "El modo preciso Index se aplica al texto local en esta versión.",
+    "tr": "Index doğruluk modu bu sürümde yerel metne uygulanır."
+  },
+  "Index accuracy selection applies to local translation.": {
+    "ru": "Точный перевод Index доступен для локального перевода.",
+    "es": "La precisión de Index se aplica a la traducción local.",
+    "tr": "Index doğruluk seçimi yerel çeviride geçerlidir."
+  },
+  "Index import cancelled.": {
+    "ru": "Импорт Index отменён.",
+    "es": "Importación de Index cancelada.",
+    "tr": "Index içe aktarma iptal edildi."
+  },
+  "Index import failed. Use the exact official pinned Q4_K_M model.": {
+    "ru": "Ошибка импорта Index. Используйте точную официальную модель Q4_K_M.",
+    "es": "Error al importar Index. Usa el modelo oficial Q4_K_M exacto.",
+    "tr": "Index içe aktarma başarısız. Tam resmî Q4_K_M modelini kullanın."
+  },
+  "Index requires a supported source and target language.": {
+    "ru": "Для Index нужны поддерживаемые исходный и целевой языки.",
+    "es": "Index requiere idiomas de origen y destino compatibles.",
+    "tr": "Index desteklenen kaynak ve hedef dil gerektirir."
+  },
+  "Index requires a verified compatible model and benchmark.": {
+    "ru": "Для Index нужна проверенная совместимая модель и тест производительности.",
+    "es": "Index requiere un modelo compatible verificado y una prueba de rendimiento.",
+    "tr": "Index doğrulanmış uyumlu model ve performans testi gerektirir."
+  },
+  "Index requires a verified compatible model and benchmark. ": {
+    "ru": "Index требует проверенную совместимую модель и тест. ",
+    "es": "Index requiere un modelo compatible verificado y una prueba. ",
+    "tr": "Index doğrulanmış uyumlu model ve test gerektirir. "
+  },
+  "Index requires more available RAM/commit or a working independently benchmarked backend. More accurate translation remains selected; free memory, retry, or change the selection explicitly.": {
+    "ru": "Index требуется больше доступной RAM/commit или работоспособный отдельно протестированный движок. Точный перевод остаётся выбранным; освободите память, повторите или явно измените выбор.",
+    "es": "Index requiere más RAM/compromiso disponible o un motor probado de forma independiente que funcione. La traducción más precisa sigue seleccionada; libera memoria, reintenta o cambia la selección explícitamente.",
+    "tr": "Index daha fazla kullanılabilir RAM/taahhüt veya bağımsız test edilmiş çalışan bir arka uç gerektirir. Daha doğru çeviri seçili kalır; bellek boşaltın, tekrar deneyin veya seçimi açıkça değiştirin."
+  },
+  "Index runtime not included.": {
+    "ru": "Движок Index не включён.",
+    "es": "El motor Index no está incluido.",
+    "tr": "Index çalışma zamanı dahil değil."
+  },
+  "Index-Translate · 9B · 150 catalog languages": {
+    "ru": "Index-Translate · 9B · 150 языков каталога",
+    "es": "Index-Translate · 9B · 150 idiomas del catálogo",
+    "tr": "Index-Translate · 9B · 150 katalog dili"
+  },
+  "Index9B verified. Run local benchmark in Settings.": {
+    "ru": "Index9B проверен. Выполните локальный тест в настройках.",
+    "es": "Index9B verificado. Ejecuta la prueba local en Ajustes.",
+    "tr": "Index9B doğrulandı. Ayarlarda yerel testi çalıştırın."
+  },
+  "Input exceeds the supported online translation size.": {
+    "ru": "Входной текст превышает допустимый объём онлайн-перевода.",
+    "es": "El texto de entrada supera el tamaño de traducción en línea admitido.",
+    "tr": "Girdi desteklenen çevrim içi çeviri boyutunu aşıyor."
+  },
+  "Inside the app": {
+    "ru": "Внутри приложения",
+    "es": "Dentro de la aplicación",
+    "tr": "Uygulama içinde"
+  },
+  "Install and benchmark Index 9B in Settings": {
+    "ru": "Установите и протестируйте Index 9B в настройках",
+    "es": "Instala y prueba Index 9B en Ajustes",
+    "tr": "Ayarlarda Index 9B'yi kurup test edin"
+  },
+  "Install bundled model": {
+    "ru": "Установить модель из комплекта",
+    "es": "Instalar el modelo incluido",
+    "tr": "Birlikte gelen modeli yükle"
+  },
+  "Install the bundled VoxNexus model from local files? No network transfer. Existing verified files remain until the new model is checked.": {
+    "ru": "Установить модель VoxNexus из локальных файлов комплекта? Сеть не используется. Проверенные файлы сохраняются до проверки новой модели.",
+    "es": "¿Instalar el modelo VoxNexus incluido a partir de archivos locales? No hay transferencia por red. Los archivos verificados se conservan hasta comprobar el nuevo modelo.",
+    "tr": "Birlikte gelen VoxNexus modeli yerel dosyalardan yüklensin mi? Ağ aktarımı yapılmaz. Yeni model doğrulanana kadar mevcut doğrulanmış dosyalar korunur."
+  },
+  "Install the selected speech model for this language in Settings.": {
+    "ru": "Установите выбранную модель распознавания для этого языка в настройках.",
+    "es": "Instala el modelo de voz seleccionado para este idioma en Ajustes.",
+    "tr": "Bu dil için seçilen konuşma modelini Ayarlar'dan yükleyin."
+  },
+  "Install two supported models and make local RAM available.": {
+    "ru": "Установите две поддерживаемые модели и освободите ОЗУ.",
+    "es": "Instala dos modelos compatibles y libera RAM local.",
+    "tr": "İki desteklenen model kurun ve yerel RAM açın."
+  },
+  "Install verified offline voices in Settings": {
+    "ru": "Установите проверенные офлайн-голоса в настройках",
+    "es": "Instala voces sin conexión verificadas en Ajustes",
+    "tr": "Ayarlardan doğrulanmış çevrim dışı sesleri kurun"
+  },
+  "Installed version: ": {
+    "ru": "Установленная версия: ",
+    "es": "Versión instalada: ",
+    "tr": "Yüklü sürüm: "
+  },
+  "Installed · SHA-256 verified": {
+    "ru": "Установлено · SHA-256 проверен",
+    "es": "Instalado · SHA-256 verificado",
+    "tr": "Kuruldu · SHA-256 doğrulandı"
+  },
+  "Installing bundled model locally…": {
+    "ru": "Установка модели из локального комплекта…",
+    "es": "Instalando el modelo incluido de forma local…",
+    "tr": "Birlikte gelen model yerel olarak yükleniyor…"
+  },
+  "Interface": {
+    "ru": "Интерфейс",
+    "es": "Interfaz",
+    "tr": "Arayüz"
+  },
+  "Internet is used for model and voice downloads, explicitly authorized online translation, and update checks. Model servers receive usual connection details and requested file names, not translation content.": {
+    "ru": "Интернет используется для загрузки моделей и голосов, разрешённого онлайн-перевода и проверки обновлений. Серверы моделей видят обычные данные соединения и имена запрошенных файлов, но не содержание перевода.",
+    "es": "Internet se usa para descargar modelos y voces, traducir en línea con autorización y comprobar actualizaciones. Los servidores reciben datos de conexión y nombres de archivos, no el contenido de traducciones.",
+    "tr": "İnternet model ve ses indirmeleri, açıkça izin verilen çevrimiçi çeviri ve güncelleme kontrolleri için kullanılır. Model sunucuları bağlantı bilgilerini ve dosya adlarını alır, çeviri içeriğini almaz."
+  },
+  "Invalid model or unsupported audio. Use verified model and local WAV/MP3/M4A, up to 2 minutes (64 MiB).": {
+    "ru": "Неверная модель или неподдерживаемое аудио. Используйте проверенную модель и локальный WAV/MP3/M4A до 2 минут (64 МиБ).",
+    "es": "Modelo no válido o audio no compatible. Usa un modelo verificado y WAV/MP3/M4A local de hasta 2 minutos (64 MiB).",
+    "tr": "Geçersiz model veya desteklenmeyen ses. Doğrulanmış model ve en fazla 2 dakikalık yerel WAV/MP3/M4A (64 MiB) kullanın."
+  },
+  "Kat is busy. Try Alt+1 again after the current translation.": {
+    "ru": "Kat занят. Повторите Alt+1 после завершения перевода.",
+    "es": "Kat está ocupado. Prueba Alt+1 cuando termine la traducción actual.",
+    "tr": "Kat meşgul. Geçerli çeviri bittiğinde Alt+1'i tekrar deneyin."
+  },
+  "Kat is busy. Try again after the current translation.": {
+    "ru": "Kat занят. Повторите после завершения текущего перевода.",
+    "es": "Kat está ocupado. Inténtalo cuando termine la traducción actual.",
+    "tr": "Kat meşgul. Geçerli çeviri bittikten sonra tekrar deneyin."
+  },
+  "Kat process private committed bytes: ": {
+    "ru": "Выделенная приватная память Kat: ",
+    "es": "Memoria privada comprometida de Kat: ",
+    "tr": "Kat özel ayrılmış belleği: "
+  },
+  "Kat process resident working set: ": {
+    "ru": "Резидентная память процесса Kat: ",
+    "es": "Memoria residente del proceso Kat: ",
+    "tr": "Kat işleminin yerleşik çalışma kümesi: "
+  },
+  "Kat translator · Windows development build": {
+    "ru": "Kat translator · тестовая сборка Windows",
+    "es": "Kat translator · versión de desarrollo Windows",
+    "tr": "Kat translator · Windows geliştirme sürümü"
+  },
+  "Keep Kat running. The selected-text shortcut translates only a supported explicit selection; otherwise it opens Quick input. Copy the text yourself, paste it into Quick input and press Translate. The screen-region shortcut asks you to select the region; no background capture.": {
+    "ru": "Оставьте Kat запущенным. Горячая клавиша переводит только доступное явно выделенное содержимое; иначе открывается быстрый ввод. Скопируйте текст, вставьте его в быстрый ввод и нажмите «Перевести». Для перевода области экрана выделите её; фонового захвата нет.",
+    "es": "Mantén Kat abierto. El atajo de texto seleccionado traduce solo una selección explícita compatible; de lo contrario abre la entrada rápida. Copia el texto, pégalo en la entrada rápida y pulsa Traducir. El atajo de región pide seleccionar un área de pantalla; no hay captura en segundo plano.",
+    "tr": "Kat'ı açık bırakın. Seçili metin kısayolu yalnızca desteklenen açık seçimi çevirir; aksi takdirde hızlı giriş açılır. Metni kendiniz kopyalayıp hızlı girişe yapıştırın ve Çevir'e basın. Ekran bölgesi kısayolu alanı seçmenizi ister; arka planda yakalama yoktur."
+  },
+  "Keep loaded": {
+    "ru": "Держать загруженными",
+    "es": "Mantener cargados",
+    "tr": "Yüklü tut"
+  },
+  "Keep models loaded": {
+    "ru": "Держать модели загруженными",
+    "es": "Mantener modelos cargados",
+    "tr": "Modelleri yüklü tut"
+  },
+  "Keep models ready for faster repeat translations, or release them after inactivity. No model files or history are deleted. Models reload when you translate again.": {
+    "ru": "Держите модели в памяти для быстрых повторных переводов или выгружайте их при бездействии. Файлы моделей и история не удаляются. При следующем переводе модели загрузятся снова.",
+    "es": "Mantén los modelos listos para traducciones repetidas rápidas o libéralos tras la inactividad. No se eliminan archivos de modelos ni historial. Se recargan al volver a traducir.",
+    "tr": "Tekrarlanan çevirileri hızlandırmak için modelleri hazır tutun veya hareketsizlikten sonra boşaltın. Model dosyaları ve geçmiş silinmez. Yeniden çevirirken modeller yüklenir."
+  },
+  "Keyboard shortcuts": {
+    "ru": "Горячие клавиши",
+    "es": "Atajos de teclado",
+    "tr": "Klavye kısayolları"
+  },
+  "Language": {
+    "ru": "Язык",
+    "es": "Idioma",
+    "tr": "Dil"
+  },
+  "Language detection": {
+    "ru": "Определение языка",
+    "es": "Detección de idioma",
+    "tr": "Dil algılama"
+  },
+  "Language name or code": {
+    "ru": "Название или код языка",
+    "es": "Nombre o código del idioma",
+    "tr": "Dil adı veya kodu"
+  },
+  "Language name, native name or code": {
+    "ru": "Название языка, самоназвание или код",
+    "es": "Nombre del idioma, nombre nativo o código",
+    "tr": "Dil adı, yerel adı veya kodu"
+  },
+  "Latest completed pipeline measurements · this session only": {
+    "ru": "Последние замеры завершённых переводов · только текущий сеанс",
+    "es": "Últimas mediciones completadas · solo esta sesión",
+    "tr": "Son tamamlanan işlem ölçümleri · yalnızca bu oturum"
+  },
+  "License file unavailable.": {
+    "ru": "Файл лицензии недоступен.",
+    "es": "Archivo de licencia no disponible.",
+    "tr": "Lisans dosyası kullanılamıyor."
+  },
+  "Line-by-line translation; compare with full text.": {
+    "ru": "Построчный перевод; сравните с полным текстом.",
+    "es": "Traducción línea por línea; compárela con el texto completo.",
+    "tr": "Satır satır çeviri; tam metinle karşılaştırın."
+  },
+  "Listen to bundled voice samples before downloading. The chosen sample does not change your translation languages.": {
+    "ru": "Послушайте встроенные образцы голосов перед скачиванием. Выбор образца не меняет языки перевода.",
+    "es": "Escucha las muestras de voz incluidas antes de descargar. Elegir una muestra no cambia los idiomas de traducción.",
+    "tr": "İndirmeden önce yerleşik ses örneklerini dinleyin. Örnek seçimi çeviri dillerinizi değiştirmez."
+  },
+  "Listen to voice sample": {
+    "ru": "Послушать образец",
+    "es": "Escuchar muestra de voz",
+    "tr": "Ses örneğini dinle"
+  },
+  "Load model at startup": {
+    "ru": "Загружать модель при запуске",
+    "es": "Cargar modelo al iniciar",
+    "tr": "Başlangıçta modeli yükle"
+  },
+  "Local OCR": {
+    "ru": "Локальное OCR",
+    "es": "OCR local",
+    "tr": "Yerel OCR"
+  },
+  "Local OCR and image translation": {
+    "ru": "Локальное распознавание текста и перевод изображений",
+    "es": "OCR local y traducción de imágenes",
+    "tr": "Yerel OCR ve görüntü çevirisi"
+  },
+  "Local account session present. Provider access is validated when translating.": {
+    "ru": "Локальный сеанс аккаунта сохранён. Доступ проверяется при переводе.",
+    "es": "Hay una sesión local de cuenta. El acceso se valida al traducir.",
+    "tr": "Yerel hesap oturumu mevcut. Sağlayıcı erişimi çeviri sırasında doğrulanır."
+  },
+  "Local benchmark complete.": {
+    "ru": "Локальный тест завершён.",
+    "es": "Prueba local completada.",
+    "tr": "Yerel test tamamlandı."
+  },
+  "Local bundle available · verified on installation": {
+    "ru": "Локальный комплект доступен · проверка при установке",
+    "es": "Paquete local disponible · se verifica al instalar",
+    "tr": "Yerel paket mevcut · yükleme sırasında doğrulanır"
+  },
+  "Local bundle verification or installation failed. Existing model retained.": {
+    "ru": "Не удалось проверить или установить локальный комплект. Прежняя модель сохранена.",
+    "es": "No se pudo verificar o instalar el paquete local. Se conserva el modelo anterior.",
+    "tr": "Yerel paket doğrulanamadı veya yüklenemedi. Mevcut model korundu."
+  },
+  "Local file; integrity checked before use": {
+    "ru": "Локальный файл; целостность проверяется перед использованием",
+    "es": "Archivo local; se verifica antes de usar",
+    "tr": "Yerel dosya; kullanım öncesi doğrulanır"
+  },
+  "Local history could not be read. Existing data was not changed.": {
+    "ru": "Не удалось прочитать локальную историю. Данные не изменены.",
+    "es": "No se pudo leer el historial local. No se modificaron los datos existentes.",
+    "tr": "Yerel geçmiş okunamadı. Mevcut veriler değiştirilmedi."
+  },
+  "Local image translation failed. Nothing partial was saved.": {
+    "ru": "Ошибка локального перевода изображения. Частичный результат не сохранён.",
+    "es": "Error en la traducción local de imagen. No se guardó un resultado parcial.",
+    "tr": "Yerel görüntü çevirisi başarısız. Kısmi sonuç kaydedilmedi."
+  },
+  "Local model performance": {
+    "ru": "Производительность локальной модели",
+    "es": "Rendimiento del modelo local",
+    "tr": "Yerel model performansı"
+  },
+  "Local recording or translation unavailable. Nothing was saved.": {
+    "ru": "Локальная запись или перевод недоступны. Ничего не сохранено.",
+    "es": "Grabación o traducción local no disponible. No se guardó nada.",
+    "tr": "Yerel kayıt veya çeviri kullanılamıyor. Hiçbir şey kaydedilmedi."
+  },
+  "Local speech recognition": {
+    "ru": "Локальное распознавание речи",
+    "es": "Reconocimiento de voz local",
+    "tr": "Yerel konuşma tanıma"
+  },
+  "Local translation": {
+    "ru": "Локальный перевод",
+    "es": "Traducción local",
+    "tr": "Yerel çeviri"
+  },
+  "Local translation failed. Nothing partial was copied or saved.": {
+    "ru": "Ошибка локального перевода. Частичный результат не скопирован и не сохранён.",
+    "es": "Error de traducción local. No se copió ni guardó un resultado parcial.",
+    "tr": "Yerel çeviri başarısız. Kısmi sonuç kopyalanmadı veya kaydedilmedi."
+  },
+  "Local voice files present; checked before use": {
+    "ru": "Локальные файлы голосов есть; проверяются перед использованием",
+    "es": "Hay archivos de voz locales; se verifican antes de usar",
+    "tr": "Yerel ses dosyaları mevcut; kullanım öncesi doğrulanır"
+  },
+  "Local voice translation": {
+    "ru": "Локальный голосовой перевод",
+    "es": "Traducción de voz local",
+    "tr": "Yerel sesli çeviri"
+  },
+  "Local voice translation failed. Check Windows microphone permissions and models. Nothing partial was copied or saved.": {
+    "ru": "Ошибка локального голосового перевода. Проверьте разрешения микрофона Windows и модели. Частичный результат не скопирован и не сохранён.",
+    "es": "Error de traducción de voz local. Comprueba los permisos del micrófono de Windows y los modelos. No se copió ni guardó un resultado parcial.",
+    "tr": "Yerel sesli çeviri başarısız. Windows mikrofon izinlerini ve modelleri kontrol edin. Kısmi sonuç kopyalanmadı veya kaydedilmedi."
+  },
+  "Local voice translation failed. Nothing partial was saved.": {
+    "ru": "Ошибка локального голосового перевода. Частичный результат не сохранён.",
+    "es": "Error de traducción de voz local. No se guardó un resultado parcial.",
+    "tr": "Yerel sesli çeviri başarısız. Kısmi sonuç kaydedilmedi."
+  },
+  "Local voice unavailable. Verify offline voices.": {
+    "ru": "Локальная озвучка недоступна. Проверьте офлайн-голоса.",
+    "es": "Voz local no disponible. Verifica las voces sin conexión.",
+    "tr": "Yerel seslendirme kullanılamıyor. Çevrim dışı sesleri doğrulayın."
+  },
+  "Local voice unavailable. Verify the offline voice package or playback device.": {
+    "ru": "Озвучка недоступна. Проверьте голосовой пакет и устройство воспроизведения.",
+    "es": "La voz local no está disponible. Comprueba el paquete de voz y el dispositivo de reproducción.",
+    "tr": "Yerel ses kullanılamıyor. Ses paketini ve oynatma aygıtını kontrol edin."
+  },
+  "Local voice unavailable. Verify the offline voice package.": {
+    "ru": "Локальная озвучка недоступна. Проверьте офлайн-пакет голосов.",
+    "es": "Voz local no disponible. Verifica el paquete de voces sin conexión.",
+    "tr": "Yerel seslendirme kullanılamıyor. Çevrim dışı ses paketini doğrulayın."
+  },
+  "Managed allocation: ": {
+    "ru": "Управляемая память: ",
+    "es": "Memoria administrada: ",
+    "tr": "Yönetilen bellek: "
+  },
+  "Matching recognized region text with ChatGPT…": {
+    "ru": "Сопоставление распознанного текста областей через ChatGPT…",
+    "es": "Alineando texto reconocido de las regiones con ChatGPT…",
+    "tr": "Tanınan alan metni ChatGPT ile eşleştiriliyor…"
+  },
+  "Maximize or restore window": {
+    "ru": "Развернуть или восстановить окно",
+    "es": "Maximizar o restaurar ventana",
+    "tr": "Pencereyi büyüt veya geri yükle"
+  },
+  "Maximum entries": {
+    "ru": "Максимум записей",
+    "es": "Máximo de entradas",
+    "tr": "En fazla kayıt"
+  },
+  "Measures verified model loading and three short synthetic translations. No user text or network. Speed only, not translation quality.": {
+    "ru": "Измеряет проверенную загрузку модели и три коротких тестовых перевода. Без текста пользователя и сети. Только скорость, не качество перевода.",
+    "es": "Mide la carga verificada del modelo y tres traducciones sintéticas breves. Sin texto del usuario ni red. Solo velocidad, no calidad de traducción.",
+    "tr": "Doğrulanmış model yüklemesini ve üç kısa yapay çeviriyi ölçer. Kullanıcı metni veya ağ yoktur. Yalnızca hız, çeviri kalitesi değil."
+  },
+  "Measuring verified local speech models…": {
+    "ru": "Измерение проверенных локальных моделей речи…",
+    "es": "Midiendo modelos locales de voz verificados…",
+    "tr": "Doğrulanmış yerel konuşma modelleri ölçülüyor…"
+  },
+  "Media retention is optional and off by default. Only completed translations are saved on this device. Stored media is limited to 256 MiB in total.": {
+    "ru": "Сохранение медиа необязательно и по умолчанию выключено. На этом устройстве сохраняются только завершённые переводы. Общий объём медиа ограничен 256 МиБ.",
+    "es": "Guardar archivos multimedia es opcional y está desactivado de forma predeterminada. Solo se guardan traducciones completadas en este dispositivo. El contenido multimedia almacenado tiene un límite total de 256 MiB.",
+    "tr": "Medya saklama isteğe bağlıdır ve varsayılan olarak kapalıdır. Bu cihazda yalnızca tamamlanan çeviriler saklanır. Toplam saklanan medya 256 MiB ile sınırlıdır."
+  },
+  "Median first visible output (s)": {
+    "ru": "Медиана первого видимого результата (с)",
+    "es": "Mediana de primera salida visible (s)",
+    "tr": "Medyan ilk görünür çıktı (sn)"
+  },
+  "Median speech latency (ms)": {
+    "ru": "Медианная задержка распознавания (мс)",
+    "es": "Latencia mediana de reconocimiento (ms)",
+    "tr": "Medyan tanıma gecikmesi (ms)"
+  },
+  "Median warm translation (s)": {
+    "ru": "Медиана перевода после загрузки (с)",
+    "es": "Mediana de traducción en caliente (s)",
+    "tr": "Medyan sıcak çeviri (sn)"
+  },
+  "Memory": {
+    "ru": "Память",
+    "es": "Memoria",
+    "tr": "Bellek"
+  },
+  "Memory saving": {
+    "ru": "Экономия памяти",
+    "es": "Ahorro de memoria",
+    "tr": "Bellek tasarrufu"
+  },
+  "Microphone or file access denied. Check Windows Settings → Privacy & security → Microphone or file permissions.": {
+    "ru": "Нет доступа к микрофону или файлу. Проверьте Параметры Windows → Конфиденциальность и безопасность → Микрофон или разрешения файлов.",
+    "es": "Acceso al micrófono o archivo denegado. Revisa Configuración de Windows → Privacidad y seguridad → Micrófono o permisos de archivos.",
+    "tr": "Mikrofon veya dosya erişimi reddedildi. Windows Ayarları → Gizlilik ve güvenlik → Mikrofon veya dosya izinlerini kontrol edin."
+  },
+  "Minimize window": {
+    "ru": "Свернуть окно",
+    "es": "Minimizar ventana",
+    "tr": "Pencereyi küçült"
+  },
+  "Missing or invalid model file. Import or download verified bytes.": {
+    "ru": "Файл модели отсутствует или повреждён. Импортируйте или скачайте проверенный файл.",
+    "es": "Falta el archivo de modelo o no es válido. Importa o descarga el archivo verificado.",
+    "tr": "Model dosyası eksik veya geçersiz. Doğrulanmış dosyayı içe aktarın veya indirin."
+  },
+  "Missing or invalid: {0} · up to {1} MiB pinned downloads.": {
+    "ru": "Отсутствуют или неверны: {0} · до {1} МиБ из закреплённых источников.",
+    "es": "Faltantes o no válidos: {0} · hasta {1} MiB de descargas fijadas.",
+    "tr": "Eksik veya geçersiz: {0} · en çok {1} MiB sabitlenmiş indirme."
+  },
+  "Model import cancelled.": {
+    "ru": "Импорт модели отменён.",
+    "es": "Importación del modelo cancelada.",
+    "tr": "Model içe aktarma iptal edildi."
+  },
+  "Model import failed: use the exact Kat VoxNexus Q4_0 package.": {
+    "ru": "Ошибка импорта модели: используйте точный пакет Kat VoxNexus Q4_0.",
+    "es": "Error al importar el modelo: usa el paquete Kat VoxNexus Q4_0 exacto.",
+    "tr": "Model içe aktarma başarısız: tam Kat VoxNexus Q4_0 paketini kullanın."
+  },
+  "Model license and notices": {
+    "ru": "Лицензия модели и уведомления",
+    "es": "Licencia y avisos del modelo",
+    "tr": "Model lisansı ve bildirimleri"
+  },
+  "Model package removed.": {
+    "ru": "Пакет модели удалён.",
+    "es": "Paquete de modelo eliminado.",
+    "tr": "Model paketi kaldırıldı."
+  },
+  "Model preparation": {
+    "ru": "Подготовка модели",
+    "es": "Preparación del modelo",
+    "tr": "Model hazırlığı"
+  },
+  "Model preparation cancelled.": {
+    "ru": "Подготовка модели отменена.",
+    "es": "Preparación del modelo cancelada.",
+    "tr": "Model hazırlama iptal edildi."
+  },
+  "Model storage unavailable.": {
+    "ru": "Хранилище моделей недоступно.",
+    "es": "Almacenamiento de modelos no disponible.",
+    "tr": "Model depolama alanı kullanılamıyor."
+  },
+  "Model volume free: ": {
+    "ru": "Свободно на диске моделей: ",
+    "es": "Espacio libre del volumen de modelos: ",
+    "tr": "Model diskinde boş alan: "
+  },
+  "Models and voices": {
+    "ru": "Модели и голоса",
+    "es": "Modelos y voces",
+    "tr": "Modeller ve sesler"
+  },
+  "Models are busy or could not be released.": {
+    "ru": "Модели заняты или не удалось их выгрузить.",
+    "es": "Los modelos están ocupados o no se pudieron liberar.",
+    "tr": "Modeller meşgul veya boşaltılamadı."
+  },
+  "Models released. Files and history retained.": {
+    "ru": "Модели выгружены. Файлы и история сохранены.",
+    "es": "Modelos liberados. Se conservaron los archivos y el historial.",
+    "tr": "Modeller boşaltıldı. Dosyalar ve geçmiş korundu."
+  },
+  "Models…": {
+    "ru": "Модели…",
+    "es": "Modelos…",
+    "tr": "Modeller…"
+  },
+  "More accurate translation": {
+    "ru": "Более точный перевод",
+    "es": "Traducción más precisa",
+    "tr": "Daha doğru çeviri"
+  },
+  "Next quick text translation · Auto": {
+    "ru": "Следующий быстрый перевод текста · Авто",
+    "es": "Siguiente traducción rápida de texto · Auto",
+    "tr": "Sonraki hızlı metin çevirisi · Otomatik"
+  },
+  "Next quick text translation · Offline": {
+    "ru": "Следующий быстрый перевод текста · Офлайн",
+    "es": "Siguiente traducción rápida de texto · Sin conexión",
+    "tr": "Sonraki hızlı metin çevirisi · Çevrim dışı"
+  },
+  "Next quick text translation · Online (ChatGPT)": {
+    "ru": "Следующий быстрый перевод текста · Онлайн (ChatGPT)",
+    "es": "Siguiente traducción rápida de texto · En línea (ChatGPT)",
+    "tr": "Sonraki hızlı metin çevirisi · Çevrim içi (ChatGPT)"
+  },
+  "No": {
+    "ru": "Нет",
+    "es": "No",
+    "tr": "Hayır"
+  },
+  "No audio recorded.": {
+    "ru": "Аудио не записано.",
+    "es": "No se grabó audio.",
+    "tr": "Ses kaydedilmedi."
+  },
+  "No audio recorded. Nothing was translated.": {
+    "ru": "Аудио не записано. Перевод не выполнен.",
+    "es": "No se grabó audio. No se tradujo nada.",
+    "tr": "Ses kaydedilmedi. Çeviri yapılmadı."
+  },
+  "No compatible newer update found.": {
+    "ru": "Новых совместимых обновлений нет.",
+    "es": "No se encontró una actualización compatible más reciente.",
+    "tr": "Daha yeni uyumlu güncelleme bulunamadı."
+  },
+  "No completed local speech calibration yet. The verified prior remains active.": {
+    "ru": "Локальный тест речи ещё не завершён. Используется проверенный вариант.",
+    "es": "Aún no hay calibración local de voz completada. Sigue activa la opción verificada.",
+    "tr": "Yerel konuşma kalibrasyonu henüz tamamlanmadı. Doğrulanmış seçenek etkin kalır."
+  },
+  "No completed translation measurements yet.": {
+    "ru": "Пока нет замеров завершённых переводов.",
+    "es": "Aún no hay mediciones de traducciones completadas.",
+    "tr": "Henüz tamamlanmış çeviri ölçümü yok."
+  },
+  "No image on the clipboard.": {
+    "ru": "В буфере обмена нет изображения.",
+    "es": "No hay imagen en el portapapeles.",
+    "tr": "Panoda görüntü yok."
+  },
+  "No local bundle. Import the verified VoxNexus package.": {
+    "ru": "Локального комплекта нет. Импортируйте проверенный пакет VoxNexus.",
+    "es": "No hay paquete local. Importa el paquete VoxNexus verificado.",
+    "tr": "Yerel paket yok. Doğrulanmış VoxNexus paketini içe aktar."
+  },
+  "No matching languages": {
+    "ru": "Языки не найдены",
+    "es": "No se encontraron idiomas",
+    "tr": "Eşleşen dil yok"
+  },
+  "No measured candidate passed all quality and speed gates.": {
+    "ru": "Ни одна из измеренных моделей не прошла все критерии качества и скорости.",
+    "es": "Ningún candidato medido superó todos los criterios de calidad y velocidad.",
+    "tr": "Ölçülen hiçbir model tüm kalite ve hız ölçütlerini geçemedi."
+  },
+  "No ready Auto speech model. Install a supported package or free local RAM and commit.": {
+    "ru": "Нет готовой модели для Auto. Установите поддерживаемый пакет или освободите ОЗУ и доступную выделяемую память.",
+    "es": "No hay un modelo de voz listo para Auto. Instala un paquete compatible o libera RAM y memoria comprometible.",
+    "tr": "Auto için hazır konuşma modeli yok. Desteklenen paketi yükleyin veya yerel RAM ve ayrılabilir belleği boşaltın."
+  },
+  "No runtime model is currently resident.": {
+    "ru": "В памяти нет загруженных моделей.",
+    "es": "No hay modelos residentes en memoria.",
+    "tr": "Şu anda bellekte yerleşik model yok."
+  },
+  "No speech recognized.": {
+    "ru": "Речь не распознана.",
+    "es": "No se reconoció voz.",
+    "tr": "Konuşma tanınmadı."
+  },
+  "No speech recognized. Nothing was translated.": {
+    "ru": "Речь не распознана. Перевод не выполнен.",
+    "es": "No se reconoció voz. No se tradujo nada.",
+    "tr": "Konuşma tanınmadı. Çeviri yapılmadı."
+  },
+  "No suitable ChatGPT model is available.": {
+    "ru": "Подходящая модель ChatGPT недоступна.",
+    "es": "No hay un modelo de ChatGPT adecuado disponible.",
+    "tr": "Uygun ChatGPT modeli kullanılamıyor."
+  },
+  "No text recognized. Nothing was translated.": {
+    "ru": "Текст не распознан. Перевод не выполнен.",
+    "es": "No se reconoció texto. No se tradujo nada.",
+    "tr": "Metin tanınmadı. Çeviri yapılmadı."
+  },
+  "Not installed": {
+    "ru": "Не установлено",
+    "es": "No instalado",
+    "tr": "Yüklü değil"
+  },
+  "Not signed in.": {
+    "ru": "Вход не выполнен.",
+    "es": "Sesión no iniciada.",
+    "tr": "Oturum açık değil."
+  },
+  "Not verified": {
+    "ru": "Не проверено",
+    "es": "Sin verificar",
+    "tr": "Doğrulanmadı"
+  },
+  "OCR model import cancelled.": {
+    "ru": "Импорт OCR-модели отменён.",
+    "es": "Importación del modelo OCR cancelada.",
+    "tr": "OCR modeli içe aktarma iptal edildi."
+  },
+  "OCR model import failed: use an exact verified Kat detector or recognizer.": {
+    "ru": "Не удалось импортировать OCR: используйте точный проверенный детектор или распознаватель Kat.",
+    "es": "Error al importar OCR: usa un detector o reconocedor Kat exacto y verificado.",
+    "tr": "OCR içe aktarma başarısız: doğrulanmış tam Kat algılayıcısı veya tanıyıcısı kullanın."
+  },
+  "OCR model import failed: use exact Kat detector or English/Russian recognizer.": {
+    "ru": "Ошибка импорта OCR: используйте точный детектор Kat или модель распознавания английского/русского.",
+    "es": "Error al importar OCR: usa el detector Kat o reconocedor inglés/ruso exactos.",
+    "tr": "OCR içe aktarma başarısız: tam Kat algılayıcısını veya İngilizce/Rusça tanıyıcıyı kullanın."
+  },
+  "OCR model verified · ": {
+    "ru": "OCR-модель проверена · ",
+    "es": "Modelo OCR verificado · ",
+    "tr": "OCR modeli doğrulandı · "
+  },
+  "OCR recognizes text in the selected source language. Accents, punctuation and similar characters can be misread; review important text.": {
+    "ru": "OCR распознаёт текст на выбранном исходном языке. Диакритические знаки, пунктуация и похожие символы могут распознаваться неверно; проверяйте важный текст.",
+    "es": "OCR reconoce texto en el idioma de origen seleccionado. Los acentos, la puntuación y los caracteres parecidos pueden confundirse; revisa el texto importante.",
+    "tr": "OCR seçilen kaynak dildeki metni tanır. Aksanlar, noktalama ve benzer karakterler yanlış okunabilir; önemli metni kontrol edin."
+  },
+  "OCR runtime not included in this development build.": {
+    "ru": "Движок OCR не включён в эту сборку.",
+    "es": "El motor OCR no está incluido en esta versión de desarrollo.",
+    "tr": "OCR çalışma zamanı bu geliştirme sürümüne dahil değil."
+  },
+  "OK": {
+    "ru": "ОК",
+    "es": "Aceptar",
+    "tr": "Tamam"
+  },
+  "Offline": {
+    "ru": "Офлайн",
+    "es": "Sin conexión",
+    "tr": "Çevrimdışı"
+  },
+  "Offline model available. Verified on first use.": {
+    "ru": "Офлайн-модель доступна. Проверится при первом запуске.",
+    "es": "Modelo sin conexión disponible. Se verifica al usarlo por primera vez.",
+    "tr": "Çevrim dışı model kullanılabilir. İlk kullanımda doğrulanır."
+  },
+  "Offline model verified. Ready to translate.": {
+    "ru": "Офлайн-модель проверена. Перевод готов к работе.",
+    "es": "Modelo sin conexión verificado. Listo para traducir.",
+    "tr": "Çevrim dışı model doğrulandı. Çeviriye hazır."
+  },
+  "Offline setup language pair applied.": {
+    "ru": "Языковая пара офлайн-настройки применена.",
+    "es": "Par de idiomas sin conexión aplicado.",
+    "tr": "Çevrimdışı kurulum dil çifti uygulandı."
+  },
+  "Offline text translation.": {
+    "ru": "Офлайн-перевод текста.",
+    "es": "Traducción de texto sin conexión.",
+    "tr": "Çevrim dışı metin çevirisi."
+  },
+  "Offline translation of text, voice files and images. Models execute locally with verified weights. Physical microphone and installer acceptance are still pending.": {
+    "ru": "Офлайн-перевод текста, аудиофайлов и изображений. Модели исполняются локально с проверенными весами. Проверка физического микрофона и установщика ещё не завершена.",
+    "es": "Traducción sin conexión de texto, audio e imágenes. Los modelos se ejecutan localmente con pesos verificados. Pruebas de micrófono físico e instalador pendientes.",
+    "tr": "Metin, ses dosyası ve görüntülerin çevrim dışı çevirisi. Modeller doğrulanmış ağırlıklarla yerel çalışır. Fiziksel mikrofon ve yükleyici testleri bekleniyor."
+  },
+  "Offline translation runs on this device. Online Voice sends only the locally recognized transcript after separate consent. Online Image sends only locally recognized text; image pixels and audio stay on this device.": {
+    "ru": "Офлайн-перевод выполняется на устройстве. Голосовой онлайн-перевод после отдельного согласия отправляет только распознанный текст. Онлайн-перевод изображений отправляет только распознанный текст; изображения и аудио остаются на устройстве.",
+    "es": "La traducción sin conexión se realiza en el dispositivo. Voz en línea envía solo la transcripción local con permiso separado. Imagen en línea envía solo el texto reconocido; los píxeles y el audio quedan en el dispositivo.",
+    "tr": "Çevrimdışı çeviri cihazda yapılır. Çevrimiçi ses ayrı izinle yalnızca yerelde tanınan metni gönderir. Çevrimiçi görsel yalnızca tanınan metni gönderir; görsel pikselleri ve ses cihazda kalır."
+  },
+  "Offline translator for voice, text and images. AI models run on your device after downloading the required packages.": {
+    "ru": "Офлайн-переводчик голоса, текста и изображений. ИИ-модели работают на вашем устройстве после скачивания нужных пакетов.",
+    "es": "Traductor de voz, texto e imágenes sin conexión. Los modelos de IA funcionan en tu dispositivo tras descargar los paquetes necesarios.",
+    "tr": "Ses, metin ve görüntüler için çevrimdışı çevirmen. Gerekli paketler indirildikten sonra yapay zekâ modelleri cihazınızda çalışır."
+  },
+  "Offline voice unavailable": {
+    "ru": "Офлайн-озвучка недоступна",
+    "es": "Voz sin conexión no disponible",
+    "tr": "Çevrim dışı ses kullanılamıyor"
+  },
+  "Offline voices": {
+    "ru": "Офлайн-голоса",
+    "es": "Voces sin conexión",
+    "tr": "Çevrim dışı sesler"
+  },
+  "Offline voices unavailable on this device.": {
+    "ru": "Офлайн-голоса недоступны на этом устройстве.",
+    "es": "Las voces sin conexión no están disponibles en este dispositivo.",
+    "tr": "Bu cihazda çevrimdışı sesler kullanılamıyor."
+  },
+  "Offline voices · Supertonic 3": {
+    "ru": "Офлайн-голоса · Supertonic 3",
+    "es": "Voces sin conexión · Supertonic 3",
+    "tr": "Çevrim dışı sesler · Supertonic 3"
+  },
+  "On image": {
+    "ru": "На изображении",
+    "es": "En la imagen",
+    "tr": "Görsel üzerinde"
+  },
+  "Online": {
+    "ru": "Онлайн",
+    "es": "En línea",
+    "tr": "Çevrimiçi"
+  },
+  "Online Image translation recognizes the imported photo or selected screen region locally, then sends only recognized text to ChatGPT. Image pixels and files stay on this device. Auto may use the verified local model instead. Allow recognized image text transfer for this app session?": {
+    "ru": "Онлайн-перевод изображения распознаёт импортированное фото или выбранную область экрана локально, затем отправляет ChatGPT только распознанный текст. Пиксели и файлы остаются на устройстве. Авто может использовать проверенную локальную модель. Разрешить передачу распознанного текста изображений в этом сеансе?",
+    "es": "La traducción de imágenes en línea reconoce la foto o región seleccionada localmente y envía solo el texto reconocido a ChatGPT. Los píxeles y archivos permanecen en el dispositivo. Automático puede usar el modelo local verificado. ¿Permitir el envío del texto reconocido durante esta sesión?",
+    "tr": "Çevrimiçi görsel çevirisi fotoğrafı veya seçilen ekran alanını yerel olarak tanır, yalnızca tanınan metni ChatGPT'ye gönderir. Pikseller ve dosyalar cihazda kalır. Otomatik mod doğrulanmış yerel modeli kullanabilir. Bu oturumda tanınan görsel metninin gönderilmesine izin verilsin mi?"
+  },
+  "Online Image · local OCR; recognized text only goes to ChatGPT.": {
+    "ru": "Онлайн-изображение · локальное OCR; в ChatGPT отправляется только распознанный текст.",
+    "es": "Imagen en línea · OCR local; solo se envía el texto reconocido a ChatGPT.",
+    "tr": "Çevrimiçi görsel · yerel OCR; ChatGPT'ye yalnızca tanınan metin gönderilir."
+  },
+  "Online Voice translation recognizes speech locally, then sends only the transcript to ChatGPT. Audio stays on this device. Auto may use the verified local model instead. Allow speech transcript transfer for this app session?": {
+    "ru": "Онлайн-перевод голоса распознаёт речь локально и отправляет в ChatGPT только текст. Аудио остаётся на устройстве. В режиме «Авто» возможен локальный перевод. Разрешить передачу текста речи на время этого сеанса?",
+    "es": "La traducción de voz en línea reconoce la voz localmente y envía solo la transcripción a ChatGPT. El audio queda en el dispositivo. Auto puede usar el modelo local verificado. ¿Permitir el envío de transcripciones durante esta sesión?",
+    "tr": "Çevrimiçi ses çevirisi konuşmayı yerelde tanır ve ChatGPT’ye yalnızca metni gönderir. Ses cihazda kalır. Otomatik mod doğrulanmış yerel modeli kullanabilir. Bu oturumda konuşma metninin aktarılmasına izin verilsin mi?"
+  },
+  "Online Voice translation recognizes speech locally, then sends only the transcript to ChatGPT. Audio stays on this device. Voice Auto remains local. Allow speech transcript transfer for this app session?": {
+    "ru": "В голосовом режиме Онлайн речь распознаётся локально, в ChatGPT отправляется только текст. Аудио остаётся на устройстве. Голосовой режим Авто работает локально. Разрешить передачу текста речи в этом сеансе?",
+    "es": "La traducción de voz en línea reconoce la voz localmente y envía solo la transcripción a ChatGPT. El audio permanece en este dispositivo. El modo Auto de voz es local. ¿Permitir el envío de la transcripción durante esta sesión?",
+    "tr": "Çevrimiçi sesli çeviri konuşmayı yerel tanır ve yalnızca konuşma metnini ChatGPT’ye gönderir. Ses bu cihazda kalır. Sesli Auto yereldir. Bu oturumda konuşma metni gönderilsin mi?"
+  },
+  "Online quick translation sends only selected or entered text to ChatGPT. Auto uses the verified offline model when unavailable. Voice remains local. Allow text transfer for this quick window?": {
+    "ru": "Онлайн-перевод отправляет в ChatGPT только выделенный или введённый текст. Авто использует проверенную офлайн-модель при недоступности сервиса. Голос остаётся на устройстве. Разрешить передачу текста для этого окна?",
+    "es": "La traducción rápida en línea envía a ChatGPT solo el texto seleccionado o escrito. Auto usa el modelo sin conexión verificado si el servicio no está disponible. La voz permanece local. ¿Permitir la transferencia de texto para esta ventana?",
+    "tr": "Çevrim içi hızlı çeviri yalnızca seçilen veya girilen metni ChatGPT'ye gönderir. Otomatik mod, hizmet kullanılamadığında doğrulanmış çevrim dışı modeli kullanır. Ses cihazda kalır. Bu hızlı pencere için metin aktarımına izin verilsin mi?"
+  },
+  "Online request": {
+    "ru": "Онлайн-запрос",
+    "es": "Solicitud en línea",
+    "tr": "Çevrimiçi istek"
+  },
+  "Online text translation sends the selected or entered text to ChatGPT. Auto tries ChatGPT when signed in, otherwise uses your verified offline model. Image and speech text require separate approval. Allow text transfer for this app session?": {
+    "ru": "Онлайн-перевод отправляет выбранный или введённый текст в ChatGPT. Авто использует ChatGPT при входе или проверенную офлайн-модель. Текст изображений и речи требует отдельного разрешения. Разрешить передачу текста на время этого сеанса?",
+    "es": "La traducción en línea envía el texto seleccionado o escrito a ChatGPT. Auto usa ChatGPT con sesión iniciada o el modelo sin conexión verificado. El texto de imágenes y voz requiere permiso separado. ¿Permitir el envío de texto durante esta sesión?",
+    "tr": "Çevrimiçi çeviri seçilen veya yazılan metni ChatGPT’ye gönderir. Otomatik mod oturum açıkken ChatGPT'yi, aksi halde doğrulanmış çevrimdışı modeli kullanır. Görsel ve konuşma metni ayrı izin gerektirir. Bu oturumda metin aktarımına izin verilsin mi?"
+  },
+  "Online text translation sends the selected or entered text to ChatGPT. Auto tries ChatGPT when signed in, otherwise uses your verified offline model. Image text requires separate approval. Voice remains local. Allow text transfer for this app session?": {
+    "ru": "Онлайн-перевод текста отправляет выделенный или введённый текст в ChatGPT. Авто пробует ChatGPT при входе, иначе использует проверенную локальную модель. Для текста изображений нужно отдельное разрешение. Голос остаётся локальным. Разрешить передачу текста в этом сеансе?",
+    "es": "La traducción de texto en línea envía a ChatGPT el texto seleccionado o escrito. Automático usa ChatGPT con sesión iniciada o el modelo local verificado. El texto de imágenes requiere permiso separado. La voz sigue local. ¿Permitir el envío de texto durante esta sesión?",
+    "tr": "Çevrimiçi metin çevirisi seçili veya girilen metni ChatGPT'ye gönderir. Otomatik mod oturum açıksa ChatGPT'yi, değilse doğrulanmış yerel modeli kullanır. Görsel metni ayrı onay gerektirir. Ses yerel kalır. Bu oturumda metin gönderilsin mi?"
+  },
+  "Online text translation sends the selected or entered text to ChatGPT. Auto tries ChatGPT when signed in, otherwise uses your verified offline model. Voice and Image remain local. Allow text transfer for this app session?": {
+    "ru": "Онлайн-перевод отправляет выделенный или введённый текст в ChatGPT. Авто использует ChatGPT при входе, иначе проверенную офлайн-модель. Голос и изображения остаются локальными. Разрешить передачу текста на время этого сеанса?",
+    "es": "La traducción en línea envía el texto seleccionado o escrito a ChatGPT. Auto usa ChatGPT con sesión iniciada; si no, usa el modelo sin conexión verificado. La voz y las imágenes permanecen locales. ¿Permitir el envío de texto durante esta sesión?",
+    "tr": "Çevrim içi metin çevirisi seçilen veya girilen metni ChatGPT'ye gönderir. Otomatik mod oturum açıksa ChatGPT'yi, değilse doğrulanmış çevrim dışı modeli kullanır. Ses ve görüntüler yerel kalır. Bu oturum için metin aktarımına izin verilsin mi?"
+  },
+  "Online text translation · ChatGPT": {
+    "ru": "Онлайн-перевод текста · ChatGPT",
+    "es": "Traducción de texto en línea · ChatGPT",
+    "tr": "Çevrim içi metin çevirisi · ChatGPT"
+  },
+  "Online text uses explicit ChatGPT sign-in and consent; actual provider acceptance pending. No background capture. History is local and optional.": {
+    "ru": "Онлайн-перевод требует входа в ChatGPT и согласия; проверка реального провайдера ещё не завершена. Фонового захвата нет. История локальная и необязательная.",
+    "es": "El texto en línea requiere iniciar sesión en ChatGPT y dar consentimiento; falta la validación del proveedor real. No hay captura en segundo plano. El historial es local y opcional.",
+    "tr": "Çevrimiçi metin için ChatGPT oturumu ve onay gerekir; gerçek sağlayıcı doğrulaması bekleniyor. Arka planda yakalama yoktur. Geçmiş yerel ve isteğe bağlıdır."
+  },
+  "Online translation": {
+    "ru": "Онлайн-перевод",
+    "es": "Traducción en línea",
+    "tr": "Çevrim içi çeviri"
+  },
+  "Online translation requires explicit ChatGPT sign-in and consent. No background capture. History is local.": {
+    "ru": "Онлайн-перевод требует входа в ChatGPT и согласия. Фонового захвата нет. История локальная.",
+    "es": "La traducción en línea exige iniciar sesión en ChatGPT y dar consentimiento. No hay captura en segundo plano. El historial es local.",
+    "tr": "Çevrimiçi çeviri ChatGPT oturumu ve onayı gerektirir. Arka planda yakalama yoktur. Geçmiş yereldir."
+  },
+  "Online translation · ChatGPT": {
+    "ru": "Онлайн-перевод · ChatGPT",
+    "es": "Traducción en línea · ChatGPT",
+    "tr": "Çevrim içi çeviri · ChatGPT"
+  },
+  "Online unavailable · translating offline…": {
+    "ru": "Онлайн недоступен · офлайн-перевод…",
+    "es": "En línea no disponible · traduciendo sin conexión…",
+    "tr": "Çevrim içi kullanılamıyor · çevrim dışı çevriliyor…"
+  },
+  "Only Index9B. When disabled, the completed result is shown after local translation.": {
+    "ru": "Только Index 9B. Если выключено, готовый результат показывается после завершения локального перевода.",
+    "es": "Solo Index9B. Si se desactiva, el resultado completo se muestra al terminar la traducción local.",
+    "tr": "Yalnızca Index9B. Kapalıysa yerel çeviri tamamlandıktan sonra sonuç gösterilir."
+  },
+  "Only ambiguous Russian times and dates in short clips are retried. The original is retained unless a second acoustic pass agrees on every word.": {
+    "ru": "Повторно распознаются только неоднозначные русские даты и время в коротких записях. Оригинал сохраняется, если второй проход не подтверждает каждое слово.",
+    "es": "Solo se repiten fechas y horas rusas ambiguas en clips cortos. Se conserva el original salvo que una segunda decodificación acústica confirme cada palabra.",
+    "tr": "Yalnızca kısa kayıtlardaki belirsiz Rusça tarih ve saatler yeniden tanınır. İkinci akustik geçiş her sözcüğü doğrulamazsa özgün metin korunur."
+  },
+  "Only text is stored in this slice. Original audio and image files are not retained. Defaults are off.": {
+    "ru": "Сохраняется только текст. Исходные аудио и изображения не сохраняются. По умолчанию выключено.",
+    "es": "Solo se almacena texto. No se conservan archivos de audio ni imágenes originales. Desactivado por defecto.",
+    "tr": "Yalnızca metin saklanır. Orijinal ses ve görüntüler saklanmaz. Varsayılan olarak kapalıdır."
+  },
+  "Open Quick setup in Kat to prepare the required models.": {
+    "ru": "Откройте быструю настройку Kat, чтобы подготовить нужные модели.",
+    "es": "Abre la configuración rápida de Kat para preparar los modelos necesarios.",
+    "tr": "Gerekli modelleri hazırlamak için Kat Hızlı Kurulum’u açın."
+  },
+  "Open a nonempty local UTF-8 text file up to 100,000 characters.": {
+    "ru": "Откройте непустой локальный текстовый файл UTF-8 до 100 000 символов.",
+    "es": "Abre un archivo local UTF-8 no vacío de hasta 100 000 caracteres.",
+    "tr": "100.000 karaktere kadar boş olmayan yerel UTF-8 metin dosyası açın."
+  },
+  "Open image…": {
+    "ru": "Открыть изображение…",
+    "es": "Abrir imagen…",
+    "tr": "Görüntü aç…"
+  },
+  "Open models folder": {
+    "ru": "Открыть папку моделей",
+    "es": "Abrir carpeta de modelos",
+    "tr": "Model klasörünü aç"
+  },
+  "Open or paste a local image.": {
+    "ru": "Откройте файл или вставьте изображение из буфера обмена.",
+    "es": "Abra o pegue una imagen local.",
+    "tr": "Yerel bir görsel açın veya yapıştırın."
+  },
+  "Open text file…": {
+    "ru": "Открыть текстовый файл…",
+    "es": "Abrir archivo de texto…",
+    "tr": "Metin dosyasını aç…"
+  },
+  "Opening official ChatGPT sign-in in your browser… Return here after approving.": {
+    "ru": "Открывается официальный вход ChatGPT в браузере… Вернитесь после подтверждения.",
+    "es": "Abriendo el inicio de sesión oficial de ChatGPT en tu navegador… Vuelve después de aprobarlo.",
+    "tr": "Tarayıcınızda resmî ChatGPT oturum açma sayfası açılıyor… Onayladıktan sonra dönün."
+  },
+  "Open…": {
+    "ru": "Открыть…",
+    "es": "Abrir…",
+    "tr": "Aç…"
+  },
+  "Ordinary reading order": {
+    "ru": "Обычный порядок",
+    "es": "Orden normal",
+    "tr": "Normal okuma sırası"
+  },
+  "Original": {
+    "ru": "Оригинал",
+    "es": "Original",
+    "tr": "Orijinal"
+  },
+  "Original and complete text retained.": {
+    "ru": "Исходное изображение и полный текст сохранены.",
+    "es": "Se conservaron la imagen original y el texto completo.",
+    "tr": "Orijinal görsel ve tam metin korundu."
+  },
+  "Original image": {
+    "ru": "Исходное изображение",
+    "es": "Imagen original",
+    "tr": "Orijinal görsel"
+  },
+  "Original recording playback unavailable.": {
+    "ru": "Воспроизведение записи оригинала недоступно.",
+    "es": "No se puede reproducir la grabación original.",
+    "tr": "Orijinal kayıt oynatılamıyor."
+  },
+  "Original text size": {
+    "ru": "Размер оригинального текста",
+    "es": "Tamaño del texto original",
+    "tr": "Orijinal metin boyutu"
+  },
+  "Original · ": {
+    "ru": "Оригинал · ",
+    "es": "Original · ",
+    "tr": "Orijinal · "
+  },
+  "Other speech model packages": {
+    "ru": "Другие модели распознавания",
+    "es": "Otros paquetes de voz",
+    "tr": "Diğer konuşma modeli paketleri"
+  },
+  "Output characters per second": {
+    "ru": "Символов результата в секунду",
+    "es": "Caracteres de salida por segundo",
+    "tr": "Saniyede çıktı karakteri"
+  },
+  "Owned speech process resident/peak/private: ": {
+    "ru": "Процесс озвучки: резидентная/пиковая/приватная память: ",
+    "es": "Proceso de voz: memoria residente/máxima/privada: ",
+    "tr": "Ses işlemi yerleşik/tepe/özel bellek: "
+  },
+  "Parakeet v3 detects language internally. Severe noise can change the language or meaning, including a negative answer. Review important recognized text. It is not selected automatically.": {
+    "ru": "Parakeet v3 определяет язык самостоятельно. Сильный шум может изменить язык или смысл, включая отрицательный ответ. Проверяйте важный распознанный текст. Модель не выбирается автоматически.",
+    "es": "Parakeet v3 detecta el idioma internamente. El ruido intenso puede cambiar el idioma o el significado, incluida una respuesta negativa. Revisa el texto reconocido importante. No se selecciona automáticamente.",
+    "tr": "Parakeet v3 dili dahili olarak algılar. Yoğun gürültü, olumsuz bir yanıt dahil dili veya anlamı değiştirebilir. Önemli tanınan metni kontrol edin. Otomatik seçilmez."
+  },
+  "Paste": {
+    "ru": "Вставить",
+    "es": "Pegar",
+    "tr": "Yapıştır"
+  },
+  "Paste image": {
+    "ru": "Вставить изображение",
+    "es": "Pegar imagen",
+    "tr": "Görüntü yapıştır"
+  },
+  "Pause download": {
+    "ru": "Пауза",
+    "es": "Pausar descarga",
+    "tr": "İndirmeyi duraklat"
+  },
+  "Pause playback": {
+    "ru": "Пауза",
+    "es": "Pausar reproducción",
+    "tr": "Oynatmayı duraklat"
+  },
+  "Photo translation": {
+    "ru": "Перевод снимка",
+    "es": "Traducción de fotos",
+    "tr": "Fotoğraf çevirisi"
+  },
+  "Plan local packages for your primary language and selected target languages. Nothing is downloaded or changed until you choose an action.": {
+    "ru": "Подберите локальные пакеты для основного и выбранных языков перевода. Загрузка и изменения только по вашей команде.",
+    "es": "Planifica paquetes locales para el idioma principal y los destinos seleccionados. Nada se descarga ni cambia hasta que elijas una acción.",
+    "tr": "Ana diliniz ve seçilen hedef diller için yerel paketleri planlayın. Bir işlem seçene kadar hiçbir şey indirilmez veya değiştirilmez."
+  },
+  "Play original recording": {
+    "ru": "Послушать оригинал",
+    "es": "Escuchar grabación original",
+    "tr": "Orijinal kaydı dinle"
+  },
+  "Play retained recording": {
+    "ru": "Послушать сохранённую запись",
+    "es": "Reproducir grabación guardada",
+    "tr": "Kaydedilen kaydı oynat"
+  },
+  "Play retained translation audio": {
+    "ru": "Воспроизвести сохранённую озвучку",
+    "es": "Reproducir el audio de traducción guardado",
+    "tr": "Saklanan çeviri sesini oynat"
+  },
+  "Play translated audio": {
+    "ru": "Послушать озвучку",
+    "es": "Escuchar audio traducido",
+    "tr": "Çevrilen sesi dinle"
+  },
+  "Playback speed": {
+    "ru": "Скорость воспроизведения",
+    "es": "Velocidad de reproducción",
+    "tr": "Oynatma hızı"
+  },
+  "Playing retained recording…": {
+    "ru": "Воспроизведение сохранённой записи…",
+    "es": "Reproduciendo grabación guardada…",
+    "tr": "Kaydedilen kayıt oynatılıyor…"
+  },
+  "Playing retained translation audio…": {
+    "ru": "Воспроизводится сохранённая озвучка…",
+    "es": "Reproduciendo el audio de traducción guardado…",
+    "tr": "Saklanan çeviri sesi oynatılıyor…"
+  },
+  "Playing voice sample…": {
+    "ru": "Воспроизведение образца…",
+    "es": "Reproduciendo muestra de voz…",
+    "tr": "Ses örneği çalınıyor…"
+  },
+  "Prepare this quick translation pair without changing the main workspace.": {
+    "ru": "Подготовьте эту пару для быстрого перевода, не изменяя основное окно.",
+    "es": "Prepara este par para la traducción rápida sin cambiar el espacio principal.",
+    "tr": "Ana çalışma alanını değiştirmeden bu hızlı çeviri dil çiftini hazırlayın."
+  },
+  "Prepare translation": {
+    "ru": "Подготовим перевод",
+    "es": "Preparar traducción",
+    "tr": "Çeviriyi hazırla"
+  },
+  "Preparing local model…": {
+    "ru": "Подготовка локальной модели…",
+    "es": "Preparando modelo local…",
+    "tr": "Yerel model hazırlanıyor…"
+  },
+  "Preparing retained audio…": {
+    "ru": "Подготовка сохранённой записи…",
+    "es": "Preparando el audio guardado…",
+    "tr": "Kaydedilen ses hazırlanıyor…"
+  },
+  "Preparing translation…": {
+    "ru": "Подготовка перевода…",
+    "es": "Preparando la traducción…",
+    "tr": "Çeviri hazırlanıyor…"
+  },
+  "Preparing verified Index9B…": {
+    "ru": "Подготовка проверенной модели Index9B…",
+    "es": "Preparando Index9B verificado…",
+    "tr": "Doğrulanmış Index9B hazırlanıyor…"
+  },
+  "Press a new keyboard shortcut": {
+    "ru": "Нажмите новое сочетание клавиш",
+    "es": "Pulse un nuevo atajo de teclado",
+    "tr": "Yeni bir klavye kısayoluna basın"
+  },
+  "Pronunciation": {
+    "ru": "Произношение",
+    "es": "Pronunciación",
+    "tr": "Telaffuz"
+  },
+  "Quick": {
+    "ru": "Быстрый перевод",
+    "es": "Rápido",
+    "tr": "Hızlı"
+  },
+  "Quick commands": {
+    "ru": "Быстрые команды",
+    "es": "Comandos rápidos",
+    "tr": "Hızlı komutlar"
+  },
+  "Quick input": {
+    "ru": "Быстрый ввод",
+    "es": "Entrada rápida",
+    "tr": "Hızlı giriş"
+  },
+  "Quick setup": {
+    "ru": "Быстрая настройка",
+    "es": "Configuración rápida",
+    "tr": "Hızlı kurulum"
+  },
+  "Quick source language": {
+    "ru": "Исходный язык быстрого перевода",
+    "es": "Idioma de origen rápido",
+    "tr": "Hızlı kaynak dili"
+  },
+  "Quick source text": {
+    "ru": "Исходный текст быстрого перевода",
+    "es": "Texto de origen rápido",
+    "tr": "Hızlı kaynak metni"
+  },
+  "Quick target language": {
+    "ru": "Язык быстрого перевода",
+    "es": "Idioma de destino rápido",
+    "tr": "Hızlı hedef dili"
+  },
+  "Quick translated text": {
+    "ru": "Быстро переведённый текст",
+    "es": "Texto traducido rápido",
+    "tr": "Hızlı çevrilmiş metin"
+  },
+  "Quick translation": {
+    "ru": "Быстрый перевод",
+    "es": "Traducción rápida",
+    "tr": "Hızlı çeviri"
+  },
+  "Quick translation input": {
+    "ru": "Ввод для быстрого перевода",
+    "es": "Entrada de traducción rápida",
+    "tr": "Hızlı çeviri girişi"
+  },
+  "Quick translation source editor": {
+    "ru": "Редактор текста быстрого перевода",
+    "es": "Editor de origen de traducción rápida",
+    "tr": "Hızlı çeviri kaynak düzenleyicisi"
+  },
+  "Quit Kat": {
+    "ru": "Выйти из Kat",
+    "es": "Salir de Kat",
+    "tr": "Kat'tan çık"
+  },
+  "Read audio": {
+    "ru": "Чтение аудио",
+    "es": "Lectura de audio",
+    "tr": "Ses okuma"
+  },
+  "Read image": {
+    "ru": "Чтение изображения",
+    "es": "Lectura de imagen",
+    "tr": "Görsel okuma"
+  },
+  "Read original": {
+    "ru": "Читать оригинал",
+    "es": "Leer original",
+    "tr": "Orijinali oku"
+  },
+  "Read translation": {
+    "ru": "Читать перевод",
+    "es": "Leer traducción",
+    "tr": "Çeviriyi oku"
+  },
+  "Reading image…": {
+    "ru": "Чтение изображения…",
+    "es": "Leyendo imagen…",
+    "tr": "Görüntü okunuyor…"
+  },
+  "Reading local audio…": {
+    "ru": "Чтение локального аудио…",
+    "es": "Leyendo audio local…",
+    "tr": "Yerel ses okunuyor…"
+  },
+  "Reading order": {
+    "ru": "Порядок чтения",
+    "es": "Orden de lectura",
+    "tr": "Okuma sırası"
+  },
+  "Recognizing locally…": {
+    "ru": "Локальное распознавание…",
+    "es": "Reconociendo localmente…",
+    "tr": "Yerelde tanınıyor…"
+  },
+  "Recognizing speech on this device…": {
+    "ru": "Распознавание речи на устройстве…",
+    "es": "Reconociendo voz en este dispositivo…",
+    "tr": "Bu cihazda konuşma tanınıyor…"
+  },
+  "Recognizing text locally…": {
+    "ru": "Локальное распознавание текста…",
+    "es": "Reconociendo texto localmente…",
+    "tr": "Metin yerelde tanınıyor…"
+  },
+  "Recommended measured model": {
+    "ru": "Рекомендуемая по тестам модель",
+    "es": "Modelo recomendado según las mediciones",
+    "tr": "Ölçüme göre önerilen model"
+  },
+  "Recommended models for local Auto (download only with your approval):": {
+    "ru": "Рекомендованные модели для офлайн-авторежима (загрузка только с вашего согласия):",
+    "es": "Modelos recomendados para Auto local (descarga solo con tu autorización):",
+    "tr": "Yerel otomatik mod için önerilen modeller (yalnızca onayınızla indirilir):"
+  },
+  "Record": {
+    "ru": "Запись",
+    "es": "Grabar",
+    "tr": "Kaydet"
+  },
+  "Record input": {
+    "ru": "Запись ввода",
+    "es": "Grabación de entrada",
+    "tr": "Giriş kaydı"
+  },
+  "Record voice locally": {
+    "ru": "Записать голос локально",
+    "es": "Grabar voz localmente",
+    "tr": "Sesi yerel olarak kaydet"
+  },
+  "Recording limit: {0} min": {
+    "ru": "Ограничение записи: {0} мин",
+    "es": "Límite de grabación: {0} min",
+    "tr": "Kayıt sınırı: {0} dk"
+  },
+  "Recording limit: {0} s": {
+    "ru": "Лимит записи: {0} с",
+    "es": "Límite de grabación: {0} s",
+    "tr": "Kayıt sınırı: {0} sn"
+  },
+  "Recording locally · Release to stop or Escape to discard (max {0} s)": {
+    "ru": "Локальная запись · отпустите для остановки или Esc для отмены (макс. {0} с)",
+    "es": "Grabación local · suelta para detener o Esc para descartar (máx. {0} s)",
+    "tr": "Yerel kayıt · durdurmak için bırakın veya Esc ile iptal edin (en çok {0} sn)"
+  },
+  "Recording locally · Stop & translate or Cancel to discard (max 2 min)": {
+    "ru": "Локальная запись · Остановить и перевести или Отмена (до 2 мин)",
+    "es": "Grabando localmente · Detén y traduce o cancela para descartar (máx. 2 min)",
+    "tr": "Yerel kayıt · Durdur ve çevir veya iptal et (en fazla 2 dk.)"
+  },
+  "Recording locally · Stop & translate or Cancel to discard (max {0} s)": {
+    "ru": "Локальная запись · Остановить и перевести или Отмена (до {0} с)",
+    "es": "Grabando localmente · Detén y traduce o cancela (máx. {0} s)",
+    "tr": "Yerel kayıt · Durdur ve çevir veya iptal et (en fazla {0} sn)"
+  },
+  "Recording locally · Stop and translate or Cancel (max 2 min)": {
+    "ru": "Локальная запись · Остановить и перевести или Отмена (до 2 мин)",
+    "es": "Grabando localmente · Detén y traduce o cancela (máx. 2 min)",
+    "tr": "Yerel kayıt · Durdur ve çevir veya iptal et (en fazla 2 dk.)"
+  },
+  "Recording locally · Stop and translate or Cancel (max {0} s)": {
+    "ru": "Локальная запись · Остановить и перевести или Отмена (до {0} с)",
+    "es": "Grabando localmente · Detén y traduce o cancela (máx. {0} s)",
+    "tr": "Yerel kayıt · Durdur ve çevir veya iptal et (en fazla {0} sn)"
+  },
+  "Recording stopped at the 2-minute limit; translation complete · Offline": {
+    "ru": "Запись остановлена по лимиту 2 минут; перевод завершён · Офлайн",
+    "es": "Grabación detenida al límite de 2 minutos; traducción completada · Sin conexión",
+    "tr": "Kayıt 2 dakikalık sınırda durdu; çeviri tamamlandı · Çevrim dışı"
+  },
+  "Recording stopped at the {0}-second limit; translation complete · Offline": {
+    "ru": "Запись остановлена по лимиту {0} с; перевод завершён · Офлайн",
+    "es": "Grabación detenida al límite de {0} s; traducción completada · Sin conexión",
+    "tr": "Kayıt {0} saniyelik sınırda durdu; çeviri tamamlandı · Çevrim dışı"
+  },
+  "Recording stops at the limit or after the selected silence. Changes apply to the next recording.": {
+    "ru": "Запись остановится по лимиту или после выбранной паузы без речи. Настройки действуют со следующей записи.",
+    "es": "La grabación se detiene al alcanzar el límite o después del silencio elegido. Los cambios se aplican a la siguiente grabación.",
+    "tr": "Kayıt süre sınırında ya da seçilen sessizlik süresinden sonra durur. Değişiklikler bir sonraki kayıtta geçerlidir."
+  },
+  "Refresh": {
+    "ru": "Обновить",
+    "es": "Actualizar",
+    "tr": "Yenile"
+  },
+  "Release loaded models now": {
+    "ru": "Выгрузить модели сейчас",
+    "es": "Liberar modelos cargados ahora",
+    "tr": "Yüklü modelleri şimdi boşalt"
+  },
+  "Release models after {0} min of inactivity": {
+    "ru": "Выгружать модели после {0} мин бездействия",
+    "es": "Liberar modelos tras {0} min de inactividad",
+    "tr": "{0} dk. hareketsizlikten sonra modelleri boşalt"
+  },
+  "Remember consent for these exact packages on unrestricted networks": {
+    "ru": "Запомнить разрешение на загрузку именно этих пакетов в безлимитных сетях",
+    "es": "Recordar el permiso para descargar estos paquetes exactos en redes sin restricciones",
+    "tr": "Bu belirli paketlerin sınırsız ağlarda indirilmesine verilen izni hatırla"
+  },
+  "Remove model package": {
+    "ru": "Удалить пакет модели",
+    "es": "Eliminar paquete de modelo",
+    "tr": "Model paketini kaldır"
+  },
+  "Remove model package…": {
+    "ru": "Удалить пакет модели…",
+    "es": "Eliminar paquete de modelo…",
+    "tr": "Model paketini kaldır…"
+  },
+  "Remove this local model package? Active model processing stops. Settings, translations and history stay intact. To use it again, download or import the verified package.": {
+    "ru": "Удалить локальный пакет модели? Обработка остановится. Настройки, переводы и история сохранятся. Для повторного использования скачайте или импортируйте проверенный пакет.",
+    "es": "¿Eliminar este paquete local? Se detendrá el procesamiento. Se conservan ajustes, traducciones e historial. Para usarlo otra vez, descarga o importa el paquete verificado.",
+    "tr": "Yerel model paketi kaldırılsın mı? İşleme durur. Ayarlar, çeviriler ve geçmiş korunur. Yeniden kullanmak için doğrulanmış paketi indir veya içe aktar."
+  },
+  "Rendered with your edited text.": {
+    "ru": "Нанесён ваш исправленный текст.",
+    "es": "Imagen generada con el texto editado.",
+    "tr": "Düzenlenen metniniz görsele işlendi."
+  },
+  "Replace the current text draft and result with the opened text?": {
+    "ru": "Заменить текущий черновик и результат открытым текстом?",
+    "es": "¿Reemplazar el borrador y resultado actuales con el texto abierto?",
+    "tr": "Geçerli taslak ve sonuç açılan metinle değiştirilsin mi?"
+  },
+  "Required OCR models are missing. Open Quick setup.": {
+    "ru": "Не установлены необходимые модели OCR. Откройте быструю настройку.",
+    "es": "Faltan los modelos OCR necesarios. Abre la configuración rápida.",
+    "tr": "Gerekli OCR modelleri eksik. Hızlı kurulumu açın."
+  },
+  "Reset edited translation": {
+    "ru": "Сбросить правки перевода",
+    "es": "Restablecer la traducción editada",
+    "tr": "Çeviri düzenlemelerini sıfırla"
+  },
+  "Reset keyboard shortcuts": {
+    "ru": "Сбросить горячие клавиши",
+    "es": "Restablecer atajos de teclado",
+    "tr": "Klavye kısayollarını sıfırla"
+  },
+  "Reset to default": {
+    "ru": "Вернуть по умолчанию",
+    "es": "Restablecer valor predeterminado",
+    "tr": "Varsayılana sıfırla"
+  },
+  "Restart Kat to apply the interface language.": {
+    "ru": "Перезапустите Kat, чтобы применить язык интерфейса.",
+    "es": "Reinicia Kat para aplicar el idioma de la interfaz.",
+    "tr": "Arayüz dilini uygulamak için Kat'ı yeniden başlatın."
+  },
+  "Resume download": {
+    "ru": "Продолжить скачивание",
+    "es": "Reanudar descarga",
+    "tr": "İndirmeyi sürdür"
+  },
+  "Resume playback": {
+    "ru": "Продолжить воспроизведение",
+    "es": "Reanudar reproducción",
+    "tr": "Oynatmayı sürdür"
+  },
+  "Retain completed image text and translations": {
+    "ru": "Сохранять распознанный текст и переводы изображений",
+    "es": "Guardar texto y traducciones de imágenes completadas",
+    "tr": "Tamamlanan görüntü metinlerini ve çevirilerini sakla"
+  },
+  "Retain completed text translations": {
+    "ru": "Сохранять завершённые переводы текста",
+    "es": "Guardar traducciones de texto completadas",
+    "tr": "Tamamlanan metin çevirilerini sakla"
+  },
+  "Retain completed voice transcripts and translations": {
+    "ru": "Сохранять завершённые расшифровки и переводы речи",
+    "es": "Guardar transcripciones y traducciones de voz completadas",
+    "tr": "Tamamlanan ses dökümlerini ve çevirilerini sakla"
+  },
+  "Retained audio paused.": {
+    "ru": "Воспроизведение приостановлено.",
+    "es": "Audio guardado en pausa.",
+    "tr": "Kaydedilen ses duraklatıldı."
+  },
+  "Retained original image": {
+    "ru": "Сохранённое исходное изображение",
+    "es": "Imagen original conservada",
+    "tr": "Saklanan orijinal görsel"
+  },
+  "Retained original voice input": {
+    "ru": "Сохранённая исходная речь",
+    "es": "Audio original conservado",
+    "tr": "Saklanan orijinal ses girişi"
+  },
+  "Retained translated image": {
+    "ru": "Сохранённое изображение с переводом",
+    "es": "Imagen traducida conservada",
+    "tr": "Saklanan çevrilmiş görsel"
+  },
+  "Retained translated speech": {
+    "ru": "Сохранённая озвучка перевода",
+    "es": "Traducción hablada guardada",
+    "tr": "Saklanan seslendirilmiş çeviri"
+  },
+  "Retention days": {
+    "ru": "Срок хранения, дни",
+    "es": "Días de conservación",
+    "tr": "Saklama süresi (gün)"
+  },
+  "Run full local speech test": {
+    "ru": "Запустить полный локальный тест речи",
+    "es": "Ejecutar prueba local de voz completa",
+    "tr": "Tam yerel konuşma testini çalıştır"
+  },
+  "Run local benchmark": {
+    "ru": "Запустить локальный тест",
+    "es": "Ejecutar prueba local",
+    "tr": "Yerel testi çalıştır"
+  },
+  "Run the local model benchmark in Settings (minimum 6 tok/s). ": {
+    "ru": "Запустите локальный тест модели в настройках (минимум 6 ток/с). ",
+    "es": "Ejecuta la prueba local del modelo en Ajustes (mínimo 6 tokens/s). ",
+    "tr": "Ayarlarda yerel model testini çalıştırın (en az 6 tok/sn). "
+  },
+  "Sampled working set (MiB)": {
+    "ru": "Измеренная рабочая память (МиБ)",
+    "es": "Memoria de trabajo medida (MiB)",
+    "tr": "Ölçülen çalışma belleği (MiB)"
+  },
+  "Save image…": {
+    "ru": "Сохранить изображение…",
+    "es": "Guardar imagen…",
+    "tr": "Görüntüyü kaydet…"
+  },
+  "Save retained media…": {
+    "ru": "Сохранить медиа…",
+    "es": "Guardar archivo multimedia…",
+    "tr": "Saklanan medyayı kaydet…"
+  },
+  "Save settings": {
+    "ru": "Сохранить настройки",
+    "es": "Guardar ajustes",
+    "tr": "Ayarları kaydet"
+  },
+  "Save shortcut": {
+    "ru": "Сохранить комбинацию",
+    "es": "Guardar atajo",
+    "tr": "Kısayolu kaydet"
+  },
+  "Save translated audio…": {
+    "ru": "Сохранить озвучку перевода…",
+    "es": "Guardar el audio de la traducción…",
+    "tr": "Çeviri sesini kaydet…"
+  },
+  "Save translated image…": {
+    "ru": "Сохранить изображение с переводом…",
+    "es": "Guardar imagen traducida…",
+    "tr": "Çevrilmiş görseli kaydet…"
+  },
+  "Save translation text…": {
+    "ru": "Сохранить текст перевода…",
+    "es": "Guardar texto de traducción…",
+    "tr": "Çeviri metnini kaydet…"
+  },
+  "Saved quick shortcut is unavailable. Change it in Settings.": {
+    "ru": "Сохранённая комбинация быстрого перевода недоступна. Измените её в настройках.",
+    "es": "El atajo rápido guardado no está disponible. Cámbialo en Ajustes.",
+    "tr": "Kaydedilen hızlı kısayol kullanılamıyor. Ayarlardan değiştirin."
+  },
+  "Saved region shortcut is unavailable. Change it in Settings.": {
+    "ru": "Сохранённая комбинация выбора области недоступна. Измените её в настройках.",
+    "es": "El atajo de región guardado no está disponible. Cámbialo en Ajustes.",
+    "tr": "Kaydedilen bölge kısayolu kullanılamıyor. Ayarlardan değiştirin."
+  },
+  "Screen region translation": {
+    "ru": "Перевод области экрана",
+    "es": "Traducción de región de pantalla",
+    "tr": "Ekran bölgesi çevirisi"
+  },
+  "Select region": {
+    "ru": "Выделить область",
+    "es": "Seleccionar región",
+    "tr": "Bölge seç"
+  },
+  "Select region (Alt+2)": {
+    "ru": "Выделить область (Alt+2)",
+    "es": "Seleccionar región (Alt+2)",
+    "tr": "Bölge seç (Alt+2)"
+  },
+  "Select the speaker icon to open offline voice settings.": {
+    "ru": "Нажмите на динамик, чтобы открыть настройки офлайн-озвучки.",
+    "es": "Selecciona el icono del altavoz para abrir los ajustes de voz sin conexión.",
+    "tr": "Çevrim dışı ses ayarlarını açmak için hoparlör simgesini seçin."
+  },
+  "Selected languages tested": {
+    "ru": "Выбранные языки проверены",
+    "es": "Idiomas seleccionados probados",
+    "tr": "Seçilen diller test edildi"
+  },
+  "Selected mode": {
+    "ru": "Выбранный режим",
+    "es": "Modo seleccionado",
+    "tr": "Seçili mod"
+  },
+  "Selected packages: {0} · verify to calculate missing downloads.": {
+    "ru": "Пакетов: {0} · проверка рассчитает недостающие загрузки.",
+    "es": "Paquetes seleccionados: {0} · verifica para calcular las descargas pendientes.",
+    "tr": "Seçilen paketler: {0} · eksik indirmeleri hesaplamak için doğrulayın."
+  },
+  "Selected playback rate unavailable.": {
+    "ru": "Выбранная скорость воспроизведения недоступна.",
+    "es": "La velocidad de reproducción seleccionada no está disponible.",
+    "tr": "Seçilen oynatma hızı kullanılamıyor."
+  },
+  "Selected region unavailable; nothing captured.": {
+    "ru": "Выбранная область недоступна; захвата нет.",
+    "es": "Región seleccionada no disponible; no se capturó nada.",
+    "tr": "Seçilen bölge kullanılamıyor; hiçbir şey yakalanmadı."
+  },
+  "Selected speech engine": {
+    "ru": "Выбранный движок распознавания",
+    "es": "Motor de reconocimiento seleccionado",
+    "tr": "Seçili konuşma tanıma motoru"
+  },
+  "Send the recognized text of individual image regions again to ChatGPT to match the translated image? The image itself stays local.": {
+    "ru": "Повторно отправить ChatGPT распознанный текст отдельных областей для сопоставления перевода? Само изображение остаётся локальным.",
+    "es": "¿Volver a enviar a ChatGPT el texto reconocido de cada región para alinear la imagen traducida? La imagen permanece local.",
+    "tr": "Çevrilmiş görseli eşleştirmek için her alanın tanınan metni ChatGPT'ye yeniden gönderilsin mi? Görsel cihazda kalır."
+  },
+  "Settings": {
+    "ru": "Настройки",
+    "es": "Ajustes",
+    "tr": "Ayarlar"
+  },
+  "Share image…": {
+    "ru": "Поделиться изображением…",
+    "es": "Compartir imagen…",
+    "tr": "Görüntüyü paylaş…"
+  },
+  "Share original text": {
+    "ru": "Поделиться исходным текстом",
+    "es": "Compartir texto original",
+    "tr": "Orijinal metni paylaş"
+  },
+  "Share retained recording…": {
+    "ru": "Поделиться сохранённой записью…",
+    "es": "Compartir grabación guardada…",
+    "tr": "Kaydedilen kaydı paylaş…"
+  },
+  "Share retained translated image…": {
+    "ru": "Поделиться сохранённым изображением с переводом…",
+    "es": "Compartir imagen traducida conservada…",
+    "tr": "Saklanan çevrilmiş görseli paylaş…"
+  },
+  "Share translated audio…": {
+    "ru": "Поделиться озвученным переводом…",
+    "es": "Compartir audio traducido…",
+    "tr": "Çevrilen sesi paylaş…"
+  },
+  "Share translation": {
+    "ru": "Поделиться переводом",
+    "es": "Compartir traducción",
+    "tr": "Çeviriyi paylaş"
+  },
+  "Shortcut registered": {
+    "ru": "Горячая клавиша зарегистрирована",
+    "es": "Atajo registrado",
+    "tr": "Kısayol kayıtlı"
+  },
+  "Shortcut unavailable": {
+    "ru": "Комбинация недоступна",
+    "es": "Atajo no disponible",
+    "tr": "Kısayol kullanılamıyor"
+  },
+  "Shortcut unavailable or already in use. Previous shortcut retained.": {
+    "ru": "Комбинация недоступна или уже занята. Предыдущая сохранена.",
+    "es": "Atajo no disponible o en uso. Se conservó el atajo anterior.",
+    "tr": "Kısayol kullanılamıyor veya kullanımda. Önceki kısayol korundu."
+  },
+  "Show Kat": {
+    "ru": "Показать Kat",
+    "es": "Mostrar Kat",
+    "tr": "Kat'ı göster"
+  },
+  "Show Kat in the notification area": {
+    "ru": "Показывать Kat в области уведомлений",
+    "es": "Mostrar Kat en el área de notificación",
+    "tr": "Kat'ı bildirim alanında göster"
+  },
+  "Show diagnostics": {
+    "ru": "Показывать диагностику",
+    "es": "Mostrar diagnóstico",
+    "tr": "Tanılamayı göster"
+  },
+  "Show full text": {
+    "ru": "Показать полностью",
+    "es": "Mostrar todo el texto",
+    "tr": "Metnin tamamını göster"
+  },
+  "Show partial Index translation": {
+    "ru": "Показывать части перевода Index",
+    "es": "Mostrar traducción parcial de Index",
+    "tr": "Kısmi Index çevirisini göster"
+  },
+  "Show processing details and the diagnostics icon in the main toolbar.": {
+    "ru": "Показывать сведения об обработке и значок диагностики на главной панели.",
+    "es": "Mostrar detalles de procesamiento y el icono de diagnóstico en la barra principal.",
+    "tr": "İşleme ayrıntılarını ve ana araç çubuğundaki tanılama simgesini göster."
+  },
+  "Sign in through ChatGPT.": {
+    "ru": "Войдите через ChatGPT.",
+    "es": "Inicia sesión con ChatGPT.",
+    "tr": "ChatGPT ile oturum açın."
+  },
+  "Sign in through ChatGPT…": {
+    "ru": "Войти через ChatGPT…",
+    "es": "Iniciar sesión con ChatGPT…",
+    "tr": "ChatGPT ile oturum aç…"
+  },
+  "Sign in to ChatGPT in main Kat. Current quick mode retained.": {
+    "ru": "Войдите в ChatGPT в основном окне Kat. Текущий режим быстрого перевода сохранён.",
+    "es": "Inicia sesión en ChatGPT en la ventana principal de Kat. Se conserva el modo rápido actual.",
+    "tr": "Ana Kat penceresinde ChatGPT'ye giriş yapın. Mevcut hızlı mod korundu."
+  },
+  "Sign in to use online translation. Current mode retained.": {
+    "ru": "Войдите для онлайн-перевода. Текущий режим сохранён.",
+    "es": "Inicia sesión para traducir en línea. Se conservó el modo actual.",
+    "tr": "Çevrim içi çeviri için oturum açın. Mevcut mod korundu."
+  },
+  "Sign out and revoke this local ChatGPT session?": {
+    "ru": "Выйти и отозвать этот локальный сеанс ChatGPT?",
+    "es": "¿Cerrar sesión y revocar esta sesión local de ChatGPT?",
+    "tr": "Bu yerel ChatGPT oturumu kapatılsın ve iptal edilsin mi?"
+  },
+  "Sign out…": {
+    "ru": "Выйти…",
+    "es": "Cerrar sesión…",
+    "tr": "Oturumu kapat…"
+  },
+  "Sign-in or sign-out cancelled.": {
+    "ru": "Вход или выход отменён.",
+    "es": "Inicio o cierre de sesión cancelado.",
+    "tr": "Oturum açma veya kapatma iptal edildi."
+  },
+  "Signed out locally; provider revocation could not be confirmed.": {
+    "ru": "Локальный выход выполнен; отзыв у провайдера не подтверждён.",
+    "es": "Sesión local cerrada; no se pudo confirmar la revocación del proveedor.",
+    "tr": "Yerel oturum kapatıldı; sağlayıcı iptali doğrulanamadı."
+  },
+  "Signing out locally…": {
+    "ru": "Выход из локального аккаунта…",
+    "es": "Cerrando sesión localmente…",
+    "tr": "Yerel oturum kapatılıyor…"
+  },
+  "Slowest speech clip (ms)": {
+    "ru": "Самый медленный фрагмент (мс)",
+    "es": "Fragmento más lento (ms)",
+    "tr": "En yavaş konuşma parçası (ms)"
+  },
+  "Software licenses": {
+    "ru": "Лицензии компонентов",
+    "es": "Licencias de software",
+    "tr": "Yazılım lisansları"
+  },
+  "Source": {
+    "ru": "Оригинал",
+    "es": "Origen",
+    "tr": "Kaynak"
+  },
+  "Source language": {
+    "ru": "Исходный язык",
+    "es": "Idioma de origen",
+    "tr": "Kaynak dil"
+  },
+  "Source language; type to search": {
+    "ru": "Исходный язык; введите для поиска",
+    "es": "Idioma de origen; escribe para buscar",
+    "tr": "Kaynak dil; aramak için yazın"
+  },
+  "Source paragraphs": {
+    "ru": "Абзацев исходного текста",
+    "es": "Párrafos de origen",
+    "tr": "Kaynak paragrafları"
+  },
+  "Speak automatically": {
+    "ru": "Автоматически озвучивать",
+    "es": "Leer automáticamente",
+    "tr": "Otomatik seslendir"
+  },
+  "Speak complete translation locally": {
+    "ru": "Озвучить полный перевод локально",
+    "es": "Leer toda la traducción localmente",
+    "tr": "Tam çeviriyi yerel olarak seslendir"
+  },
+  "Speak original locally": {
+    "ru": "Озвучить оригинал локально",
+    "es": "Leer original localmente",
+    "tr": "Orijinali yerel olarak seslendir"
+  },
+  "Speak quick translation locally": {
+    "ru": "Озвучить быстрый перевод локально",
+    "es": "Leer traducción rápida localmente",
+    "tr": "Hızlı çeviriyi yerel olarak seslendir"
+  },
+  "Speak the current completed translation?": {
+    "ru": "Озвучить текущий готовый перевод?",
+    "es": "¿Reproducir la traducción actual completada?",
+    "tr": "Mevcut tamamlanmış çeviri seslendirilsin mi?"
+  },
+  "Speak translation locally": {
+    "ru": "Озвучить перевод локально",
+    "es": "Leer traducción localmente",
+    "tr": "Çeviriyi yerel olarak seslendir"
+  },
+  "Speaking speed": {
+    "ru": "Скорость озвучки",
+    "es": "Velocidad de lectura",
+    "tr": "Seslendirme hızı"
+  },
+  "Speech calibration failed. Previous profile retained.": {
+    "ru": "Не удалось выполнить тест речи. Предыдущий профиль сохранён.",
+    "es": "Falló la calibración de voz. Se conserva el perfil anterior.",
+    "tr": "Konuşma kalibrasyonu başarısız oldu. Önceki profil korundu."
+  },
+  "Speech calibration not completed. Previous profile retained.": {
+    "ru": "Тест речи не завершён. Предыдущий профиль сохранён.",
+    "es": "Calibración de voz incompleta. Se conserva el perfil anterior.",
+    "tr": "Konuşma kalibrasyonu tamamlanmadı. Önceki profil korundu."
+  },
+  "Speech model import cancelled.": {
+    "ru": "Импорт модели речи отменён.",
+    "es": "Importación del modelo de voz cancelada.",
+    "tr": "Konuşma modeli içe aktarma iptal edildi."
+  },
+  "Speech model import failed: use exact Kat Whisper turbo Q8 model.": {
+    "ru": "Ошибка импорта модели речи: используйте точную модель Kat Whisper turbo Q8.",
+    "es": "Error al importar el modelo de voz: usa el modelo Kat Whisper turbo Q8 exacto.",
+    "tr": "Konuşma modeli içe aktarma başarısız: tam Kat Whisper turbo Q8 modelini kullanın."
+  },
+  "Speech model verified. Choose a supported audio file.": {
+    "ru": "Модель речи проверена. Выберите поддерживаемый аудиофайл.",
+    "es": "Modelo de voz verificado. Elige un archivo de audio compatible.",
+    "tr": "Konuşma modeli doğrulandı. Desteklenen ses dosyasını seçin."
+  },
+  "Speech recognition": {
+    "ru": "Распознавание речи",
+    "es": "Reconocimiento de voz",
+    "tr": "Konuşma tanıma"
+  },
+  "Speech recognition supported by selected model": {
+    "ru": "Распознавание речи поддерживается выбранной моделью",
+    "es": "El modelo seleccionado admite el reconocimiento de voz",
+    "tr": "Seçili model konuşma tanımayı destekliyor"
+  },
+  "Speech recognition unavailable for selected model": {
+    "ru": "Распознавание речи недоступно для выбранной модели",
+    "es": "El modelo seleccionado no admite el reconocimiento de voz",
+    "tr": "Seçili modelde konuşma tanıma kullanılamıyor"
+  },
+  "Speech runtime not included in this development build.": {
+    "ru": "Движок речи не включён в эту сборку.",
+    "es": "El motor de voz no está incluido en esta versión de desarrollo.",
+    "tr": "Konuşma çalışma zamanı bu geliştirme sürümüne dahil değil."
+  },
+  "Spoken translations are saved only after completed local playback in Text or Voice, when history and this option were enabled at translation completion. Up to two minutes of audio; no extra synthesis is started for history.": {
+    "ru": "Озвученные переводы сохраняются только после завершения локального воспроизведения в режиме «Текст» или «Голос», если история и эта опция были включены при завершении перевода. До двух минут звука; дополнительный синтез для истории не запускается.",
+    "es": "Las traducciones habladas se guardan solo después de completar la reproducción local en Texto o Voz, si el historial y esta opción estaban activados al terminar la traducción. Hasta dos minutos de audio; no se genera audio adicional para el historial.",
+    "tr": "Seslendirilen çeviriler yalnızca Metin veya Ses modunda yerel oynatma tamamlandıktan sonra, çeviri tamamlandığında geçmiş ve bu seçenek açıksa kaydedilir. En fazla iki dakika ses; geçmiş için ek sentez başlatılmaz."
+  },
+  "Standard Windows editing shortcuts remain available; Shift+Enter adds a new line.": {
+    "ru": "Стандартные сочетания редактирования Windows сохраняются; Shift+Enter добавляет новую строку.",
+    "es": "Los atajos estándar de edición de Windows siguen disponibles; Shift+Enter añade una nueva línea.",
+    "tr": "Standart Windows düzenleme kısayolları kullanılabilir; Shift+Enter yeni satır ekler."
+  },
+  "Starting default Windows input… Cancel discards.": {
+    "ru": "Запуск устройства ввода Windows… Отмена прекращает запись.",
+    "es": "Iniciando entrada predeterminada de Windows… Cancela para descartar.",
+    "tr": "Varsayılan Windows girişi başlatılıyor… İptal kaydı atar."
+  },
+  "Starting download…": {
+    "ru": "Начинается скачивание…",
+    "es": "Iniciando descarga…",
+    "tr": "İndirme başlatılıyor…"
+  },
+  "Starting local input… Cancel discards.": {
+    "ru": "Запуск локального ввода… Отмена прекращает запись.",
+    "es": "Iniciando entrada local… Cancela para descartar.",
+    "tr": "Yerel giriş başlatılıyor… İptal kaydı atar."
+  },
+  "Stop & translate": {
+    "ru": "Остановить и перевести",
+    "es": "Detener y traducir",
+    "tr": "Durdur ve çevir"
+  },
+  "Stop after silence: {0} s": {
+    "ru": "Остановка после тишины: {0} с",
+    "es": "Detener tras silencio: {0} s",
+    "tr": "Sessizlikten sonra durdur: {0} sn"
+  },
+  "Stop and translate": {
+    "ru": "Остановить и перевести",
+    "es": "Detener y traducir",
+    "tr": "Durdur ve çevir"
+  },
+  "Stop and translate voice": {
+    "ru": "Остановить и перевести голос",
+    "es": "Detener y traducir voz",
+    "tr": "Sesi durdur ve çevir"
+  },
+  "Stop original recording": {
+    "ru": "Остановить запись оригинала",
+    "es": "Detener grabación original",
+    "tr": "Orijinal kaydı durdur"
+  },
+  "Stop pronunciation": {
+    "ru": "Остановить произношение",
+    "es": "Detener la pronunciación",
+    "tr": "Telaffuzu durdur"
+  },
+  "Stop retained recording": {
+    "ru": "Остановить воспроизведение",
+    "es": "Detener grabación guardada",
+    "tr": "Kaydedilen kaydı durdur"
+  },
+  "Stop retained translation audio": {
+    "ru": "Остановить сохранённую озвучку",
+    "es": "Detener el audio de traducción guardado",
+    "tr": "Saklanan çeviri sesini durdur"
+  },
+  "Stop voice sample": {
+    "ru": "Остановить образец",
+    "es": "Detener muestra de voz",
+    "tr": "Ses örneğini durdur"
+  },
+  "Stopping recording…": {
+    "ru": "Остановка записи…",
+    "es": "Deteniendo grabación…",
+    "tr": "Kayıt durduruluyor…"
+  },
+  "Stopping retained recording…": {
+    "ru": "Остановка воспроизведения…",
+    "es": "Deteniendo la grabación guardada…",
+    "tr": "Kaydedilen kayıt durduruluyor…"
+  },
+  "Stopping retained translation audio…": {
+    "ru": "Останавливается сохранённая озвучка…",
+    "es": "Deteniendo el audio de traducción guardado…",
+    "tr": "Saklanan çeviri sesi durduruluyor…"
+  },
+  "Structure not confirmed. Ordinary reading order used.": {
+    "ru": "Структура не подтверждена. Используется обычный порядок чтения.",
+    "es": "Estructura no confirmada. Se utiliza el orden de lectura normal.",
+    "tr": "Yapı doğrulanamadı. Normal okuma sırası kullanılıyor."
+  },
+  "Supertonic 3 INT8 · MIT · 31 supported languages. Verified on this device. No speech text is sent online.": {
+    "ru": "Supertonic 3 INT8 · MIT · 31 язык. Проверено на устройстве. Текст озвучки не отправляется в сеть.",
+    "es": "Supertonic 3 INT8 · MIT · 31 idiomas compatibles. Verificado en este dispositivo. El texto de voz no se envía en línea.",
+    "tr": "Supertonic 3 INT8 · MIT · 31 desteklenen dil. Bu cihazda doğrulanır. Seslendirme metni çevrim içi gönderilmez."
+  },
+  "Swap languages": {
+    "ru": "Поменять языки местами",
+    "es": "Intercambiar idiomas",
+    "tr": "Dilleri değiştir"
+  },
+  "Swap quick translation languages": {
+    "ru": "Поменять языки быстрого перевода",
+    "es": "Intercambiar idiomas de traducción rápida",
+    "tr": "Hızlı çeviri dillerini değiştir"
+  },
+  "System language": {
+    "ru": "Системный язык",
+    "es": "Idioma del sistema",
+    "tr": "Sistem dili"
+  },
+  "Table by rows": {
+    "ru": "Таблица по строкам",
+    "es": "Tabla por filas",
+    "tr": "Satır sıralı tablo"
+  },
+  "Target language": {
+    "ru": "Язык перевода",
+    "es": "Idioma de destino",
+    "tr": "Hedef dil"
+  },
+  "Target language; type to search": {
+    "ru": "Язык перевода; введите для поиска",
+    "es": "Idioma de destino; escribe para buscar",
+    "tr": "Hedef dil; aramak için yazın"
+  },
+  "Test selected languages": {
+    "ru": "Проверить выбранные языки",
+    "es": "Probar los idiomas seleccionados",
+    "tr": "Seçilen dilleri test et"
+  },
+  "Test speech speed and quality": {
+    "ru": "Проверка скорости и качества распознавания",
+    "es": "Probar velocidad y calidad de reconocimiento",
+    "tr": "Konuşma tanıma hızını ve kalitesini test et"
+  },
+  "Tests run only when you start them in Quick setup. Auto uses the last compatible completed profile or the verified prior; changing language, mode or two-way translation never starts a test. No personal audio, downloads or history.": {
+    "ru": "Тесты запускаются только по вашей команде в быстрой настройке. Авто использует последний совместимый завершённый профиль или проверенные рекомендации. Смена языка, режима или двустороннего перевода не запускает тест. Личные записи, загрузки и история не используются.",
+    "es": "Las pruebas se ejecutan solo al iniciarlas en Configuración rápida. Auto usa el último perfil compatible completo o la recomendación verificada; cambiar idioma, modo o traducción bidireccional nunca inicia pruebas. Sin audio personal, descargas ni historial.",
+    "tr": "Testler yalnızca Hızlı kurulumda başlattığınızda çalışır. Otomatik mod son uyumlu tamamlanmış profili veya doğrulanmış önceliği kullanır; dil, mod veya çift yönlü çeviri değişikliği test başlatmaz. Kişisel ses, indirme veya geçmiş kullanılmaz."
+  },
+  "Text": {
+    "ru": "Текст",
+    "es": "Texto",
+    "tr": "Metin"
+  },
+  "Text maximum entries": {
+    "ru": "Максимум текстовых записей",
+    "es": "Máximo de textos",
+    "tr": "En fazla metin kaydı"
+  },
+  "Text opened. Review it and press Translate.": {
+    "ru": "Текст открыт. Проверьте его и нажмите «Перевести».",
+    "es": "Texto abierto. Revísalo y pulsa Traducir.",
+    "tr": "Metin açıldı. Kontrol edip Çevir'e basın."
+  },
+  "Text recognition": {
+    "ru": "Распознавание текста",
+    "es": "Reconocimiento de texto",
+    "tr": "Metin tanıma"
+  },
+  "Text retention days": {
+    "ru": "Дней хранения текста",
+    "es": "Días de conservación de textos",
+    "tr": "Metin saklama süresi (gün)"
+  },
+  "Text to translate": {
+    "ru": "Текст для перевода",
+    "es": "Texto para traducir",
+    "tr": "Çevrilecek metin"
+  },
+  "The Windows default communications input is opened only by Record. Choose how long a live recording may run. Stop keeps the recording; Cancel discards it. Local audio file import retains its independent two-minute limit.": {
+    "ru": "Устройство записи Windows открывается только по кнопке «Запись». Выберите лимит длительности. Остановка сохраняет запись для перевода, отмена её отбрасывает. Импорт локальных аудиофайлов по-прежнему ограничен двумя минутами.",
+    "es": "La entrada predeterminada de comunicaciones de Windows solo se abre al grabar. Elige la duración máxima. Detener conserva la grabación; Cancelar la descarta. La importación de audio mantiene su límite independiente de dos minutos.",
+    "tr": "Windows varsayılan iletişim girişi yalnızca Kaydet ile açılır. Canlı kayıt süresini seçin. Durdur kaydı korur; İptal atar. Yerel ses içe aktarma ayrı iki dakikalık sınırını korur."
+  },
+  "The protected sign-in store is unavailable. Unlock Windows and try again.": {
+    "ru": "Защищённое хранилище входа недоступно. Разблокируйте Windows и повторите.",
+    "es": "El almacenamiento protegido de inicio de sesión no está disponible. Desbloquea Windows e inténtalo de nuevo.",
+    "tr": "Korumalı oturum açma deposu kullanılamıyor. Windows kilidini açıp tekrar deneyin."
+  },
+  "The tray icon is available only while Kat is running; closing Kat quits the application.": {
+    "ru": "Значок доступен только пока работает Kat; закрытие Kat завершает приложение.",
+    "es": "El icono está disponible solo mientras Kat está abierto; cerrar Kat termina la aplicación.",
+    "tr": "Simge yalnızca Kat çalışırken kullanılabilir; Kat'ı kapatmak uygulamayı sonlandırır."
+  },
+  "Times are measured on this process/device; recording time is included when applicable. No source or translated text is included in diagnostic copy.": {
+    "ru": "Время измерено на этом процессе и устройстве; при записи учитывается её длительность. Копия диагностики не содержит исходного или переведённого текста.",
+    "es": "Los tiempos se miden en este proceso y dispositivo; incluyen la grabación cuando procede. La copia de diagnóstico no incluye texto original ni traducido.",
+    "tr": "Süreler bu işlemde ve cihazda ölçülür; gerektiğinde kayıt süresi dahildir. Tanılama kopyasında kaynak veya çevrilen metin bulunmaz."
+  },
+  "To": {
+    "ru": "На язык",
+    "es": "A",
+    "tr": "Hedef"
+  },
+  "Toggle favorite": {
+    "ru": "Изменить избранное",
+    "es": "Cambiar favorito",
+    "tr": "Favoriyi değiştir"
+  },
+  "Total": {
+    "ru": "Всего",
+    "es": "Total",
+    "tr": "Toplam"
+  },
+  "Translate": {
+    "ru": "Перевести",
+    "es": "Traducir",
+    "tr": "Çevir"
+  },
+  "Translate each region separately…": {
+    "ru": "Перевести каждую область отдельно…",
+    "es": "Traducir cada región por separado…",
+    "tr": "Her bölgeyi ayrı çevir…"
+  },
+  "Translate image…": {
+    "ru": "Перевести изображение…",
+    "es": "Traducir imagen…",
+    "tr": "Görüntüyü çevir…"
+  },
+  "Translate on image…": {
+    "ru": "Перевести на изображении…",
+    "es": "Traducir sobre la imagen…",
+    "tr": "Görüntü üzerinde çevir…"
+  },
+  "Translate screen region": {
+    "ru": "Перевести область экрана",
+    "es": "Traducir área de pantalla",
+    "tr": "Ekran alanını çevir"
+  },
+  "Translate selected Kat text": {
+    "ru": "Перевести выделенный в Kat текст",
+    "es": "Traducir el texto seleccionado en Kat",
+    "tr": "Kat'ta seçili metni çevir"
+  },
+  "Translate selected text": {
+    "ru": "Перевести выделенный текст",
+    "es": "Traducir texto seleccionado",
+    "tr": "Seçili metni çevir"
+  },
+  "Translate text": {
+    "ru": "Перевести текст",
+    "es": "Traducir texto",
+    "tr": "Metni çevir"
+  },
+  "Translated image": {
+    "ru": "Изображение с переводом",
+    "es": "Imagen traducida",
+    "tr": "Çevrilmiş görüntü"
+  },
+  "Translated image saved.": {
+    "ru": "Переведённое изображение сохранено.",
+    "es": "Imagen traducida guardada.",
+    "tr": "Çevirilmiş görüntü kaydedildi."
+  },
+  "Translated image unavailable. Original and complete text retained.": {
+    "ru": "Не удалось перевести изображение. Оригинал и полный текст сохранены.",
+    "es": "Imagen traducida no disponible. Se conservaron el original y el texto completo.",
+    "tr": "Çevrilmiş görüntü kullanılamıyor. Orijinal ve tam metin korundu."
+  },
+  "Translated image · ": {
+    "ru": "Переведённое изображение · ",
+    "es": "Imagen traducida · ",
+    "tr": "Çevirilmiş görüntü · "
+  },
+  "Translated images are saved only after creating the overlay; no extra translation is started for history.": {
+    "ru": "Изображение с переводом сохраняется после создания наложения; история не запускает дополнительный перевод.",
+    "es": "Las imágenes traducidas se guardan tras crear la superposición; el historial no inicia traducciones adicionales.",
+    "tr": "Çevrilmiş görseller yalnızca kaplama oluşturulduktan sonra saklanır; geçmiş ek çeviri başlatmaz."
+  },
+  "Translated text": {
+    "ru": "Текст перевода",
+    "es": "Texto traducido",
+    "tr": "Çevrilmiş metin"
+  },
+  "Translating on this device…": {
+    "ru": "Перевод на этом устройстве…",
+    "es": "Traduciendo en este dispositivo…",
+    "tr": "Bu cihazda çevriliyor…"
+  },
+  "Translating recognized image text with ChatGPT…": {
+    "ru": "Перевод распознанного текста изображения через ChatGPT…",
+    "es": "Traduciendo texto reconocido de la imagen con ChatGPT…",
+    "tr": "Tanınan görsel metni ChatGPT ile çevriliyor…"
+  },
+  "Translating recognized regions locally…": {
+    "ru": "Локальный перевод распознанных областей…",
+    "es": "Traduciendo regiones reconocidas localmente…",
+    "tr": "Tanınan bölgeler yerel olarak çevriliyor…"
+  },
+  "Translating recognized speech on this device…": {
+    "ru": "Перевод распознанной речи на устройстве…",
+    "es": "Traduciendo voz reconocida en este dispositivo…",
+    "tr": "Tanınan konuşma bu cihazda çevriliyor…"
+  },
+  "Translating recognized text locally…": {
+    "ru": "Локальный перевод распознанного текста…",
+    "es": "Traduciendo texto reconocido localmente…",
+    "tr": "Tanınan metin yerelde çevriliyor…"
+  },
+  "Translating with ChatGPT…": {
+    "ru": "Перевод с ChatGPT…",
+    "es": "Traduciendo con ChatGPT…",
+    "tr": "ChatGPT ile çevriliyor…"
+  },
+  "Translating with Index9B locally…": {
+    "ru": "Локальный перевод Index9B…",
+    "es": "Traduciendo con Index9B localmente…",
+    "tr": "Index9B ile yerelde çevriliyor…"
+  },
+  "Translation": {
+    "ru": "Перевод",
+    "es": "Traducción",
+    "tr": "Çeviri"
+  },
+  "Translation and ChatGPT": {
+    "ru": "Перевод и ChatGPT",
+    "es": "Traducción y ChatGPT",
+    "tr": "Çeviri ve ChatGPT"
+  },
+  "Translation cancelled.": {
+    "ru": "Перевод отменён.",
+    "es": "Traducción cancelada.",
+    "tr": "Çeviri iptal edildi."
+  },
+  "Translation complete": {
+    "ru": "Перевод готов",
+    "es": "Traducción lista",
+    "tr": "Çeviri hazır"
+  },
+  "Translation complete · ": {
+    "ru": "Перевод завершён · ",
+    "es": "Traducción completada · ",
+    "tr": "Çeviri tamamlandı · "
+  },
+  "Translation copied · ": {
+    "ru": "Перевод скопирован · ",
+    "es": "Traducción copiada · ",
+    "tr": "Çeviri kopyalandı · "
+  },
+  "Translation copied.": {
+    "ru": "Перевод скопирован.",
+    "es": "Traducción copiada.",
+    "tr": "Çeviri kopyalandı."
+  },
+  "Translation failed. Nothing partial was saved. Check models, languages and runtime.": {
+    "ru": "Ошибка перевода. Частичный результат не сохранён. Проверьте модели, языки и движок.",
+    "es": "Error de traducción. No se guardó un resultado parcial. Comprueba modelos, idiomas y motor.",
+    "tr": "Çeviri başarısız. Kısmi sonuç kaydedilmedi. Modelleri, dilleri ve çalışma zamanını kontrol edin."
+  },
+  "Translation history": {
+    "ru": "История переводов",
+    "es": "Historial de traducciones",
+    "tr": "Çeviri geçmişi"
+  },
+  "Translation model": {
+    "ru": "Модель перевода",
+    "es": "Modelo de traducción",
+    "tr": "Çeviri modeli"
+  },
+  "Translation text is empty.": {
+    "ru": "Текст перевода пуст.",
+    "es": "El texto traducido está vacío.",
+    "tr": "Çeviri metni boş."
+  },
+  "Translation text size": {
+    "ru": "Размер текста перевода",
+    "es": "Tamaño del texto traducido",
+    "tr": "Çeviri metni boyutu"
+  },
+  "Translation will appear here": {
+    "ru": "Здесь появится перевод",
+    "es": "La traducción aparecerá aquí",
+    "tr": "Çeviri burada görünecek"
+  },
+  "Translation · VoxNexus Q4_0": {
+    "ru": "Перевод · VoxNexus Q4_0",
+    "es": "Traducción · VoxNexus Q4_0",
+    "tr": "Çeviri · VoxNexus Q4_0"
+  },
+  "Translation: ": {
+    "ru": "Перевод: ",
+    "es": "Traducción: ",
+    "tr": "Çeviri: "
+  },
+  "Try ChatGPT when signed in, otherwise verified offline model": {
+    "ru": "ChatGPT при входе, иначе проверенная офлайн-модель",
+    "es": "ChatGPT con sesión iniciada; si no, modelo sin conexión verificado",
+    "tr": "Oturum açıksa ChatGPT, değilse doğrulanmış çevrim dışı model"
+  },
+  "Two columns": {
+    "ru": "Две колонки",
+    "es": "Dos columnas",
+    "tr": "İki sütun"
+  },
+  "Two-way translation": {
+    "ru": "Перевод в обе стороны",
+    "es": "Traducción en ambos sentidos",
+    "tr": "Çift yönlü çeviri"
+  },
+  "Unsupported OCR source": {
+    "ru": "Язык OCR не поддерживается",
+    "es": "Idioma OCR no compatible",
+    "tr": "OCR kaynak dili desteklenmiyor"
+  },
+  "Unsupported requested features": {
+    "ru": "Запрошенные неподдерживаемые функции",
+    "es": "Funciones solicitadas no compatibles",
+    "tr": "Desteklenmeyen seçili özellikler"
+  },
+  "Update available: ": {
+    "ru": "Доступно обновление: ",
+    "es": "Actualización disponible: ",
+    "tr": "Güncelleme mevcut: "
+  },
+  "Update check or download cancelled.": {
+    "ru": "Проверка или загрузка обновления отменена.",
+    "es": "Se canceló la búsqueda o descarga de la actualización.",
+    "tr": "Güncelleme kontrolü veya indirmesi iptal edildi."
+  },
+  "Update check or download failed. Kat remains available offline.": {
+    "ru": "Не удалось проверить или скачать обновление. Kat доступен офлайн.",
+    "es": "Falló la búsqueda o descarga de la actualización. Kat sigue disponible sin conexión.",
+    "tr": "Güncelleme kontrolü veya indirmesi başarısız. Kat çevrimdışı kullanılabilir."
+  },
+  "Update identity or signature verification failed.": {
+    "ru": "Не удалось подтвердить подлинность или подпись обновления.",
+    "es": "Falló la verificación de identidad o firma de la actualización.",
+    "tr": "Güncelleme kimliği veya imza doğrulaması başarısız."
+  },
+  "Updates require an installed, signed Windows Direct release.": {
+    "ru": "Обновления доступны в установленной подписанной версии Windows Direct.",
+    "es": "Las actualizaciones requieren una versión Windows Direct instalada y firmada.",
+    "tr": "Güncellemeler için kurulu ve imzalı Windows Direct sürümü gerekir."
+  },
+  "Use Kat's menu or notification area to open Quick input and translate a selected region. Explicit local launch actions can open text, swap languages, and speak the latest completed translation.": {
+    "ru": "Быстрый ввод и перевод области доступны из меню Kat и области уведомлений. Локальные команды могут открыть текст, поменять языки и озвучить последний готовый перевод.",
+    "es": "Usa el menú de Kat o el área de notificación para abrir la entrada rápida y traducir una región. Las acciones locales explícitas pueden abrir texto, intercambiar idiomas y leer la última traducción.",
+    "tr": "Hızlı giriş ve seçili ekran bölgesi çevirisi için Kat menüsünü veya bildirim alanını kullanın. Açık yerel başlatma eylemleri metin açabilir, dilleri değiştirebilir ve son tamamlanan çeviriyi seslendirebilir."
+  },
+  "Use the Windows default communications input only while recording. Hardware acceptance pending.": {
+    "ru": "Использовать устройство ввода Windows только во время записи. Проверка на оборудовании ещё не завершена.",
+    "es": "Usa la entrada de Windows solo durante la grabación. Prueba de hardware pendiente.",
+    "tr": "Windows girişini yalnızca kayıt sırasında kullanır. Donanım testi bekliyor."
+  },
+  "Verified benchmark · ": {
+    "ru": "Тест пройден · ",
+    "es": "Prueba verificada · ",
+    "tr": "Doğrulanmış test · "
+  },
+  "Verified cold load (s)": {
+    "ru": "Холодная загрузка с проверкой (с)",
+    "es": "Carga en frío verificada (s)",
+    "tr": "Doğrulanmış soğuk yükleme (sn)"
+  },
+  "Verified local packages. Download transfers only model files, never translation text.": {
+    "ru": "Проверенные локальные пакеты. При скачивании передаются только файлы моделей, не текст переводов.",
+    "es": "Paquetes locales verificados. Las descargas solo transfieren archivos de modelos, nunca texto traducido.",
+    "tr": "Doğrulanmış yerel paketler. İndirmede yalnızca model dosyaları aktarılır, çeviri metni aktarılmaz."
+  },
+  "Verified local packages. Models remain on your device. Download transfers only model files, never translation text.": {
+    "ru": "Проверенные локальные пакеты. Модели остаются на устройстве. При скачивании передаются только файлы моделей, а не текст перевода.",
+    "es": "Paquetes locales verificados. Los modelos permanecen en el dispositivo. La descarga solo transfiere archivos de modelos, nunca texto de traducción.",
+    "tr": "Doğrulanmış yerel paketler. Modeller cihazınızda kalır. İndirme yalnızca model dosyalarını aktarır, çeviri metnini asla aktarmaz."
+  },
+  "Verify": {
+    "ru": "Проверить",
+    "es": "Verificar",
+    "tr": "Doğrula"
+  },
+  "Verify installed model": {
+    "ru": "Проверить установленную модель",
+    "es": "Verificar el modelo instalado",
+    "tr": "Yüklü modeli doğrula"
+  },
+  "Verify installed voices": {
+    "ru": "Проверить установленные голоса",
+    "es": "Verificar voces instaladas",
+    "tr": "Kurulu sesleri doğrula"
+  },
+  "Verify selected packages": {
+    "ru": "Проверить выбранные пакеты",
+    "es": "Verificar paquetes seleccionados",
+    "tr": "Seçilen paketleri doğrula"
+  },
+  "Verifying Index9B model…": {
+    "ru": "Проверка модели Index9B…",
+    "es": "Verificando modelo Index9B…",
+    "tr": "Index9B modeli doğrulanıyor…"
+  },
+  "Verifying model and measuring local decoding…": {
+    "ru": "Проверка модели и измерение локальной скорости…",
+    "es": "Verificando modelo y midiendo decodificación local…",
+    "tr": "Model doğrulanıyor ve yerel çözümleme ölçülüyor…"
+  },
+  "Verifying update package…": {
+    "ru": "Проверяем пакет обновления…",
+    "es": "Verificando el paquete de actualización…",
+    "tr": "Güncelleme paketi doğrulanıyor…"
+  },
+  "Version": {
+    "ru": "Версия",
+    "es": "Versión",
+    "tr": "Sürüm"
+  },
+  "View image translation": {
+    "ru": "Просмотреть перевод изображения",
+    "es": "Ver traducción de imagen",
+    "tr": "Görüntü çevirisini görüntüle"
+  },
+  "View image…": {
+    "ru": "Просмотреть изображение…",
+    "es": "Ver imagen…",
+    "tr": "Görüntüyü aç…"
+  },
+  "View original and translated image": {
+    "ru": "Просмотр оригинала и переведённого изображения",
+    "es": "Ver imagen original y traducida",
+    "tr": "Orijinal ve çevrilmiş görüntüyü gör"
+  },
+  "View retained original image": {
+    "ru": "Открыть исходное изображение",
+    "es": "Ver imagen original conservada",
+    "tr": "Saklanan orijinal görseli görüntüle"
+  },
+  "View retained translated image": {
+    "ru": "Посмотреть сохранённое изображение с переводом",
+    "es": "Ver imagen traducida conservada",
+    "tr": "Saklanan çevrilmiş görseli görüntüle"
+  },
+  "Voice": {
+    "ru": "Голос",
+    "es": "Voz",
+    "tr": "Ses"
+  },
+  "Voice Auto uses local models. Choose Online to send only the transcript.": {
+    "ru": "Авто в голосовом режиме использует локальные модели. Только Онлайн отправляет текст речи.",
+    "es": "El modo Auto de voz utiliza modelos locales. El modo En línea solo envía la transcripción.",
+    "tr": "Sesli Auto modu yerel modelleri kullanır. Yalnızca Çevrimiçi modu konuşma metnini gönderir."
+  },
+  "Voice and Image currently remain local.": {
+    "ru": "Голос и изображения пока обрабатываются локально.",
+    "es": "La voz y las imágenes siguen siendo locales.",
+    "tr": "Ses ve görüntüler şu anda yerel kalır."
+  },
+  "Voice available; install the offline voice package": {
+    "ru": "Озвучка доступна; установите офлайн-пакет голосов",
+    "es": "Voz disponible; instala el paquete de voces sin conexión",
+    "tr": "Ses mevcut; çevrim dışı ses paketini yükleyin"
+  },
+  "Voice currently remains local.": {
+    "ru": "Голос пока обрабатывается локально.",
+    "es": "La voz sigue siendo local.",
+    "tr": "Ses şimdilik yerel kalır."
+  },
+  "Voice file translation complete": {
+    "ru": "Перевод аудиофайла готов",
+    "es": "Traducción del archivo de audio completada",
+    "tr": "Ses dosyası çevirisi tamamlandı"
+  },
+  "Voice file translation complete · Offline": {
+    "ru": "Перевод аудиофайла завершён · Офлайн",
+    "es": "Traducción de archivo de voz completada · Sin conexión",
+    "tr": "Ses dosyası çevirisi tamamlandı · Çevrim dışı"
+  },
+  "Voice maximum entries": {
+    "ru": "Максимум голосовых записей",
+    "es": "Máximo de voces",
+    "tr": "En fazla ses kaydı"
+  },
+  "Voice recording": {
+    "ru": "Запись речи",
+    "es": "Grabación de voz",
+    "tr": "Ses kaydı"
+  },
+  "Voice recording translation complete": {
+    "ru": "Перевод записи готов",
+    "es": "Traducción de grabación completada",
+    "tr": "Ses kaydı çevirisi tamamlandı"
+  },
+  "Voice recording translation complete · Offline": {
+    "ru": "Перевод голосовой записи завершён · Офлайн",
+    "es": "Traducción de grabación de voz completada · Sin conexión",
+    "tr": "Ses kaydı çevirisi tamamlandı · Çevrim dışı"
+  },
+  "Voice retention days": {
+    "ru": "Дней хранения голоса",
+    "es": "Días de conservación de voces",
+    "tr": "Ses saklama süresi (gün)"
+  },
+  "Voice sample available": {
+    "ru": "Образец голоса доступен",
+    "es": "Muestra de voz disponible",
+    "tr": "Ses örneği kullanılabilir"
+  },
+  "Voice sample language": {
+    "ru": "Язык образца голоса",
+    "es": "Idioma de la muestra de voz",
+    "tr": "Ses örneği dili"
+  },
+  "Voice sample playback failed.": {
+    "ru": "Не удалось воспроизвести образец голоса.",
+    "es": "No se pudo reproducir la muestra de voz.",
+    "tr": "Ses örneği oynatılamadı."
+  },
+  "Voice sample unavailable": {
+    "ru": "Образец голоса недоступен",
+    "es": "Muestra de voz no disponible",
+    "tr": "Ses örneği kullanılamıyor"
+  },
+  "Voice translation cancelled.": {
+    "ru": "Голосовой перевод отменён.",
+    "es": "Traducción de voz cancelada.",
+    "tr": "Sesli çeviri iptal edildi."
+  },
+  "Voice translation complete · Online": {
+    "ru": "Голосовой перевод завершён · Онлайн",
+    "es": "Traducción de voz completada · En línea",
+    "tr": "Ses çevirisi tamamlandı · Çevrimiçi"
+  },
+  "Voices and samples": {
+    "ru": "Голоса и образцы",
+    "es": "Voces y muestras",
+    "tr": "Sesler ve örnekler"
+  },
+  "VoxNexus 0.1.3, Q4_0. Speech and OCR availability are based on native libraries and verified packages.": {
+    "ru": "VoxNexus 0.1.3, Q4_0. Доступность речи и OCR зависит от нативных библиотек и проверенных пакетов.",
+    "es": "VoxNexus 0.1.3, Q4_0. La disponibilidad de voz y OCR depende de bibliotecas nativas y paquetes verificados.",
+    "tr": "VoxNexus 0.1.3, Q4_0. Konuşma ve OCR desteği yerel kütüphanelere ve doğrulanmış paketlere bağlıdır."
+  },
+  "VoxNexus is imported from an exact verified Kat package in this development build.": {
+    "ru": "В этой сборке VoxNexus импортируется из проверенного пакета Kat.",
+    "es": "En esta versión de desarrollo VoxNexus se importa desde un paquete Kat verificado.",
+    "tr": "Bu geliştirme sürümünde VoxNexus doğrulanmış Kat paketinden içe aktarılır."
+  },
+  "VoxNexus model selected; restored the previously selected compatible language pair.": {
+    "ru": "Выбрана модель VoxNexus; восстановлена прежняя совместимая языковая пара.",
+    "es": "Modelo VoxNexus seleccionado; se restauró el par de idiomas compatible anterior.",
+    "tr": "VoxNexus modeli seçildi; önceki uyumlu dil çifti geri yüklendi."
+  },
+  "VoxNexus prepares in the background. Other installed models load automatically when needed.": {
+    "ru": "VoxNexus подготавливается в фоне. Остальные установленные модели загружаются автоматически при необходимости.",
+    "es": "VoxNexus se prepara en segundo plano. Los demás modelos instalados se cargan automáticamente cuando se necesitan.",
+    "tr": "VoxNexus arka planda hazırlanır. Diğer kurulu modeller gerektiğinde otomatik olarak yüklenir."
+  },
+  "VoxNexus requires the verified local package import.": {
+    "ru": "VoxNexus требует импорта проверенного локального пакета.",
+    "es": "VoxNexus requiere importar el paquete local verificado.",
+    "tr": "VoxNexus doğrulanmış yerel paketin içe aktarılmasını gerektirir."
+  },
+  "VoxNexus · 0.6B · 31 offline text languages": {
+    "ru": "VoxNexus · 0.6B · 31 офлайн-язык текста",
+    "es": "VoxNexus · 0.6B · 31 idiomas de texto sin conexión",
+    "tr": "VoxNexus · 0.6B · 31 çevrim dışı metin dili"
+  },
+  "Whisper date and time repair": {
+    "ru": "Исправлять даты и время в Whisper",
+    "es": "Corrección de fecha y hora de Whisper",
+    "tr": "Whisper tarih ve saat düzeltmesi"
+  },
+  "Whisper remains the default. Auto is optional: preferred local EN/RU models, then verified Whisper, then tested TinyASR if needed. Other languages use Whisper. Auto checks installed packages, RAM and commit; never selects Parakeet v3. Manual choices never fall back.": {
+    "ru": "Whisper используется по умолчанию. Auto опционален: предпочтительные локальные модели для EN/RU, затем проверенный Whisper, при необходимости протестированный TinyASR. Для других языков — Whisper. Auto проверяет установленные пакеты, ОЗУ и доступную выделяемую память; Parakeet v3 не выбирается. При ручном выборе переключения нет.",
+    "es": "Whisper sigue siendo la opción predeterminada. Auto es opcional: modelos locales preferentes EN/RU, luego Whisper verificado y, si hace falta, TinyASR probado. Otros idiomas usan Whisper. Auto comprueba los paquetes instalados, la RAM y la memoria comprometible; nunca selecciona Parakeet v3. Las opciones manuales no cambian de motor.",
+    "tr": "Whisper varsayılan kalır. Auto isteğe bağlıdır: tercih edilen yerel EN/RU modelleri, sonra doğrulanmış Whisper, gerekirse denenmiş TinyASR. Diğer diller Whisper kullanır. Auto kurulu paketleri, RAM'i ve ayrılabilir belleği denetler; Parakeet v3'ü seçmez. Manuel seçimler değişmez."
+  },
+  "Whisper · automatic speech language": {
+    "ru": "Whisper · автоопределение языка речи",
+    "es": "Whisper · idioma hablado automático",
+    "tr": "Whisper · otomatik konuşma dili"
+  },
+  "Windows Direct Preview: no Windows code-signing certificate. Update signatures are verified separately. Windows warnings and policies still apply. Close Kat before installing; models, settings and history are preserved.": {
+    "ru": "Windows Direct Preview: без сертификата Windows. Подпись обновлений проверяется отдельно. Предупреждения и ограничения Windows остаются. Перед установкой закройте Kat; модели, настройки и история сохраняются.",
+    "es": "Windows Direct Preview: sin certificado de firma de código de Windows. Las firmas de las actualizaciones se verifican por separado. Las advertencias y políticas de Windows siguen vigentes. Cierra Kat antes de instalar; se conservan los modelos, los ajustes y el historial.",
+    "tr": "Windows Direct Preview: Windows kod imzalama sertifikası yoktur. Güncelleme imzaları ayrıca doğrulanır. Windows uyarıları ve ilkeleri geçerliliğini korur. Kurulumdan önce Kat’i kapatın; modeller, ayarlar ve geçmiş korunur."
+  },
+  "Windows audio sharing is unavailable. Use Save instead.": {
+    "ru": "Отправка аудио через Windows недоступна. Сохраните файл.",
+    "es": "No se puede compartir audio mediante Windows. Usa Guardar.",
+    "tr": "Windows ses paylaşımı kullanılamıyor. Kaydet seçeneğini kullanın."
+  },
+  "Windows image sharing is unavailable. Use Save instead.": {
+    "ru": "Поделиться изображением через Windows не удалось. Используйте «Сохранить».",
+    "es": "No se puede compartir la imagen en Windows. Usa Guardar.",
+    "tr": "Windows görüntü paylaşımı kullanılamıyor. Kaydet seçeneğini kullanın."
+  },
+  "Windows installer opened. Confirm the update there.": {
+    "ru": "Открыт установщик Windows. Подтвердите обновление в нём.",
+    "es": "Se abrió el instalador de Windows. Confirma la actualización allí.",
+    "tr": "Windows kurucusu açıldı. Güncellemeyi orada onaylayın."
+  },
+  "Windows sharing is unavailable. Use Copy instead.": {
+    "ru": "Общий доступ Windows недоступен. Используйте копирование.",
+    "es": "No está disponible Compartir de Windows. Usa Copiar.",
+    "tr": "Windows paylaşımı kullanılamıyor. Kopyala'yı kullanın."
+  },
+  "Word errors": {
+    "ru": "Ошибки слов",
+    "es": "Errores de palabras",
+    "tr": "Kelime hataları"
+  },
+  "Yes": {
+    "ru": "Да",
+    "es": "Sí",
+    "tr": "Evet"
+  },
+  "Zoom in": {
+    "ru": "Увеличить изображение",
+    "es": "Ampliar imagen",
+    "tr": "Yakınlaştır"
+  },
+  "Zoom out": {
+    "ru": "Уменьшить изображение",
+    "es": "Reducir imagen",
+    "tr": "Uzaklaştır"
+  },
+  "region. Rendered with your edited text.": {
+    "ru": "область. Нанесён ваш исправленный текст.",
+    "es": "región. Imagen generada con el texto editado.",
+    "tr": "bölge. Düzenlenen metniniz görsele işlendi."
+  },
+  "regions. Full translation aligns with recognized regions.": {
+    "ru": "областей. Полный перевод совпадает с распознанными областями.",
+    "es": "regiones. La traducción completa coincide con las regiones reconocidas.",
+    "tr": "bölge. Tam çeviri tanınan bölgelerle eşleşiyor."
+  },
+  "regions. Full translation matched by distinct text anchors. Review important text.": {
+    "ru": "областей. Полный перевод сопоставлен по различимым текстовым признакам. Проверяйте важный текст.",
+    "es": "regiones. Traducción completa asociada mediante referencias textuales distintivas. Revisa el texto importante.",
+    "tr": "bölge. Tam çeviri ayırt edici metin işaretleriyle eşleştirildi. Önemli metni kontrol edin."
+  },
+  "regions. Line-by-line translation; compare with full text.": {
+    "ru": "областей. Построчный перевод; сравните с полным текстом.",
+    "es": "regiones. Traducción línea por línea; compárala con el texto completo.",
+    "tr": "bölge. Satır satır çeviri; tam metinle karşılaştırın."
+  },
+  "text regions": {
+    "ru": "областей текста",
+    "es": "regiones de texto",
+    "tr": "metin bölgesi"
+  }
+}

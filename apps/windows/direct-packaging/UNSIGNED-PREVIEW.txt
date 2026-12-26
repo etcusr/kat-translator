@@ -1,0 +1,9 @@
+Kat Translator Windows Direct Preview
+
+This preview has no Windows code-signing certificate. Windows may show an unknown-publisher warning or block installation according to its security policies. Do not disable Windows security or install a developer certificate.
+
+Updates are checked inside Kat against a separately pinned cryptographic release signature. A valid update signature is required before its installer can be opened. Initial installation still relies on obtaining this file from the official Kat website.
+
+Installs for your current Windows user only. Close Kat before installing an update. Your models, settings and translation history are outside the installation directory and remain unchanged, including on uninstall. No microphone, clipboard, account or translation data is accessed by Setup.
+
+This installer uses Inno Setup 6.7.4 (https://jrsoftware.org/). It does not purchase, install or modify any signing certificate.

@@ -1,0 +1,9 @@
+LIBRARY KatOCRRuntime
+EXPORTS
+ kat_ocr_abi
+ kat_ocr_version
+ ot_ocr_load
+ ot_ocr_free
+ ot_ocr_height
+ ot_ocr_run
+ kat_detect

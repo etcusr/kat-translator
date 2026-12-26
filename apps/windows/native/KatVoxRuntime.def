@@ -1,0 +1,9 @@
+LIBRARY KatVoxRuntime
+EXPORTS
+    kat_vox_load
+    kat_vox_free
+    kat_vox_cancel
+    kat_vox_translate
+    kat_vox_translate_stream
+    kat_vox_release_buffer
+    kat_vox_version

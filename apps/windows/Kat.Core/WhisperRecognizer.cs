@@ -1,0 +1,122 @@
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Kat.Core;
+
+public sealed class WhisperRecognizer : IDisposable
+{
+    private const string Dll = "KatWhisperRuntime";
+    private readonly SemaphoreSlim operation = new(1,1);
+    private nint context;
+    private bool disposed;
+    public bool IsLoaded=>context!=0;
+    public bool RepairDateTime{get;set;}
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private delegate bool Abort(nint user);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern nint kat_whisper_version();
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern nint kat_whisper_open([MarshalAs(UnmanagedType.LPWStr)] string path);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern void kat_whisper_close(nint ctx);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern void kat_whisper_release(nint buffer);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern int kat_whisper_run(nint context, [In] float[] pcm, int count,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string language, int threads, Abort callback, nint user, out nint result);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern int kat_whisper_run_spelled(nint context, [In] float[] pcm, int count,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string language, int threads, Abort callback, nint user, out nint result);
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    private static extern int kat_whisper_run_auto(nint context, [In] float[] pcm, int count,
+        int threads, Abort callback, nint user, out nint result, out nint detected);
+
+    // Currently shared Vox codes supported by Whisper's verified Windows route.
+    public static bool Supports(string language) => VoxPackage.Supports(language);
+
+    public async Task<string?> RecognizeAsync(string model,float[] samples,string language,CancellationToken token)
+        =>(await RecognizeCore(model,samples,language,token))?.Text;
+
+    internal Task<DetectedSpeech?> RecognizeAutoAsync(string model,float[] samples,CancellationToken token)
+        =>RecognizeCore(model,samples,null,token);
+
+    private async Task<DetectedSpeech?> RecognizeCore(string model,float[] samples,string? language,CancellationToken token)
+    {
+        if ((language!=null&&!Supports(language)) || samples.Length == 0 || samples.Length > WaveInput.MaximumSamples)
+            throw new ArgumentException("Unsupported speech language or WAV duration.");
+        await operation.WaitAsync(token);
+        try {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (samples.All(x => x == 0)) { token.ThrowIfCancellationRequested(); return null; }
+            await EnsureAsync(model,token);
+            token.ThrowIfCancellationRequested();
+            return await Task.Run(() => {
+                Abort abort = _ => token.IsCancellationRequested;
+                DetectedSpeech? Decode(string? requested,bool spelled)
+                {
+                    nint result=0,detected=0;
+                    try{
+                        int threads=Math.Clamp(Environment.ProcessorCount/2,1,8);
+                        int status=requested==null
+                            ?kat_whisper_run_auto(context,samples,samples.Length,threads,abort,0,out result,out detected)
+                            :spelled?kat_whisper_run_spelled(context,samples,samples.Length,requested,threads,abort,0,out result)
+                            :kat_whisper_run(context,samples,samples.Length,requested,threads,abort,0,out result);
+                        GC.KeepAlive(abort);token.ThrowIfCancellationRequested();
+                        if(status==3)return null;
+                        if(status!=0||result==0){if(spelled)return null;throw new InvalidOperationException("Local speech recognition failed.");}
+                        string? code=requested??Marshal.PtrToStringUTF8(detected);
+                        if(code==null||!Supports(code))throw new SpeechLanguageUncertainException();
+                        int length=0;while(length<=400000&&Marshal.ReadByte(result,length)!=0)++length;
+                        if(length>400000)throw new InvalidDataException("Speech output exceeds limit.");
+                        byte[] bytes=new byte[length];Marshal.Copy(result,bytes,0,length);
+                        string text=new UTF8Encoding(false,true).GetString(bytes).Trim();
+                        return string.IsNullOrWhiteSpace(text)?null:new(text,code);
+                    }finally{if(result!=0)kat_whisper_release(result);}
+                }
+                var transcript=Decode(language,false);
+                if(transcript!=null&&samples.Length<=30*16000&&WhisperDateTimeRepair.NeedsRetry(transcript.Text,transcript.Language,RepairDateTime))
+                {
+                    var retry=Decode(transcript.Language,true);
+                    if(retry!=null)transcript=transcript with{Text=WhisperDateTimeRepair.Repair(transcript.Text,retry.Text)};
+                }
+                return transcript;
+            }, token);
+        } finally { operation.Release(); }
+    }
+
+    private async Task EnsureAsync(string model,CancellationToken token)
+    {
+        if (context == 0)
+            {
+                await WhisperPackage.VerifyAsync(model, token);
+                await Task.Run(() => {
+                    if (Marshal.PtrToStringUTF8(kat_whisper_version()) != "1.9.6")
+                        throw new InvalidOperationException("Unexpected Whisper runtime.");
+                    context = kat_whisper_open(model);
+                    if (context == 0) throw new InvalidOperationException("Speech model could not be loaded.");
+                }, token);
+            }
+    }
+    internal async Task PreloadAsync(string model,CancellationToken token)
+    {
+        await operation.WaitAsync(token);
+        try{ObjectDisposedException.ThrowIf(disposed,this);await EnsureAsync(model,token);token.ThrowIfCancellationRequested();}
+        finally{operation.Release();}
+    }
+
+    public async Task UnloadAsync()
+    {
+        await operation.WaitAsync();try{nint old=context;context=0;if(old!=0)await Task.Run(()=>kat_whisper_close(old));}
+        finally{operation.Release();}
+    }
+
+    public void Dispose()
+    {
+        operation.Wait();
+        try { if (disposed) return; disposed = true; if (context != 0) kat_whisper_close(context); context = 0; }
+        finally { operation.Release(); }
+    }
+}

@@ -3468,5 +3468,30 @@
     "ru": "Не установлены необходимые модели OCR. Откройте быструю настройку.",
     "es": "Faltan los modelos OCR necesarios. Abre la configuración rápida.",
     "tr": "Gerekli OCR modelleri eksik. Hızlı kurulumu açın."
+  },
+  "Yes": {
+    "ru": "Да",
+    "es": "Sí",
+    "tr": "Evet"
+  },
+  "No": {
+    "ru": "Нет",
+    "es": "No",
+    "tr": "Hayır"
+  },
+  "OK": {
+    "ru": "ОК",
+    "es": "Aceptar",
+    "tr": "Tamam"
+  },
+  "Windows Direct Preview: no Windows code-signing certificate. Update signatures are verified separately. Windows warnings and policies still apply. Close Kat before installing; models, settings and history are preserved.": {
+    "ru": "Windows Direct Preview: без сертификата Windows. Подпись обновлений проверяется отдельно. Предупреждения и ограничения Windows остаются. Перед установкой закройте Kat; модели, настройки и история сохраняются.",
+    "es": "Windows Direct Preview: sin certificado de firma de código de Windows. Las firmas de las actualizaciones se verifican por separado. Las advertencias y políticas de Windows siguen vigentes. Cierra Kat antes de instalar; se conservan los modelos, los ajustes y el historial.",
+    "tr": "Windows Direct Preview: Windows kod imzalama sertifikası yoktur. Güncelleme imzaları ayrıca doğrulanır. Windows uyarıları ve ilkeleri geçerliliğini korur. Kurulumdan önce Kat’i kapatın; modeller, ayarlar ve geçmiş korunur."
+  },
+  "Direct Preview updates require the installed release and its pinned verification key.": {
+    "ru": "Для обновлений Direct Preview нужна установленная версия с закреплённым ключом проверки.",
+    "es": "Las actualizaciones de Direct Preview requieren la versión instalada y su clave de verificación fijada.",
+    "tr": "Direct Preview güncellemeleri, kurulu sürümü ve sabitlenmiş doğrulama anahtarını gerektirir."
   }
 }

@@ -1,0 +1,27 @@
+Windows-only separate speech worker development inputs, not a released package.
+Sherpa-onnx 1.13.8 commit 793c2405ada0e9ee55a55037fa2d56111b8e7206, Apache-2.0:
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8
+Pinned release shared MT ARM64/x64 archive and exact C header/license hashes in CMakeLists.txt.
+Same archive includes ONNX Runtime 1.28.2, MIT; do not replace with OCR's separate runtime.
+Exact ORT notice files https://github.com/microsoft/onnxruntime/tree/v1.28.2
+LICENSE and ThirdPartyNotices.txt saved as ort-1.28.2-LICENSE and
+ort-1.28.2-ThirdPartyNotices.txt, exact hashes in CMakeLists.txt.
+Supertonic 3 INT8 MIT model tarball (Supertone Inc):
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+https://github.com/supertone-inc/supertonic
+Exact model archive and nine file hashes in SpeechVoicePackage.cs, model LICENSE preserved.
+Retain all dependency redistribution notices and complete binary distribution audit before release.
+Optional NeMo recognition worker uses the same matched Sherpa/ORT runtime and exact
+shared Android model catalog pins (generated NemoCatalog.generated.cs):
+GigaAM v3 (MIT), Salute Developers; conversion by csukuangfj:
+https://github.com/salute-developers/GigaAM
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16/tree/0424d62637b37d8b7b1eb0f75a04d78dec55fdcc
+Exact GigaAM model LICENSE preserved with the package.
+Parakeet TDT 0.6B v2/v3 (CC BY 4.0), NVIDIA, Sherpa-ONNX conversion by csukuangfj:
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tree/1ab9323565ddb038682214b292f588070a538ce2
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tree/47ae16ffe8296c615b38407145d645adf5f9e8c0
+Silero VAD (MIT): https://github.com/snakers4/silero-vad
+https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+Exact existing Kat VAD digest verified in verify-vad.cmake. Do not mix with TinyASR's different embedded VAD.

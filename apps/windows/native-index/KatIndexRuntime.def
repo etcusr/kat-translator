@@ -1,0 +1,10 @@
+LIBRARY KatIndexRuntime
+EXPORTS
+    ot_mt_load_config
+    ot_mt_free
+    ot_mt_flag_create
+    ot_mt_flag_cancel
+    ot_mt_flag_free
+    ot_mt_count
+    ot_mt_partial
+    ot_mt_run

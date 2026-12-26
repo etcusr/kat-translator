@@ -8,6 +8,8 @@
 
 **macOS Direct 1.6.3 (138)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 
+**Windows Direct Preview 0.1.0 (47)** · [Installation and updates](apps/windows/README.md) · [x64 and ARM64 downloads and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.0-47). The preview installers have no Windows code signature. Translation models are separate downloads.
+
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
 **20 December 2026 · [Apple 1.5.0](docs/publication/kat-apple-1.5.0-90-97-2026-12-20.md).** iOS and iPadOS (90) · Waiting for Review. macOS (97) · Waiting for Review. Both builds include the Thai voice update and are set to release automatically after approval.
@@ -22,7 +24,7 @@ Kat recommends Irina for Russian and Lessac for English. Kat keeps your manual c
 
 On Android, rounded bars behind the record button follow microphone loudness as on iOS. Pausing dims the bars. With animations disabled, only brightness changes.
 
-Offline AI translation for **iPhone, Apple Silicon Mac and ARM64 Android**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
+Offline AI translation for **iPhone, Apple Silicon Mac, ARM64 Android and Windows (preview)**. Translate speech, text and words in images using models on your device. Download the required models and voices before going offline.
 
 **The cat during model loading.** On iPhone and Mac, seven silent winter scenes play in random order while models load. Translation is available as soon as the models are ready. Reduce Motion shows a still image. Design and iPhone checks ([local evidence summary](docs/publication/kat-1.6.0-2026-12-23.md)) (Russian).
 

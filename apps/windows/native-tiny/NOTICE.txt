@@ -1,0 +1,8 @@
+TinyASR ABI 10, GPL-3.0-or-later, exact commit 39021c5372df3d311c9968583c60331e03ab097b:
+https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b
+Exact source file hashes in scripts/tinyasr-files.json, existing shared build script pins same runtime.
+Model packages: same accepted 33 TinySpeechPack descriptors as Android/Apple (compiled Windows catalog from shared Android).
+TinyASR author identifies model files GPL-3.0-or-later and YODAS v3 CC BY 3.0 training corpus; see exact source README and LICENSE.
+Silero VAD MIT exact pinned source/license, uncompressed SHA f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31.
+Rust 1.99.1 Windows MSVC (58cf8f9c35b355199727627d07ae34a4e2846d67), source offline builds no dependencies.
+Retain exact sources/build scripts and notices in corresponding source package; no Windows public distribution yet.

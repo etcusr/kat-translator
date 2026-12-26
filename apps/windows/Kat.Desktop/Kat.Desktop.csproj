@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>KatTranslator</AssemblyName>
+    <ApplicationIcon>Assets/Kat.ico</ApplicationIcon>
+    <!-- Do not expose unaccepted shell audio sharing in ordinary builds. -->
+    <DefineConstants Condition="'$(KatAudioShareCandidate)' == 'true'">$(DefineConstants);KAT_AUDIO_SHARE_CANDIDATE</DefineConstants>
+    <DefineConstants Condition="'$(KatIsolatedPackageFixture)' == 'true'">$(DefineConstants);KAT_ISOLATED_PACKAGE_FIXTURE</DefineConstants>
+    <!-- Do not expose unaccepted screen-region capture in ordinary builds. -->
+    <DefineConstants Condition="'$(KatRegionCandidate)' == 'true'">$(DefineConstants);KAT_REGION_CANDIDATE</DefineConstants>
+    <DefineConstants Condition="'$(KatDirectPreview)' == 'true'">$(DefineConstants);KAT_DIRECT_PREVIEW</DefineConstants>
+    <DefineConstants Condition="'$(KatDirectUpdateFixture)' == 'true'">$(DefineConstants);KAT_DIRECT_UPDATE_FIXTURE</DefineConstants>
+  </PropertyGroup>
+  <!-- Public release pins only. No default, no test key accepted by a normal dev build. -->
+  <ItemGroup Condition="'$(KatWindowsUpdateFeedKey)' != '' and '$(KatWindowsUpdatePublisher)' != ''">
+    <AssemblyMetadata Include="KatWindowsUpdateFeedKey" Value="$(KatWindowsUpdateFeedKey)" />
+    <AssemblyMetadata Include="KatWindowsUpdatePublisher" Value="$(KatWindowsUpdatePublisher)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(KatDirectPreview)' == 'true' and '$(KatDirectUpdateFeedKey)' != ''">
+    <AssemblyMetadata Include="KatDirectUpdateFeedKey" Value="$(KatDirectUpdateFeedKey)" />
+    <AssemblyMetadata Include="KatDistributionChannel" Value="windows-win32-preview" />
+    <Content Include="../../../LICENSE" Link="Kat-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../../assets/bundled/ThirdPartyNotices.txt" Link="Kat-ThirdPartyNotices.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Kat.UiSmoke" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Kat.Core/Kat.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Resource Include="Flags/*.png" />
+    <Content Include="Assets/Kat.ico" Link="Kat.ico" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="UiStrings.generated.json" LogicalName="Kat.Windows.UiStrings.json" />
+    <EmbeddedResource Include="../../../assets/bundled/VoicePreviews/sherpa-onnx-supertonic-3-tts-int8-2026-05-11-*.m4a" LogicalName="Kat.Windows.VoicePreview.%(Filename)%(Extension)" />
+    <Content Include="Flags/NOTICE.txt;Flags/LICENSE-GRAPHICS.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
