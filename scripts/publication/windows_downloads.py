@@ -6,6 +6,7 @@ Kat itself verifies the update signature with its pinned key.
 """
 import base64
 import functools
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -34,7 +35,7 @@ def download(feed, arch, lookup):
     identity = {"schema": 1, "platform": "windows-win32-preview", "channel": "preview",
                 "architecture": arch, "package": "KatTranslator.DirectPreview",
                 "publisher": "KatTranslator.DirectPreview"}
-    if any(data.get(key) != value for key, value in identity.items()):
+    if not isinstance(data, dict) or any(data.get(key) != value for key, value in identity.items()):
         raise ValueError(f"{arch}: expected a public Windows Direct Preview feed")
 
     version, build = data["version"], data["build"]
@@ -74,7 +75,11 @@ def render(site, lookup=release_for):
     for arch in ("x64", "arm64"):
         feed = site / "updates" / f"windows-preview-{arch}.json"
         if feed.is_file():
-            links.append(download(feed, arch, lookup))
+            try:
+                links.append(download(feed, arch, lookup))
+            except (OSError, HTTPException, ValueError, TypeError, KeyError) as error:
+                # One missing or unverifiable asset must not block other releases.
+                print(f"::warning::Omitting Windows {arch} download ({type(error).__name__})")
     if not links:
         return 0
     index = site / "index.html"
@@ -84,7 +89,9 @@ def render(site, lookup=release_for):
     notice = ('<section id="windows"><h3>Windows Preview</h3><p data-word="windowsNote">'
               'This preview installer has no Windows code signature. Windows may show an unknown '
               'publisher warning or block installation.</p></section>')
-    index.write_text(html.replace(MARKER, "\n        ".join([notice, *links])), encoding="utf-8")
+    pending = index.with_name(".index.html.tmp")
+    pending.write_text(html.replace(MARKER, "\n        ".join([notice, *links])), encoding="utf-8")
+    pending.replace(index)
     return len(links)
 
 

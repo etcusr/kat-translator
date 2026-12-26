@@ -35,6 +35,8 @@ class WindowsDownloadsTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.site = Path(tmp.name)
         (self.site / 'updates').mkdir()
+        for name in ('android.json', 'macos-direct-modern.xml'):
+            (self.site / 'updates' / name).write_bytes((root / 'site/updates' / name).read_bytes())
         self.original = (root / 'site/index.html').read_text(encoding='utf-8')
         self.index = self.site / 'index.html'
         self.index.write_text(self.original, encoding='utf-8')
@@ -43,6 +45,9 @@ class WindowsDownloadsTests(unittest.TestCase):
         feed, release = example(arch, **changes)
         (self.site / 'updates' / f'windows-preview-{arch}.json').write_text(feed)
         return release
+
+    def feeds(self):
+        return {p.name: p.read_bytes() for p in (self.site / 'updates').iterdir()}
 
     def test_no_feed_leaves_site_unchanged(self):
         self.assertEqual(downloads.render(self.site, self.fail), 0)
@@ -75,16 +80,36 @@ class WindowsDownloadsTests(unittest.TestCase):
                         dict(size=1), dict(channel='beta')]:
             with self.subTest(changes=changes):
                 release = self.add('x64', **changes)
-                with self.assertRaises(ValueError):
-                    downloads.render(self.site, lambda _: release)
+                self.assertEqual(downloads.render(self.site, lambda _: release), 0)
                 self.assertEqual(self.index.read_text(encoding='utf-8'), self.original)
 
     def test_draft_or_missing_installer(self):
         for changes in [dict(draft=True), dict(assets=[]), dict(published_at=None)]:
             release = self.add('x64')
             release.update(changes)
-            with self.assertRaises(ValueError):
-                downloads.render(self.site, lambda _: release)
+            self.assertEqual(downloads.render(self.site, lambda _: release), 0)
+            self.assertEqual(self.index.read_text(encoding='utf-8'), self.original)
+
+    def test_api_unavailable_preserves_site_and_updates(self):
+        def offline(_):
+            raise TimeoutError()
+
+        self.add('x64')
+        self.add('arm64')
+        before = self.feeds()
+        self.assertEqual(downloads.render(self.site, offline), 0)
+        self.assertEqual(self.index.read_text(encoding='utf-8'), self.original)
+        self.assertEqual(self.feeds(), before)
+
+    def test_failed_architecture_does_not_hide_other_or_change_feeds(self):
+        self.add('x64')
+        release = self.add('arm64')
+        before = self.feeds()
+        self.assertEqual(downloads.render(self.site, lambda _: release), 1)
+        html = self.index.read_text(encoding='utf-8')
+        self.assertNotIn('x64-setup.exe', html)
+        self.assertIn('arm64-setup.exe', html)
+        self.assertEqual(self.feeds(), before)
 
 
 if __name__ == '__main__':

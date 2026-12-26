@@ -21,7 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Include available Windows installers
+        # Optional links must never prevent an app update from reaching Pages.
+        continue-on-error: true
+        timeout-minutes: 2
         run: python3 scripts/publication/windows_downloads.py
+      - name: Protect update paths and original feed bytes
+        shell: bash
+        run: |
+          test -s site/updates/android.json
+          test -s site/updates/macos-direct-modern.xml
+          git ls-files -z site/updates/ | while IFS= read -r -d '' feed; do
+            git show "HEAD:$feed" | cmp - "$feed"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -29,3 +40,25 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public update feeds without following redirects
+        shell: bash
+        run: |
+          base=https://etcusr.github.io/kat-translator
+          for feed in site/updates/*.json site/updates/*.xml; do
+            url="$base/${feed#site/}"
+            for attempt in 1 2 3 4 5; do
+              if curl --silent --show-error --fail --max-time 15 --location --max-redirs 0 \
+                -H 'Accept-Encoding: identity' -H 'Cache-Control: no-cache' \
+                "$url" | cmp -s - "$feed"; then
+                echo "Verified $feed"
+                break
+              fi
+              if [[ "$attempt" == 5 ]]; then
+                echo "::error::Public update unavailable or changed at $feed"
+                exit 1
+              fi
+              # A Pages edge can briefly serve the previous release.
+              url="$base/${feed#site/}?deploy=$GITHUB_SHA-$attempt"
+              sleep 5
+            done
+          done
