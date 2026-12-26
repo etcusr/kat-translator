@@ -66,6 +66,31 @@ final class VoiceReadingScrollPresentationTests: XCTestCase {
         XCTAssertEqual(count.count, 2, "layout and redundant reset do not invalidate")
     }
 
+    func testSlowHighRefreshScrollStillHidesAndRestoresControl() {
+        let presentation = VoiceReadingScrollPresentation()
+        presentation.update(offset: 100, hasResults: true)
+        presentation.setInteracting(true)
+        for step in 1...100 { presentation.update(offset: 100 + Double(step) * 0.2, hasResults: true) }
+        XCTAssertTrue(presentation.isHidden, "Subpixel samples must accumulate deliberate travel")
+        for step in 1...150 { presentation.update(offset: 120 - Double(step) * 0.2, hasResults: true) }
+        XCTAssertFalse(presentation.isHidden)
+    }
+
+    func testNewResultResetDoesNotInheritAnOldDeceleration() {
+        let presentation = VoiceReadingScrollPresentation()
+        presentation.setInteracting(true)
+        presentation.update(offset: 0, hasResults: true)
+        presentation.update(offset: 100, hasResults: true)
+        XCTAssertTrue(presentation.isHidden)
+        presentation.reset()
+        presentation.update(offset: 10, hasResults: true)
+        presentation.update(offset: 150, hasResults: true)
+        XCTAssertFalse(presentation.isHidden, "Programmatic reveal after reset must not inherit stale user scrolling")
+        presentation.setInteracting(true)
+        presentation.update(offset: 190, hasResults: true)
+        XCTAssertTrue(presentation.isHidden)
+    }
+
     func testResetAndPassiveScrollPreserveExistingPolicy() {
         let presentation = VoiceReadingScrollPresentation()
         presentation.update(offset: 0, hasResults: true)

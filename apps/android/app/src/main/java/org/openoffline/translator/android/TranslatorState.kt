@@ -781,18 +781,19 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         else this.error=error.message ?: text("Ошибка обработки","Processing failed")
     }
     private fun checkCancelled() { check(!cancelled.get() && !closed.get()) { text("Отменено","Cancelled") } }
-    private fun work(initial:String,timedWorkspace:String?=null,continueTiming:Boolean=false,keepPreparedRecognition:Boolean=false,block:()->Unit) {
+    private fun work(initial:String,timedWorkspace:String?=null,continueTiming:Boolean=false,keepPreparedRecognition:Boolean=false,
+                     deferTimingReset:Boolean=false,acceptTiming:()->Boolean={true},block:()->Unit) {
         if(busy || recording)return
         calibrationCancelled.set(true)
         busy=true;error=null;missingVoice=null;missingPackage=null;status=initial;segmentCount=0;segmentIndex=0;cancelled.set(false)
         val previous=if(continueTiming && timedWorkspace!=null)timings[timedWorkspace] ?: ProcessingTiming() else ProcessingTiming()
-        if(timedWorkspace!=null && !continueTiming) { timings.remove(timedWorkspace);firstTokens.remove(timedWorkspace) }
+        if(timedWorkspace!=null && !continueTiming && !deferTimingReset) { timings.remove(timedWorkspace);firstTokens.remove(timedWorkspace) }
         worker.execute {
             timingWorkspace=timedWorkspace;activeTiming=if(timedWorkspace!=null)ProcessingTimer(previous) else null
             try { checkCancelled();block() } catch(e:Exception) { ui { if(!cancelled.get())showFailure(e) } }
             finally {
                 val snapshot=activeTiming?.snapshot()
-                if(snapshot!=null && timedWorkspace!=null)ui { timings[timedWorkspace]=snapshot }
+                if(snapshot!=null && timedWorkspace!=null && acceptTiming())ui { timings[timedWorkspace]=snapshot }
                 activeTiming=null;timingWorkspace=null
                 if(memorySaving)releaseTranslation()
                 if(!retainMediaModels()) {
@@ -1571,17 +1572,33 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             } finally { ui { if(recordingPreview===session) { recordingPreview=null;previewMessage=null } } }
         }
     }
-    fun importAudio(uri:Uri) {
-        if(busy || recording)return
-        recognitionRouteNotice=null;recognitionBackend=null
-        stopPlayback();originalAudio=null;inputs["voice"]="";outputs["voice"]="";translatedAudio.remove("voice");audioRevision++
+    fun importAudio(uri:Uri) = importAudio(uri) { selected,abort -> AudioImport.decode(getApplication(),selected,abort) }
+    /** Internal decoder seam for deterministic cancellation tests. The public picker always uses AudioImport. */
+    internal fun importAudio(uri:Uri,decode:(Uri,()->Boolean)->FloatArray) {
+        if(mode!="voice" || busy || recording)return
+        stopPlayback()
         val from=currentSource;val language=target;val pair=whisperPair;val version=planRevision
-        retry=null;importedAudioRetry=null;detectedSource=null;directions.remove("voice")
-        work(text("Чтение аудиофайла…","Reading audio file…"),"voice") {
-            val samples=AudioImport.decode(getApplication(),uri) { cancelled.get() }
-            checkCancelled();if(memorySaving)releaseTranslation()
+        var committed=false
+        work(text("Чтение аудиофайла…","Reading audio file…"),"voice",deferTimingReset=true,acceptTiming={committed}) {
+            val samples=decode(uri) { cancelled.get() || closed.get() }
+            checkCancelled()
             val recording=SpeechAudio(samples,16000)
-            ui { originalAudio=recording;audioRevision++ }
+            // Commit the decoded source on main before any inference or history access.
+            // A bad/cancelled selection keeps the previous text, media and timing; a
+            // successfully decoded recording still remains available on later ASR failure.
+            committed=try {
+                AudioImportCommit.apply({main.post(it)},{cancelled.get() || closed.get()},
+                    {mode=="voice" && planRevision==version},android.os.SystemClock::elapsedRealtime) {
+                    recognitionRouteNotice=null;recognitionBackend=null
+                    originalAudio=recording;inputs["voice"]="";outputs["voice"]="";translatedAudio.remove("voice");audioRevision++
+                    retry=null;importedAudioRetry=null;detectedSource=null;directions.remove("voice")
+                    timings.remove("voice");firstTokens.remove("voice")
+                }
+            } catch(_:java.util.concurrent.TimeoutException) {
+                error(text("Не удалось открыть аудиофайл. Попробуйте ещё раз.","Could not open the audio file. Try again."))
+            }
+            if(!committed){checkCancelled();return@work}
+            checkCancelled();if(memorySaving)releaseTranslation()
             try {
                 processUtterance(samples,from,language,pair,false,version,automaticSpeech,offerImportedRetry=true)
             } catch(e:Exception) {
@@ -1688,7 +1705,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun spokenNumbers(text:String,language:String)=if(language=="ru")RussianSpokenNumbers.normalize(text) else text
     private fun recognitionPackageId(from: String): String? {
         val baseline=baselineRecognitionPackageId(from)
-        val fixed=mode=="voice" && source!="auto" && from!="auto"
+        val fixed=RecognitionRouting.isFixedVoiceRequest(mode,from)
         if(automaticRecognitionRequested && fixed && fluidDeviceEligible) {
             // Separate fixed-direction requests (including two microphone buttons)
             // remain exactly the same when two-way is enabled. Whisper alone may
@@ -1756,6 +1773,8 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
         systemSpeech.releasePrepared()
         val selectedId=recognitionPackageId(from)
+        if(automaticRecognitionRequested && selectedId==null)
+            error(text("Нет совместимой проверенной модели распознавания. Откройте быструю настройку.","No compatible qualified recognition model. Open Quick Setup."))
         if(selectedId==FluidExperimentPackage.ID)require(from in org.openoffline.translator.inference.FluidSpeechExperiment.languages) {
             text("Fluid Speech требует выбранного вручную поддерживаемого языка. Для автоопределения выберите Whisper.",
                 "Fluid Speech requires a manually selected supported language. Choose Whisper for Auto.")

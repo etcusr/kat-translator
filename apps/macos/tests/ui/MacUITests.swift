@@ -290,8 +290,14 @@ final class MacUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["mode.camera"].waitForExistence(timeout: 25)); app.buttons["mode.camera"].click()
         let copy = app.buttons["image.copyTranslation"], share = app.buttons["image.shareTranslation"], save = app.buttons["image.saveTranslation"]
+        let clear = app.buttons["image.clear"], open = app.buttons["Open image…"], paste = app.buttons["Paste image"]
         XCTAssertTrue(copy.waitForExistence(timeout: 5)); XCTAssertFalse(copy.isEnabled)
         XCTAssertFalse(share.isEnabled); XCTAssertFalse(save.isEnabled)
+        XCTAssertTrue(open.exists); XCTAssertTrue(paste.exists); XCTAssertTrue(clear.exists)
+        XCTAssertFalse(app.staticTexts["Image translation"].exists, "Selected Image tab must not repeat its own heading")
+        XCTAssertFalse(clear.isEnabled)
+        XCTAssertEqual(open.frame.midY, paste.frame.midY, accuracy: 2)
+        XCTAssertEqual(paste.frame.midY, clear.frame.midY, accuracy: 2)
         let fixture = NSImage(size: NSSize(width: 820, height: 220), flipped: false) { rect in
             NSColor.white.setFill(); rect.fill()
             ("The library opens at nine." as NSString).draw(at: NSPoint(x: 35, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 42), .foregroundColor: NSColor.black])
@@ -354,6 +360,10 @@ final class MacUITests: XCTestCase {
         expand.click(); XCTAssertTrue(close.waitForExistence(timeout: 5))
         app.typeKey(.escape, modifierFlags: [])
         XCTAssertTrue(expand.waitForExistence(timeout: 5)); XCTAssertTrue(app.images["image.original"].exists)
+        XCTAssertTrue(clear.isEnabled); clear.click()
+        let cleared = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.images["image.original"])
+        XCTAssertEqual(XCTWaiter.wait(for: [cleared], timeout: 5), .completed)
+        XCTAssertFalse(clear.isEnabled)
     }
     @MainActor func testInstalledSelectionFromBraveAndSublime() async throws {
         guard ProcessInfo.processInfo.environment["KAT_VERIFY_EXTERNAL"] == "1" else { throw XCTSkip("Requires user-granted permissions") }

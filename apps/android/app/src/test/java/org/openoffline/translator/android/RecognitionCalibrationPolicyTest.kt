@@ -4,6 +4,28 @@ import org.junit.Test
 class RecognitionCalibrationPolicyTest {
     private fun score(id:String,edits:Int,cost:Long,critical:Int=0,complete:Int=4)=
         CalibrationPolicy.Score(id,edits,100,critical,complete,4,cost,100)
+    @Test fun incompleteExecutionsCannotPublishANewComparison() {
+        val expected=listOf("tiny","fluid")
+        assertTrue(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 4),4))
+        // Native error / timeout, missing or repeated run, and empty corpus are not a complete measurement.
+        assertFalse(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 3),4))
+        assertFalse(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 0),4))
+        assertFalse(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4),4))
+        assertFalse(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"tiny" to 4),4))
+        assertFalse(CalibrationPolicy.completedComparison(expected,listOf("tiny" to 4,"fluid" to 4),0))
+        // An actually completed trial can still fail every quality gate, which is an honest result.
+        assertNull(CalibrationPolicy.choose(listOf(score("tiny",40,10),score("fluid",30,30)),null))
+    }
+    @Test fun legacyPartialComparisonsAreNotReusedButValidMigrationIsPreserved() {
+        val exact=listOf(score("tiny",0,10),score("fluid",1,20))
+        assertTrue(CalibrationPolicy.reusableComparison(exact,false))
+        val partial=listOf(exact[0],exact[1].copy(completed=3))
+        assertFalse(CalibrationPolicy.reusableComparison(partial,false))
+        assertTrue(CalibrationPolicy.reusableComparison(partial,true)) // actually observed poor quality in the new schema
+        assertFalse(CalibrationPolicy.reusableComparison(listOf(exact[0]),true))
+        assertFalse(CalibrationPolicy.reusableComparison(listOf(exact[0],exact[0]),true))
+        assertFalse(CalibrationPolicy.reusableComparison(listOf(exact[0],exact[1].copy(expected=5)),true))
+    }
     @Test fun qualityGatesBeforeSpeed() {
         assertEquals("better",CalibrationPolicy.choose(listOf(score("fast",10,10),score("better",1,500)), "fast"))
         assertEquals("fast",CalibrationPolicy.choose(listOf(score("fast",2,10),score("better",1,500)), "better"))

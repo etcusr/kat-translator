@@ -59,6 +59,82 @@ class OriginalRecordingActionsTest {
         } finally { fixture.delete() }
     }
 
+    @Test fun failedOrCancelledAudioSelectionKeepsPreviousVoiceUntilSuccessfulDecode() {
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        org.junit.Assume.assumeTrue(context.packageName.endsWith(".acceptance") && android.os.Build.HARDWARE=="ranchu")
+        val state=ui.runOnIdle { ViewModelProvider(ui.activity)[TranslatorState::class.java] }
+        ui.waitUntil(30_000) {state.packages.restored.value && !state.busy}
+        ui.runOnIdle {state.mode="voice"}
+        org.junit.Assume.assumeTrue(ui.runOnIdle {state.setupCompleted && state.missingRecognition.isNotEmpty()})
+        val recording=File.createTempFile("retained-import-",".wav",context.cacheDir)
+        val another=File.createTempFile("next-import-",".wav",context.cacheDir)
+        val bad=File.createTempFile("invalid-import-",".wav",context.cacheDir)
+        val originalHistory=ui.runOnIdle {state.history}
+        fun wav(file:File,count:Int) = org.openoffline.translator.inference.SpeechPlayer.writeWav(file,
+            org.openoffline.translator.inference.SpeechAudio(FloatArray(count),16_000))
+        fun exportedAudio():ByteArray {
+            var file:File?=null
+            ui.runOnIdle {state.exportAudio(true) {file=it}}
+            ui.waitUntil(30_000) {file!=null && !state.busy}
+            return requireNotNull(file).let {try {it.readBytes()} finally {it.delete()}}
+        }
+        try {
+            wav(recording,16_000);wav(another,32_000);bad.writeText("This is not an audio file.")
+            ui.runOnIdle {
+                state.changeAutomaticLoad(false);state.setHistory(false);state.changeRecordAudio(false)
+                state.changeAutomaticSpeech(false);state.importAudio(Uri.fromFile(recording))
+            }
+            ui.waitUntil(30_000) {!state.busy}
+            val previousTiming=ui.runOnIdle {
+                assertTrue(state.hasOriginalAudio)
+                state.input="Previous source";state.output="Previous translation"
+                state.timing
+            }
+            val oldAudio=exportedAudio()
+            fun assertRetained() {
+                ui.runOnIdle {
+                    assertEquals("Previous source",state.input)
+                    assertEquals("Previous translation",state.output)
+                    assertTrue(state.hasOriginalAudio)
+                    assertEquals(previousTiming,state.timing)
+                    assertEquals(originalHistory,state.history)
+                }
+                assertArrayEquals(oldAudio,exportedAudio())
+            }
+            ui.runOnIdle {state.importAudio(Uri.fromFile(bad))}
+            ui.waitUntil(30_000) {!state.busy && state.error!=null}
+            assertRetained()
+            // Hold a non-cooperative decoder until cancellation/mode change; its stale successful
+            // result must not commit. The real decoder is used for the previous, bad and next files.
+            fun interrupted(switchMode:Boolean) {
+                val entered=java.util.concurrent.CountDownLatch(1)
+                val release=java.util.concurrent.CountDownLatch(1)
+                ui.runOnIdle {state.importAudio(Uri.fromFile(another)) { _,_ ->
+                    entered.countDown()
+                    check(release.await(20,java.util.concurrent.TimeUnit.SECONDS))
+                    FloatArray(32_000)
+                }}
+                try {
+                    assertTrue(entered.await(5,java.util.concurrent.TimeUnit.SECONDS))
+                    ui.runOnIdle {if(switchMode)state.mode="text" else state.cancel()}
+                } finally {release.countDown()}
+                ui.waitUntil(30_000) {!state.busy}
+                if(switchMode)ui.runOnIdle {state.mode="voice"}
+                assertRetained()
+            }
+            interrupted(false);interrupted(true)
+            ui.runOnIdle {state.importAudio(Uri.fromFile(another))}
+            ui.waitUntil(30_000) {!state.busy}
+            ui.runOnIdle {
+                // No speech package was required for this fixture. A valid decoded file is still usable.
+                assertTrue(state.input.isEmpty());assertTrue(state.output.isEmpty());assertTrue(state.hasOriginalAudio)
+                assertEquals(originalHistory,state.history)
+            }
+            val nextAudio=exportedAudio()
+            assertTrue("The successful replacement must contain the new two-second recording",nextAudio.size>oldAudio.size)
+        } finally {recording.delete();another.delete();bad.delete()}
+    }
+
     @Test fun originalSpeakerUsesRecordingAndExportOnlyAdjustsLoudness() {
         val inst=InstrumentationRegistry.getInstrumentation()
         val fixture=File(inst.targetContext.cacheDir,"original-actions.wav")

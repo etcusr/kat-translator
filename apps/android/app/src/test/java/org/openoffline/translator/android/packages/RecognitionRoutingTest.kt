@@ -5,6 +5,14 @@ import org.junit.Test
 import java.io.File
 
 class RecognitionRoutingTest {
+    @Test fun fixedVoiceRequestUsesActualSourceNotTextAuto() {
+        // Voice resolves the stored Text Auto choice to the last explicit language.
+        assertTrue(RecognitionRouting.isFixedVoiceRequest("voice","ru"))
+        assertTrue(RecognitionRouting.isFixedVoiceRequest("voice","en"))
+        assertFalse(RecognitionRouting.isFixedVoiceRequest("voice","auto"))
+        assertFalse(RecognitionRouting.isFixedVoiceRequest("text","ru"))
+        assertFalse(RecognitionRouting.isFixedVoiceRequest("camera","ru"))
+    }
     @Test fun compactWhisperRetainsAllLanguagesAndAliasesWithoutReplacingAuto() {
         val all=catalog()
         val full=all.single { it.id=="whisper-large-v3-turbo-f16" }

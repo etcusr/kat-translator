@@ -14,7 +14,10 @@ public struct VoiceReadingScrollState: Equatable, Sendable {
         guard userScrolling, let lastOffset else { travel = 0; return }
         if offset <= 2 { isHidden = false; travel = 0; return }
         let delta = offset - lastOffset
-        guard abs(delta) > 0.5 else { return }
+        // Do not drop every subpixel step: on a high-refresh display a
+        // slow deliberate drag may never reach 0.5 pt in a single frame.
+        // Travel still requires one direction and the existing hysteresis.
+        guard delta != 0 else { return }
         if delta * travel < 0 { travel = 0 }
         travel += delta
         if travel >= 18 { isHidden = true; travel = 0 }
@@ -43,6 +46,7 @@ public final class VoiceReadingScrollPresentation {
 
     public func reset() {
         state = VoiceReadingScrollState()
+        interacting = false
         if isHidden { isHidden = false }
     }
 }

@@ -11,6 +11,23 @@ public enum AudioFileImportError: LocalizedError {
     }
 }
 
+/// A file selection is itself the explicit request. An installed model may have
+/// been unloaded by memory saving or idle teardown, and must be prepared before
+/// any audio is opened. Recheck request ownership on either side of suspension.
+public enum AudioImportPreparation: Equatable, Sendable {
+    case ready, unavailable, cancelled
+
+    @MainActor public static func ensureReady(isCurrent: () -> Bool, isReady: () -> Bool,
+                                               canPrepare: () -> Bool, prepare: () async -> Void) async -> Self {
+        guard isCurrent(), !Task.isCancelled else { return .cancelled }
+        if isReady() { return .ready }
+        guard canPrepare() else { return .unavailable }
+        await prepare()
+        guard isCurrent(), !Task.isCancelled else { return .cancelled }
+        return isReady() ? .ready : .unavailable
+    }
+}
+
 public enum AudioFileImport {
     /// Decode in bounded blocks on a worker task. Keep the entire recording at
     /// recognition's 16 kHz mono rate; never silently trim a file to the limit.

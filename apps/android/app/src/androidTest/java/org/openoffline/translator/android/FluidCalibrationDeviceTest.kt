@@ -84,6 +84,13 @@ class FluidCalibrationDeviceTest {
             state.changeTwoWay(false);state.changeTwoWay(true);assertEquals(fluid,state.selectedRecognition())
             state.changeRecognitionPreference("automatic");assertNull(state.selectedRecognition())
             assertEquals(ru.winner,state.automaticRecognitionPackage?.id)
+            // Text Auto is retained when Voice displays its last fixed source. It must not bypass the saved ASR profile.
+            state.mode="text";state.chooseLanguage("auto",true)
+            assertEquals("auto",state.currentSource)
+            state.mode="voice";assertEquals("ru",state.currentSource)
+            assertEquals("auto",state.source)
+            assertEquals(ru.winner,state.automaticRecognitionPackage?.id)
+            assertEquals(1,state.calibrationRuns)
         }
         ui.onNodeWithTag("voice.record.ru").assertExists()
         ui.onNodeWithTag("voice.record.en").assertExists()
