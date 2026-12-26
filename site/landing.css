@@ -66,6 +66,9 @@
 .downloads > div { color: var(--muted); font-size: 14px; margin: -9px 0 0; padding: 0 0 22px; display: flex; gap: 6px 18px; justify-content: space-between; flex-wrap: wrap }
 .downloads > a:first-child, .faq details:first-child { border-top: none; padding-top: 4px }
 .downloads > div:last-child { padding-bottom: 0 }
+.downloads #windows { padding: 21px 0; border-top: 1px solid var(--stroke) }
+.downloads #windows h3 { font-size: clamp(20px, 1.75vw, 28px); font-weight: 560 }
+.downloads #windows p { font-size: 15px; margin-top: 10px; max-width: 46em }
 .faq summary { align-items: center; gap: 16px; justify-content: space-between; font-weight: 550; font-size: clamp(19px, 1.62vw, 26px); line-height: 1.37; letter-spacing: -.03em }
 .faq summary svg { color: var(--signal); width: 1em }
 .faq details { border-top: 1px solid var(--stroke); padding-block: 23px }

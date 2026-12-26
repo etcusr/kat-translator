@@ -8,6 +8,9 @@ const translations = {
     "download": "Download Kat",
     "film": "Video guide",
     "platform": "iPhone, iPad, Mac and Android",
+    "withWindows": "iPhone, iPad, Mac, Android and Windows",
+    "windowsBuild": "Windows build",
+    "windowsNote": "This preview installer has no Windows code signature. Windows may show an unknown publisher warning or block installation.",
     "steps": "Kat in 44 seconds",
     "chapters": [
       "Get ready to go offline",
@@ -68,6 +71,9 @@ const translations = {
     "download": "Скачать Kat",
     "film": "Видеогид",
     "platform": "iPhone, iPad, Mac и Android",
+    "withWindows": "iPhone, iPad, Mac, Android и Windows",
+    "windowsBuild": "Windows, сборка",
+    "windowsNote": "Установщик тестовой версии пока без цифровой подписи Windows. Система может показать предупреждение о неизвестном издателе или заблокировать установку.",
     "steps": "Kat за 44 секунды",
     "chapters": [
       "Подготовка к поездке",
@@ -128,6 +134,9 @@ const translations = {
     "download": "Descargar Kat",
     "film": "Videoguía",
     "platform": "iPhone, iPad, Mac y Android",
+    "withWindows": "iPhone, iPad, Mac, Android y Windows",
+    "windowsBuild": "Windows, compilación",
+    "windowsNote": "El instalador de esta versión preliminar no tiene firma digital de Windows. El sistema puede avisar de un editor desconocido o bloquear la instalación.",
     "steps": "Kat en 44 segundos",
     "chapters": [
       "Antes de viajar",
@@ -188,6 +197,9 @@ const translations = {
     "download": "Kat’ı indir",
     "film": "Video rehberi",
     "platform": "iPhone, iPad, Mac ve Android",
+    "withWindows": "iPhone, iPad, Mac, Android ve Windows",
+    "windowsBuild": "Windows derlemesi",
+    "windowsNote": "Bu önizleme sürümünün yükleyicisinde Windows kod imzası yoktur. Windows bilinmeyen yayımcı uyarısı gösterebilir veya kurulumu engelleyebilir.",
     "steps": "44 saniyede Kat",
     "chapters": [
       "Yola çıkmadan önce",
@@ -247,6 +259,7 @@ const copy = translations[Kat.lang];
 document.title = 'Kat translator — ' + copy.title + ' ' + copy.accent;
 document.querySelector('[name=description]').content = copy.description;
 document.querySelectorAll('[data-word]').forEach(node => node.textContent = copy[node.dataset.word]);
+if (document.querySelector('#windows')) document.querySelector('.platforms').textContent = copy.withWindows;
 document.querySelectorAll('[data-shot]').forEach(img => img.src = Kat.asset(img.dataset.shot));
 document.querySelectorAll('.chapters a').forEach((a,i) => a.querySelector('span').textContent = copy.chapters[i]);
 const cover = document.querySelector('.showreel img');

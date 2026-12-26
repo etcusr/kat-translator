@@ -42,6 +42,7 @@ const Kat = (() => {
     chevron:'<path d="m6 9 6 6 6-6"/>',
     phone:'<rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/>',
     mac:'<path d="M4 17V5q0-1 1-1h14q1 0 1 1v12M2 17h20l-1 2H3z"/>',
+    windows:'<path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>',
     android:'<path d="M2 18a10 10 0 0 1 20 0ZM5 4l3 5m11-5-3 5M7 14h.1m9.8 0h.1"/>'
   };
   const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${art[name]}</svg>`;
