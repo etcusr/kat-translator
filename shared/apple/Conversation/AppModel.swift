@@ -182,7 +182,10 @@ import OfflineCore
             cancelAdaptiveRecognitionCalibration()
             if preparingRecording { recordingStart.cancel() }
         }
-        if inputMode != mode { automaticPreparation.newOpportunity() }
+        if inputMode != mode {
+            invalidatePendingAudioImport()
+            automaticPreparation.newOpportunity()
+        }
         inputMode = mode
         #if os(iOS)
         if mode != .voice, let saved = beforeConversation {
@@ -282,6 +285,7 @@ import OfflineCore
     }
     @Published var languages: LanguageSelection = AppModel.savedLanguages() {
         didSet {
+            if oldValue != languages { invalidatePendingAudioImport() }
             #if os(iOS)
             if temporaryDirection {
                 session.discardDirectionRetry()
@@ -956,12 +960,8 @@ import OfflineCore
             message = PlanFailure.noLocalModel.localizedDescription
             return
         }
-        await load(resultMode: .voice, localImport: true)
-        guard !Task.isCancelled, !isShuttingDown, inputMode == .voice else { return }
-        guard session.isReady, !session.preparedForOnlineVoice, !session.isBusy else {
-            if message == nil { message = PlanFailure.noLocalModel.localizedDescription }
-            return
-        }
+        // Use the same explicit import path; it owns preparation and cancellation
+        // from the first await even when the file arrived through an intent.
         await importAudioFile(recording.url)
     }
     #endif
@@ -970,46 +970,61 @@ import OfflineCore
               voicePair?.other(than: retry.source) == retry.target else { return nil }
         return retry
     }
+    private func invalidatePendingAudioImport() {
+        guard importingAudio else { return }
+        // A -> B -> A during an awaited load is still a new request. Keep the
+        // old import's busy ownership until its defer drains; do not reopen it.
+        interactionID += 1
+        audioFileTask?.cancel()
+        session.cancel()
+    }
     func importAudioFile(_ url: URL, retry: AudioFileDirectionRetry? = nil) async {
-        await drainAdaptiveRecognitionCalibration()
-        guard !isShuttingDown, session.isReady, !usingCamera, !importingAudio, !preparingRecording, !finishing,
+        guard !isShuttingDown, inputMode == .voice, !usingCamera, !importingAudio, !preparingRecording, !finishing,
               !recorder.isRecording, !recorder.starting, !session.isBusy, !changingTranslation else { return }
         if let issue = languageIssue ?? voiceLanguageIssue { message = issue; return }
         guard languages.isAvailable, retry == nil || fileDirectionRetry == retry else { return }
-        // File imports keep their local translator even while Online is selected.
-        if session.preparedForOnlineVoice {
-            guard pairTranslationReady, packages.accepts(pairTranslation) else { message = PlanFailure.noLocalModel.localizedDescription; return }
-            await load(resultMode: .voice, localImport: true)
-            guard session.isReady, !session.preparedForOnlineVoice, !Task.isCancelled else { return }
-        }
-        guard retry == nil || fileDirectionRetry == retry else { return }
+        let selection = languages
+        let requestedRecognition = recognitionPreference
+        let requestedOnline = onlineVoice
         interactionID += 1; let id = interactionID
-        let source = retry?.source ?? microphoneSource
-        let pair = retry == nil ? voicePair : nil
-        let target = retry?.target ?? languages.runtimeTarget
-        let defaults = UserDefaults.standard
-        let speak = defaults.object(forKey: "automaticSpeechVoice") == nil || defaults.bool(forKey: "automaticSpeechVoice")
         let request = UUID(); audioImportID = request
         importingAudio = true; message = nil
         history.stopPlayback(); voicePreview.stop()
         defer {
             if audioImportID == request { importingAudio = false; audioFileTask = nil; audioImportID = nil }
         }
+        // Reserve the selection before either of the preparation awaits. A late
+        // loader result may not reopen a cancelled import or use a different pair.
+        func current() -> Bool {
+            id == interactionID && audioImportID == request && !isShuttingDown && !usingCamera &&
+            inputMode == .voice && languages == selection && recognitionPreference == requestedRecognition &&
+            onlineVoice == requestedOnline && !Task.isCancelled && (retry == nil || fileDirectionRetry == retry)
+        }
+        await drainAdaptiveRecognitionCalibration()
+        let preparation = await AudioImportPreparation.ensureReady(isCurrent: current,
+            isReady: { session.isReady && !session.preparedForOnlineVoice && !session.isBusy },
+            canPrepare: { packages.restored && !showLanguageSetup && pairTranslationReady && packages.accepts(pairTranslation) },
+            prepare: { await load(resultMode: .voice, localImport: true) })
+        guard preparation != .cancelled else { return }
+        guard preparation == .ready else {
+            message = session.recognitionPreparationError ?? session.voiceFields.error ?? PlanFailure.noLocalModel.localizedDescription
+            return
+        }
+        let source = retry?.source ?? microphoneSource
+        let pair = retry == nil ? voicePair : nil
+        let target = retry?.target ?? selection.runtimeTarget
+        let defaults = UserDefaults.standard
+        let speak = defaults.object(forKey: "automaticSpeechVoice") == nil || defaults.bool(forKey: "automaticSpeechVoice")
         do {
-            // Sandboxed store builds receive a security-scoped URL from the file importer.
-            let task = Task.detached(priority: .userInitiated) {
-                let accessing = url.startAccessingSecurityScopedResource()
-                defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-                return try AudioFileImport.read(url)
-            }
+            // File imports are always local; AudioFileImport owns the security-scoped URL.
+            let task = Task.detached(priority: .userInitiated) { try AudioFileImport.read(url) }
             audioFileTask = task
             let audio = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
-            guard id == interactionID, !isShuttingDown, !Task.isCancelled else { return }
-            guard id == interactionID, session.isReady, !usingCamera, !Task.isCancelled else { return }
+            guard current(), session.isReady, !session.preparedForOnlineVoice else { return }
             await refreshVoiceFiles()
+            guard current(), session.isReady, !session.preparedForOnlineVoice else { return }
             await history.applyRecordingSettings()
-            guard id == interactionID, !isShuttingDown, !usingCamera, !Task.isCancelled,
-                  retry == nil || fileDirectionRetry == retry else { return }
+            guard current(), session.isReady, !session.preparedForOnlineVoice, !session.isBusy else { return }
             // From here the pipeline owns busy/cancellation state, including playback.
             // Do not keep the import overlay over the completed text during speech.
             importingAudio = false; audioFileTask = nil
@@ -1023,7 +1038,7 @@ import OfflineCore
             #else
             if adaptive != nil, id == interactionID, inputMode == .voice { await synchronizeRecognition() }
             #endif
-        } catch is CancellationError {} catch { if id == interactionID { message = error.localizedDescription } }
+        } catch is CancellationError {} catch { if current() { message = error.localizedDescription } }
     }
     private func allowsConversationWork(_ mode: ConversationMode) -> Bool {
         guard usingCamera else { return true }

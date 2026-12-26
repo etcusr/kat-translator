@@ -3,13 +3,20 @@ import XCTest
 
 private actor FixtureBackend: ASRBackend {
     let clips: [AdaptiveASRClip]
+    let holdLastResult: Bool
     var engine: AdaptiveASREngine?
     var index = 0, unloads = 0
+    var loadCount = 0, returnedResults = 0
     var critical = false
-    init(_ clips: [AdaptiveASRClip], critical: Bool = false) { self.clips = clips; self.critical = critical }
+    private var heldResult: CheckedContinuation<Void, Never>?
+    private var releaseRequested = false
+    var isHoldingLastResult: Bool { heldResult != nil }
+    init(_ clips: [AdaptiveASRClip], critical: Bool = false, holdLastResult: Bool = false) {
+        self.clips = clips; self.critical = critical; self.holdLastResult = holdLastResult
+    }
     func load(modelURL: URL) async throws {
         engine = AdaptiveASREngine.allCases.first(where: { $0.matches(modelURL) })
-        index = 0
+        index = 0; loadCount += 1
     }
     func transcribe(_ audio: CapturedAudio, language: SpeechLanguage?) async throws -> ASRResult {
         guard let engine, let language, clips.indices.contains(index), clips[index].audio.samples == audio.samples else {
@@ -17,10 +24,24 @@ private actor FixtureBackend: ASRBackend {
         }
         let text = engine == .tinyEast && critical ? "<unk>" : clips[index].reference
         index += 1
+        if holdLastResult && engine == .whisper && index == clips.count && !releaseRequested {
+            // Model a native decoder that cannot be interrupted. The valid
+            // final result actually returns after the UI closes or task cancels.
+            await withCheckedContinuation { heldResult = $0 }
+        }
+        returnedResults += 1
         return ASRResult(text: text, language: language, processingSeconds: 0.01, engineID: engine.modelID)
+    }
+    func releaseLastResult() {
+        releaseRequested = true
+        let gate = heldResult; heldResult = nil; gate?.resume()
     }
     nonisolated func cancel() {}
     func unload() async { engine = nil; unloads += 1 }
+}
+
+@MainActor private final class CalibrationVisibility {
+    var open = true
 }
 
 @MainActor final class AdaptiveASRCalibrationTests: XCTestCase {
@@ -98,6 +119,63 @@ private actor FixtureBackend: ASRBackend {
         XCTAssertFalse(AdaptiveASRPolicy.qualifiesForShortAudio(language: .english, duration: 10, fixedSingleDirection: true, local: false, hasPreview: false))
         XCTAssertFalse(AdaptiveASRPolicy.qualifiesForShortAudio(language: .english, duration: 10, fixedSingleDirection: true, local: true, hasPreview: true))
     }
+    func testLateFinalResultDiscardedWhenQuickSetupLeaves() async throws {
+        try await assertLateFinalResultDiscarded(cancelTask: false)
+    }
+
+    func testLateFinalResultDiscardedEvenIfNativeIgnoresCancel() async throws {
+        try await assertLateFinalResultDiscarded(cancelTask: true)
+    }
+
+    private func assertLateFinalResultDiscarded(cancelTask: Bool) async throws {
+        let clips = try AdaptiveASRCorpus.clips(for: .english)
+        let backend = FixtureBackend(clips, holdLastResult: true)
+        let visibility = CalibrationVisibility()
+        let installed = [AdaptiveASREngine.tinyEast: URL(fileURLWithPath: "/test/" + AdaptiveASREngine.tinyEast.modelID, isDirectory: true),
+                         .whisper: URL(fileURLWithPath: "/test/" + AdaptiveASREngine.whisper.modelID + ".bin")]
+
+        let job = Task { try await AdaptiveASRCalibration.run(key: key, installed: installed, backend: backend) {
+            visibility.open
+        } }
+        // Bounded wait: if a runner regression prevents reaching the barrier,
+        // report failure and release any eventual continuation rather than hang.
+        var held = false
+        for _ in 0..<500 {
+            held = await backend.isHoldingLastResult
+            if held { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        guard held else {
+            job.cancel(); await backend.releaseLastResult(); _ = await job.result
+            return XCTFail("Runner did not reach the held final Whisper result")
+        }
+        let before = await backend.returnedResults
+        XCTAssertEqual(before, clips.count * 2 - 1, "The first seven responses must already have returned")
+
+        if cancelTask {
+            // Explicit Cancel while the setup is still visible; backend.cancel
+            // does nothing, so success may arrive despite cancellation.
+            job.cancel()
+        } else {
+            // Closing the setup invalidates shouldContinue independently of
+            // Task cancellation (the product invokes both on leaving).
+            visibility.open = false
+        }
+        await backend.releaseLastResult()
+        switch await job.result {
+        case .success: XCTFail("A cancelled/closed setup returned a complete profile from a late native response")
+        case .failure(let error): XCTAssertTrue(error is CancellationError, "Unexpected failure: \(error)")
+        }
+        let returned = await backend.returnedResults
+        let loaded = await backend.loadCount
+        let unloaded = await backend.unloads
+        let engine = await backend.engine
+        XCTAssertEqual(returned, clips.count * 2, "The delayed, valid result really did return")
+        XCTAssertEqual(loaded, 3, "No repeat-load or implicit retry after the invalidated result")
+        XCTAssertEqual(unloaded, 3, "Both Tiny contexts and the active Whisper context must unload")
+        XCTAssertNil(engine)
+    }
+
     func testRealBundledFixtureIntegrityAndSequentialRunner() async throws {
         for language in [SpeechLanguage.english, .russian, .lang_uk] {
             let clips = try AdaptiveASRCorpus.clips(for: language)

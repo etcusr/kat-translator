@@ -610,21 +610,14 @@ struct CameraView: View {
     func withClose(_ action: @escaping () -> Void) -> Self { var copy = self; copy.close = action; return copy }
     var body: some View {
         VStack(spacing: 10) {
-            HStack(spacing: 18) {
-                Text(L10n.text("Перевод изображения")).font(.title2)
-                if router.enabled {
-                    Toggle(L10n.text("На основной язык") + " · " + TranslationLanguage.name(model.primaryLanguage.rawValue),
-                           isOn: Binding(get: { model.toPrimary }, set: { model.setPrimaryMode($0, selection: app.languages) }))
-                        .font(AppPlatform.settingsRowFont)
-                        .help(L10n.text("ChatGPT определит языки на снимке и переведёт текст на основной язык."))
-                        .accessibilityIdentifier("image.toPrimary")
-                        .disabled(model.opening || model.recognizing || translation.working)
-                }
-                Spacer()
-                Button { Task { await model.clear() } } label: { Image(systemName: "xmark") }.katCloseControl()
-                    .accessibilityLabel(L10n.text("Очистить изображение")).help(L10n.text("Очистить изображение"))
-                    .accessibilityIdentifier("image.clear").disabled(!model.hasResult || model.opening)
-                    .katCancelShortcut()
+            if router.enabled {
+                Toggle(L10n.text("На основной язык") + " · " + TranslationLanguage.name(model.primaryLanguage.rawValue),
+                       isOn: Binding(get: { model.toPrimary }, set: { model.setPrimaryMode($0, selection: app.languages) }))
+                    .font(AppPlatform.settingsRowFont)
+                    .help(L10n.text("ChatGPT определит языки на снимке и переведёт текст на основной язык."))
+                    .accessibilityIdentifier("image.toPrimary")
+                    .disabled(model.opening || model.recognizing || translation.working)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             if !model.detectsForPrimary {
                 LanguagePairPicker(selection: $app.languages, mode: .camera, model: app.packages.selectedTranslation, app: app, packages: app.packages, compact: true, showsDetails: false, detectedSource: translation.complete ? model.source : nil, showsTwoWayToggle: false)
@@ -633,6 +626,10 @@ struct CameraView: View {
             HStack {
                 Button(L10n.text("Открыть изображение…")) { openFile() }.macShortcut(.imageOpen)
                 Button(L10n.text("Вставить изображение")) { paste() }.macShortcut(.imagePaste, enabled: !editingTranslation)
+                Button { Task { await model.clear() } } label: { Image(systemName: "xmark") }.katCloseControl()
+                    .accessibilityLabel(L10n.text("Очистить изображение")).help(L10n.text("Очистить изображение"))
+                    .accessibilityIdentifier("image.clear").disabled(!model.hasResult || model.opening)
+                    .katCancelShortcut()
                 Spacer()
                 HStack(spacing: 8) {
                     ExpandTextButton(enabled: !translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, identifier: "image.translation.expand", iconSize: 28, action: expandTranslation)

@@ -80,3 +80,48 @@ final class AudioFileImportTests: XCTestCase {
         catch { XCTFail("Expected cancellation before file access, got \(error)") }
     }
 }
+
+@MainActor final class AudioImportPreparationTests: XCTestCase {
+    func testInstalledColdModelPreparesOnFirstRequest() async {
+        var ready = false, loads = 0
+        // This is the old failing guard: there is no resident model, although
+        // the verified package can be loaded on the explicit import action.
+        let result = await AudioImportPreparation.ensureReady(isCurrent: { true }, isReady: { ready },
+            canPrepare: { true }, prepare: { loads += 1; ready = true })
+        XCTAssertEqual(result, .ready)
+        XCTAssertEqual(loads, 1)
+    }
+
+    func testWarmModelDoesNotReloadOrRequirePackageAdmission() async {
+        let result = await AudioImportPreparation.ensureReady(isCurrent: { true }, isReady: { true },
+            canPrepare: { XCTFail("Warm local route must not be requalified"); return false },
+            prepare: { XCTFail("Warm local route must not load") })
+        XCTAssertEqual(result, .ready)
+    }
+
+    func testMissingPackageAndUnsuccessfulNativeLoadFailWithoutReadingAudio() async {
+        var loads = 0
+        let missing = await AudioImportPreparation.ensureReady(isCurrent: { true }, isReady: { false },
+            canPrepare: { false }, prepare: { loads += 1 })
+        XCTAssertEqual(missing, .unavailable)
+        XCTAssertEqual(loads, 0)
+        let failed = await AudioImportPreparation.ensureReady(isCurrent: { true }, isReady: { false },
+            canPrepare: { true }, prepare: { loads += 1 })
+        XCTAssertEqual(failed, .unavailable)
+        XCTAssertEqual(loads, 1)
+    }
+
+    func testCancelledOrSupersededRequestCannotApplyLatePreparation() async {
+        var current = true, ready = false
+        let late = await AudioImportPreparation.ensureReady(isCurrent: { current }, isReady: { ready },
+            canPrepare: { true }, prepare: {
+                // Cancellation or direction/tab change as native load yields.
+                await Task.yield(); current = false; ready = true
+            })
+        XCTAssertEqual(late, .cancelled)
+        let obsolete = await AudioImportPreparation.ensureReady(isCurrent: { false }, isReady: { true },
+            canPrepare: { XCTFail("Obsolete import proceeded"); return true },
+            prepare: { XCTFail("Obsolete import started native work") })
+        XCTAssertEqual(obsolete, .cancelled)
+    }
+}

@@ -58,12 +58,11 @@ final class AudioImportIntegrationTests: XCTestCase {
         XCTAssertFalse(session.isReady)
         let fixture = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "audio-import", withExtension: "m4a"))
         let originalData = try Data(contentsOf: fixture)
+        // The import button is itself the explicit preparation request.
+        // Leave the installed models cold and exercise the same AppModel
+        // entry point used by the file picker, with no manual load call.
         await model.importAudioFile(fixture)
-        XCTAssertFalse(session.isReady, "Import is available only after explicit preparation")
-        XCTAssertTrue(session.samples.isEmpty)
-        await model.load()
-        XCTAssertTrue(session.isReady)
-        await model.importAudioFile(fixture)
+        XCTAssertTrue(session.isReady, "A cold import must prepare installed local models")
         XCTAssertNil(model.message)
         XCTAssertNil(session.voiceFields.error)
         XCTAssertTrue(session.isReady)
