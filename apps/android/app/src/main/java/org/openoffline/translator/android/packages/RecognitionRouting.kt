@@ -12,6 +12,10 @@ object RecognitionRouting {
      * Prefer quality over TinyASR speed when guard/fallback is available. Preserve installed GigaAM
      * and Parakeet specialization and explicit manual choice. Language choice is not audio LID. */
     val fluidAutoLanguages = setOf("ru", "uk")
+    /** Voice uses the request's effective fixed language, not the Text tab's stored Auto choice.
+     * Only the separate two-language Whisper LID request passes `auto`. */
+    fun isFixedVoiceRequest(mode:String, requestedSource:String):Boolean =
+        mode=="voice" && requestedSource!="auto"
     val whisperIds = listOf("whisper-large-v3-turbo-q8_0", "whisper-large-v3-turbo-f16")
     fun fluidAutoCandidate(request:String, language:String, singleDirection:Boolean, capable:Boolean,
                            verifiedFluid:Boolean, baselineId:String?, baselineInstalled:Boolean):Boolean =

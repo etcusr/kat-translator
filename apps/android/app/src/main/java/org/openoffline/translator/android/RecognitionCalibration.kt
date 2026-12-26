@@ -94,6 +94,19 @@ internal object CalibrationPolicy {
         val representative=chooseGroup(matched,baseline){maxOf(errorRate(it),broad.getValue(it.id))}
         return chooseGroup(safe.filter { it.id !in broad }+representative,baseline,::errorRate).id
     }
+    /** An interrupted/failed execution is not a quality measurement. A returned empty
+     * transcript is still an observed outcome; it is rejected by the score's quality gate. */
+    fun completedComparison(expectedModels:List<String>, observedRuns:List<Pair<String,Int>>, clipCount:Int):Boolean =
+        clipCount>0 && expectedModels.size>=2 && expectedModels.distinct().size==expectedModels.size &&
+            observedRuns.map { it.first }==expectedModels && observedRuns.all { it.second==clipCount }
+    /** Builds 35–37 did not distinguish a failed trial from an observed empty output.
+     * Preserve unambiguously complete legacy profiles; an explicit new marker allows
+     * genuine empty/incorrect outputs to be retained as failed quality evidence. */
+    fun reusableComparison(scores:List<Score>, executionAttested:Boolean):Boolean =
+        scores.size>=2 && scores.map { it.id }.distinct().size==scores.size &&
+            scores.first().expected>0 && scores.all { it.expected==scores.first().expected &&
+                it.completed in 0..it.expected } &&
+            (executionAttested || scores.all { it.completed==it.expected })
     fun digest(text:String):String=MessageDigest.getInstance("SHA-256")
         .digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
     fun signature(language:String, memory:Long, device:String, runtime:String, models:List<OfflinePackage>,
@@ -120,10 +133,10 @@ internal class RecognitionCalibration(private val context:Context,private val pa
         val signature=key(language,memory,models,repair)
         val stored=cache.getString(language,null)
         lookup[language]?.takeIf{it.key==signature && it.stored==stored}?.let{return it.result}
-        val result=cached(language,signature) ?: listOf("36","35").firstNotNullOfOrNull { prior ->
+        val result=(cached(language,signature) ?: listOf("36","35").firstNotNullOfOrNull { prior ->
             // Builds 35/36 shipped precisely this runtime and revision-2 policy.
             cached(language,CalibrationPolicy.signature(language,memory,Build.FINGERPRINT,prior,models,repair))?.copy(key=signature)
-        }
+        })?.takeIf { it.scores.map { score->score.id }.sorted()==models.map { model->model.id }.sorted() }
         lookup[language]=Lookup(signature,stored,result)
         return result
     }
@@ -136,8 +149,11 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                 val x=a.getJSONObject(i);CalibrationPolicy.Score(x.getString("id"),x.getInt("errors"),x.getInt("words"),
                     x.getInt("critical"),x.getInt("completed"),x.getInt("expected"),x.getLong("warm"),x.getLong("cold"))
             }
+            val schema=json.optInt("executionSchema",0)
+            if(schema !in 0..1 || !CalibrationPolicy.reusableComparison(scores,schema==1))return null
             val winner=json.optString("winner").takeIf { it.isNotBlank() }
             if(winner!=null && scores.none{it.id==winner && CalibrationPolicy.qualified(it)})return null
+            if(winner==null && scores.any(CalibrationPolicy::qualified))return null
             CalibrationResult(key,winner,scores)
         } catch(_:Exception){null}
     }
@@ -148,7 +164,7 @@ internal class RecognitionCalibration(private val context:Context,private val pa
             .put("warm",s.warmMillis).put("cold",s.coldMillis)) }
         lookup.remove(language)
         cache.edit().putString(language,JSONObject().put("key",result.key).put("winner",result.winner.orEmpty())
-            .put("scores",a).toString()).apply()
+            .put("executionSchema",1).put("scores",a).toString()).apply()
     }
     fun clear(){lookup.clear();cache.edit().clear().apply()}
     private fun fixtures(language:String):List<CalibrationFixture> {
@@ -195,6 +211,7 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                             "gigaam","parakeet"->media.preloadNemo(model.path,pack.backend=="parakeet",::stopped)
                             "whisper"->media.preloadWhisper(model.path,::stopped)
                         }
+                        if(stopped())return null
                         cold=SystemClock.elapsedRealtime()-t
                         for(input in inputs) {
                             if(abort() || SystemClock.elapsedRealtime()-started>=budget)return null
@@ -209,6 +226,7 @@ internal class RecognitionCalibration(private val context:Context,private val pa
                                     "whisper"->media.transcribe(model.path,input,pack.runtimeLanguage(language),repair,false,::stopped)
                                     else->error("Unsupported calibration backend")
                                 }
+                                if(stopped())return null
                                 samples+=Sample(result.text,SystemClock.elapsedRealtime()-tick,true)
                             } catch(_:Exception) {
                                 if(abort())return null
@@ -222,7 +240,9 @@ internal class RecognitionCalibration(private val context:Context,private val pa
             if(abort() || SystemClock.elapsedRealtime()-started>=budget)return null
             outcomes+=Raw(pack.id,cold,samples)
         }
-        if(abort() || outcomes.size!=models.size || SystemClock.elapsedRealtime()-started>=budget)return null
+        if(abort() || SystemClock.elapsedRealtime()-started>=budget ||
+            !CalibrationPolicy.completedComparison(models.map { it.id },
+                outcomes.map { it.id to it.samples.count { sample->sample.completed } },clips.size))return null
         val alternate=outcomes.firstOrNull{it.id==baseline}
         val scores=outcomes.map { run ->
             var errors=0;var words=0;var critical=0;var complete=0;val latencies=mutableListOf<Long>()
