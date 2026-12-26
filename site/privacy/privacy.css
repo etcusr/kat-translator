@@ -1,0 +1,14 @@
+/* Hallmark · macrostructure: Long Document · tone: direct · anchor hue: lime (#caff38) */
+main { width: min(776px, var(--width)); margin-inline: auto; padding-block: 56px var(--space); overflow-wrap: anywhere }
+main nav { display: flex; gap: 30px; margin-bottom: 36px }
+main a { color: var(--signal); text-decoration: underline; text-underline-offset: .22em }
+section { scroll-margin-top: 85px }
+section:target h1 { color: var(--ink) }
+#ru { scroll-margin-top: 260px }
+main h1 { font-size: clamp(32px, 5vw, 61px); line-height: 1.08; hyphens: auto }
+main h2 { font-size: clamp(23px, 2.45vw, 34px); line-height: 1.2; margin-top: 42px; letter-spacing: -.032em }
+main ul { padding-left: 1.3em }
+main li, main p { margin-top: 16px; color: var(--copy); font-size: max(17px, 1.06rem); line-height: 1.65 }
+main li::marker { color: var(--signal) }
+.meta { color: var(--muted); font-size: 15px }
+hr { border: 0; border-top: 1px solid var(--stroke); margin: var(--space) 0 }

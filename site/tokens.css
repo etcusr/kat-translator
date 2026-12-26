@@ -1,0 +1,27 @@
+/* Hallmark · macrostructure: Workbench · tone: direct · anchor hue: lime (#caff38) */
+/* Kat · shared theme */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #151619;
+  --panel: #1d1f22;
+  --stroke: #303236;
+  --muted: #aaacb2;
+  --copy: #c6c7cb;
+  --ink: #f7f7f4;
+  --signal: #caff38;
+  --width: min(88%, 1450px);
+  --gutter: clamp(20px, 3vw, 52px);
+  --space: clamp(68px, 8.6vw, 142px);
+  --radius: 14px;
+  --ease: 180ms ease-out;
+  --head: clamp(84px, 7.6vw, 108px);
+  --body: clamp(17px, 1.34vw, 21px);
+  --title: clamp(36px, 4.65vw, 78px);
+}
+@media (max-width: 860px) {
+  :root { --width: min(calc(100% - 44px), 680px); --head: 76px }
+}
+@media (max-width: 380px) {
+  :root { --width: calc(100% - 32px); --head: 68px }
+}

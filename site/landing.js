@@ -1,42 +1,295 @@
 'use strict';
-const copy={"ru": {"skip": "К содержимому", "language": "Язык", "nav": "Внутри Kat", "eyebrow": "Локальный ИИ. Целый мир слов.", "title": "Ваши слова.", "titleAccent": "Без границ.", "lead": "Переводите речь, текст и снимки прямо на устройстве. Перед поездкой скачайте пакеты для нужных языков.", "setup": "В APK для Android уже есть VoxNexus на 31 язык.", "sceneLabel": "Пример интерфейса", "statement": "По умолчанию — офлайн.", "statementNote": "На iPhone, iPad, Mac и Android можно подключить ChatGPT.", "insideLabel": "Познакомьтесь поближе", "insideTitle": "От ваших слов —<br>к их языку.", "insideBody": "Запишите фразу, переведите сообщение или надпись на изображении. Выбирайте то, что удобно сейчас.", "voice": "Голос", "text": "Текст", "settings": "Настройки", "gallery": "Все скриншоты →", "previewNote": "Предварительный показ Kat 1.3.1 на iPhone. Тексты для примеров подготовлены заранее.", "desktopLabel": "Пространство для работы", "desktopTitle": "Как дома.<br>На вашем Mac.", "desktopBody": "Оригинал и перевод рядом. Переводите текст, аудиофайлы, изображения или выбранную область экрана.", "offlineLabel": "Подготовьтесь к поездке", "offlineTitle": "Ваши языки.<br>Ваш выбор.", "offlineBody": "С вашего согласия режимы «Авто» и «Онлайн» отправляют в OpenAI текст или выбранное изображение целиком. На iPhone, iPad и Android в режиме «Онлайн» можно отдельно разрешить передачу готовой расшифровки речи. Звук остаётся на устройстве.", "limits": "Для онлайн-перевода нужны интернет и подходящий аккаунт ChatGPT. Учитывайте доступность в регионе и лимиты тарифа. Сверяйте важные детали с оригиналом.", "closing": "Следующий разговор — без интернета.", "privacy": "Конфиденциальность", "support": "Поддержка", "source": "Исходный код", "footer": "Без внешних шрифтов и веб-аналитики.", "online": "ChatGPT", "androidGallery": "Экраны Android", "verify": "Что нового и SHA-256"}, "es": {"skip": "Ir al contenido", "language": "Idioma", "nav": "Dentro de Kat", "eyebrow": "IA local. Un mundo de palabras.", "title": "Tus palabras.", "titleAccent": "Sin fronteras.", "lead": "Traduce voz, texto y fotos en tu dispositivo. Descarga los idiomas que necesitas antes de viajar.", "setup": "El APK de Android incluye VoxNexus para 31 idiomas.", "sceneLabel": "Ejemplo de la interfaz", "statement": "Sin conexión por defecto.", "statementNote": "También puedes conectar ChatGPT en iPhone, iPad, Mac y Android.", "insideLabel": "Mira de cerca", "insideTitle": "De tus palabras<br>a su idioma.", "insideBody": "Graba una frase, traduce un mensaje o lee el texto de una imagen. Elige lo que necesites en cada momento.", "voice": "Voz", "text": "Texto", "settings": "Ajustes", "gallery": "Ver todas las capturas →", "previewNote": "Vista previa de Kat 1.3.1 en iPhone. Los ejemplos usan textos preparados.", "desktopLabel": "Espacio para trabajar", "desktopTitle": "Como en casa.<br>En tu Mac.", "desktopBody": "Original y traducción, uno al lado del otro. Traduce texto, archivos de audio, imágenes o una zona de la pantalla.", "offlineLabel": "Prepárate antes de salir", "offlineTitle": "Tus idiomas.<br>Tú eliges.", "offlineBody": "Con tu permiso, los modos Auto y En línea envían texto o la imagen seleccionada completa a OpenAI. En iPhone, iPad y Android, En línea también puede enviar la transcripción final con un permiso aparte. El audio permanece en el dispositivo.", "limits": "La traducción en línea requiere internet y una cuenta de ChatGPT compatible. Se aplican límites según la región y el plan. Comprueba los detalles importantes en el original.", "closing": "Tu próxima conversación, sin conexión.", "privacy": "Privacidad", "support": "Soporte", "source": "Código fuente", "footer": "Sin fuentes externas ni análisis web.", "online": "ChatGPT", "androidGallery": "Capturas de Android", "verify": "Novedades y SHA-256"}, "tr": {"skip": "İçeriğe geç", "language": "Dil", "nav": "Kat’a yakından bak", "eyebrow": "Yerel yapay zekâ. Bir dünya kelime.", "title": "Kelimeleriniz.", "titleAccent": "Sınır tanımaz.", "lead": "Konuşmaları, metinleri ve fotoğrafları cihazınızda çevirin. Yolculuktan önce ihtiyacınız olan dilleri indirin.", "setup": "Android APK dosyası 31 dil için VoxNexus içerir.", "sceneLabel": "Arayüz örneği", "statement": "Varsayılan mod çevrimdışı.", "statementNote": "iPhone, iPad, Mac ve Android’de ChatGPT’ye de bağlanabilirsiniz.", "insideLabel": "Yakından bakın", "insideTitle": "Sizin sözleriniz,<br>onların dili.", "insideBody": "Bir cümle kaydedin, mesaj çevirin veya bir görseldeki yazıları okuyun. O an size uygun olanı seçin.", "voice": "Ses", "text": "Metin", "settings": "Ayarlar", "gallery": "Tüm ekran görüntüleri →", "previewNote": "iPhone’da Kat 1.3.1 ön izlemesi. Örnek metinler önceden hazırlandı.", "desktopLabel": "Çalışmak için alan", "desktopTitle": "Mac’inizde<br>kendinizi evinizde hissedin.", "desktopBody": "Orijinal metin ve çeviri yan yana. Metin, ses dosyası, görsel veya seçili ekran alanını çevirin.", "offlineLabel": "Yola çıkmadan hazır olun", "offlineTitle": "Dilleriniz.<br>Seçiminiz.", "offlineBody": "İzin verirseniz Otomatik ve Çevrimiçi modları OpenAI’a metni veya seçtiğiniz görüntünün tamamını gönderir. iPhone, iPad ve Android’de Çevrimiçi modu ayrıca izin verirseniz konuşmanın son dökümünü de gönderebilir. Ses cihazda kalır.", "limits": "Çevrimiçi çeviri için internet bağlantısı ve uygun bir ChatGPT hesabı gerekir. Bölge ve plan sınırlamaları geçerlidir. Önemli bilgileri asıl metinle karşılaştırın.", "closing": "Bir sonraki sohbetiniz çevrimdışı olsun.", "privacy": "Gizlilik", "support": "Destek", "source": "Kaynak kodu", "footer": "Harici yazı tipi ve web analizi yok.", "online": "ChatGPT", "androidGallery": "Android ekranları", "verify": "Sürüm notları ve SHA-256"}};
-const modes={"en": [["Let your voice do the talking.", "Translate your recording, read the original and listen to the result in a supported voice."], ["A message worth understanding.", "Paste or type your text. Read the translation alongside the original, then copy it wherever you need."], ["Choose when to go online.", "Connect an eligible ChatGPT account to translate text and photos online. You can switch back to Offline at any time."], ["Set up once. Keep it close.", "Find Quick setup, translation models and voices together in Settings. Choose the languages and downloads you need."]], "ru": [["Пусть говорит ваш голос.", "Переведите запись, прочитайте оригинал и прослушайте результат одним из доступных голосов."], ["Понять каждое сообщение.", "Вставьте или напишите текст. Сравните перевод с оригиналом и скопируйте результат туда, где он нужен."], ["Онлайн по вашему выбору.", "Для перевода текста и снимков через интернет подключите подходящий аккаунт ChatGPT. В любой момент можно вернуться в режим «Офлайн»."], ["Настройте под себя.", "Быстрая настройка, модели перевода и голоса собраны в настройках. Выберите нужные языки и загрузки."]], "es": [["Deja que hable tu voz.", "Traduce tu grabación, lee el original y escucha el resultado con una voz compatible."], ["Entiende cada mensaje.", "Pega o escribe tu texto. Compara la traducción con el original y copia el resultado donde lo necesites."], ["Tú eliges cuándo conectarte.", "Conecta una cuenta de ChatGPT compatible para traducir texto y fotos en línea. Puedes volver al modo sin conexión en cualquier momento."], ["Configúralo a tu manera.", "La configuración rápida, los modelos de traducción y las voces están en Ajustes. Elige los idiomas y descargas que necesites."]], "tr": [["Bırakın sesiniz konuşsun.", "Kaydınızı çevirin, orijinal metni okuyun ve sonucu desteklenen bir sesle dinleyin."], ["Her mesajı anlayın.", "Metni yapıştırın veya yazın. Çeviriyi orijinaliyle karşılaştırın, ardından istediğiniz yere kopyalayın."], ["Ne zaman çevrimiçi olacağınızı siz seçin.", "Metinleri ve fotoğrafları çevrimiçi çevirmek için uygun bir ChatGPT hesabı bağlayın. İstediğiniz zaman Çevrimdışı moda dönebilirsiniz."], ["Kendinize göre ayarlayın.", "Hızlı kurulum, çeviri modelleri ve sesler Ayarlar’da bir arada. İhtiyacınız olan dilleri ve indirmeleri seçin."]]};
-const demoCopy={"ru": {"demoLabel": "Kat в движении · Октябрь 2026", "demoTitle": "Два кофе. Один маленький кот.", "demoBody": "Короткая прогулка: настоящий перевод, меню настроек и кот, который куда-то спешит.", "demoNote": "Kat 1.1.0 (73) · 33 секунды · симулятор iPhone · монтаж, ускорение 1,15×. Модели скачаны заранее. Это не замер скорости настоящего iPhone. Звук выключен — его можно включить в плеере.", "demoDownload": "Скачать ролик →"}, "es": {"demoLabel": "Kat en acción · Octubre de 2026", "demoTitle": "Dos cafés. Un pequeño gato.", "demoBody": "Un recorrido breve: una traducción real, los ajustes y un gato con mucho que hacer.", "demoNote": "Kat 1.1.0 (73) · 33 segundos · simulador de iPhone · montaje acelerado a 1,15×. Modelos descargados previamente. No mide la velocidad de un iPhone físico. Sonido desactivado; puedes activarlo en el reproductor.", "demoDownload": "Descargar el vídeo →"}, "tr": {"demoLabel": "Kat iş başında · Ekim 2026", "demoTitle": "İki kahve. Küçük bir kedi.", "demoBody": "Kısa bir tur: gerçek çeviri, Ayarlar ve bir yerlere yetişen bir kedi.", "demoNote": "Kat 1.1.0 (73) · 33 saniye · iPhone Simülatörü · kurgu, 1,15× hızlandırılmış. Modeller önceden indirildi. Gerçek iPhone hız testi değildir. Ses kapalıdır; oynatıcıdan açabilirsiniz.", "demoDownload": "Videoyu indir →"}};
-for(const [locale,values] of Object.entries(demoCopy))Object.assign(copy[locale],values);
-Object.assign(copy.ru,{guide:"Гайд"});Object.assign(copy.es,{guide:"Guía"});Object.assign(copy.tr,{guide:"Kılavuz"});
-Object.assign(copy.ru,{verify:"Android · что нового и SHA-256",macVerify:"Mac Direct · что нового и SHA-256"});Object.assign(copy.es,{verify:"Android · novedades y SHA-256",macVerify:"Mac Direct · novedades y SHA-256"});Object.assign(copy.tr,{verify:"Android · sürüm notları ve SHA-256",macVerify:"Mac Direct · sürüm notları ve SHA-256"});
-const nodes=[...document.querySelectorAll('[data-copy]')];
-copy.en=Object.fromEntries(nodes.map(n=>[n.dataset.copy,n.innerHTML]));
-const selector=document.querySelector('#locale');
-const allowed=['en','ru','es','tr'];
-let lang=new URLSearchParams(location.search).get('language')||'en';
-if(!allowed.includes(lang))lang='en';
-let mode='voice';
-const path=(platform,file)=>`assets/screenshots/1.3.1/${platform}/${lang}/${file}.png`;
-function renderMode(){
- const i=['voice','text','online','settings'].indexOf(mode),file=['01-voice','02-text','03-online','04-setup'][i];
- document.querySelector('#mode-title').textContent=modes[lang][i][0];
- document.querySelector('#mode-description').textContent=modes[lang][i][1];
- document.querySelector('#mode-number').textContent=`0${i+1} / ${mode==='online'?'ChatGPT':copy[lang][mode].toLocaleUpperCase(lang)}`;
- const img=document.querySelector('#detail-shot');img.src=path('iphone',file);img.alt=copy[lang][mode]+' · Kat 1.3.1 · iPhone';
- document.querySelector('#detail-link').href=img.src;
- document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+
+const translations = {
+  "en": {
+    "title": "Offline",
+    "accent": "translator",
+    "description": "Translate speech, text and photos on your device. Download your languages before you leave.",
+    "download": "Download Kat",
+    "film": "Video guide",
+    "platform": "iPhone, iPad, Mac and Android",
+    "steps": "Kat in 44 seconds",
+    "chapters": [
+      "Get ready to go offline",
+      "Ask a question out loud",
+      "Play the translation",
+      "Translate a message",
+      "Show it full screen",
+      "Quick input on Mac"
+    ],
+    "guide": "Read the guide",
+    "inside": "Inside Kat",
+    "modes": [
+      [
+        "Speech",
+        "Ask which platform you need. Play the translation, then swap languages to hear the reply."
+      ],
+      [
+        "Text",
+        "Paste a message or type a reply. Copy the translation straight into your chat."
+      ],
+      [
+        "Photos",
+        "Take a picture of a sign or open a screenshot. Read the translation on the image."
+      ],
+      [
+        "On Mac",
+        "In the direct download, select text and press ⌥1. Press ⌥2 to translate part of your screen."
+      ]
+    ],
+    "gallery": "All screenshots",
+    "mac": "Mac · Direct",
+    "verify": "Release notes and SHA-256",
+    "hint": "On first launch, choose two languages. Kat shows how much you need to download for offline use.",
+    "faq": "Before you go",
+    "questions": [
+      [
+        "What works without internet?",
+        "Once the required files are on your device, you can translate speech, text and images in Offline mode. Download a voice for each language you want to hear."
+      ],
+      [
+        "Do I need a ChatGPT account?",
+        "Only for online translation. With your permission, Auto and Online can send text or an entire image to OpenAI. In Online mode, sending a speech transcript requires separate permission. Audio stays on the device."
+      ],
+      [
+        "Do I need to download a large model?",
+        "It depends on your languages. VoxNexus covers 31 languages and comes with the Android APK. The optional Index 9B model supports more languages on compatible devices. Check the download size in Quick setup."
+      ],
+      [
+        "Which Mac version should I choose?",
+        "The App Store version translates selected text through Services. Choose Direct if you want quick input with ⌥1 and screen capture with ⌥2. Direct requires Apple silicon and macOS 27 or later."
+      ]
+    ]
+  },
+  "ru": {
+    "title": "Переводчик",
+    "accent": "без интернета",
+    "description": "Переводите речь, текст и фотографии прямо на устройстве. Скачайте нужные языки до поездки.",
+    "download": "Скачать Kat",
+    "film": "Видеогид",
+    "platform": "iPhone, iPad, Mac и Android",
+    "steps": "Kat за 44 секунды",
+    "chapters": [
+      "Подготовка к поездке",
+      "Как задать вопрос голосом",
+      "Озвучка перевода",
+      "Перевод сообщения",
+      "Текст на весь экран",
+      "Быстрый ввод на Mac"
+    ],
+    "guide": "Открыть инструкцию",
+    "inside": "Как работает Kat",
+    "modes": [
+      [
+        "Голос",
+        "Спросите, с какой платформы идёт поезд, и включите озвучку. Поменяйте языки местами, чтобы перевести ответ."
+      ],
+      [
+        "Текст",
+        "Вставьте сообщение из переписки или напишите ответ. Готовый перевод можно сразу скопировать в чат."
+      ],
+      [
+        "Фото",
+        "Сфотографируйте вывеску или откройте скриншот. Перевод можно прочитать прямо на снимке."
+      ],
+      [
+        "На Mac",
+        "В версии с сайта выделите текст и нажмите ⌥1. Чтобы перевести часть экрана, нажмите ⌥2 и обведите нужную область."
+      ]
+    ],
+    "gallery": "Все скриншоты",
+    "mac": "Mac · С сайта",
+    "verify": "Что нового и SHA-256",
+    "hint": "При первом запуске выберите два языка. Kat покажет, сколько нужно скачать для работы без интернета.",
+    "faq": "Перед поездкой",
+    "questions": [
+      [
+        "Что работает без интернета?",
+        "После загрузки нужных файлов выберите «Офлайн». Можно переводить речь, текст и надписи на снимках. Если хотите слушать перевод, заранее скачайте голос для нужного языка."
+      ],
+      [
+        "Нужен ли аккаунт ChatGPT?",
+        "Только для онлайн-перевода. В режимах «Авто» и «Онлайн» с вашего согласия текст или целое изображение могут отправляться в OpenAI. В режиме «Онлайн» для отправки расшифровки речи Kat отдельно спросит разрешение. Звук остаётся на устройстве."
+      ],
+      [
+        "Придётся скачивать несколько гигабайт?",
+        "Зависит от языков. VoxNexus поддерживает 31 язык и уже входит в APK для Android. Если нужны другие языки, на совместимых устройствах можно дополнительно скачать Index 9B. Точный размер загрузки виден в «Быстрой настройке»."
+      ],
+      [
+        "Какую версию выбрать для Mac?",
+        "В версии из App Store выделенный текст переводится через меню «Службы». Если хотите открывать быстрый ввод по ⌥1 и переводить область экрана по ⌥2, скачайте Kat с сайта. Для этой версии нужен Mac с чипом Apple и macOS 27 или новее."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Traductor",
+    "accent": "sin conexión",
+    "description": "Traduce voz, texto y fotos en tu dispositivo. Descarga los idiomas que necesites antes de viajar.",
+    "download": "Descargar Kat",
+    "film": "Videoguía",
+    "platform": "iPhone, iPad, Mac y Android",
+    "steps": "Kat en 44 segundos",
+    "chapters": [
+      "Antes de viajar",
+      "Hacer una pregunta por voz",
+      "Escuchar la traducción",
+      "Traducir un mensaje",
+      "Mostrar a pantalla completa",
+      "Entrada rápida en Mac"
+    ],
+    "guide": "Leer la guía",
+    "inside": "Cómo funciona Kat",
+    "modes": [
+      [
+        "Voz",
+        "Pregunta de qué andén sale el tren y reproduce la traducción. Intercambia los idiomas para traducir la respuesta."
+      ],
+      [
+        "Texto",
+        "Pega un mensaje o escribe una respuesta. Copia la traducción y pégala en el chat."
+      ],
+      [
+        "Fotos",
+        "Haz una foto de un cartel o abre una captura. Lee la traducción sobre la imagen."
+      ],
+      [
+        "En Mac",
+        "En la versión de descarga directa, selecciona texto y pulsa ⌥1. Usa ⌥2 para traducir una parte de la pantalla."
+      ]
+    ],
+    "gallery": "Ver las capturas",
+    "mac": "Mac · Descarga directa",
+    "verify": "Novedades y SHA-256",
+    "hint": "Elige dos idiomas al abrir Kat por primera vez. Verás cuánto necesitas descargar para traducir sin conexión.",
+    "faq": "Antes de viajar",
+    "questions": [
+      [
+        "¿Qué funciona sin conexión?",
+        "Tras descargar los archivos, elige «Sin conexión» para traducir voz, texto e imágenes. Descarga una voz para cada idioma que quieras escuchar."
+      ],
+      [
+        "¿Necesito una cuenta de ChatGPT?",
+        "Solo para traducir en línea. Con tu permiso, los modos Auto y En línea pueden enviar texto o una imagen completa a OpenAI. En línea, Kat pide permiso por separado para enviar la transcripción. El audio se queda en tu dispositivo."
+      ],
+      [
+        "¿Cuánto tengo que descargar?",
+        "Depende de los idiomas. VoxNexus admite 31 idiomas y viene en el APK de Android. En dispositivos compatibles, el modelo opcional Index 9B admite más idiomas. Consulta el tamaño en la configuración rápida."
+      ],
+      [
+        "¿Qué versión para Mac elijo?",
+        "La versión del App Store traduce texto seleccionado desde Servicios. La descarga directa ofrece entrada rápida con ⌥1 y traducción de pantalla con ⌥2. Requiere un Mac con chip de Apple y macOS 27 o posterior."
+      ]
+    ]
+  },
+  "tr": {
+    "title": "Çevrimdışı",
+    "accent": "çevirmen",
+    "description": "Konuşmaları, metinleri ve fotoğrafları cihazınızda çevirin. Yola çıkmadan önce gerekli dilleri indirin.",
+    "download": "Kat’ı indir",
+    "film": "Video rehberi",
+    "platform": "iPhone, iPad, Mac ve Android",
+    "steps": "44 saniyede Kat",
+    "chapters": [
+      "Yola çıkmadan önce",
+      "Sesli soru sorma",
+      "Çeviriyi dinleme",
+      "Mesaj çevirme",
+      "Tam ekranda gösterme",
+      "Mac’te hızlı giriş"
+    ],
+    "guide": "Rehberi aç",
+    "inside": "Kat nasıl çalışır?",
+    "modes": [
+      [
+        "Ses",
+        "Trenin hangi perondan kalktığını sorun ve çeviriyi dinletin. Yanıtı çevirmek için dillerin yerini değiştirin."
+      ],
+      [
+        "Metin",
+        "Gelen mesajı yapıştırın veya bir yanıt yazın. Çeviriyi kopyalayıp sohbete yapıştırın."
+      ],
+      [
+        "Fotoğraf",
+        "Bir tabelanın fotoğrafını çekin veya ekran görüntüsü açın. Çeviriyi görselin üzerinde okuyun."
+      ],
+      [
+        "Mac’te",
+        "Siteden indirilen sürümde metni seçip ⌥1 tuşlarına basın. Ekranın bir bölümünü çevirmek için ⌥2 kullanın."
+      ]
+    ],
+    "gallery": "Tüm ekran görüntüleri",
+    "mac": "Mac · Doğrudan indir",
+    "verify": "Sürüm notları ve SHA-256",
+    "hint": "İlk açılışta iki dil seçin. Kat, çevrimdışı kullanım için ne kadar veri indirmeniz gerektiğini gösterir.",
+    "faq": "Yola çıkmadan önce",
+    "questions": [
+      [
+        "İnternet olmadan neler yapabilirim?",
+        "Dosyaları indirdikten sonra Çevrimdışı modunda konuşmaları, metinleri ve resimleri çevirebilirsiniz. Çeviriyi dinlemek istediğiniz diller için ses indirin."
+      ],
+      [
+        "ChatGPT hesabı gerekli mi?",
+        "Yalnızca çevrimiçi çeviri için. Otomatik ve Çevrimiçi modları izninizle metni veya görselin tamamını OpenAI’a gönderebilir. Çevrimiçi modda konuşma dökümünü göndermek için ayrıca izin gerekir. Ses cihazda kalır."
+      ],
+      [
+        "Ne kadar veri indirmem gerekiyor?",
+        "Seçtiğiniz dillere bağlı. Android APK’sına dahil olan VoxNexus 31 dili destekler. Uyumlu cihazlarda daha fazla dil için Index 9B’yi indirebilirsiniz. İndirme boyutunu Hızlı kurulum bölümünde görebilirsiniz."
+      ],
+      [
+        "Hangi Mac sürümünü seçmeliyim?",
+        "App Store sürümünde seçili metni Servisler menüsünden çevirebilirsiniz. ⌥1 ile hızlı giriş ve ⌥2 ile ekran çevirisi için siteden indirin. Bu sürüm Apple çipli bir Mac ve macOS 27 veya üstünü gerektirir."
+      ]
+    ]
+  }
+};
+
+const copy = translations[Kat.lang];
+document.title = 'Kat translator — ' + copy.title + ' ' + copy.accent;
+document.querySelector('[name=description]').content = copy.description;
+document.querySelectorAll('[data-word]').forEach(node => node.textContent = copy[node.dataset.word]);
+document.querySelectorAll('[data-shot]').forEach(img => img.src = Kat.asset(img.dataset.shot));
+document.querySelectorAll('.chapters a').forEach((a,i) => a.querySelector('span').textContent = copy.chapters[i]);
+const cover = document.querySelector('.showreel img');
+cover.src = Kat.poster;
+cover.alt = copy.film;
+document.querySelectorAll('.faq details').forEach((item,i) => {
+  item.querySelector('summary span').textContent = copy.questions[i][0];
+  item.querySelector('p').textContent = copy.questions[i][1];
+});
+
+// The wave is decorative. Keep the curves fixed when the user requests less motion.
+const wave = document.querySelector('.sound');
+for (let i = 0; i < 56; i++) {
+  const t = i / 55;
+  const line = document.createElementNS(wave.namespaceURI, 'path');
+  line.setAttribute('d', `M-20 447 C160 ${470-120*t} 217 ${420+90*t} 300 ${387-145*t} S 517 ${210+624*t} 681 ${415-67*t} S 894 ${100-65*t} 1110 ${270+235*t}`);
+  line.setAttribute('opacity', String(.16 + .48*t));
+  wave.append(line);
 }
-function videoLanguage(){const video=document.querySelector('#kat-demo');if(!video)return;video.setAttribute('aria-label',copy[lang].demoTitle);}
-function render(){
- document.documentElement.lang=lang;selector.value=lang;
- document.querySelector('.mode-tabs').setAttribute('aria-label',copy[lang].sceneLabel);
- nodes.forEach(n=>{n.innerHTML=copy[lang][n.dataset.copy];});
- document.querySelectorAll('[data-guide]').forEach(a=>a.href=lang==='en'?'guide/':`guide/${lang}.html`);
- document.querySelectorAll('[data-gallery]').forEach(a=>a.href=`screenshots/?language=${lang}&platform=${a.dataset.gallery||'iphone'}`);
- document.querySelector('#hero-shot').src=path('iphone','01-voice');
- document.querySelector('#hero-shot').alt=copy[lang].voice+' · Kat 1.3.1 · iPhone';
- document.querySelector('#mac-shot').src=path('mac','01-text');
- document.querySelector('#mac-shot').alt=copy[lang].text+' · Kat 1.3.1 · Mac';
- document.querySelector('meta[name="description"]').content=copy[lang].lead;
- document.title='Kat translator — '+copy[lang].title+' '+copy[lang].titleAccent;
- renderMode();videoLanguage();
+
+const features = [
+  ['iphone-@-voice','iphone'], ['android-@-result','android'],
+  ['iphone-screen','iphone'], ['mac-@-quick','mac']
+].map(([id,platform], i) => ({ id, platform, title: copy.modes[i][0] }));
+const modes = [...document.querySelectorAll('[data-mode]')];
+const shot = document.querySelector('.show-shot');
+const photo = shot.querySelector('img');
+function select(index) {
+  const active = features[index];
+  modes.forEach((button, i) => {
+    button.setAttribute('aria-expanded', String(i === index));
+    document.getElementById('info-' + i).hidden = i !== index;
+  });
+  photo.src = Kat.asset(active.id);
+  photo.alt = active.title;
+  photo.className = active.platform === 'mac' ? 'window' : 'phone ' + active.platform;
+  shot.setAttribute('aria-label', Kat.zoom + ' · ' + active.title);
+  shot.onclick = () => Kat.lightbox(features, index);
+  document.querySelector('.feature .link').href = Kat.url.gallery + '&platform=' + active.platform;
 }
-selector.addEventListener('change',()=>{lang=selector.value;const url=new URL(location.href);url.searchParams.set('language',lang);history.replaceState(null,'',url);render();});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;renderMode();}));
-render();
+modes.forEach((button, i) => {
+  button.querySelector('span').textContent = copy.modes[i][0];
+  document.getElementById('info-' + i).textContent = copy.modes[i][1];
+  button.onclick = () => select(i);
+});
+select(0);

@@ -1,163 +1,96 @@
 'use strict';
 
-const labels = {
-  en: {
-    "mac-paragraphs": "Offline translation preserves paragraphs", "mac-image": "Recognize and translate an imported image", "macNote": "Mac 1.6.0 (build 134): four real screenshots of the revised English interface, including real offline VoxNexus text and image translation.",
-    "ios-paragraphs": "Offline translation preserves paragraphs", "ios-screen": "Translate a screenshot directly on the image", "ios-screen-text": "Copy translated screenshot text", "ios-screen-setup": "Set up screen translation", "ios-shortcuts": "Shortcuts for text, languages and speech", "ios-shortcuts-media": "Shortcuts for screenshots and audio", iosNote: "iPhone 1.6.0: new screenshots show real offline translation and the current English interface. Older localized reference screenshots come from 1.3.1.",
-    settings: 'Settings', androidNote: 'Android 0.7.0 · real offline VoxNexus translation; the three new captures use the English interface and synthetic example text. The four localized reference screens are from Android 0.5.0.',
-    'android-paragraphs': 'Offline translation preserves paragraphs', 'android-draft': 'Draft appears while translation is still running', 'android-complete': 'Completed translation with all three paragraphs',
-    inner: 'Inner display',
-    skip: 'Skip to screenshots', language: 'Language', back: 'Back to Kat', privacy: 'Privacy',
-    title: 'Inside Kat', preview: 'Preview', device: 'Device',
-    intro: 'Choose a device. Open a screenshot to see it at full size.',
-    voice: 'Voice translation', text: 'Text translation', online: 'Sign in with ChatGPT',
-    setup: 'Quick setup', models: 'Translation models', languages: 'Language selection',
-    note: 'Captured in the iOS simulator and the Mac app. The examples use prepared text. The ChatGPT screen shows the app before sign-in.'
-  },
+const text = {
   ru: {
-    "mac-paragraphs": "Офлайн-перевод сохраняет абзацы", "mac-image": "Распознавание и перевод импортированного изображения", "macNote": "Mac 1.6.0 (сборка 134): четыре реальных снимка обновлённого английского интерфейса, включая офлайн-перевод текста и изображения через VoxNexus.",
-    "ios-paragraphs": "Офлайн-перевод сохраняет абзацы", "ios-screen": "Перевод снимка прямо на изображении", "ios-screen-text": "Копирование переведённого текста со снимка", "ios-screen-setup": "Настройка перевода экрана", "ios-shortcuts": "Команды для текста, языков и озвучивания", "ios-shortcuts-media": "Команды для снимков экрана и аудио", iosNote: "iPhone 1.6.0: новые снимки показывают реальный офлайн-перевод и актуальный английский интерфейс. Старые локализованные справочные снимки относятся к 1.3.1.",
-    settings: 'Настройки', androidNote: 'Android 0.7.0: реальный офлайн-перевод VoxNexus; три новых снимка сделаны с английским интерфейсом и учебным текстом. Четыре локализованных справочных снимка относятся к Android 0.5.0.',
-    'android-paragraphs': 'Офлайн-перевод сохраняет абзацы', 'android-draft': 'Черновик появляется ещё до завершения перевода', 'android-complete': 'Готовый перевод со всеми тремя абзацами',
-    inner: 'Внутренний экран',
-    skip: 'К снимкам экрана', language: 'Язык', back: 'Назад к Kat', privacy: 'Конфиденциальность',
-    title: 'Внутри Kat', preview: 'Предварительный показ', device: 'Устройство',
-    intro: 'Выберите устройство. Нажмите на снимок, чтобы открыть его в полном размере.',
-    voice: 'Перевод речи', text: 'Перевод текста', online: 'Вход через ChatGPT',
-    setup: 'Быстрая настройка', models: 'Модели перевода', languages: 'Выбор языков',
-    note: 'Снимки сделаны в симуляторе iOS и в приложении на Mac. Тексты для примеров подготовлены заранее. На экране ChatGPT показан шаг до входа в аккаунт.'
+    device: 'Устройство', note: 'Снимки интерфейса с примерами перевода.', android: 'Перевод на устройстве в Kat 0.7.7.',
+    voice: 'Голосовой перевод', start: 'Выбор языков', text: 'Перевод текста', settings: 'Настройки',
+    type: 'Ввод сообщения', result: 'Перевод сообщения', expanded: 'Перевод на весь экран', setup: 'Быстрая настройка',
+    open: 'Внутренний экран · Kat 1.3.1', quick: 'Готовый ответ', 'quick-entry': 'Быстрый ввод',
+    screen: 'Перевод на снимке', shortcuts: 'Команды iOS', image: 'Перевод изображения'
+  },
+  en: {
+    device: 'Device', note: 'Screenshots with sample translations.', android: 'On-device translation in Kat 0.7.7.',
+    voice: 'Voice translation', start: 'Language pair', text: 'Text translation', settings: 'Settings',
+    type: 'Entering a message', result: 'Translated message', expanded: 'Full-screen translation', setup: 'Quick setup',
+    open: 'Inner display · Kat 1.3.1', quick: 'Translated reply', 'quick-entry': 'Quick input',
+    screen: 'Translated screenshot', shortcuts: 'iOS Shortcuts', image: 'Image translation'
   },
   es: {
-    "mac-paragraphs": "Traducción sin conexión que conserva los párrafos", "mac-image": "Reconocimiento y traducción de una imagen importada", "macNote": "Mac 1.6.0 (compilación 134): cuatro capturas reales de la interfaz actualizada en inglés, con traducción de texto e imágenes sin conexión mediante VoxNexus.",
-    "ios-paragraphs": "Traducción sin conexión que conserva los párrafos", "ios-screen": "Traduce la captura directamente en la imagen", "ios-screen-text": "Copia el texto traducido de la captura", "ios-screen-setup": "Configura la traducción de pantalla", "ios-shortcuts": "Atajos para texto, idiomas y voz", "ios-shortcuts-media": "Atajos para capturas y audio", iosNote: "iPhone 1.6.0: las nuevas capturas muestran traducciones reales sin conexión y la interfaz actual en inglés. Las capturas de referencia localizadas anteriores son de la versión 1.3.1.",
-    settings: 'Ajustes', androidNote: 'Android 0.7.0: traducción real sin conexión con VoxNexus; las tres nuevas capturas muestran la interfaz en inglés y un texto de ejemplo. Las cuatro capturas de referencia localizadas son de Android 0.5.0.',
-    'android-paragraphs': 'Traducción sin conexión que conserva los párrafos', 'android-draft': 'El borrador aparece durante la traducción', 'android-complete': 'Traducción final con los tres párrafos',
-    inner: 'Pantalla interior',
-    skip: 'Ir a las capturas', language: 'Idioma', back: 'Volver a Kat', privacy: 'Privacidad',
-    title: 'Dentro de Kat', preview: 'Vista previa', device: 'Dispositivo',
-    intro: 'Elige un dispositivo. Abre una captura para verla a tamaño completo.',
-    voice: 'Traducción de voz', text: 'Traducción de texto', online: 'Inicio de sesión con ChatGPT',
-    setup: 'Configuración rápida', models: 'Modelos de traducción', languages: 'Selección de idiomas',
-    note: 'Capturas del simulador de iOS y de la app para Mac. Los ejemplos usan textos preparados. La pantalla de ChatGPT muestra la app antes de iniciar sesión.'
+    device: 'Dispositivo', note: 'Capturas con ejemplos de traducción.', android: 'Traducción en el dispositivo con Kat 0.7.7.',
+    voice: 'Traducción de voz', start: 'Par de idiomas', text: 'Traducción de texto', settings: 'Ajustes',
+    type: 'Escribir un mensaje', result: 'Mensaje traducido', expanded: 'Traducción a pantalla completa', setup: 'Configuración rápida',
+    open: 'Pantalla interior · Kat 1.3.1', quick: 'Respuesta traducida', 'quick-entry': 'Entrada rápida',
+    screen: 'Captura traducida', shortcuts: 'Atajos de iOS', image: 'Traducción de imágenes'
   },
   tr: {
-    "mac-paragraphs": "Paragrafları koruyan çevrimdışı çeviri", "mac-image": "İçe aktarılan görseli tanıma ve çevirme", "macNote": "Mac 1.6.0 (derleme 134): güncellenen İngilizce arayüzün dört gerçek ekran görüntüsü; VoxNexus ile çevrimdışı metin ve görsel çevirisi.",
-    "ios-paragraphs": "Paragrafları koruyan çevrimdışı çeviri", "ios-screen": "Ekran görüntüsünü doğrudan görsel üzerinde çevirin", "ios-screen-text": "Çevrilen ekran görüntüsü metnini kopyalayın", "ios-screen-setup": "Ekran çevirisini ayarlayın", "ios-shortcuts": "Metin, dil ve ses için kestirmeler", "ios-shortcuts-media": "Ekran görüntüleri ve ses için kestirmeler", iosNote: "iPhone 1.6.0: yeni görüntüler gerçek çevrimdışı çeviriyi ve güncel İngilizce arayüzü gösterir. Eski yerelleştirilmiş referans görüntüleri 1.3.1 sürümündendir.",
-    settings: 'Ayarlar', androidNote: 'Android 0.7.0: VoxNexus ile gerçek çevrimdışı çeviri. Üç yeni ekran görüntüsünde İngilizce arayüz ve örnek metin kullanılıyor. Dört yerelleştirilmiş referans görüntüsü Android 0.5.0 sürümünden.',
-    'android-paragraphs': 'Paragrafları koruyan çevrimdışı çeviri', 'android-draft': 'Çeviri sürerken taslak görüntülenir', 'android-complete': 'Üç paragrafın tamamını içeren bitmiş çeviri',
-    inner: 'İç ekran',
-    skip: 'Ekran görüntülerine geç', language: 'Dil', back: 'Kat’a dön', privacy: 'Gizlilik',
-    title: 'Kat’a yakından bakın', preview: 'Ön izleme', device: 'Cihaz',
-    intro: 'Bir cihaz seçin. Tam boyutta görmek için ekran görüntüsünü açın.',
-    voice: 'Sesli çeviri', text: 'Metin çevirisi', online: 'ChatGPT ile giriş',
-    setup: 'Hızlı kurulum', models: 'Çeviri modelleri', languages: 'Dil seçimi',
-    note: 'Ekran görüntüleri iOS simülatöründen ve Mac uygulamasından alındı. Örnek metinler önceden hazırlandı. ChatGPT ekranı, oturum açmadan önceki görünümü gösterir.'
+    device: 'Cihaz', note: 'Örnek çevirilerin ekran görüntüleri.', android: 'Kat 0.7.7 ile cihazda çeviri.',
+    voice: 'Sesli çeviri', start: 'Dil seçimi', text: 'Metin çevirisi', settings: 'Ayarlar',
+    type: 'Mesaj yazma', result: 'Çevrilmiş mesaj', expanded: 'Tam ekran çeviri', setup: 'Hızlı kurulum',
+    open: 'İç ekran · Kat 1.3.1', quick: 'Çevrilmiş yanıt', 'quick-entry': 'Hızlı giriş',
+    screen: 'Ekran görüntüsü çevirisi', shortcuts: 'iOS Kestirmeleri', image: 'Görsel çevirisi'
   }
+}[Kat.lang];
+const standard = ['voice','text','start','settings'];
+const sets = {
+  iphone: [...standard,'screen','shortcuts'],
+  'iphone-duo': [...standard,'open'],
+  ipad: standard,
+  android: ['result','expanded','type','settings','setup'],
+  mac: ['text','voice','quick-entry','quick','image']
 };
-// Current Android captures are deliberately English-only; keep older localized screens as reference.
-const androidFeatures = {
-  'android-paragraphs': '01-offline-paragraph-translation.png',
-  'android-draft': '03-progressive-draft.png',
-  'android-complete': '04-three-paragraph-result.png',
+const presets = {
+  iphone:[922,2005], 'iphone-duo':[1140,1659], ipad:[1472,2136], android:[922,2049], mac:[1920,1191],
+  open:[1300,915], quick:[1160,480], 'quick-entry':[1160,480], image:[1800,1125]
 };
-const iosFeatures = {
-  "ios-paragraphs": "02-en-paragraphs-result-with-source.png",
-  "ios-screen-text": "09-en-actual-screen-translation-text.png",
-  "ios-screen-setup": "04-en-screen-shortcut-setup.png",
-  "ios-shortcuts": "06-en-shortcuts-text-speech.png",
-  "ios-shortcuts-media": "07-en-shortcuts-screen-voice.png"
-};
-const macFeatures = {
-  "mac-paragraphs": "134-paragraphs.png",
-  "mac-image": "134-image.png",
-  "languages": "134-languages.png",
-  "models": "134-models.png"
-};
-const devices = {
-  android: [1080, 2400],
-  iphone: [1206, 2622], 'iphone-duo': [1398, 2034], ipad: [2064, 2752], mac: [2880, 1800]
-};
-const language = document.querySelector('#language');
-const buttons = [...document.querySelectorAll('[data-platform]')];
-const gallery = document.querySelector('#gallery');
-const query = new URLSearchParams(location.search);
-const requested = query.get('platform');
-const selected = requested === 'macos-preview' ? 'mac' : requested;
-let device = Object.hasOwn(devices, selected) ? selected : 'iphone';
-language.value = Object.hasOwn(labels, query.get('language')) ? query.get('language') : 'en';
+const english = ['image','screen','shortcuts'];
+const tabs = Array.from(document.querySelectorAll('[data-platform]'));
+const grid = document.getElementById('gallery');
+document.querySelector('h1').textContent = Kat.gallery;
+document.getElementById('platform').setAttribute('aria-label', text.device);
+document.querySelector('.gallery-head .link span').textContent = Kat.guide;
 
-language.closest('label').hidden = false;
-document.querySelector('#platform').hidden = false;
-const template = document.querySelector('#shot');
-
-function render() {
-  const lang = language.value;
-  const copy = { ...labels[lang] };
-  const version = device === 'android' ? '0.7.0 / 0.5.0' : device === 'mac' ? '1.6.0 (134)' : device === 'iphone' ? '1.6.0 / 1.3.1' : '1.3.1';
-  document.querySelector('#version').textContent = version;
-  if (device === 'android') copy.note = copy.androidNote;
-  if (device === 'iphone') copy.note = copy.iosNote;
-  if (device === 'mac') copy.note = copy.macNote;
-  const screenNames = device === 'android' ? [...Object.keys(androidFeatures), 'voice', 'text', 'settings', 'models'] : device === 'mac'
-    ? Object.keys(macFeatures)
-    : ['voice', 'text', 'online', 'setup', 'languages'];
-  if (device === 'iphone') screenNames.unshift(...Object.keys(iosFeatures));
-  if (device === 'iphone-duo') screenNames.push('unfolded-voice', 'unfolded-text', 'unfolded-online');
-  while (gallery.childElementCount > screenNames.length) gallery.lastElementChild.remove();
-  while (gallery.childElementCount < screenNames.length) gallery.append(template.content.cloneNode(true));
-  gallery.querySelector('img').loading = 'eager';
-  const deviceName = buttons.find(button => button.dataset.platform === device).textContent;
-
-  document.documentElement.lang = lang;
-  document.title = copy.title + ' · ' + deviceName + ' · Kat translator ' + version;
-  document.querySelectorAll('[data-label]').forEach(node => { node.textContent = copy[node.dataset.label]; });
-  document.querySelectorAll('[data-home]').forEach(link => { link.href = '../?language=' + lang; });
-  document.querySelector('[data-label="privacy"]').href = '../privacy/#' + (lang === 'ru' ? 'ru' : 'en');
-  document.querySelector('#platform').setAttribute('aria-label', copy.device);
-  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.platform === device)));
-  gallery.classList.toggle('mac', device === 'mac');
-  gallery.classList.toggle('duo', device === 'iphone-duo');
-  [...gallery.children].forEach((figure, index) => {
-    const name = screenNames[index];
-    const unfolded = name.startsWith('unfolded-');
-    const feature = device === 'android' && Object.hasOwn(androidFeatures, name);
-    const iosFeature = device === 'iphone' && Object.hasOwn(iosFeatures, name);
-    const macFeature = device === 'mac' && Object.hasOwn(macFeatures, name);
-    const [width, height] = feature ? [1080, 1920] : unfolded ? [2853, 2007] : devices[device];
-    const caption = unfolded ? copy[name.replace('unfolded-', '')] + ' · ' + copy.inner : copy[name];
-    figure.classList.toggle('unfolded', unfolded);
-    const assetVersion = device === 'android' ? '0.5.0' : device === 'iphone' || device === 'mac' ? '1.3.1' : version;
-    const assetIndex = device === 'android' ? index - Object.keys(androidFeatures).length + 1 : device === 'iphone' ? index - Object.keys(iosFeatures).length + 1 : device === 'mac' ? index - Object.keys(macFeatures).length + 1 : index + 1;
-    const url = feature
-      ? `../assets/screenshots/0.7.0/android/features/en/${androidFeatures[name]}`
-      : iosFeature ? `../assets/screenshots/1.6.0/iphone/features/en/${iosFeatures[name]}`
-      : macFeature ? `../assets/screenshots/1.6.0/mac/features/en/${macFeatures[name]}`
-      : `../assets/screenshots/${assetVersion}/${device}/${lang}/0${assetIndex}-${name}.png`;
-    const img = figure.querySelector('img');
-    figure.id = name;
-    figure.querySelector('a').href = url;
-    figure.querySelector('figcaption').textContent = caption;
-    img.width = width;
-    img.height = height;
-    img.alt = caption + ' · ' + deviceName;
-    img.src = url;
-  });
-  document.querySelector('#status').textContent = deviceName + ' · ' + language.selectedOptions[0].textContent;
+function render(device) {
+  const name = tabs.find(tab => tab.dataset.platform === device).textContent;
+  tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.platform === device)));
+  document.title = Kat.gallery + ' · ' + name + ' · Kat translator';
+  document.getElementById('status').textContent = name + ' · ' + (device === 'android' ? text.android : text.note);
+  grid.dataset.device = device;
+  const items = sets[device].map(key => ({
+    key, id: device + (english.includes(key) ? '-' : '-@-') + key,
+    title: text[key] + (english.includes(key) && Kat.lang !== 'en' ? ' · EN' : '')
+  }));
+  grid.replaceChildren(...items.map((item, index) => {
+    const figure = document.createElement('figure');
+    figure.id = item.key;
+    const [w,h] = presets[item.key] || presets[device];
+    figure.innerHTML = `<button aria-label="${Kat.zoom} · ${item.title}">
+        <img width="${w}" height="${h}" src="${Kat.asset(item.id)}" alt="${item.title}" loading="${index < 3 ? 'eager' : 'lazy'}">
+        <span class="round">${Kat.icon('expand')}</span>
+      </button>
+      <figcaption>${item.title}</figcaption>`;
+    figure.firstElementChild.onclick = () => Kat.lightbox(items, index);
+    return figure;
+  }));
 }
 
-function change() {
+function fromLocation() {
+  const requested = new URLSearchParams(location.search).get('platform');
+  const device = requested === 'macos-preview' ? 'mac' : requested;
+  render(Object.hasOwn(sets, device) ? device : 'iphone');
+  const key = location.hash.slice(1);
+  const old = { languages:'start', online:'settings', setup:'settings', text:'result', voice:'result', 'ios-screen':'screen', 'mac-image':'image', 'unfolded-voice':'open' };
+  const target = document.getElementById(key) || document.getElementById(old[key]);
+  if (target) target.scrollIntoView();
+}
+tabs.forEach(tab => tab.onclick = () => {
+  if (tab.getAttribute('aria-pressed') === 'true') return;
   const url = new URL(location.href);
-  url.searchParams.set('language', language.value);
-  url.searchParams.set('platform', device);
+  url.searchParams.set('language', Kat.lang);
+  url.searchParams.set('platform', tab.dataset.platform);
   url.hash = '';
-  history.replaceState(null, '', url);
-  render();
-}
-
-buttons.forEach(button => button.addEventListener('click', () => {
-  if (device === button.dataset.platform) return;
-  device = button.dataset.platform;
-  change();
-}));
-language.addEventListener('change', change);
-render();
+  try { history.pushState(null, '', url); }
+  catch { location.assign(url); return; }
+  render(tab.dataset.platform);
+});
+window.addEventListener('popstate', fromLocation);
+fromLocation();
