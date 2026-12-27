@@ -1,8 +1,9 @@
 import SwiftUI
 import AppKit
 
-@MainActor final class FixtureDelegate: NSObject, NSApplicationDelegate {
+@MainActor final class FixtureDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     var updater: MacDirectUpdater?
+    @Published var showSettings = false
     private var timer: Timer?
     private var ticks = 0
     private var checked = false
@@ -12,6 +13,7 @@ import AppKit
     private var seenEvents = 0
     private var settledTick: Int?
     private var sawOfferUI = false
+    private var verifiedLater = false
     var root: URL {
         Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
     }
@@ -45,8 +47,9 @@ import AppKit
             // Official Sparkle test path: check immediately following start,
             // not a shortened production timer or forced checks on every launch.
             updater?.fixtureCheckBackgroundAtStart()
-        } else if mode == "opt-out" || mode == "manual-dismiss" || mode == "install" {
+        } else if mode == "opt-out" || mode == "manual-dismiss" || mode == "install" || mode == "install-sheet" {
             guard updater?.automaticChecks == false, updater?.fixtureAutomaticDownload == false, updater?.fixtureAllowsAutomaticUpdates == false else { finish(false); return }
+            showSettings = mode == "install-sheet" || mode == "manual-dismiss"
         }
         let t = Timer(timeInterval: 0.5,repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.step() }
@@ -75,8 +78,15 @@ import AppKit
         let events = updater?.fixtureEvents ?? []
         for event in events.dropFirst(seenEvents) { record(event) }
         seenEvents = events.count
-        if mode == "manual-dismiss", !checked, updater?.canCheck == true {
+        if verifiedLater {
+            if ticks > 60 { finish(false); return }
+            if !NSApp.windows.contains(where: { $0.attachedSheet != nil }) { finish(true) }
+            return
+        }
+        if (mode == "manual-dismiss" || mode == "install-sheet"), !checked,
+           NSApp.windows.contains(where: { $0.attachedSheet != nil }), updater?.canCheck == true {
             checked = true
+            record("CHECK WITH SETTINGS SHEET")
             updater?.check()
         }
         if mode == "install", !checked, updater?.canCheck == true {
@@ -93,7 +103,7 @@ import AppKit
                 updater?.check()
             }
         }
-        if mode != "install" {
+        if mode != "install" && mode != "install-sheet" {
             // On a headless/inactive test Mac the updater window may be created
             // but hidden; inspect only this synthetic app's own controls.
             let controls = NSApp.windows.flatMap { $0.contentView.map(buttons) ?? [] }
@@ -127,18 +137,29 @@ import AppKit
                     later.performClick(nil)
                 }
                 if offered, sawOfferUI, events.contains("ATTENTION build=\(build)"), events.contains("DISMISS build=\(build)"), updater?.canCheck == true {
+                    if mode == "manual-dismiss" {
+                        guard showSettings, NSApp.windows.contains(where: { $0.attachedSheet != nil }) else { finish(false); return }
+                        record("LATER KEPT SETTINGS OPEN")
+                        verifiedLater = true
+                        showSettings = false
+                        return
+                    }
                     if mode == "auto-new-dismiss" { updater?.setAutomaticChecks(false) }
                     finish(mode == "auto-new-dismiss" ? updater?.automaticChecks == false : true)
                     return
                 }
             }
         }
-        if mode == "install", checked {
+        if (mode == "install" || mode == "install-sheet"), checked {
             let controls = NSApp.windows.filter { $0.isVisible }.flatMap { $0.contentView.map(buttons) ?? [] }
             let titles = controls.map(\.title).filter { !$0.isEmpty }.joined(separator: "|")
             if titles != lastButtons { lastButtons = titles; record("BUTTONS "+titles) }
             for b in controls where b.isEnabled && ["Install Update","Install and Relaunch","Install Now"].contains(b.title) {
                 if clicked.insert(ObjectIdentifier(b)).inserted {
+                    if mode == "install-sheet" {
+                        guard showSettings, NSApp.windows.contains(where: { $0.attachedSheet != nil }) else { finish(false); return }
+                        record("SETTINGS OPEN AT "+b.title)
+                    }
                     record("EXPLICIT CLICK "+b.title)
                     b.performClick(nil)
                 }
@@ -152,6 +173,28 @@ import AppKit
     }
 }
 
+private struct FixtureWindow: View {
+    @ObservedObject var delegate: FixtureDelegate
+    let updater: MacDirectUpdater
+
+    var body: some View {
+        Text("Synthetic updater test. No Kat data.").frame(width: 480,height: 240)
+            .sheet(isPresented: $delegate.showSettings, onDismiss: {
+                delegate.record("SETTINGS DISMISSED")
+            }) {
+                NavigationStack {
+                    Form {
+                        MacDirectUpdateControls(updater: updater, blocked: false,
+                                                checkTitle: "Check for Updates…", automaticTitle: "Check automatically",
+                                                identifierPrefix: "settings.updates")
+                    }.formStyle(.grouped).navigationTitle("About")
+                }
+                .background { MacUpdateSettingsAnchor(updater: updater).frame(width: 0, height: 0) }
+                .frame(width: 420, height: 160)
+            }
+    }
+}
+
 @main struct KatMacApp: App {
     nonisolated static var isHostingTests: Bool { false }
     @NSApplicationDelegateAdaptor(FixtureDelegate.self) var delegate
@@ -162,7 +205,7 @@ import AppKit
         delegate.updater = u
     }
     var body: some Scene {
-        WindowGroup { Text("Synthetic updater test. No Kat data.").frame(width: 440,height: 180) }
+        WindowGroup { FixtureWindow(delegate: delegate, updater: updater) }
             .commands {
                 CommandGroup(after: .appInfo) {
                     MacDirectUpdateMenu(updater: updater, blocked: false,

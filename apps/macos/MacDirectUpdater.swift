@@ -25,10 +25,75 @@ import Sparkle
     }
 }
 
+/// AppKit can veto termination before applicationShouldTerminate runs. Hand
+/// control back to Sparkle only after the actual sheet animation has ended.
+@MainActor final class MacUpdateRelaunch {
+    fileprivate let dismissSettings = PassthroughSubject<Void, Never>()
+    private var resume: (() -> Void)?
+    private var sheetObserver: AnyCancellable?
+
+    func postponeIfNeeded(_ install: @escaping () -> Void) -> Bool {
+        guard NSApp.windows.contains(where: { $0.attachedSheet != nil }) else { return false }
+        guard resume == nil else { return true }
+        resume = install
+        sheetObserver = NotificationCenter.default.publisher(for: NSWindow.didEndSheetNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.continueWhenReady() }
+        continueWhenReady()
+        return true
+    }
+
+    private func continueWhenReady() {
+        guard let resume else { return }
+        if NSApp.windows.contains(where: { $0.attachedSheet != nil }) {
+            // Only Kat's settings sheet responds. Wait for the user to finish
+            // other sheets such as file pickers or confirmation dialogs.
+            dismissSettings.send()
+            return
+        }
+        cancel()
+        resume()
+    }
+
+    func cancel() {
+        resume = nil
+        sheetObserver = nil
+    }
+}
+
+/// Scope dismissal to the window actually hosting Settings. A separate
+/// Settings window and a sheet with a nested confirmation are left alone.
+struct MacUpdateSettingsAnchor: NSViewRepresentable {
+    let updater: MacDirectUpdater
+    @Environment(\.dismiss) private var dismiss
+
+    final class Anchor: NSView {
+        var observation: AnyCancellable?
+    }
+    func makeNSView(context: Context) -> Anchor { Anchor() }
+    func updateNSView(_ view: Anchor, context: Context) {
+        view.observation = updater.relaunch.dismissSettings.sink { [weak view, dismiss] in
+            guard let window = view?.window, window.sheetParent != nil,
+                  window.attachedSheet == nil else { return }
+            dismiss()
+        }
+    }
+}
+
 /// Sparkle still validates the feed/item, schedules checks and owns every
 /// download/install confirmation. Only redundant background offers are declined.
 @MainActor private final class MacUpdateReminderDelegate: NSObject, SPUUpdaterDelegate, SPUStandardUserDriverDelegate {
     private let policy = MacUpdateReminderPolicy(defaults: .standard)
+    let relaunch = MacUpdateRelaunch()
+
+    func updater(_ updater: SPUUpdater, shouldPostponeRelaunchForUpdate item: SUAppcastItem,
+                 untilInvokingBlock installHandler: @escaping () -> Void) -> Bool {
+        relaunch.postponeIfNeeded(installHandler)
+    }
+
+    func updater(_ updater: SPUUpdater, didAbortWithError error: Error) {
+        relaunch.cancel()
+    }
     #if KAT_DIRECT_UPDATES_FIXTURE
     var events: [String] = []
     func updater(_ updater: SPUUpdater, willScheduleUpdateCheckAfterDelay delay: TimeInterval) {
@@ -90,6 +155,7 @@ import Sparkle
     @Published private(set) var canCheck = false
     @Published private(set) var automaticChecks = false
     private let reminderDelegate = MacUpdateReminderDelegate()
+    var relaunch: MacUpdateRelaunch { reminderDelegate.relaunch }
     private var controller: SPUStandardUpdaterController?
     private var observation: AnyCancellable?
     private var automaticObservation: AnyCancellable?

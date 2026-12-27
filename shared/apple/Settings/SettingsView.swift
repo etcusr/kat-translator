@@ -92,6 +92,13 @@ struct SettingsView: View {
         .onChange(of: requestedPath) { _, route in path = route }
         .environment(\.locale, L10n.locale)
         .katSheetClose(identifier: "settings.close", maxWidth: 860, maxHeight: 720) { dismiss() }
+        #if os(macOS) && KAT_DIRECT_UPDATES
+        .background {
+            if let macDirectUpdater {
+                MacUpdateSettingsAnchor(updater: macDirectUpdater).frame(width: 0, height: 0)
+            }
+        }
+        #endif
         .onDisappear { if !showLanguageSetup { saveRetention() } }
     }
 

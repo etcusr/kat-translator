@@ -4,7 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 root=$PWD
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
-base="$root/.build/macos-direct-updater"
+# The standalone app must be able to read its own mode and write its result
+# even when the checkout is under a protected folder such as Documents.
+base="${TMPDIR:-/tmp}/kat-direct-updater-tests"
 framework="$root/Dependencies/build/sparkle/2.11.1/Sparkle.xcframework/macos-arm64_x86_64"
 signer="$root/Dependencies/build/sparkle/2.11.1/bin/sign_update"
 mkdir -p "$base"
@@ -135,6 +137,13 @@ run_mode auto-new-dismiss
 run_mode opt-out
 run_mode manual-dismiss
 cp "$fixture/feed/version-2.xml" "$fixture/feed/macos-direct-modern.xml"
-run_mode install
+if [[ "${KAT_TEST_UPDATE_MENU:-0}" == 1 ]]; then
+    run_mode install
+else
+    run_mode install-sheet
+    grep -Fq 'LATER KEPT SETTINGS OPEN' "$fixture/fixture.log"
+    grep -Fq 'SETTINGS OPEN AT Install and Relaunch' "$fixture/fixture.log"
+    grep -Fq 'RELAUNCHED build 2 marker true optOut=true' "$fixture/fixture.log"
+fi
 cat "$fixture/fixture.log"
 echo "Fixture evidence: $fixture"

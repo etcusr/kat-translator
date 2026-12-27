@@ -353,9 +353,17 @@ offer, persistent opt-out, manual override and update installation only after
 native confirmation. The inactive test desktop could not independently exercise
 focus-only quit; the same documented attention callback records that first
 focus, and the persisted seven-day boundary is covered by the policy test. Synthetic build 1 updated to 2 and its test
-preference and explicit opt-out survived relaunch. The native menu's automated dispatch was
-unavailable, so this test used the documented controller API to initiate the
-check. Both appcast and archive signature checks passed with a separate
-ephemeral test key; altered signed bytes were rejected in the CLI checks.
+preference and explicit opt-out survived relaunch. The feed and archive passed signature
+checks with a separate ephemeral test key. Modified files failed verification.
+
+In builds 137 and 138 the About sheet can block relaunch. Close Settings
+and click Install and Relaunch again. The downloaded update remains available.
+
+After the fix, Kat dismisses the settings sheet once installation is confirmed
+and waits for the sheet to finish closing. Choosing Later leaves Settings open.
+Other dialogs wait for the user. The signed fixture updated successfully with
+Settings open on M3 Pro and M1 Max. Setting `KAT_TEST_UPDATE_MENU=1` runs the
+separate menu path, also verified on M3 Pro.
+
 A real Developer ID/notarized Kat upgrade, native menu interaction and
 preservation of real app history/models remain acceptance gates before publication.
