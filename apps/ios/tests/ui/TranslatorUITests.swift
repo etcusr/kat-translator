@@ -49,6 +49,10 @@ final class TranslatorUITests: XCTestCase {
         let add = kat.buttons["shortcut.Kat-preview"]
         XCTAssertTrue(add.waitForExistence(timeout: 4))
         XCTAssertTrue(add.isHittable)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            XCTAssertTrue(kat.staticTexts["shortcut.assignment"].exists)
+            XCTAssertTrue(kat.descendants(matching: .any)["shortcut.edit.Kat-preview"].firstMatch.exists)
+        }
         add.tap()
         guard shortcuts.wait(for: .runningForeground, timeout: 30) else {
             return XCTFail("Shortcuts did not open")
@@ -78,12 +82,14 @@ final class TranslatorUITests: XCTestCase {
         kat.activate()
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         XCTAssertTrue(add.isEnabled)
-        let back = kat.navigationBars.buttons.matching(NSPredicate(format: "label IN %@",
-            ["Настройки", "Settings", "Back", "Назад"])).firstMatch
+        let back = kat.navigationBars.buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
         kat.buttons["settings.iosShortcuts"].tap()
         XCTAssertTrue(kat.buttons["shortcut.Kat-screen"].waitForExistence(timeout: 4))
+        XCTAssertTrue(kat.buttons["shortcut.Kat-preview"].isHittable)
+        XCTAssertTrue(kat.buttons["shortcut.Kat-voice"].exists)
+        XCTAssertTrue(kat.descendants(matching: .any)["shortcut.openKatActions"].firstMatch.isHittable)
     }
 
     #if KAT_PREVIEW_SYSTEM_TEST && KAT_CAMERA_FIXTURE
@@ -1047,64 +1053,37 @@ final class TranslatorUITests: XCTestCase {
         app.activate()
         XCTAssertTrue(app.staticTexts["download-probe-complete"].waitForExistence(timeout: 140))
     }
-    /// Read-only draft changes on a fresh simulator; never submit a download or save user settings.
+    /// One tap in Kat opens the system picker. Leave the user's selection untouched.
     @MainActor func testDefaultTranslationGuideOpensSettings() throws {
         #if targetEnvironment(simulator)
-        guard ProcessInfo.processInfo.environment["KAT_DEFAULT_TRANSLATION_GUIDE"] == "1" else {
-            throw XCTSkip("Opt-in disposable simulator default translation guide validation")
-        }
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["KAT_DEFAULT_TRANSLATION_GUIDE"] == "1")
         continueAfterFailure = false
-        let kat=XCUIApplication()
-        let settingsApp=XCUIApplication(bundleIdentifier:"com.apple.Preferences")
+        let kat = XCUIApplication()
+        let settingsApp = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         defer { kat.terminate(); settingsApp.terminate() }
         kat.launchArguments = ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "en",
-            "-AppleLanguages", "(en)", "-automaticModelLoad", "NO"]
+                               "-AppleLanguages", "(en)", "-automaticModelLoad", "NO"]
         kat.launch()
-        let settings=kat.buttons["Settings"]
-        XCTAssertTrue(settings.waitForExistence(timeout:90))
-        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)
-        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
+        let settings = kat.buttons["settings.open"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: settings)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 60), .completed)
         settings.tap()
-        let guide=kat.buttons["settings.systemTranslation"]
-        XCTAssertTrue(guide.waitForExistence(timeout:10))
-        for _ in 0..<8 where !guide.isHittable { kat.swipeUp() }
-        XCTAssertTrue(guide.isHittable)
-        guide.tap()
-        let path=kat.staticTexts["systemTranslation.path"]
-        XCTAssertTrue(path.waitForExistence(timeout:10))
-        XCTAssertTrue(path.label.contains("Default Apps"),path.label)
-        let modelInfo=kat.staticTexts["systemTranslation.localModels"]
-        XCTAssertTrue(modelInfo.exists)
-        XCTAssertTrue(modelInfo.label.contains("system language packs"))
-        let open=kat.buttons["systemTranslation.openSettings"]
-        for _ in 0..<8 where !open.isHittable { kat.swipeUp() }
-        XCTAssertTrue(open.isHittable)
-        let shot=XCTAttachment(screenshot:kat.screenshot());shot.name="default-translation-guide";shot.lifetime = .keepAlways;add(shot)
-        open.tap()
-        XCTAssertTrue(settingsApp.wait(for:.runningForeground,timeout:15))
-        // Foreground can arrive before Settings has navigated to the requested panel.
-        let direct=settingsApp.navigationBars["Default Apps"].waitForExistence(timeout:12)
-        let target=XCTAttachment(screenshot:settingsApp.screenshot());target.name="default-apps-settings";target.lifetime = .keepAlways;add(target)
-        print("DEFAULT_TRANSLATION_GUIDE_DIRECT",direct)
-        print("DEFAULT_TRANSLATION_GUIDE_SETTINGS_OPENED")
-        if !direct, settingsApp.navigationBars["Settings"].exists {
-            // Validate the documented manual fallback without selecting a default app.
-            let apps=settingsApp.buttons.matching(NSPredicate(format:"label == %@", "Apps")).firstMatch
-            for _ in 0..<8 where !apps.isHittable { settingsApp.swipeUp() }
-            if apps.isHittable {
-                apps.tap()
-                let defaults=settingsApp.buttons.matching(NSPredicate(format:"label == %@", "Default Apps")).firstMatch
-                if defaults.waitForExistence(timeout:8) && defaults.isHittable {
-                    defaults.tap()
-                    let manual=settingsApp.navigationBars["Default Apps"].waitForExistence(timeout:8)
-                    print("DEFAULT_TRANSLATION_GUIDE_MANUAL",manual)
-                    if manual {
-                        let shot=XCTAttachment(screenshot:settingsApp.screenshot());shot.name="default-apps-manual";shot.lifetime = .keepAlways;add(shot)
-                    }
-                }
-            }
+        let row = kat.buttons["settings.systemTranslation"]
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        for _ in 0..<8 where !row.isHittable { kat.swipeUp() }
+        XCTAssertFalse(kat.staticTexts["systemTranslation.path"].exists)
+        XCTAssertTrue(row.isHittable)
+        row.tap()
+        XCTAssertTrue(settingsApp.wait(for: .runningForeground, timeout: 15))
+        // The 27.2 simulator may only expose the Settings root. Check the actual
+        // destination on a paired phone as part of the opt-in device test.
+        let direct = settingsApp.navigationBars["Default Apps"].waitForExistence(timeout: 12)
+        print("DEFAULT_TRANSLATION_GUIDE_DIRECT", direct)
+        if !direct {
+            XCTAssertTrue(settingsApp.navigationBars["Settings"].exists)
         }
-        // No app selection or permission changes.
         #else
         throw XCTSkip("Simulator only")
         #endif
@@ -1241,7 +1220,7 @@ final class TranslatorUITests: XCTestCase {
         }
         kat.launchArguments=["-languageSetupCompleted","YES","-appInterfaceLanguage","en","-AppleLanguages","(en)","-automaticModelLoad","NO"]
         kat.launch()
-        let settings=kat.buttons["Settings"]
+        let settings=kat.buttons["settings.open"]
         XCTAssertTrue(settings.waitForExistence(timeout:90))
         let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true AND hittable == true"),object:settings)
         XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:90),.completed)
@@ -4265,3 +4244,117 @@ final class TranslatorUITests: XCTestCase {
         app.buttons["Готово"].tap()
     }
 }
+
+#if !targetEnvironment(simulator)
+extension TranslatorUITests {
+    /// Use a test phone with English menus. This opens Settings without changing the default.
+    @MainActor func testDefaultTranslationDestinationOnDevice() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["KAT_DEFAULT_TRANSLATION_GUIDE"] == "1")
+        continueAfterFailure = false
+        let kat = XCUIApplication()
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        kat.launch()
+        let open = kat.buttons["settings.open"]
+        XCTAssertTrue(open.waitForExistence(timeout: 45))
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: open)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 60), .completed)
+        open.tap()
+        let row = kat.buttons["settings.systemTranslation"]
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 15))
+        XCTAssertTrue(settings.navigationBars["Default Apps"].waitForExistence(timeout: 12))
+        let translation = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Translation")).firstMatch
+        XCTAssertTrue(translation.waitForExistence(timeout: 8))
+        translation.tap()
+        let choice = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Kat translator")).firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 8))
+        kat.activate()
+    }
+
+    /// Opt in on a test phone with English menus, Kat as default and languages installed.
+    /// Exercise the system sheet outside Kat without writing to the clipboard.
+    @MainActor func testSystemTranslationInSafari() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["KAT_PROVIDER_SAFARI_TEST"] == "1")
+        continueAfterFailure = false
+        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        browser.open(try XCTUnwrap(URL(string: "https://example.com/")))
+        let heading = browser.webViews.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Example Domain")).firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout: 15))
+        heading.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).press(forDuration: 1)
+        let translate = browser.menuItems["Translate"].firstMatch
+        if !translate.waitForExistence(timeout: 2), browser.buttons["Next Page"].firstMatch.exists {
+            browser.buttons["Next Page"].firstMatch.tap()
+        }
+        XCTAssertTrue(translate.waitForExistence(timeout: 4))
+        translate.tap()
+
+        let source = browser.staticTexts["selection.source"]
+        let result = browser.staticTexts["selection.result"]
+        XCTAssertTrue(source.waitForExistence(timeout: 10))
+        XCTAssertFalse(source.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        XCTAssertTrue(result.waitForExistence(timeout: 15))
+        XCTAssertFalse(result.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        XCTAssertTrue(browser.buttons["selection.copy"].isHittable)
+        XCTAssertFalse(browser.buttons["selection.replace"].exists)
+        let close = browser.buttons.matching(NSPredicate(format: "label ==[c] %@", "close"))
+        XCTAssertEqual(close.count, 1)
+        close.element.tap()
+        XCTAssertTrue(result.waitForNonExistence(timeout: 6))
+    }
+}
+#endif
+
+#if targetEnvironment(simulator)
+extension TranslatorUITests {
+    /// Opt in on a clean simulator with the provider embedded. This persists a decline.
+    @MainActor func testDeclineDefaultTranslation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["KAT_PROVIDER_OFFER_TEST"] == "1")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += ["-languageSetupCompleted", "YES", "-appInterfaceLanguage", "en",
+                                "-AppleLanguages", "(en)", "-automaticModelLoad", "NO"]
+        let text = app.segmentedControls.buttons["Text"]
+        let prompt = app.staticTexts["systemTranslation.offer"]
+        let open = app.buttons["systemTranslation.accept"]
+        let decline = app.buttons["systemTranslation.dismiss"]
+        let editor = app.textViews["Original text"]
+
+        func launchText() {
+            app.launch()
+            XCTAssertTrue(text.waitForExistence(timeout: 45))
+            let ready = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: text)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 60), .completed)
+            if !text.isSelected {
+                XCTAssertFalse(prompt.exists)
+                text.tap()
+            }
+            XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        }
+
+        launchText()
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        XCTAssertTrue(open.isHittable && decline.isHittable)
+        editor.tap()
+        XCTAssertTrue(prompt.waitForNonExistence(timeout: 5))
+        app.terminate()
+        launchText()
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        decline.tap()
+        XCTAssertTrue(prompt.waitForNonExistence(timeout: 5))
+        app.terminate()
+        launchText()
+        XCTAssertFalse(prompt.exists || open.exists || decline.exists)
+        app.buttons["settings.open"].tap()
+        let help = app.buttons["settings.systemTranslation"]
+        XCTAssertTrue(help.waitForExistence(timeout: 10))
+        XCTAssertTrue(help.isHittable)
+        XCTAssertFalse(app.staticTexts["systemTranslation.path"].exists)
+    }
+}
+#endif

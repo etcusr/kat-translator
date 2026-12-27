@@ -10,26 +10,22 @@ private struct ShortcutInstallRow: View {
     let name: String
     let title: String
     let symbol: String?
-    var detail: String? = nil
-    var showAssignmentHint = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var opening = false
-    @State private var opened = false
     @State private var needsShare = false
 
     private var file: URL? { Bundle.main.url(forResource: name, withExtension: "shortcut") }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
-                    heading.fixedSize(horizontal: true, vertical: false)
-                    Spacer(minLength: 0)
-                    addButton.fixedSize()
-                }
-                VStack(alignment: .leading, spacing: 8) { heading; addButton }
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                heading.frame(maxWidth: .infinity, alignment: .leading)
+                addButton.fixedSize(horizontal: true, vertical: false)
             }
-            if let detail { Text(detail).font(.subheadline).foregroundStyle(.secondary) }
             if needsShare, let file {
                 Text(L10n.text("В меню «Поделиться» выберите «Команды» и подтвердите добавление."))
                     .font(.subheadline)
@@ -39,11 +35,6 @@ private struct ShortcutInstallRow: View {
                 }
                 .buttonStyle(.borderless)
                 .accessibilityIdentifier("shortcut.share." + name)
-            }
-            if showAssignmentHint && opened && UIDevice.current.userInterfaceIdiom == .phone {
-                Text(ShortcutHelp.assignment).font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("shortcut.assignment")
             }
         }
         .padding(.vertical, 4)
@@ -76,7 +67,6 @@ private struct ShortcutInstallRow: View {
                 UIApplication.shared.open(file, options: [:]) { accepted in
                     opening = false
                     needsShare = !accepted
-                    opened = accepted
                 }
             } label: {
                 Text(L10n.text("Добавить")).font(.subheadline.weight(.semibold))
@@ -93,68 +83,117 @@ private struct ShortcutInstallRow: View {
 }
 
 struct ScreenShortcutSection: View {
+    @State private var couldNotOpen = false
+
     var body: some View {
         Section {
-            if #available(iOS 18.4, *), SystemTranslationHelp.isIncluded {
-                NavigationLink { SystemTranslationHelp() } label: {
-                    SettingsCategoryLabel(title: L10n.text("Перевод выделенного текста"), symbol: "text.quote", color: .teal)
+            if #available(iOS 18.4, *), DefaultTranslationSettings.isIncluded {
+                SystemTranslationSettingsButton(couldNotOpen: $couldNotOpen)
+                    .buttonStyle(.plain)
+                if couldNotOpen {
+                    Text(DefaultTranslationSettings.path)
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("systemTranslation.path")
                 }
-                .accessibilityIdentifier("settings.systemTranslation")
             }
             NavigationLink { ScreenTranslationHelp() } label: {
-                SettingsCategoryLabel(title: L10n.text("Перевод экрана"), symbol: "viewfinder", color: .blue)
+                SettingsCategoryLabel(title: L10n.text("Перевод экрана"), symbol: "viewfinder", color: .blue,
+                    subtitle: UIDevice.current.userInterfaceIdiom == .phone
+                        ? L10n.text("Кнопка действия · Kat-preview") : nil)
             }.accessibilityIdentifier("settings.screenTranslation")
             NavigationLink { ShortcutHelp() } label: {
-                SettingsCategoryLabel(title: UIDevice.current.userInterfaceIdiom == .phone
-                    ? L10n.text("Кнопка действия и другие команды") : L10n.text("Быстрые команды"),
-                    symbol: "bolt.circle.fill", color: .indigo)
+                SettingsCategoryLabel(title: L10n.text("Быстрые команды"), symbol: "bolt.circle.fill", color: .indigo)
             }.accessibilityIdentifier("settings.iosShortcuts")
         }
     }
 }
 
-/// ExtensionKit's public entry point is optional in local/test build profiles.
 @available(iOS 18.4, *)
-private struct SystemTranslationHelp: View {
-    static var isIncluded: Bool {
-        FileManager.default.fileExists(atPath: Bundle.main.bundleURL
-            .appendingPathComponent("Extensions/KatTranslationProvider.appex").path)
+private enum DefaultTranslationSettings {
+    static let handledKey = "systemTranslationOfferHandled"
+    // The provider is optional in local and test builds.
+    static let isIncluded = FileManager.default.fileExists(atPath: Bundle.main.bundleURL
+        .appendingPathComponent("Extensions/KatTranslationProvider.appex").path)
+    static var path: String {
+        L10n.text("Настройки → Приложения → Приложения по умолчанию → Перевод → Kat translator.")
     }
-    @Environment(\.openURL) private var openURL
+}
+
+/// A suggestion for an idle Text tab. iOS owns the choice. Remember only that
+/// the suggestion was handled, never assume that Kat is the active translator.
+@available(iOS 18.4, *)
+struct SystemTranslationOffer: View {
+    @AppStorage(DefaultTranslationSettings.handledKey) private var handled = false
     @State private var couldNotOpen = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        List {
-            Section {
-                Label(L10n.text("Выберите Kat переводчиком по умолчанию"), systemImage: "1.circle")
-                Text(L10n.text("Настройки → Приложения → Приложения по умолчанию → Перевод → Kat translator."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("systemTranslation.path")
-                Button {
-                    guard let url = URL(string: UIApplication.openDefaultApplicationsSettingsURLString) else {
-                        couldNotOpen = true; return
+        if !handled && DefaultTranslationSettings.isIncluded {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.text("Сделать Kat переводчиком по умолчанию?"))
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("systemTranslation.offer")
+                Text(couldNotOpen ? DefaultTranslationSettings.path :
+                    L10n.text("В настройках выберите «Перевод» → Kat translator."))
+                    .font(.footnote).foregroundStyle(.secondary)
+                let actions = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                    : AnyLayout(HStackLayout(spacing: 16))
+                actions {
+                    SystemTranslationSettingsButton(couldNotOpen: $couldNotOpen, compact: true)
+                    Button { handled = true } label: {
+                        Text(L10n.text("Нет, спасибо")).foregroundStyle(.secondary)
+                            .frame(minHeight: 44).contentShape(Rectangle())
                     }
-                    openURL(url) { accepted in couldNotOpen = !accepted }
-                } label: {
-                    Label(L10n.text("Открыть приложения по умолчанию"), systemImage: "gearshape")
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("systemTranslation.dismiss")
                 }
-                .accessibilityIdentifier("systemTranslation.openSettings")
-                if couldNotOpen {
-                    Text(L10n.text("Не удалось открыть настройки. Используйте путь выше."))
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-                Label(L10n.text("Выделите текст в другом приложении и нажмите «Перевести», если этот пункт доступен."), systemImage: "2.circle")
-                Label(L10n.text("Чтобы заменить выделение, подтвердите действие в окне перевода."), systemImage: "3.circle")
+                .font(.subheadline.weight(.medium))
             }
-            Section {
-                Text(L10n.text("Перевод выделения использует системные языковые пакеты Apple, отдельно от моделей Kat и ChatGPT. При необходимости окно предложит скачать языки."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("systemTranslation.localModels")
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 4)
+            .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 16))
+        }
+    }
+}
+
+@available(iOS 18.4, *)
+private struct SystemTranslationSettingsButton: View {
+    @Binding var couldNotOpen: Bool
+    var compact = false
+    @AppStorage(DefaultTranslationSettings.handledKey) private var handled = false
+    @State private var opening = false
+
+    var body: some View {
+        Button {
+            guard !opening else { return }
+            guard let url = URL(string: UIApplication.openDefaultApplicationsSettingsURLString) else {
+                couldNotOpen = true
+                return
+            }
+            opening = true
+            UIApplication.shared.open(url, options: [:]) { accepted in
+                opening = false
+                couldNotOpen = !accepted
+                if accepted { handled = true }
+            }
+        } label: {
+            if compact {
+                Text(L10n.text("Открыть настройки")).frame(minHeight: 44)
+            } else {
+                HStack(spacing: 8) {
+                    SettingsCategoryLabel(title: L10n.text("Переводчик по умолчанию"),
+                        symbol: "text.quote", color: .teal, subtitle: L10n.text("Перевод → Kat translator"))
+                    Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary).accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+                .accessibilityHint(L10n.text("Открыть приложения по умолчанию"))
             }
         }
-        .katSettingsList()
-        .navigationTitle(L10n.text("Перевод выделенного текста"))
-        .navigationBarTitleDisplayMode(.inline)
+        .disabled(opening)
+        .accessibilityIdentifier(compact ? "systemTranslation.accept" : "settings.systemTranslation")
     }
 }
 
@@ -197,24 +236,29 @@ private struct ScreenTranslationHelp: View {
             Section {
                 ShortcutInstallRow(name: "Kat-preview", title: L10n.text("Перевод экрана"), symbol: nil)
                 ScreenshotPicker()
-            }
-            // Keep both ways to translate a screen before the long setup guide,
-            // especially when accessibility text makes each instruction a page.
-            Section {
+            } footer: {
                 Text(L10n.text("Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                Label(L10n.text("Нажмите «Добавить» и подтвердите добавление в «Командах»."), systemImage: "1.circle")
-                if UIDevice.current.userInterfaceIdiom == .phone {
-                    Label(ShortcutHelp.assignment, systemImage: "2.circle")
-                    Label(L10n.text("Оставьте нужный экран открытым и удерживайте кнопку действия. Если iOS запросит доступ, проверьте снимок перед отправкой в Kat."), systemImage: "3.circle")
+            }
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                Section {
+                    Label(L10n.text("Настройки iPhone → Кнопка действия"), systemImage: "gearshape")
+                    Text(L10n.text("Смахните до «Быстрой команды» и выберите Kat-preview. Удерживайте кнопку для перевода экрана."))
+                        .font(.subheadline)
+                        .accessibilityIdentifier("shortcut.assignment")
+                }
+            }
+            Section {
+                // Open the editor only on request. Do not execute a screenshot shortcut
+                // or infer that the user saved it from a successful import handoff.
+                if let url = URL(string: "shortcuts://open-shortcut?name=Kat-preview") {
+                    Link(destination: url) {
+                        Label(L10n.text("Открыть Kat-preview в «Командах»"), systemImage: "arrow.up.right")
+                    }
+                    .accessibilityIdentifier("shortcut.edit.Kat-preview")
                 }
                 DisclosureGroup(L10n.text("Как поставить значок Kat")) {
                     Text(L10n.text("После добавления нажмите стрелку рядом с Kat-preview, затем «Выбрать значок» → «Приложения» → Kat translator."))
                         .font(.subheadline)
-                    if let url = URL(string: "shortcuts://open-shortcut?name=Kat-preview") {
-                        Link(L10n.text("Открыть Kat-preview в «Командах»"), destination: url)
-                            .accessibilityIdentifier("shortcut.edit.Kat-preview")
-                    }
                 }
             }
         }.katSettingsList()
@@ -224,38 +268,41 @@ private struct ScreenTranslationHelp: View {
 }
 
 struct ShortcutHelp: View {
-    static var assignment: String {
-        L10n.text("После добавления откройте «Настройки» iPhone → «Кнопка действия». Смахните до «Быстрой команды», нажмите кнопку под ней и выберите Kat-preview.")
-    }
-
     var body: some View {
         List {
             Section {
-                NavigationLink { ScreenTranslationHelp() } label: {
-                    SettingsCategoryLabel(title: L10n.text("Перевод экрана"), symbol: "viewfinder", color: .blue)
-                }.accessibilityIdentifier("settings.screenTranslation")
+                LabeledContent(L10n.text("Действия Kat")) {
+                    ShortcutsLink()
+                        .shortcutsLinkStyle(.darkOutline)
+                        .accessibilityIdentifier("shortcut.openKatActions")
+                }
             }
             Section {
-                Label(L10n.text("Открыть текст в Kat"), systemImage: "text.quote")
-                Text(L10n.text("В «Командах» добавьте действие «Открыть текст в Kat» после действия, которое возвращает текст. Kat откроется с оригиналом; нажмите «Перевести»."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                Label(L10n.text("Поменять языки Kat местами"), systemImage: "arrow.left.arrow.right")
-                Text(L10n.text("Команда меняет направление как кнопка со стрелками. Если Kat занята, дождитесь завершения текущей работы и закрытия камеры."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                Label(L10n.text("Озвучить последний перевод Kat"), systemImage: "speaker.wave.2")
-                Text(L10n.text("Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                ShortcutsLink()
-                    .shortcutsLinkStyle(.darkOutline)
-                    .accessibilityIdentifier("shortcut.openKatActions")
+                ShortcutInstallRow(name: "Kat-preview", title: L10n.text("Перевод экрана"), symbol: nil)
+                ShortcutInstallRow(name: "Kat-screen", title: L10n.text("Снимок в Kat"), symbol: "viewfinder")
+                ShortcutInstallRow(name: "Kat-voice", title: L10n.text("Аудиофайл"), symbol: "waveform")
             }
             Section {
-                ShortcutInstallRow(name: "Kat-screen", title: L10n.text("Перевести снимок экрана в Kat"),
-                    symbol: "viewfinder",
-                    detail: L10n.text("Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения."))
-                ShortcutInstallRow(name: "Kat-voice", title: L10n.text("Перевести голосовое сообщение в Kat"),
-                    symbol: "waveform",
-                    detail: L10n.text("Выберите «Поделиться» у аудиофайла и передайте его в Kat. Распознавание и перевод файла выполняются на устройстве."))
+                DisclosureGroup(L10n.text("Что умеют команды Kat")) {
+                    Label("Kat-preview", systemImage: "rectangle.on.rectangle")
+                    Text(L10n.text("Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Label("Kat-screen", systemImage: "viewfinder")
+                    Text(L10n.text("Снимок экрана → Перевести снимок экрана в Kat. Можно увеличить перевод или скопировать текст. Отправка снимка в ChatGPT требует подтверждения."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Label("Kat-voice", systemImage: "waveform")
+                    Text(L10n.text("Выберите «Поделиться» у аудиофайла и передайте его в Kat. Распознавание и перевод файла выполняются на устройстве."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Label(L10n.text("Открыть текст в Kat"), systemImage: "text.quote")
+                    Text(L10n.text("В «Командах» добавьте действие «Открыть текст в Kat» после действия, которое возвращает текст. Kat откроется с оригиналом; нажмите «Перевести»."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Label(L10n.text("Поменять языки Kat местами"), systemImage: "arrow.left.arrow.right")
+                    Text(L10n.text("Команда меняет направление как кнопка со стрелками. Если Kat занята, дождитесь завершения текущей работы и закрытия камеры."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Label(L10n.text("Озвучить последний перевод Kat"), systemImage: "speaker.wave.2")
+                    Text(L10n.text("Команда воспроизводит последний готовый текстовый или голосовой перевод текущего сеанса, если голос уже установлен. Она не включает микрофон."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
             }
         }
         .katSettingsList()

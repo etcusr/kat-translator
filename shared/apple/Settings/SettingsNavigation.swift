@@ -83,6 +83,7 @@ struct SettingsCategoryLabel: View {
     let symbol: String
     let color: Color
     var value: String? = nil
+    var subtitle: String? = nil
     var showsChevron = false
     #if os(iOS)
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -99,8 +100,10 @@ struct SettingsCategoryLabel: View {
         title = page.title; symbol = page.symbol; color = page.color
         showsChevron = Self.defaultChevron
     }
-    init(title: String, symbol: String, color: Color, value: String? = nil, showsChevron: Bool? = nil) {
+    init(title: String, symbol: String, color: Color, value: String? = nil,
+         showsChevron: Bool? = nil, subtitle: String? = nil) {
         self.title = title; self.symbol = symbol; self.color = color
+        self.subtitle = subtitle
         self.value = value; self.showsChevron = showsChevron ?? Self.defaultChevron
     }
     private var stackValue: Bool {
@@ -116,7 +119,12 @@ struct SettingsCategoryLabel: View {
                 .foregroundStyle(.white).frame(width: 30, height: 30)
                 .background(color, in: RoundedRectangle(cornerRadius: 7))
                 .accessibilityHidden(true)
-            if let value, stackValue {
+            if let subtitle {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).foregroundStyle(.primary)
+                    Text(subtitle).font(.footnote).foregroundStyle(.secondary)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            } else if let value, stackValue {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).foregroundStyle(.primary)
                     Text(value).foregroundStyle(.secondary)

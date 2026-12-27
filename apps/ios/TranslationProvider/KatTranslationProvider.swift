@@ -11,8 +11,35 @@ import UIKit
 struct KatTranslationProvider: TranslationUIProviderExtension {
     var body: some TranslationUIProviderExtensionScene {
         TranslationUIProviderSelectedTextScene { context in
-            let text = context.inputText.map { String($0.characters) } ?? ""
-            return SelectionView(text: text, context: context).id(text)
+            SelectionContent(context: context)
+        }
+    }
+}
+
+/// The scene can be created before the host delivers the selection over XPC.
+/// Read the observable property in a view body so late and subsequent selections
+/// both replace the previous view, cancelling its work and discarding its result.
+private struct SelectionContent: View {
+    let context: any TranslationUIProviderContext
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                // iOS supplies the sheet's Close control. Only an explicit replacement
+                // should return a translation to the host application.
+                Label(L10n.text("Перевод на устройстве"), systemImage: "globe")
+                    .foregroundStyle(.secondary).font(.subheadline)
+                if let input = context.inputText {
+                    let text = String(input.characters)
+                    if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Text(L10n.text("Выделенный текст недоступен."))
+                    } else {
+                        SelectionView(text: text, context: context).id(text)
+                    }
+                } else {
+                    ProgressView()
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding()
         }
     }
 }
@@ -31,6 +58,7 @@ private struct SelectionView: View {
     @State private var automaticSource = true
     @AppStorage("selectionPreferredTargetLanguage") private var preferredTarget = ""
     @State private var ready = false
+    @State private var reload = 0
 
     private func name(_ code: String) -> String {
         Locale.current.localizedString(forLanguageCode: code) ?? code
@@ -71,45 +99,46 @@ private struct SelectionView: View {
         }.accessibilityLabel(title).accessibilityValue(source && automaticSource ? L10n.text("Авто") : name(pair[keyPath: key]))
     }
 
+    private var originalText: some View {
+        Text(verbatim: text).lineLimit(3).foregroundStyle(.secondary)
+            .accessibilityIdentifier("selection.source")
+    }
+
     private var preferredLanguages: [String] {
         Locale.preferredLanguages.compactMap { Locale.Language(identifier: $0).languageCode?.identifier }
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
+            if !ready {
+                ProgressView()
+            } else if choices.count < 2 {
+                originalText
+                Text(L10n.text("Языки не найдены"))
+                Button(L10n.text("Проверить снова")) { reload += 1 }
+            } else {
                 HStack {
-                    Label(L10n.text("Перевод на устройстве"), systemImage: "globe")
-                        .foregroundStyle(.secondary).font(.subheadline)
-                    Spacer()
-                    Button(L10n.text("Готово")) { context.finish(translation: nil) }
+                    menu(\.source, L10n.text("С языка"))
+                    Button {
+                        pair.reverse()
+                        automaticSource = false
+                        preferredTarget = pair.target
+                    } label: {
+                        Image(systemName: "arrow.left.arrow.right").frame(width: 44, height: 44)
+                    }.accessibilityLabel(L10n.text("Поменять языки местами"))
+                        .disabled(pair.source.isEmpty || pair.target.isEmpty)
+                    menu(\.target, L10n.text("На язык"))
                 }
-                if !ready { ProgressView() }
-                else if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || choices.count < 2 {
-                    Text(L10n.text("Не удалось перевести выделенный текст."))
+                originalText
+                if pair.source.isEmpty || pair.target.isEmpty || pair.source == pair.target {
+                    Text(L10n.text("Выберите язык"))
                 } else {
-                    HStack {
-                        menu(\.source, L10n.text("С языка"))
-                        Button {
-                            pair.reverse()
-                            automaticSource = false
-                            preferredTarget = pair.target
-                        } label: {
-                            Image(systemName: "arrow.left.arrow.right").frame(width: 44, height: 44)
-                        }.accessibilityLabel(L10n.text("Поменять языки местами"))
-                            .disabled(pair.source.isEmpty || pair.target.isEmpty)
-                        menu(\.target, L10n.text("На язык"))
-                    }
-                    Text(verbatim: text).lineLimit(3).foregroundStyle(.secondary)
-                    if pair.source.isEmpty || pair.target.isEmpty || pair.source == pair.target {
-                        Text(L10n.text("Выберите язык"))
-                    } else {
-                        LocalResult(pair: pair, text: text, context: context).id(pair)
-                    }
+                    LocalResult(pair: pair, text: text, context: context).id(pair)
                 }
-            }.frame(maxWidth: .infinity, alignment: .leading).padding()
+            }
         }
-        .task {
+        .task(id: reload) {
+            ready = false
             let languages = await translationLanguages()
             guard !Task.isCancelled else { return }
             choices = Set(languages.compactMap { $0.languageCode?.identifier })
@@ -150,6 +179,7 @@ private struct LocalResult: View {
                 Button(L10n.text("Перевести")) { start() }
             case .finished(let value):
                 Text(verbatim: value).font(.title3).textSelection(.enabled)
+                    .accessibilityIdentifier("selection.result")
                 Button {
                     guard context.inputText.map({ String($0.characters) }) == text else { return }
                     // Copy only on explicit tap, never read the system clipboard.
@@ -158,12 +188,12 @@ private struct LocalResult: View {
                 } label: {
                     Label(copied ? L10n.text("Скопировано") : L10n.text("Копировать"),
                           systemImage: copied ? "checkmark" : "doc.on.doc")
-                }.buttonStyle(.bordered)
+                }.buttonStyle(.bordered).accessibilityIdentifier("selection.copy")
                 if context.allowsReplacement {
                     Button(L10n.text("Заменить выделение")) {
                         guard context.allowsReplacement, context.inputText.map({ String($0.characters) }) == text else { return }
                         context.finish(translation: AttributedString(value))
-                    }.buttonStyle(.borderedProminent)
+                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("selection.replace")
                 }
             }
         }

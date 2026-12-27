@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**27 December 2026 · [iOS selection translation](benchmarks/ios-system-selection-2026-12-27/README.ru.md).** With Kat set as the default translation app, the system sheet now picks up text delivered after the sheet opens. It offers replacement only in editable fields. The system close button dismisses the sheet without changing the original. The empty Text tab offers to open Default Apps once. The same link stays available in Kat settings under **Default translation app**. **Screen translation** includes Action Button setup and a link to Kat-preview in Shortcuts. **Shortcuts** puts Kat actions and the three signed templates first. Verified selection, replacement and the Default Apps destination on iPhone 17 Pro with development build 1.6.4 (145). No Store submission.
+
 **27 December 2026 · [macOS Direct 1.6.4 (139)](publication/macos-direct-1.6.4-2026-12-27.md).** Kat closes Settings when you click Install and Relaunch. When upgrading from build 137 or 138, close Settings manually.
 
 **27 December 2026 · [Windows Direct Preview 0.1.1 (48)](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48).** After confirmation, Kat closes Settings and quits when Windows opens Setup. In build 47, use Quit Kat from the menu. Tested 47 → 48 on Windows 11 Arm and under x64 emulation.
@@ -417,6 +419,16 @@ Third-party model sources are used without our own hosting at this stage: 10 OPU
 In the sources the main bundle ID is **`app.kattranslator`** and the extension is **`app.kattranslator.downloads`**. The development candidate 0.5.15 / build 45 with the new ID was signed successfully through Xcode; the strict signature check and 98 validation tests passed. The app profile is valid until 14.10.2027 (Europe/Moscow), increased-memory-limit is kept; the extension was signed with a wildcard development profile at that time. [Details and next step](maintenance/apple-signing-2026-10-14.md).
 
 The build 45 signing candidate is kept separately in `dist/ios/signing-candidates/`; it was not installed. Instead, the new `app.kattranslator` app was installed as build 46 with data migration. The old `org.openoffline.translator.prototype` is kept. The App Store Connect record was created for iOS/macOS; no TestFlight upload had been done at that time. Mac/Android IDs did not change in that step.
+
+## Versions in this checkout
+
+The table shows the project defaults. A signed test build can supply its own version through `KAT_IOS_HOST_INFO_PLIST`. The app and both extensions use that same version.
+
+| Target | Project default | Source |
+|---|---|---|
+| Android | **0.7.9 / code39** | `apps/android/app/build.gradle.kts` |
+| iPhone | **1.6.0 / build132** | `apps/ios/Info.plist` |
+| Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Releases
 

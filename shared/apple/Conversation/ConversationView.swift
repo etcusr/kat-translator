@@ -1105,6 +1105,12 @@ struct ConversationView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     languageControls
                     if input == .text {
+                        #if os(iOS)
+                        if #available(iOS 18.4, *), typedText.isEmpty, fields.displayedTranslation.isEmpty,
+                           !editingText, !busy, inbox.pending == nil, !model.showLanguageSetup {
+                            SystemTranslationOffer()
+                        }
+                        #endif
                         TextTranslationFields(session: session, input: $typedText, output: fields.displayedTranslation,
                             source: textSource,
                             target: fields.resolvedTarget ?? textTarget ?? .english,
