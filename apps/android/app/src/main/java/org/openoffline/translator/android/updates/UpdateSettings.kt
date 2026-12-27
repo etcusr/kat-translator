@@ -79,7 +79,7 @@ import org.openoffline.translator.android.tr
     Group(tr("Обновления приложения")) {
         ToggleRow(tr("Проверять обновления при запуске"), automatic, tag = "updates.automatic", action = setAutomatic)
         Note(tr("Проверка включена по умолчанию, не чаще раза в сутки при открытии Kat. Повторное предложение этой версии — не раньше чем через 7 дней. Загрузка и установка — по вашему выбору."))
-        if (state.phase in setOf(UpdatePhase.Idle, UpdatePhase.UpToDate, UpdatePhase.Incompatible, UpdatePhase.Available, UpdatePhase.Failed)) {
+        if (state.phase.allowsCheck) {
             TextButton(onClick = check, modifier = Modifier.testTag("updates.check")) {
                 Text(tr("Проверить обновления"))
             }
@@ -108,7 +108,7 @@ import org.openoffline.translator.android.tr
                 Note(tr("Скачиваем обновление: %@%", null, (fraction * 100).toInt()))
                 LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
             }
-            UpdatePhase.Verifying -> Note(tr("Проверяем скачанное обновление…"))
+            UpdatePhase.Restoring, UpdatePhase.Verifying -> Note(tr("Проверяем скачанное обновление…"))
             UpdatePhase.Ready -> {
                 Note(tr("Скачано и проверено. Установка сохранит настройки, модели и историю."))
                 TextButton(onClick = install, modifier = Modifier.testTag("updates.install")) {

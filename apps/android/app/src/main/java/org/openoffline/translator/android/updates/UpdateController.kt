@@ -22,8 +22,13 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 
 internal enum class UpdatePhase {
-    Idle, Checking, UpToDate, Incompatible, Available, Downloading, Verifying, Ready,
-    Preparing, AwaitingConfirmation, Installing, Cancelling, Failed
+    Idle, Restoring, Checking, UpToDate, Incompatible, Available, Downloading, Verifying, Ready,
+    Preparing, AwaitingConfirmation, Installing, Cancelling, Failed;
+
+    val allowsCheck: Boolean get() = when (this) {
+        Idle, UpToDate, Incompatible, Available, Ready, Failed -> true
+        else -> false
+    }
 }
 internal enum class UpdateFailure { Network, Integrity, Storage, Install, Permission }
 internal data class UpdateState(
@@ -55,8 +60,10 @@ internal class UpdateController private constructor(private val context: Context
     private val main = Handler(Looper.getMainLooper())
     private val client = UpdateClient()
     private val validator = ApkValidation(context)
-    private val directory = File(context.cacheDir, "kat-app-update-v1")
-    private val apk = File(directory, "update.apk")
+    private val directory = File(context.noBackupFilesDir, "kat-app-update-v1")
+    private val savedUpdate = DownloadedUpdate(directory, validator::verify)
+    private val apk get() = savedUpdate.apk
+    private var checkAfterRestore = false
     private var active: UpdateCancellation? = null
     private var checkingAutomatically = false
     private var displayedOfferCode: Long? = null
@@ -88,8 +95,26 @@ internal class UpdateController private constructor(private val context: Context
         private set
 
     init {
-        // A killed process may leave a partial/verified file. A new process never blindly reuses it.
-        if (enabled) worker.execute { cleanup() }
+        if (enabled) {
+            // Older versions left no descriptor to authenticate a cached APK on restart.
+            worker.execute { File(context.cacheDir, "kat-app-update-v1").deleteRecursively() }
+            if (sessionId < 0) restore(UpdateState())
+        }
+    }
+
+    private fun restore(fallback: UpdateState, failure: UpdateFailure? = null) {
+        state = UpdateState(UpdatePhase.Restoring)
+        worker.execute {
+            val saved = savedUpdate.restore()
+            main.post {
+                state = if (saved == null) fallback else
+                    UpdateState(UpdatePhase.Ready, saved, saved.size, failure)
+                if (checkAfterRestore) {
+                    checkAfterRestore = false
+                    if (foregroundVisible) foreground()
+                }
+            }
+        }
     }
 
     fun activityResumed(activity: Activity) {
@@ -156,22 +181,29 @@ internal class UpdateController private constructor(private val context: Context
     /** Foreground-only metadata checks. No scheduled jobs, telemetry, or APK download without a tap. */
     fun foreground() {
         if (!enabled) return
+        if (state.phase == UpdatePhase.Restoring) {
+            checkAfterRestore = true
+            return
+        }
         if (active == null && state.phase in setOf(UpdatePhase.AwaitingConfirmation, UpdatePhase.Installing) && sessionId >= 0 &&
             ownedSession(sessionId) == null) {
             val target = preferences.getLong(TARGET_CODE, Long.MAX_VALUE)
             val installed = runCatching { validator.current().versionCode }.getOrDefault(0L)
             clearSession()
             confirmation = null
-            state = if (installed >= target) UpdateState(UpdatePhase.UpToDate)
-                else UpdateState(UpdatePhase.Failed, state.release, failure = UpdateFailure.Install)
+            if (installed >= target) {
+                state = UpdateState(UpdatePhase.UpToDate)
+                worker.execute { savedUpdate.clear() }
+            } else {
+                restore(UpdateState(UpdatePhase.Failed, state.release, failure = UpdateFailure.Install))
+                return
+            }
         }
         if (foregroundVisible && UpdateCadence.mayCheck(false, automatic, now(), cadence.lastCheck()) && canCheck())
             startCheck(manual = false)
     }
 
-    private fun canCheck(): Boolean = active == null && sessionId < 0 && state.phase in setOf(
-        UpdatePhase.Idle, UpdatePhase.UpToDate, UpdatePhase.Incompatible, UpdatePhase.Available, UpdatePhase.Failed
-    )
+    private fun canCheck(): Boolean = active == null && sessionId < 0 && state.phase.allowsCheck
 
     fun check() = startCheck(manual = true)
 
@@ -184,6 +216,7 @@ internal class UpdateController private constructor(private val context: Context
         val token = UpdateCancellation()
         active = token
         checkingAutomatically = !manual
+        val ready = state.takeIf { it.phase == UpdatePhase.Ready }
         state = UpdateState(UpdatePhase.Checking)
         worker.execute {
             try {
@@ -195,11 +228,16 @@ internal class UpdateController private constructor(private val context: Context
                     UpdateEligibility.UpToDate -> UpdatePhase.UpToDate
                     UpdateEligibility.Incompatible -> UpdatePhase.Incompatible
                 }
-                finishCheck(token, UpdateState(phase, release), code, manual)
+                finishCheck(token, UpdateState(phase, release), code, manual, ready)
             } catch (_: UpdateStopped) {
-                finish(token, UpdateState())
+                finish(token, ready ?: UpdateState())
             } catch (error: Exception) {
-                finish(token, if (token.isCancelled) UpdateState() else UpdateState(UpdatePhase.Failed, failure = classify(error, UpdateFailure.Network)))
+                val failure = classify(error, UpdateFailure.Network)
+                finish(token, when {
+                    token.isCancelled -> ready ?: UpdateState()
+                    ready != null -> if (manual) ready.copy(failure = failure) else ready
+                    else -> UpdateState(UpdatePhase.Failed, failure = failure)
+                })
             }
         }
     }
@@ -214,7 +252,7 @@ internal class UpdateController private constructor(private val context: Context
         worker.execute {
             var fallback = UpdateFailure.Network
             try {
-                cleanup()
+                savedUpdate.clear()
                 if (!directory.mkdirs() && !directory.isDirectory) throw UpdateStorageFailure()
                 // Space for private APK plus the OS staging session, with some headroom.
                 if (StatFs(directory.path).availableBytes < release.size * 2 + 64 * 1024 * 1024L) throw UpdateStorageFailure()
@@ -238,14 +276,14 @@ internal class UpdateController private constructor(private val context: Context
                         state = UpdateState(UpdatePhase.Verifying, release, release.size)
                 }
                 fallback = UpdateFailure.Integrity
-                validator.verify(apk, release)
+                savedUpdate.complete(release)
                 token.check()
                 finish(token, UpdateState(UpdatePhase.Ready, release, release.size))
             } catch (_: UpdateStopped) {
-                cleanup()
+                savedUpdate.clear()
                 finish(token, UpdateState(UpdatePhase.Available, release))
             } catch (error: Exception) {
-                cleanup()
+                savedUpdate.clear()
                 finish(token, if (token.isCancelled) UpdateState(UpdatePhase.Available, release) else UpdateState(UpdatePhase.Failed, release, failure = classify(error, fallback)))
             }
         }
@@ -291,10 +329,9 @@ internal class UpdateController private constructor(private val context: Context
                     token.check()
                     initiatingSession = id
                     session.commit(status.intentSender)
-                    token.check()
                     committed = true
                 }
-                cleanup()
+                // Hand-off is not success. Keep the verified file through the Android prompt.
                 main.post {
                     if (active === token) {
                         active = null
@@ -304,15 +341,22 @@ internal class UpdateController private constructor(private val context: Context
                             clearSession()
                             confirmation = null
                             worker.execute { if (ownedSession(owned) != null) runCatching { installer.abandonSession(owned) } }
-                            state = UpdateState(UpdatePhase.Available, release)
+                            restore(UpdateState(UpdatePhase.Available, release))
                         } else if (state.phase == UpdatePhase.Preparing)
                             state = UpdateState(UpdatePhase.AwaitingConfirmation, release)
                     }
                 }
             } catch (_: UpdateStopped) {
-                finish(token, UpdateState(UpdatePhase.Available, release))
+                finish(token, UpdateState(UpdatePhase.Ready, release, release.size))
             } catch (error: Exception) {
-                finish(token, if (token.isCancelled) UpdateState(UpdatePhase.Available, release) else UpdateState(UpdatePhase.Failed, release, failure = classify(error, UpdateFailure.Install)))
+                val failure = classify(error, UpdateFailure.Install)
+                if (failure == UpdateFailure.Integrity) {
+                    savedUpdate.clear()
+                    finish(token, UpdateState(UpdatePhase.Failed, release, failure = failure))
+                } else {
+                    finish(token, UpdateState(UpdatePhase.Ready, release, release.size,
+                        failure = failure.takeUnless { token.isCancelled }))
+                }
             } finally {
                 if (!committed) {
                     initiatingSession = -1
@@ -320,7 +364,6 @@ internal class UpdateController private constructor(private val context: Context
                         if (sessionId == id) preferences.edit().remove(SESSION).remove(TARGET_CODE).commit()
                         runCatching { installer.abandonSession(id) }
                     }
-                    cleanup()
                 }
             }
         }
@@ -334,7 +377,7 @@ internal class UpdateController private constructor(private val context: Context
         if (id < 0 || id != sessionId) return
         val reportedPackage = intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME)
         if (reportedPackage != null && reportedPackage != UpdateChannel.PACKAGE) return
-        when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+        when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 confirmation = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
                 state = UpdateState(UpdatePhase.AwaitingConfirmation, state.release, confirmationReady = confirmation != null)
@@ -349,11 +392,13 @@ internal class UpdateController private constructor(private val context: Context
                 clearSession()
                 confirmation = null
                 state = UpdateState(UpdatePhase.UpToDate)
+                worker.execute { savedUpdate.clear() }
             }
             else -> {
                 clearSession()
                 confirmation = null
-                state = UpdateState(UpdatePhase.Failed, state.release, failure = UpdateFailure.Install)
+                restore(UpdateState(UpdatePhase.Failed, state.release, failure = UpdateFailure.Install),
+                    if (status == PackageInstaller.STATUS_FAILURE_ABORTED) null else UpdateFailure.Install)
             }
         }
     }
@@ -380,12 +425,10 @@ internal class UpdateController private constructor(private val context: Context
             val id = sessionId
             confirmation = null
             clearSession()
-            state = UpdateState(UpdatePhase.Cancelling, release)
             worker.execute {
                 if (ownedSession(id) != null) runCatching { installer.abandonSession(id) }
-                cleanup()
-                main.post { state = if (release != null) UpdateState(UpdatePhase.Available, release) else UpdateState() }
             }
+            restore(if (release != null) UpdateState(UpdatePhase.Available, release) else UpdateState())
             return
         }
         active?.let {
@@ -395,21 +438,29 @@ internal class UpdateController private constructor(private val context: Context
         }
         if (state.phase == UpdatePhase.Ready) {
             state = if (release != null) UpdateState(UpdatePhase.Available, release) else UpdateState()
-            worker.execute { cleanup() }
+            worker.execute { savedUpdate.clear() }
         }
     }
 
-    private fun finishCheck(token: UpdateCancellation, result: UpdateState, installedCode: Long, manual: Boolean) {
+    private fun finishCheck(token: UpdateCancellation, result: UpdateState, installedCode: Long, manual: Boolean,
+                            ready: UpdateState?) {
         main.post {
             if (active !== token) return@post
             active = null
             checkingAutomatically = false
             if (token.isCancelled) {
-                state = UpdateState()
+                state = ready ?: UpdateState()
                 return@post
             }
-            state = result
             val release = result.release
+            if (release != null && ready != null) {
+                ready.release?.reuseFor(release, installedCode)?.let {
+                    state = UpdateState(UpdatePhase.Ready, it, it.size)
+                    return@post
+                }
+            }
+            if (ready != null) worker.execute { savedUpdate.clear() }
+            state = result
             if (result.phase == UpdatePhase.Available && release != null) {
                 val pageVisible = foregroundVisible && resumedActivity?.get() != null &&
                     updatePage?.get() === resumedActivity?.get()
@@ -439,8 +490,6 @@ internal class UpdateController private constructor(private val context: Context
         installOrigin = null
         preferences.edit().remove(SESSION).remove(TARGET_CODE).apply()
     }
-
-    private fun cleanup() { directory.deleteRecursively() }
 
     private fun classify(error: Exception, fallback: UpdateFailure): UpdateFailure = when (error) {
         is UpdateStorageFailure -> UpdateFailure.Storage

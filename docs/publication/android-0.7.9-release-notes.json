@@ -1,0 +1,6 @@
+{
+  "en": "If you download an update and decide to install it later, Kat keeps the verified file. After a restart or a cancelled installation, open Settings → About → App updates and tap Install update. This applies to downloads made in version 0.7.9 or later.",
+  "ru": "Если вы скачали обновление и отложили установку, Kat сохранит проверенный файл. После перезапуска или отмены установки откройте «Настройки → О приложении → Обновления приложения» и нажмите «Установить обновление». Это работает для файлов, скачанных в версии 0.7.9 и новее.",
+  "es": "Si descargas una actualización y prefieres instalarla después, Kat guarda el archivo verificado. Tras reiniciar la aplicación o cancelar la instalación, puedes volver a instalarla sin repetir la descarga. Funciona con archivos descargados desde Kat 0.7.9 o posterior.",
+  "tr": "Bir güncellemeyi indirip kurulumu ertelerseniz Kat, doğrulanmış dosyayı saklar. Uygulamayı yeniden başlattıktan veya kurulumu iptal ettikten sonra dosyayı tekrar indirmeden kurabilirsiniz. Bu özellik Kat 0.7.9 ve sonraki sürümlerde indirilen dosyalar için geçerlidir."
+}
