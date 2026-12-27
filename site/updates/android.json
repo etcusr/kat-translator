@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.8",
-  "versionCode": 38,
+  "version": "0.7.9",
+  "versionCode": 39,
   "minSdk": 31,
   "abi": "arm64-v8a",
   "size": 550171122,
-  "sha256": "50d161612d475b141ac205ce49f183a54727b1b71462a4fe870982bfc6e89ccd",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.8/kat-translator-0.7.8-arm64.apk",
+  "sha256": "59a76458c5f954d39878d993d275c74c1d097ee16d2176bc0a6b470add0004ad",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.9/kat-translator-0.7.9-arm64.apk",
   "notes": {
-    "en": "Voice keeps the measured Auto speech-recognition choice after switching from Text. Interrupted model tests no longer replace a valid comparison, and a failed or cancelled audio-file import preserves the previous recording, translation and timing. Installed models prepare automatically; speech tests remain in Quick Setup. No new model downloads or changes to manual preferences are required.",
-    "ru": "Голосовой режим сохраняет проверенный автовыбор распознавателя при переходе из текста. Прерванное тестирование моделей больше не перезаписывает действующий результат, а при ошибке или отмене импорта аудио сохраняются прежняя запись, перевод и время обработки. Установленные модели подготавливаются автоматически; тесты распознавания остаются в быстрой настройке. Новые загрузки моделей и изменение ручных настроек не требуются.",
-    "es": "El modo de voz conserva la selección automática de reconocimiento medida al cambiar desde Texto. Las pruebas de modelos interrumpidas ya no sustituyen una comparación válida y, si falla o se cancela la importación de audio, se conservan la grabación, traducción y tiempos anteriores. Los modelos instalados se preparan automáticamente; las pruebas de voz siguen en Configuración rápida. No hacen falta nuevas descargas de modelos ni cambiar las preferencias manuales.",
-    "tr": "Ses modu, Metin modundan geçerken ölçülen otomatik konuşma tanıma seçimini korur. Kesintiye uğrayan model testleri geçerli karşılaştırmanın üzerine yazmaz; ses dosyası içe aktarma başarısız olur veya iptal edilirse önceki kayıt, çeviri ve süreler korunur. Yüklü modeller otomatik hazırlanır; konuşma testleri Hızlı Kurulum bölümünde kalır. Yeni model indirmek veya manuel tercihleri değiştirmek gerekmez."
+    "en": "If you download an update and decide to install it later, Kat keeps the verified file. After a restart or a cancelled installation, open Settings → About → App updates and tap Install update. This applies to downloads made in version 0.7.9 or later.",
+    "ru": "Если вы скачали обновление и отложили установку, Kat сохранит проверенный файл. После перезапуска или отмены установки откройте «Настройки → О приложении → Обновления приложения» и нажмите «Установить обновление». Это работает для файлов, скачанных в версии 0.7.9 и новее.",
+    "es": "Si descargas una actualización y prefieres instalarla después, Kat guarda el archivo verificado. Tras reiniciar la aplicación o cancelar la instalación, puedes volver a instalarla sin repetir la descarga. Funciona con archivos descargados desde Kat 0.7.9 o posterior.",
+    "tr": "Bir güncellemeyi indirip kurulumu ertelerseniz Kat, doğrulanmış dosyayı saklar. Uygulamayı yeniden başlattıktan veya kurulumu iptal ettikten sonra dosyayı tekrar indirmeden kurabilirsiniz. Bu özellik Kat 0.7.9 ve sonraki sürümlerde indirilen dosyalar için geçerlidir."
   }
 }

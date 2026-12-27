@@ -2,7 +2,7 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.7.8 (38)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.8/kat-translator-0.7.8-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8)
+[Download Kat 0.7.9 (39)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.9/kat-translator-0.7.9-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9)
 
 Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
@@ -16,7 +16,9 @@ Requires Android 12 or later and 64-bit ARM. The APK is about 550 MB. Leave extr
 4. Try a text translation in Offline. For voice, download the suggested recognition and voice packs. Turn on Two-way translation for a conversation. Whisper detects the language. TinyASR gives each speaker a button.
 5. To translate online, choose Auto or Online, sign in with ChatGPT and allow sharing. You can withdraw permission without signing out.
 
-After manually installing 0.7.2, further updates are available in Settings → About → App updates. Automatic checks are on by default and can be disabled. [More details](UPDATES.md).
+Starting with version 0.7.2, Kat checks for updates on launch at most once a day. You can turn this off. [Details](UPDATES.md).
+
+If you download an update and decide to install it later, Kat keeps the verified file. After a restart or a cancelled installation, open Settings → About → App updates and tap Install update. This applies to downloads made in version 0.7.9 or later.
 
 Auto can fall back to a local model for text and images. Online requests send the text or the entire selected image. Microphone translation in Online requires separate permission to share the final transcript. Audio and imported recordings stay on your device.
 
@@ -24,7 +26,7 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`50d161612d475b141ac205ce49f183a54727b1b71462a4fe870982bfc6e89ccd`
+`59a76458c5f954d39878d993d275c74c1d097ee16d2176bc0a6b470add0004ad`
 
 ## Building on Apple Silicon
 
@@ -61,5 +63,4 @@ distort latency. `-e corpus true` enables five different texts. For a single
 text: `-e corpus true -e corpusOnly true -e corpusCase medium-en-ru`.
 `-e stockPrefill true` restores the 0.2.1 input processing; `-e stockMmvq true` restores the previous kernel for A/B comparison.
 
-This is a test Debug build. A public signed release has not been prepared yet;
-the Debug signing key is not the key of a future release.
+The Debug build uses a different signing key. To update the official app in place, use the signed APK linked at the top of this page.

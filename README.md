@@ -2,9 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-**26 December release.** [Android 0.7.8 (38)](docs/publication/android-0.7.8-2026-12-26.md) and [macOS Direct 1.6.3 (138)](docs/publication/macos-direct-1.6.3-2026-12-26.md) are published. The public App Store versions remain iOS/iPadOS 1.6.0 and macOS 1.5.0 at the latest check; signed Store 1.6.3 (138) builds are prepared, not published.
+**[Android 0.7.9 (39)](docs/publication/android-0.7.9-2026-12-27.md)** · A verified download stays ready to install after you close Kat or cancel the Android installer.
 
-**Android 0.7.8 (38)** · [Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+
+**26 December macOS release.** [macOS Direct 1.6.3 (138)](docs/publication/macos-direct-1.6.3-2026-12-26.md) is available. The latest App Store check showed iOS/iPadOS 1.6.0 and macOS 1.5.0. Signed Store builds of 1.6.3 (138) await publication.
 
 **macOS Direct 1.6.3 (138)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 

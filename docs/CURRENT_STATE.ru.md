@@ -2,6 +2,8 @@
 
 [English](CURRENT_STATE.md) | **Русский**
 
+**27 декабря 2026 · [Android 0.7.9 (39)](publication/android-0.7.9-2026-12-27.ru.md).** После перезапуска Kat или отмены установки можно установить уже скачанное обновление без повторной загрузки.
+
 **26 декабря 2026 · [macOS Direct 1.6.3 (138)](publication/macos-direct-1.6.3-2026-12-26.ru.md).** Подписано Developer ID, заверено Apple; исправлены холодный импорт аудио, прокрутка голоса и элементы изображения. Подписанный Sparkle проверен.
 
 **26 декабря 2026 · [Android 0.7.8 (38)](publication/android-0.7.8-2026-12-26.ru.md).** Сохранены 14 хешей моделей/квитанций и история; исправлены выбор распознавания и транзакционный импорт аудио. Обновление и инструментальные проверки прошли на ARM64 AVD.
@@ -416,7 +418,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
-| Android | **0.7.8 / code38**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8). |
+| Android | **0.7.9 / code39**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9). |
 | iPhone | **1.6.0 / build132**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), подтверждено 24 декабря. |
 | Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); сборка 134 ожидает нотариализации. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Отправлено на проверку; публичная 1.5.0 подтверждена 24 декабря. |

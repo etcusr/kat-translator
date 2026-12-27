@@ -1,10 +1,12 @@
-# Android 0.7.8 (38) · ARM64 · Android 12+
+# Android 0.7.9 (39) · ARM64 · Android 12+
 
 **English** | [Русский](README.ru.md)
 
 **Previous 0.7.1 (31) release:** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.md). Signed APK published; in-place upgrade from 0.7.0 and actual offline translation passed on an isolated emulator.
 
 **Previous 0.7.2 (32) release:** [Speech runtimes, flags and in-app updates](../publication/android-0.7.2-2026-12-24.md). Signed APK published; in-place upgrade from 31 and real offline translation passed on an ARM64 emulator.
+
+**[0.7.9 (39) · Install a downloaded update later](../publication/android-0.7.9-2026-12-27.md)**. A verified download stays ready to install after you close Kat or cancel the Android installer.
 
 **0.7.8 (38):** [Measured recognition and resilient audio import](../publication/android-0.7.8-2026-12-26.md). Voice keeps the measured Auto speech-recognition choice after switching from Text. Interrupted model tests no longer replace a valid comparison, and a failed or cancelled audio-file import preserves the previous recording, translation and timing. Installed models prepare automatically; speech tests remain in Quick Setup. No new model downloads or changes to manual preferences are required.
 
@@ -18,7 +20,7 @@
 
 **0.7.3 (33) release:** [Fluid Speech Pro and Auto](../publication/android-0.7.3-2026-12-25.md). Signed in-place update 32→33 passed on ARM64 emulator, preserving preferences, models and history.
 
-[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.8) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../benchmarks/thai-voices-2026-12-20/integration.md).
 
