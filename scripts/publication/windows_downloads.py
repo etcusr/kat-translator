@@ -6,10 +6,12 @@ Kat itself verifies the update signature with its pinned key.
 """
 import base64
 import functools
+import hashlib
 from http.client import HTTPException
 import json
 from pathlib import Path
 import re
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 REPO = "etcusr/kat-translator"
@@ -23,8 +25,35 @@ def release_for(tag):
     request = Request(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}",
                       headers={"Accept": "application/vnd.github+json",
                                "User-Agent": "Kat-Pages"})
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    try:
+        with urlopen(request, timeout=12) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code not in (403, 429) and error.code < 500:
+            raise
+        error.close()
+        print(f"GitHub release API returned {error.code} for {tag}. Checking public files.")
+    except (OSError, HTTPException) as error:
+        print(f"Release lookup failed ({type(error).__name__}) for {tag}. Checking public files.")
+    return None
+
+
+def verify_public_file(url, size, expected):
+    # This URL was built from the fixed repository and a validated version.
+    # A draft is inaccessible anonymously. Never accept a redirect or HEAD alone.
+    digest = hashlib.sha256()
+    remaining = size
+    with urlopen(Request(url, headers={"User-Agent": "Kat-Pages"}), timeout=20) as response:
+        if response.status != 200 or not response.geturl().startswith("https://"):
+            raise ValueError("Expected a complete HTTPS download")
+        while remaining:
+            chunk = response.read(min(1024 * 1024, remaining))
+            if not chunk:
+                raise ValueError("Incomplete installer")
+            digest.update(chunk)
+            remaining -= len(chunk)
+        if response.read(1) or digest.hexdigest() != expected:
+            raise ValueError("Installer size or digest mismatch")
 
 
 def download(feed, arch, lookup):
@@ -53,9 +82,11 @@ def download(feed, arch, lookup):
     if data["url"] != url:
         raise ValueError(f"{arch}: unexpected installer address")
     release = lookup(tag)
-    if release["draft"] or not release["published_at"] or release["tag_name"] != tag:
+    if release is None:
+        verify_public_file(url, size, data["sha256"])
+    elif release["draft"] or not release["published_at"] or release["tag_name"] != tag:
         raise ValueError(f"{arch}: {tag} has not been published")
-    if not any(asset["name"] == filename and asset["state"] == "uploaded"
+    elif not any(asset["name"] == filename and asset["state"] == "uploaded"
                and asset["browser_download_url"] == url and asset["size"] == size
                and asset.get("digest") == "sha256:" + data["sha256"]
                for asset in release["assets"]):

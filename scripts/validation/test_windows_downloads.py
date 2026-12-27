@@ -1,9 +1,13 @@
 import base64
+import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 root = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('downloads', root / 'scripts/publication/windows_downloads.py')
@@ -99,6 +103,45 @@ class WindowsDownloadsTests(unittest.TestCase):
         before = self.feeds()
         self.assertEqual(downloads.render(self.site, offline), 0)
         self.assertEqual(self.index.read_text(encoding='utf-8'), self.original)
+        self.assertEqual(self.feeds(), before)
+
+    def test_api_rate_limit_checks_the_public_bytes_for_each_architecture(self):
+        body = b'public installer'
+        for arch in ('x64', 'arm64'):
+            self.add(arch, size=len(body), sha256=hashlib.sha256(body).hexdigest())
+        before = self.feeds()
+        downloads.release_for.cache_clear()
+        self.addCleanup(downloads.release_for.cache_clear)
+
+        def respond(request, timeout):
+            if request.full_url.startswith('https://api.github.com/'):
+                raise HTTPError(request.full_url, 403, 'rate limited', {}, None)
+            self.assertTrue(request.full_url.startswith(downloads.RELEASES + '/download/'))
+            response = io.BytesIO(body)
+            response.status = 200
+            response.geturl = lambda: request.full_url
+            return response
+
+        with patch.object(downloads, 'urlopen', side_effect=respond) as mock:
+            self.assertEqual(downloads.render(self.site), 2)
+            self.assertEqual(mock.call_count, 3)
+        self.assertEqual(self.feeds(), before)
+
+    def test_public_download_fallback_rejects_bad_bytes_and_unavailable_files(self):
+        body = b'checked'
+        self.add('x64', size=len(body), sha256=hashlib.sha256(body).hexdigest())
+        before = self.feeds()
+        for data in (b'changed', body[:-1], body+b'!', None):
+            with self.subTest(data=data), patch.object(downloads, 'urlopen') as get:
+                if data is None:
+                    get.side_effect = TimeoutError()
+                else:
+                    response = io.BytesIO(data)
+                    response.status = 200
+                    response.geturl = lambda: 'https://github.com/download'
+                    get.return_value = response
+                self.assertEqual(downloads.render(self.site, lambda _: None), 0)
+                self.assertEqual(self.index.read_text(encoding='utf-8'), self.original)
         self.assertEqual(self.feeds(), before)
 
     def test_failed_architecture_does_not_hide_other_or_change_feeds(self):
