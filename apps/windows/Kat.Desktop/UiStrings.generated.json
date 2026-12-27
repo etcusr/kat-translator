@@ -879,6 +879,11 @@
     "es": "¿Descargar el paquete Supertonic fijado (123 MiB)? Solo se transfieren archivos de modelos.",
     "tr": "Sabit Supertonic paketi indirilsin mi (123 MiB)? Yalnızca model dosyaları aktarılır."
   },
+  "Download the update and quit Kat when the installer opens? Save any unfinished work first. Windows will ask you to confirm installation.": {
+    "ru": "Скачать обновление и выйти из Kat при запуске установщика? Сначала сохраните незавершённую работу. Windows попросит подтвердить установку.",
+    "es": "¿Descargar la actualización y cerrar Kat cuando se abra el instalador? Guarda primero tu trabajo. Windows te pedirá que confirmes la instalación.",
+    "tr": "Güncelleme indirilsin ve yükleyici açıldığında Kat kapatılsın mı? Önce devam eden çalışmalarınızı kaydedin. Windows kurulumu onaylamanızı isteyecek."
+  },
   "Download the verified update and open the Windows installer? Kat will not install without your confirmation.": {
     "ru": "Скачать проверенное обновление и открыть установщик Windows? Kat не установит обновление без подтверждения.",
     "es": "¿Descargar la actualización verificada y abrir el instalador de Windows? Kat no instalará sin confirmación.",
@@ -3584,10 +3589,10 @@
     "es": "Whisper · idioma hablado automático",
     "tr": "Whisper · otomatik konuşma dili"
   },
-  "Windows Direct Preview: no Windows code-signing certificate. Update signatures are verified separately. Windows warnings and policies still apply. Close Kat before installing; models, settings and history are preserved.": {
-    "ru": "Windows Direct Preview: без сертификата Windows. Подпись обновлений проверяется отдельно. Предупреждения и ограничения Windows остаются. Перед установкой закройте Kat; модели, настройки и история сохраняются.",
-    "es": "Windows Direct Preview: sin certificado de firma de código de Windows. Las firmas de las actualizaciones se verifican por separado. Las advertencias y políticas de Windows siguen vigentes. Cierra Kat antes de instalar; se conservan los modelos, los ajustes y el historial.",
-    "tr": "Windows Direct Preview: Windows kod imzalama sertifikası yoktur. Güncelleme imzaları ayrıca doğrulanır. Windows uyarıları ve ilkeleri geçerliliğini korur. Kurulumdan önce Kat’i kapatın; modeller, ayarlar ve geçmiş korunur."
+  "Windows Direct Preview has no Windows code-signing certificate. Kat verifies the update separately. Windows security checks still apply. Updating keeps your models, settings and history.": {
+    "ru": "У Windows Direct Preview нет сертификата подписи кода Windows. Kat проверяет подпись обновления отдельно. Проверки Windows остаются в силе. Модели, настройки и история сохранятся.",
+    "es": "Windows Direct Preview no tiene certificado de firma de código de Windows. Kat verifica la actualización por separado. Windows mantiene sus controles de seguridad. Se conservan los modelos, los ajustes y el historial.",
+    "tr": "Windows Direct Preview için Windows kod imzalama sertifikası yoktur. Kat güncellemeyi ayrıca doğrular. Windows güvenlik denetimleri geçerlidir. Modeller, ayarlar ve geçmiş korunur."
   },
   "Windows audio sharing is unavailable. Use Save instead.": {
     "ru": "Отправка аудио через Windows недоступна. Сохраните файл.",

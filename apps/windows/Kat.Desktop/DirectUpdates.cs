@@ -150,6 +150,7 @@ internal sealed class DirectUpdates
             // Preserve Internet-zone provenance. Never unblock an installer or
             // suppress Windows' own security UI. No arguments or silent flags.
             using var launched=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(staged){UseShellExecute=true});
+            if(launched==null)throw new InvalidOperationException("The update installer did not start.");
             handedOff=true;
         }
         finally

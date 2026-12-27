@@ -16,6 +16,7 @@ internal sealed class DesktopPanels : Window
     private readonly TextBlock heading=new(){FontSize=18,FontWeight=FontWeights.SemiBold,VerticalAlignment=VerticalAlignment.Center};
     private readonly Button back=new(){Content=KatIcon.Create("Back",18),Width=32,Height=32,MinHeight=32,Padding=new Thickness(4),Margin=new Thickness(0,0,10,0),Background=new SolidColorBrush(Color.FromRgb(201,250,51)),Foreground=Brushes.Black};
     private readonly MainWindow main;
+    internal bool QuitForUpdate { get; private set; }
     private CancellationTokenSource? activeDownload;
     private bool removingPackage;
     private readonly HistoryAudioPlayback historyAudio;
@@ -1336,7 +1337,7 @@ internal sealed class DesktopPanels : Window
         Link("Privacy and accuracy","AboutPrivacy",()=>Navigate(About,Privacy));
         rows.Children.Add(new Border{Background=new SolidColorBrush(Color.FromRgb(38,38,38)),CornerRadius=new CornerRadius(12),Child=group,Margin=new Thickness(4,0,4,14)});
         Note(UiText.T("App updates"));
-        if(VoxPackage.DirectPreview)Note(UiText.T("Windows Direct Preview: no Windows code-signing certificate. Update signatures are verified separately. Windows warnings and policies still apply. Close Kat before installing; models, settings and history are preserved."));
+        if(VoxPackage.DirectPreview)Note(UiText.T("Windows Direct Preview has no Windows code-signing certificate. Kat verifies the update separately. Windows security checks still apply. Updating keeps your models, settings and history."));
         Note(UiText.T("Check for updates daily while Kat is running; declined versions are offered at most weekly. Installation requires confirmation."));
         var status=new TextBlock{Foreground=muted,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(9)};
         AutomationProperties.SetAutomationId(status,"UpdateStatus");
@@ -1373,19 +1374,31 @@ internal sealed class DesktopPanels : Window
         {
             if(activeDownload!=null||service.Busy)return;
             var selected=service.Candidate;
-            if(apply&&(selected==null||KatDialog.Show(this,UiText.T("Download the verified update and open the Windows installer? Kat will not install without your confirmation."),
-                UiText.T("App updates"),MessageBoxButton.YesNo)!=MessageBoxResult.Yes))return;
+            if(apply)
+            {
+                var question=VoxPackage.DirectPreview
+                    ?UiText.T("Download the update and quit Kat when the installer opens? Save any unfinished work first. Windows will ask you to confirm installation.")
+                    :UiText.T("Download the verified update and open the Windows installer? Kat will not install without your confirmation.");
+                if(selected==null||KatDialog.Show(this,question,UiText.T("App updates"),MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            }
             using var token=new CancellationTokenSource();activeDownload=token;back.IsEnabled=false;auto.IsEnabled=check.IsEnabled=install.IsEnabled=false;cancel.IsEnabled=true;
             string? notice=null;
             try
             {
-                if(apply){status.Text=UiText.T("Verifying update package…");await service.StageAndOpenAsync(selected!,token.Token);notice=UiText.T("Windows installer opened. Confirm the update there.");}
+                if(apply)
+                {
+                    status.Text=UiText.T("Verifying update package…");
+                    await service.StageAndOpenAsync(selected!,token.Token);
+                    QuitForUpdate=VoxPackage.DirectPreview && !token.IsCancellationRequested && IsVisible;
+                    notice=UiText.T("Windows installer opened. Confirm the update there.");
+                }
                 else{status.Text=UiText.T("Checking for updates…");var result=await service.CheckAsync(true,token.Token);if(result==null)notice=UiText.T("No compatible newer update found.");}
             }
             catch(OperationCanceledException){notice=UiText.T("Update check or download cancelled.");}
             catch(InvalidDataException){notice=UiText.T("Update identity or signature verification failed.");}
             catch(Exception){notice=UiText.T("Update check or download failed. Kat remains available offline.");}
             finally{activeDownload=null;back.IsEnabled=true;cancel.IsEnabled=false;Refresh();if(notice!=null)status.Text=notice;}
+            if(QuitForUpdate)Close();
         }
         check.Click+=async(_,_)=>await Perform(false);
         install.Click+=async(_,_)=>await Perform(true);

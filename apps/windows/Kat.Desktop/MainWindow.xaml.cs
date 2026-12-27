@@ -656,7 +656,17 @@ public partial class MainWindow : Window
     private void OpenPanel(string page,string? voiceLanguage=null,QuickSetupRequest? quickSetup=null)
     {
         if(active!=null||quickWindow!=null||modal||preview!=null||closing)return;
-        modal=true;try{if(!closing)new DesktopPanels(this,page,voiceLanguage:voiceLanguage,quickSetup:quickSetup).ShowDialog();}finally{modal=false;}
+        DesktopPanels panel;
+        modal=true;
+        try
+        {
+            panel=new DesktopPanels(this,page,voiceLanguage:voiceLanguage,quickSetup:quickSetup);
+            panel.ShowDialog();
+        }
+        finally{modal=false;}
+        // Let ShowDialog return before requesting normal shutdown. The Direct
+        // installer waits for the application mutex released by App.OnExit.
+        if(panel.QuitForUpdate){Close();return;}
         UpdateAccuracy();RefreshVoiceOutput();
     }
     // Windows-native equivalent of the macOS app and Quick translation menus.

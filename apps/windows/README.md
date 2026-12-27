@@ -12,7 +12,7 @@
 
 ## Updates and data
 
-Kat automatically checks for a newer version once a day while it is running. You can turn this off or check manually under **Settings → About**. A declined version can be offered again after one week. Kat verifies the signed release information and the downloaded installer before opening it. Close Kat and confirm installation in Windows.
+Kat automatically checks for a newer version once a day while it is running. You can turn this off or check manually under **Settings → About**. A declined version can be offered again after one week. Kat verifies the signed release information and the downloaded installer before opening it. In build 47, close Settings, choose Quit Kat from the menu and confirm installation in Windows. The updated flow asks for permission to quit Kat when the installer opens. Save your work before agreeing. Windows still requires confirmation to install.
 
 Your settings, models and local history live in `%LOCALAPPDATA%\Kat translator`. Setup keeps them during updates and removal. Only install one architecture for normal use. Both share the same data directory. Audio and images are processed locally. Online translation requires separate consent to send text.
 
