@@ -6,17 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://etcusr.github.io/kat-translator/</link>
     <sparkle:bundleIdentifier>org.openoffline.translator.mac</sparkle:bundleIdentifier>
     <item>
-      <title>1.6.3</title>
-      <sparkle:version>138</sparkle:version>
-      <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
+      <title>1.6.4</title>
+      <sparkle:version>139</sparkle:version>
+      <sparkle:shortVersionString>1.6.4</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-      <pubDate>Sat, 26 Dec 2026 16:10:16 GMT</pubDate>
-      <description>Kat translator 1.6.3&lt;br/&gt;Audio files: installed local speech and translation models prepare automatically when an import starts, even after memory-saving unload. A cancelled preparation or an unreadable audio file does not replace the previous Voice result.&lt;br/&gt;Voice: the recording control now follows small deliberate scroll movements and no longer inherits the previous result&amp;#x27;s scrolling state.&lt;br/&gt;Image: removed the redundant heading and grouped opening, pasting and clearing an image; translation, sharing and reader controls remain available.&lt;br/&gt;&lt;br/&gt;Kat translator 1.6.3&lt;br/&gt;Аудиофайлы: установленные локальные модели автоматически подготавливаются при импорте, в том числе после выгрузки для экономии памяти. Отменённая подготовка или нечитаемый аудиофайл не заменяют предыдущий голосовой результат.&lt;br/&gt;Голос: кнопка записи учитывает небольшие намеренные перемещения при прокрутке и не наследует состояние прокрутки предыдущего результата.&lt;br/&gt;Изображение: убран повторяющийся заголовок; открытие, вставка и очистка изображения сгруппированы, перевод, отправка и просмотр остаются доступны.&lt;br/&gt;</description>
-      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip" sparkle:edSignature="DqqVy82XBAhwCUeaeq6togujrOlzDrsLbYmypuebwORNkF7ITtalq5R+ZPE3rVVnNk2h7SuVSABnOPmenLOsBg==" length="633623013" type="application/octet-stream"></enclosure>
+      <pubDate>Sun, 27 Dec 2026 09:39:45 GMT</pubDate>
+      <description>Kat translator 1.6.4 (139) · macOS Direct&lt;br/&gt;&lt;br/&gt;Updating from 137 or 138? Close Kat Settings before clicking Install and Relaunch. If you already clicked, close Settings to let the update finish. No second download is needed.&lt;br/&gt;&lt;br/&gt;From build 139 onward, Kat closes its own Settings window when you choose Install and Relaunch. If you choose Later, Settings stays open.&lt;br/&gt;&lt;br/&gt;При обновлении со сборок 137 и 138 закройте настройки Kat перед нажатием Install and Relaunch. Если уже нажали, просто закройте настройки. Скачивать заново не нужно.&lt;br/&gt;&lt;br/&gt;Начиная со сборки 139 Kat сама закрывает настройки после нажатия Install and Relaunch. Если отложить обновление, настройки останутся открыты.&lt;br/&gt;</description>
+      <enclosure url="https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.4/Kat-translator-1.6.4-build139-mac-arm64.zip" sparkle:edSignature="yH7yRPJnDKMeVBLop+Ch7XEWEt4yTnFJ5VrZ0aX+2ymSdtdu1XA0ErAIzfT/o7m1w1vmNzWX4UcvHqt+ZdShBg==" length="633628702" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 80c72r0ltdBohjTiLliUGqGfQW2uOu+7DA2SfIeBtNfFAwY2V7+LwWWjG5ze2yzeFnElzHhZFo+1Y+mv10hwCQ==
-length: 2925
+edSignature: 7ndn2QmwiKD1IBzR2Et6Sh3kaOdc1RE9BSna1Js1X7Vm7SfYYJivnGFuwJj11C8cfLQk2NxXCpA+YQE8NNnfCQ==
+length: 2282
 -->

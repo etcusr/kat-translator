@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-**macOS Direct 1.6.3 (138): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+**macOS Direct 1.6.4 (139): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.4/Kat-translator-1.6.4-build139-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.4).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
 
 Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
 
@@ -357,13 +357,14 @@ preference and explicit opt-out survived relaunch. The feed and archive passed s
 checks with a separate ephemeral test key. Modified files failed verification.
 
 In builds 137 and 138 the About sheet can block relaunch. Close Settings
-and click Install and Relaunch again. The downloaded update remains available.
+and click Install and Relaunch if the update has not already started. The downloaded update remains available.
 
-After the fix, Kat dismisses the settings sheet once installation is confirmed
+Starting with build 139, Kat dismisses Settings when you confirm installation
 and waits for the sheet to finish closing. Choosing Later leaves Settings open.
 Other dialogs wait for the user. The signed fixture updated successfully with
 Settings open on M3 Pro and M1 Max. Setting `KAT_TEST_UPDATE_MENU=1` runs the
 separate menu path, also verified on M3 Pro.
 
-A real Developer ID/notarized Kat upgrade, native menu interaction and
-preservation of real app history/models remain acceptance gates before publication.
+[Build 139 release checks](../publication/macos-direct-1.6.4-2026-12-27.md).
+For release acceptance, also check the native menu, update a notarized Direct
+copy and verify history and model preservation in a dedicated test profile.

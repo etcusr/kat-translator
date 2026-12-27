@@ -6,9 +6,9 @@
 
 [Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
-**Выпуск macOS от 26 декабря.** [macOS Direct 1.6.3 (138)](docs/publication/macos-direct-1.6.3-2026-12-26.ru.md) доступна для скачивания. На момент проверки в App Store доступны iOS/iPadOS 1.6.0 и macOS 1.5.0. Сборки 1.6.3 (138) для App Store подписаны и ожидают публикации.
+**[27 декабря 2026 · macOS Direct](docs/publication/macos-direct-1.6.4-2026-12-27.ru.md)** · После нажатия Install and Relaunch Kat сама закрывает окно настроек. При обновлении со сборок 137 и 138 закройте настройки вручную.
 
-**macOS Direct 1.6.3 (138)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
+**macOS Direct 1.6.4 (139)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.4/Kat-translator-1.6.4-build139-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.4) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
 **Windows Direct Preview 0.1.1 (48)** · [Установка и обновления](apps/windows/README.ru.md) · [Скачать x64 или ARM64 и сверить SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48). Установщики без подписи издателя Windows. Модели перевода загружаются отдельно.
 
