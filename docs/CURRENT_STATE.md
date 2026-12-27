@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**27 December 2026 · [Windows Direct Preview 0.1.1 (48)](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48).** After confirmation, Kat closes Settings and quits when Windows opens Setup. In build 47, use Quit Kat from the menu. Tested 47 → 48 on Windows 11 Arm and under x64 emulation.
+
 **27 December 2026 · [Android 0.7.9 (39)](publication/android-0.7.9-2026-12-27.md).** A verified download stays ready to install after you close Kat or cancel the Android installer.
 
 **26 December 2026 · [macOS Direct 1.6.3 (138)](publication/macos-direct-1.6.3-2026-12-26.md).** Developer ID signed, notarized and stapled; cold audio-file import, voice scrolling and image controls improved. Signed Sparkle feed verified.

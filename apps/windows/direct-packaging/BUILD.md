@@ -19,7 +19,7 @@ copy /Y "%CORE%\THIRD-PARTY-NOTICES.TXT" "%NATIVE%\licenses\dotnet-ThirdPartyNot
 copy /Y "%USERPROFILE%\.nuget\packages\microsoft.windowsdesktop.app.runtime.win-%ARCH%\10.0.16\LICENSE" "%NATIVE%\licenses\desktop-LICENSE.txt"
 copy /Y "C:\Program Files\dotnet\ThirdPartyNotices.txt" "%NATIVE%\licenses\dotnet-AdditionalNotices.txt"
 set /p PIN=<apps\windows\direct-packaging\preview-spki.txt
-.build\tool\Kat.DirectTool.exe build %ARCH% 0.1.0.47 .build\dist "%NATIVE%" "%PIN%" "%ISCC%" --unsigned-preview-owner-approved
+.build\tool\Kat.DirectTool.exe build %ARCH% 0.1.1.48 .build\dist "%NATIVE%" "%PIN%" "%ISCC%" --unsigned-preview-owner-approved
 ```
 
 The build tool republishes the managed application in Release configuration. It selects only the listed native inputs, verifies their architectures, checks the compiler and produces an installer and a JSON file listing every packaged file with its SHA-256. It rejects duplicate output paths. The translation weights are excluded.

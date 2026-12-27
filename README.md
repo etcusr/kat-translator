@@ -10,7 +10,7 @@
 
 **macOS Direct 1.6.3 (138)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Installation and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Developer ID signed and Apple notarized.
 
-**Windows Direct Preview 0.1.0 (47)** · [Installation and updates](apps/windows/README.md) · [x64 and ARM64 downloads and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.0-47). The preview installers have no Windows code signature. Translation models are separate downloads.
+**Windows Direct Preview 0.1.1 (48)** · [Installation and updates](apps/windows/README.md) · [x64 and ARM64 downloads and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48). The preview installers have no Windows code signature. Translation models are separate downloads.
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.md).
 

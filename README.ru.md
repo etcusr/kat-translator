@@ -10,7 +10,7 @@
 
 **macOS Direct 1.6.3 (138)** · [Скачать ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.3/Kat-translator-1.6.3-build138-mac-arm64.zip) · [Установка и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.3) · Apple Silicon, macOS 27+. Подпись Developer ID, заверено Apple.
 
-**Windows Direct Preview 0.1.0 (47)** · [Установка и обновления](apps/windows/README.ru.md) · [Скачать x64 или ARM64 и сверить SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.0-47). Установщики без подписи издателя Windows. Модели перевода загружаются отдельно.
+**Windows Direct Preview 0.1.1 (48)** · [Установка и обновления](apps/windows/README.ru.md) · [Скачать x64 или ARM64 и сверить SHA-256](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48). Установщики без подписи издателя Windows. Модели перевода загружаются отдельно.
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 
