@@ -2,11 +2,13 @@
 
 **English** | [Русский](README.ru.md)
 
-**macOS Direct 1.6.4 (139): [download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.4/Kat-translator-1.6.4-build139-mac-arm64.zip) · [checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.4).** Apple Silicon, macOS 27+. The extracted app passed Gatekeeper; do not disable system security. Replace only Kat translator.app when updating, not models or settings.
+**macOS Direct 1.6.5 (140)** · [Download ZIP](https://github.com/etcusr/kat-translator/releases/download/macos-v1.6.5/Kat-translator-1.6.5-build140-mac-arm64.zip) · [Checksum and installation](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.5) · Apple Silicon, macOS 27+
 
-Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
+**Translate while recording.** Click the microphone in the main window or open quick input with ⌥1. Kat adds phrases to the transcript and translation as you speak. Click Stop to finish the last phrase. A short utterance may appear in one piece after Stop.
 
-**In development.** Click the microphone in the main window or the ⌥1 window. For local translations, phrases appear while you speak. Enable “Translate during recording” and turn off memory saving in Settings. You can opt into a second pass over the full recording. [How it works](../benchmarks/desktop-live-dictation-2026-12-28/README.md).
+For local translation, enable “Translate during recording” and turn off memory saving in Settings. Optional verification runs recognition over the entire recording again. [How it works](../benchmarks/desktop-live-dictation-2026-12-28/README.md)
+
+To update manually, replace only Kat translator.app in Applications. Your models and settings stay in place. The app is signed with Developer ID and notarized by Apple. [Release checks](../publication/macos-direct-1.6.5-2026-12-29.md)
 
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 
