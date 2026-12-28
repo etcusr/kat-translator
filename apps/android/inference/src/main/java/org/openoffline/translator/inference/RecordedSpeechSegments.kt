@@ -54,10 +54,14 @@ object RecordedSpeechSegments {
     fun newWords(previous: String, next: String, overlap: Boolean): String {
         if (previous.isBlank() || next.isBlank() || !overlap) return next.trim()
         val a=previous.trim().split(Regex("\\s+"));val b=next.trim().split(Regex("\\s+"))
+        return b.drop(sharedWords(a, b)).joinToString(" ")
+    }
+
+    /** Number of complete words shared by the previous suffix and next prefix. */
+    fun sharedWords(a: List<String>, b: List<String>): Int {
         fun key(s:String)=s.lowercase().filter { it.isLetterOrDigit() }
-        val match=(minOf(12,a.size,b.size) downTo 1).firstOrNull { n ->
+        return (minOf(12,a.size,b.size) downTo 1).firstOrNull { n ->
             a.takeLast(n).map(::key)==b.take(n).map(::key) && b.take(n).any { key(it).isNotEmpty() }
         } ?: 0
-        return b.drop(match).joinToString(" ")
     }
 }

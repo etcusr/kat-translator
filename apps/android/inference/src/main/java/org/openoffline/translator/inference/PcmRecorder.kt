@@ -12,7 +12,7 @@ import kotlin.math.sqrt
 class PcmRecorder(
     private val vadModelPath: String? = null,
     maxSeconds: Int = 30 * 60,
-    private val onFrame: ((endSample: Int, speech: Boolean) -> Unit)? = null
+    private val onFrame: ((endSample: Int, speech: Boolean, rms: Float) -> Unit)? = null
 ) : AutoCloseable {
     init { require(maxSeconds in 1..30 * 60) }
     internal val maxSamples = maxSeconds * 16_000
@@ -67,7 +67,7 @@ class PcmRecorder(
                         rms=sqrt(energy/n).toFloat();elapsedMillis=output.size()/32L
                         val speech = vad != 0L && MediaNative.vadAccept(vad, FloatArray(n){buffer[it]/32768f})
                         if(speech){speechDetected=true;lastSpeechMillis=elapsedMillis}
-                        onFrame?.invoke(output.size()/2, speech)
+                        onFrame?.invoke(output.size()/2, speech, rms)
                         rmsMeasuredAtMillis=android.os.SystemClock.elapsedRealtime()
                         if(output.size()/2 >= maxSamples)running.set(false)
                     }

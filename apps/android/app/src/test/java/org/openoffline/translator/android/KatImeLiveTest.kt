@@ -128,4 +128,111 @@ class KatImeLiveTest {
         assertTrue(t.translationFailed)
         assertNull(t.translation)
     }
+
+    @Test fun delayedVadLeavesTheBeginningOfTheNextWordInTheNextBlock() {
+        // At 291.744 s VAD had just reported 768 ms of silence, but two
+        // frames of the next word were already in the microphone buffer.
+        val cuts = KatImeSpeechCuts()
+        val base = 4_582_400
+        val lastSpeech = 4_655_616 - base
+        val onset = 4_666_880 - base
+        val stop = 4_667_904 - base
+        for (end in 512..stop step 512) {
+            val quiet = end > lastSpeech && end <= onset
+            cuts.frame(end, end <= lastSpeech, if (quiet) .00004f else .14f)
+        }
+        cuts.finish(stop)
+        val work = drain(cuts)
+        assertEquals(2, work.size)
+        assertTrue(work.first().end in lastSpeech..onset)
+        assertEquals(work.first().end, work.last().start)
+        assertFalse(work.last().overlap)
+        assertEquals(stop, work.last().end)
+    }
+
+    @Test fun preferTheLongestRecentPcmGapWhenVadNeverReportsSilence() {
+        val cuts = KatImeSpeechCuts()
+        for (end in 512..KatImeSpeechCuts.MAX step 512) {
+            val quiet = end in 16 * rate..17 * rate || end in 19 * rate..19 * rate + rate / 3
+            cuts.frame(end, true, if (quiet) .0002f else .09f)
+        }
+        cuts.finish(KatImeSpeechCuts.MAX)
+        val work = drain(cuts)
+        assertEquals(2, work.size)
+        assertEquals(16.5, work.first().end.toDouble() / rate, .04)
+        assertEquals(work.first().end, work.last().start)
+        assertFalse(work.last().overlap)
+        assertEquals(KatImeSpeechCuts.MAX, work.last().end)
+    }
+
+    @Test fun unfinishedEchoIsTranslatedOnceWithItsPunctuation() {
+        for (forced in listOf(false, true)) {
+            val t = KatImeTranscript()
+            val first = "Мама читает интересную книгу."
+            val second = "Позвони мне, когда будешь дома."
+            assertEquals(first, t.accept("$first Позвони мне...", false))
+            assertEquals("$first Позвони мне...", t.original)
+            t.translated("Mom is reading an interesting book.")
+            assertEquals(second, t.accept(second, forced))
+            t.translated("Call me when you're home.")
+            assertEquals("$first $second", t.original)
+            assertEquals("Mom is reading an interesting book. Call me when you're home.", t.translation)
+            assertEquals("", t.flush())
+        }
+    }
+
+    @Test fun forcedCutCanContinueOneSentenceAndStopFlushesOnlyOnce() {
+        val t = KatImeTranscript()
+        assertEquals("", t.accept("Завтра начинается…", false))
+        assertTrue(t.hasTail)
+        assertEquals("Завтра начинается учебный год.", t.accept("учебный год.", true))
+        assertFalse(t.hasTail)
+        assertEquals("", t.accept("В следующий раз...", false))
+        assertEquals("", t.accept("", false))
+        assertEquals("В следующий раз...", t.flush())
+        assertFalse(t.hasTail)
+        assertEquals("", t.flush())
+        assertEquals("Завтра начинается учебный год. В следующий раз...", t.original)
+    }
+
+    @Test fun preserveRepeatedSentencesAndSingleWordHesitations() {
+        val t = KatImeTranscript()
+        val phrase = "На вокзале нас ждали друзья."
+        assertEquals(phrase, t.accept(phrase, false))
+        assertEquals(phrase, t.accept(phrase, false))
+        assertEquals("", t.accept("Я…", false))
+        assertEquals("Я… я здесь.", t.accept("я здесь.", false))
+        assertEquals("$phrase $phrase Я… я здесь.", t.original)
+    }
+
+    @Test fun fiveQuietFramesAreEnoughForATightGapBeforeTheLimit() {
+        val cuts = KatImeSpeechCuts()
+        for (frame in 1..625) {
+            cuts.frame(frame * 512, true, if (frame in 591..595) .0001f else .17f)
+        }
+        cuts.finish(KatImeSpeechCuts.MAX)
+        val work = drain(cuts)
+        assertEquals(2, work.size)
+        assertEquals(590 * 512 + 5 * 256, work.first().end)
+        assertEquals(work.first().end, work.last().start)
+        assertFalse(work.last().overlap)
+    }
+
+    @Test fun forcedCutResumesAWordWithTheOriginalCase() {
+        val t = KatImeTranscript()
+        assertEquals("", t.accept("Завтра начинается...", false))
+        assertEquals("Завтра начинается учебный год.", t.accept("Начинается учебный год.", true))
+        assertEquals("Завтра начинается учебный год.", t.original)
+    }
+
+    @Test fun onlyAnActualOverlapCanReplaceACompleteRepeatedPhrase() {
+        val paused = KatImeTranscript()
+        paused.accept("Позвони мне…", false)
+        val repeated = "Позвони мне. Я дома."
+        assertEquals("Позвони мне… $repeated", paused.accept(repeated, false))
+        val forced = KatImeTranscript()
+        forced.accept("Позвони мне…", false)
+        assertEquals("Позвони мне.", forced.accept("Позвони мне.", true))
+        assertEquals("", forced.flush())
+    }
 }

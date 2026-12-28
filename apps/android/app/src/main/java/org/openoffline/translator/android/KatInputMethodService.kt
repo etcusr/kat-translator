@@ -241,7 +241,7 @@ class KatInputMethodService : InputMethodService() {
         if (active !== action || action.busy || (action.stopping && action.total == null)) return
         val recorder = action.mic ?: return
         val part = action.cuts.next()
-        if (part == null) {
+        if (part == null && !(action.stopping && action.transcript.hasTail)) {
             if (action.stopping) finishVoice(action)
             return
         }
@@ -250,9 +250,9 @@ class KatInputMethodService : InputMethodService() {
         inference.execute {
             if (active !== action) return@execute
             try {
-                val audio = recorder.snapshot(part.start, part.end)
                 val engine = action.engine()
-                if (part.draft) {
+                if (part?.draft == true) {
+                    val audio = recorder.snapshot(part.start, part.end)
                     val draft = try { engine.transcribe(audio, partial = true) } catch (_: Exception) { "" }
                     if (draft.isNotBlank()) {
                         val original = action.transcript.original
@@ -261,25 +261,26 @@ class KatInputMethodService : InputMethodService() {
                         }
                     }
                 } else {
-                    val recognized = if (!part.hasSignal(audio)) "" else try {
-                        engine.transcribe(if (audio.size < 3200) audio.copyOf(3200) else audio, partial = false)
-                    } catch (e: NoSpeechDetected) {
-                        ""
-                    }
-                    val delta = action.transcript.accept(recognized, part.overlap)
-                    if (delta.isNotBlank()) {
-                        val original = action.transcript.original
-                        action.display { keyboard?.liveOriginal(original) }
-                        if (!action.transcript.translationFailed && active === action) {
-                            val answer = try { engine.translate(delta, fromVoice = true) } catch (_: Exception) { null }
-                            action.transcript.translated(answer)
-                            val text = action.transcript.translation
-                            action.display { keyboard?.liveTranslation(text) }
+                    val delta = if (part == null) action.transcript.flush() else {
+                        val audio = recorder.snapshot(part.start, part.end)
+                        val recognized = if (!part.hasSignal(audio)) "" else try {
+                            engine.transcribe(if (audio.size < 3200) audio.copyOf(3200) else audio, partial = false)
+                        } catch (e: NoSpeechDetected) {
+                            ""
                         }
+                        action.transcript.accept(recognized, part.overlap)
+                    }
+                    val original = action.transcript.original
+                    if (original.isNotBlank()) action.display { keyboard?.liveOriginal(original) }
+                    if (delta.isNotBlank() && !action.transcript.translationFailed && active === action) {
+                        val answer = try { engine.translate(delta, fromVoice = true) } catch (_: Exception) { null }
+                        action.transcript.translated(answer)
+                        val text = action.transcript.translation
+                        action.display { keyboard?.liveTranslation(text) }
                     }
                 }
                 action.display {
-                    if (!part.draft) action.processed = part.end
+                    if (part != null && !part.draft) action.processed = part.end
                     action.busy = false
                     pump(action)
                 }
