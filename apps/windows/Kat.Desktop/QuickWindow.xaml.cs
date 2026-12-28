@@ -283,7 +283,7 @@ public partial class QuickWindow : Window
         if(localRequired&&Resolve(source.Code,target.Code,requestAccurate) is not {Ready:true}){
             recording=null;UpdateMic(false);await OpenRequiredSetup(source,target,capture!=null,true);return;
         }
-        string original = QuickSourceText.Text;
+        string original = QuickSourceText.Text;bool wasExpanded=QuickSourcePanel.IsExpanded;
         string? previous = finalText;bool previousOnline=lastOnline;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         var trace=new PipelineTrace();int ticket = ++generation;
         var token = new CancellationTokenSource();
@@ -295,28 +295,56 @@ public partial class QuickWindow : Window
         try
         {
             bool automaticSpeechLanguage=capture!=null&&source.Code=="auto";
+            bool fellBack=false;int previewVersion=0;
+            LiveVoiceResult? completed=null;
             if(capture is not null)
             {
                 if(index!=null)await index.UnloadAsync();
                 QuickStatus.Text=UiText.T("Starting local input… Cancel discards.");
                 CapturedSpeech? speech;
-                try
+                async Task<CapturedSpeech?> Acquire()
                 {
-                    using var recordingStage=trace.Measure("Record input");speech=await capture.StartAsync(()=>Dispatcher.BeginInvoke((Action)(()=>{
-                        if(active==token&&recording==capture&&!token.IsCancellationRequested&&QuickMic.IsEnabled)
-                            QuickStatus.Text=string.Format(UiText.T(holdRecording.IsHolding?"Recording locally · Release to stop or Escape to discard (max {0} s)":"Recording locally · Stop and translate or Cancel (max {0} s)"),recordingLimitSeconds);
-                    })),token.Token);
+                    try{
+                        using var recordingStage=trace.Measure("Record input");
+                        return await capture.StartAsync(()=>Dispatcher.BeginInvoke((Action)(()=>{
+                            if(active==token&&recording==capture&&!token.IsCancellationRequested&&QuickMic.IsEnabled)
+                                QuickStatus.Text=string.Format(UiText.T(holdRecording.IsHolding?"Recording locally · Release to stop or Escape to discard (max {0} s)":"Recording locally · Stop and translate or Cancel (max {0} s)"),recordingLimitSeconds);
+                        })),token.Token);
+                    }finally{
+                        recording=null;holdRecording.Complete();UpdateMic(true);
+                        if(!token.IsCancellationRequested)QuickStatus.Text=UiText.T("Recognizing locally…");
+                    }
                 }
-                finally{recording=null;holdRecording.Complete();UpdateMic(true);}
+                void Preview(LiveVoiceResult draft)
+                {
+                    if(closing||active!=token||token.IsCancellationRequested)return;
+                    QuickSourcePanel.IsExpanded=true;QuickCancel.Visibility=Visibility.Visible;
+                    QuickSourceText.Text=draft.Speech.Text;QuickSourceText.ScrollToEnd();
+                    if(!string.IsNullOrEmpty(draft.Translation)){
+                        trace.FirstOutput();QuickResultText.Text=draft.Translation;QuickResultText.ScrollToEnd();
+                    }
+                }
+                (speech,completed)=await RecognitionRoute.RunLive(capture,Acquire,recognition,recognizer,tiny,nemo,index,
+                    source,target,false,requestAccess,decision=>actualSpeech=UiText.SpeechDecision(decision,recognition=="Auto"),
+                    (text,from,to,cancel)=>TranslateLocal(text,from,to,cancel,true),Preview,token.Token);
                 token.Token.ThrowIfCancellationRequested();
                 if(speech is null)
                 {
                     finalText=previous;finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;QuickResultText.Text=previous??"";QuickStatus.Text=UiText.T("No audio recorded.");return;
                 }
-                QuickStatus.Text=UiText.T("Recognizing locally…");
+                if(completed==null&&QuickResultText.Text.Length!=0){
+                    QuickResultText.Clear();QuickSourceText.Text=original;
+                    if(index!=null)await index.UnloadAsync();
+                }
                 string? transcript;
                 using(trace.Measure("Local speech recognition")){
-                    if(automaticSpeechLanguage){
+                    if(completed!=null){
+                        transcript=completed.Speech.Text;
+                        if(automaticSpeechLanguage){
+                            actualSpeech=UiText.T("Whisper · automatic speech language");
+                            source=VoxPackage.Languages.Single(l=>l.Code==completed.Speech.Language);
+                        }
+                    }else if(automaticSpeechLanguage){
                         actualSpeech=UiText.T("Whisper · automatic speech language");QuickStatus.Text=UiText.T("Recognizing locally…")+" · "+actualSpeech;
                         var detected=await RecognitionRoute.RunAutomaticLanguage(recognition,recognizer,tiny,nemo,speech,token.Token);
                         if(detected!=null)source=VoxPackage.Languages.Single(l=>l.Code==detected.Language);
@@ -333,7 +361,6 @@ public partial class QuickWindow : Window
             }
             string input=QuickSourceText.Text;
             var selectedSource=source;bool automatic=source.Code=="auto";
-            bool fellBack=false;int previewVersion=0;
             void Draft(string? text,int version)=>Dispatcher.BeginInvoke((Action)(()=>{
                 if(generation==ticket&&active==token&&!token.IsCancellationRequested&&version==previewVersion){if(!string.IsNullOrWhiteSpace(text))trace.FirstOutput();QuickResultText.Text=text??"";}
             }));
@@ -347,22 +374,27 @@ public partial class QuickWindow : Window
                     if(detected==null)throw new InvalidDataException("Cannot confidently detect a supported source. Choose the source language manually.");
                     source=detected;
                 }
-                var actual=Resolve(source.Code,target.Code,requestAccurate);
+                if(completed?.Translation is { } translated)return translated;
+                return await TranslateLocal(input,source,target,cancel,false);
+            }
+            async Task<string> TranslateLocal(string text,Language from,Language to,CancellationToken cancel,bool live)
+            {
+                var actual=Resolve(from.Code,to.Code,requestAccurate);
                 if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
                 requestAccurate=actual.Value.Backend==TranslationBackend.Index9B;
                 if(requestAccurate)
                 {
                     if(index==null)throw new PlanException(PlanProblem.NoLocalModel);
                     using(trace.Measure("Model preparation")){if(voiceOutput!=null)await voiceOutput.Unload();await engine.UnloadAsync();await recognizer.UnloadAsync();if(tiny!=null)await tiny.UnloadAsync();if(nemo!=null)await nemo.UnloadAsync();
-                    await indexLoader(index,cancel);}backend="Index9B · "+index.ActiveBackend;QuickStatus.Text=UiText.T("Draft translation · Index9B offline");
-                    int ix=++previewVersion;using var ixInference=trace.Measure("Local translation");return await index.TranslateAsync(input,source.Code,target.Code,d=>Draft(d,ix),cancel);
+                    await indexLoader(index,cancel);}backend="Index9B · "+index.ActiveBackend;if(!live)QuickStatus.Text=UiText.T("Draft translation · Index9B offline");
+                    int ix=++previewVersion;using var ixInference=trace.Measure("Local translation");return await index.TranslateAsync(text,from.Code,to.Code,d=>{if(!live)Draft(d,ix);},cancel);
                 }
                 if(!File.Exists(VoxPackage.InstalledPath))throw new PlanException(PlanProblem.NoLocalModel);
                 using(trace.Measure("Model preparation")){if(index!=null)await index.UnloadAsync();
                 await engine.LoadAsync(VoxPackage.InstalledPath,cancel);}backend="VoxNexus";
-                QuickStatus.Text=fellBack?UiText.T("Auto fallback · Draft translation · Offline"):UiText.T("Draft translation · Offline");
+                if(!live)QuickStatus.Text=fellBack?UiText.T("Auto fallback · Draft translation · Offline"):UiText.T("Draft translation · Offline");
                 int version=++previewVersion;using var inference=trace.Measure("Local translation");
-                return await engine.TranslateAsync(input,source.Code,target.Code,d=>Draft(d,version),cancel);
+                return await engine.TranslateAsync(text,from.Code,to.Code,d=>{if(!live)Draft(d,version);},cancel);
             }
             async Task<string> Network(CancellationToken cancel)
             {
@@ -426,6 +458,7 @@ public partial class QuickWindow : Window
         }
         finally
         {
+            if(capture!=null&&!committed){QuickSourceText.Text=original;QuickSourcePanel.IsExpanded=wasExpanded;}
             recording=null;holdRecording.Complete();
             if (active == token) { active = null; ++generation; }
             token.Dispose();

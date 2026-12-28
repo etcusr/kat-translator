@@ -1388,17 +1388,18 @@ public partial class MainWindow : Window
                 })),token);
             } finally {
                 recording=null; holdRecording.Complete(); SetRecordingIcon(false); RecordButton.IsEnabled=false;
+                if(!token.IsCancellationRequested)StatusText.Text=UiText.T("Recognizing speech on this device…");
             }
         }, true);
     }
 
     private async Task RunVoice(Language source, Language target, Func<CancellationToken,Task<CapturedSpeech?>> acquire, bool fromMicrophone = false,bool forceDirection=false)
     {
-        string original = SourceText.Text;
+        string original = SourceText.Text;bool wasExpanded=originalExpanded;
         string? previous = finalText;bool committed=false;string? previousLanguage=finalLanguage;Guid? previousSpeechId=finalSpeechHistoryId;
         string previousSourceLabel=SourceLabel.Text,previousResultLabel=ResultLabel.Text;
         void RestorePrevious(){
-            RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;
+            originalExpanded=wasExpanded;RestoreVoice(original,previous);finalLanguage=previousLanguage;finalSpeechHistoryId=previousSpeechId;
             SourceLabel.Text=previousSourceLabel;ResultLabel.Text=previousResultLabel;RefreshWorkspace();
         }
         var trace=new PipelineTrace();int ticket = ++generation;var access=VoiceTranslationAccess.Effective(voiceAccess);bool accurate=UseAccurate;bool twoWay=!forceDirection&&TextTwoWay.IsChecked==true&&TextTwoWay.IsEnabled;ClearDirectionRetry();
@@ -1406,11 +1407,34 @@ public partial class MainWindow : Window
         Busy(true); ResultText.Text = ""; ResultLabel.Text = UiText.T("Draft translation");
         try {
             token.Token.ThrowIfCancellationRequested();await index.UnloadAsync();
-            CapturedSpeech? captured;using(trace.Measure(fromMicrophone?"Record input":"Read audio"))captured=await acquire(token.Token);
+            int version=0;string backend="",actualSpeech="";
+            CapturedSpeech? captured;
+            LiveVoiceResult? completed=null;
+            void Preview(LiveVoiceResult draft)
+            {
+                if(closing||active!=token||token.IsCancellationRequested)return;
+                originalExpanded=true;
+                SourceLabel.Text=LanguageCode(draft.Speech.Language);
+                SourceText.Text=draft.Speech.Text;SourceText.ScrollToEnd();
+                if(!string.IsNullOrEmpty(draft.Translation)){
+                    trace.FirstOutput();ResultText.Text=draft.Translation;ResultText.ScrollToEnd();
+                }
+            }
+            using(trace.Measure(fromMicrophone?"Record input":"Read audio")){
+                if(fromMicrophone&&recording is { } session)
+                    (captured,completed)=await RecognitionRoute.RunLive(session,()=>acquire(token.Token),
+                        runtimePrefs.Recognition,recognizer,tinyRecognizer,nemoRecognizer,index,source,target,twoWay,access,
+                        decision=>actualSpeech=UiText.SpeechDecision(decision,runtimePrefs.Recognition=="Auto"),
+                        (text,from,to,cancel)=>TranslateLocal(text,from,to,cancel,true),Preview,token.Token);
+                else captured=await acquire(token.Token);
+            }
             token.Token.ThrowIfCancellationRequested();
             if (captured is null) { RestorePrevious(); StatusText.Text = UiText.T("No audio recorded. Nothing was translated."); return; }
+            if(completed==null&&ResultText.Text.Length!=0){
+                ResultText.Clear();SourceText.Text=original;SourceLabel.Text=previousSourceLabel;
+                await index.UnloadAsync();
+            }
             StatusText.Text = UiText.T("Recognizing speech on this device…");
-            string actualSpeech="";
             async Task<string?> Recognize(Language language)
             {
                 return await LongRecordingRecognition.Run(captured,(samples,cancel)=>RecognitionRoute.Run(runtimePrefs.Recognition,recognizer,tinyRecognizer,samples,language.Code,cancel,nemoRecognizer,decision=>{
@@ -1420,7 +1444,13 @@ public partial class MainWindow : Window
             }
             string? transcript;bool automaticLanguage=source.Code=="auto";
             using(trace.Measure("Local speech recognition")){
-                if(automaticLanguage){
+                if(completed!=null){
+                    transcript=completed.Speech.Text;
+                    if(automaticLanguage){
+                        actualSpeech=UiText.T("Whisper · automatic speech language");
+                        source=VoxPackage.Languages.Single(l=>l.Code==completed.Speech.Language);
+                    }else if(twoWay&&completed.Speech.Language==target.Code)(source,target)=(target,source);
+                }else if(automaticLanguage){
                     actualSpeech=UiText.T("Whisper · automatic speech language");
                     StatusText.Text=UiText.T("Recognizing speech on this device…")+" · "+actualSpeech;
                     var detected=await RecognitionRoute.RunAutomaticLanguage(runtimePrefs.Recognition,recognizer,tinyRecognizer,nemoRecognizer,captured,token.Token);
@@ -1435,30 +1465,31 @@ public partial class MainWindow : Window
                     if(RecognitionRoute.Ready(runtimePrefs.Recognition,target.Code,recognizer,tinyRecognizer,nemoRecognizer))
                         using(trace.Measure("Local speech direction retry"))other=await Recognize(target);
                     var otherLanguage=other==null?null:await TextLanguageDetector.DetectAsync(other,token.Token,HasIndexRuntime);
-                    if(other!=null&&otherLanguage?.Code==target.Code){transcript=other;(source,target)=(target,source);}
+                    if(other!=null&&otherLanguage?.Code==target.Code){completed=null;transcript=other;(source,target)=(target,source);}
                     else{RestorePrevious();if(transcript==null&&other==null){StatusText.Text=UiText.T("No speech recognized. Nothing was translated.");return;}voiceDirectionRetry=(captured,source,target);OfferDirection(source,target);StatusText.Text=UiText.T("Cannot confidently detect a supported source. Choose the source language manually.");return;}
                 }
             }
             token.Token.ThrowIfCancellationRequested();
             if (transcript is null) { RestorePrevious(); StatusText.Text = UiText.T("No speech recognized. Nothing was translated.")+" · "+actualSpeech; return; }
             SourceText.Text = transcript;
-            int version=0;string backend="";
             void Draft(string? draft,int revision)=>Dispatcher.BeginInvoke((Action)(()=>{if(generation==ticket&&active==token&&!token.IsCancellationRequested&&revision==version){if(!string.IsNullOrWhiteSpace(draft))trace.FirstOutput();if(!accurate||runtimePrefs.IndexPartials)ResultText.Text=draft??"";}}));
-            async Task<string> Local(CancellationToken cancel)
+            Task<string> Local(CancellationToken cancel)=>completed?.Translation is { } translated
+                ?Task.FromResult(translated):TranslateLocal(transcript,source,target,cancel,false);
+            async Task<string> TranslateLocal(string text,Language from,Language to,CancellationToken cancel,bool live)
             {
-                var actual=ResolveTranslation(source.Code,target.Code);
+                var actual=ResolveTranslation(from.Code,to.Code);
                 if(actual is not {Ready:true})throw new PlanException(PlanProblem.NoLocalModel);
-                accurate=actual.Value.Backend==TranslationBackend.Index9B;EnsureLocalImage(source,target,accurate);
+                accurate=actual.Value.Backend==TranslationBackend.Index9B;EnsureLocalImage(from,to,accurate);
                 int revision=++version;
                 if(accurate)
                 {
                     using(trace.Measure("Model preparation")){await voiceOutput.Unload();await UnloadVoxAsync();await recognizer.UnloadAsync();await tinyRecognizer.UnloadAsync();await nemoRecognizer.UnloadAsync();backend="Index9B · "+await indexLoader(index,cancel);}
-                    StatusText.Text=UiText.T("Translating recognized speech on this device…")+" · "+backend;
-                    using var translate=trace.Measure("Local translation");return await index.TranslateAsync(transcript,source.Code,target.Code,d=>Draft(d,revision),cancel);
+                    if(!live)StatusText.Text=UiText.T("Translating recognized speech on this device…")+" · "+backend;
+                    using var translate=trace.Measure("Local translation");return await index.TranslateAsync(text,from.Code,to.Code,d=>{if(!live)Draft(d,revision);},cancel);
                 }
                 using(trace.Measure("Model preparation")){await index.UnloadAsync();await LoadVerifiedVox(cancel);}
-                backend="VoxNexus";StatusText.Text=UiText.T("Translating recognized speech on this device…");
-                using var inference=trace.Measure("Local translation");return await engine.TranslateAsync(transcript,source.Code,target.Code,d=>Draft(d,revision),cancel);
+                backend="VoxNexus";if(!live)StatusText.Text=UiText.T("Translating recognized speech on this device…");
+                using var inference=trace.Measure("Local translation");return await engine.TranslateAsync(text,from.Code,to.Code,d=>{if(!live)Draft(d,revision);},cancel);
             }
             async Task<string> Online(string recognized,Language from,Language to,CancellationToken cancel)
             {

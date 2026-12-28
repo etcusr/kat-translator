@@ -64,6 +64,8 @@ if(args.Length==3&&args[0]=="--asr-memory"){await AsrMemoryAcceptance.Run(args[1
 if(args.Length==4&&args[0]=="--nemo-corpus"){await NemoAcceptance.Corpus(args[1],args[2],args[3]);return;}
 if(args.Length==4&&args[0] is "--nemo" or "--nemo-mini"){await NemoAcceptance.Run(args[1],args[2],args[3],args[0]=="--nemo-mini");return;}
 if(args.Length==4&&args[0] is "--tiny" or "--tiny-mini" or "--tiny-long"){await TinyAcceptance.Run(args[1],args[2],args[3],args[0]=="--tiny-mini",args[0]=="--tiny");return;}
+if(args.SequenceEqual(new[]{"--live-voice-test"})){await LiveVoiceAcceptance.Run();return;}
+if(args.Length==5&&args[0]=="--live-voice-native"){await LiveVoiceAcceptance.Native(args[1],args[2],args[3],args[4]);return;}
 if(args.SequenceEqual(new[]{"--recording-policy-test"})){await RecordingPolicyAcceptance.Run();return;}
 if(args.Length==2&&args[0]=="--recording-vad-test"){await RecordingPolicyAcceptance.ActualVad(args[1]);return;}
 if(args.Length==2&&args[0]=="--speech"){await SpeechAcceptance.Run(args[1]);return;}

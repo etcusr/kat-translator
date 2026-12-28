@@ -9,7 +9,8 @@ public sealed class SpeechLanguageUncertainException:InvalidOperationException
 /// Existing recognizers retain their qualified <=120 s input contract.
 /// A continuous longer recording is partitioned at observed Silero pauses;
 /// only a bounded overlap is used when no quiet boundary exists. No segment
-/// output is published or translated until every segment finishes.
+/// output is published by this whole-file path. Live microphone updates
+/// use LiveVoice before reaching this fallback.
 public static class LongRecordingRecognition
 {
     internal record Slice(int Start,int End,bool Overlap);

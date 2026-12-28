@@ -12,6 +12,7 @@ public record CapturedSpeech(float[] Samples, bool ReachedLimit,bool SilenceStop
 public sealed class RecordingSession
 {
     private readonly Func<Func<int>, Action, CapturedSpeech?>? capture;
+    internal Action<float[],bool>? ObserveFrame {get;set;}
     private int stop;
     private int begun;
     private readonly int limitSeconds;
@@ -33,6 +34,7 @@ public sealed class RecordingSession
         token.ThrowIfCancellationRequested();
         if(Volatile.Read(ref stop)!=0)return null; // release before endpoint preparation
         await using var vad=capture==null?await RecordingVad.StartAsync(silenceSeconds,token):null;
+        if(vad!=null)vad.ObserveFrame=ObserveFrame;
         long opened=0;bool openedDevice=false,limitReached=false;
         int Control(){
             if(token.IsCancellationRequested||vad?.Failed==true)return 2;

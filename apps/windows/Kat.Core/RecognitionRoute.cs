@@ -25,6 +25,48 @@ public static class RecognitionRoute
         return await LongRecordingRecognition.RunAutomatic(audio,(samples,cancel)=>whisper.RecognizeAutoAsync(WhisperPackage.InstalledPath,samples,cancel),token);
     }
 
+    /// One local, ordered inference lane shared by the main and quick windows.
+    /// Explicit Online still waits for the final authorized ASR transcript.
+    public static async Task<(CapturedSpeech? Audio,LiveVoiceResult? Result)> RunLive(
+        RecordingSession session,Func<Task<CapturedSpeech?>> acquire,
+        string choice,WhisperRecognizer whisper,TinyRecognizer? tiny,NemoRecognizer? nemo,IndexTranslator? index,
+        Language source,Language target,bool twoWay,TranslationAccess access,
+        Action<AutoSpeechPolicy.Decision> onDecision,
+        Func<string,Language,Language,CancellationToken,Task<string>> local,
+        Action<LiveVoiceResult> preview,CancellationToken token)
+    {
+        async Task<DetectedSpeech?> Recognize(float[] samples,CancellationToken cancel)
+        {
+            // Index9B and the larger ASR models need not fit simultaneously.
+            if(index!=null)await index.UnloadAsync();
+            if(source.Code=="auto")
+                return await RunAutomaticLanguage(choice,whisper,tiny,nemo,new(samples,false),cancel);
+            Task<string?> Read(Language from)=>Run(choice,whisper,tiny,samples,from.Code,cancel,nemo,onDecision);
+            var text=await Read(source);
+            if(twoWay&&Ready(choice,target.Code,whisper,tiny,nemo)&&
+                (text==null||(await TextLanguageDetector.DetectAsync(text,cancel,IndexTranslator.RuntimeAvailable))?.Code!=source.Code))
+            {
+                var other=await Read(target);
+                if(other!=null&&(await TextLanguageDetector.DetectAsync(other,cancel,IndexTranslator.RuntimeAvailable))?.Code==target.Code)
+                    return new(other,target.Code);
+            }
+            return text==null?null:new(text,source.Code);
+        }
+        Task<string> Translate(DetectedSpeech speech,CancellationToken cancel)
+        {
+            var from=source.Code=="auto"?VoxPackage.Languages.Single(l=>l.Code==speech.Language):source;
+            var to=target;
+            if(twoWay&&speech.Language==target.Code)(from,to)=(target,source);
+            return local(speech.Text,from,to,cancel);
+        }
+        var capture=await LiveVoice.CaptureAsync(session,acquire,Recognize,
+            VoiceTranslationAccess.RequiresLocal(access)?Translate:null,preview,token);
+        if(source.Code=="auto"&&capture.Result?.Speech is { } speech&&
+            (await TextLanguageDetector.DetectAsync(speech.Text,token))?.Code!=speech.Language)
+            throw new SpeechLanguageUncertainException();
+        return capture;
+    }
+
     private static bool WhisperReady()
     {
         try{var file=new FileInfo(WhisperPackage.InstalledPath);return File.Exists(Path.Combine(AppContext.BaseDirectory,"KatWhisperRuntime.dll"))&&file.Exists&&file.Length==WhisperPackage.Bytes&&!file.Attributes.HasFlag(FileAttributes.ReparsePoint);}

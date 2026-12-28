@@ -123,7 +123,7 @@ static int capture_default(Control control, Started started, Frames frame, void 
                 if (FAILED(hr)) return error(hr);
             }
         }
-        // Close before handing any recording to ASR.
+        // Close before handing the final recording back to the caller.
         hr=client->Stop();
         if (FAILED(hr)) return error(hr);
         stop.client=nullptr;

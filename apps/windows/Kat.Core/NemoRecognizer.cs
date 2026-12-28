@@ -55,15 +55,20 @@ public sealed class NemoRecognizer:IDisposable
     // repeated words at VAD-selected pauses must never be deduplicated.
     internal static string Append(string previous,string next,bool overlap)
     {
-        if(string.IsNullOrWhiteSpace(previous))return next.Trim();
-        if(string.IsNullOrWhiteSpace(next))return previous;
-        if(!overlap)return previous+" "+next.Trim();
+        string addition=NewWords(previous,next,overlap);
+        if(string.IsNullOrWhiteSpace(previous))return addition;
+        return addition.Length==0?previous:previous+" "+addition;
+    }
+    internal static string NewWords(string previous,string next,bool overlap)
+    {
+        if(string.IsNullOrWhiteSpace(previous)||!overlap)return next.Trim();
+        if(string.IsNullOrWhiteSpace(next))return "";
         string[] a=Regex.Split(previous.Trim(),@"\s+"),b=Regex.Split(next.Trim(),@"\s+");
         static string Key(string value)=>new(value.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
         var aa=a.Select(Key).ToArray();var bb=b.Select(Key).ToArray();int n;
         for(n=Math.Min(12,Math.Min(a.Length,b.Length));n>0;n--)
             if(aa.TakeLast(n).SequenceEqual(bb.Take(n))&&bb.Take(n).Any(x=>x.Length!=0))break;
-        return string.Join(" ",a.Concat(b.Skip(n)));
+        return string.Join(" ",b.Skip(n));
     }
     public async Task<string?> RecognizeAsync(NemoModelPack pack,float[] samples,string language,CancellationToken token)
     {

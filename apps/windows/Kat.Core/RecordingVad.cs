@@ -39,6 +39,7 @@ internal sealed class RecordingVad:IAsyncDisposable
     private readonly CancellationTokenSource lifetime;
     private readonly Channel<float[]> queue=Channel.CreateBounded<float[]>(new BoundedChannelOptions(256){SingleReader=true,SingleWriter=true,FullMode=BoundedChannelFullMode.Wait});
     private readonly RecordingSilence monitor;
+    internal Action<float[],bool>? ObserveFrame {get;set;}
     private Task? loop;
     private int stopped,failed;
     internal bool Stopped=>Volatile.Read(ref stopped)!=0;
@@ -87,6 +88,7 @@ internal sealed class RecordingVad:IAsyncDisposable
                     using var timeout=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);timeout.CancelAfter(TimeSpan.FromSeconds(3));
                     await input.WriteAsync(payload,timeout.Token);await input.FlushAsync(timeout.Token);await output.ReadExactlyAsync(answer,timeout.Token);
                     uint speech=BinaryPrimitives.ReadUInt32LittleEndian(answer);if(speech>1)throw new InvalidDataException("Invalid recording VAD response.");
+                    ObserveFrame?.Invoke(frame,speech!=0);
                     if(monitor.Observe(speech!=0)){Interlocked.Exchange(ref stopped,1);return;}
                 }
             }
