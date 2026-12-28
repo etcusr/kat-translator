@@ -1,0 +1,10 @@
+{
+  "version": "1.6.5",
+  "build": 140,
+  "macos": {
+    "en-US": "Kat can now show the transcript and translation while you speak in the main window and Quick Input. It looks for pauses and divides longer stretches of speech into shorter sections. When you stop recording, Kat finishes the last phrase. In Quick Input, only the final translation is copied.\n\nTo use this feature, select offline translation, turn on “Translate during recording” in Settings and turn off memory saving. You can also ask Kat to check the full recording again after you stop.",
+    "ru": "В основном окне и в окне быстрого ввода Kat показывает оригинал и перевод, пока вы говорите. Kat делит речь по паузам, а длинные фразы без пауз обрабатывает по частям. После остановки записи Kat заканчивает последнюю фразу. В быстром окне в буфер копируется только готовый перевод.\n\nДля этого выберите офлайн-перевод, включите в настройках «Переводить во время записи» и выключите экономию памяти. При желании можно дополнительно проверить всю запись после остановки.",
+    "es-ES": "Kat muestra la transcripción y la traducción mientras hablas, tanto en la ventana principal como en la de entrada rápida. Busca pausas y divide los pasajes largos en fragmentos más cortos. Al detener la grabación, Kat completa la última frase. En la ventana rápida solo se copia la traducción final.\n\nPara usar esta función, elige la traducción sin conexión, activa «Traducir durante la grabación» en Ajustes y desactiva el ahorro de memoria. También puedes pedir a Kat que vuelva a comprobar toda la grabación al terminar.",
+    "tr": "Kat artık hem ana pencerede hem de hızlı giriş penceresinde siz konuşurken metni ve çeviriyi gösteriyor. Konuşmadaki duraklamaları algılıyor ve kesintisiz konuşmayı daha kısa parçalara ayırıyor. Kaydı durdurduğunuzda son cümleyi tamamlıyor. Hızlı giriş penceresinde yalnızca tamamlanan çeviri kopyalanıyor.\n\nBu özelliği kullanmak için çevrimdışı çeviriyi seçin, Ayarlar’da “Kayıt sırasında çevir” seçeneğini açın ve bellek tasarrufunu kapatın. İsterseniz Kat, kaydı durdurduktan sonra kaydın tamamını yeniden kontrol edebilir."
+  }
+}

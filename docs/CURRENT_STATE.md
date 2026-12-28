@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · [Mac App Store 1.6.5 (140)](publication/macos-1.6.5-2026-12-29.md).** Submitted for automatic release after approval. Both windows now show offline translations phrase by phrase as you speak.
+
 **29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
 
 **29 December 2026 · [Windows Direct Preview 0.1.2 (49)](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.2-49).** Open the main window or press Alt+1 with no text selected. The transcript and offline translation grow as you speak. The update from 48 to 49 was tested on Windows 11 ARM64 and under x64 emulation. The installers have no Windows code signature.
