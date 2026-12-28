@@ -208,7 +208,10 @@ private extension AppIntent {
         // The snippet may truncate a long preview. Return the complete text
         // only after the user picks a language, never on cancellation.
         let preview = ChatReplyView(original: original, translation: available ? translated : nil, target: code)
-        let choice = try await requestChoice(between: options, view: preview)
+        // Shortcuts on iOS 27.2 can leave a view-only choice waiting without a banner.
+        let choice = try await requestChoice(
+            between: options, dialog: IntentDialog("Выберите текст"), view: preview
+        )
         try Task.checkCancellation()
         if choice == other, let translated, available { return translated }
         guard choice == ru else { throw CancellationError() }

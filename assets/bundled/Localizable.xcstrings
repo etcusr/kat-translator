@@ -175,6 +175,35 @@
         }
       }
     },
+    "Выберите текст": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите текст"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el texto"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni seçin"
+          }
+        }
+      }
+    },
     "Выбрать ответ из записи": {
       "extractionState": "manual",
       "localizations": {

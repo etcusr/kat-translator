@@ -435,7 +435,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 | Target | Project default | Source |
 |---|---|---|
 | Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
-| iPhone | **1.6.5 / build153** | `apps/ios/Info.plist` |
+| iPhone | **1.6.5 / build154** | `apps/ios/Info.plist` |
 | Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Releases

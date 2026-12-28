@@ -1,6 +1,6 @@
 {
   "version": "1.6.5",
-  "build": 153,
+  "build": 154,
   "ios": {
     "en-US": "On iPhone, open Kat → Settings → Shortcuts to add Kat-chat or Kat-RU. Dictate for up to 10 minutes.\n\nWith the keyboard open in a chat, run Kat-chat and speak Russian. On iOS 26 or later you can see a draft as you speak, tap Stop and choose the Russian text or the translation. Paste your choice into the chat. With the keyboard closed, Kat-chat translates the screen.\n\nKat-RU copies Russian dictation without translating it. Both shortcuts use the speech model you select in Kat. If you already have Kat-chat, add the new template from Kat to get these changes.\n\nFixed the automatic download switch overlapping the language list in Quick Setup.",
     "ru": "На iPhone откройте Kat → Настройки → Быстрые команды и добавьте Kat-chat или Kat-RU. Длительность диктовки — до 10 минут.\n\nОткройте клавиатуру в чате, запустите Kat-chat и говорите по-русски. На iOS 26 и новее во время диктовки виден черновик. Нажмите «Стоп», выберите русский текст или перевод и вставьте его в чат. При закрытой клавиатуре Kat-chat переведёт экран.\n\nKat-RU копирует русскую диктовку без перевода. Обе команды используют модель распознавания, выбранную в Kat. Если у вас уже есть Kat-chat, добавьте новый шаблон из настроек Kat.\n\nИсправили наложение переключателя автозагрузки на список языков в быстрой настройке.",

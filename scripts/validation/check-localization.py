@@ -63,7 +63,7 @@ for folder in ['shared/apple', 'apps/ios', 'apps/macos', 'shared/packages/Offlin
                     for language, value in ui[key]['localizations'].items():
                         if sorted(re.findall(r'\$\{\w+\}', value['stringUnit']['value'])) != sorted(re.findall(r'\$\{\w+\}', key)):
                             errors.append(f'{path}: translated App Intent slots differ in {language}: {key}')
-            elif not before.endswith(('L10n.text(', 'LocalizedStringResource = ', 'IntentDescription(', '@Parameter(title: ')):
+            elif not before.endswith(('L10n.text(', 'LocalizedStringResource = ', 'IntentDescription(', 'IntentDialog(', '@Parameter(title: ')):
                 errors.append(f'{path}: unlocalized {raw}')
             if key not in ui: errors.append(f'{path}: missing key {key}')
 if len(sys.argv) > 1:

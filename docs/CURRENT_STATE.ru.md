@@ -435,7 +435,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия по умолчанию | Источник |
 |---|---|---|
 | Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
-| iPhone | **1.6.5 / build153** | `apps/ios/Info.plist` |
+| iPhone | **1.6.5 / build154** | `apps/ios/Info.plist` |
 | Mac современный | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Выпуски
