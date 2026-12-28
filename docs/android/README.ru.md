@@ -1,10 +1,12 @@
-# Android 0.8.1 (41) · ARM64 · Android 12+
+# Android 0.8.2 (42) · ARM64 · Android 12+
 
 [English](README.md) | **Русский**
 
 **Предыдущая версия 0.7.1 (31):** [VoxNexus 0.1.3](../publication/android-0.7.1-2026-12-24.ru.md). Подписанный APK опубликован; обновление с 0.7.0 и фактический офлайн-перевод проверены на изолированном эмуляторе.
 
 **Предыдущая версия 0.7.2 (32):** [Распознавание речи, флаги и обновления](../publication/android-0.7.2-2026-12-24.ru.md). Подписанный APK опубликован; обновление с 31 и офлайн-перевод проверены на ARM64-эмуляторе.
+
+**[0.8.2 (42)](../publication/android-0.8.2-2026-12-28.ru.md)** · Клавиатура Kat записывает до десяти минут. Таймер показывает минуты и секунды.
 
 **[0.8.1 (41) · Настройки клавиатуры](../publication/android-0.8.1-2026-12-28.ru.md)**. Выбирайте из десяти раскладок, задавайте язык диктовки и сравнивайте перевод с оригиналом прямо в чате.
 
@@ -24,7 +26,7 @@
 
 **0.7.3 (33), релиз:** [Fluid Speech Pro и Auto](../publication/android-0.7.3-2026-12-25.ru.md). Подписанное обновление 32→33 проверено на ARM64-эмуляторе; настройки, модели и история сохранены.
 
-[Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+[Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](../benchmarks/thai-voices-2026-12-20/integration.ru.md).
 

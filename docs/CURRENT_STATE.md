@@ -4,6 +4,8 @@
 
 **28 December 2026 · [Dictation and Kat-chat on iPhone](benchmarks/ios-dictation-2026-12-28/README.ru.md).** The App Store build includes five signed templates. On iOS 26 or later, Kat-chat previews speech and lets you copy the Russian text or translation after recording. Kat-RU skips translation. Set `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` when generating the project to reproduce this build.
 
+**28 December 2026 · [Android 0.8.2 (42)](publication/android-0.8.2-2026-12-28.md).** Dictate for up to ten minutes with the Kat keyboard. The timer shows minutes and seconds.
+
 **28 December 2026 · [Android 0.8.1 (41)](publication/android-0.8.1-2026-12-28.md).** Choose from ten layouts, set the dictation language and compare a translation with the original right in your chat.
 
 **28 December 2026 · [Android 0.8.0 (40)](publication/android-0.8.0-2026-12-28.md).** Dictate in Russian or translate a draft right in your chat. Swipe the space bar to switch layouts.
@@ -440,7 +442,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.8.1 / code41**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1). |
+| Android | **0.8.2 / code42**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2). |
 | iPhone | **1.6.4 / build145**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 28 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

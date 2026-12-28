@@ -2,7 +2,7 @@
 
 [English](README.md) | **Русский**
 
-[Скачать 0.8.1 (41) для Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1) · [Установка](../../docs/android/INSTALL.ru.md) · [Документация Android](../../docs/android/README.ru.md)
+[Скачать 0.8.2 (42) для Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.2) · [Установка](../../docs/android/INSTALL.ru.md) · [Документация Android](../../docs/android/README.ru.md)
 
 Wayu остаётся основным тайским голосом. Kat старается произносить названия вроде Suski слитно. Коды по-прежнему читаются по буквам. Женский голос MakHam можно скачать отдельно (82,72 МБ). На Android откройте «Настройки → Голоса и образцы → Тайский». [Тайские голоса на iPhone и Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.ru.md).
 
@@ -16,7 +16,7 @@ TinyASR получает 300 мс тишины перед началом реч�
 
 В приложении на Kotlin и Jetpack Compose три вкладки «Голос», «Текст» и «Камера». История и настройки находятся на верхней панели. В разделе «Настройки → Модели» можно выбрать языки и модель перевода, управлять загрузками. В подписанный APK входит VoxNexus MT 0.6B Q4_0. Пакеты распознавания речи и голоса загружаются отдельно.
 
-## 0.8.1 · Клавиатура Kat
+## 0.8.2 · Клавиатура Kat
 
 Откройте **Kat → Настройки → Клавиатура Kat**. Включите Kat в настройках Android и выберите её для ввода.
 
