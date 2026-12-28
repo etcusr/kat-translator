@@ -60,6 +60,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                 }
                 .task {
                     delegate.model = model
+                    #if targetEnvironment(simulator) && KAT_CHAT_SHORTCUT
+                    if ProcessInfo.processInfo.environment["KAT_CHAT_FIXTURE"] == "1" {
+                        await ChatFixture.run()
+                        return
+                    }
+                    #endif
                     #if targetEnvironment(simulator) && KAT_CAMERA_FIXTURE
                     if CameraFixture.enabled { await CameraFixture.installVox() }
                     #endif

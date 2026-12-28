@@ -21,6 +21,8 @@ def application_files():
             parts = file.relative_to(root/folder).parts
             if any(p.startswith('.') for p in parts): continue
             if any(p in {'tests', 'widget', 'TranslationProvider', 'Config', 'Shared', 'build'} or p.endswith('.xcodeproj') for p in parts): continue
+            if file.name in ('ChatShortcut.swift', 'ChatKeyboardDetector.swift', 'ChatFixture.swift', 'RussianDictation.swift', 'ChatRecording.swift') and os.environ.get('KAT_CHAT_SHORTCUT') != '1':
+                continue
             yield file
 for file in sorted(application_files()):
     if file.parent.name in {'CatWizard', 'LoadingAnimations'}: continue
@@ -234,7 +236,16 @@ def attach_tinyasr(configs, platforms):
 # Only the iOS host imports these files. The Mac generator executes the common
 # preamble above and must not package the iPhone workflows.
 templates = (root / (os.environ.get('KAT_SIGNED_SHORTCUTS_DIR') or 'assets/shortcuts/ios')).resolve()
-for mode in ('preview', 'screen', 'voice'):
+modes = ['preview', 'screen', 'voice']
+if os.environ.get('KAT_CHAT_SHORTCUT') == '1':
+    flags = targetsettings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', '$(inherited)')
+    targetsettings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = flags + ' KAT_CHAT_SHORTCUT'
+    for key in widget_configs:
+        objects[key]['buildSettings']['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] += ' KAT_CHAT_SHORTCUT'
+    for name in ('chat', 'RU'):
+        if (templates / f'Kat-{name}.shortcut').is_file():
+            modes.append(name)
+for mode in modes:
     shortcut = templates / f'Kat-{mode}.shortcut'
     if not shortcut.is_file():
         raise SystemExit(f'Missing signed shortcut: {shortcut.name}')
@@ -253,6 +264,19 @@ if os.environ.get('KAT_IOS_HOST_INFO_PLIST'):
     targetsettings['INFOPLIST_FILE'] = '$(KAT_REPO_ROOT)/' + str(host_plist)
 host_path = targetsettings['INFOPLIST_FILE'].removeprefix('$(KAT_REPO_ROOT)/')
 host_info = plistlib.loads((root/host_path).read_bytes())
+# Kat records a bounded, user-started clip while the chat stays foreground.
+# Keep the normal app plist and other build configurations unchanged.
+if os.environ.get('KAT_CHAT_SHORTCUT') == '1':
+    modes = host_info.setdefault('UIBackgroundModes', [])
+    if 'audio' not in modes:
+        modes.append('audio')
+        chat_dir = Path(os.environ.get('KAT_IOS_PROJECT_DIR', root/'apps/ios')).resolve()
+        if chat_dir.parent.parent != root:
+            raise SystemExit('Invalid chat project directory')
+        chat_plist = chat_dir/'OfflineTranslator.xcodeproj'/'KatChat-Info.plist'
+        chat_plist.parent.mkdir(parents=True, exist_ok=True)
+        chat_plist.write_bytes(plistlib.dumps(host_info))
+        targetsettings['INFOPLIST_FILE'] = '$(KAT_REPO_ROOT)/' + chat_plist.relative_to(root).as_posix()
 for key in widget_configs:
     objects[key]['buildSettings'].update(MARKETING_VERSION=host_info['CFBundleShortVersionString'],
                                          CURRENT_PROJECT_VERSION=host_info['CFBundleVersion'])

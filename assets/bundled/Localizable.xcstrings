@@ -1,6 +1,615 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Записать ответ в чате": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записать ответ в чате"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a chat reply"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar una respuesta en el chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet yanıtı kaydet"
+          }
+        }
+      }
+    },
+    "Стоп": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стоп"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
+        }
+      }
+    },
+    "Черновик ответа": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Черновик ответа"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply draft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrador de respuesta"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt taslağı"
+          }
+        }
+      }
+    },
+    "Запись": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        }
+      }
+    },
+    "Запись завершена": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись завершена"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording finished"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación finalizada"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt tamamlandı"
+          }
+        }
+      }
+    },
+    "Диктовка до одной минуты": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диктовка до одной минуты"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate for up to one minute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dicta hasta un minuto"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dakikaya kadar konuşun"
+          }
+        }
+      }
+    },
+    "Выбрать ответ из записи": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать ответ из записи"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a reply from audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una respuesta de una grabación"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıttan yanıt seç"
+          }
+        }
+      }
+    },
+    "Нажмите на текст, чтобы скопировать": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите на текст, чтобы скопировать"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a reply to copy it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una respuesta para copiarla"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalamak için yanıta dokunun"
+          }
+        }
+      }
+    },
+    "Перевод недоступен. Можно скопировать русский текст.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевод недоступен. Можно скопировать русский текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation unavailable. You can copy the Russian text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción no disponible. Puedes copiar el texto en ruso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çeviri kullanılamıyor. Rusça metni kopyalayabilirsiniz."
+          }
+        }
+      }
+    },
+    "Записывать через «Команды»": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записывать через «Команды»"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record with Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar con Atajos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeler ile kaydet"
+          }
+        }
+      }
+    },
+    "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски. Нажмите «Стоп» и коснитесь русского текста или перевода. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски. Нажмите «Стоп» и коснитесь русского текста или перевода. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assign Kat-chat to the Action button. Open the keyboard in a chat, hold the button and speak Russian. Tap Stop, then tap the Russian text or translation. The copy stays on this device for two minutes. With the keyboard closed, a screen translation opens."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asigna Kat-chat al botón de acción. Abre el teclado en un chat, mantén pulsado el botón y habla en ruso. Toca Detener y elige el texto ruso o la traducción. La copia estará disponible en el dispositivo durante dos minutos. Sin teclado se muestra la traducción de la pantalla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat-chat’i Eylem düğmesine atayın. Sohbette klavyeyi açın, düğmeyi basılı tutun ve Rusça konuşun. Durdur’a, sonra Rusça metne veya çeviriye dokunun. Kopya bu aygıtta iki dakika kalır. Klavye kapalıysa ekran çevirisi açılır."
+          }
+        }
+      }
+    },
+    "В поле сообщения разведите три пальца или нажмите «Вставить». Если над клавиатурой появилась подсказка с текстом, коснитесь её.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В поле сообщения разведите три пальца или нажмите «Вставить». Если над клавиатурой появилась подсказка с текстом, коснитесь её."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spread three fingers in the message field or tap Paste. If a text suggestion appears above the keyboard, tap it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separa tres dedos en el campo del mensaje o toca Pegar. Si aparece una sugerencia de texto sobre el teclado, tócala."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj alanında üç parmağınızı birbirinden ayırın veya Yapıştır’a dokunun. Klavyenin üzerinde metin önerisi çıkarsa ona dokunun."
+          }
+        }
+      }
+    },
+    "Для черновика во время записи нужны доступ Kat к микрофону и эфиры активности. Если они недоступны, звук запишут «Команды» и текст появится после остановки.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для черновика во время записи нужны доступ Kat к микрофону и эфиры активности. Если они недоступны, звук запишут «Команды» и текст появится после остановки."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A live draft requires microphone access and Live Activities for Kat. If unavailable, Shortcuts records the audio and the text appears after you stop."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver el borrador en directo, Kat necesita acceso al micrófono y actividades en directo. Si no están disponibles, Atajos graba el audio y el texto aparece al detener la grabación."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı taslak için Kat’in mikrofon erişimine ve Canlı Etkinliklere ihtiyacı vardır. Bunlar kullanılamıyorsa sesi Kestirmeler kaydeder ve metin kayıt durduğunda görünür."
+          }
+        }
+      }
+    },
+    "Для ответа сразу на русском или с переводом добавьте Kat-chat. Kat-RU всегда копирует только русский текст.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для ответа сразу на русском или с переводом добавьте Kat-chat. Kat-RU всегда копирует только русский текст."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Kat-chat to choose Russian or a translation in the chat. Kat-RU always copies just the Russian text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade Kat-chat para elegir ruso o una traducción en el chat. Kat-RU siempre copia solo el texto ruso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbette Rusça veya çeviri seçmek için Kat-chat’i ekleyin. Kat-RU sadece Rusça metni kopyalar."
+          }
+        }
+      }
+    },
+    "Остановите запись касанием в течение минуты. Kat-RU скопирует русский текст без перевода на две минуты.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановите запись касанием в течение минуты. Kat-RU скопирует русский текст без перевода на две минуты."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to stop within one minute. Kat-RU copies the Russian transcript for two minutes without translating it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para detener la grabación antes de un minuto. Kat-RU copia la transcripción en ruso durante dos minutos sin traducirla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dakika içinde dokunarak kaydı durdurun. Kat-RU Rusça metni çevirmeden iki dakikalığına kopyalar."
+          }
+        }
+      }
+    },
+    "Добавьте подписанную команду Kat-chat из тестовой сборки.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте подписанную команду Kat-chat из тестовой сборки."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the signed Kat-chat shortcut from the test build."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade el atajo firmado Kat-chat de la versión de prueba."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test sürümündeki imzalı Kat-chat kestirmesini ekleyin."
+          }
+        }
+      }
+    },
+    "Русская диктовка без перевода": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Русская диктовка без перевода"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian dictation without translation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado en ruso sin traducir"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevirisiz Rusça dikte"
+          }
+        }
+      }
+    },
+    "Диктовка на русском": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диктовка на русском"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian dictation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado en ruso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rusça dikte"
+          }
+        }
+      }
+    },
+    "Видна ли клавиатура на снимке": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is the keyboard visible in the screenshot?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видна ли клавиатура на снимке"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Se ve el teclado en la captura?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsünde klavye görünüyor mu?"
+          }
+        }
+      }
+    },
+    "Перевести ответ с русского": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate reply from Russian"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести ответ с русского"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir respuesta del ruso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıtı Rusçadan çevir"
+          }
+        }
+      }
+    },
+    "Экран или ответ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen or reply"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экран или ответ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla o respuesta"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran veya yanıt"
+          }
+        }
+      }
+    },
     "Авто: использована резервная модель распознавания.": {
       "extractionState": "manual",
       "localizations": {

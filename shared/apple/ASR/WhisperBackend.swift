@@ -35,6 +35,10 @@ private final class WhisperLoadState: @unchecked Sendable {
 final class WhisperBackend: ASRBackend, @unchecked Sendable {
     private static let loadState = WhisperLoadState()
     static var hasInitializedInProcess: Bool { loadState.isWarm }
+    private let useGPU: Bool
+
+    init(useGPU: Bool = true) { self.useGPU = useGPU }
+
     private let queue = DispatchQueue(label: "org.openoffline.whisper", qos: .userInitiated)
     private var context: OpaquePointer?
     private let lock = NSLock()
@@ -50,7 +54,7 @@ final class WhisperBackend: ASRBackend, @unchecked Sendable {
                 // Simulator Metal rejects the mapped buffer path; use CPU for UI fixtures.
                 params.use_gpu = false
                 #else
-                params.use_gpu = true
+                params.use_gpu = self.useGPU
                 #endif
                 self.context = whisper_init_from_file_with_params(modelURL.path, params)
                 if self.context == nil { continuation.resume(throwing: WhisperError.load) }

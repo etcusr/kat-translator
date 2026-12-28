@@ -3,7 +3,12 @@ import WidgetKit
 import SwiftUI
 
 @main struct DownloadActivityBundle: WidgetBundle {
-    var body: some Widget { ModelDownloadActivity() }
+    var body: some Widget {
+        ModelDownloadActivity()
+        #if KAT_CHAT_SHORTCUT
+        ChatRecordingActivity()
+        #endif
+    }
 }
 struct ModelDownloadActivity: Widget {
     private let accent = KatTheme.accent
@@ -73,3 +78,33 @@ struct DownloadActivityProgress: View {
         ProgressView(value: progress).tint(KatTheme.accent)
     }
 }
+
+#if KAT_CHAT_SHORTCUT
+private struct ChatRecordingActivity: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: ChatRecordingAttributes.self) { context in
+            HStack {
+                Label("Kat-chat", systemImage: "mic.fill").foregroundStyle(.red)
+                Spacer()
+                Text(context.attributes.until, style: .timer).monospacedDigit()
+                    .multilineTextAlignment(.trailing)
+            }.padding()
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Label("Kat-chat", systemImage: "mic.fill").foregroundStyle(.red)
+                }
+                DynamicIslandExpandedRegion(.trailing) {
+                    Text(context.attributes.until, style: .timer).monospacedDigit()
+                }
+            } compactLeading: {
+                Image(systemName: "mic.fill").foregroundStyle(.red)
+            } compactTrailing: {
+                Text(context.attributes.until, style: .timer).monospacedDigit().frame(width: 44)
+            } minimal: {
+                Image(systemName: "mic.fill").foregroundStyle(.red)
+            }
+        }
+    }
+}
+#endif

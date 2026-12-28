@@ -14,3 +14,10 @@ struct DownloadActivityAttributes: ActivityAttributes {
     // Optional for activities created by an older installed version.
     var catCoat: Int? = nil
 }
+
+#if KAT_CHAT_SHORTCUT
+struct ChatRecordingAttributes: ActivityAttributes {
+    struct ContentState: Codable, Hashable {}
+    var until: Date
+}
+#endif

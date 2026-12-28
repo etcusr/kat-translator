@@ -2,6 +2,8 @@
 
 [English](CURRENT_STATE.md) | **Русский**
 
+**28 декабря 2026 · [Диктовка и ответы Kat-chat на iPhone](benchmarks/ios-dictation-2026-12-28/README.ru.md).** Сборка для App Store включает пять подписанных шаблонов. На iOS 26 и новее Kat-chat показывает черновик, а после остановки позволяет скопировать русский текст или перевод. Kat-RU работает без перевода. Для воспроизведения сборки задайте `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` при генерации проекта.
+
 **28 декабря 2026 · [Android 0.8.1 (41)](publication/android-0.8.1-2026-12-28.ru.md).** Выбирайте из десяти раскладок, задавайте язык диктовки и сравнивайте перевод с оригиналом прямо в чате.
 
 **28 декабря 2026 · [Android 0.8.0 (40)](publication/android-0.8.0-2026-12-28.ru.md).** Диктуйте по-русски или переводите черновик прямо в чате. Проведите по пробелу, чтобы сменить раскладку.
@@ -431,7 +433,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия по умолчанию | Источник |
 |---|---|---|
 | Android | **0.8.1 / code41** | `apps/android/app/build.gradle.kts` |
-| iPhone | **1.6.0 / build132** | `apps/ios/Info.plist` |
+| iPhone | **1.6.4 / build151** | `apps/ios/Info.plist` |
 | Mac современный | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Выпуски
@@ -439,7 +441,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
 | Android | **0.8.1 / code41**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1). |
-| iPhone | **1.6.0 / build132**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), подтверждено 24 декабря. |
+| iPhone | **1.6.3 / build138**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), статус Ready for Distribution на 28 декабря. |
 | Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); сборка 134 ожидает нотариализации. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Отправлено на проверку; публичная 1.5.0 подтверждена 24 декабря. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, подтверждено 23 декабря. [История подачи](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). |

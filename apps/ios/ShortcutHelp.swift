@@ -230,6 +230,27 @@ private struct ScreenshotPicker: View {
     }
 }
 
+#if KAT_CHAT_SHORTCUT
+private struct ChatDictationSettings: View {
+    @AppStorage("chatSystemRecorder") private var system = false
+    var body: some View {
+        if #available(iOS 26.0, *), UIDevice.current.userInterfaceIdiom == .phone {
+            Section {
+                Toggle(L10n.text("Записывать через «Команды»"), isOn: $system)
+                    .accessibilityIdentifier("shortcut.systemRecorder")
+            } header: {
+                Text(verbatim: "Kat-chat")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.text("Для черновика во время записи нужны доступ Kat к микрофону и эфиры активности. Если они недоступны, звук запишут «Команды» и текст появится после остановки."))
+                    Text(L10n.text("В поле сообщения разведите три пальца или нажмите «Вставить». Если над клавиатурой появилась подсказка с текстом, коснитесь её."))
+                }
+            }
+        }
+    }
+}
+#endif
+
 private struct ScreenTranslationHelp: View {
     var body: some View {
         List {
@@ -240,6 +261,31 @@ private struct ScreenTranslationHelp: View {
                 Text(L10n.text("Снимок переводится на устройстве через VoxNexus. Результат откроется поверх приложения."))
             }
             if UIDevice.current.userInterfaceIdiom == .phone {
+                #if KAT_CHAT_SHORTCUT
+                Section {
+                    if Bundle.main.url(forResource: "Kat-chat", withExtension: "shortcut") != nil {
+                        ShortcutInstallRow(name: "Kat-chat", title: L10n.text("Экран или ответ"), symbol: "bubble.left.and.text.bubble.right")
+                    } else {
+                        Label(L10n.text("Экран или ответ"), systemImage: "bubble.left.and.text.bubble.right")
+                        Text(L10n.text("Добавьте подписанную команду Kat-chat из тестовой сборки."))
+                            .font(.subheadline)
+                    }
+                } header: {
+                    Text(verbatim: "Kat-chat")
+                } footer: {
+                    Text(L10n.text("Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски. Нажмите «Стоп» и коснитесь русского текста или перевода. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана."))
+                }
+                ChatDictationSettings()
+                if Bundle.main.url(forResource: "Kat-RU", withExtension: "shortcut") != nil {
+                    Section {
+                        ShortcutInstallRow(name: "Kat-RU", title: L10n.text("Диктовка на русском"), symbol: "waveform")
+                    } header: {
+                        Text(verbatim: "Kat-RU")
+                    } footer: {
+                        Text(L10n.text("Остановите запись касанием в течение минуты. Kat-RU скопирует русский текст без перевода на две минуты."))
+                    }
+                }
+                #endif
                 Section {
                     Label(L10n.text("Настройки iPhone → Кнопка действия"), systemImage: "gearshape")
                     Text(L10n.text("Смахните до «Быстрой команды» и выберите Kat-preview. Удерживайте кнопку для перевода экрана."))
@@ -281,7 +327,23 @@ struct ShortcutHelp: View {
                 ShortcutInstallRow(name: "Kat-preview", title: L10n.text("Перевод экрана"), symbol: nil)
                 ShortcutInstallRow(name: "Kat-screen", title: L10n.text("Снимок в Kat"), symbol: "viewfinder")
                 ShortcutInstallRow(name: "Kat-voice", title: L10n.text("Аудиофайл"), symbol: "waveform")
+                #if KAT_CHAT_SHORTCUT
+                if UIDevice.current.userInterfaceIdiom == .phone,
+                   Bundle.main.url(forResource: "Kat-chat", withExtension: "shortcut") != nil {
+                    ShortcutInstallRow(name: "Kat-chat", title: L10n.text("Экран или ответ"), symbol: "bubble.left.and.text.bubble.right")
+                    Text(L10n.text("Для ответа сразу на русском или с переводом добавьте Kat-chat. Kat-RU всегда копирует только русский текст."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                if Bundle.main.url(forResource: "Kat-RU", withExtension: "shortcut") != nil {
+                    ShortcutInstallRow(name: "Kat-RU", title: L10n.text("Диктовка на русском"), symbol: "waveform")
+                }
+                #endif
             }
+            #if KAT_CHAT_SHORTCUT
+            if Bundle.main.url(forResource: "Kat-chat", withExtension: "shortcut") != nil {
+                ChatDictationSettings()
+            }
+            #endif
             Section {
                 DisclosureGroup(L10n.text("Что умеют команды Kat")) {
                     Label("Kat-preview", systemImage: "rectangle.on.rectangle")

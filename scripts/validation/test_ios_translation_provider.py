@@ -13,15 +13,17 @@ RIGHT = "com.apple.developer.translation-app"
 
 @unittest.skipUnless(sys.platform == "darwin", "Needs Apple's plutil for Xcode projects")
 class TranslationProviderProject(unittest.TestCase):
-    def generate(self, *, legacy=False, acceptance=False):
+    def generate(self, *, legacy=False, acceptance=False, chat=False):
         build = ROOT / ".build"
         build.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=build) as temp:
             path = Path(temp)
             env = dict(os.environ, KAT_IOS_PROJECT_DIR=temp)
-            for key in ("KAT_SYSTEM_TRANSLATION", "KAT_IOS_HOST_INFO_PLIST", "OT_APPLE_ASR_BUILD", "KAT_SIGNED_SHORTCUTS_DIR"):
+            for key in ("KAT_SYSTEM_TRANSLATION", "KAT_IOS_HOST_INFO_PLIST", "OT_APPLE_ASR_BUILD", "KAT_SIGNED_SHORTCUTS_DIR", "KAT_CHAT_SHORTCUT"):
                 env.pop(key, None)
             versions = plistlib.loads((ROOT / "apps/ios/Info.plist").read_bytes())
+            if chat:
+                env["KAT_CHAT_SHORTCUT"] = "1"
             if legacy:
                 env["KAT_SYSTEM_TRANSLATION"] = "0"
             if acceptance:
@@ -51,13 +53,20 @@ class TranslationProviderProject(unittest.TestCase):
                 ]
                 shortcuts = sorted(Path(p).name for p in resources if p.endswith(".shortcut"))
                 expected = ["Kat-preview.shortcut", "Kat-screen.shortcut", "Kat-voice.shortcut"]
+                if chat and (ROOT / 'assets/shortcuts/ios/Kat-chat.shortcut').is_file():
+                    expected.insert(0, "Kat-chat.shortcut")
+                if chat and (ROOT / 'assets/shortcuts/ios/Kat-RU.shortcut').is_file():
+                    expected.insert(0, "Kat-RU.shortcut")
                 self.assertEqual(shortcuts, expected if name == "OfflineTranslator" else [])
             host = targets["OfflineTranslator"]
             for config in settings("OfflineTranslator"):
                 def read_file(key):
                     file = config[key].replace("$(KAT_REPO_ROOT)/", "")
                     return plistlib.loads((ROOT / file).read_bytes())
-                self.assertEqual(read_file("INFOPLIST_FILE"), versions)
+                expected_info = dict(versions)
+                if chat:
+                    expected_info["UIBackgroundModes"] = [*versions["UIBackgroundModes"], "audio"]
+                self.assertEqual(read_file("INFOPLIST_FILE"), expected_info)
                 self.assertEqual(read_file("CODE_SIGN_ENTITLEMENTS").get(RIGHT, False), not legacy)
             provider = "KatTranslationProvider"
             self.assertEqual(provider in targets, not legacy)
@@ -69,6 +78,12 @@ class TranslationProviderProject(unittest.TestCase):
                     for file in objects[phase]["files"]
                     if "fileRef" in objects[file]
                 ]
+                for filename in ["ChatKeyboardDetector.swift", "ChatShortcut.swift", "ChatFixture.swift", "RussianDictation.swift", "ChatRecording.swift"]:
+                    self.assertEqual(any(Path(path).name == filename for path in sources),
+                                     chat and name == "OfflineTranslator")
+                for config in settings(name):
+                    self.assertEqual("KAT_CHAT_SHORTCUT" in config.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", ""),
+                                     chat and name in ("OfflineTranslator", "DownloadActivityExtension"))
                 helpers = [Path(path).name for path in sources if path.endswith("ProviderLanguagePair.swift")]
                 self.assertEqual(helpers, ["ProviderLanguagePair.swift"] if name == provider else [])
             embed = [objects[k] for k in host["buildPhases"]
@@ -91,6 +106,9 @@ class TranslationProviderProject(unittest.TestCase):
 
     def test_separate_host_version(self):
         self.generate(acceptance=True)
+
+    def test_chat_host_only(self):
+        self.generate(chat=True)
 
     def test_legacy_profile(self):
         self.generate(legacy=True)

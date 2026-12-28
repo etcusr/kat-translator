@@ -56,14 +56,28 @@ private enum PreviewError: LocalizedError {
     }
 }
 
-@MainActor private enum ScreenPreview {
+@MainActor enum ScreenPreview {
     private static var inProgress = false
 
     static func translate(_ file: IntentFile) async throws -> Data {
+        try await run { try await render(file) }
+    }
+
+    // Share the background grant and serialize model loading across both routes.
+    static func withExclusiveModels<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {
+        try Task.checkCancellation()
         guard !inProgress else { throw PreviewError.busy }
         inProgress = true
         defer { inProgress = false }
-        let work = Task { try await render(file) }
+        return try await operation()
+    }
+
+    static func run<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {
+        try await withExclusiveModels { try await leased(operation) }
+    }
+
+    static func leased<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {
+        let work = Task { try await operation() }
         let lease = PreviewLease()
         lease.start { work.cancel() }
         defer { lease.end() }
