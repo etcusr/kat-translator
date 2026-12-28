@@ -158,10 +158,17 @@ async function upload() {
     manageAppVersionAndBuildNumber:false, signingStyle:'automatic', uploadSymbols:true};
   writeFileSync(options, execFileSync('/usr/bin/plutil',['-convert','xml1','-o','-','--','-'],
     {input:JSON.stringify(settings)}), {mode:0o600});
-  execFileSync('/usr/bin/xcrun',['xcodebuild','-exportArchive','-archivePath',archive,
-    '-exportPath',join(dir,'upload'),'-exportOptionsPlist',options,'-allowProvisioningUpdates',
-    '-authenticationKeyPath',keyPath,'-authenticationKeyID',keyId,'-authenticationKeyIssuerID',issuer],
-    {stdio:'inherit',env:{...process.env,DEVELOPER_DIR:process.env.DEVELOPER_DIR || '/Applications/Xcode.app/Contents/Developer'}});
+  // Xcode creates the embedded profile and signature during Mac export.
+  // Both must be readable by the user running the installed app (ITMS-90255).
+  const mask = platform === 'MAC_OS' ? process.umask(0o022) : null;
+  try {
+    execFileSync('/usr/bin/xcrun',['xcodebuild','-exportArchive','-archivePath',archive,
+      '-exportPath',join(dir,'upload'),'-exportOptionsPlist',options,'-allowProvisioningUpdates',
+      '-authenticationKeyPath',keyPath,'-authenticationKeyID',keyId,'-authenticationKeyIssuerID',issuer],
+      {stdio:'inherit',env:{...process.env,DEVELOPER_DIR:process.env.DEVELOPER_DIR || '/Applications/Xcode.app/Contents/Developer'}});
+  } finally {
+    if (mask !== null) process.umask(mask);
+  }
   console.log('Check processing with kat-asc status before preparing a version.');
 }
 

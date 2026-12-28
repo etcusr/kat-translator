@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Reject accidental host-library dependencies in a standalone Mac bundle."""
+"""Check permissions, dependencies and signatures in a standalone Mac bundle."""
+from itertools import chain
 from pathlib import Path
-import json, subprocess, sys, re, plistlib
+import json, subprocess, sys, re, plistlib, stat
 root = Path(sys.argv[1]); issues = []; count = 0
+# Distribution packages are installed as root. The current build user can read
+# a 0600 profile or CodeResources even though the next user cannot (ITMS-90255).
+for path in chain((root,), root.rglob('*')):
+    mode = path.lstat().st_mode
+    if stat.S_ISLNK(mode):
+        continue
+    required = 0o555 if stat.S_ISDIR(mode) or mode & 0o100 else 0o444
+    if mode & required != required:
+        sys.exit(f'App inaccessible to other users (ITMS-90255): {path.relative_to(root)} ({stat.S_IMODE(mode):04o})')
 info = plistlib.loads((root/'Contents/Info.plist').read_bytes())
 minimum = info.get('LSMinimumSystemVersion', '15.0')
 version = lambda value: tuple(int(x) for x in (value.split('.')+['0','0'])[:3])

@@ -40,7 +40,13 @@ STORE_PROJECT="$ROOT/.build/macos-store-project"
 KAT_MAC_STORE_PROJECT="$STORE_PROJECT" KAT_MAC_STORE_INFOPLIST="$OUT/Info.plist" KAT_MAC_STORE_BUNDLE_ID="$BUNDLE_ID" \
   KAT_APPLE_TEAM_ID="$TEAM" python3 "$ROOT/scripts/generate-macos-project.py" > /dev/null
 
-if xcodebuild -project "$STORE_PROJECT/KatTranslatorMac.xcodeproj" -scheme KatTranslatorMac \
+# A private caller umask makes Xcode emit root-only signature files (ITMS-90255).
+# Limit the distribution mask to Xcode. Logs and settings keep the caller's mask.
+store_xcodebuild() (
+  umask 022
+  exec xcodebuild "$@"
+)
+if store_xcodebuild -project "$STORE_PROJECT/KatTranslatorMac.xcodeproj" -scheme KatTranslatorMac \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath "$ROOT/.build/MacStoreDerivedData" -archivePath "$ARCHIVE" \
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
@@ -90,7 +96,7 @@ cat > "$OUT/ExportOptions.plist" <<EOF
 <key>uploadSymbols</key><true/>
 </dict></plist>
 EOF
-xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export-$DESTINATION" \
+store_xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export-$DESTINATION" \
   -exportOptionsPlist "$OUT/ExportOptions.plist" -allowProvisioningUpdates 2>&1 | tee "$OUT/export-$DESTINATION.log" | tail -5
 grep -q "EXPORT SUCCEEDED\|Upload succeeded\|UPLOAD SUCCEEDED" "$OUT/export-$DESTINATION.log" || { echo "Export failed, see $OUT/export-$DESTINATION.log" >&2; exit 1; }
 echo "$OUT"

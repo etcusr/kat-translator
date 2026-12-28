@@ -4,6 +4,7 @@ from pathlib import Path
 import plistlib
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -28,7 +29,8 @@ class ArchiveFailureTests(unittest.TestCase):
         self.env = dict(os.environ, PATH=f"{self.bin}:/usr/bin:/bin", KAT_APPLE_TEAM_ID="TEST",
                         KAT_MAC_STORE_VERSION="1.0", KAT_MAC_STORE_BUILD="999")
         self.output = self.root / ".build/macos-appstore/1.0-999"
-        self.tool("xcodebuild", '''echo "$*" >> "$TEST_LOG"
+        self.tool("xcodebuild", '''umask >> "$TEST_LOG"
+echo "$*" >> "$TEST_LOG"
 if [[ "$*" == *-exportArchive* ]]; then exit 0; fi
 while [ "$1" != -archivePath ]; do shift; done
 mkdir -p "$2/Products/Applications/Kat translator.app/Contents"
@@ -73,6 +75,13 @@ exit "${TEST_BUILD_STATUS:-65}"
             service, = [v for v in services if v["NSMessage"] == "translateSelection"]
             self.assertEqual(service.get("NSKeyEquivalent"), expected)
 
+    def test_private_caller_does_not_make_store_signatures_root_only(self):
+        result = subprocess.run(["/bin/bash", "-c", 'umask 077; exec /bin/bash "$1"', "test", str(self.root / "scripts" / SCRIPT.name)],
+                                env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 65, result.stderr)
+        self.assertEqual(int(self.calls().splitlines()[0], 8), 0o022)
+        self.assertEqual((self.output / "archive.log").stat().st_mode & 0o077, 0)
+
     def test_existing_output_is_preserved_and_never_reused(self):
         self.output.mkdir(parents=True)
         marker = self.output / "archive.log"
@@ -102,6 +111,33 @@ exit "${TEST_BUILD_STATUS:-65}"
                 self.assertNotEqual(self.run_script().returncode, 0)
                 self.assertEqual(self.calls(), "")
                 self.env[key] = "1.0" if key.endswith("VERSION") else "999"
+
+
+class MacBundlePermissionsTests(unittest.TestCase):
+    def test_readability_check_with_private_signing_artifacts(self):
+        check = Path(__file__).with_name("check-macos-bundle.py")
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "Example.app"
+            contents = root / "Contents"
+            sig = contents / "_CodeSignature" / "CodeResources"
+            sig.parent.mkdir(parents=True)
+            profile = contents / "embedded.provisionprofile"
+            binary = contents / "Example"
+            for p in (root, contents, sig.parent):
+                p.chmod(0o755)
+            for p in (sig, profile, binary):
+                p.touch()
+                p.chmod(0o644)
+            for p, mode in [(sig, 0o600), (profile, 0o600), (contents, 0o744), (binary, 0o744), (sig, 0o604)]:
+                with self.subTest(path=p):
+                    original = p.stat().st_mode & 0o777
+                    p.chmod(mode)
+                    result = subprocess.run([sys.executable, str(check), str(root)], capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("ITMS-90255", result.stderr)
+                    self.assertIn(str(p.relative_to(root)), result.stderr)
+                    self.assertEqual(p.stat().st_mode & 0o777, mode)
+                    p.chmod(original)
 
 
 if __name__ == "__main__":

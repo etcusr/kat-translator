@@ -34,7 +34,7 @@ rsync -a --delete "$APP/" "$STAGE/Kat translator.app/"
 if [ -d "$STAGE/Kat translator.app/Contents/PlugIns" ]; then
   find "$STAGE/Kat translator.app/Contents/PlugIns" -maxdepth 1 -type d \( -name '*.xctest' -o -name '*.xctest.dSYM' \) -exec /bin/rm -rf '{}' +
 fi
-codesign --force --sign "$SIGNING_IDENTITY" --entitlements "$ROOT/apps/macos/KatMac.entitlements" "$STAGE/Kat translator.app"
+(umask 022 && codesign --force --sign "$SIGNING_IDENTITY" --entitlements "$ROOT/apps/macos/KatMac.entitlements" "$STAGE/Kat translator.app")
 codesign --verify --deep --strict "$STAGE/Kat translator.app"
 python3 "$ROOT/scripts/validation/check-macos-bundle.py" "$STAGE/Kat translator.app" > "$ROOT/.build/macos/dependency-audit${SUFFIX}.json"
 ln -sfn /Applications "$STAGE/Applications"
