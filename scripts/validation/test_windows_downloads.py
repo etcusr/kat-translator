@@ -115,7 +115,7 @@ class WindowsDownloadsTests(unittest.TestCase):
 
         def respond(request, timeout):
             if request.full_url.startswith('https://api.github.com/'):
-                raise HTTPError(request.full_url, 403, 'rate limited', {}, None)
+                raise HTTPError(request.full_url, 403, 'rate limited', {}, io.BytesIO())
             self.assertTrue(request.full_url.startswith(downloads.RELEASES + '/download/'))
             response = io.BytesIO(body)
             response.status = 200
