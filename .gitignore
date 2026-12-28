@@ -108,3 +108,7 @@ docs/benchmarks/crypto-voice-2026-10-11/
 /docs/branding/loading-animations/gallery/cat/
 /docs/branding/loading-animations/gallery/clips/
 /docs/branding/loading-animations/gallery/index.html
+
+# App Store Connect private keys and local configuration
+*.p8
+.appstoreconnect/
