@@ -93,11 +93,16 @@ import UIKit
             }
             let reverse = try ChatTranslateReply.destination(.init(sourceID: "es", targetID: "ru"))
             guard reverse.rawValue == "es" else { record("FAIL direction"); return }
-            for bad in ["  \n", "a\u{0}b", String(repeating: "a", count: 4097)] {
+            // The input budget counts UTF-8 bytes. Cross it by one after a Russian transcript.
+            let invalid: [(String, PipelineError)] = [
+                ("  \n", .noSpeech), ("a\u{0}b", .unsupportedText),
+                (String(repeating: "\u{044F}", count: 32 * 1024) + "!", .tooLong)
+            ]
+            for (bad, expected) in invalid {
                 let action = ChatTranslateReply()
                 action.text = bad
                 do { _ = try await action.perform(); record("FAIL validation"); return }
-                catch let error as PipelineError { record("rejected \(error)") }
+                catch let error as PipelineError where error == expected { record("rejected \(error)") }
             }
             let reply = ChatTranslateReply()
             reply.text = try String(contentsOf: docs.appendingPathComponent("sample.txt"), encoding: .utf8)
