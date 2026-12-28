@@ -29,6 +29,7 @@ Kat translates speech, text and words in photos. Download your languages and voi
 - **On a trip**, read a menu, sign or timetable with the translation shown directly on the photo.
 - **On Android**, use the Kat keyboard to dictate a reply, translate a selection or the whole draft, and insert it into your chat. Swipe the space bar to switch layouts.
 - **On iPhone**, translate selected text in another app or use the Action button to translate the screen.
+- **On Mac and Windows**, see the transcript and offline translation while you speak in the main window or Quick Input.
 - **On Mac**, use ⌥1 to translate a selection or open Quick Input and ⌥2 to translate a screen area in the direct download.
 
 Offline translation runs on your device. Online mode sends the content you choose to translate to OpenAI.

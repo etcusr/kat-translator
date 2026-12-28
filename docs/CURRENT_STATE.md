@@ -2,7 +2,9 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**In development · [Live microphone translation on Mac and Windows](benchmarks/desktop-live-dictation-2026-12-28/README.md).** The main and quick windows show the transcript and local translation in sections. Online translation starts after recording stops.
+**29 December 2026 · [macOS Direct 1.6.5 (140)](publication/macos-direct-1.6.5-2026-12-29.md).** Follow the [transcript and offline translation](benchmarks/desktop-live-dictation-2026-12-28/README.md) phrase by phrase in the main window and Quick Input (⌥1). Turn on “Translate during recording” and turn off memory saving. Online translation starts after you stop recording.
+
+**29 December 2026 · [Windows Direct Preview 0.1.2 (49)](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.2-49).** Open the main window or press Alt+1 with no text selected. The transcript and offline translation grow as you speak. The update from 48 to 49 was tested on Windows 11 ARM64 and under x64 emulation. The installers have no Windows code signature.
 
 **In development · [Translation during dictation](benchmarks/live-dictation-2026-12-28/README.md).** The Android keyboard and Kat-chat on iPhone translate phrases while recording. This change follows Android 0.8.2 (42) and iOS 1.6.5 (154).
 

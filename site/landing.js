@@ -25,7 +25,7 @@ const translations = {
     "modes": [
       [
         "Speech",
-        "Ask which platform you need. Play the translation, then swap languages to hear the reply."
+        "Ask which platform you need and play the translation. On Mac and Windows, follow the translation while you speak."
       ],
       [
         "Text",
@@ -88,7 +88,7 @@ const translations = {
     "modes": [
       [
         "Голос",
-        "Спросите, с какой платформы идёт поезд, и включите озвучку. Поменяйте языки местами, чтобы перевести ответ."
+        "Спросите, с какой платформы идёт поезд, и включите озвучку. На Mac и Windows можно читать перевод, пока вы говорите."
       ],
       [
         "Текст",
@@ -151,7 +151,7 @@ const translations = {
     "modes": [
       [
         "Voz",
-        "Pregunta de qué andén sale el tren y reproduce la traducción. Intercambia los idiomas para traducir la respuesta."
+        "Pregunta de qué andén sale el tren y reproduce la traducción. En Mac y Windows puedes leer la traducción mientras hablas."
       ],
       [
         "Texto",
@@ -214,7 +214,7 @@ const translations = {
     "modes": [
       [
         "Ses",
-        "Trenin hangi perondan kalktığını sorun ve çeviriyi dinletin. Yanıtı çevirmek için dillerin yerini değiştirin."
+        "Trenin hangi perondan kalktığını sorun ve çeviriyi dinletin. Mac ve Windows’ta konuşurken çeviriyi okuyabilirsiniz."
       ],
       [
         "Metin",
