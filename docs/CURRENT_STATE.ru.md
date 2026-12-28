@@ -432,8 +432,8 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 
 | Платформа | Версия по умолчанию | Источник |
 |---|---|---|
-| Android | **0.8.1 / code41** | `apps/android/app/build.gradle.kts` |
-| iPhone | **1.6.4 / build151** | `apps/ios/Info.plist` |
+| Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
+| iPhone | **1.6.5 / build153** | `apps/ios/Info.plist` |
 | Mac современный | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Выпуски
@@ -441,7 +441,7 @@ Mac-сборка **1.0 (64) отклонена при серверной обр�
 | Платформа | Версия | Требование сборки | Подтверждение |
 |---|---|---|---|
 | Android | **0.8.1 / code41**, опубликовано | Android 12+, arm64-v8a | [Подписанный APK и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1). |
-| iPhone | **1.6.3 / build138**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), статус Ready for Distribution на 28 декабря. |
+| iPhone | **1.6.4 / build145**, опубликовано | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), статус Ready for Distribution на 28 декабря. |
 | Mac Direct | **1.6.0 / build132**, опубликовано | macOS 27+, Apple Silicon | [Заверенный Apple ZIP и SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); сборка 134 ожидает нотариализации. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Отправлено на проверку; публичная 1.5.0 подтверждена 24 декабря. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, подтверждено 23 декабря. [История подачи](publication/kat-apple-1.5.0-90-97-2026-12-20.ru.md). |

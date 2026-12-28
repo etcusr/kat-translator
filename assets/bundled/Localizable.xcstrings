@@ -146,31 +146,31 @@
         }
       }
     },
-    "Диктовка до одной минуты": {
+    "Диктовка до 10 минут": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Диктовка до одной минуты"
+            "value": "Диктовка до 10 минут"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictate for up to one minute"
+            "value": "Dictate for up to 10 minutes"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dicta hasta un minuto"
+            "value": "Dicta hasta 10 minutos"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir dakikaya kadar konuşun"
+            "value": "10 dakikaya kadar konuşun"
           }
         }
       }
@@ -200,35 +200,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıttan yanıt seç"
-          }
-        }
-      }
-    },
-    "Нажмите на текст, чтобы скопировать": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите на текст, чтобы скопировать"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap a reply to copy it"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca una respuesta para copiarla"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopyalamak için yanıta dokunun"
           }
         }
       }
@@ -291,31 +262,31 @@
         }
       }
     },
-    "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски. Нажмите «Стоп» и коснитесь русского текста или перевода. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана.": {
+    "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски до 10 минут. Нажмите «Стоп» и выберите, что скопировать — русский текст или перевод. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски. Нажмите «Стоп» и коснитесь русского текста или перевода. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана."
+            "value": "Назначьте Kat-chat на кнопку действия. Откройте клавиатуру в чате, удерживайте кнопку и говорите по-русски до 10 минут. Нажмите «Стоп» и выберите, что скопировать — русский текст или перевод. Копия доступна на устройстве две минуты. Без клавиатуры откроется перевод экрана."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assign Kat-chat to the Action button. Open the keyboard in a chat, hold the button and speak Russian. Tap Stop, then tap the Russian text or translation. The copy stays on this device for two minutes. With the keyboard closed, a screen translation opens."
+            "value": "Assign Kat-chat to the Action button. Open the keyboard in a chat, hold the button and speak Russian for up to 10 minutes. Tap Stop, then choose whether to copy the Russian text or the translation. The copy stays on this device for two minutes. With the keyboard closed, a screen translation opens."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asigna Kat-chat al botón de acción. Abre el teclado en un chat, mantén pulsado el botón y habla en ruso. Toca Detener y elige el texto ruso o la traducción. La copia estará disponible en el dispositivo durante dos minutos. Sin teclado se muestra la traducción de la pantalla."
+            "value": "Asigna Kat-chat al botón de acción. Abre el teclado en un chat, mantén pulsado el botón y habla en ruso hasta 10 minutos. Toca Detener y elige si quieres copiar el texto en ruso o la traducción. La copia estará disponible en el dispositivo durante dos minutos. Sin teclado se muestra la traducción de la pantalla."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kat-chat’i Eylem düğmesine atayın. Sohbette klavyeyi açın, düğmeyi basılı tutun ve Rusça konuşun. Durdur’a, sonra Rusça metne veya çeviriye dokunun. Kopya bu aygıtta iki dakika kalır. Klavye kapalıysa ekran çevirisi açılır."
+            "value": "Kat-chat’i Eylem düğmesine atayın. Sohbette klavyeyi açın, düğmeyi basılı tutun ve 10 dakikaya kadar Rusça konuşun. Durdur’a dokunun ve Rusça metni mi yoksa çeviriyi mi kopyalayacağınızı seçin. Kopya bu aygıtta iki dakika kalır. Klavye kapalıysa ekran çevirisi açılır."
           }
         }
       }
@@ -407,31 +378,31 @@
         }
       }
     },
-    "Остановите запись касанием в течение минуты. Kat-RU скопирует русский текст без перевода на две минуты.": {
+    "Диктуйте до 10 минут. Коснитесь экрана, чтобы остановить запись. Kat-RU скопирует русский текст без перевода на две минуты.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Остановите запись касанием в течение минуты. Kat-RU скопирует русский текст без перевода на две минуты."
+            "value": "Диктуйте до 10 минут. Коснитесь экрана, чтобы остановить запись. Kat-RU скопирует русский текст без перевода на две минуты."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to stop within one minute. Kat-RU copies the Russian transcript for two minutes without translating it."
+            "value": "Dictate for up to 10 minutes. Tap to stop. Kat-RU copies the Russian transcript for two minutes without translating it."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca para detener la grabación antes de un minuto. Kat-RU copia la transcripción en ruso durante dos minutos sin traducirla."
+            "value": "Dicta hasta 10 minutos. Toca para detener la grabación. Kat-RU copia la transcripción en ruso durante dos minutos sin traducirla."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir dakika içinde dokunarak kaydı durdurun. Kat-RU Rusça metni çevirmeden iki dakikalığına kopyalar."
+            "value": "10 dakikaya kadar konuşun. Kaydı durdurmak için dokunun. Kat-RU Rusça metni çevirmeden iki dakikalığına kopyalar."
           }
         }
       }

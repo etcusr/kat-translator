@@ -10,7 +10,7 @@ android {
         manifestPlaceholders["katLabel"] = if (acceptance) "Kat Acceptance" else "Kat translator"
         minSdk = 31; targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 41; versionName = "0.8.1"
+        versionCode = 42; versionName = "0.8.2"
         ndk { abiFilters += "arm64-v8a" }
     }
     if (withVox) {

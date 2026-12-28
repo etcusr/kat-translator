@@ -235,7 +235,7 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
     }
 
     fun progress(seconds: Int, partial: String?) {
-        timer?.text = tr("Слушаю…") + "  0:" + seconds.toString().padStart(2, '0')
+        timer?.text = tr("Слушаю…") + "  " + KatImeDictation.elapsed(seconds)
         if (!partial.isNullOrBlank()) {
             preview?.text = partial
             (preview?.parent as? ScrollView)?.let { it.post { it.fullScroll(FOCUS_DOWN) } }

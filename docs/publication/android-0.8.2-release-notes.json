@@ -1,0 +1,6 @@
+{
+  "en": "You can now dictate for up to ten minutes with the Kat keyboard. The timer shows minutes and seconds. Tap Stop, then tap the original text or its translation to insert it in the chat. The experimental Fluid Speech Pro model still has a 30-second limit when selected manually.",
+  "ru": "Клавиатура Kat теперь записывает диктовку до десяти минут. Таймер показывает минуты и секунды. Завершите запись кнопкой «Стоп» и коснитесь исходной фразы или перевода, чтобы вставить текст в чат. При ручном выборе экспериментальной модели Fluid Speech Pro по-прежнему действует ограничение в 30 секунд.",
+  "es": "Ahora puedes dictar hasta diez minutos con el teclado de Kat. El temporizador muestra minutos y segundos. Toca Detener y elige el texto original o la traducción para insertarlo en el chat. Si seleccionas manualmente el modelo experimental Fluid Speech Pro, se mantiene el límite de 30 segundos.",
+  "tr": "Kat klavyesinde artık on dakikaya kadar sesle yazabilirsiniz. Sayaç dakikaları ve saniyeleri gösterir. Durdur’a dokunun, ardından sohbete eklemek için asıl metni veya çeviriyi seçin. Deneysel Fluid Speech Pro modelini elle seçtiğinizde 30 saniyelik sınır geçerlidir."
+}

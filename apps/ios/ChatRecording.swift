@@ -65,14 +65,93 @@ struct ChatDraftSnippet: SnippetIntent {
         guard let live = ChatRecording.current, live.id == session, live.showingDraft else {
             throw CancellationError()
         }
-        let message = live.stopped ? L10n.text("Запись завершена") : L10n.text("Диктовка до одной минуты")
-        let draft = live.draft.isEmpty ? "…" : live.draft
-        return .result(view: VStack(alignment: .leading, spacing: 8) {
-            Label(message, systemImage: live.stopped ? "checkmark.circle" : "waveform")
-                .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-            Text(verbatim: draft).font(.body).lineLimit(3, reservesSpace: true)
-                .truncationMode(.head).frame(maxWidth: .infinity, alignment: .leading).privacySensitive()
-        }.padding(12))
+        return .result(view: ChatDraftView(draft: live.draft, stopped: live.stopped, until: live.until))
+    }
+}
+
+/// Render speech as text in the snippet. Shortcuts flattens line breaks in
+/// IntentDialog, and its system action titles have room for just one line.
+@available(iOS 26.0, *)
+struct ChatDraftView: View {
+    let draft: String
+    let stopped: Bool
+    let until: Date?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: stopped ? "checkmark.circle.fill" : "waveform")
+                    .foregroundStyle(stopped ? Color.green : Color.red)
+                    .accessibilityHidden(true)
+                Text(verbatim: stopped ? L10n.text("Запись завершена") : L10n.text("Диктовка на русском"))
+                    .font(.subheadline.weight(.semibold))
+                Spacer(minLength: 4)
+                if !stopped, let until {
+                    Text(timerInterval: until.addingTimeInterval(-Double(RussianDictation.maximumSeconds))...until, countsDown: true)
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 64)
+                }
+            }
+            if draft.isEmpty {
+                Text(verbatim: stopped ? L10n.text("Распознаю речь…") : L10n.text("Слушаю…"))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text(verbatim: String(draft.suffix(280)))
+                    .lineLimit(4)
+                    .truncationMode(.head)
+                    .privacySensitive()
+            }
+        }
+        .font(.body)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+    }
+}
+
+@available(iOS 26.0, *)
+struct ChatReplyView: View {
+    let original: String
+    let translation: String?
+    let target: String
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            row("RU", text: original, translated: false)
+            Divider()
+            if let translation {
+                row(target, text: translation, translated: true)
+            } else {
+                Text(verbatim: L10n.text("Перевод недоступен. Можно скопировать русский текст."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(12)
+    }
+
+    private func row(_ language: String, text: String, translated: Bool) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return layout {
+            Text(verbatim: language)
+                .font(.caption.weight(.bold))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 4)
+                .frame(minWidth: 36)
+                .background((translated ? Color.teal : Color.secondary).opacity(0.20),
+                            in: RoundedRectangle(cornerRadius: 7))
+                .fixedSize(horizontal: true, vertical: false)
+            Text(verbatim: text)
+                .font(.body.weight(translated ? .medium : .regular))
+                .lineLimit(5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .privacySensitive()
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -121,32 +200,15 @@ private extension AppIntent {
         }
         let target = try? ChatTranslateReply.destination(AppModel.savedLanguages())
         let code = target?.rawValue.uppercased() ?? L10n.text("Перевод")
-        let prompt: LocalizedStringResource = "Нажмите на текст, чтобы скопировать"
-        let unavailable: LocalizedStringResource = "Перевод недоступен. Можно скопировать русский текст."
-        // Shortcuts renders each action on one line. Keep short replies
-        // directly tappable, but show longer text above compact copy buttons.
-        let detailed = max(original.count, translated?.count ?? 0) > 31
         let copy = L10n.text("Копировать")
-        let ru = IntentChoiceOption(title: detailed ? "\(copy) RU" : "RU · \(original)")
-        let other = IntentChoiceOption(title: detailed ? "\(copy) \(code)" : "\(code) · \(translated ?? "")")
+        let ru = IntentChoiceOption(title: "\(copy) RU")
+        let other = IntentChoiceOption(title: "\(copy) \(code)")
         let available = translated?.isEmpty == false
         let options: [IntentChoiceOption] = available ? [ru, other, .cancel] : [ru, .cancel]
-        let dialog: IntentDialog
-        if detailed {
-            // The one-line option labels truncate long messages. Put the
-            // preview in the prompt and always return the complete string.
-            func excerpt(_ text: String) -> String {
-                text.count <= 210 ? text : String(text.prefix(209)) + "…"
-            }
-            if let translated, available {
-                dialog = IntentDialog("RU · \(excerpt(original))\n\n\(code) · \(excerpt(translated))")
-            } else {
-                dialog = IntentDialog("\(String(localized: unavailable))\n\nRU · \(excerpt(original))")
-            }
-        } else {
-            dialog = IntentDialog(available ? prompt : unavailable)
-        }
-        let choice = try await requestChoice(between: options, dialog: dialog)
+        // The snippet may truncate a long preview. Return the complete text
+        // only after the user picks a language, never on cancellation.
+        let preview = ChatReplyView(original: original, translation: available ? translated : nil, target: code)
+        let choice = try await requestChoice(between: options, view: preview)
         try Task.checkCancellation()
         if choice == other, let translated, available { return translated }
         guard choice == ru else { throw CancellationError() }
@@ -166,6 +228,7 @@ private extension AppIntent {
     private var capture: AudioQueueCapture?
     private var sink: RecordingSink?
     private var activity: Activity<ChatRecordingAttributes>?
+    var until: Date? { activity?.attributes.until }
     private var expiry: Task<Void, Never>?
     private var monitor: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
@@ -201,7 +264,7 @@ private extension AppIntent {
             throw CancellationError()
         }
         live.expiry = Task { [weak live] in
-            try? await Task.sleep(for: .seconds(60))
+            try? await Task.sleep(for: .seconds(RussianDictation.maximumSeconds))
             guard !Task.isCancelled, let live else { return }
             live.stop()
             guard live.showingDraft else { return }
@@ -230,7 +293,7 @@ private extension AppIntent {
         try Task.checkCancellation()
         // Pauses do not stop manual dictation. The independent timer bounds
         // microphone use and RecordingSink independently caps retained PCM.
-        let sink = RecordingSink(detector: detector, maxSeconds: 60, onLimit: {}) { [weak self] in
+        let sink = RecordingSink(detector: detector, maxSeconds: RussianDictation.maximumSeconds, onLimit: {}) { [weak self] in
             Task { @MainActor in self?.cancel() }
         }
         self.sink = sink
@@ -238,7 +301,7 @@ private extension AppIntent {
         // The lab injects synthetic audio through the same PCM/VAD path.
         let test = URL.documentsDirectory.appendingPathComponent("kat-stop-fixture.wav")
         guard FileManager.default.fileExists(atPath: test.path) else { throw Self.busy }
-        let audio = try AudioFileImport.read(test, maximumSeconds: 60)
+        let audio = try AudioFileImport.read(test, maximumSeconds: Double(RussianDictation.maximumSeconds))
         let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16_000,
                                    channels: 1, interleaved: true)!
         replay = Task {
@@ -256,7 +319,7 @@ private extension AppIntent {
             }
         }
         #else
-        let limit = Date().addingTimeInterval(60)
+        let limit = Date().addingTimeInterval(Double(RussianDictation.maximumSeconds))
         let live = try Activity<ChatRecordingAttributes>.request(
             attributes: ChatRecordingAttributes(until: limit),
             content: ActivityContent(state: .init(), staleDate: limit), pushType: nil)
@@ -346,7 +409,7 @@ private extension AppIntent {
                 var last = 0
                 while !Task.isCancelled {
                     try await Task.sleep(for: .milliseconds(850))
-                    let end = min(await sink.speechEnd(), 60 * 16_000)
+                    let end = min(await sink.speechEnd(), RussianDictation.maximumSeconds * 16_000)
                     guard end >= 9_600, end > last else { continue }
                     last = end
                     let part = try await sink.snapshot(max(0, end - 8 * 16_000)..<end)

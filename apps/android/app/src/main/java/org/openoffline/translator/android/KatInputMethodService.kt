@@ -15,6 +15,15 @@ import java.util.concurrent.Executors
 import org.openoffline.translator.android.KatImeEditor.Mode
 import org.openoffline.translator.inference.PcmRecorder
 
+internal object KatImeDictation {
+    const val MAX_SECONDS = 10 * 60
+
+    fun expired(elapsedMillis: Long) = elapsedMillis >= MAX_SECONDS * 1000L
+
+    fun elapsed(seconds: Int): String =
+        "${seconds / 60}:" + (seconds % 60).toString().padStart(2, '0')
+}
+
 class KatInputMethodService : InputMethodService() {
     private val ui = Handler(Looper.getMainLooper())
     private val recording = Executors.newSingleThreadExecutor()
@@ -168,7 +177,7 @@ class KatInputMethodService : InputMethodService() {
 
     private fun listen(action: Action) {
         keyboard?.listening()
-        val recorder = PcmRecorder()
+        val recorder = PcmRecorder(maxSeconds = KatImeDictation.MAX_SECONDS)
         action.mic = recorder
         recording.execute {
             if (active !== action) return@execute
@@ -188,7 +197,7 @@ class KatInputMethodService : InputMethodService() {
         val recorder = action.mic ?: return
         if (recorder.failure != null) return problem("Не удалось начать запись. Проверьте микрофон.")
         val elapsed = SystemClock.elapsedRealtime() - action.started
-        if (!recorder.isRecording || elapsed >= 60_000 || recorder.sampleCount >= 60 * 16_000) {
+        if (!recorder.isRecording || KatImeDictation.expired(elapsed)) {
             stopVoice()
             return
         }
@@ -206,7 +215,7 @@ class KatInputMethodService : InputMethodService() {
                 } catch (_: Exception) { null } // Stop can discard this interval before it is read.
                 action.display {
                     action.previewBusy = false
-                    if (action.mic === recorder) keyboard?.progress((recorder.elapsedMillis / 1000).toInt(), partial)
+                    if (action.mic === recorder) keyboard?.progress(((SystemClock.elapsedRealtime() - action.started) / 1000).toInt(), partial)
                 }
             }
         }

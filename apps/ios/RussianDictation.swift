@@ -6,6 +6,9 @@ import UniformTypeIdentifiers
 /// The shortcut records one clip and owns the clipboard action. No capture
 /// session, cloud fallback, translation, model download or history entry here.
 struct RussianDictation: AppIntent {
+    /// One limit for Kat-chat capture and audio supplied by Shortcuts (including Kat-RU).
+    static let maximumSeconds = 10 * 60
+
     static var title: LocalizedStringResource = "Русская диктовка без перевода"
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
     static var openAppWhenRun: Bool { false }
@@ -65,7 +68,7 @@ struct RussianDictation: AppIntent {
     }
 
     private static func recognize(_ recording: SharedRecording) async throws -> String {
-        try await recognize(AudioFileImport.read(recording.url, maximumSeconds: 60))
+        try await recognize(AudioFileImport.read(recording.url, maximumSeconds: Double(maximumSeconds)))
     }
 
     static func recognize(_ clip: CapturedAudio) async throws -> String {

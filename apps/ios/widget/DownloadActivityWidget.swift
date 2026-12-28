@@ -100,7 +100,7 @@ private struct ChatRecordingActivity: Widget {
             } compactLeading: {
                 Image(systemName: "mic.fill").foregroundStyle(.red)
             } compactTrailing: {
-                Text(context.attributes.until, style: .timer).monospacedDigit().frame(width: 44)
+                Text(context.attributes.until, style: .timer).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75).frame(width: 50)
             } minimal: {
                 Image(systemName: "mic.fill").foregroundStyle(.red)
             }

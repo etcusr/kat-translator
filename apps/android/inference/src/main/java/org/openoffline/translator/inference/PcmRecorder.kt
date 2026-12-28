@@ -9,7 +9,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
 /** Foreground-only mono recording. Request RECORD_AUDIO permission before start. */
-class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
+class PcmRecorder(private val vadModelPath: String? = null, maxSeconds: Int = 30 * 60) : AutoCloseable {
+    init { require(maxSeconds in 1..30 * 60) }
+    internal val maxSamples = maxSeconds * 16_000
     @Volatile var speechDetected = false; private set
     @Volatile var lastSpeechMillis = 0L; private set
     @Volatile var isRecording = false; private set
@@ -49,7 +51,9 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
             try {
                 if(vadModelPath!=null){vad=MediaNative.vadCreate(vadModelPath.toByteArray(Charsets.UTF_8));check(vad!=0L){"Silero VAD could not be loaded"}}
                 while(running.get()) {
-                    val n=record.read(buffer,0,buffer.size,AudioRecord.READ_BLOCKING)
+                    // Enforce the sample cap on the audio thread even if the UI is busy.
+                    val remaining = maxSamples - output.size() / 2
+                    val n=record.read(buffer,0,minOf(buffer.size, remaining),AudioRecord.READ_BLOCKING)
                     if(n<0) { if(running.get()) error("Microphone read failed ($n)");break }
                     if(n==0||isPaused)continue
                     synchronized(sampleLock) {
@@ -59,7 +63,7 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
                         rms=sqrt(energy/n).toFloat();elapsedMillis=output.size()/32L
                         if(vad!=0L && MediaNative.vadAccept(vad,FloatArray(n){buffer[it]/32768f})){speechDetected=true;lastSpeechMillis=elapsedMillis}
                         rmsMeasuredAtMillis=android.os.SystemClock.elapsedRealtime()
-                        if(elapsedMillis>=30*60*1000L)running.set(false)
+                        if(output.size()/2 >= maxSamples)running.set(false)
                     }
                 }
             } catch(e:Exception){failure=e.message ?: "Recording failed";running.set(false)}
@@ -81,8 +85,10 @@ class PcmRecorder(private val vadModelPath: String? = null) : AutoCloseable {
         running.set(false)
         try{record.stop()}catch(_:IllegalStateException){}
         worker?.join();worker=null;record.release();recorder=null;isRecording=false;isPaused=false;rms=0f
-        val bytes=synchronized(sampleLock){output.toByteArray().also{output.reset()}}
-        lastSamples=FloatArray(bytes.size/2){i->(((bytes[2*i].toInt() and 255) or (bytes[2*i+1].toInt() shl 8)).toShort().toInt()/32768f)}
+        // Decode directly from the captured PCM and release its backing array.
+        // A ten-minute recording otherwise needs another 19 MB temporary copy.
+        val captured = synchronized(sampleLock) { output.also { output = PcmBuffer() } }
+        lastSamples = captured.samples(0, captured.size() / 2)
         return lastSamples
     }
     override fun close(){stop()}

@@ -432,8 +432,8 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Target | Project default | Source |
 |---|---|---|
-| Android | **0.8.1 / code41** | `apps/android/app/build.gradle.kts` |
-| iPhone | **1.6.4 / build151** | `apps/ios/Info.plist` |
+| Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
+| iPhone | **1.6.5 / build153** | `apps/ios/Info.plist` |
 | Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
 ## Releases
@@ -441,7 +441,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
 | Android | **0.8.1 / code41**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.1). |
-| iPhone | **1.6.3 / build138**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 28 December. |
+| iPhone | **1.6.4 / build145**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), Ready for Distribution on 28 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |
 | Mac App Store | **1.5.0 / build97** | macOS 27+, Apple Silicon, sandbox | Ready for Distribution, verified 23 December. [Submission history](publication/kat-apple-1.5.0-90-97-2026-12-20.md). |

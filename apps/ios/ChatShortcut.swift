@@ -40,7 +40,9 @@ struct ChatTranslateReply: AppIntent {
         let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !input.isEmpty else { throw PipelineError.noSpeech }
         guard !input.utf8.contains(0) else { throw PipelineError.unsupportedText }
-        guard input.utf8.count <= 4096 else { throw PipelineError.tooLong }
+        // A ten-minute Russian transcript can easily exceed 4 KiB. VoxNexus
+        // splits long inputs at model boundaries and rejoins the translations.
+        guard input.utf8.count <= 64 * 1024 else { throw PipelineError.tooLong }
         let output = try await ScreenPreview.run {
             try await Self.translate(input, languages: AppModel.savedLanguages())
         }

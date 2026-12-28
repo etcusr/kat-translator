@@ -63,17 +63,39 @@ struct LanguageSetupView: View {
         false
         #endif
     }
-    @ViewBuilder private var setupActions: some View {
-        if chatRouter.access.onlineMicrophone || (probe != nil && !probing) {
-            VStack(spacing: 0) {
-                if !started && !applying && !packages.downloadingAll {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Toggle(L10n.text("Автоматически скачивать необходимые модели по Wi-Fi"), isOn: $automaticWiFiDraft)
-                            .font(AppPlatform.settingsRowFont).accessibilityIdentifier("setup.automaticRequiredWiFi")
-                        Text(L10n.text("Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок."))
-                            .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
-                    }.padding(.horizontal, 20).padding(.vertical, 8)
+    private var actionsAvailable: Bool {
+        chatRouter.access.onlineMicrophone || (probe != nil && !probing)
+    }
+
+    @ViewBuilder private var automaticDownloads: some View {
+        if actionsAvailable && !started && !applying && !packages.downloadingAll {
+            VStack(alignment: .leading, spacing: 6) {
+                Toggle(isOn: $automaticWiFiDraft) {
+                    Text(L10n.text("Автоматически скачивать необходимые модели по Wi-Fi"))
+                        .lineLimit(nil).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .font(AppPlatform.settingsRowFont)
+                .accessibilityIdentifier("setup.automaticRequiredWiFi")
+                Text(L10n.text("Только выбранные языки и модели. Мобильный трафик не используется для автоматических загрузок."))
+                    .font(AppPlatform.panelFootnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            #if os(iOS)
+            .padding(16)
+            .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16))
+            #else
+            .padding(.horizontal, 20).padding(.vertical, 8)
+            #endif
+        }
+    }
+
+    @ViewBuilder private var setupActions: some View {
+        if actionsAvailable {
+            VStack(spacing: 0) {
+                #if os(macOS)
+                automaticDownloads
+                #endif
                 if chatRouter.access.onlineMicrophone { onlineActions }
                 else { localActions }
             }
@@ -129,42 +151,61 @@ struct LanguageSetupView: View {
     private var onlyLocalPreparation: Bool { localPreparationBytes > 0 && networkBytes == 0 }
     private var complete: Bool { packages.setupReady(plan, model: choice, automatic: automatic) }
     private func size(_ value: Int64) -> String { L10n.bytes(value) }
+    private var setupForm: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                #if os(iOS)
+                ChatPlanSwitch(setup: true).disabled(started || applying || packages.downloadingAll)
+                if chatRouter.access == .automatic {
+                    Text(L10n.text("В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT."))
+                        .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
+                    skipDownloads
+                }
+                #else
+                ChatPlanLink().disabled(started || applying)
+                    .padding(.trailing, 32) // Keep the mode label clear of the panel close button.
+                if chatRouter.enabled { skipDownloads }
+                #endif
+                if chatRouter.access.onlineMicrophone {
+                    deviceCheck
+                    onlineSetup
+                } else {
+                    localSetup
+                }
+                #if os(iOS)
+                automaticDownloads
+                #endif
+                // At accessibility text sizes a fixed footer can obscure most
+                // of the form. Keep every action and notice in reading order.
+                if inlineActions { setupActions }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
+                .padding(.bottom, 24)
+        }
+    }
+
+    @ViewBuilder private var setupContent: some View {
+        #if os(iOS)
+        // Give the scroll view its own viewport. Neither the rows nor the scroll
+        // indicator should pass underneath the actions or the home indicator.
+        VStack(spacing: 0) {
+            setupForm.clipped()
+            if !inlineActions {
+                setupActions
+                    .background { AppPlatform.badgeBackground.ignoresSafeArea(.container, edges: .bottom) }
+            }
+        }
+        #else
+        setupForm
+            .modifier(SetupScrollFocus(field: focusedColumn))
+            .safeAreaInset(edge: .bottom) { setupActions }
+        #endif
+    }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    #if os(iOS)
-                    ChatPlanSwitch(setup: true).disabled(started || applying || packages.downloadingAll)
-                    if chatRouter.access == .automatic {
-                        Text(L10n.text("В режиме «Авто» голос переводится на устройстве. Для текста и снимков сначала используется ChatGPT."))
-                            .font(AppPlatform.panelCaption).foregroundStyle(.secondary)
-                        skipDownloads
-                    }
-                    #else
-                    ChatPlanLink().disabled(started || applying)
-                        .padding(.trailing, 32) // Keep the mode label clear of the panel close button.
-                    if chatRouter.enabled { skipDownloads }
-                    #endif
-                    if chatRouter.access.onlineMicrophone {
-                        deviceCheck
-                        onlineSetup
-                    } else {
-                        localSetup
-                    }
-                    // At accessibility text sizes a fixed footer can obscure most
-                    // of the form. Keep every action and notice in reading order.
-                    if inlineActions { setupActions }
-                }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
-                    .padding(.bottom, 24)
-            }
-            #if os(macOS)
-            .modifier(SetupScrollFocus(field: focusedColumn))
-            #endif
-            .katScreenSurface().navigationTitle(L10n.text("Ваши языки")).katInlineTitle()
-            .katDoneToolbar(L10n.text("Позже"), enabled: !applying && !account.busy) { dismiss() }
-            .safeAreaInset(edge: .bottom) {
-                if !inlineActions { setupActions }
-            }
+            setupContent
+                .katScreenSurface().navigationTitle(L10n.text("Ваши языки")).katInlineTitle()
+                .katDoneToolbar(L10n.text("Позже"), enabled: !applying && !account.busy) { dismiss() }
         }.disabled(packages.cancellingBatch)
         .onAppear { model.enterAdaptiveQuickSetup() }
         .onDisappear { model.leaveAdaptiveQuickSetup() }
