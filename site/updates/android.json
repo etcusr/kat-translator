@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.8.0",
-  "versionCode": 40,
+  "version": "0.8.1",
+  "versionCode": 41,
   "minSdk": 31,
   "abi": "arm64-v8a",
-  "size": 550257530,
-  "sha256": "181e6669730ecd83e32929bd13d18ee71530b8a496cf602690291e2a3bd961c0",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.8.0/kat-translator-0.8.0-arm64.apk",
+  "size": 550343883,
+  "sha256": "449b8f6021d616a2b0367333787b1c81d39d56cafa795b5364b127547e4ee310",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.8.1/kat-translator-0.8.1-arm64.apk",
   "notes": {
-    "en": "Kat now has a keyboard for chats. Open Settings → Kat keyboard, enable it in Android and select it for typing. Dictate in Russian, tap Stop, then tap the original or the translation to insert it. Choose Translate all for a draft or select a passage. Swipe the space bar to switch between Russian and English layouts. Recognition and translation run on your device. You send the message yourself.",
-    "ru": "В Kat появилась клавиатура для чатов. Откройте «Настройки → Клавиатура Kat», включите её в Android и выберите для ввода. Диктуйте по-русски, нажмите «Стоп» и коснитесь оригинала или перевода, чтобы вставить его в чат. Для набранного текста выберите «Перевести всё» или выделите фрагмент. Свайп по пробелу меняет русскую и английскую раскладки. Распознавание и перевод работают на устройстве. Сообщение отправляете вы.",
-    "es": "Kat incluye un teclado para chats. En los ajustes de Kat, abre la sección del teclado, actívalo en Android y selecciónalo para escribir. Dicta en ruso, detén la grabación y toca el original o la traducción para insertarlo. Puedes traducir todo el borrador o una selección. Desliza el dedo sobre la barra espaciadora para cambiar entre ruso e inglés. El reconocimiento y la traducción se realizan en el dispositivo. Tú envías el mensaje.",
-    "tr": "Kat artık sohbetler için bir klavye sunuyor. Kat ayarlarında klavye bölümünü açın, Android’de Kat klavyesini etkinleştirin ve seçin. Rusça konuşun, kaydı durdurun ve eklemek istediğiniz metne veya çeviriye dokunun. Taslağın tamamını ya da seçtiğiniz kısmı çevirebilirsiniz. Rusça ve İngilizce klavye düzenleri arasında geçiş yapmak için boşluk tuşunu sağa veya sola kaydırın. Konuşma tanıma ve çeviri cihazınızda yapılır. Mesajı siz gönderirsiniz."
+    "en": "The Kat keyboard has larger letters and compact microphone and translation icons. Tap the gear to choose from ten layouts, set the dictation language and pick a separate translation pair. Swipe the space bar to switch layouts or hold it to see the list. See the original and translation together before replacing a draft. Key vibration is on by default and follows Android settings.",
+    "ru": "У клавиатуры Kat стали крупнее буквы. Микрофон и перевод теперь на компактных кнопках со значками. Нажмите шестерёнку, чтобы выбрать раскладки из десяти доступных, язык диктовки и отдельную пару для перевода. Свайп по пробелу меняет раскладку, удержание открывает список. Перед заменой черновика видны и оригинал, и перевод. Виброотклик по умолчанию включён и учитывает настройки Android.",
+    "es": "El teclado de Kat tiene letras más grandes e iconos compactos para el micrófono y la traducción. Toca el engranaje para elegir entre diez distribuciones, configurar el idioma del dictado y elegir un par de idiomas para traducir. Desliza el dedo sobre la barra espaciadora para cambiar de distribución o mantenla pulsada para ver la lista. Revisa el original y la traducción antes de sustituir el borrador. La vibración está activada de forma predeterminada y respeta los ajustes de Android.",
+    "tr": "Kat klavyesinde harfler büyüdü. Mikrofon ve çeviri düğmeleri artık daha az yer kaplıyor. Dişli simgesine dokunarak on klavye düzeni arasından seçim yapabilir, sesle yazma dilini ve çeviri için ayrı bir dil çiftini belirleyebilirsiniz. Düzeni değiştirmek için boşluk tuşunda kaydırın, listeyi görmek için basılı tutun. Taslağı değiştirmeden önce asıl metni ve çeviriyi birlikte görebilirsiniz. Tuş titreşimi varsayılan olarak açıktır ve Android ayarlarına uyar."
   }
 }
