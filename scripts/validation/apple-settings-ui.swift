@@ -24,6 +24,39 @@ final class SettingsNavigationUITests: XCTestCase {
         return app
     }
 
+    @MainActor func testQuickSetupKeepsDownloadsInScrollView() {
+        for language in ["en", "ru"] {
+            let app = launchLanguageFixture(language)
+            defer { app.terminate() }
+            app.buttons["settings.open"].tap()
+            let setup = app.buttons["settings.setup"]
+            XCTAssertTrue(setup.waitForExistence(timeout: 10))
+            setup.tap()
+            let form = app.scrollViews.containing(.textField, identifier: "setup.search.targets").firstMatch
+            XCTAssertTrue(form.waitForExistence(timeout: 90))
+            let toggle = form.switches["setup.automaticRequiredWiFi"].firstMatch
+            XCTAssertTrue(toggle.waitForExistence(timeout: 30))
+            let bar = app.otherElements["setup.bar"].firstMatch
+            XCTAssertTrue(bar.waitForExistence(timeout: 10))
+            // Accessibility sizes intentionally keep the actions in the scroll view.
+            let fixed = !form.descendants(matching: .any)["setup.bar"].exists
+            if fixed { XCTAssertLessThanOrEqual(form.frame.maxY, bar.frame.minY + 1) }
+            for _ in 0..<6 where !toggle.isHittable {
+                // Drag the margin to avoid scrolling either nested language list.
+                let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.86))
+                let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.23))
+                start.press(forDuration: 0.15, thenDragTo: end)
+            }
+            XCTAssertTrue(toggle.isHittable)
+            XCTAssertLessThanOrEqual(toggle.frame.maxY, bar.frame.minY + 1)
+            let original = toggle.value as? String
+            toggle.tap()
+            XCTAssertNotEqual(toggle.value as? String, original)
+            toggle.tap()
+            XCTAssertEqual(toggle.value as? String, original)
+        }
+    }
+
     @MainActor private func stopSearching(_ app: XCUIApplication, query: String = "German") {
         let labels = ["Close", "Cancel", "Cancel Search", "Закрыть", "Отмена", "Отменить", "Cancelar", "Cerrar", "İptal", "Kapat"]
         let cancel = app.navigationBars.buttons.matching(

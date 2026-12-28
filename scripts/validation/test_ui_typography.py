@@ -43,6 +43,12 @@ def apple_content_views():
             if not (match or editor) or line.lstrip().startswith("//"):
                 continue
             start, body = chain(lines, i)
+            # Both platform branches attach the identifier to the shared
+            # resultText view. Inspect its Text as well as modifiers at the call site.
+            if path.name == "TextTranslationFields.swift" and lines[start].strip() == "resultText":
+                declaration = next(j for j, row in enumerate(lines) if "var resultText: some View" in row)
+                end = next(j for j in range(declaration + 1, len(lines)) if lines[j].rstrip() == "    }")
+                body = "\n".join(lines[declaration + 1:end]) + "\n" + body
             views.append((match.group(1) if match else "text", f"{path.relative_to(ROOT)}:{start + 1}", body))
     return views
 
