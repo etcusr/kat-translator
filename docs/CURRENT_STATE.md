@@ -2,7 +2,7 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
-**28 December 2026 · [Dictation and Kat-chat on iPhone](benchmarks/ios-dictation-2026-12-28/README.ru.md).** The App Store build includes five signed templates. On iOS 26 or later, Kat-chat previews speech and lets you copy the Russian text or translation after recording. Kat-RU skips translation. Set `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` when generating the project to reproduce this build.
+**28 December 2026 · [iOS 1.6.5 (154)](publication/ios-1.6.5-2026-12-28.md).** Submitted on 28 December at 19:47 UTC for automatic release after approval. Kat-chat and Kat-RU accept up to ten minutes of dictation. Kat-chat shows the original and translation in separate rows. In Quick Setup the Wi-Fi switch scrolls with the form. To build with all five signed shortcuts, set `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` when generating the project.
 
 **28 December 2026 · [Android 0.8.2 (42)](publication/android-0.8.2-2026-12-28.md).** Dictate for up to ten minutes with the Kat keyboard. The timer shows minutes and seconds.
 
@@ -10,7 +10,7 @@
 
 **28 December 2026 · [Android 0.8.0 (40)](publication/android-0.8.0-2026-12-28.md).** Dictate in Russian or translate a draft right in your chat. Swipe the space bar to switch layouts.
 
-**27 December 2026 · [iOS selection translation](benchmarks/ios-system-selection-2026-12-27/README.ru.md).** With Kat set as the default translation app, the system sheet now picks up text delivered after the sheet opens. It offers replacement only in editable fields. The system close button dismisses the sheet without changing the original. The empty Text tab offers to open Default Apps once. The same link stays available in Kat settings under **Default translation app**. **Screen translation** includes Action Button setup and a link to Kat-preview in Shortcuts. **Shortcuts** puts Kat actions and the three signed templates first. Verified selection, replacement and the Default Apps destination on iPhone 17 Pro with development build 1.6.4 (145). [App Store Connect received the 1.6.4 (145) package](publication/ios-1.6.4-2026-12-27.md) on 27 December at 12:07 UTC. Apple confirmed the submission on 28 December at 06:47 UTC. The release was waiting for review with automatic release after approval.
+**27 December 2026 · [iOS selection translation](benchmarks/ios-system-selection-2026-12-27/README.ru.md).** With Kat set as the default translation app, the system sheet now picks up text delivered after the sheet opens. It offers replacement only in editable fields. The system close button dismisses the sheet without changing the original. The empty Text tab offers to open Default Apps once. The same link stays available in Kat settings under **Default translation app**. **Screen translation** includes Action Button setup and a link to Kat-preview in Shortcuts. **Shortcuts** puts Kat actions and the three signed templates first. Verified selection, replacement and the Default Apps destination on iPhone 17 Pro with development build 1.6.4 (145). [App Store Connect received the 1.6.4 (145) package](publication/ios-1.6.4-2026-12-27.md) on 27 December at 12:07 UTC. On 28 December, App Store Connect marked iOS 1.6.4 (145) as ready for distribution.
 
 **27 December 2026 · [macOS Direct 1.6.4 (139)](publication/macos-direct-1.6.4-2026-12-27.md).** Kat closes Settings when you click Install and Relaunch. When upgrading from build 137 or 138, close Settings manually.
 
