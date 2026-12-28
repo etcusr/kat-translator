@@ -45,14 +45,19 @@ object RecordedSpeechSegments {
     }
     /** Only forced cuts overlap. Ordinary pauses retain intentional repeated words. */
     fun append(previous:String,next:String,overlap:Boolean):String {
-        if(previous.isBlank())return next.trim()
-        if(next.isBlank())return previous
-        if(!overlap)return "$previous ${next.trim()}"
+        val delta = newWords(previous, next, overlap)
+        if (previous.isBlank()) return delta
+        if (delta.isEmpty()) return previous
+        return "$previous $delta"
+    }
+    /** Translate only the new source words, never the repeated context. */
+    fun newWords(previous: String, next: String, overlap: Boolean): String {
+        if (previous.isBlank() || next.isBlank() || !overlap) return next.trim()
         val a=previous.trim().split(Regex("\\s+"));val b=next.trim().split(Regex("\\s+"))
         fun key(s:String)=s.lowercase().filter { it.isLetterOrDigit() }
         val match=(minOf(12,a.size,b.size) downTo 1).firstOrNull { n ->
             a.takeLast(n).map(::key)==b.take(n).map(::key) && b.take(n).any { key(it).isNotEmpty() }
         } ?: 0
-        return (a+b.drop(match)).joinToString(" ")
+        return b.drop(match).joinToString(" ")
     }
 }

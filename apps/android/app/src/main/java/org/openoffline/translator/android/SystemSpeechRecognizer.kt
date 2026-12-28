@@ -16,6 +16,7 @@ import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import org.openoffline.translator.inference.Transcript
+import org.openoffline.translator.inference.NoSpeechDetected
 import java.io.Closeable
 import java.io.File
 import java.util.Locale
@@ -276,7 +277,7 @@ class SystemSpeechRecognizer(
             val text=if(segments.isNotEmpty())segments.joinToString(" ") else finalText.orEmpty()
             val selected=if(auto)detected else Locale.forLanguageTag(language).language
             when {
-                text.isBlank() -> finish(null,IllegalStateException("Offline recognizer returned no speech"))
+                text.isBlank() -> finish(null,NoSpeechDetected("Offline recognizer returned no speech"))
                 selected.isNullOrBlank() -> finish(null,IllegalStateException("Offline recognizer did not confidently identify the recording language"))
                 else -> finish(Transcript(text,selected),null)
             }
@@ -315,15 +316,20 @@ class SystemSpeechRecognizer(
         }
         return bytes
     }
-    private fun recognitionError(stage:String,code:Int)=IllegalStateException("On-device speech $stage failed: "+when(code) {
-        SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "offline language is not installed"
-        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> "language is not supported"
-        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "microphone permission or foreground access is missing"
-        SpeechRecognizer.ERROR_NO_MATCH -> "no speech could be recognized"
-        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "no speech detected"
-        SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "service is busy"
-        SpeechRecognizer.ERROR_AUDIO -> "service cannot read supplied audio"
-        SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT -> "service cannot verify offline support for supplied audio"
-        else -> "service error $code"
-    }+" (code $code)")
+    private fun recognitionError(stage: String, code: Int): IllegalStateException {
+        val reason = when (code) {
+            SpeechRecognizer.ERROR_NO_MATCH -> "no speech could be recognized"
+            SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "no speech detected"
+            SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "offline language is not installed"
+            SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> "language is not supported"
+            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "microphone permission or foreground access is missing"
+            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "service is busy"
+            SpeechRecognizer.ERROR_AUDIO -> "service cannot read supplied audio"
+            SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT -> "service cannot verify offline support for supplied audio"
+            else -> "service error $code"
+        }
+        val message = "On-device speech $stage failed: $reason (code $code)"
+        return if (code == SpeechRecognizer.ERROR_NO_MATCH || code == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
+            NoSpeechDetected(message) else IllegalStateException(message)
+    }
 }

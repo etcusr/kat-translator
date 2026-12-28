@@ -14,6 +14,7 @@ import android.view.inputmethod.InputMethodManager
 import java.util.concurrent.Executors
 import org.openoffline.translator.android.KatImeEditor.Mode
 import org.openoffline.translator.inference.PcmRecorder
+import org.openoffline.translator.inference.NoSpeechDetected
 
 internal object KatImeDictation {
     const val MAX_SECONDS = 10 * 60
@@ -37,9 +38,13 @@ class KatInputMethodService : InputMethodService() {
 
     private class Action {
         @Volatile var engine: KatImeEngine? = null
-        var mic: PcmRecorder? = null
-        var previewBusy = false
-        var lastPreview = 0
+        @Volatile var mic: PcmRecorder? = null
+        @Volatile var stopping = false
+        val cuts = KatImeSpeechCuts()
+        val transcript = KatImeTranscript()
+        var busy = false
+        var processed = 0
+        var total: Int? = null
         var started = 0L
     }
 
@@ -130,8 +135,7 @@ class KatInputMethodService : InputMethodService() {
         keyboard?.reset()
         if (previous == null) return
         ui.removeCallbacksAndMessages(previous)
-        previous.mic?.let { recorder -> recording.execute { recorder.close() } }
-        previous.mic = null
+        recording.execute { previous.mic?.discard(); previous.mic = null }
         previous.engine?.cancel()
         inference.execute { previous.engine?.close(); previous.engine = null }
     }
@@ -157,7 +161,7 @@ class KatInputMethodService : InputMethodService() {
         editor = snapshot
         val action = Action()
         active = action
-        if (mode == Mode.VOICE) listen(action) else translate(action, snapshot.text, false)
+        if (mode == Mode.VOICE) listen(action) else translate(action, snapshot.text)
     }
 
     internal fun applyResult(value: String) {
@@ -177,11 +181,12 @@ class KatInputMethodService : InputMethodService() {
 
     private fun listen(action: Action) {
         keyboard?.listening()
-        val recorder = PcmRecorder(maxSeconds = KatImeDictation.MAX_SECONDS)
-        action.mic = recorder
         recording.execute {
             if (active !== action) return@execute
             try {
+                val recorder = PcmRecorder(speechDetector(application).path, KatImeDictation.MAX_SECONDS, action.cuts::frame)
+                action.mic = recorder
+                if (active !== action || action.stopping) return@execute
                 recorder.start()
                 action.display {
                     action.started = SystemClock.elapsedRealtime()
@@ -194,6 +199,7 @@ class KatInputMethodService : InputMethodService() {
     }
 
     private fun tick(action: Action) {
+        if (action.stopping) return
         val recorder = action.mic ?: return
         if (recorder.failure != null) return problem("Не удалось начать запись. Проверьте микрофон.")
         val elapsed = SystemClock.elapsedRealtime() - action.started
@@ -201,50 +207,81 @@ class KatInputMethodService : InputMethodService() {
             stopVoice()
             return
         }
-        val seconds = (elapsed / 1000).toInt()
-        keyboard?.progress(seconds, null)
-        val end = recorder.sampleCount
-        if (!action.previewBusy && end - action.lastPreview >= 16_000) {
-            action.previewBusy = true
-            action.lastPreview = end
-            inference.execute {
-                // At most one preview in flight. A slow model skips frames instead of accumulating work.
-                val partial = try {
-                    val audio = recorder.snapshot(maxOf(0, end - 8 * 16_000), end)
-                    action.engine().transcribe(audio, partial = true)
-                } catch (_: Exception) { null } // Stop can discard this interval before it is read.
-                action.display {
-                    action.previewBusy = false
-                    if (action.mic === recorder) keyboard?.progress(((SystemClock.elapsedRealtime() - action.started) / 1000).toInt(), partial)
-                }
-            }
-        }
+        keyboard?.progress((elapsed / 1000).toInt())
+        pump(action)
         action.display(220) { tick(action) }
     }
 
     internal fun stopVoice() {
         val action = active ?: return
-        val mic = action.mic ?: return
-        action.mic = null
+        if (action.stopping) return
+        action.stopping = true
         keyboard?.recognizing()
-        action.engine?.cancel()
+        // Stop the microphone independently of any running ASR or translation.
+        // Leave the worker alive so a completed block cannot be lost at Stop.
         recording.execute {
-            val samples = try { mic.stop() } catch (_: Exception) { null }
-            action.display {
-                if (samples == null || mic.failure != null) problem("Не удалось начать запись. Проверьте микрофон.")
-                else if (samples.size < 3200 || samples.none { kotlin.math.abs(it) > 0.001f }) problem("Нет речи. Попробуйте ещё раз.")
-                else recognize(action, samples)
+            val mic = action.mic ?: return@execute
+            try {
+                mic.finishCapture()
+                check(mic.failure == null)
+                val total = mic.sampleCount
+                action.cuts.finish(total)
+                action.display {
+                    action.total = total
+                    pump(action)
+                }
+            } catch (_: Exception) {
+                action.display { problem("Не удалось начать запись. Проверьте микрофон.") }
             }
         }
     }
 
-    private fun recognize(action: Action, samples: FloatArray) {
+    /** At most one job is submitted. Backpressure costs only integer offsets. */
+    private fun pump(action: Action) {
+        if (active !== action || action.busy || (action.stopping && action.total == null)) return
+        val recorder = action.mic ?: return
+        val part = action.cuts.next()
+        if (part == null) {
+            if (action.stopping) finishVoice(action)
+            return
+        }
+        action.total?.let { keyboard?.processed(action.processed, it) }
+        action.busy = true
         inference.execute {
+            if (active !== action) return@execute
             try {
-                val text = action.engine().transcribe(samples, partial = false)
+                val audio = recorder.snapshot(part.start, part.end)
+                val engine = action.engine()
+                if (part.draft) {
+                    val draft = try { engine.transcribe(audio, partial = true) } catch (_: Exception) { "" }
+                    if (draft.isNotBlank()) {
+                        val original = action.transcript.original
+                        action.display {
+                            if (!action.stopping) keyboard?.draft(original, draft)
+                        }
+                    }
+                } else {
+                    val recognized = if (!part.hasSignal(audio)) "" else try {
+                        engine.transcribe(if (audio.size < 3200) audio.copyOf(3200) else audio, partial = false)
+                    } catch (e: NoSpeechDetected) {
+                        ""
+                    }
+                    val delta = action.transcript.accept(recognized, part.overlap)
+                    if (delta.isNotBlank()) {
+                        val original = action.transcript.original
+                        action.display { keyboard?.liveOriginal(original) }
+                        if (!action.transcript.translationFailed && active === action) {
+                            val answer = try { engine.translate(delta, fromVoice = true) } catch (_: Exception) { null }
+                            action.transcript.translated(answer)
+                            val text = action.transcript.translation
+                            action.display { keyboard?.liveTranslation(text) }
+                        }
+                    }
+                }
                 action.display {
-                    if (text.isBlank()) problem("Нет речи. Попробуйте ещё раз.")
-                    else translate(action, text, true)
+                    if (!part.draft) action.processed = part.end
+                    action.busy = false
+                    pump(action)
                 }
             } catch (_: Exception) {
                 action.display { problem("Не удалось распознать речь. Проверьте модель в Kat.") }
@@ -252,23 +289,35 @@ class KatInputMethodService : InputMethodService() {
         }
     }
 
-    private fun translate(action: Action, text: String, fromVoice: Boolean) {
+    private fun finishVoice(action: Action) {
+        val text = action.transcript.original
+        val engine = action.engine
+        if (text.isBlank() || engine == null) return problem("Нет речи. Попробуйте ещё раз.")
+        val translation = action.transcript.translation
+        recording.execute { action.mic?.discard() }
+        inference.execute { engine.close() }
+        action.engine = null
+        keyboard?.results(text, engine.sourceCode, engine.targetCode, true, translation,
+            if (translation == null) "Не удалось перевести. Проверьте модель в Kat." else null)
+    }
+
+    private fun translate(action: Action, text: String) {
         val prefs = getSharedPreferences("kat", MODE_PRIVATE)
-        val (from, to) = KatImeLanguages.direction(prefs, text, fromVoice)
-        keyboard?.results(text, from, to, fromVoice)
+        val (from, to) = KatImeLanguages.direction(prefs, text, false)
+        keyboard?.results(text, from, to, false)
         inference.execute {
             try {
                 val engine = action.engine()
-                val translated = engine.translate(text, fromVoice)
+                val translated = engine.translate(text, false)
                 val target = engine.targetCode
                 action.display {
                     val preview = editor?.forPreview(translated) ?: return@display
-                    keyboard?.results(text, engine.sourceCode, target, fromVoice, translation = preview)
+                    keyboard?.results(text, engine.sourceCode, target, false, translation = preview)
                 }
             } catch (_: Exception) {
                 action.display {
                     val message = "Не удалось перевести. Проверьте модель в Kat."
-                    keyboard?.results(text, from, to, fromVoice, error = message)
+                    keyboard?.results(text, from, to, false, error = message)
                 }
             }
         }

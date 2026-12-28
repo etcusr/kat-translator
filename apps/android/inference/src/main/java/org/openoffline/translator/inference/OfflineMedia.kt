@@ -5,6 +5,8 @@ import java.io.File
 import java.util.concurrent.CancellationException
 import kotlin.math.*
 
+class NoSpeechDetected(message: String = "No speech detected") : IllegalStateException(message)
+
 internal object MediaNative {
     init { System.loadLibrary("kat_whisper"); System.loadLibrary("kat_media") }
     external fun whisperProbe():Double
@@ -233,7 +235,7 @@ class OfflineMedia : AutoCloseable {
         val raw=MediaNative.nemoRun(nemoHandle,samples,f) ?: throw CancellationException()
         guard()
         val text=String(raw,Charsets.UTF_8).trim()
-        check(text.isNotBlank()) { "No speech detected" }
+        if (text.isBlank()) throw NoSpeechDetected()
         Transcript(text,language,FluidSpeechExperiment.runtime)
     }
     private fun ensureWhisper(modelPath:String,encoderExperiment:Boolean=false,guard:()->Unit={}):Pair<WhisperBackend,Long> {
@@ -275,7 +277,7 @@ class OfflineMedia : AutoCloseable {
             val raw=MediaNative.nemoRun(nemoHandle,if(parts.size==1)samples else samples.copyOfRange(part.start,part.end),f) ?: throw CancellationException()
             guard();text=RecordedSpeechSegments.append(text,String(raw,Charsets.UTF_8),part.overlapsPrevious)
         }
-        check(text.isNotBlank()) { "No speech detected" }
+        if (text.isBlank()) throw NoSpeechDetected()
         Transcript(text,language)
     }
     @Synchronized fun transcribe(modelPath: String, samples: FloatArray, language: String = "auto", whisperDateTimeRepair: Boolean = false, whisperEncoderExperiment:Boolean=false, isCancelled: () -> Boolean = { false }): Transcript = operation(isCancelled) { f ->
@@ -297,7 +299,7 @@ class OfflineMedia : AutoCloseable {
         checkCancellation();if(isCancelled())throw CancellationException()
         val output = String(raw, Charsets.UTF_8); val split = output.indexOf('\n')
         check(split > 0) { "Invalid Whisper result" }
-        val text = output.substring(split + 1).trim(); check(text.isNotEmpty()) { "No speech detected" }
+        val text = output.substring(split + 1).trim(); if (text.isEmpty()) throw NoSpeechDetected()
         val detected = output.substring(0, split)
         val repaired = WhisperDateTimeRepair.apply(text, detected, samples.size, whisperDateTimeRepair,
             { cancelled || isCancelled() }) {
@@ -320,7 +322,7 @@ class OfflineMedia : AutoCloseable {
         val handle=ensureOmnilingual(modelPath,tokensPath)
         checkCancellation();if(isCancelled())throw CancellationException()
         val raw = MediaNative.omniRun(handle,samples,f) ?: throw CancellationException()
-        val text = String(raw, Charsets.UTF_8).trim(); check(text.isNotEmpty()) { "No speech detected" }; Transcript(text, language)
+        val text = String(raw, Charsets.UTF_8).trim(); if (text.isEmpty()) throw NoSpeechDetected(); Transcript(text, language)
     }
     @Synchronized fun synthesizePiper(model: String, tokens: String, dataDir: String, text: String, callback:SpeechChunkCallback?=null): SpeechAudio = operation { f ->
         require(text.isNotBlank() && text.length <= 20000)
@@ -437,7 +439,7 @@ class OfflineMedia : AutoCloseable {
     }
     private fun validatePcm(samples: FloatArray) {
         require(samples.isNotEmpty() && samples.size <= 16000*60*30 && samples.all { it.isFinite() }) { "Expected finite mono 16 kHz audio up to 30 minutes" }
-        check(samples.any { abs(it) > .0001f }) { "No speech detected" }
+        if (samples.none { abs(it) > .0001f }) throw NoSpeechDetected()
     }
 }
 

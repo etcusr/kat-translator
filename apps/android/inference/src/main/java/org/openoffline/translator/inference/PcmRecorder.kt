@@ -9,7 +9,11 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
 /** Foreground-only mono recording. Request RECORD_AUDIO permission before start. */
-class PcmRecorder(private val vadModelPath: String? = null, maxSeconds: Int = 30 * 60) : AutoCloseable {
+class PcmRecorder(
+    private val vadModelPath: String? = null,
+    maxSeconds: Int = 30 * 60,
+    private val onFrame: ((endSample: Int, speech: Boolean) -> Unit)? = null
+) : AutoCloseable {
     init { require(maxSeconds in 1..30 * 60) }
     internal val maxSamples = maxSeconds * 16_000
     @Volatile var speechDetected = false; private set
@@ -61,7 +65,9 @@ class PcmRecorder(private val vadModelPath: String? = null, maxSeconds: Int = 30
                         var energy=0.0
                         for(i in 0 until n){val v=buffer[i].toInt();output.write(v and 255);output.write((v shr 8) and 255);energy += (v/32768.0)*(v/32768.0)}
                         rms=sqrt(energy/n).toFloat();elapsedMillis=output.size()/32L
-                        if(vad!=0L && MediaNative.vadAccept(vad,FloatArray(n){buffer[it]/32768f})){speechDetected=true;lastSpeechMillis=elapsedMillis}
+                        val speech = vad != 0L && MediaNative.vadAccept(vad, FloatArray(n){buffer[it]/32768f})
+                        if(speech){speechDetected=true;lastSpeechMillis=elapsedMillis}
+                        onFrame?.invoke(output.size()/2, speech)
                         rmsMeasuredAtMillis=android.os.SystemClock.elapsedRealtime()
                         if(output.size()/2 >= maxSamples)running.set(false)
                     }
@@ -80,11 +86,22 @@ class PcmRecorder(private val vadModelPath: String? = null, maxSeconds: Int = 30
         require(endSample.toLong()-startSample<=16000L*30){"Preview segment exceeds 30 seconds"}
         output.samples(startSample,endSample)
     }
-    @Synchronized fun stop():FloatArray {
-        val record=recorder ?: return lastSamples
+    /** Stop hardware first. A streaming consumer can still request bounded
+     * slices while draining the last phrases, without copying the entire PCM. */
+    @Synchronized fun finishCapture() {
+        val record=recorder ?: return
         running.set(false)
         try{record.stop()}catch(_:IllegalStateException){}
         worker?.join();worker=null;record.release();recorder=null;isRecording=false;isPaused=false;rms=0f
+    }
+    @Synchronized fun discard() {
+        finishCapture()
+        synchronized(sampleLock) { output = PcmBuffer() }
+        lastSamples = FloatArray(0)
+    }
+    @Synchronized fun stop(): FloatArray {
+        if (recorder == null && sampleCount == 0) return lastSamples
+        finishCapture()
         // Decode directly from the captured PCM and release its backing array.
         // A ten-minute recording otherwise needs another 19 MB temporary copy.
         val captured = synchronized(sampleLock) { output.also { output = PcmBuffer() } }

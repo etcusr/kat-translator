@@ -159,7 +159,7 @@ internal class TinySpeech : AutoCloseable {
                 }
             }
             guard()
-            return text.toString().trim().also { check(it.isNotBlank()) { "No speech detected" } }
+            return text.toString().trim().also { if (it.isBlank()) throw NoSpeechDetected() }
         } finally {
             TinyNative.end(file)
         }

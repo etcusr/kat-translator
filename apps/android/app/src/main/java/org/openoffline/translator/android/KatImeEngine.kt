@@ -7,7 +7,6 @@ import org.openoffline.translator.android.packages.*
 import org.openoffline.translator.inference.*
 import java.io.Closeable
 import java.util.concurrent.CancellationException
-import java.util.concurrent.atomic.AtomicLong
 
 /**
  * One IME worker owns this instance. Only cancel() crosses threads. Keep preview weights
@@ -18,7 +17,9 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     private val packages = PackageDownloads.repository(app)
     private val calibration = RecognitionCalibration(app, packages)
     private val media = OfflineMedia()
-    private val generation = AtomicLong()
+    // One instance per action. Cancellation remains effective between
+    // recognizing a segment and opening its translation model.
+    @Volatile private var aborted = false
     private var closed = false
     private var recognitionId: String? = null
     private var recognitionLease: Closeable? = null
@@ -29,6 +30,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     // One action keeps the same language through every partial and the final pass.
     private val languages = KatImeLanguages.pair(prefs)
     private val spoken = KatImeLanguages.voice(prefs)
+    private val preference = prefs.getString("recognitionPreference", "automatic")!!
     private val voiceTarget = languages.other(spoken) ?: languages.second
 
     var sourceCode = spoken
@@ -40,7 +42,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
         app.getSystemService(ActivityManager::class.java).getMemoryInfo(it)
     }
 
-    private val translationModel get() = supportedTranslation(prefs.getString("translationModel", null))
+    private val translationModel = supportedTranslation(prefs.getString("translationModel", null))
 
     private fun plan(choice: String, repair: Boolean): LocalRecognitionPlan {
         val translation = translationPlanIdFor(translationModel, prefs.getString("deviceClass", null) == "strong")
@@ -49,19 +51,21 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             translation, choice, repair, calibration)
     }
 
-    private fun guard(ticket: Long) {
-        if (closed || generation.get() != ticket || Thread.currentThread().isInterrupted) throw CancellationException()
+    private fun cancelled() = aborted || closed || Thread.currentThread().isInterrupted
+
+    private fun guard() {
+        if (cancelled()) throw CancellationException()
     }
 
     /** Verification is asynchronous on a cold process. Do not start a package transfer. */
-    private fun awaitPackages(ticket: Long) {
+    private fun awaitPackages() {
         val deadline = SystemClock.elapsedRealtime() + 15_000
         while (!packages.restored.value) {
-            guard(ticket)
+            guard()
             check(SystemClock.elapsedRealtime() < deadline) { "Package check timed out" }
             Thread.sleep(25)
         }
-        guard(ticket)
+        guard()
     }
 
     private fun releaseRecognition() {
@@ -75,23 +79,20 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     }
 
     fun transcribe(samples: FloatArray, partial: Boolean): String {
-        val ticket = generation.get()
-        fun cancelled() = generation.get() != ticket || Thread.currentThread().isInterrupted
-        guard(ticket)
+        guard()
         try {
             if (samples.isEmpty() || samples.all { it == 0f }) return ""
-            val preference = prefs.getString("recognitionPreference", "automatic")!!
             if (preference == "system") {
                 if (partial) return ""
                 releaseRecognition()
                 return SystemSpeechRecognizer(app, SystemSpeechRecognizer.InputMode.PACED_PIPE).use { local ->
                     system = local
                     try {
-                        local.transcribe(samples, spoken, ::cancelled).text.trim().also { guard(ticket) }
+                        local.transcribe(samples, spoken, ::cancelled).text.trim().also { guard() }
                     } finally { system = null }
                 }
             }
-            awaitPackages(ticket)
+            awaitPackages()
             val choice = RecognitionRouting.restoredChoice(preference, prefs.getString("recognitionModel", null),
                 legacy = prefs.getBoolean("setup.completed", false) && !prefs.contains("setup.asrPolicy") &&
                     packages.installedPath(RecognitionRouting.requiredId("auto")) == null)
@@ -104,7 +105,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                     plan.baselineRecognitionPackageId(spoken))) else selected
 
             fun decode(modelId: String): String {
-                guard(ticket)
+                guard()
                 val pack = checkNotNull(RecognitionRouting.recommended(packages.catalog, spoken, modelId))
                 if (recognitionId != modelId) {
                     releaseRecognition()
@@ -119,7 +120,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 }
                 val path = checkNotNull(packages.installedPath(modelId))
                 val transcript = media.recognizeInstalled(app, pack, path, samples, spoken, repair && !partial, ::cancelled)
-                guard(ticket)
+                guard()
                 return transcript.text.trim()
             }
 
@@ -133,7 +134,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                         if (retry.isNotBlank() && !FluidSpeechExperiment.requiresReview(spoken, retry))
                             return RecordingPreview.sentence(retry)
                     } catch (e: CancellationException) { throw e }
-                    catch (_: Exception) { guard(ticket) }
+                    catch (_: Exception) { guard() }
                 }
             }
             return if (partial) text else RecordingPreview.sentence(text)
@@ -143,30 +144,29 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     }
 
     fun translate(text: String, fromVoice: Boolean = false): String {
-        val ticket = generation.get()
-        guard(ticket)
+        guard()
         require(text.isNotBlank() && '\u0000' !in text)
         releaseRecognition()
         val (from, to) = if (fromVoice) spoken to voiceTarget
             else imeDirection(languages, text, false, layout = KatLayouts.current(prefs).code)
         sourceCode = from
         targetCode = to
-        awaitPackages(ticket)
+        awaitPackages()
         val model = checkNotNull(TranslationLanguages.resolveOffline(from, to, translationModel) { candidate ->
             translationPackageFor(candidate)?.let(packages::installedPath) != null
         })
         val id = checkNotNull(translationPackageFor(model))
         return packages.acquire(id).use {
             val path = checkNotNull(packages.installedPath(id)).path
-            guard(ticket)
+            guard()
             if (model == "vox") {
                 VoxEngine(path).use { runtime ->
                     vox = runtime
                     try {
-                        translatePieces(text, ticket) { part, whole ->
+                        translatePieces(text) { part, whole ->
                             val clock = VoxSpokenClock.prepare(part, from, to, allowUnpunctuatedEnd = whole)
                             val prepared = VoxDecimalInput.prepare(clock, from, to, completeInput = whole)
-                            guard(ticket)
+                            guard()
                             runtime.translate(prepared, from, to)?.let { answer ->
                                 val street = VoxVietnameseStreet.restore(answer.text, part, from, to, completeInput = whole)
                                 val scale = VoxChineseScale.restore(street, part, from, to, completeInput = whole)
@@ -180,12 +180,12 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 IndexEngine.open(path, mtp = prefs.getBoolean("mtpEnabled", true)).use { runtime ->
                     index = runtime
                     try {
-                        translatePieces(text, ticket) { part, whole ->
+                        translatePieces(text) { part, whole ->
                             val quality = whole && prefs.getBoolean("indexConditionalQuality", true)
                             val request = IndexRequest.qualityCandidate(part, from, to, quality)?.takeIf {
                                 IndexRequest.fits(runtime.tokens(it).size, runtime.sourceTokenCount(it.text))
                             } ?: IndexRequest(part, to)
-                            guard(ticket)
+                            guard()
                             when (val answer = runtime.translate(request)) {
                                 is TranslationResult.Success -> answer.text
                                 TranslationResult.Cancelled -> throw CancellationException()
@@ -196,18 +196,18 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                     } finally { index = null }
                 }
             }
-        }.also { guard(ticket) }
+        }.also { guard() }
     }
 
     /** An over-limit chunk is discarded completely and both halves retried. */
-    private fun translatePieces(text: String, ticket: Long, translate: (String, Boolean) -> String?): String {
+    private fun translatePieces(text: String, translate: (String, Boolean) -> String?): String {
         val output = StringBuilder()
         fun appendPiece(raw: String, whole: Boolean) {
-            guard(ticket)
+            guard()
             val part = raw.trim()
             if (part.isEmpty()) return
             val answer = translate(part, whole)
-            guard(ticket)
+            guard()
             if (answer == null) {
                 val (left, right) = TextSegments.bisect(raw)
                 appendPiece(left, false)
@@ -224,7 +224,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     }
 
     fun cancel() {
-        generation.incrementAndGet()
+        aborted = true
         media.cancel()
         system?.cancel()
         vox?.cancel()

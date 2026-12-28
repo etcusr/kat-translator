@@ -336,11 +336,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             translationPlanId, installedIDs = packages.catalog.filter { packages.installedPath(it.id) != null }.map { it.id }.toSet(),
             recognitionChoice = policy(choice), onlineOnly = onlineVoice, automaticRecognition = choice=="automatic")
     fun voiceDownloadPlan()=PackageVoiceDownloads.plan(packages.catalog,IndexLanguages.all.mapNotNull { lang -> selectedVoice(lang.id)?.let { lang.id to it } }.toMap())
-    private val recorder by lazy {
-        val model=File(app.noBackupFilesDir,"silero_vad.onnx")
-        if(!model.isFile)app.assets.open("silero_vad.onnx").use { input -> model.outputStream().use { input.copyTo(it) } }
-        PcmRecorder(model.path)
-    }
+    private val recorder by lazy { PcmRecorder(speechDetector(app).path) }
     private val player=SpeechPlayer(app)
     internal val playbackGain get()=player.appliedGain
     internal val speechRuntimeTiming get()=media.lastSpeechTiming
@@ -2317,6 +2313,16 @@ internal class LocalRecognitionPlan(
     }
 }
 
+internal fun speechDetector(app: Application): File {
+    val vad = File(app.noBackupFilesDir, "silero_vad.onnx")
+    synchronized(OfflineMedia::class.java) {
+        if (!vad.isFile) app.assets.open("silero_vad.onnx").use { input ->
+            vad.outputStream().use { input.copyTo(it) }
+        }
+    }
+    return vad
+}
+
 /** Caller holds the package lease. No UI, history or network operations belong in this dispatch. */
 internal fun OfflineMedia.recognizeInstalled(
     app: Application, pack: OfflinePackage, path: File, samples: FloatArray,
@@ -2328,12 +2334,7 @@ internal fun OfflineMedia.recognizeInstalled(
         "tinyasr" -> transcribeTiny(TinySpeechPack.fromId(pack.id), path.path,
             { app.assets.open(TinySpeechPack.VAD).use { it.readBytes() } }, samples, from, cancelled)
         "gigaam", "parakeet" -> {
-            val vad = File(app.noBackupFilesDir, "silero_vad.onnx")
-            synchronized(OfflineMedia::class.java) {
-                if (!vad.isFile) app.assets.open("silero_vad.onnx").use { input ->
-                    vad.outputStream().use { input.copyTo(it) }
-                }
-            }
+            val vad = speechDetector(app)
             if (pack.backend == "parakeet") transcribeParakeet(path.path, samples, vad.path, from, cancelled)
             else transcribeGigaAM(path.path, samples, vad.path, cancelled).let {
                 if (it.language == "ru") it.copy(text = RussianSpokenNumbers.normalize(it.text)) else it

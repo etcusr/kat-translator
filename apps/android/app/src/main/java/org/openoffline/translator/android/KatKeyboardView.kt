@@ -44,6 +44,7 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
     private var selection: View? = null
     private var timer: TextView? = null
     private var preview: TextView? = null
+    private var translatedPreview: TextView? = null
     private var allowed = false
     private var selected = false
 
@@ -137,6 +138,7 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
         selection = null
         timer = null
         preview = null
+        translatedPreview = null
     }
 
     fun keyboard(allowed: Boolean, selected: Boolean) {
@@ -215,38 +217,54 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
         cancelKey()
         timer = heading(tr("Слушаю…"), white)
         pill("Стоп", R.drawable.ime_stop) { ime.stopVoice() }
-        val text = TextView(ime).apply {
-            textSize = 21f
-            setTextColor(white)
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(18), dp(12), dp(18), dp(12))
-            minHeight = dp(rowHeight * 2)
-            text = KatImeLanguages.voice(prefs).uppercase() + "  …"
-        }
-        preview = text
-        val scroll = ScrollView(ime).apply {
-            background = shape(secondary, 20)
-            isFillViewport = true
-            addView(text)
-        }
-        panel.addView(scroll, LayoutParams(-1, dp(rowHeight * 3)).apply {
-            setMargins(dp(6), dp(4), dp(6), dp(4))
-        })
+        val (from, to) = KatImeLanguages.direction(prefs, "", true)
+        val card = resultCard()
+        preview = card.resultRow(from, "…", false, false)
+        card.divider()
+        translatedPreview = card.resultRow(to, "…", true, false)
     }
 
-    fun progress(seconds: Int, partial: String?) {
+    fun progress(seconds: Int) {
         timer?.text = tr("Слушаю…") + "  " + KatImeDictation.elapsed(seconds)
-        if (!partial.isNullOrBlank()) {
-            preview?.text = partial
-            (preview?.parent as? ScrollView)?.let { it.post { it.fullScroll(FOCUS_DOWN) } }
-        }
     }
+
+    private fun updateLive(field: TextView?, value: String) {
+        field ?: return
+        field.text = value
+        (field.parent as? ScrollView)?.let { it.post { it.fullScroll(FOCUS_DOWN) } }
+    }
+
+    fun draft(original: String, text: String) {
+        updateLive(preview, if (original.isBlank()) text else "$original\n$text")
+    }
+    fun liveOriginal(text: String) {
+        updateLive(preview, text)
+        if (translatedPreview?.text == "…") updateLive(translatedPreview, tr("Перевожу…"))
+    }
+    fun liveTranslation(text: String?) =
+        updateLive(translatedPreview, text ?: tr("Не удалось перевести. Проверьте модель в Kat."))
 
     fun recognizing() {
-        timer = null
         bar.removeAllViews()
         cancelKey()
-        heading(tr("Распознаю…"), white)
+        timer = heading(tr("Распознаю…"), white)
+    }
+
+    fun processed(samples: Int, total: Int) {
+        val percent = samples * 100L / total.coerceAtLeast(1)
+        timer?.text = tr("Распознаю…") + "  " + percent + "%"
+    }
+
+    private fun resultCard() = LinearLayout(ime).apply {
+        orientation = VERTICAL
+        background = shape(secondary, 20)
+        clipToOutline = true
+        panel.addView(this, LayoutParams(-1, -2).apply { setMargins(dp(6), dp(3), dp(6), dp(4)) })
+    }
+
+    private fun LinearLayout.divider() {
+        addView(View(ime).apply { setBackgroundColor(0xff42454b.toInt()) },
+            LayoutParams(-1, dp(1)).apply { setMargins(dp(16), 0, dp(16), 0) })
     }
 
     fun results(original: String, from: String, to: String, fromVoice: Boolean,
@@ -260,21 +278,15 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
             // Voice results offer two independent actions. Neither is preselected.
             bar.addView(View(ime), LayoutParams(dp(50), 1))
         }
-        val card = LinearLayout(ime).apply {
-            orientation = VERTICAL
-            background = shape(secondary, 20)
-            clipToOutline = true
-        }
-        panel.addView(card, LayoutParams(-1, -2).apply { setMargins(dp(6), dp(3), dp(6), dp(4)) })
+        val card = resultCard()
         card.resultRow(from, original, false, fromVoice)
-        card.addView(View(ime).apply { setBackgroundColor(0xff42454b.toInt()) },
-            LayoutParams(-1, dp(1)).apply { setMargins(dp(16), 0, dp(16), 0) })
+        card.divider()
         if (translation != null) card.resultRow(to, translation, true, true)
         else card.status(error ?: "Перевожу…", error == null)
     }
 
     /** Short drafts fit two compact rows. Long drafts scroll independently inside either row. */
-    private fun LinearLayout.resultRow(code: String, value: String, translated: Boolean, actionable: Boolean) {
+    private fun LinearLayout.resultRow(code: String, value: String, translated: Boolean, actionable: Boolean): TextView {
         val foregroundColor = if (translated) accent else dim
         val row = LinearLayout(ime).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -316,6 +328,7 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
             row.contentDescription = tr(if (translated) "Перевод" else "Оригинал") + " · " + code.uppercase() + " · " + value
         }
         addView(row, LayoutParams(-1, -2))
+        return body
     }
 
     private fun LinearLayout.status(message: String, pending: Boolean) {
