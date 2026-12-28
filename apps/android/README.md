@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-[Download 0.7.9 (39) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
+[Download 0.8.0 (40) for Android 12+ ARM64](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.0) · [Installation](../../docs/android/INSTALL.md) · [Android documentation](../../docs/android/README.md)
 
 Wayu remains the default Thai voice. Kat tries to pronounce names like Suski as words and retains letter readings for codes. The optional MakHam female voice is a separate 82.72 MB download. On Android, open Settings → Voices and samples → Thai. [Thai voices on iPhone and Pixel](../../docs/benchmarks/thai-voices-2026-12-20/integration.md).
 
@@ -15,6 +15,16 @@ Install the APK over the previous official app to keep your models, voices and h
 [Version 0.5.1 on Pixel 9 Pro](../../docs/benchmarks/android-vox-after-2026-12-16/README.md)
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
+
+## 0.8.0 · Kat keyboard
+
+Open **Kat → Settings → Kat keyboard**, enable Kat in Android, return and choose Kat. Allow microphone access only if you want to dictate. Check the installed speech and translation models in Kat and choose your language pair.
+
+- Swipe left or right on the space bar to switch between Russian and English layouts. This leaves your translation pair unchanged. Tap the globe to return to the previous keyboard or choose one from the Android picker.
+- Tap the microphone and speak Russian. Kat uses your selected recognizer and shows a draft when available. **Android — on device** shows only the final text. Tap **Stop** or wait for recording to stop at 60 seconds. Manually selected Fluid Speech Pro accepts up to 30 seconds. Tap the original or the translation to insert it into the chat.
+- For typed text, tap **Translate all**, or select text and tap **Selection**. Review the preview and tap the translated text to replace the original. Kat checks the field again and refuses the edit if the snapshot changed or the editor cannot supply the required text. The limit is 4096 UTF-16 code units.
+
+Processing stays on your device. Kat inserts text without using the clipboard or sending the message. Password fields and fields marked private by the app allow ordinary keys only.
 
 ## 0.7.9 · Install a downloaded update later
 

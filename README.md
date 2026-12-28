@@ -2,9 +2,9 @@
 
 **English** | [Русский](README.ru.md)
 
-**[Android 0.7.9 (39)](docs/publication/android-0.7.9-2026-12-27.md)** · A verified download stays ready to install after you close Kat or cancel the Android installer.
+**[Android 0.8.0 (40)](docs/publication/android-0.8.0-2026-12-28.md)** · Dictate in Russian or translate a draft right in your chat. Swipe the space bar to switch layouts.
 
-[Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
+[Install](docs/android/INSTALL.md) · [Release and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.0) · [Screenshots](https://etcusr.github.io/kat-translator/screenshots/?language=en&platform=android)
 
 **[27 December 2026 · macOS Direct](docs/publication/macos-direct-1.6.4-2026-12-27.md)** · Kat closes Settings when you click Install and Relaunch. When upgrading from build 137 or 138, close Settings manually.
 

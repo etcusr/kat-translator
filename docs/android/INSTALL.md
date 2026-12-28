@@ -2,7 +2,9 @@
 
 **English** | [Русский](INSTALL.ru.md)
 
-[Download Kat 0.7.9 (39)](https://github.com/etcusr/kat-translator/releases/download/android-v0.7.9/kat-translator-0.7.9-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9)
+[Download Kat 0.8.0 (40)](https://github.com/etcusr/kat-translator/releases/download/android-v0.8.0/kat-translator-0.8.0-arm64.apk) · [Checksum and release notes](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.0)
+
+Kat now has a keyboard for chats. Open Settings → Kat keyboard, enable it in Android and select it for typing. Dictate in Russian, tap Stop, then tap the original or the translation to insert it. Choose Translate all for a draft or select a passage. Swipe the space bar to switch between Russian and English layouts. Recognition and translation run on your device. You send the message yourself.
 
 Install the APK over the previous official app to keep your models, voices and history. Auto uses the bundled VoxNexus for supported pairs. Other supported offline pairs require Index 9B. Upgrading from 0.5.1 removes obsolete OPUS packages and changes OPUS selections to Auto.
 
@@ -26,7 +28,7 @@ Auto can fall back to a local model for text and images. Online requests send th
 
 SHA-256
 
-`59a76458c5f954d39878d993d275c74c1d097ee16d2176bc0a6b470add0004ad`
+`181e6669730ecd83e32929bd13d18ee71530b8a496cf602690291e2a3bd961c0`
 
 ## Building on Apple Silicon
 

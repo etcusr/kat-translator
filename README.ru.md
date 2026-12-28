@@ -2,9 +2,9 @@
 
 [English](README.md) | **Русский**
 
-**[Android 0.7.9 (39)](docs/publication/android-0.7.9-2026-12-27.ru.md)** · Если отложить установку и перезапустить Kat, скачивать обновление заново не придётся.
+**[Android 0.8.0 (40)](docs/publication/android-0.8.0-2026-12-28.ru.md)** · Диктуйте по-русски или переводите черновик прямо в чате. Проведите по пробелу, чтобы сменить раскладку.
 
-[Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
+[Установка](docs/android/INSTALL.ru.md) · [Релиз и контрольная сумма](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.0) · [Снимки экрана](https://etcusr.github.io/kat-translator/screenshots/?language=ru&platform=android)
 
 **[27 декабря 2026 · macOS Direct](docs/publication/macos-direct-1.6.4-2026-12-27.ru.md)** · После нажатия Install and Relaunch Kat сама закрывает окно настроек. При обновлении со сборок 137 и 138 закройте настройки вручную.
 

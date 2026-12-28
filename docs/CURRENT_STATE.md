@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**28 December 2026 · [Android 0.8.0 (40)](publication/android-0.8.0-2026-12-28.md).** Dictate in Russian or translate a draft right in your chat. Swipe the space bar to switch layouts.
+
 **27 December 2026 · [iOS selection translation](benchmarks/ios-system-selection-2026-12-27/README.ru.md).** With Kat set as the default translation app, the system sheet now picks up text delivered after the sheet opens. It offers replacement only in editable fields. The system close button dismisses the sheet without changing the original. The empty Text tab offers to open Default Apps once. The same link stays available in Kat settings under **Default translation app**. **Screen translation** includes Action Button setup and a link to Kat-preview in Shortcuts. **Shortcuts** puts Kat actions and the three signed templates first. Verified selection, replacement and the Default Apps destination on iPhone 17 Pro with development build 1.6.4 (145). [App Store Connect received the 1.6.4 (145) package](publication/ios-1.6.4-2026-12-27.md) on 27 December at 12:07 UTC. Apple confirmed the submission on 28 December at 06:47 UTC. The release was waiting for review with automatic release after approval.
 
 **27 December 2026 · [macOS Direct 1.6.4 (139)](publication/macos-direct-1.6.4-2026-12-27.md).** Kat closes Settings when you click Install and Relaunch. When upgrading from build 137 or 138, close Settings manually.
@@ -426,7 +428,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Target | Project default | Source |
 |---|---|---|
-| Android | **0.7.9 / code39** | `apps/android/app/build.gradle.kts` |
+| Android | **0.8.0 / code40** | `apps/android/app/build.gradle.kts` |
 | iPhone | **1.6.0 / build132** | `apps/ios/Info.plist` |
 | Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 
@@ -434,7 +436,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Platform | Version | Build requirement | Confirmation |
 |---|---|---|---|
-| Android | **0.7.9 / code39**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.7.9). |
+| Android | **0.8.0 / code40**, published | Android 12+, arm64-v8a | [Signed APK and checksum](https://github.com/etcusr/kat-translator/releases/tag/android-v0.8.0). |
 | iPhone | **1.6.0 / build132**, published | iOS/iPadOS 18+, iPhone/iPad ARM64 | [App Store](https://apps.apple.com/us/app/kat-translator/id6822496243?platform=iphone), verified 24 December. |
 | Mac Direct | **1.6.0 / build132**, published | macOS 27+, Apple Silicon | [Apple-notarized ZIP and SHA-256](https://github.com/etcusr/kat-translator/releases/tag/macos-v1.6.0); build 134 awaits notarization. |
 | Mac App Store | **1.6.0 / build134** | macOS 27+, Apple Silicon, sandbox | Submitted for review; public 1.5.0 verified 24 December. |

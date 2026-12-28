@@ -3,17 +3,17 @@
   "channel": "stable",
   "platform": "android",
   "package": "org.openoffline.translator.android",
-  "version": "0.7.9",
-  "versionCode": 39,
+  "version": "0.8.0",
+  "versionCode": 40,
   "minSdk": 31,
   "abi": "arm64-v8a",
-  "size": 550171122,
-  "sha256": "59a76458c5f954d39878d993d275c74c1d097ee16d2176bc0a6b470add0004ad",
-  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.7.9/kat-translator-0.7.9-arm64.apk",
+  "size": 550257530,
+  "sha256": "181e6669730ecd83e32929bd13d18ee71530b8a496cf602690291e2a3bd961c0",
+  "url": "https://github.com/etcusr/kat-translator/releases/download/android-v0.8.0/kat-translator-0.8.0-arm64.apk",
   "notes": {
-    "en": "If you download an update and decide to install it later, Kat keeps the verified file. After a restart or a cancelled installation, open Settings → About → App updates and tap Install update. This applies to downloads made in version 0.7.9 or later.",
-    "ru": "Если вы скачали обновление и отложили установку, Kat сохранит проверенный файл. После перезапуска или отмены установки откройте «Настройки → О приложении → Обновления приложения» и нажмите «Установить обновление». Это работает для файлов, скачанных в версии 0.7.9 и новее.",
-    "es": "Si descargas una actualización y prefieres instalarla después, Kat guarda el archivo verificado. Tras reiniciar la aplicación o cancelar la instalación, puedes volver a instalarla sin repetir la descarga. Funciona con archivos descargados desde Kat 0.7.9 o posterior.",
-    "tr": "Bir güncellemeyi indirip kurulumu ertelerseniz Kat, doğrulanmış dosyayı saklar. Uygulamayı yeniden başlattıktan veya kurulumu iptal ettikten sonra dosyayı tekrar indirmeden kurabilirsiniz. Bu özellik Kat 0.7.9 ve sonraki sürümlerde indirilen dosyalar için geçerlidir."
+    "en": "Kat now has a keyboard for chats. Open Settings → Kat keyboard, enable it in Android and select it for typing. Dictate in Russian, tap Stop, then tap the original or the translation to insert it. Choose Translate all for a draft or select a passage. Swipe the space bar to switch between Russian and English layouts. Recognition and translation run on your device. You send the message yourself.",
+    "ru": "В Kat появилась клавиатура для чатов. Откройте «Настройки → Клавиатура Kat», включите её в Android и выберите для ввода. Диктуйте по-русски, нажмите «Стоп» и коснитесь оригинала или перевода, чтобы вставить его в чат. Для набранного текста выберите «Перевести всё» или выделите фрагмент. Свайп по пробелу меняет русскую и английскую раскладки. Распознавание и перевод работают на устройстве. Сообщение отправляете вы.",
+    "es": "Kat incluye un teclado para chats. En los ajustes de Kat, abre la sección del teclado, actívalo en Android y selecciónalo para escribir. Dicta en ruso, detén la grabación y toca el original o la traducción para insertarlo. Puedes traducir todo el borrador o una selección. Desliza el dedo sobre la barra espaciadora para cambiar entre ruso e inglés. El reconocimiento y la traducción se realizan en el dispositivo. Tú envías el mensaje.",
+    "tr": "Kat artık sohbetler için bir klavye sunuyor. Kat ayarlarında klavye bölümünü açın, Android’de Kat klavyesini etkinleştirin ve seçin. Rusça konuşun, kaydı durdurun ve eklemek istediğiniz metne veya çeviriye dokunun. Taslağın tamamını ya da seçtiğiniz kısmı çevirebilirsiniz. Rusça ve İngilizce klavye düzenleri arasında geçiş yapmak için boşluk tuşunu sağa veya sola kaydırın. Konuşma tanıma ve çeviri cihazınızda yapılır. Mesajı siz gönderirsiniz."
   }
 }
