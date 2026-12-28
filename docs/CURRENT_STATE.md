@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**In development · [Live microphone translation on Mac and Windows](benchmarks/desktop-live-dictation-2026-12-28/README.md).** The main and quick windows show the transcript and local translation in sections. Online translation starts after recording stops.
+
 **In development · [Translation during dictation](benchmarks/live-dictation-2026-12-28/README.md).** The Android keyboard and Kat-chat on iPhone translate phrases while recording. This change follows Android 0.8.2 (42) and iOS 1.6.5 (154).
 
 **28 December 2026 · [iOS 1.6.5 (154)](publication/ios-1.6.5-2026-12-28.md).** Submitted on 28 December at 19:47 UTC for automatic release after approval. Kat-chat and Kat-RU accept up to ten minutes of dictation. Kat-chat shows the original and translation in separate rows. In Quick Setup the Wi-Fi switch scrolls with the form. To build with all five signed shortcuts, set `KAT_CHAT_SHORTCUT=1 KAT_SYSTEM_TRANSLATION=1` when generating the project.

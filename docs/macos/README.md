@@ -6,6 +6,8 @@
 
 Developer ID signed, notarized and stapled; corrected the Direct sign-in entitlement/profile and verified isolated protected storage across relaunch. Installed model preparation is automatic; performance tests are explicit in Quick Setup. No customer account was accessed.
 
+**In development.** Click the microphone in the main window or the ⌥1 window. For local translations, phrases appear while you speak. Enable “Translate during recording” and turn off memory saving in Settings. You can opt into a second pass over the full recording. [How it works](../benchmarks/desktop-live-dictation-2026-12-28/README.md).
+
 **Current 1.6.0 features:** [new features and scope](../publication/kat-1.6.0-2026-12-23.md). Option-1 selected text in Direct or via system Services in Store, or quick entry/dictation where selection is unavailable. Option-2 opens the screen region image workflow. Final quick translations are copied automatically; the panel can be moved/resized and remembers position, size, languages and playback preference. Escape, close or clicking outside dismisses it. Older shortcut guidance below is historical; Option-3 is removed.
 
 **When Kat is busy.** In the local source candidate, wait for the current operation to finish, then select the text and run Translate in Kat translator again from Services. Kat keeps the first request and returns an error to the sending app. The sender controls how that message appears.

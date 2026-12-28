@@ -10,6 +10,8 @@
 2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.1-48-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
 3. Run Setup for your Windows user. The .NET runtime is included. Choose your languages in Kat. For offline translation, download Index in the model settings or import an authorized copy of VoxNexus MT 0.6B Q4_0. Kat checks the file size and SHA-256. The installer contains neither translation model. Download the speech, voice or image models you need before going offline.
 
+**In development.** Click the microphone in the main or quick window. In local mode, Kat adds to the transcript and translation while you speak. Stop recording to finish the text. Online translation starts after you stop. [How it works](../../docs/benchmarks/desktop-live-dictation-2026-12-28/README.md).
+
 ## Updates and data
 
 Kat automatically checks for a newer version once a day while it is running. You can turn this off or check manually under **Settings → About**. A declined version can be offered again after one week. Kat verifies the signed release information and the downloaded installer before opening it. In build 47, close Settings, choose Quit Kat from the menu and confirm installation in Windows. Starting with build 48, Kat asks to quit when it opens the installer. Save your work before agreeing. Windows still requires confirmation to install.
