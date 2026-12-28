@@ -16,9 +16,18 @@ import OfflineCore
     var elapsedPublisher: AnyPublisher<Double, Never> { get }
     var onLimit: (() -> Void)? { get set }
     var onInterruption: ((String) -> Void)? { get set }
+    var onBoundary: ((Int, Bool) -> Void)? { get set }
+    var previewSnapshot: RecordingPreviewCoordinator.Snapshot? { get }
+    var finalSpeechEnd: Int { get }
     func start(silenceSeconds: Double, limitMinutes: Double) async throws
     func stop() async throws -> CapturedAudio
     func cancel()
+}
+// Captures that only deliver a finished clip still use the after-stop path.
+extension MacQuickAudioCapture {
+    var onBoundary: ((Int, Bool) -> Void)? { get { nil } set {} }
+    var previewSnapshot: RecordingPreviewCoordinator.Snapshot? { nil }
+    var finalSpeechEnd: Int { 0 }
 }
 extension AudioRecorder: MacQuickAudioCapture {
     var elapsedPublisher: AnyPublisher<Double, Never> { $elapsed.eraseToAnyPublisher() }
@@ -44,6 +53,8 @@ extension AudioRecorder: MacQuickAudioCapture {
     var quickRecorderFactory: @MainActor () -> any MacQuickAudioCapture = { AudioRecorder() }
     private var quickRecorder: (any MacQuickAudioCapture)?
     private var quickElapsed: AnyCancellable?
+    private var quickPreviewTask: Task<Void, Never>?
+    private var quickPendingBoundary: (end: Int, quiet: Bool)?
     private struct QuickVoiceContext {
         let source: SpeechLanguage?
         let target: SpeechLanguage
@@ -414,7 +425,7 @@ extension AudioRecorder: MacQuickAudioCapture {
         model.externalOperation = true
         let recorder = quickRecorderFactory()
         quickRecorder = recorder
-        task = Task { [weak self] in
+        task = Task { [weak self, result, recorder] in
             guard let self else { return }
             var started = false
             defer {
@@ -475,14 +486,15 @@ extension AudioRecorder: MacQuickAudioCapture {
             }
             RecordingStopTrace.mark("quick.permissionReady")
             model.history.stopPlayback(); model.voicePreview.stop()
-            recorder.onLimit = { [weak self, weak result] in
-                guard let self, let result else { return }
+            recorder.onLimit = { [weak self, weak result, weak recorder] in
+                guard let self, let result, let recorder, self.quickRecorder === recorder else { return }
                 self.finishQuickRecording(result)
             }
-            recorder.onInterruption = { [weak self, weak result] error in
-                guard let self, let result, self.quickResult === result else { return }
+            recorder.onInterruption = { [weak self, weak result, weak recorder] error in
+                guard let self, let result, self.quickResult === result, let recorder, self.quickRecorder === recorder else { return }
                 result.error = error
-                self.quickRecorder?.cancel()
+                self.quickPreviewTask?.cancel()
+                recorder.cancel()
                 if self.task == nil { self.clearQuickCapture(result, model: model) }
                 else { self.task?.cancel() }
             }
@@ -496,6 +508,7 @@ extension AudioRecorder: MacQuickAudioCapture {
                 guard self.quickResult === result, recorder.isRecording, !Task.isCancelled, !model.isShuttingDown else { return }
                 started = true
                 result.microphonePhase = .recording
+                self.startQuickPreview(result, recorder: recorder, model: model)
                 RecordingStopTrace.mark("quick.recordingVisible")
             } catch is CancellationError {} catch {
                 if self.quickResult === result { result.error = error.localizedDescription }
@@ -503,10 +516,44 @@ extension AudioRecorder: MacQuickAudioCapture {
         }
     }
 
+    // Loading a recognizer must never hold the task that enables the Stop
+    // button. Coalesce boundaries until the selected models are ready.
+    private func startQuickPreview(_ result: MacQuickTranslationState, recorder: any MacQuickAudioCapture, model: AppModel) {
+        guard let context = quickVoiceContext, context.microphone == nil, let snapshot = recorder.previewSnapshot else { return }
+        recorder.onBoundary = { [weak self, weak result, weak recorder] end, quiet in
+            guard let self, let result, self.quickResult === result, result.microphonePhase == .recording,
+                  let recorder, self.quickRecorder === recorder else { return }
+            if result.readyForFields { self.offerQuickBoundary(end, quiet: quiet) }
+            else { self.quickPendingBoundary = (end, quiet) }
+        }
+        quickPreviewTask = Task { [weak self, weak recorder] in
+            guard !Task.isCancelled, let recorder, self?.quickRecorder === recorder,
+                  self?.quickResult === result, result.microphonePhase == .recording else { return }
+            let started = await model.beginQuickRecordingPreview(source: context.source, target: context.target,
+                selection: result.selection, snapshot: snapshot)
+            guard !Task.isCancelled, let self, self.quickRecorder === recorder, self.quickResult === result else { return }
+            defer { self.quickPendingBoundary = nil }
+            guard started else { recorder.onBoundary = nil; return }
+            result.readyForFields = true
+            if let pending = self.quickPendingBoundary, result.microphonePhase == .recording {
+                self.offerQuickBoundary(pending.end, quiet: pending.quiet)
+            }
+        }
+    }
+
+    private func offerQuickBoundary(_ end: Int, quiet: Bool) {
+        guard let session = model?.session, session.isRecordingPreview, session.activeMode == .quick else { return }
+        if [.serious, .critical].contains(ProcessInfo.processInfo.thermalState) {
+            session.suspendRecordingPreview(reason: "thermal")
+        } else {
+            session.offerRecordingBoundary(end, endsInSilence: quiet)
+        }
+    }
+
     private func finishQuickRecording(_ result: MacQuickTranslationState) {
         guard quickResult === result, result.microphonePhase == .recording, task == nil,
               let recorder = quickRecorder, let context = quickVoiceContext, let model else { return }
-        result.microphonePhase = .idle
+        result.microphonePhase = .finishing
         result.loading = true
         task = Task { [weak self] in
             guard let self else { return }
@@ -517,7 +564,9 @@ extension AudioRecorder: MacQuickAudioCapture {
                 guard audio.durationSeconds >= 0.25 else {
                     result.error = L10n.text("Запись слишком короткая. Попробуйте ещё раз."); return
                 }
-                model.session.clearFields(in: .quick)
+                await self.quickPreviewTask?.value
+                guard self.quickResult === result, !Task.isCancelled, !model.isShuttingDown else { return }
+                if !model.session.isRecordingPreview { model.session.clearFields(in: .quick) }
                 result.readyForFields = true
                 let copy = model.session.$quickFields.sink { [weak self] fields in
                     guard fields.isCompletedTranslation, let self,
@@ -527,10 +576,14 @@ extension AudioRecorder: MacQuickAudioCapture {
                 defer { copy.cancel() }
                 await model.translateQuickSpeech(audio, source: context.source, target: context.target,
                     pair: nil, microphone: context.microphone, selection: result.selection, speakResult: result.automaticSpeech,
-                    failure: { result.error = $0 })
+                    speechEnd: recorder.finalSpeechEnd > 0 ? recorder.finalSpeechEnd : nil, failure: { result.error = $0 })
                 guard self.quickResult === result, !Task.isCancelled else { return }
                 let fields = model.session.quickFields
-                if !fields.sourceText.isEmpty { result.source = fields.sourceText; result.draft = fields.sourceText }
+                if !model.session.isRecordingPreview, !fields.sourceText.isEmpty,
+                   fields.isCompletedTranslation || result.draft.isEmpty {
+                    result.source = fields.sourceText
+                    result.draft = fields.sourceText
+                }
                 if result.error == nil, !fields.isCompletedTranslation {
                     result.error = fields.error ?? L10n.text("Не удалось подготовить перевод.")
                 }
@@ -546,6 +599,12 @@ extension AudioRecorder: MacQuickAudioCapture {
 
     private func clearQuickCapture(_ result: MacQuickTranslationState, model: AppModel) {
         quickElapsed?.cancel(); quickElapsed = nil
+        quickPreviewTask?.cancel(); quickPreviewTask = nil; quickPendingBoundary = nil
+        if model.session.isRecordingPreview, model.session.activeMode == .quick {
+            result.readyForFields = false
+            model.session.clearFields(in: .quick)
+        }
+        quickRecorder?.onBoundary = nil
         quickRecorder?.onLimit = nil; quickRecorder?.onInterruption = nil
         quickRecorder = nil; quickVoiceContext = nil
         result.microphonePhase = .idle; result.requestingMicrophonePermission = false
@@ -633,9 +692,13 @@ extension AudioRecorder: MacQuickAudioCapture {
             // X, Escape and click-away are a cancellation, never submit a
             // partially captured phrase or change the prior clipboard.
             quickRecorder?.cancel()
+            quickPreviewTask?.cancel()
             if let task {
                 task.cancel()
-                if result.loading { model.session.cancel() }
+                if result.loading, model.session.activeMode == .quick {
+                    if model.session.isRecordingPreview { model.session.clearFields(in: .quick) }
+                    else { model.session.cancel() }
+                }
             } else {
                 clearQuickCapture(result, model: model)
             }
@@ -1158,7 +1221,7 @@ extension AudioRecorder: MacQuickAudioCapture {
 }
 
 @MainActor final class MacQuickTranslationState: ObservableObject {
-    enum MicrophonePhase: Equatable { case idle, starting, recording }
+    enum MicrophonePhase: Equatable { case idle, starting, recording, finishing }
     enum MicrophoneRecovery { case permission, settings, consent }
     var source: String
     let manual: Bool
@@ -1710,6 +1773,9 @@ struct MacQuickTranslationView: View {
 
     private var fields: ConversationFields { state.readyForFields ? pipeline.quickFields : ConversationFields() }
     private var translation: String { fields.displayedTranslation }
+    private var showingDictation: Bool {
+        state.microphonePhase == .recording || state.microphonePhase == .finishing
+    }
     private var diagnosticSource: String { fields.sourceText.isEmpty ? state.source : fields.sourceText }
     @ViewBuilder private var paragraphDiagnostics: some View {
         if showTechnicalInfo, !diagnosticSource.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -1822,15 +1888,27 @@ struct MacQuickTranslationView: View {
 
     private var editor: some View {
         ZStack(alignment: .topLeading) {
-            TextEditor(text: $state.draft)
-                .font(.system(size: 16)).scrollContentBackground(.hidden)
-                .padding(6).focused($inputFocused)
-                .disabled(state.loading || state.microphonePhase != .idle)
-                .accessibilityIdentifier("kat.quick.input")
-            if state.draft.isEmpty {
-                Text(L10n.text("Введите текст")).font(.system(size: 16)).foregroundStyle(.secondary)
-                    .padding(.horizontal, 10).padding(.vertical, 10).allowsHitTesting(false)
-                    .accessibilityHidden(true)
+            if showingDictation {
+                // Keep the editable draft intact until the capture finishes.
+                if fields.sourceText.isEmpty {
+                    Text(state.microphonePhase == .recording ? L10n.text("Запись речи") : L10n.text("Подготовка…"))
+                        .font(.system(size: 16)).foregroundStyle(.secondary)
+                        .padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                } else {
+                    liveText(fields.sourceText).padding(10)
+                        .accessibilityIdentifier("kat.quick.dictation.original")
+                }
+            } else {
+                TextEditor(text: $state.draft)
+                    .font(.system(size: 16)).scrollContentBackground(.hidden)
+                    .padding(6).focused($inputFocused)
+                    .disabled(state.loading || state.microphonePhase != .idle)
+                    .accessibilityIdentifier("kat.quick.input")
+                if state.draft.isEmpty {
+                    Text(L10n.text("Введите текст")).font(.system(size: 16)).foregroundStyle(.secondary)
+                        .padding(.horizontal, 10).padding(.vertical, 10).allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
             }
         }.frame(minHeight: 70, maxHeight: .infinity)
             .background(Color(nsColor: .textBackgroundColor).opacity(0.80), in: RoundedRectangle(cornerRadius: 9))
@@ -1949,6 +2027,18 @@ struct MacQuickTranslationView: View {
         .accessibilityIdentifier("kat.selection.result.content")
     }
 
+    // Every new phrase stays visible in the compact panel. Keep both
+    // panes read-only and unselectable until the final result is committed.
+    private func liveText(_ text: String) -> some View {
+        ScrollView {
+            Text(text).font(.system(size: 16))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .textSelection(.disabled)
+        }
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .defaultScrollAnchor(.bottom, for: .sizeChanges)
+    }
+
     @ViewBuilder private var resultContent: some View {
             if let error = state.error {
                 VStack(alignment:.leading,spacing:8) {
@@ -1975,6 +2065,10 @@ struct MacQuickTranslationView: View {
                         .buttonStyle(.bordered)
                 }
                 Spacer(minLength: 0)
+            } else if showingDictation, !fields.isCompletedTranslation, !translation.isEmpty {
+                liveText(translation)
+                    .frame(minHeight: 44, maxHeight: .infinity).layoutPriority(1)
+                    .accessibilityIdentifier("kat.quick.dictation.translation")
             } else if !translation.isEmpty {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 6) {

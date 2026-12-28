@@ -1078,6 +1078,10 @@ private actor StreamingMT: TranslationBackend {
         await pipeline.prepare(onlineFiles(), memorySaving: false, recognitionLanguage: .russian, resultMode: .voice)
         XCTAssertTrue(pipeline.preparedForOnlineVoice)
         XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .russian), "online")
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .russian, desktopSegments: true), "online")
+        XCTAssertFalse(pipeline.beginRecordingPreview(source: .russian, target: .english, speakResult: false,
+            snapshot: { _ in XCTFail("No online preview"); throw CancellationError() },
+            resultMode: .quick, desktopSegments: true))
         let urls = await asr.loadedURLs
         XCTAssertEqual(urls.last?.lastPathComponent, TinyASRPack.east.id)
         await microphoneRun(pipeline, plan: try XCTUnwrap(MicrophoneTranslation(router: router)))
@@ -1766,6 +1770,55 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(pipeline.voiceFields.resolvedTarget, .english)
         XCTAssertNil(pipeline.error)
     }
+    func testDesktopVoxPreviewInBothWindowsKeepsDirectionAndFinalizesOnlyOnce() async throws {
+        let calls = Calls(), asr = TestASR(calls), mt = TestMT(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: mt, speech: TestTTS(calls), player: TestPlayer(calls))
+        let local = PipelineFiles(asr: files.asr, translation: files.translation, voices: files.voices, translationModel: .voxNexus)
+        await pipeline.prepare(local, memorySaving: false)
+        let languages = try XCTUnwrap(LanguagePair(.russian, .english))
+        let audio = CapturedAudio(samples: Array(repeating: 0.1, count: 160_000))
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: nil), "model")
+        XCTAssertNil(pipeline.recordingPreviewUnavailable(source: nil, desktopSegments: true))
+        for mode in [ConversationMode.voice, .quick] {
+            await calls.reset()
+            await asr.setText("Первая фраза")
+            let pair = mode == .voice ? languages : nil
+            let source: SpeechLanguage? = pair == nil ? .russian : nil
+            let target: SpeechLanguage = pair == nil ? .english : .russian
+            let previous = pipeline.voiceFields.sourceText
+            let started = pipeline.beginRecordingPreview(source: source, target: target, speakResult: true,
+                snapshot: { CapturedAudio(samples: Array(audio.samples[$0])) },
+                resultMode: mode, desktopSegments: true, pair: pair)
+            guard started else { return XCTFail("Expected desktop preview") }
+            pipeline.offerRecordingBoundary(112_000, endsInSilence: true)
+            for _ in 0..<2_000 where pipeline.translatedText.isEmpty { try await Task.sleep(nanoseconds: 1_000_000) }
+            XCTAssertEqual(pipeline.sourceText, "Первая фраза")
+            XCTAssertEqual(pipeline.translatedText, "Do not add sugar")
+            XCTAssertEqual(pipeline.resolvedTarget, .english)
+            XCTAssertFalse(pipeline.fields(for: mode).isCompletedTranslation)
+            let liveCalls = await calls.items
+            XCTAssertFalse(liveCalls.contains { $0.hasPrefix("TTS:") })
+            await asr.setText("Вторая фраза")
+            await pipeline.runRecording(audio: audio, speechEnd: 160_000, source: source, target: target,
+                speakResult: false, inputMode: mode == .quick ? "quick-dictation" : "toggle", thermal: "nominal",
+                stoppedAt: ProcessInfo.processInfo.systemUptime, requestedPreview: true, fallbackReason: nil,
+                pair: pair, resultMode: mode)
+            XCTAssertEqual(pipeline.sourceText, "Первая фраза. Вторая фраза")
+            XCTAssertTrue(pipeline.fields(for: mode).isCompletedTranslation)
+            XCTAssertEqual(pipeline.samples.last?.previewBlocks, 2)
+            if mode == .quick {
+                XCTAssertEqual(previous, pipeline.voiceFields.sourceText)
+                XCTAssertTrue(pipeline.voiceFields.isCompletedTranslation)
+            }
+        }
+        let lengths = await asr.sampleCounts
+        XCTAssertEqual(lengths, [104_000, 56_000, 104_000, 56_000])
+        let directions = await mt.directions
+        XCTAssertEqual(directions, Array(repeating: "ru-en", count: 4))
+        await pipeline.prepare(local, memorySaving: true)
+        XCTAssertEqual(pipeline.recordingPreviewUnavailable(source: .russian, desktopSegments: true), "memory-saving")
+    }
+
     func testVerifiedPreviewWaitsForFullRecognitionThenReusesTranslationAndAudio() async {
         let calls = Calls(); let asr = TestASR(calls)
         let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
@@ -1915,6 +1968,30 @@ private actor StreamingMT: TranslationBackend {
         XCTAssertEqual(pipeline.voiceFields.translatedText, "First sentence. Do not add sugar")
         XCTAssertEqual(pipeline.samples.last?.status, "completed")
     }
+    func testDesktopCancelRestoresPreviousVoiceTurnAndAudio() async throws {
+        let calls = Calls(), asr = TestASR(calls)
+        let pipeline = ConversationPipeline(asr: asr, translator: TestMT(calls), speech: TestTTS(calls), player: TestPlayer(calls))
+        let local = PipelineFiles(asr: files.asr, translation: files.translation, voices: [:], translationModel: .voxNexus)
+        await pipeline.prepare(local, memorySaving: false)
+        let clip = CapturedAudio(samples: Array(repeating: 0.1, count: 16_000))
+        await pipeline.run(audio: clip, source: .russian, target: .english, speakResult: false, inputMode: "toggle",
+            thermal: "nominal", originalRecording: clip)
+        XCTAssertTrue(pipeline.voiceFields.isCompletedTranslation)
+        await asr.setText("Другая запись")
+        XCTAssertTrue(pipeline.beginRecordingPreview(source: .russian, target: .english, speakResult: false,
+            snapshot: { CapturedAudio(samples: Array(repeating: 0.1, count: $0.count)) }, desktopSegments: true))
+        pipeline.offerRecordingBoundary(112_000)
+        for _ in 0..<2_000 where pipeline.translatedText.isEmpty { try await Task.sleep(nanoseconds: 1_000_000) }
+        XCTAssertEqual(pipeline.sourceText, "Другая запись")
+        pipeline.cancel()
+        for _ in 0..<2_000 where pipeline.isBusy { try await Task.sleep(nanoseconds: 1_000_000) }
+        XCTAssertFalse(pipeline.isBusy)
+        XCTAssertTrue(pipeline.hasOriginalRecording)
+        XCTAssertTrue(pipeline.voiceFields.isCompletedTranslation)
+        XCTAssertEqual(pipeline.voiceFields.sourceText, "Не добавляйте сахар")
+        XCTAssertEqual(pipeline.samples.count, 1)
+    }
+
     func testCancelPreviewDrainsBeforeNextRequest() async {
         let calls = Calls(); let asr = TestASR(calls); await asr.setText("Hello.")
         let mt = TestMT(calls); await mt.delay()

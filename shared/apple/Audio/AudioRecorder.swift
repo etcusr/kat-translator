@@ -26,6 +26,9 @@ final class RecordingSink: @unchecked Sendable {
     private let detector: SpeechActivityDetector
     var onBoundary: (@Sendable (Int, Bool) -> Void)?
     private var offeredBoundary = 0
+    #if os(macOS)
+    private var lastWatermark = 0
+    #endif
     let onFailure: @Sendable () -> Void
     let onLimit: @Sendable () -> Void
     init(detector: SpeechActivityDetector, maxSeconds: Int, onLimit: @escaping @Sendable () -> Void, onFailure: @escaping @Sendable () -> Void) {
@@ -79,6 +82,15 @@ final class RecordingSink: @unchecked Sendable {
                 if let end = self.detector.latestBoundary, end > self.offeredBoundary {
                     self.offeredBoundary = end; self.onBoundary?(min(end, self.buffer.samples.count), self.detector.latestBoundaryEndsInSilence)
                 }
+                #if os(macOS)
+                // A long uninterrupted monologue may have no VAD boundary.
+                // Send only a count. The consumer requests bounded PCM slices.
+                let count = self.buffer.samples.count
+                if count - max(self.lastWatermark, self.offeredBoundary) >= 16_000 {
+                    self.lastWatermark = count
+                    self.onBoundary?(count, false)
+                }
+                #endif
                 if silence || limit { self.onLimit() }
             } catch { self.conversionError = error; self.onFailure() }
         }

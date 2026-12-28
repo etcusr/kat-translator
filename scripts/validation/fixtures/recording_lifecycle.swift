@@ -3,6 +3,7 @@ import Combine
 
 struct CapturedAudio { var durationSeconds: Double = 10 }
 enum SpeechLanguage { case english }
+enum AdaptiveASREngine { case whisper, tinyEast }
 struct MicrophoneTranslation {}
 struct LanguagePair {}
 enum Mode { case voice }
@@ -29,7 +30,8 @@ final class DownloadBackgroundWork { func end() {} }
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
                       requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool,
-                      microphone: MicrophoneTranslation?, pair: LanguagePair?) async { runs += 1 }
+                      microphone: MicrophoneTranslation?, pair: LanguagePair?,
+                      adaptiveRecognition: AdaptiveASREngine? = nil) async { runs += 1 }
     func finishRecordingTelemetry(footprint: UInt64, resident: UInt64, thermal: String) {}
 }
 @MainActor final class History {
@@ -59,6 +61,8 @@ final class DownloadBackgroundWork { func end() {} }
     }
     func refreshVoiceFiles() async {}
     func synchronizeRecognition() async {}
+    func adaptiveRecognition(for source: SpeechLanguage?) -> AdaptiveASREngine? { nil }
+    func cancelAdaptiveRecognitionCalibration() {}
     // PRODUCTION_METHODS
 }
 @main struct Main {

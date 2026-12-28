@@ -263,6 +263,7 @@ public struct ConversationFields: Sendable {
                               voice: files.voice(language), voiceModelID: files.voiceModelIDs[language])
     }
     private var recordingPreview: RecordingPreviewCoordinator?
+    private var voiceBeforePreview: ConversationFields?
     @Published public private(set) var isRecordingPreview = false
     private var nextSpeech: Task<PreparedSpeech?, Error>?
     private var files: PipelineFiles? { didSet { refreshRecognitionReadiness() } }
@@ -620,7 +621,13 @@ public struct ConversationFields: Sendable {
         guard isReady, !isBusy, unloading == nil, let files else { return }
         generation += 1; let id = generation
         if correcting == nil, resultMode != .quick { discardDirectionRetry() }
-        guard pair == nil || (audio != nil && preview == nil && requestedSource == nil && microphone?.isCurrent != false) else { return }
+        if let pair {
+            guard audio != nil, requestedSource == nil, microphone?.isCurrent != false else { return }
+            if let preview, preview.blocks > 0 {
+                guard let language = preview.source, let other = pair.other(than: language),
+                      preview.target == other else { return }
+            }
+        }
         let longKeyboardPreview = audio == nil && (resultMode ?? .text) != .voice && LocalTextPreviewPolicy.accepts(text)
         let displayParts = microphone == nil && (longKeyboardPreview || (showsTranslationPartials && files.translationModel == .index9B))
         activeMode = resultMode ?? (audio == nil ? .text : .voice)
@@ -643,6 +650,7 @@ public struct ConversationFields: Sendable {
             metric.processingMode = processingMode; metric.fallbackReason = preview?.fallbackReason ?? fallbackReason
             metric.preprocessingSeconds = preview?.processingSeconds
             metric.previewBlocks = preview?.blocks
+            metric.recognitionModelID = preview?.recognitionEngineID
             metric.asrSeconds = preview?.asrSeconds; metric.mtSeconds = preview?.mtSeconds
             let start = stoppedAt ?? now
             var earlyPlayback: Task<Void, Error>?
@@ -1240,6 +1248,10 @@ public struct ConversationFields: Sendable {
         }
         if let preview = recordingPreview {
             preview.cancel()
+            if let voiceBeforePreview {
+                voiceFields = voiceBeforePreview
+                self.voiceBeforePreview = nil
+            }
             Task {
                 await preview.waitForIdle()
                 if recordingPreview === preview { recordingPreview = nil; isRecordingPreview = false; isBusy = false; stage = "" }
@@ -1318,23 +1330,31 @@ public extension ConversationPipeline {
             source != nil && RecognitionCatalog.prefersUltra(source) &&
             (try? files.recognitionURL(for: source))?.lastPathComponent == RecognitionCatalog.ultraID
     }
-    func recordingPreviewUnavailable(source: SpeechLanguage?) -> String? {
+    func recordingPreviewUnavailable(source: SpeechLanguage?, desktopSegments: Bool = false) -> String? {
         if preparedForOnlineVoice { return "online" }
         guard let files, !files.recognitionPreference.experimentalPsy2,
-              [.index9B, .qwen9B].contains(files.translationModel) || permitsUltraPreviewOverlap(files, source: source) else { return "model" }
+              [.index9B, .qwen9B].contains(files.translationModel) || (desktopSegments && files.translationModel == .voxNexus)
+              || permitsUltraPreviewOverlap(files, source: source) else { return "model" }
         if memorySaving { return "memory-saving" }
         if let source, source.whisperCode == nil { return "recognizer" }
         return nil
     }
     func beginRecordingPreview(source: SpeechLanguage?, target: SpeechLanguage, speakResult: Bool,
                                snapshot: @escaping RecordingPreviewCoordinator.Snapshot,
-                               trace: @escaping @MainActor (String) -> Void = { _ in }) -> Bool {
-        guard isReady, !isBusy, unloading == nil, recordingPreviewUnavailable(source: source) == nil, let files else { return false }
+                               trace: @escaping @MainActor (String) -> Void = { _ in },
+                               resultMode: ConversationMode = .voice, desktopSegments: Bool = false,
+                               pair: LanguagePair? = nil) -> Bool {
+        guard resultMode == .voice || (desktopSegments && resultMode == .quick),
+              pair == nil || (desktopSegments && source == nil),
+              isReady, !isBusy, unloading == nil,
+              recordingPreviewUnavailable(source: source, desktopSegments: desktopSegments) == nil, let files else { return false }
+        let whisper = (try? files.recognitionURL(for: source))?.lastPathComponent == ModelDescriptor.turbo.id + ".bin"
         generation += 1; let id = generation
-        isBusy = true; isRecordingPreview = true; activeMode = .voice
-        voiceFields = ConversationFields() // Capture is already active; do not deactivate its audio session.
+        voiceBeforePreview = desktopSegments && resultMode == .voice ? voiceFields : nil
+        isBusy = true; isRecordingPreview = true; activeMode = resultMode
+        currentFields = ConversationFields() // Capture is already active; do not deactivate its audio session.
         let prepareAudio: (@MainActor (String, SpeechLanguage) async throws -> RecordingPreviewSpeech?)?
-        if speakResult { prepareAudio = { [weak self] text, target in
+        if speakResult && !desktopSegments { prepareAudio = { [weak self] text, target in
                 guard let self, let voice = files.voice(target) else { return nil }
                 try await self.ensureVoice(target, directory: voice, id: id)
                 let producer = try SpeechPreparation(text: text, speech: self.speech)
@@ -1363,10 +1383,15 @@ public extension ConversationPipeline {
                 try self.check(id)
                 return result
             }, prepareSpeech: prepareAudio, publish: { [weak self] result in
-                guard let self, self.generation == id else { return }
-                self.voiceFields.sourceText = result.sourceText; self.voiceFields.translatedText = result.translatedText
-                self.voiceFields.resolvedSource = result.source; self.voiceFields.resolvedTarget = result.target
-            }, trace: trace, allowIndependentOverlap: permitsUltraPreviewOverlap(files, source: source))
+                guard let self, self.generation == id, self.activeMode == resultMode else { return }
+                var fields = self.currentFields
+                fields.sourceText = result.sourceText
+                fields.translatedText = result.translatedText
+                fields.resolvedSource = result.source
+                fields.resolvedTarget = result.target
+                self.currentFields = fields
+            }, trace: trace, allowIndependentOverlap: !desktopSegments && permitsUltraPreviewOverlap(files, source: source),
+            segmentMinimum: desktopSegments ? (whisper ? 12 : 6) : nil, pair: pair)
         return true
     }
     func offerRecordingBoundary(_ end: Int, endsInSilence: Bool = true) { recordingPreview?.offer(end: end, endsInSilence: endsInSilence) }
@@ -1374,7 +1399,9 @@ public extension ConversationPipeline {
     func runRecording(audio: CapturedAudio, speechEnd: Int, source: SpeechLanguage?, target: SpeechLanguage,
                       speakResult: Bool, inputMode: String, thermal: String, stoppedAt: Double,
                       requestedPreview: Bool, fallbackReason: String?, verifyPreview: Bool = false,
-                      microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, adaptiveRecognition: AdaptiveASREngine? = nil) async {
+                      microphone: MicrophoneTranslation? = nil, pair: LanguagePair? = nil, adaptiveRecognition: AdaptiveASREngine? = nil,
+                      resultMode: ConversationMode = .voice) async {
+        guard recordingPreview == nil || activeMode == resultMode else { return }
         let id = generation
         if let microphone, !microphone.isCurrent || recordingPreview != nil {
             if recordingPreview != nil { cancel() }
@@ -1383,15 +1410,24 @@ public extension ConversationPipeline {
         let preview = recordingPreview
         let prepared = await preview?.finish(end: verifyPreview ? nil : audio.samples.count, speechEnd: speechEnd)
         guard id == generation else { return }
-        if preview != nil { recordingPreview = nil; isRecordingPreview = false; isBusy = false }
-        let committed = min(audio.samples.count, prepared?.committedSamples ?? 0)
+        if Task.isCancelled {
+            if preview != nil { cancel() }
+            return
+        }
+        if preview != nil {
+            recordingPreview = nil
+            voiceBeforePreview = nil
+            isRecordingPreview = false
+            isBusy = false
+        }
+        let committed = (prepared?.blocks ?? 0) > 0 ? min(audio.samples.count, prepared?.committedSamples ?? 0) : 0
         // No tail ASR on the silence that follows the final committed phrase.
         let tail = committed > 0 && speechEnd <= committed ? [] : Array(audio.samples.dropFirst(committed))
         let verifying = verifyPreview && (prepared?.blocks ?? 0) > 0
         await run(audio: verifying ? audio : CapturedAudio(samples: tail), source: source, target: target, speakResult: speakResult,
                   inputMode: inputMode, thermal: thermal, preview: prepared, stoppedAt: stoppedAt,
                   recordedSeconds: audio.durationSeconds, processingMode: preview == nil ? (requestedPreview ? "preview-fallback" : "after-stop") : (verifying ? "during-recording-verified" : "during-recording"),
-                  fallbackReason: fallbackReason, verifyPreview: verifying, originalRecording: audio, microphone: microphone, pair: pair, adaptiveRecognition: preview == nil ? adaptiveRecognition : nil)
+                  fallbackReason: fallbackReason, verifyPreview: verifying, resultMode: resultMode, originalRecording: audio, microphone: microphone, pair: pair, adaptiveRecognition: preview == nil ? adaptiveRecognition : nil)
     }
 }
 

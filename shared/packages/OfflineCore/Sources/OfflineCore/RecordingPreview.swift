@@ -37,6 +37,7 @@ public struct RecordingPreviewResult: Sendable {
     public var target: SpeechLanguage?
     public var firstSpeech: RecordingPreviewSpeech?
     public var asrSeconds = 0.0, mtSeconds = 0.0, processingSeconds = 0.0
+    public var recognitionEngineID: String?
     public var blocks = 0
     public var translations: [RecordingPreviewBlock] = []
     public var fallbackReason: String?
@@ -55,6 +56,9 @@ public struct RecordingPreviewResult: Sendable {
     private let requestedSource: SpeechLanguage?
     private let requestedTarget: SpeechLanguage
     private let allowIndependentOverlap: Bool
+    private let segmentMinimum: Int?
+    private let pair: LanguagePair?
+    private var afterPause = false
     // At most one speculative recognition, owned by the drain job. Its input
     // boundary is immutable and is never published before the preceding MT.
     private struct Lookahead {
@@ -79,12 +83,15 @@ public struct RecordingPreviewResult: Sendable {
                 prepareSpeech: (@MainActor (String, SpeechLanguage) async throws -> RecordingPreviewSpeech?)?,
                 publish: @escaping @MainActor (RecordingPreviewResult) -> Void,
                 trace: @escaping @MainActor (String) -> Void = { _ in },
-                allowIndependentOverlap: Bool = false) {
+                allowIndependentOverlap: Bool = false, segmentMinimum: Int? = nil, pair: LanguagePair? = nil) {
+        self.segmentMinimum = segmentMinimum
+        self.pair = pair
         requestedSource = source; requestedTarget = target; self.snapshot = snapshot; self.allowIndependentOverlap = allowIndependentOverlap
         self.recognize = recognize; self.translate = translate; self.prepareSpeech = prepareSpeech; self.publish = publish; self.trace = trace
     }
     public func offer(end: Int, endsInSilence: Bool = true) {
         guard !closed, !suspended, end > result.committedSamples else { return }
+        if let segmentMinimum, end - result.committedSamples < segmentMinimum * 16_000 { return }
         if end >= (pendingEnd?.end ?? 0) { pendingEnd = (end, endsInSilence) }
         if job == nil { job = Task { await drain() } }
         else { startLookaheadIfPossible() }
@@ -100,6 +107,24 @@ public struct RecordingPreviewResult: Sendable {
     public func waitForIdle() async { await job?.value }
     public func finish(end: Int? = nil, speechEnd: Int? = nil) async -> RecordingPreviewResult {
         closed = true
+        if let segmentMinimum {
+            pendingEnd = nil
+            if let current = job {
+                await withTaskCancellationHandler(operation: { await current.value }, onCancel: { current.cancel() })
+            }
+            // The final recording holds the complete, flushed PCM. Wait for the
+            // in-flight translation and start exactly at its committed offset.
+            if let end, !Task.isCancelled, !cancelled, !suspended, (speechEnd ?? end) > result.committedSamples,
+               result.blocks > 0 || end >= DictationSegmenter.lookaheadSamples {
+                let tail = Task {
+                    await drainSegments(through: end, pause: nil, minimum: segmentMinimum, finalSpeechEnd: speechEnd ?? end)
+                }
+                job = tail
+                await withTaskCancellationHandler(operation: { await tail.value }, onCancel: { tail.cancel() })
+                if job == tail { job = nil }
+            }
+            return result
+        }
         await job?.value
         // Complete only the still-unpublished tail with its retained audio context.
         // This does not retranslate or replace already committed blocks.
@@ -246,7 +271,11 @@ public struct RecordingPreviewResult: Sendable {
             let end = request.end
             pendingEnd = nil
             guard end > result.committedSamples else { continue }
-            await process(end: end, quiet: request.quiet, final: false, prefetched: prefetched)
+            if let segmentMinimum {
+                await drainSegments(through: end, pause: request.quiet ? end - 8_000 : nil, minimum: segmentMinimum)
+            } else {
+                await process(end: end, quiet: request.quiet, final: false, prefetched: prefetched)
+            }
         }
         if let candidate = lookahead {
             candidate.task.cancel()
@@ -255,11 +284,40 @@ public struct RecordingPreviewResult: Sendable {
         }
         translatingBoundary = nil
     }
+    /// One cursor for both live work and Stop. Only the next bounded PCM
+    /// window is copied, even if capture outruns both models for minutes.
+    private func drainSegments(through end: Int, pause: Int?, minimum: Int, finalSpeechEnd: Int? = nil) async {
+        while !cancelled, !suspended, !Task.isCancelled, !closed || finalSpeechEnd != nil {
+            let start = result.committedSamples
+            guard start < min(end, finalSpeechEnd ?? end),
+                  finalSpeechEnd != nil || end - start >= minimum * 16_000 else { return }
+            let upper = min(start + DictationSegmenter.lookaheadSamples, end)
+            do {
+                let window = try await snapshot(start..<upper)
+                try check()
+                guard window.samples.count == upper - start else { throw PipelineError.inference }
+                let last = finalSpeechEnd != nil && upper == end
+                guard let cut = DictationSegmenter.boundary(in: window.samples[...], final: last,
+                        pause: pause.map { $0 - start }, minimumSeconds: minimum) else { return }
+                let slice = window.samples.prefix(cut.length)
+                if slice.contains(where: { $0 != 0 }) {
+                    let audio = CapturedAudio(samples: Array(slice))
+                    await process(end: start + cut.length, quiet: cut.isPause, final: last, segment: audio)
+                } else {
+                    result.committedSamples += cut.length
+                }
+                guard result.committedSamples > start else { return }
+            } catch is CancellationError { return }
+            catch { suspend(reason: "preview-error") }
+        }
+    }
+
     /// Without a confirmed sentence every pause re-recognized everything since the last commit, up to the whole
     /// recording, copying it each time. Past this window the preview stops and Stop processes the rest (audit 22.10, iOS M5).
     static let maxWindowSamples = 90 * 16_000
-    private func process(end: Int, quiet: Bool, final: Bool, prefetched: ASRResult? = nil) async {
-        guard end - recognitionStart <= Self.maxWindowSamples else {
+    private func process(end: Int, quiet: Bool, final: Bool, prefetched: ASRResult? = nil,
+                         segment: CapturedAudio? = nil) async {
+        guard segment != nil || end - recognitionStart <= Self.maxWindowSamples else {
             trace("preview.suspend.window-limit"); result.fallbackReason = "window-limit"; suspended = true; pendingEnd = nil; return
         }
         let start = ProcessInfo.processInfo.systemUptime
@@ -268,14 +326,27 @@ public struct RecordingPreviewResult: Sendable {
             let asr: ASRResult
             if let prefetched { asr = prefetched }
             else {
-                let audio = try await snapshot(recognitionStart..<end)
+                let audio: CapturedAudio
+                if let segment { audio = segment }
+                else { audio = try await snapshot(recognitionStart..<end) }
                 try check()
                 trace("preview.asr.start.samples=\(audio.samples.count)")
-                asr = try await recognize(audio, result.source ?? requestedSource)
+                do { asr = try await recognize(audio, result.source ?? requestedSource) }
+                catch PipelineError.noSpeech where segment != nil {
+                    try check()
+                    result.committedSamples = end
+                    return
+                }
             }
             try check(); result.asrSeconds += asr.processingSeconds
             let transcript = asr.text.trimmingCharacters(in: .whitespacesAndNewlines)
-            let selected = completedPrefix(asr, sampleCount: end - recognitionStart, quiet: quiet, final: final)
+            let selected: (full: String, text: String, samples: Int)?
+            if let segment {
+                guard !transcript.isEmpty else { result.committedSamples = end; return }
+                selected = (transcript, transcript, segment.samples.count)
+            } else {
+                selected = completedPrefix(asr, sampleCount: end - recognitionStart, quiet: quiet, final: final)
+            }
             trace("preview.asr.end.segments=\(asr.segments.count).selected=\(selected?.samples ?? 0).quiet=\(quiet)")
             previousTranscript = transcript
             guard let selected else {
@@ -288,8 +359,12 @@ public struct RecordingPreviewResult: Sendable {
             }
             let text = selected.text
             let source = result.source ?? requestedSource ?? asr.language
-            guard source.isEnabled, requestedTarget.isEnabled else { throw PipelineError.modelLanguageUnavailable }
-            let target = requestedTarget
+            let target: SpeechLanguage
+            if let pair {
+                guard let other = pair.other(than: source) else { throw PipelineError.textNeedsLanguage }
+                target = other
+            } else { target = requestedTarget }
+            guard source.isEnabled, target.isEnabled else { throw PipelineError.modelLanguageUnavailable }
             // Only a whole, quiet, non-timestamped Ultra utterance has an
             // independent following range under the existing commit rules.
             // Never speculate on LocalAgreement context or automatic languages.
@@ -307,9 +382,17 @@ public struct RecordingPreviewResult: Sendable {
             let translated = mt.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !translated.isEmpty else { throw PipelineError.inference }
             result.source = source; result.target = target
-            result.sourceText = [result.sourceText, text].filter { !$0.isEmpty }.joined(separator: " ")
-            result.translatedText = [result.translatedText, translated].filter { !$0.isEmpty }.joined(separator: " ")
-            result.committedSamples = recognitionStart + selected.samples
+            result.recognitionEngineID = asr.engineID
+            if segment != nil {
+                result.sourceText = DictationSegmenter.join(result.sourceText, text, afterPause: afterPause)
+                result.translatedText = DictationSegmenter.join(result.translatedText, translated, afterPause: afterPause)
+                afterPause = quiet
+                result.committedSamples = end
+            } else {
+                result.sourceText = [result.sourceText, text].filter { !$0.isEmpty }.joined(separator: " ")
+                result.translatedText = [result.translatedText, translated].filter { !$0.isEmpty }.joined(separator: " ")
+                result.committedSamples = recognitionStart + selected.samples
+            }
             if usesTimestamps { trimContext(asr: asr, selectedEnd: result.committedSamples, full: selected.full, offeredEnd: end) }
             else { recognitionStart = result.committedSamples; previousTranscript = "" }
             result.mtSeconds += mt.processingSeconds; result.blocks += 1

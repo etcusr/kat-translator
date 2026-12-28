@@ -11,7 +11,7 @@ struct SettingsView: View {
     @AppStorage("recordingLimitMinutes") private var limitMinutes = RecordingPolicy.defaultMinutes
     @AppStorage("whisperDateTimeRepair") private var dateTimeRepair = WhisperDateTimeRepair.defaultEnabled
     @AppStorage("recordingPreprocessing") private var preprocessing = true
-    @AppStorage("recordingPreviewVerification") private var verification = true
+    @AppStorage("recordingPreviewVerification") private var verification = !AppModel.desktopSegments
     #if os(macOS)
     @AppStorage("macTranslationIdleMinutes") private var translationIdleMinutes = 5.0
     @AppStorage("macExperimentalTranslationGlossary") private var experimentalGlossary = false
@@ -322,7 +322,11 @@ struct SettingsView: View {
                     SettingsSectionHeader(L10n.text("Экспериментально"))
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
+                    #if os(macOS)
+                        Text(L10n.text("В основном и быстром окнах Kat переводит речь по частям. Озвучка начнётся после остановки. Работает с локальными моделями при выключенной экономии памяти. На стыках фраз возможны ошибки."))
+                    #else
                         Text(L10n.text("Оригинал и перевод законченных фраз появляются во время записи. Озвучка начнётся после остановки. Для Whisper с Index без экономии памяти. Экспериментальный режим: возможны пропуски, повторы и ошибки распознавания."))
+                    #endif
                         if preprocessing {
                             Text(L10n.text("Проверка повторно распознаёт запись и обновляет изменившиеся фразы перед озвучкой. Увеличивает ожидание и не гарантирует точность перевода."))
                         }

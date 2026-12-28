@@ -9825,6 +9825,35 @@
         }
       }
     },
+    "В основном и быстром окнах Kat переводит речь по частям. Озвучка начнётся после остановки. Работает с локальными моделями при выключенной экономии памяти. На стыках фраз возможны ошибки.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В основном и быстром окнах Kat переводит речь по частям. Озвучка начнётся после остановки. Работает с локальными моделями при выключенной экономии памяти. На стыках фраз возможны ошибки."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat translates speech in sections in the main and quick windows. Playback starts after you stop recording. Requires local models and memory saving turned off. There may be errors between phrases."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat traduce la voz por partes en la ventana principal y en la rápida. La reproducción comienza al detener la grabación. Requiere modelos locales y el ahorro de memoria desactivado. Puede haber errores entre frases."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat, ana pencerede ve hızlı çeviri penceresinde konuşmayı parça parça çevirir. Seslendirme kayıt durduğunda başlar. Yerel modeller gerekir ve bellek tasarrufu kapalı olmalıdır. İfadelerin birleştiği yerlerde hatalar olabilir."
+          }
+        }
+      }
+    },
     "Оригинал и перевод законченных фраз появляются во время записи. Озвучка начнётся после остановки. Для Whisper с Index без экономии памяти. Экспериментальный режим: возможны пропуски, повторы и ошибки распознавания.": {
       "extractionState": "manual",
       "localizations": {

@@ -2,6 +2,106 @@ import XCTest
 @testable import OfflineCore
 
 @MainActor final class RecordingPreviewTests: XCTestCase {
+    func testDesktopContinuousSpeechAndBacklogUseEverySampleExactlyOnce() async {
+        let rate = 16_000
+        var processed = 0, calls = 0, updates = 0
+        let worker = RecordingPreviewCoordinator(source: .russian, target: .english, snapshot: { range in
+            XCTAssertEqual(range.lowerBound, processed)
+            XCTAssertLessThanOrEqual(range.count, DictationSegmenter.lookaheadSamples)
+            return CapturedAudio(samples: Array(repeating: 0.1, count: range.count))
+        }, recognize: { audio, _ in
+            processed += audio.samples.count
+            calls += 1
+            return ASRResult(text: "слово\(calls)", language: .russian, processingSeconds: 0.1,
+                             segments: [ASRSegment(text: "слово", endSample: 42)])
+        }, translate: { _, _, _ in
+            TranslationResult(text: "word\(calls)", firstTokenSeconds: nil, processingSeconds: 0.2, fragments: 1)
+        }, prepareSpeech: nil, publish: { _ in updates += 1 }, segmentMinimum: 12)
+        worker.offer(end: 19 * rate, endsInSilence: false)
+        await worker.waitForIdle()
+        XCTAssertEqual(processed, 0)
+        worker.offer(end: 20 * rate, endsInSilence: false)
+        await worker.waitForIdle()
+        XCTAssertEqual(updates, 1)
+        // Simulate coalescing during slow MT and Stop with a large backlog.
+        for second in 21...598 { worker.offer(end: second * rate, endsInSilence: false) }
+        let result = await worker.finish(end: 600 * rate, speechEnd: 600 * rate)
+        XCTAssertEqual(processed, 600 * rate)
+        XCTAssertEqual(result.committedSamples, processed)
+        XCTAssertEqual(result.blocks, calls)
+        XCTAssertNil(result.fallbackReason)
+        XCTAssertEqual(result.translatedText, (1...calls).map { "word\($0)" }.joined(separator: " "))
+    }
+
+    func testDesktopStopWhileTranslatingIncludesNewSpeechAndSkipsTrailingSilence() async {
+        for hasTail in [true, false] {
+            var sizes: [Int] = []
+            var resume: CheckedContinuation<Void, Never>?
+            let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+                snapshot: { CapturedAudio(samples: Array(repeating: 0.1, count: $0.count)) },
+                recognize: { audio, _ in
+                    sizes.append(audio.samples.count)
+                    return ASRResult(text: sizes.count == 1 ? "Hello" : "Again", language: .english, processingSeconds: 0)
+                }, translate: { text, _, _ in
+                    if sizes.count == 1 { await withCheckedContinuation { resume = $0 } }
+                    return TranslationResult(text: text, firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
+                }, prepareSpeech: nil, publish: { _ in }, segmentMinimum: 6)
+            worker.offer(end: 112_000, endsInSilence: true)
+            while resume == nil { await Task.yield() }
+            let finish = Task { await worker.finish(end: 160_000, speechEnd: hasTail ? 158_000 : 96_000) }
+            await Task.yield()
+            resume?.resume()
+            let result = await finish.value
+            XCTAssertEqual(sizes, hasTail ? [104_000, 56_000] : [104_000])
+            XCTAssertEqual(result.sourceText, hasTail ? "Hello. Again" : "Hello")
+        }
+    }
+
+    func testDesktopCancellingStopDoesNotDrainTheBacklog() async {
+        var calls = 0, published = 0
+        var resume: CheckedContinuation<Void, Never>?
+        let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+            snapshot: { CapturedAudio(samples: Array(repeating: 0.1, count: $0.count)) },
+            recognize: { _, _ in
+                calls += 1
+                if calls == 1 { await withCheckedContinuation { resume = $0 } }
+                return ASRResult(text: "Hello", language: .english, processingSeconds: 0)
+            }, translate: { _, _, _ in
+                TranslationResult(text: "Привет", firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
+            }, prepareSpeech: nil, publish: { _ in published += 1 }, segmentMinimum: 6)
+        let stop = Task { await worker.finish(end: 120 * 16_000) }
+        while resume == nil { await Task.yield() }
+        stop.cancel()
+        resume?.resume()
+        let result = await stop.value
+        XCTAssertEqual(calls, 1)
+        XCTAssertEqual(published, 0)
+        XCTAssertEqual(result.blocks, 0)
+    }
+
+    func testDesktopFailureLeavesUntranslatedAudioForRetryAndCancellationPublishesNothing() async {
+        for cancel in [true, false] {
+            var published = 0
+            var resume: CheckedContinuation<Void, Never>?
+            let worker = RecordingPreviewCoordinator(source: .english, target: .russian,
+                snapshot: { CapturedAudio(samples: Array(repeating: 0.1, count: $0.count)) },
+                recognize: { _, _ in ASRResult(text: "Test", language: .english, processingSeconds: 0) },
+                translate: { _, _, _ in
+                    await withCheckedContinuation { resume = $0 }
+                    if !cancel { throw PipelineError.inference }
+                    return TranslationResult(text: "Тест", firstTokenSeconds: nil, processingSeconds: 0, fragments: 1)
+                }, prepareSpeech: nil, publish: { _ in published += 1 }, segmentMinimum: 6)
+            worker.offer(end: 112_000)
+            while resume == nil { await Task.yield() }
+            if cancel { worker.cancel() }
+            resume?.resume()
+            let result = await worker.finish(end: 160_000)
+            XCTAssertEqual(result.committedSamples, 0)
+            XCTAssertEqual(published, 0)
+            XCTAssertEqual(result.fallbackReason, cancel ? nil : "preview-error")
+        }
+    }
+
     func testAutomaticPreviewKeepsSelectedTargetBeyondRussianEnglish() async {
         var directions: [String] = []
         let worker = RecordingPreviewCoordinator(source: nil, target: .french,

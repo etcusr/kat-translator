@@ -1041,9 +1041,10 @@ struct ConversationView: View {
         }
     }
 
+    private var showingVoicePreview: Bool { session.isRecordingPreview && session.activeMode == .voice }
     private var voiceResults: some View {
         Group {
-                        if session.isRecordingPreview, !fields.translatedText.isEmpty {
+                        if showingVoicePreview, !fields.translatedText.isEmpty {
                             Text(L10n.text("Предварительный перевод")).font(.caption).foregroundStyle(.secondary)
                                 .accessibilityIdentifier("recording.preview")
                         }
@@ -1064,7 +1065,7 @@ struct ConversationView: View {
                                         .accessibilityLabel(originalExpanded ? L10n.text("Свернуть") : L10n.text("Показать полностью"))
                                         .accessibilityIdentifier("voice.original.disclosure")
                                     ExpandTextButton(enabled: !fields.sourceText.isEmpty, identifier: "voice.original.expand") { readingField = .voiceOriginal }
-                                    if session.hasOriginalRecording {
+                                    if session.hasOriginalRecording && !(AppModel.desktopSegments && showingVoicePreview) {
                                         Button {
                                             if session.isPlayingOriginalRecording { session.cancel() }
                                             else {
@@ -1080,7 +1081,7 @@ struct ConversationView: View {
                                     }
                                     CopyTextButton(text: fields.sourceText, title: L10n.text("Скопировать оригинал"), iconSize: 36)
                                         .accessibilityIdentifier("voice.copy.original")
-                                    if session.hasOriginalRecording {
+                                    if session.hasOriginalRecording && !(AppModel.desktopSegments && showingVoicePreview) {
                                         VoiceAudioShareButton(session: session)
                                             .disabled(speechBusy && !session.isPlayingOriginalRecording)
                                             .accessibilityIdentifier("voice.original.shareAudio")
@@ -1164,7 +1165,7 @@ struct ConversationView: View {
         VoiceResultVisibility.shouldShow(hasOriginal: !fields.sourceText.isEmpty || session.hasOriginalRecording, hasTranslation: !fields.displayedTranslation.isEmpty,
             capturing: recorder.isRecording || recorder.starting || model.preparingRecording || model.importingAudio,
             finishing: model.finishing, processing: session.isBusy && session.activeMode == .voice,
-            preview: session.isRecordingPreview, alreadyShown: voiceResultRevealed)
+            preview: showingVoicePreview, alreadyShown: voiceResultRevealed)
     }
     private var voiceWorkspace: some View {
         GeometryReader { area in

@@ -1436,6 +1436,93 @@ import SwiftUI
         XCTAssertEqual(delivered.count, 3)
     }
 
+    func testQuickCaptureExposesNativeRecorderBoundaries() {
+        let recorder = AudioRecorder()
+        let capture: any MacQuickAudioCapture = recorder
+        var end: Int?
+        capture.onBoundary = { samples, _ in end = samples }
+        recorder.onBoundary?(16_000, false)
+        XCTAssertEqual(end, 16_000)
+        capture.onBoundary = nil
+        XCTAssertNil(recorder.onBoundary)
+    }
+
+    func testQuickDictationPublishesWithoutCopyingAndDrainsOnlyTheTail() async throws {
+        let defaults = UserDefaults.standard
+        let saved = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        defer { defaults.setVolatileDomain(saved, forName: UserDefaults.argumentDomain) }
+        var arguments = saved
+        arguments[AutoTranslation.preferenceKey] = true
+        arguments["selectedTranslationModel"] = TranslationModel.voxNexus.rawValue
+        arguments["memorySaving"] = false
+        arguments["recordingPreprocessing"] = true
+        arguments["recordingPreviewVerification"] = false
+        defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain)
+        let pipeline = ConversationPipeline(asr: QuickSegmentASR(), translator: IntegrationMT(),
+                                            speech: IntegrationSpeech(), player: IntegrationPlayer())
+        let model = AppModel(session: pipeline)
+        let integration = model.integration
+        defer { integration.cancel() }
+        let selection = LanguageSelection(sourceID: "en", targetID: "ru")
+        try XCTSkipIf(model.onlineVoice, "Requires offline test defaults")
+        await model.packages.restore()
+        if let issue = model.quickVoiceIssue(selection) {
+            throw XCTSkip("English recognition (\(model.recognitionPreference)) is unavailable. \(issue)")
+        }
+        try XCTSkipUnless(model.quickTranslationReady(selection),
+            "Local en-ru translation unavailable. Vox bundled: \(CompactPack.voxAvailable), auto: \(model.packages.autoTranslation)")
+        try XCTSkipIf([.serious, .critical].contains(ProcessInfo.processInfo.thermalState),
+                      "Preview suspended due to thermal pressure")
+        integration.quickMicrophoneAccess.status = { .authorized }
+        integration.quickMicrophoneAccess.request = { XCTFail("No system prompt"); return false }
+        var copied = [String]()
+        integration.quickCopy = { copied.append($0); return true }
+        for cancel in [true, false] {
+            let capture = QuickSegmentCapture()
+            integration.quickRecorderFactory = { capture }
+            integration.openQuickInput()
+            let state = try XCTUnwrap(integration.quickResult)
+            state.selection = selection
+            state.automaticSpeech = false
+            state.draft = "Existing draft"
+            integration.toggleQuickMicrophone()
+            for _ in 0..<500 where state.microphonePhase == .starting { try await Task.sleep(for: .milliseconds(10)) }
+            XCTAssertEqual(state.microphonePhase, .recording)
+            let boundary = try XCTUnwrap(capture.onBoundary)
+            boundary(20 * 16_000, false)
+            for _ in 0..<500 where pipeline.quickFields.displayedTranslation.isEmpty { try await Task.sleep(for: .milliseconds(10)) }
+            XCTAssertTrue(state.readyForFields)
+            XCTAssertTrue(pipeline.isRecordingPreview)
+            XCTAssertEqual(pipeline.activeMode, .quick)
+            XCTAssertEqual(pipeline.quickFields.sourceText, "Opening.")
+            XCTAssertEqual(pipeline.quickFields.displayedTranslation, "Translated: Opening.")
+            XCTAssertFalse(pipeline.quickFields.isCompletedTranslation)
+            XCTAssertEqual(state.draft, "Existing draft")
+            XCTAssertTrue(copied.isEmpty)
+            if cancel {
+                integration.dismissQuickResult()
+                boundary(24 * 16_000, false)
+                for _ in 0..<500 where pipeline.isBusy { try await Task.sleep(for: .milliseconds(10)) }
+                XCTAssertFalse(pipeline.isRecordingPreview)
+                XCTAssertTrue(pipeline.quickFields.displayedTranslation.isEmpty)
+                XCTAssertTrue(copied.isEmpty)
+            } else {
+                integration.toggleQuickMicrophone()
+                for _ in 0..<500 where integration.quickWorking { try await Task.sleep(for: .milliseconds(10)) }
+                XCTAssertNil(state.error)
+                XCTAssertEqual(state.draft, "Opening. Tail.")
+                XCTAssertTrue(pipeline.quickFields.isCompletedTranslation)
+                XCTAssertEqual(copied, ["Translated: Opening. Translated: Tail."])
+            }
+            XCTAssertFalse(capture.isRecording)
+            XCTAssertNil(capture.onBoundary)
+            XCTAssertFalse(model.externalOperation)
+            XCTAssertTrue(pipeline.voiceFields.sourceText.isEmpty)
+            XCTAssertTrue(pipeline.textFields.sourceText.isEmpty)
+        }
+        await pipeline.unload()
+    }
+
     func testQuickInputAndSelectedTextCopyOnlyCompletedResults() async throws {
         let pipeline = ConversationPipeline(asr: IntegrationASR(), translator: IntegrationMT(), speech: IntegrationSpeech(), player: IntegrationPlayer())
         let model = AppModel(session: pipeline)
@@ -1940,6 +2027,31 @@ import SwiftUI
         board.clearContents(); board.writeObjects([item])
         XCTAssertEqual(try MacImagePasteboard.imageData(board), png)
     }
+}
+
+@MainActor private final class QuickSegmentCapture: MacQuickAudioCapture {
+    private let audio = CapturedAudio(samples: Array(repeating: 0.125, count: 24 * 16_000))
+    var isRecording = false
+    var elapsedPublisher: AnyPublisher<Double, Never> { Just(0.0).eraseToAnyPublisher() }
+    var onLimit: (() -> Void)?
+    var onInterruption: ((String) -> Void)?
+    var onBoundary: ((Int, Bool) -> Void)?
+    var finalSpeechEnd: Int { audio.samples.count }
+    var previewSnapshot: RecordingPreviewCoordinator.Snapshot? {
+        { [audio] range in CapturedAudio(samples: Array(audio.samples[range])) }
+    }
+    func start(silenceSeconds: Double, limitMinutes: Double) async throws { isRecording = true }
+    func stop() async throws -> CapturedAudio { isRecording = false; return audio }
+    func cancel() { isRecording = false }
+}
+
+private actor QuickSegmentASR: ASRBackend {
+    func load(modelURL: URL) async throws {}
+    func transcribe(_ audio: CapturedAudio, language: SpeechLanguage?) async throws -> ASRResult {
+        ASRResult(text: audio.durationSeconds < 12 ? "Tail." : "Opening.", language: .english, processingSeconds: 0)
+    }
+    nonisolated func cancel() {}
+    func unload() async {}
 }
 
 private actor IntegrationASR: ASRBackend {

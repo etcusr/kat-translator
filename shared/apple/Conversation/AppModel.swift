@@ -455,6 +455,11 @@ import OfflineCore
     private var capturedPair: LanguagePair?
     private var capturedAutomaticSpeech = true
     private var capturedMicrophone: MicrophoneTranslation?
+    #if os(macOS)
+    static let desktopSegments = true
+    #else
+    static let desktopSegments = false
+    #endif
     private var capturedPreview = false
     private var capturedVerification = true
     private var previewFallback: String?
@@ -807,10 +812,11 @@ import OfflineCore
         capturedTarget = reversePair?.first ?? languages.runtimeTarget ?? .english
         capturedAutomaticSpeech = UserDefaults.standard.boolPreference("automaticSpeechVoice", fallback: true)
         capturedLanguage = reversePair?.second ?? microphoneSource; capturedMode = UserDefaults.standard.string(forKey: "recordingMode") ?? "toggle"; message = nil
-        capturedPreview = capturedPair == nil && reversePair == nil && microphone == nil && (UserDefaults.standard.boolPreference("recordingPreprocessing", fallback: true))
-        capturedVerification = UserDefaults.standard.boolPreference("recordingPreviewVerification", fallback: true)
+        capturedPreview = (Self.desktopSegments || (capturedPair == nil && reversePair == nil)) && microphone == nil &&
+            UserDefaults.standard.boolPreference("recordingPreprocessing", fallback: true)
+        capturedVerification = UserDefaults.standard.boolPreference("recordingPreviewVerification", fallback: !Self.desktopSegments)
         session.experimentalUltraPreviewOverlap = UserDefaults.standard.bool(forKey: "experimentalUltraPreviewOverlap")
-        previewFallback = capturedPreview ? session.recordingPreviewUnavailable(source: capturedLanguage) : nil
+        previewFallback = capturedPreview ? session.recordingPreviewUnavailable(source: capturedLanguage, desktopSegments: Self.desktopSegments) : nil
         previewHint = nil
         if capturedPreview, previewFallback == nil, [.serious, .critical].contains(ProcessInfo.processInfo.thermalState) { previewFallback = "thermal" }
         interactionID += 1; let id = interactionID
@@ -834,7 +840,9 @@ import OfflineCore
             #endif
             RecordingStopTrace.mark("preview.begin.enabled=\(capturedPreview).fallback=\(previewFallback ?? "none")")
             if capturedPreview, previewFallback == nil, let snapshot = recorder.previewSnapshot {
-                if !session.beginRecordingPreview(source: capturedLanguage, target: capturedTarget, speakResult: capturedAutomaticSpeech, snapshot: snapshot, trace: { RecordingStopTrace.mark($0) }) { previewFallback = "busy" }
+                if !session.beginRecordingPreview(source: capturedLanguage, target: capturedTarget, speakResult: capturedAutomaticSpeech,
+                        snapshot: snapshot, trace: { RecordingStopTrace.mark($0) }, desktopSegments: Self.desktopSegments,
+                        pair: capturedPair) { previewFallback = "busy" }
             }
             peakRecordingFootprint = 0; peakRecordingResident = 0
             recordingResources = Task { [weak self] in
@@ -1138,14 +1146,50 @@ import OfflineCore
         await history.refresh()
     }
     #if os(macOS)
+    /// The recorder is already running. Loading must not block Stop, and a
+    /// cancelled opener must never claim a replacement window's session.
+    func beginQuickRecordingPreview(source: SpeechLanguage?, target: SpeechLanguage, selection: LanguageSelection?,
+                                    snapshot: @escaping RecordingPreviewCoordinator.Snapshot) async -> Bool {
+        func allowed() -> Bool {
+            !Task.isCancelled && !isShuttingDown && externalOperation && allowsConversationWork(.quick) &&
+                !onlineVoice && !recorder.isRecording && !recorder.starting && !finishing && !importingAudio &&
+                ![.serious, .critical].contains(ProcessInfo.processInfo.thermalState) &&
+                UserDefaults.standard.boolPreference("recordingPreprocessing", fallback: true)
+        }
+        guard allowed(), !recoverWithLessMemory, !UserDefaults.standard.bool(forKey: "memorySaving") else { return false }
+        if session.isPreparingRecognition { await session.setRecognitionNeeded(true, source: source) }
+        guard allowed(), !session.isBusy else { return false }
+        await load(resultMode: .quick, quickMicrophone: true, quickSelection: selection)
+        guard allowed(), session.isReady, !session.preparedForOnlineVoice, !session.isBusy else { return false }
+        await session.setRecognitionNeeded(true, source: source)
+        guard allowed(), session.recognitionIsReady(for: source, preference: recognitionPreference) else { return false }
+        return session.beginRecordingPreview(source: source, target: target, speakResult: false, snapshot: snapshot,
+            trace: { RecordingStopTrace.mark($0) }, resultMode: .quick, desktopSegments: true)
+    }
+
     /// Explicit compact-window audio capture. Reuse the selected recognizer,
     /// language direction, model route and approved online transcript path,
     /// but leave the main Voice/Text result and original recording untouched.
     func translateQuickSpeech(_ audio: CapturedAudio, source: SpeechLanguage?, target: SpeechLanguage,
                               pair: LanguagePair?, microphone: MicrophoneTranslation?,
-                              selection: LanguageSelection? = nil, speakResult: Bool, failure: (String) -> Void) async {
+                              selection: LanguageSelection? = nil, speakResult: Bool, speechEnd: Int? = nil,
+                              failure: (String) -> Void) async {
         guard !isShuttingDown, allowsConversationWork(.quick), !recorder.isRecording, !recorder.starting, !finishing, !importingAudio,
               onlineVoice == (microphone != nil), microphone?.isCurrent != false else { return }
+        if session.isRecordingPreview {
+            guard session.activeMode == .quick, microphone == nil, !Task.isCancelled else { return }
+            let stoppedAt = ProcessInfo.processInfo.systemUptime
+            await history.applyRecordingSettings()
+            guard !Task.isCancelled, !isShuttingDown, allowsConversationWork(.quick), session.isRecordingPreview,
+                  session.activeMode == .quick else { return }
+            await session.runRecording(audio: audio, speechEnd: speechEnd ?? audio.samples.count,
+                source: source, target: target, speakResult: speakResult, inputMode: "quick-dictation",
+                thermal: Self.thermalState, stoppedAt: stoppedAt, requestedPreview: true, fallbackReason: nil,
+                verifyPreview: UserDefaults.standard.boolPreference("recordingPreviewVerification", fallback: false),
+                pair: pair, resultMode: .quick)
+            await history.refresh()
+            return
+        }
         if let microphone {
             guard chatAccount.voiceApproved, chatAccount.connected, microphone.isCurrent else { return }
         }
