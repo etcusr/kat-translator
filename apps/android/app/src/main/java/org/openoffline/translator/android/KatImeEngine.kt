@@ -26,18 +26,15 @@ internal class KatImeEngine(private val app: Application) : Closeable {
     @Volatile private var vox: VoxEngine? = null
     @Volatile private var index: IndexEngine? = null
 
-    var sourceCode = "ru"
-        private set
-    var targetCode = pair().let { it.other("ru") ?: it.second }
-        private set
+    // One action keeps the same language through every partial and the final pass.
+    private val languages = KatImeLanguages.pair(prefs)
+    private val spoken = KatImeLanguages.voice(prefs)
+    private val voiceTarget = languages.other(spoken) ?: languages.second
 
-    private fun pair(): DialogPair {
-        val first = prefs.getString("source", "ru").takeUnless { it == "auto" }
-            ?: prefs.getString("manualSource", "ru") ?: "ru"
-        val second = prefs.getString("target", "en") ?: "en"
-        return if (first == second || first == "auto" || second == "auto") DialogPair("ru", "en")
-        else DialogPair(first, second)
-    }
+    var sourceCode = spoken
+        private set
+    var targetCode = voiceTarget
+        private set
 
     private fun memory() = ActivityManager.MemoryInfo().also {
         app.getSystemService(ActivityManager::class.java).getMemoryInfo(it)
@@ -47,7 +44,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
 
     private fun plan(choice: String, repair: Boolean): LocalRecognitionPlan {
         val translation = translationPlanIdFor(translationModel, prefs.getString("deviceClass", null) == "strong")
-        return LocalRecognitionPlan(packages, readLanguageSetup(prefs), pair().second, memory().totalMem,
+        return LocalRecognitionPlan(packages, readLanguageSetup(prefs), voiceTarget, memory().totalMem,
             prefs.getFloat("deviceProjectionGflops", -1f), prefs.getBoolean("memorySaving", false),
             translation, choice, repair, calibration)
     }
@@ -90,7 +87,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                 return SystemSpeechRecognizer(app, SystemSpeechRecognizer.InputMode.PACED_PIPE).use { local ->
                     system = local
                     try {
-                        local.transcribe(samples, "ru", ::cancelled).text.trim().also { guard(ticket) }
+                        local.transcribe(samples, spoken, ::cancelled).text.trim().also { guard(ticket) }
                     } finally { system = null }
                 }
             }
@@ -100,15 +97,15 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                     packages.installedPath(RecognitionRouting.requiredId("auto")) == null)
             val repair = prefs.getBoolean("whisperDateTimeRepair", false)
             val plan = plan(choice, repair)
-            val selected = checkNotNull(plan.recognitionPackageId("ru", "voice"))
+            val selected = checkNotNull(plan.recognitionPackageId(spoken, "voice"))
             val automaticFluid = choice == "automatic" && selected == FluidExperimentPackage.ID
             val id = if (automaticFluid && samples.size > FluidSpeechExperiment.maxFrames)
-                checkNotNull(RecognitionRouting.fluidLongFallback(plan.verifiedFluidFallbacks("ru"),
-                    plan.baselineRecognitionPackageId("ru"))) else selected
+                checkNotNull(RecognitionRouting.fluidLongFallback(plan.verifiedFluidFallbacks(spoken),
+                    plan.baselineRecognitionPackageId(spoken))) else selected
 
             fun decode(modelId: String): String {
                 guard(ticket)
-                val pack = checkNotNull(RecognitionRouting.recommended(packages.catalog, "ru", modelId))
+                val pack = checkNotNull(RecognitionRouting.recommended(packages.catalog, spoken, modelId))
                 if (recognitionId != modelId) {
                     releaseRecognition()
                     recognitionLease = packages.acquire(modelId)
@@ -121,19 +118,19 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                             info.availMem >= 1_500_000_000L))
                 }
                 val path = checkNotNull(packages.installedPath(modelId))
-                val transcript = media.recognizeInstalled(app, pack, path, samples, "ru", repair && !partial, ::cancelled)
+                val transcript = media.recognizeInstalled(app, pack, path, samples, spoken, repair && !partial, ::cancelled)
                 guard(ticket)
                 return transcript.text.trim()
             }
 
             val text = decode(id)
-            if (!partial && automaticFluid && id == selected && FluidSpeechExperiment.requiresReview("ru", text)) {
-                val alternate = RecognitionRouting.fluidReviewFallback(plan.verifiedFluidFallbacks("ru"),
-                    plan.baselineRecognitionPackageId("ru"))
+            if (!partial && automaticFluid && id == selected && FluidSpeechExperiment.requiresReview(spoken, text)) {
+                val alternate = RecognitionRouting.fluidReviewFallback(plan.verifiedFluidFallbacks(spoken),
+                    plan.baselineRecognitionPackageId(spoken))
                 if (alternate != null) {
                     try {
                         val retry = decode(alternate)
-                        if (retry.isNotBlank() && !FluidSpeechExperiment.requiresReview("ru", retry))
+                        if (retry.isNotBlank() && !FluidSpeechExperiment.requiresReview(spoken, retry))
                             return RecordingPreview.sentence(retry)
                     } catch (e: CancellationException) { throw e }
                     catch (_: Exception) { guard(ticket) }
@@ -150,7 +147,8 @@ internal class KatImeEngine(private val app: Application) : Closeable {
         guard(ticket)
         require(text.isNotBlank() && '\u0000' !in text)
         releaseRecognition()
-        val (from, to) = imeDirection(pair(), text, fromVoice)
+        val (from, to) = if (fromVoice) spoken to voiceTarget
+            else imeDirection(languages, text, false, layout = KatLayouts.current(prefs).code)
         sourceCode = from
         targetCode = to
         awaitPackages(ticket)
@@ -238,22 +236,4 @@ internal class KatImeEngine(private val app: Application) : Closeable {
         closed = true
         try { media.close() } finally { recognitionLease?.close(); recognitionLease = null }
     }
-}
-
-/** No system text classifier. The keyboard only inspects the text the user chose to translate. */
-internal fun imeDirection(pair: DialogPair, text: String, fromVoice: Boolean): Pair<String, String> {
-    if (fromVoice) return "ru" to (pair.other("ru") ?: pair.second)
-    fun script(sample: String): String? {
-        val russian = sample.count { it in 'А'..'я' || it == 'ё' || it == 'Ё' }
-        val latin = sample.count { it in 'A'..'Z' || it in 'a'..'z' }
-        return when {
-            russian > latin && pair.other("ru") != null -> "ru"
-            latin > russian && pair.other("en") == "ru" -> "en"
-            else -> null
-        }
-    }
-    // DialogPair skips very short inputs, including “Hi 5” or “Я”.
-    val source = pair.detect(text, ::script) ?: if (pair.other("ru") == "en" &&
-        text.count(Char::isLetter) < 4 && '@' !in text && "://" !in text) script(text) else null
-    return pair.from(source ?: pair.first)
 }

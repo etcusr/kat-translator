@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Layouts are managed in Kat. An unnamed subtype repeats the IME name in the picker. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="org.openoffline.translator.android.MainActivity"
-    android:supportsSwitchingToNextInputMethod="true">
-    <subtype android:imeSubtypeMode="keyboard" android:isAsciiCapable="true"/>
-</input-method>
+    android:settingsActivity="org.openoffline.translator.android.KatKeyboardSettingsActivity"
+    android:supportsSwitchingToNextInputMethod="true"/>

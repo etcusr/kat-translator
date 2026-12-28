@@ -3,121 +3,135 @@ package org.openoffline.translator.android
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.LocaleList
-import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
-import android.view.MotionEvent
+import android.view.HapticFeedbackConstants
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.WindowInsets
-import androidx.core.content.edit
-import androidx.core.content.res.ResourcesCompat
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.content.res.ResourcesCompat
 import kotlin.math.roundToInt
 import org.openoffline.translator.android.KatImeEditor.Mode
 
-/** This window only holds presentation state. The service owns the active editor and recording. */
+/** Keyboard and result pages share one palette, toolbar and touch feedback policy. */
 @SuppressLint("ViewConstructor", "SetTextI18n")
-internal class KatKeyboardView(private val ime: KatInputMethodService) : LinearLayout(ime) {
-    private val prefs = ime.getSharedPreferences("kat", Context.MODE_PRIVATE)
-    private val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-    private val rowHeight = if (landscape) 39 else 51
-    private val barHeight = if (landscape) 40 else 49
-    private val accent = 0xffc9fa33.toInt()
-    private val ink = 0xff111214.toInt()
-    private val white = 0xfff6f7fa.toInt()
-    private val secondary = 0xff25262a.toInt()
-    private val regular = 0xff36383e.toInt()
-    private val dim = 0xffb4b6bf.toInt()
-    private var russian = prefs.getBoolean("ime.russian", true)
-    private var symbols = false
-    private var shift = false
-    private var caps = false
+internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(ime) {
+    val prefs = ime.getSharedPreferences("kat", Context.MODE_PRIVATE)
+    val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val rowHeight = if (landscape) 41 else 58
+    private val barHeight = if (landscape) 44 else 52
+    val accent = 0xffc9fa43.toInt()
+    val ink = 0xff18191c.toInt()
+    val white = 0xfff1f2f4.toInt()
+    val dim = 0xffb7bbc3.toInt()
+    val secondary = 0xff282a2e.toInt()
+    val regular = 0xff36383d.toInt()
+    private val keyboard = KatImeKeys(this)
     private var language = "ru"
-    private val bar = LinearLayout(ime)
+    private val bar = LinearLayout(ime).apply { gravity = Gravity.CENTER_VERTICAL }
     private val panel = LinearLayout(ime).apply { orientation = VERTICAL }
     private var selection: View? = null
     private var timer: TextView? = null
     private var preview: TextView? = null
-    private var repeating: View? = null
+    private var allowed = false
+    private var selected = false
 
     init {
         orientation = VERTICAL
         layoutDirection = LAYOUT_DIRECTION_LTR
         setBackgroundColor(ink)
-        setPadding(dp(3), dp(3), dp(3), dp(5))
-        // Edge-to-edge IME windows can extend behind the system navigation buttons.
+        setPadding(dp(3), dp(1), dp(3), dp(6))
         setOnApplyWindowInsetsListener { _, insets ->
             val bars = insets.getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout())
-            setPadding(dp(3) + bars.left, dp(3), dp(3) + bars.right, dp(5) + bars.bottom)
+            setPadding(dp(3) + bars.left, dp(1), dp(3) + bars.right, dp(6) + bars.bottom)
             insets
         }
         importantForAutofill = IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         importantForContentCapture = IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
         addView(bar, LayoutParams(-1, dp(barHeight)))
-        addView(panel, LayoutParams(-1, dp(4 * rowHeight)))
+        addView(panel, LayoutParams(-1, -2))
     }
 
-    private fun tr(value: String) = UiStrings.text(value, language = language)
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
+    fun tr(value: String) = UiStrings.text(value, language = language)
+    fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
 
-    private fun backgroundFor(color: Int): StateListDrawable {
-        fun shape(fill: Int) = GradientDrawable().apply {
-            cornerRadius = dp(9).toFloat()
-            setColor(fill)
-        }
-        return StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_pressed), shape(if (color == accent) 0xffa5cc35.toInt() else 0xff555960.toInt()))
-            addState(intArrayOf(), shape(color))
-        }
+    fun glyph(id: Int, tint: Int = white): Drawable =
+        ResourcesCompat.getDrawable(resources, id, context.theme)!!.mutate().apply { setTint(tint) }
+
+    fun shape(color: Int, radius: Int = 9): Drawable = GradientDrawable().apply {
+        cornerRadius = dp(radius).toFloat()
+        setColor(color)
     }
 
-    private fun LinearLayout.key(
-        title: String, weight: Float = 1f, fill: Int = regular, size: Int = 20,
-        icon: Int = 0, description: String = title, action: () -> Unit
-    ) = TextView(ime).also { button ->
-        button.apply {
-            text = title
-            gravity = Gravity.CENTER
-            setTextColor(if (fill == accent) ink else white)
-            if (size <= 15 || fill == accent) typeface = Typeface.DEFAULT_BOLD
-            includeFontPadding = false
-            maxLines = 1
-            setAutoSizeTextTypeUniformWithConfiguration(9, size, 1, TypedValue.COMPLEX_UNIT_SP)
-            background = backgroundFor(fill)
-            contentDescription = description
-            if (icon != 0) {
-                val glyph = ResourcesCompat.getDrawable(resources, icon, context.theme)!!.mutate()
-                glyph.setTint(currentTextColor)
-                setCompoundDrawablesWithIntrinsicBounds(glyph, null, null, null)
-                setPaddingRelative(dp(8), 0, dp(3), 0)
+    fun surface(color: Int, radius: Int, x: Int = 0, y: Int = 0): Drawable {
+        val pressed = if (color == accent) 0xffa4c947.toInt() else 0xff50545c.toInt()
+        return InsetDrawable(StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), shape(pressed, radius))
+            addState(intArrayOf(), shape(color, radius))
+        }, dp(x), dp(y), dp(x), dp(y))
+    }
+
+    fun bind(view: View, action: () -> Unit) {
+        view.isFocusable = true
+        view.isHapticFeedbackEnabled = prefs.getBoolean("ime.haptics", true)
+        view.setOnClickListener {
+            if (it.isAttachedToWindow) {
+                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                action()
             }
-            isFocusable = true
-            setOnClickListener { action() }
-        }
-        addView(button, LayoutParams(0, -1, weight).apply { setMargins(dp(2), dp(3), dp(2), dp(3)) })
-    }
-
-    private fun LinearLayout.icon(id: Int, label: String, weight: Float = 1.3f, color: Int = secondary, onClick: () -> Unit): TextView {
-        return key("", weight, color, description = tr(label), action = onClick).apply {
-            // Centre the glyph even on narrow Russian rows.
-            val glyph = ResourcesCompat.getDrawable(resources, id, context.theme)!!.mutate()
-            glyph.setTint(currentTextColor)
-            foreground = glyph
-            foregroundGravity = Gravity.CENTER
         }
     }
 
-    private fun clear() {
-        stopRepeating()
+    fun buttonLabel(title: String, size: Int, color: Int = white) = TextView(ime).apply {
+        text = title
+        gravity = Gravity.CENTER
+        setTextColor(color)
+        includeFontPadding = false
+        maxLines = 1
+        setAutoSizeTextTypeUniformWithConfiguration(11, size, 1, TypedValue.COMPLEX_UNIT_SP)
+    }
+
+    private fun tool(icon: Int, label: String, fill: Int = Color.TRANSPARENT, action: () -> Unit): ImageView {
+        val size = if (landscape) 44 else 50
+        return ImageView(ime).apply {
+            setImageDrawable(glyph(icon, if (fill == accent) ink else white))
+            scaleType = ImageView.ScaleType.CENTER
+            contentDescription = tr(label)
+            tooltipText = contentDescription
+            background = surface(fill, 28, 5, 5)
+            bind(this, action)
+            bar.addView(this, LayoutParams(dp(size), dp(size)))
+        }
+    }
+
+    private fun heading(title: String, color: Int = dim): TextView =
+        buttonLabel(title, 15, color).also { bar.addView(it, LayoutParams(0, -1, 1f)) }
+
+    private fun pill(title: String, icon: Int, action: () -> Unit) {
+        val label = buttonLabel(tr(title), 15, ink).apply {
+            background = surface(accent, 30, 4, 5)
+            setPadding(dp(15), 0, dp(15), 0)
+            typeface = Typeface.DEFAULT_BOLD
+            setCompoundDrawablesWithIntrinsicBounds(glyph(icon, ink), null, null, null)
+            compoundDrawablePadding = dp(6)
+            bind(this, action)
+        }
+        bar.addView(label, LayoutParams(dp(if (title == "Стоп") 113 else 138), dp(if (landscape) 44 else 50)))
+    }
+
+    fun reset() {
+        keyboard.reset()
         bar.removeAllViews()
         panel.removeAllViews()
         selection = null
@@ -125,229 +139,210 @@ internal class KatKeyboardView(private val ime: KatInputMethodService) : LinearL
         preview = null
     }
 
-    fun reset() {
-        clear()
-        shift = false
-        caps = false
-        symbols = false
-    }
-
     fun keyboard(allowed: Boolean, selected: Boolean) {
-        clear()
+        reset()
+        this.allowed = allowed
+        this.selected = selected
         language = UiStrings.language(prefs.getString("interfaceLanguage", "system"),
             LocaleList.getDefault().toLanguageTags().split(","))
-        if (allowed) {
-            bar.key(tr("Диктовка"), 1.1f, accent, 14, R.drawable.ime_mic) { ime.begin(Mode.VOICE) }
-            selection = bar.key(tr("Выделение"), 1f, secondary, 13) { ime.begin(Mode.SELECTION) }
-            showSelection(selected)
-            bar.key(tr("Перевести всё"), 1.34f, secondary, 14) { ime.begin(Mode.ALL) }
-        } else {
-            bar.note(tr("В этом поле доступны только обычные клавиши."))
+        toolbar()
+        keyboard.show(panel)
+    }
+
+    fun toolbar() {
+        bar.removeAllViews()
+        tool(R.drawable.ime_settings, "Настройки клавиатуры", secondary) { ime.settings() }
+        if (!allowed) {
+            heading(tr("В этом поле доступны только обычные клавиши."))
+            return
         }
-        keys()
+        val pair = KatImeLanguages.pair(prefs)
+        val pairLabel = buttonLabel(pair.first.uppercase() + "  ↔  " + pair.second.uppercase(), 15, dim)
+        pairLabel.background = surface(Color.TRANSPARENT, 20, 2, 6)
+        pairLabel.contentDescription = tr("Языки клавиатуры") + " · " + pairLabel.text
+        bind(pairLabel) { ime.settings() }
+        bar.addView(pairLabel, LayoutParams(dp(96), -1))
+        bar.addView(View(ime), LayoutParams(0, 1, 1f))
+        selection = tool(R.drawable.ime_selection, "Перевести выделенное", secondary) { ime.begin(Mode.SELECTION) }
+        showSelection(selected)
+        tool(R.drawable.ime_translate, "Перевести всё", regular) { ime.begin(Mode.ALL) }
+        tool(R.drawable.ime_mic, "Диктовка", accent) { ime.begin(Mode.VOICE) }
     }
 
     fun showSelection(selected: Boolean) {
+        this.selected = selected
         selection?.visibility = if (selected) VISIBLE else GONE
     }
 
-    private fun type(value: String) {
-        ime.type(value)
-        if (shift && !caps && !symbols) { shift = false; keys() }
-    }
-
-    private fun keys() {
-        stopRepeating()
-        panel.removeAllViews()
-        val rows = when {
-            symbols -> listOf("1234567890", "@#₽%&-+()/", "*:;!?«»'=")
-            russian -> listOf("йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю")
-            else -> listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
+    fun variants(labels: List<String>, choose: (String) -> Unit) {
+        bar.removeAllViews()
+        for (value in labels) {
+            val item = buttonLabel(value, 24)
+            item.background = surface(regular, 9, 2, 3)
+            bind(item) { toolbar(); choose(value) }
+            bar.addView(item, LayoutParams(0, -1, 1f))
         }
-        fun row() = LinearLayout(ime).also { panel.addView(it, LayoutParams(-1, 0, 1f)) }
-        for ((index, letters) in rows.withIndex()) {
-            val row = row()
-            if (index == 1 && !symbols) {
-                val inset = resources.displayMetrics.widthPixels / (rows[0].length * 2)
-                row.setPadding(inset, 0, inset, 0)
-            }
-            if (index == 2 && !symbols) {
-                row.icon(R.drawable.ime_shift, "Регистр", 1.45f, if (shift) accent else secondary) {
-                    shift = !shift
-                    caps = false
-                    keys()
-                }.setOnLongClickListener { shift = true; caps = true; keys(); true }
-            }
-            for (char in letters) {
-                val label = if (shift) char.uppercaseChar().toString() else char.toString()
-                val key = row.key(label) { type(label) }
-                if (char == 'е') key.setOnLongClickListener { type(if (shift) "Ё" else "ё"); true }
-            }
-            if (index == 2) {
-                row.icon(R.drawable.ime_backspace, "Стереть", 1.45f) { ime.erase() }.apply {
-                    setOnLongClickListener {
-                        repeating = it
-                        repeatErase.run()
-                        true
-                    }
-                }
-            }
+        tool(R.drawable.ime_close, "Закрыть") { toolbar() }
+    }
+
+    fun showLanguages() {
+        reset()
+        tool(R.drawable.ime_close, "Закрыть") { ime.cancelAction() }
+        heading(tr("Языки клавиатуры"), white)
+        tool(R.drawable.ime_settings, "Настройки клавиатуры") { ime.settings() }
+        val current = KatLayouts.current(prefs)
+        val list = LinearLayout(ime).apply { orientation = VERTICAL }
+        for (layout in KatLayouts.enabled(prefs)) {
+            val checked = current == layout
+            val label = buttonLabel(layout.name, 18, if (checked) accent else white)
+            label.gravity = Gravity.CENTER_VERTICAL
+            label.background = surface(if (checked) regular else secondary, 13, 6, 2)
+            label.setPadding(dp(22), 0, dp(22), 0)
+            label.isSelected = checked
+            if (checked) label.setCompoundDrawablesWithIntrinsicBounds(null, null, glyph(R.drawable.ime_check, accent), null)
+            bind(label) { KatLayouts.select(prefs, layout.code); ime.cancelAction() }
+            list.addView(label, LayoutParams(-1, dp(52)))
         }
-        val bottom = row()
-        bottom.key(if (!symbols) "?123" else if (russian) "АБВ" else "ABC", 1.55f, secondary, 14) {
-            symbols = !symbols
-            shift = false
-            caps = false
-            keys()
-        }
-        bottom.icon(R.drawable.ime_globe, "Предыдущая клавиатура", 1.1f) { ime.previous() }
-            .setOnLongClickListener { ime.picker(); true }
-        bottom.key(",") { type(",") }
-        val languageName = if (russian) "Русский" else "English"
-        val space = bottom.key("‹     $languageName     ›", 4.7f, regular, 14,
-            description = tr("Пробел") + " · " + languageName) { type(" ") }
-        installSpaceGesture(space)
-        bottom.key(".") { type(".") }
-        bottom.icon(R.drawable.ime_enter, "Новая строка", 1.55f) { ime.newline() }
-    }
-
-    private val repeatErase = object : Runnable {
-        override fun run() {
-            if (repeating?.isPressed != true || !isAttachedToWindow) return stopRepeating()
-            ime.erase()
-            postDelayed(this, 72)
-        }
-    }
-
-    private fun stopRepeating() {
-        repeating = null
-        removeCallbacks(repeatErase)
-    }
-
-    private fun switchLayout() {
-        russian = !russian
-        prefs.edit { putBoolean("ime.russian", russian) }
-        shift = false
-        caps = false
-        symbols = false
-        keys()
-    }
-
-    @SuppressLint("ClickableViewAccessibility")
-    private fun installSpaceGesture(space: View) {
-        val slop = ViewConfiguration.get(ime).scaledTouchSlop.toFloat()
-        var x = 0f
-        var y = 0f
-        var gesture: SpaceGesture? = null
-        space.setOnLongClickListener { switchLayout(); true }
-        ViewCompat.replaceAccessibilityAction(space, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
-            tr("Сменить раскладку")) { _, _ -> switchLayout(); true }
-        space.setOnTouchListener { view, event ->
-            val dx = event.rawX - x
-            val dy = event.rawY - y
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    x = event.rawX
-                    y = event.rawY
-                    view.isPressed = true
-                    gesture = SpaceGesture(slop, maxOf(3 * slop, dp(36).toFloat()))
-                }
-                MotionEvent.ACTION_MOVE -> gesture?.move(dx, dy)
-                MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> {
-                    gesture?.cancel()
-                    view.isPressed = false
-                }
-                MotionEvent.ACTION_UP -> {
-                    view.isPressed = false
-                    when (gesture?.finish(dx, dy)) {
-                        SpaceGesture.Result.SWITCH -> switchLayout()
-                        // Match the posted click of neighbouring letter keys during fast typing.
-                        SpaceGesture.Result.SPACE -> view.post { if (view.isAttachedToWindow) view.performClick() }
-                        else -> Unit
-                    }
-                    gesture = null
-                }
-            }
-            true
-        }
-    }
-
-    private fun LinearLayout.note(title: String, weight: Float = 2f) = TextView(ime).also {
-        it.text = title
-        it.gravity = Gravity.CENTER
-        it.setTextColor(dim)
-        it.textSize = 14f
-        it.setPadding(dp(6), 0, dp(6), 0)
-        addView(it, LayoutParams(0, -1, weight))
+        panel.addView(ScrollView(ime).apply { addView(list) }, LayoutParams(-1, dp(rowHeight * 4)))
     }
 
     private fun cancelKey() {
-        bar.key(tr("Отмена"), 1f, secondary, 14) { ime.cancelAction() }
+        tool(R.drawable.ime_close, "Отмена", secondary) { ime.cancelAction() }
     }
 
     fun listening() {
-        clear()
-        timer = bar.note(tr("Слушаю…"), 1.65f)
-        bar.key(tr("Стоп"), 1.1f, accent, 15, R.drawable.ime_stop) { ime.stopVoice() }
+        reset()
         cancelKey()
-        preview = panel.note("…").apply {
-            layoutParams = LayoutParams(-1, -1)
-            textSize = 20f
-            maxLines = if (landscape) 4 else 6
-            ellipsize = TextUtils.TruncateAt.END
+        timer = heading(tr("Слушаю…"), white)
+        pill("Стоп", R.drawable.ime_stop) { ime.stopVoice() }
+        val text = TextView(ime).apply {
+            textSize = 21f
             setTextColor(white)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(12), dp(18), dp(12))
+            minHeight = dp(rowHeight * 2)
+            text = KatImeLanguages.voice(prefs).uppercase() + "  …"
         }
+        preview = text
+        val scroll = ScrollView(ime).apply {
+            background = shape(secondary, 20)
+            isFillViewport = true
+            addView(text)
+        }
+        panel.addView(scroll, LayoutParams(-1, dp(rowHeight * 3)).apply {
+            setMargins(dp(6), dp(4), dp(6), dp(4))
+        })
     }
 
     fun progress(seconds: Int, partial: String?) {
         timer?.text = tr("Слушаю…") + "  0:" + seconds.toString().padStart(2, '0')
-        if (!partial.isNullOrBlank()) preview?.text = partial
+        if (!partial.isNullOrBlank()) {
+            preview?.text = partial
+            (preview?.parent as? ScrollView)?.let { it.post { it.fullScroll(FOCUS_DOWN) } }
+        }
     }
 
     fun recognizing() {
+        timer = null
         bar.removeAllViews()
-        bar.note(tr("Распознаю…"))
         cancelKey()
+        heading(tr("Распознаю…"), white)
     }
 
-    fun results(original: String? = null, translation: String? = null, target: String = "",
-                error: String? = null) {
-        clear()
-        bar.note(tr(if (original != null) "Вставить" else "Заменить"))
+    fun results(original: String, from: String, to: String, fromVoice: Boolean,
+                translation: String? = null, error: String? = null) {
+        reset()
         cancelKey()
-        if (original != null) card("RU", original, false)
-        if (translation != null) card(target.uppercase(), translation, true)
-        else {
-            panel.note(tr(error ?: "Перевожу…")).apply {
-                layoutParams = LayoutParams(-1, 0, 1f)
-                accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
+        heading(from.uppercase() + "   →   " + to.uppercase(), white)
+        if (translation != null && !fromVoice) {
+            pill("Заменить", R.drawable.ime_check) { ime.applyResult(translation) }
+        } else {
+            // Voice results offer two independent actions. Neither is preselected.
+            bar.addView(View(ime), LayoutParams(dp(50), 1))
+        }
+        val card = LinearLayout(ime).apply {
+            orientation = VERTICAL
+            background = shape(secondary, 20)
+            clipToOutline = true
+        }
+        panel.addView(card, LayoutParams(-1, -2).apply { setMargins(dp(6), dp(3), dp(6), dp(4)) })
+        card.resultRow(from, original, false, fromVoice)
+        card.addView(View(ime).apply { setBackgroundColor(0xff42454b.toInt()) },
+            LayoutParams(-1, dp(1)).apply { setMargins(dp(16), 0, dp(16), 0) })
+        if (translation != null) card.resultRow(to, translation, true, true)
+        else card.status(error ?: "Перевожу…", error == null)
+    }
+
+    /** Short drafts fit two compact rows. Long drafts scroll independently inside either row. */
+    private fun LinearLayout.resultRow(code: String, value: String, translated: Boolean, actionable: Boolean) {
+        val foregroundColor = if (translated) accent else dim
+        val row = LinearLayout(ime).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(if (landscape) 58 else 74)
+            setPadding(dp(13), 0, dp(13), 0)
+            if (actionable) {
+                background = surface(if (translated) 0xff30352c.toInt() else Color.TRANSPARENT, 0)
+                bind(this) { ime.applyResult(value) }
             }
         }
+        val tag = buttonLabel(code.uppercase(), 13, foregroundColor).apply {
+            typeface = Typeface.DEFAULT_BOLD
+            background = shape(if (translated) 0xff424e32.toInt() else regular, 9)
+            setPadding(dp(4), 0, dp(4), 0)
+        }
+        row.addView(tag, LayoutParams(dp(42), dp(30)))
+        val max = dp(rowHeight * 2)
+        val scroll = object : ScrollView(ime) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST))
+            }
+        }
+        val body = TextView(ime).apply {
+            text = value
+            textSize = if (translated) 20f else 17f
+            setTextColor(if (translated || actionable) white else 0xffc7cad0.toInt())
+            setPadding(dp(12), dp(12), dp(10), dp(12))
+            if (actionable) bind(this) { ime.applyResult(value) }
+        }
+        scroll.addView(body)
+        row.addView(scroll, LayoutParams(0, -2, 1f))
+        if (actionable) {
+            val icon = ImageView(ime).apply {
+                setImageDrawable(glyph(R.drawable.ime_insert, foregroundColor))
+                importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            row.addView(icon, LayoutParams(dp(24), dp(24)))
+            body.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+            row.contentDescription = tr(if (translated) "Перевод" else "Оригинал") + " · " + code.uppercase() + " · " + value
+        }
+        addView(row, LayoutParams(-1, -2))
     }
 
-    /** Long messages scroll inside the card. Only a tap commits the whole result. */
-    private fun card(code: String, value: String, translated: Boolean) {
-        val scroll = ScrollView(ime).apply { isFillViewport = true }
-        val text = TextView(ime).apply {
-            this.text = "$code    $value"
-            textSize = 17f
-            setTextColor(if (translated) accent else white)
+    private fun LinearLayout.status(message: String, pending: Boolean) {
+        val line = LinearLayout(ime).apply {
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(15), dp(10), dp(15), dp(10))
-            background = backgroundFor(secondary)
-            setOnClickListener { ime.applyResult(value) }
+            setPadding(dp(18), dp(14), dp(18), dp(14))
+            minimumHeight = dp(if (landscape) 58 else 74)
         }
-        scroll.addView(text)
-        panel.addView(scroll, LayoutParams(-1, 0, 1f).apply { setMargins(dp(3), dp(3), dp(3), dp(3)) })
+        if (pending) {
+            line.addView(ProgressBar(ime).apply {
+                indeterminateTintList = android.content.res.ColorStateList.valueOf(accent)
+            }, LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(15) })
+        }
+        line.addView(TextView(ime).apply {
+            setTextColor(if (pending) dim else white)
+            textSize = 16f
+            text = tr(message)
+            accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
+        }, LayoutParams(0, -2, 1f))
+        addView(line, LayoutParams(-1, -2))
     }
 
     fun problem(reason: String) {
-        clear()
-        bar.note("Kat")
+        reset()
         cancelKey()
-        panel.note(tr(reason)).apply {
-            layoutParams = LayoutParams(-1, -1)
-            accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
-        }
+        heading("Kat", white)
+        tool(R.drawable.ime_settings, "Настройки клавиатуры", secondary) { ime.settings() }
+        panel.status(reason, false)
     }
 }

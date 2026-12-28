@@ -21,7 +21,10 @@ internal fun Intent.incomingText(): String? {
     return getCharSequenceExtra(key)?.toString()?.takeUnless { it.isBlank() }
 }
 
-class MainActivity : ComponentActivity() {
+/** Separate Android settings entry, so Back returns to the editor that opened the IME. */
+class KatKeyboardSettingsActivity : MainActivity()
+
+open class MainActivity : ComponentActivity() {
     private lateinit var translator: TranslatorState
 
     private companion object {
@@ -60,7 +63,7 @@ class MainActivity : ComponentActivity() {
                 savedInstanceState.getBoolean(REVIEW_AMOUNTS)
             )
         }
-        setContent { KatApp(translator, openedWithText = text != null || imageEntry, onSharedClose = { finish() }) { busy ->
+        setContent { KatApp(translator, openedWithText = text != null || imageEntry, keyboardEntry = this is KatKeyboardSettingsActivity, onSharedClose = { finish() }) { busy ->
             if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } }

@@ -111,10 +111,10 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, onSharedClose:()->Unit={}, keepAwake:(Boolean)->Unit) {
+@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, keyboardEntry:Boolean=false, onSharedClose:()->Unit={}, keepAwake:(Boolean)->Unit) {
     val restored by state.packages.restored.collectAsState()
     val packageStates by state.packages.states.collectAsState()
-    var sheet by rememberSaveable { mutableStateOf("") }
+    var sheet by rememberSaveable { mutableStateOf(if (keyboardEntry) "settings.keyboard" else "") }
     // A repeat check may release the current model. Keep the results interactive
     // and only warm up the final model once the user leaves the wizard.
     LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
@@ -168,6 +168,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         // Dismissing a manually opened wizard must not consume pending first-run setup.
         if (sheet == "setup" && sheetStack.isEmpty()) state.markSetupCompleted()
         val next=SheetNavigation.close(sheet,sheetStack,back)
+        if (keyboardEntry && next.route.isEmpty()) { onSharedClose(); return }
         val previousRoutes=sheetStack+sheet
         val nextRoutes=next.parents+next.route
         if("settings" in previousRoutes && "settings" !in nextRoutes) { saveRetention();retentionDraft=null }
@@ -1152,7 +1153,7 @@ private const val settingsPrefix = "settings."
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
         when (route) {
             "settings.plan" -> ChatPlanSettings(state)
-            "settings.keyboard" -> KatKeyboardSettings { navigate("models") }
+            "settings.keyboard" -> KatKeyboardSettings(state) { navigate("models") }
             "settings.record" -> {
                 SettingsGroup("") {
                     MenuSetting(tr("Кнопка микрофона"),state.recordingMode,listOf("hold" to tr("Удерживать для записи"),"toggle" to tr("Нажать для старта / остановки")),"settings.recordingMode",state::changeRecordingMode)

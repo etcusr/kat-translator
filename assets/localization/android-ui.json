@@ -1404,16 +1404,6 @@
     "es": "Dictado y traducción",
     "tr": "Dikte ve çeviri"
   },
-  "Клавиатура работает на устройстве. Скачайте в Kat модели распознавания речи и перевода. Выберите язык перевода на главном экране Kat.": {
-    "en": "The keyboard runs on your device. Download the speech recognition and translation models in Kat. Choose the target language on Kat’s main screen.",
-    "es": "El teclado funciona en tu dispositivo. Descarga los modelos de reconocimiento de voz y traducción en Kat. Elige el idioma de destino en la pantalla principal de Kat.",
-    "tr": "Klavye cihazınızda çalışır. Konuşma tanıma ve çeviri modellerini Kat’ta indirin. Hedef dili Kat’ın ana ekranından seçin."
-  },
-  "Проведите по пробелу влево или вправо, чтобы сменить русскую раскладку на английскую и обратно. Язык перевода останется прежним.": {
-    "en": "Swipe left or right on the space bar to switch between Russian and English layouts. The target language stays the same.",
-    "es": "Desliza el dedo a la izquierda o a la derecha sobre la barra espaciadora para cambiar entre los teclados ruso e inglés. El idioma de destino no cambia.",
-    "tr": "Rusça ve İngilizce klavye düzenleri arasında geçiş yapmak için boşluk tuşunu sola veya sağa kaydırın. Hedef dil değişmez."
-  },
   "Нажмите на оригинал или перевод, чтобы вставить его в чат. Сообщение отправляете вы.": {
     "en": "Tap the original or the translation to insert it in the chat. You decide when to send it.",
     "es": "Toca el original o la traducción para insertarlo en el chat. Tú decides cuándo enviarlo.",
@@ -1523,5 +1513,55 @@
     "en": "Shift",
     "es": "Mayús",
     "tr": "Üst karakter"
+  },
+  "Языки клавиатуры": {
+    "en": "Keyboard languages",
+    "es": "Idiomas del teclado",
+    "tr": "Klavye dilleri"
+  },
+  "Настройки клавиатуры": {
+    "en": "Keyboard settings",
+    "es": "Ajustes del teclado",
+    "tr": "Klavye ayarları"
+  },
+  "Перевести выделенное": {
+    "en": "Translate selection",
+    "es": "Traducir selección",
+    "tr": "Seçimi çevir"
+  },
+  "Выбрать раскладку": {
+    "en": "Choose a layout",
+    "es": "Elegir distribución",
+    "tr": "Klavye düzeni seç"
+  },
+  "Язык диктовки": {
+    "en": "Dictation language",
+    "es": "Idioma del dictado",
+    "tr": "Dikte dili"
+  },
+  "Виброотклик при нажатии": {
+    "en": "Vibrate on keypress",
+    "es": "Vibrar al pulsar una tecla",
+    "tr": "Tuşa basıldığında titreşim"
+  },
+  "Отдельная пара для перевода": {
+    "en": "Separate translation pair",
+    "es": "Par de idiomas independiente",
+    "tr": "Ayrı çeviri dil çifti"
+  },
+  "Как в Kat": {
+    "en": "Same as Kat",
+    "es": "Igual que en Kat",
+    "tr": "Kat ile aynı"
+  },
+  "Проведите по пробелу влево или вправо, чтобы сменить раскладку. Порядок зависит от того, в какой последовательности вы включили языки.": {
+    "en": "Swipe left or right on the space bar to switch layouts in the order you enabled them.",
+    "es": "Desliza el dedo a la izquierda o a la derecha sobre la barra espaciadora. Los idiomas se alternan en el orden en que los activaste.",
+    "tr": "Düzenler arasında geçiş yapmak için boşluk tuşunu sola veya sağa kaydırın. Diller, etkinleştirdiğiniz sırayla değişir."
+  },
+  "Клавиатура работает на устройстве. Для диктовки и перевода скачайте в Kat модели выбранных языков.": {
+    "en": "The keyboard runs on your device. Download speech and translation models for your chosen languages in Kat.",
+    "es": "El teclado funciona en el dispositivo. Descarga en Kat los modelos de reconocimiento y traducción para los idiomas elegidos.",
+    "tr": "Klavye cihazınızda çalışır. Seçtiğiniz dillerin konuşma tanıma ve çeviri modellerini Kat üzerinden indirin."
   }
 }

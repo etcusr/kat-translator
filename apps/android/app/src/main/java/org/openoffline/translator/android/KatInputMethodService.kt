@@ -1,6 +1,7 @@
 package org.openoffline.translator.android
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.inputmethodservice.InputMethodService
 import android.os.Handler
@@ -96,6 +97,11 @@ class KatInputMethodService : InputMethodService() {
         val type = currentInputEditorInfo?.inputType ?: return
         if (type and InputType.TYPE_TEXT_FLAG_MULTI_LINE != 0) type("\n")
         else requestHideSelf(0)
+    }
+
+    internal fun settings() {
+        startActivity(Intent(this, KatKeyboardSettingsActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     }
 
     internal fun previous() {
@@ -238,8 +244,9 @@ class KatInputMethodService : InputMethodService() {
     }
 
     private fun translate(action: Action, text: String, fromVoice: Boolean) {
-        val original = text.takeIf { fromVoice }
-        keyboard?.results(original)
+        val prefs = getSharedPreferences("kat", MODE_PRIVATE)
+        val (from, to) = KatImeLanguages.direction(prefs, text, fromVoice)
+        keyboard?.results(text, from, to, fromVoice)
         inference.execute {
             try {
                 val engine = action.engine()
@@ -247,12 +254,12 @@ class KatInputMethodService : InputMethodService() {
                 val target = engine.targetCode
                 action.display {
                     val preview = editor?.forPreview(translated) ?: return@display
-                    keyboard?.results(original, preview, target)
+                    keyboard?.results(text, engine.sourceCode, target, fromVoice, translation = preview)
                 }
             } catch (_: Exception) {
                 action.display {
                     val message = "Не удалось перевести. Проверьте модель в Kat."
-                    if (fromVoice) keyboard?.results(original, error = message) else problem(message)
+                    keyboard?.results(text, from, to, fromVoice, error = message)
                 }
             }
         }
