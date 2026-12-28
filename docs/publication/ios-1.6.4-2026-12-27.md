@@ -2,7 +2,7 @@
 
 **English** | [Русский](ios-1.6.4-2026-12-27.ru.md)
 
-On 27 December 2026 at 12:07 UTC, App Store Connect received build 145 and began processing the upload. This records delivery of the package. App Review and availability in the store are separate steps.
+On 27 December 2026 at 12:07 UTC, App Store Connect received build 145 and began processing the upload. On 28 December at 06:47 UTC Apple confirmed that iOS 1.6.4 (145) was waiting for review. Automatic release after approval is enabled. The submission contains only the iOS version. The four localized release notes cover changes since 1.6.3. The screenshot counts and other localized fields match the previous version.
 
 [Source](https://github.com/etcusr/kat-translator/commit/37a7e2e46e185fcba7a3e5399f73ea3de2b5f6df) · [Release notes in four languages](ios-1.6.4-release-notes.json) · [iPhone and iPad guide](https://etcusr.github.io/kat-translator/guide/#ios)
 
