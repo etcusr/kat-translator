@@ -22,12 +22,12 @@ struct ChatRecordReply: AudioRecordingIntent, LiveActivityIntent {
             try await record()
         }
         guard let outcome else { return .result(value: nil as String?) }
-        let result = try await chooseReply(outcome)
+        let result = try await chooseReply(outcome.original, prepared: outcome)
         return .result(value: Optional(result))
     }
 
     @available(iOS 26.0, *)
-    @MainActor private func record() async throws -> String? {
+    @MainActor private func record() async throws -> RecordedReply? {
         guard let recording = try await ChatRecording.begin() else { return nil }
         return try await withTaskCancellationHandler {
             do {
@@ -65,7 +65,8 @@ struct ChatDraftSnippet: SnippetIntent {
         guard let live = ChatRecording.current, live.id == session, live.showingDraft else {
             throw CancellationError()
         }
-        return .result(view: ChatDraftView(draft: live.draft, stopped: live.stopped, until: live.until))
+        return .result(view: ChatDraftView(draft: live.draft, stopped: live.stopped, until: live.until,
+                                           translation: live.translation, target: live.target))
     }
 }
 
@@ -76,6 +77,8 @@ struct ChatDraftView: View {
     let draft: String
     let stopped: Bool
     let until: Date?
+    var translation = ""
+    var target = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -98,15 +101,34 @@ struct ChatDraftView: View {
                 Text(verbatim: stopped ? L10n.text("Распознаю речь…") : L10n.text("Слушаю…"))
                     .foregroundStyle(.secondary)
             } else {
-                Text(verbatim: String(draft.suffix(280)))
-                    .lineLimit(4)
-                    .truncationMode(.head)
-                    .privacySensitive()
+                draftLine("RU", text: draft, translated: false)
+                if !translation.isEmpty {
+                    Divider()
+                    draftLine(target, text: translation, translated: true)
+                }
             }
         }
         .font(.body)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
+    }
+
+    private func draftLine(_ code: String, text: String, translated: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 9) {
+            Text(verbatim: code)
+                .font(.caption.bold())
+                .padding(.horizontal, 6)
+                .padding(.vertical, 3)
+                .frame(minWidth: 34)
+                .background((translated ? Color.teal : Color.secondary).opacity(0.20),
+                            in: RoundedRectangle(cornerRadius: 7))
+                .fixedSize()
+            Text(verbatim: String(text.suffix(280)))
+                .lineLimit(translation.isEmpty ? 4 : 3)
+                .truncationMode(.head)
+                .privacySensitive()
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -179,13 +201,17 @@ struct ChatRecordedReply: AppIntent {
 private extension AppIntent {
     /// Never interpret an interrupted translation or a dismissed sheet as a
     /// request to copy. A missing translation pack still leaves Russian usable.
-    @MainActor func chooseReply(_ original: String) async throws -> String {
+    @MainActor func chooseReply(_ original: String, prepared: RecordedReply? = nil) async throws -> String {
         try Task.checkCancellation()
         let reply = ChatTranslateReply()
         reply.text = original
         let translated: String?
         do {
-            translated = try await reply.perform().value
+            if let ready = prepared?.translated {
+                translated = ready
+            } else {
+                translated = try await reply.perform().value
+            }
         } catch is CancellationError {
             throw CancellationError()
         } catch PipelineError.cancelled {
@@ -198,7 +224,8 @@ private extension AppIntent {
             guard let translated, !translated.isEmpty else { throw PipelineError.inference }
             return translated
         }
-        let target = try? ChatTranslateReply.destination(AppModel.savedLanguages())
+        let current = try? ChatTranslateReply.destination(AppModel.savedLanguages())
+        let target = prepared?.translated != nil ? prepared?.target : current
         let code = target?.rawValue.uppercased() ?? L10n.text("Перевод")
         let copy = L10n.text("Копировать")
         let ru = IntentChoiceOption(title: "\(copy) RU")
@@ -220,10 +247,13 @@ private extension AppIntent {
 }
 
 @available(iOS 26.0, *)
-@MainActor private final class ChatRecording {
+@MainActor final class ChatRecording {
     static private(set) var current: ChatRecording?
     let id = UUID().uuidString
-    private(set) var draft = ""
+    private let stream = ChatDictationStream()
+    var draft: String { stream.draft }
+    var translation: String { String(stream.translated.suffix(280)) }
+    var target: String { stream.target?.rawValue.uppercased() ?? "" }
     private(set) var showingDraft = false
     private(set) var stopped = false
     private var cancelled = false
@@ -239,9 +269,9 @@ private extension AppIntent {
     private var promptTask: Task<Void, Never>?
     private var promptResult: CheckedContinuation<Void, Error>?
     private var previewTask: Task<Void, Never>?
-    private var recognizer: (any ASRBackend)?
     #if targetEnvironment(simulator)
     private var replay: Task<Void, Never>?
+    private var firstTranslation: Double?
     #endif
 
     static func begin() async throws -> ChatRecording? {
@@ -269,14 +299,20 @@ private extension AppIntent {
         live.expiry = Task { [weak live] in
             try? await Task.sleep(for: .seconds(RussianDictation.maximumSeconds))
             guard !Task.isCancelled, let live else { return }
-            live.stop()
-            guard live.showingDraft else { return }
-            ChatDraftSnippet.reload()
-            // Bound retained audio and model residency even if the sheet vanishes.
-            try? await Task.sleep(for: .seconds(15))
-            if !Task.isCancelled, live.showingDraft { live.cancel() }
+            live.reachedLimit()
         }
         return live
+    }
+
+    /// The time limit is a Stop, never a request to discard ten minutes of
+    /// speech. Resolve before dismissing the prompt so it cannot win the race.
+    /// The separate language choice is still required before anything is copied.
+    private func reachedLimit() {
+        guard !cancelled && showingDraft else { return }
+        stop()
+        let confirmation = promptTask
+        resolve(.success(()))
+        confirmation?.cancel()
     }
 
     private static var busy: NSError {
@@ -307,7 +343,8 @@ private extension AppIntent {
         let audio = try AudioFileImport.read(test, maximumSeconds: Double(RussianDictation.maximumSeconds))
         let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16_000,
                                    channels: 1, interleaved: true)!
-        replay = Task {
+        let pace = max(8, Int(ProcessInfo.processInfo.environment["KAT_LIVE_PACE_MS"] ?? "") ?? 128)
+        replay = Task { [weak self] in
             for i in stride(from: 0, to: audio.samples.count, by: 2048) {
                 guard !Task.isCancelled else { return }
                 let samples = audio.samples[i..<min(i + 2048, audio.samples.count)]
@@ -318,7 +355,10 @@ private extension AppIntent {
                     }
                     sink.append(pcm)
                 } catch { sink.onFailure(); return }
-                try? await Task.sleep(for: .milliseconds(128))
+                try? await Task.sleep(for: .milliseconds(pace))
+            }
+            if !Task.isCancelled, audio.samples.count == RussianDictation.maximumSeconds * 16_000 {
+                self?.reachedLimit()
             }
         }
         #else
@@ -398,39 +438,23 @@ private extension AppIntent {
     private func preview() {
         guard let sink else { return }
         previewTask = Task { [weak self] in
+            guard let self else { return }
             do {
-                guard let self else { return }
-                let (backend, url, _) = try await RussianDictation.selectedModel()
-                try Task.checkCancellation()
-                do {
-                    try await backend.load(modelURL: url)
-                } catch {
-                    await backend.unload()
-                    return
-                }
-                self.recognizer = backend
-                var last = 0
-                while !Task.isCancelled {
-                    try await Task.sleep(for: .milliseconds(850))
-                    let end = min(await sink.speechEnd(), RussianDictation.maximumSeconds * 16_000)
-                    guard end >= 9_600, end > last else { continue }
-                    last = end
-                    let part = try await sink.snapshot(max(0, end - 8 * 16_000)..<end)
-                    let result: ASRResult
-                    do {
-                        result = try await backend.transcribe(part, language: .russian)
-                    } catch PipelineError.noSpeech, WhisperError.noSpeech {
-                        continue
+                while !self.stopped && !Task.isCancelled {
+                    let more = try await self.stream.advance(sink) {
+                        #if targetEnvironment(simulator)
+                        if !self.translation.isEmpty && self.firstTranslation == nil {
+                            self.firstTranslation = ProcessInfo.processInfo.systemUptime
+                        }
+                        #endif
+                        if self.showingDraft { ChatDraftSnippet.reload() }
                     }
-                    try Task.checkCancellation()
-                    let text = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if self.showingDraft, !text.isEmpty, text != self.draft {
-                        self.draft = text
-                        ChatDraftSnippet.reload()
-                    }
+                    if !more && !self.stopped { try await Task.sleep(for: .milliseconds(450)) }
                 }
             } catch {
-                // A failed preview must not prevent a full pass after Stop.
+                // Leave the cursor on the first unprocessed sample. Finish can
+                // retry it after capture is closed without replaying prior text.
+                await self.stream.unload()
             }
         }
     }
@@ -438,6 +462,9 @@ private extension AppIntent {
     private func stop() {
         guard !stopped else { return }
         stopped = true
+        // A rolling draft will be replaced by the final pass. Committed work
+        // keeps running while the microphone closes.
+        if stream.previewing { previewTask?.cancel() }
         monitor?.cancel()
         for observer in observers { NotificationCenter.default.removeObserver(observer) }
         observers.removeAll()
@@ -455,37 +482,76 @@ private extension AppIntent {
             self.activity = nil
             Task { await activity.end(nil, dismissalPolicy: .immediate) }
         }
-        previewTask?.cancel()
-        recognizer?.cancel()
     }
 
     func cancel() {
         cancelled = true
+        previewTask?.cancel()
         promptTask?.cancel()
         resolve(.failure(CancellationError()))
         if !starting { stop() }
     }
 
-    func finish() async throws -> String {
+    func finish() async throws -> RecordedReply {
         showingDraft = false
         stop()
-        await previewTask?.value
-        guard !cancelled, let sink else { throw CancellationError() }
-        let clip = try await sink.finish()
+        let worker = previewTask
+        await withTaskCancellationHandler {
+            await worker?.value
+        } onCancel: { worker?.cancel() }
         try Task.checkCancellation()
-        if let recognizer {
-            return try await RussianDictation.transcribe(clip, using: recognizer)
-        }
-        return try await RussianDictation.recognize(clip)
+        guard !cancelled, let sink else { throw CancellationError() }
+        let audio = try await sink.finish()
+        return try await stream.finish(audio)
     }
+
+    #if targetEnvironment(simulator)
+    /// Replay synthetic PCM through the real recorder without reading the mic
+    /// or touching the pasteboard. Only the simulator fixture can call this.
+    static func testLive() async throws -> String {
+        guard let live = try await begin(), let replay = live.replay else { throw Self.busy }
+        let start = ProcessInfo.processInfo.systemUptime
+        do {
+            let mode = ProcessInfo.processInfo.environment["KAT_LIVE_MODE"] ?? ""
+            let stats = try await ScreenPreview.withExclusiveModels {
+                try await live.waitForStop {
+                    if mode == "cancel" {
+                        try await Task.sleep(for: .seconds(2))
+                        throw CancellationError()
+                    }
+                    await replay.value
+                    // A limit must release the waiter independently of a tap.
+                    if mode == "limit" { throw PipelineError.inference }
+                }
+                let first = live.firstTranslation
+                let before = live.stream.cursor
+                let count = live.stream.parts
+                let stop = ProcessInfo.processInfo.systemUptime
+                let reply = try await live.finish()
+                let elapsed = ProcessInfo.processInfo.systemUptime - stop
+                guard let first, count > 0, before > 0, first < stop,
+                      let english = reply.translated, !english.isEmpty else { throw PipelineError.inference }
+                return "earlyTranslation=\(first - start) stopAt=\(stop - start) stopWait=\(elapsed) " +
+                       "before=\(before) samples=\(live.stream.cursor) beforeParts=\(count) parts=\(live.stream.parts)\n" +
+                       "source \(reply.original)\noutput \(english)"
+            }
+            await live.close()
+            return stats
+        } catch {
+            await live.close()
+            if error is CancellationError, ProcessInfo.processInfo.environment["KAT_LIVE_MODE"] == "cancel",
+               current == nil { return "cancelled without reply" }
+            throw error
+        }
+    }
+    #endif
 
     func close() async {
         cancel()
         await previewTask?.value
-        if let recognizer { await recognizer.unload() }
-        recognizer = nil
+        await stream.unload()
+        previewTask = nil
         sink = nil
-        draft = ""
         if Self.current === self { Self.current = nil }
     }
 }

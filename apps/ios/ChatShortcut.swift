@@ -58,7 +58,7 @@ struct ChatTranslateReply: AppIntent {
         return target
     }
 
-    @MainActor private static func translate(_ text: String, languages: LanguageSelection) async throws -> String {
+    @MainActor static func translate(_ text: String, languages: LanguageSelection) async throws -> String {
         try Task.checkCancellation()
         let target = try destination(languages)
         let pack = PackageDownloadCoordinator.shared.vox

@@ -91,6 +91,23 @@ final class RecordingSink: @unchecked Sendable {
             }
         }
     }
+    #if KAT_CHAT_SHORTCUT
+    // Read the audio and detector watermark together on the conversion queue.
+    // The sample count includes trailing quiet, unlike speechEnd().
+    func dictationWindow(from start: Int) async -> (samples: [Float], speechEnd: Int, pause: Int?) {
+        await withCheckedContinuation { result in
+            queue.async {
+                let end = min(self.buffer.samples.count, start + DictationSegmenter.lookaheadSamples)
+                let samples = start < end ? Array(self.buffer.samples[start..<end]) : []
+                // Quiet confirmation arrives one second after the last voiced
+                // frame. Cut inside that gap, before a new word can start.
+                let pause = self.detector.latestBoundaryEndsInSilence
+                    ? self.detector.latestBoundary.map { $0 - start - 8_000 } : nil
+                result.resume(returning: (samples, self.detector.lastSpeechEnd, pause))
+            }
+        }
+    }
+    #endif
     func speechEnd() async -> Int { await withCheckedContinuation { c in queue.async { c.resume(returning: self.detector.lastSpeechEnd) } } }
     func finish() async throws -> CapturedAudio {
         try await withCheckedThrowingContinuation { continuation in

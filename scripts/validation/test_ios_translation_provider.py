@@ -78,7 +78,7 @@ class TranslationProviderProject(unittest.TestCase):
                     for file in objects[phase]["files"]
                     if "fileRef" in objects[file]
                 ]
-                for filename in ["ChatKeyboardDetector.swift", "ChatShortcut.swift", "ChatFixture.swift", "RussianDictation.swift", "ChatRecording.swift"]:
+                for filename in ["ChatKeyboardDetector.swift", "ChatShortcut.swift", "ChatFixture.swift", "RussianDictation.swift", "ChatRecording.swift", "ChatDictationStream.swift"]:
                     self.assertEqual(any(Path(path).name == filename for path in sources),
                                      chat and name == "OfflineTranslator")
                 for config in settings(name):

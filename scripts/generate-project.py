@@ -21,7 +21,7 @@ def application_files():
             parts = file.relative_to(root/folder).parts
             if any(p.startswith('.') for p in parts): continue
             if any(p in {'tests', 'widget', 'TranslationProvider', 'Config', 'Shared', 'build'} or p.endswith('.xcodeproj') for p in parts): continue
-            if file.name in ('ChatShortcut.swift', 'ChatKeyboardDetector.swift', 'ChatFixture.swift', 'RussianDictation.swift', 'ChatRecording.swift') and os.environ.get('KAT_CHAT_SHORTCUT') != '1':
+            if file.name in ('ChatShortcut.swift', 'ChatKeyboardDetector.swift', 'ChatFixture.swift', 'RussianDictation.swift', 'ChatRecording.swift', 'ChatDictationStream.swift') and os.environ.get('KAT_CHAT_SHORTCUT') != '1':
                 continue
             yield file
 for file in sorted(application_files()):

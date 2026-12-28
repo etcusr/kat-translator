@@ -349,31 +349,31 @@
         }
       }
     },
-    "Для черновика во время записи нужны доступ Kat к микрофону и эфиры активности. Если они недоступны, звук запишут «Команды» и текст появится после остановки.": {
+    "Когда Kat записывает звук, в черновике видны последние слова и перевод законченных фраз. Нужны доступ к микрофону и эфиры активности. Если звук записывают «Команды», текст появится после остановки.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для черновика во время записи нужны доступ Kat к микрофону и эфиры активности. Если они недоступны, звук запишут «Команды» и текст появится после остановки."
+            "value": "Когда Kat записывает звук, в черновике видны последние слова и перевод законченных фраз. Нужны доступ к микрофону и эфиры активности. Если звук записывают «Команды», текст появится после остановки."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A live draft requires microphone access and Live Activities for Kat. If unavailable, Shortcuts records the audio and the text appears after you stop."
+            "value": "When Kat records, the draft shows your latest words and translates completed phrases. Allow microphone access and Live Activities. When Shortcuts records, the text appears after you stop."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para ver el borrador en directo, Kat necesita acceso al micrófono y actividades en directo. Si no están disponibles, Atajos graba el audio y el texto aparece al detener la grabación."
+            "value": "Cuando Kat graba, el borrador muestra las últimas palabras y la traducción de las frases completas. Permite el acceso al micrófono y las actividades en directo. Si graba Atajos, el texto aparece al terminar."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Canlı taslak için Kat’in mikrofon erişimine ve Canlı Etkinliklere ihtiyacı vardır. Bunlar kullanılamıyorsa sesi Kestirmeler kaydeder ve metin kayıt durduğunda görünür."
+            "value": "Kat kayıt yaparken taslakta son sözleriniz ve tamamlanan ifadelerin çevirisi görünür. Mikrofon erişimine ve Canlı Etkinliklere izin verin. Sesi Kestirmeler kaydederse metin kayıt durduğunda görünür."
           }
         }
       }

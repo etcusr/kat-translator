@@ -59,6 +59,17 @@ import UIKit
                 _ = try await store.verifyAndInstall(stagingURL: temp, model: pack.descriptor)
             }
             record("model")
+            if ProcessInfo.processInfo.environment["KAT_LIVE_CHAT_TEST"] == "1" {
+                guard #available(iOS 26.0, *) else { record("FAIL requires iOS 26"); return }
+                if let expected = ProcessInfo.processInfo.environment["KAT_EXPECT_ASR"] {
+                    let actual = try await RussianDictation.selectedModel()
+                    guard actual.id == expected else { record("FAIL model " + actual.id); return }
+                }
+                let metrics = try await ChatRecording.testLive()
+                record(metrics)
+                record("PASS")
+                return
+            }
             if ProcessInfo.processInfo.environment["KAT_CHAT_REPLY_FIXTURE"] == "1" {
                 let selected = try await RussianDictation.selectedModel()
                 guard selected.id == ProcessInfo.processInfo.environment["KAT_EXPECT_ASR"] else {
