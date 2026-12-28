@@ -1348,5 +1348,180 @@
     "en": "Fast preview model: 25 languages, one recording up to 30 seconds with an explicitly chosen language. No automatic language detection. In Quick Setup you can compare Fluid with other downloaded recognizers for Russian and Ukrainian on compatible devices; manual choices remain. For long or uncertain recognition, Auto uses another verified installed recognizer if available.",
     "es": "Modelo rápido preliminar: 25 idiomas, grabaciones de hasta 30 segundos con idioma explícito. No detecta el idioma automáticamente. En Configuración rápida puedes comparar Fluid con otros reconocedores descargados para ruso y ucraniano en dispositivos compatibles. Se conservan las elecciones manuales. Para grabaciones largas o inciertas, Auto usa otro reconocedor validado instalado si está disponible.",
     "tr": "Hızlı önizleme modeli: 25 dil, açıkça seçilen dilde 30 saniyeye kadar kayıt. Otomatik dil algılama yok. Hızlı Kurulumda uyumlu cihazlarda Rusça ve Ukraynaca için Fluid'i diğer indirilmiş modellerle karşılaştırabilirsiniz. Manuel seçimler korunur. Uzun veya belirsiz kayıtlarda Otomatik mod varsa başka doğrulanmış yüklü bir model kullanır."
+  },
+  "Клавиатура Kat": {
+    "en": "Kat keyboard",
+    "es": "Teclado Kat",
+    "tr": "Kat klavyesi"
+  },
+  "Как и любая клавиатура, Kat имеет доступ к тому, что вы вводите. Для перевода Kat читает выделение или весь черновик только по нажатию. В полях пароля диктовка и перевод отключены.": {
+    "en": "Like any keyboard, Kat can see what you type. It only reads your selection or the whole draft for translation when you tap a translation button. Dictation and translation are off in password fields.",
+    "es": "Como cualquier teclado, Kat tiene acceso a lo que escribes. Solo lee la selección o el borrador completo cuando pulsas un botón de traducción. El dictado y la traducción se desactivan en los campos de contraseña.",
+    "tr": "Her klavye gibi Kat da yazdıklarınıza erişebilir. Seçili metni veya taslağın tamamını yalnızca çeviri düğmesine dokunduğunuzda okur. Parola alanlarında dikte ve çeviri kapalıdır."
+  },
+  "Включить Kat в Android": {
+    "en": "Enable Kat in Android",
+    "es": "Activar Kat en Android",
+    "tr": "Android’de Kat’ı etkinleştir"
+  },
+  "Клавиатура Kat включена": {
+    "en": "Kat keyboard is enabled",
+    "es": "El teclado Kat está activado",
+    "tr": "Kat klavyesi etkin"
+  },
+  "Выбрать клавиатуру": {
+    "en": "Choose keyboard",
+    "es": "Elegir teclado",
+    "tr": "Klavye seç"
+  },
+  "Включите Kat в настройках клавиатур Android и вернитесь сюда.": {
+    "en": "Enable Kat in Android’s keyboard settings, then come back here.",
+    "es": "Activa Kat en los ajustes de teclados de Android y vuelve aquí.",
+    "tr": "Android klavye ayarlarında Kat’ı etkinleştirin ve buraya dönün."
+  },
+  "Выберите Kat для ввода в чате. Чтобы вернуться к привычной клавиатуре, выберите её в том же списке.": {
+    "en": "Choose Kat to type in a chat. To switch back, choose your usual keyboard from the same list.",
+    "es": "Elige Kat para escribir en el chat. Para volver a tu teclado habitual, selecciónalo en la misma lista.",
+    "tr": "Sohbette yazmak için Kat’ı seçin. Önceki klavyenize dönmek için aynı listeden o klavyeyi seçin."
+  },
+  "Откройте настройки клавиатуры вручную в настройках Android.": {
+    "en": "Open keyboard settings manually in Android settings.",
+    "es": "Abre los ajustes de teclado desde los ajustes de Android.",
+    "tr": "Android ayarlarından klavye ayarlarını açın."
+  },
+  "Микрофон нужен только для диктовки. Набирать и переводить текст можно без него.": {
+    "en": "The microphone is only needed for dictation. You can type and translate without it.",
+    "es": "El micrófono solo se necesita para dictar. Puedes escribir y traducir sin él.",
+    "tr": "Mikrofon yalnızca dikte için gereklidir. Mikrofon olmadan da yazabilir ve çeviri yapabilirsiniz."
+  },
+  "Микрофон для диктовки": {
+    "en": "Microphone for dictation",
+    "es": "Micrófono para dictar",
+    "tr": "Dikte için mikrofon"
+  },
+  "Диктовка и перевод": {
+    "en": "Dictation and translation",
+    "es": "Dictado y traducción",
+    "tr": "Dikte ve çeviri"
+  },
+  "Клавиатура работает на устройстве. Скачайте в Kat модели распознавания речи и перевода. Выберите язык перевода на главном экране Kat.": {
+    "en": "The keyboard runs on your device. Download the speech recognition and translation models in Kat. Choose the target language on Kat’s main screen.",
+    "es": "El teclado funciona en tu dispositivo. Descarga los modelos de reconocimiento de voz y traducción en Kat. Elige el idioma de destino en la pantalla principal de Kat.",
+    "tr": "Klavye cihazınızda çalışır. Konuşma tanıma ve çeviri modellerini Kat’ta indirin. Hedef dili Kat’ın ana ekranından seçin."
+  },
+  "Проведите по пробелу влево или вправо, чтобы сменить русскую раскладку на английскую и обратно. Язык перевода останется прежним.": {
+    "en": "Swipe left or right on the space bar to switch between Russian and English layouts. The target language stays the same.",
+    "es": "Desliza el dedo a la izquierda o a la derecha sobre la barra espaciadora para cambiar entre los teclados ruso e inglés. El idioma de destino no cambia.",
+    "tr": "Rusça ve İngilizce klavye düzenleri arasında geçiş yapmak için boşluk tuşunu sola veya sağa kaydırın. Hedef dil değişmez."
+  },
+  "Нажмите на оригинал или перевод, чтобы вставить его в чат. Сообщение отправляете вы.": {
+    "en": "Tap the original or the translation to insert it in the chat. You decide when to send it.",
+    "es": "Toca el original o la traducción para insertarlo en el chat. Tú decides cuándo enviarlo.",
+    "tr": "Sohbete eklemek için asıl metne veya çeviriye dokunun. Mesajı siz gönderirsiniz."
+  },
+  "Диктовка": {
+    "en": "Dictation",
+    "es": "Dictado",
+    "tr": "Dikte"
+  },
+  "Перевести всё": {
+    "en": "Translate all",
+    "es": "Traducir todo",
+    "tr": "Tümünü çevir"
+  },
+  "Выделение": {
+    "en": "Selection",
+    "es": "Selección",
+    "tr": "Seçim"
+  },
+  "Предыдущая клавиатура": {
+    "en": "Previous keyboard",
+    "es": "Teclado anterior",
+    "tr": "Önceki klavye"
+  },
+  "Сменить раскладку": {
+    "en": "Switch layout",
+    "es": "Cambiar distribución",
+    "tr": "Düzeni değiştir"
+  },
+  "Пробел": {
+    "en": "Space",
+    "es": "Espacio",
+    "tr": "Boşluk"
+  },
+  "Стереть": {
+    "en": "Delete",
+    "es": "Borrar",
+    "tr": "Sil"
+  },
+  "Новая строка": {
+    "en": "New line",
+    "es": "Nueva línea",
+    "tr": "Yeni satır"
+  },
+  "Стоп": {
+    "en": "Stop",
+    "es": "Parar",
+    "tr": "Durdur"
+  },
+  "Распознаю…": {
+    "en": "Transcribing…",
+    "es": "Transcribiendo…",
+    "tr": "Yazıya dökülüyor…"
+  },
+  "Вставить": {
+    "en": "Insert",
+    "es": "Insertar",
+    "tr": "Ekle"
+  },
+  "Дайте доступ к микрофону в Kat → Настройки → Клавиатура Kat.": {
+    "en": "Allow microphone access in Kat → Settings → Kat keyboard.",
+    "es": "Permite el acceso al micrófono en Kat → Ajustes → Teclado Kat.",
+    "tr": "Kat → Ayarlar → Kat klavyesi bölümünde mikrofon erişimine izin verin."
+  },
+  "Не удалось начать запись. Проверьте микрофон.": {
+    "en": "Couldn’t start recording. Check your microphone.",
+    "es": "No se pudo iniciar la grabación. Comprueba el micrófono.",
+    "tr": "Kayıt başlatılamadı. Mikrofonu kontrol edin."
+  },
+  "Нет текста. Проверьте выделение или длину черновика (до 4096 знаков).": {
+    "en": "No text. Check the selection or draft length (up to 4096 characters).",
+    "es": "No hay texto. Revisa la selección o la extensión del borrador (máximo 4096 caracteres).",
+    "tr": "Metin yok. Seçimi veya taslağın uzunluğunu kontrol edin (en fazla 4096 karakter)."
+  },
+  "Не удалось распознать речь. Проверьте модель в Kat.": {
+    "en": "Couldn’t recognize speech. Check the model in Kat.",
+    "es": "No se pudo reconocer la voz. Comprueba el modelo en Kat.",
+    "tr": "Konuşma tanınamadı. Kat’taki modeli kontrol edin."
+  },
+  "Не удалось перевести. Проверьте модель в Kat.": {
+    "en": "Couldn’t translate. Check the model in Kat.",
+    "es": "No se pudo traducir. Comprueba el modelo en Kat.",
+    "tr": "Çeviri yapılamadı. Kat’taki modeli kontrol edin."
+  },
+  "Поле изменилось или недоступно. Попробуйте ещё раз.": {
+    "en": "The field changed or is unavailable. Try again.",
+    "es": "El campo ha cambiado o no está disponible. Inténtalo de nuevo.",
+    "tr": "Alan değişti veya kullanılamıyor. Tekrar deneyin."
+  },
+  "В этом поле доступны только обычные клавиши.": {
+    "en": "Only regular keys work in this field.",
+    "es": "Solo puedes usar las teclas normales en este campo.",
+    "tr": "Bu alanda yalnızca normal tuşlar kullanılabilir."
+  },
+  "Нет речи. Попробуйте ещё раз.": {
+    "en": "No speech detected. Try again.",
+    "es": "No se detectó voz. Inténtalo de nuevo.",
+    "tr": "Konuşma algılanmadı. Tekrar deneyin."
+  },
+  "Символы": {
+    "en": "Symbols",
+    "es": "Símbolos",
+    "tr": "Simgeler"
+  },
+  "Регистр": {
+    "en": "Shift",
+    "es": "Mayús",
+    "tr": "Üst karakter"
   }
 }

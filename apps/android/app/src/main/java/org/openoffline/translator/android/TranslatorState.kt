@@ -220,15 +220,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     val systemRecognitionAvailable get()=android.os.Build.VERSION.SDK_INT>=33 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(getApplication())
     val packages=PackageDownloads.repository(app)
     var allowCellular by mutableStateOf(DownloadAccess.allowCellular(app));private set
-    var languageSetup by mutableStateOf(PackageLanguageSetup(prefs.getString("setup.primary","ru")!!,prefs.getString("setup.targets","en")!!.split(",").filter { it.isNotBlank() },prefs.getBoolean("setup.recognition",true),prefs.getBoolean("setup.speech",true),prefs.getString("setup.extraPrimaries","")!!.split(",").filter { it.isNotBlank() }));private set
+    var languageSetup by mutableStateOf(readLanguageSetup(prefs));private set
     fun changeAllowCellular(v:Boolean) { allowCellular=v;DownloadAccess.setAllowCellular(getApplication(),v) }
     fun saveLanguageSetup(setup:PackageLanguageSetup) {
         languageSetup=setup
         prefs.edit().putString("setup.primary",setup.primaryId).putString("setup.targets",setup.targetIds.joinToString(",")).putBoolean("setup.recognition",setup.recognition).putBoolean("setup.speech",setup.speech).putString("setup.extraPrimaries",setup.extraPrimaryIds.joinToString(",")).apply()
     }
-    private val translationPlanId get() = if (translationModel == AUTO_TRANSLATION) {
-        if (strongDevice) PackageLanguageSetup.AUTO_STRONG else PackageLanguageSetup.AUTO_COMPACT
-    } else packageIdFor(translationModel)
+    private val translationPlanId get() = translationPlanIdFor(translationModel, strongDevice)
     private val totalMemory = ActivityManager.MemoryInfo().also {
         app.getSystemService(ActivityManager::class.java).getMemoryInfo(it)
     }.totalMem
@@ -264,30 +262,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         calibrationSetupVisible=false
         calibrationCancelled.set(true);probeCancelled.set(true);calibrationPending.clear()
     }
-    private fun calibrationCandidates(from:String):List<OfflinePackage> {
-        val installed=packages.catalog.filter { it.category==PackageCategory.RECOGNITION && it.supports(from) &&
-            it.unavailableReason==null && packages.installedPath(it.id)!=null }
-        val baseline=baselineRecognitionPackageId(from,"automatic")
-        return installed.filter {
-            when(it.backend) {
-                "tinyasr" -> it.id==baseline || installed.none { other->other.id==baseline && other.backend=="tinyasr" }
-                "gigaam" -> from=="ru"
-                "parakeet" -> from=="en" && it.id=="parakeet-v2-en-int8"
-                "whisper" -> fluidDeviceEligible && it.id==RecognitionRouting.whisperIds.firstOrNull { id->installed.any { model->model.id==id } }
-                FluidExperimentPackage.BACKEND -> fluidDeviceEligible && from in RecognitionRouting.fluidAutoLanguages
-                else -> false
-            }
-        }.sortedWith(compareBy<OfflinePackage> { if(it.id==baseline)0 else when(it.backend) {
-            "tinyasr"->1;FluidExperimentPackage.BACKEND->2;"gigaam","parakeet"->3;else->4
-        }}.thenBy { it.id }).distinctBy { it.backend }.take(4)
-    }
-    internal fun savedCalibration(from:String):CalibrationResult? {
+    private fun recognitionPlan(): LocalRecognitionPlan {
         calibrationRevision
-        if(from !in CalibrationPolicy.languages || !packages.restored.value)return null
-        val models=calibrationCandidates(from)
-        if(models.size<2)return null
-        return calibration.cachedCompatible(from,totalMemory,models,whisperDateTimeRepair)
+        return LocalRecognitionPlan(packages, languageSetup, target, totalMemory, deviceProjectionGflops,
+            memorySaving, translationPlanId, setupRecognizer, whisperDateTimeRepair, calibration)
     }
+    private fun calibrationCandidates(from: String) = recognitionPlan().calibrationCandidates(from)
+    internal fun savedCalibration(from: String) = recognitionPlan().savedCalibration(from)
     internal fun canTestRecognition(from:String)=from in CalibrationPolicy.languages && fluidDeviceEligible &&
         packages.restored.value && calibrationCandidates(from).size>=2
     private fun calibrationSafe():Boolean {
@@ -476,7 +457,6 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         packages.catalog.any { it.id == PackageCatalog.VOX_ID }
     ) "vox" else "index"
     val indexModel get()=effectiveModel in PackageCatalog.INDEX_MODELS
-    private fun packageIdFor(model:String) = checkNotNull(translationPackageFor(model))
     private var engineModel:String?=null
     val mtpActive get()=effectiveModel=="index" && mtp
     var status by mutableStateOf(""); private set
@@ -1701,43 +1681,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
             if(warmedEngine!==runtime && !session.cancelled) { runtime.translate(IndexRequest("Hello.",session.target));warmedEngine=runtime }
         } catch(_:Exception) { /* The phrase path reports real failures. */ }
     }
-    /** GigaAM spells numbers out; dates and clock times become digits, as Whisper writes them, before translation. */
-    private fun spokenNumbers(text:String,language:String)=if(language=="ru")RussianSpokenNumbers.normalize(text) else text
-    private fun recognitionPackageId(from: String): String? {
-        val baseline=baselineRecognitionPackageId(from)
-        val fixed=RecognitionRouting.isFixedVoiceRequest(mode,from)
-        if(automaticRecognitionRequested && fixed && fluidDeviceEligible) {
-            // Separate fixed-direction requests (including two microphone buttons)
-            // remain exactly the same when two-way is enabled. Whisper alone may
-            // enter the distinct automatic language-detection path.
-            savedCalibration(from)?.let { profile ->
-                return profile.winner?.takeIf { id -> packages.installedPath(id)!=null &&
-                    packages.catalog.any { it.id==id && it.supports(from) && it.unavailableReason==null } }
-            }
-        }
-        return if(RecognitionRouting.fluidAutoCandidate(if(automaticRecognitionRequested)"automatic" else setupRecognizer,from,
-                fixed,fluidDeviceEligible,
-                packages.restored.value && packages.installedPath(FluidExperimentPackage.ID)!=null,
-                baseline,baseline!=null && packages.installedPath(baseline)!=null)) FluidExperimentPackage.ID else baseline
-    }
-    private fun baselineRecognitionPackageId(from: String,choice:String=setupRecognizer): String? {
-        val scope = languageSetup.withActivePair(from, target).languages
-        val installed = if (from == "en") TinySpeechPack.entries.mapNotNull { pack ->
-            pack.id.takeIf { from in pack.languages && packages.installedPath(it) != null }
-        }.toSet() else emptySet()
-        val selected = policy(choice)
-        val desired = RecognitionRouting.compatibleId(packages.catalog, from, selected, translationPlanId,
-            scope, installed, choice=="automatic")
-        if (choice=="automatic" && packages.restored.value) {
-            if (desired != null && packages.installedPath(desired)==null) {
-                val compact = RecognitionRouting.resolveId(from,"tinyasr",translationPlanId,scope,installed)
-                listOfNotNull(RecognitionRouting.requiredId("auto"),compact,RecognitionRouting.requiredId(from))
-                    .firstOrNull { id -> packages.installedPath(id)!=null &&
-                        packages.catalog.any { it.id==id && it.supports(from) } }?.let { return it }
-            }
-        }
-        return desired
-    }
+    private fun recognitionPackageId(from: String) = recognitionPlan().recognitionPackageId(from, mode)
+    private fun baselineRecognitionPackageId(from: String, choice: String = setupRecognizer) =
+        recognitionPlan().baselineRecognitionPackageId(from, choice)
     private fun tinyDetector() = getApplication<Application>().assets.open(TinySpeechPack.VAD).use { it.readBytes() }
     /** The live path never overrides the model used for import or complete-record verification. */
     private fun liveRecognition(from:String):String?=recognitionPackageId(from)?.takeIf { id ->
@@ -1746,14 +1692,7 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     private fun automaticRecognition(from: String) = if (setupRecognizer in setOf("automatic", "classic", "tinyasr"))
         recognitionPackageId(from) else null
     val automaticRecognitionPackage get()=automaticRecognition(currentSource)?.let { id -> packages.catalog.first { it.id==id } }
-    private fun verifiedFluidFallbacks(from:String):Set<String> {
-        val failed=savedCalibration(from)?.scores?.filterNot(CalibrationPolicy::qualified)?.map{it.id}.orEmpty().toSet()
-        return packages.catalog.filter { it.id !in failed &&
-        it.category==PackageCategory.RECOGNITION && it.id!=FluidExperimentPackage.ID &&
-            it.backend in setOf("tinyasr","whisper","gigaam","parakeet") && it.supports(from) &&
-            it.unavailableReason==null && packages.installedPath(it.id)!=null
-    }.map { it.id }.toSet()
-    }
+    private fun verifiedFluidFallbacks(from: String) = recognitionPlan().verifiedFluidFallbacks(from)
     private fun useSystemRecognition()=recognitionPreference=="system"
     private fun requireFluidMemory() {
         val info=ActivityManager.MemoryInfo();getApplication<Application>().getSystemService(ActivityManager::class.java).getMemoryInfo(info)
@@ -1841,30 +1780,14 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         }
         val result=packages.acquire(pack.id).use {
             checkCancelled()
-            val result=if(pack.backend==FluidExperimentPackage.BACKEND) {
-                requireFluidMemory()
-                media.transcribeFluidSpeechPro(path.path,samples,from) { cancelled.get() || closed.get() }
-            } else if (pack.backend == "tinyasr") {
-                media.transcribeTiny(TinySpeechPack.fromId(pack.id), path.path, ::tinyDetector, samples, from) {
+            if (pack.backend == FluidExperimentPackage.BACKEND) requireFluidMemory()
+            try {
+                media.recognizeInstalled(getApplication(), pack, path, samples, from, whisperDateTimeRepair) {
                     cancelled.get() || closed.get()
-                }
-            } else if(pack.backend in setOf("gigaam","parakeet")) {
-                val vad=File(getApplication<Application>().noBackupFilesDir,"silero_vad.onnx")
-                if(!vad.isFile)getApplication<Application>().assets.open("silero_vad.onnx").use { input -> vad.outputStream().use { input.copyTo(it) } }
-                try {
-                    (if(pack.backend=="parakeet")media.transcribeParakeet(path.path,samples,vad.path,from) { cancelled.get() || closed.get() }
-                    else media.transcribeGigaAM(path.path,samples,vad.path) { cancelled.get() || closed.get() }.let { it.copy(text=spokenNumbers(it.text,it.language)) }).also {
-                        media.recognitionRuntime?.let { activeTiming?.recognitionRuntime(it) }
-                    }
-                }
-                finally { if(!retainMediaModels())releaseRecognition() }
-            } else if(pack.backend=="omnilingual") {
-                val model=findFile(path) { it.extension=="onnx" };val tokens=findFile(path) { it.name=="tokens.txt" }
-                media.transcribeOmnilingual(model.path,tokens.path,samples,from) { cancelled.get() || closed.get() }
-            } else { val model=if(path.isFile)path else findFile(path) { it.extension=="bin" };media.transcribe(model.path,samples,pack.runtimeLanguage(from),whisperDateTimeRepair) { cancelled.get() || closed.get() } }
-            if(pack.backend !in setOf("gigaam","parakeet"))
-                media.recognitionRuntime?.let { activeTiming?.recognitionRuntime(it) }
-            result
+                }.also { media.recognitionRuntime?.let { activeTiming?.recognitionRuntime(it) } }
+            } finally {
+                if (pack.backend in setOf("gigaam", "parakeet") && !retainMediaModels()) releaseRecognition()
+            }
         }
         if(pack.backend==FluidExperimentPackage.BACKEND && automaticRecognitionRequested &&
             org.openoffline.translator.inference.FluidSpeechExperiment.requiresReview(from,result.text)) {
@@ -2294,4 +2217,132 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         trimMemory(releaseTranslation=true)
     }
     override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);recorder.stop();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
+}
+
+internal fun readLanguageSetup(prefs: android.content.SharedPreferences) = PackageLanguageSetup(
+    prefs.getString("setup.primary", "ru")!!,
+    prefs.getString("setup.targets", "en")!!.split(",").filter { it.isNotBlank() },
+    prefs.getBoolean("setup.recognition", true),
+    prefs.getBoolean("setup.speech", true),
+    prefs.getString("setup.extraPrimaries", "")!!.split(",").filter { it.isNotBlank() },
+)
+
+internal fun translationPlanIdFor(model: String, strongDevice: Boolean): String =
+    if (model != AUTO_TRANSLATION) checkNotNull(translationPackageFor(model))
+    else if (strongDevice) PackageLanguageSetup.AUTO_STRONG else PackageLanguageSetup.AUTO_COMPACT
+
+/** The app and keyboard must agree on explicit selections, installed alternatives and measured quality. */
+internal class LocalRecognitionPlan(
+    private val packages: PackageRepository,
+    private val languageSetup: PackageLanguageSetup,
+    private val target: String,
+    private val totalMemory: Long,
+    private val projectionGflops: Float,
+    private val memorySaving: Boolean,
+    private val translationPlanId: String,
+    private val setupRecognizer: String,
+    private val whisperDateTimeRepair: Boolean,
+    private val calibration: RecognitionCalibration,
+) {
+    private val automaticRecognitionRequested = setupRecognizer == "automatic"
+    private val fluidDeviceEligible = !memorySaving && totalMemory >= 5_500_000_000L
+
+    fun calibrationCandidates(from:String):List<OfflinePackage> {
+        val installed=packages.catalog.filter { it.category==PackageCategory.RECOGNITION && it.supports(from) &&
+            it.unavailableReason==null && packages.installedPath(it.id)!=null }
+        val baseline=baselineRecognitionPackageId(from,"automatic")
+        return installed.filter {
+            when(it.backend) {
+                "tinyasr" -> it.id==baseline || installed.none { other->other.id==baseline && other.backend=="tinyasr" }
+                "gigaam" -> from=="ru"
+                "parakeet" -> from=="en" && it.id=="parakeet-v2-en-int8"
+                "whisper" -> fluidDeviceEligible && it.id==RecognitionRouting.whisperIds.firstOrNull { id->installed.any { model->model.id==id } }
+                FluidExperimentPackage.BACKEND -> fluidDeviceEligible && from in RecognitionRouting.fluidAutoLanguages
+                else -> false
+            }
+        }.sortedWith(compareBy<OfflinePackage> { if(it.id==baseline)0 else when(it.backend) {
+            "tinyasr"->1;FluidExperimentPackage.BACKEND->2;"gigaam","parakeet"->3;else->4
+        }}.thenBy { it.id }).distinctBy { it.backend }.take(4)
+    }
+    internal fun savedCalibration(from:String):CalibrationResult? {
+        if(from !in CalibrationPolicy.languages || !packages.restored.value)return null
+        val models=calibrationCandidates(from)
+        if(models.size<2)return null
+        return calibration.cachedCompatible(from,totalMemory,models,whisperDateTimeRepair)
+    }
+
+    fun recognitionPackageId(from: String, mode: String): String? {
+        val baseline=baselineRecognitionPackageId(from)
+        val fixed=RecognitionRouting.isFixedVoiceRequest(mode,from)
+        if(automaticRecognitionRequested && fixed && fluidDeviceEligible) {
+            // Separate fixed-direction requests (including two microphone buttons)
+            // remain exactly the same when two-way is enabled. Whisper alone may
+            // enter the distinct automatic language-detection path.
+            savedCalibration(from)?.let { profile ->
+                return profile.winner?.takeIf { id -> packages.installedPath(id)!=null &&
+                    packages.catalog.any { it.id==id && it.supports(from) && it.unavailableReason==null } }
+            }
+        }
+        return if(RecognitionRouting.fluidAutoCandidate(if(automaticRecognitionRequested)"automatic" else setupRecognizer,from,
+                fixed,fluidDeviceEligible,
+                packages.restored.value && packages.installedPath(FluidExperimentPackage.ID)!=null,
+                baseline,baseline!=null && packages.installedPath(baseline)!=null)) FluidExperimentPackage.ID else baseline
+    }
+    fun baselineRecognitionPackageId(from: String,choice:String=setupRecognizer): String? {
+        val scope = languageSetup.withActivePair(from, target).languages
+        val installed = if (from == "en") TinySpeechPack.entries.mapNotNull { pack ->
+            pack.id.takeIf { from in pack.languages && packages.installedPath(it) != null }
+        }.toSet() else emptySet()
+        val selected = SpeechPolicy(totalMemory, projectionGflops, memorySaving).select(choice)
+        val desired = RecognitionRouting.compatibleId(packages.catalog, from, selected, translationPlanId,
+            scope, installed, choice=="automatic")
+        if (choice=="automatic" && packages.restored.value) {
+            if (desired != null && packages.installedPath(desired)==null) {
+                val compact = RecognitionRouting.resolveId(from,"tinyasr",translationPlanId,scope,installed)
+                listOfNotNull(RecognitionRouting.requiredId("auto"),compact,RecognitionRouting.requiredId(from))
+                    .firstOrNull { id -> packages.installedPath(id)!=null &&
+                        packages.catalog.any { it.id==id && it.supports(from) } }?.let { return it }
+            }
+        }
+        return desired
+    }
+
+    fun verifiedFluidFallbacks(from:String):Set<String> {
+        val failed=savedCalibration(from)?.scores?.filterNot(CalibrationPolicy::qualified)?.map{it.id}.orEmpty().toSet()
+        return packages.catalog.filter {
+            it.id !in failed && it.category == PackageCategory.RECOGNITION && it.id != FluidExperimentPackage.ID &&
+                it.backend in setOf("tinyasr", "whisper", "gigaam", "parakeet") && it.supports(from) &&
+                it.unavailableReason == null && packages.installedPath(it.id) != null
+        }.map { it.id }.toSet()
+    }
+}
+
+/** Caller holds the package lease. No UI, history or network operations belong in this dispatch. */
+internal fun OfflineMedia.recognizeInstalled(
+    app: Application, pack: OfflinePackage, path: File, samples: FloatArray,
+    from: String, repair: Boolean, cancelled: () -> Boolean,
+): Transcript {
+    fun find(predicate: (File) -> Boolean) = path.walkTopDown().first { it.isFile && predicate(it) }
+    return when (pack.backend) {
+        FluidExperimentPackage.BACKEND -> transcribeFluidSpeechPro(path.path, samples, from, cancelled)
+        "tinyasr" -> transcribeTiny(TinySpeechPack.fromId(pack.id), path.path,
+            { app.assets.open(TinySpeechPack.VAD).use { it.readBytes() } }, samples, from, cancelled)
+        "gigaam", "parakeet" -> {
+            val vad = File(app.noBackupFilesDir, "silero_vad.onnx")
+            synchronized(OfflineMedia::class.java) {
+                if (!vad.isFile) app.assets.open("silero_vad.onnx").use { input ->
+                    vad.outputStream().use { input.copyTo(it) }
+                }
+            }
+            if (pack.backend == "parakeet") transcribeParakeet(path.path, samples, vad.path, from, cancelled)
+            else transcribeGigaAM(path.path, samples, vad.path, cancelled).let {
+                if (it.language == "ru") it.copy(text = RussianSpokenNumbers.normalize(it.text)) else it
+            }
+        }
+        "omnilingual" -> transcribeOmnilingual(find { it.extension == "onnx" }.path,
+            find { it.name == "tokens.txt" }.path, samples, from, cancelled)
+        "whisper" -> transcribe((if (path.isFile) path else find { it.extension == "bin" }).path,
+            samples, pack.runtimeLanguage(from), repair, isCancelled = cancelled)
+        else -> error("Unsupported recognition backend")
+    }
 }

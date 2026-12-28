@@ -326,7 +326,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                                 if(original.isNotBlank()) PronunciationContent(original,state.resultTarget,state::stopPlayback)
                             }
                             "settings" -> CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) { SettingsIndex(state,::open) }
-                                "settings.plan","settings.record","settings.speech","settings.history","settings.device","settings.about" -> CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) { SettingsSheet(sheet,state,::open,retentionDraft ?: listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays),{retentionDraft=it;saveRetention(cleanup=false)}) { confirmation="history" } }
+                                "settings.plan","settings.record","settings.speech","settings.keyboard","settings.history","settings.device","settings.about" -> CompositionLocalProvider(LocalGroupBackground provides Color(0xFF2C2C2E)) { SettingsSheet(sheet,state,::open,retentionDraft ?: listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays),{retentionDraft=it;saveRetention(cleanup=false)}) { confirmation="history" } }
                             "privacy" -> Group(tr("Конфиденциальность","Privacy")) {
                                 Text(tr("В режиме «Онлайн» Kat распознаёт речь на устройстве и отправляет в ChatGPT только текст реплики. В режимах «Авто» и «Офлайн» голос переводится на устройстве. Озвучка и обработка аудиофайлов всегда локальные."))
                                 Text(tr("Разработчик Kat не получает ваши переводы."))
@@ -1029,6 +1029,7 @@ private const val settingsPrefix = "settings."
     "settings.plan" -> tr("Перевод и ChatGPT")
     "settings.record" -> tr("Управление записью")
     "settings.speech" -> tr("Распознавание речи")
+    "settings.keyboard" -> tr("Клавиатура Kat")
     "settings.history" -> tr("История переводов")
     "settings.device" -> tr("Память и диагностика")
     else -> tr("О приложении")
@@ -1067,6 +1068,7 @@ private const val settingsPrefix = "settings."
         SettingsLinks {
             SettingsLink("record", "mic", if (state.recordingMode == "hold") tr("Удержание") else tr("Нажатие"), navigate)
             SettingsLink("speech", "chart", recognizer, navigate)
+            SettingsLink("keyboard", "keyboard", "", navigate)
             SettingsLink("voices", "speaker", "", navigate, tr("Голоса и образцы"), last = true)
         }
         SettingsLinks {
@@ -1097,7 +1099,7 @@ private const val settingsPrefix = "settings."
 @Composable private fun SettingsCategoryIcon(id: String, icon: String) {
     val color = when (id) {
         "setup" -> Color(0xFF5856D6)
-        "models", "downloads" -> Color(0xFF007AFF)
+        "models", "downloads", "keyboard" -> Color(0xFF007AFF)
         "plan", "ocr", "device" -> Color(0xFF168A92)
         "record", "speech" -> Color(0xFFE84248)
         "voices", "language" -> Color(0xFF9B51CF)
@@ -1150,6 +1152,7 @@ private const val settingsPrefix = "settings."
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
         when (route) {
             "settings.plan" -> ChatPlanSettings(state)
+            "settings.keyboard" -> KatKeyboardSettings { navigate("models") }
             "settings.record" -> {
                 SettingsGroup("") {
                     MenuSetting(tr("Кнопка микрофона"),state.recordingMode,listOf("hold" to tr("Удерживать для записи"),"toggle" to tr("Нажать для старта / остановки")),"settings.recordingMode",state::changeRecordingMode)

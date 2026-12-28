@@ -12,6 +12,11 @@
     <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
     <application android:allowBackup="false" android:label="${katLabel}" android:icon="@mipmap/kat_launcher" android:roundIcon="@mipmap/kat_launcher" android:theme="@style/KatTheme" android:supportsRtl="true">
         <receiver android:name=".updates.UpdateInstallReceiver" android:exported="false"/>
+        <service android:name=".KatInputMethodService" android:label="Kat"
+            android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true">
+            <intent-filter><action android:name="android.view.InputMethod"/></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/kat_input_method"/>
+        </service>
         <service android:name=".packages.PackageDownloadService" android:exported="false" android:foregroundServiceType="dataSync" android:stopWithTask="false"/>
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share_paths"/>
