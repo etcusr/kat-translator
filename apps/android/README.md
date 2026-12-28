@@ -16,6 +16,12 @@ Install the APK over the previous official app to keep your models, voices and h
 
 Kotlin and Jetpack Compose provide Voice, Text and Camera. History and Settings are in the toolbar. Settings → Models holds the language setup, downloads and translation model picker. The signed release bundles VoxNexus MT 0.6B Q4_0. Speech packs and voices are separate downloads.
 
+## Translation during dictation in the next version
+
+Open the Kat keyboard and tap the microphone. The original and translation appear as you speak. Kat splits the recording at pauses or works in short sections when speech is continuous. Tap **Stop** to finish processing the remaining audio. Tap either result to insert the complete text. Cancel keeps the field unchanged.
+
+Android’s on-device recognizer shows each section once it is complete. Fluid Speech Pro receives sections shorter than 30 seconds. The keyboard still accepts up to ten minutes overall. The published 0.8.2 release translates after you stop.
+
 ## 0.8.2 · Kat keyboard
 
 Open **Kat → Settings → Kat keyboard**. Enable Kat in Android settings and select it for typing.
