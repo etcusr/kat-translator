@@ -2,15 +2,15 @@
 
 **English** · [Русский](README.ru.md)
 
-[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.1 (48) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.1-48)
+[Download Kat](https://etcusr.github.io/kat-translator/?language=en#download) · [Release 0.1.2 (49) and checksums](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.2-49)
 
 ## Install
 
 1. Check **Settings → System → About → System type**. Use **x64** for a 64-bit Intel or AMD PC, or **ARM64** for an Arm PC. The installer requires Windows build 19041 or newer. We tested on Windows 11 Arm, including x64 under emulation. Physical x64 PCs, microphones and speakers still need testing.
-2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.1-48-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
+2. Download the matching EXE from the official site. In PowerShell, run `Get-FileHash .\kat-translator-0.1.2-49-x64-setup.exe` with your file name and compare the result with SHA256SUMS on the release page. **These installers have no Windows code signature.** Windows may report an unknown publisher or block installation. Leave system protections enabled. Kat does not require developer certificates.
 3. Run Setup for your Windows user. The .NET runtime is included. Choose your languages in Kat. For offline translation, download Index in the model settings or import an authorized copy of VoxNexus MT 0.6B Q4_0. Kat checks the file size and SHA-256. The installer contains neither translation model. Download the speech, voice or image models you need before going offline.
 
-**In development.** Click the microphone in the main or quick window. In local mode, Kat adds to the transcript and translation while you speak. Stop recording to finish the text. Online translation starts after you stop. [How it works](../../docs/benchmarks/desktop-live-dictation-2026-12-28/README.md).
+**Live voice translation.** Click the microphone in the main or quick window. In local mode, Kat adds to the transcript and translation while you speak. Stop recording to finish the text. Online translation starts after you stop. [How it works](../../docs/benchmarks/desktop-live-dictation-2026-12-28/README.md).
 
 ## Updates and data
 
