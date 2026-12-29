@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**Windows development build after 0.1.2 (49).** JPEG orientation, reading order and overlay memory have been updated. History searches the full text and shows ten entries at a time. Text and image history writes run outside the UI thread. Auto and Offline skip inference for lists of numbers, links and email addresses. [Image, text and history checks](benchmarks/windows-images-2026-12-29/README.md).
+
 **In development · Windows.** Automatic source detection precedes local model selection. Index setup checks usable physical RAM. Alt+1 can show the original selection and cancel a request while keeping the draft. Recording and WAV storage run in the background. [Cases and checks](benchmarks/windows-routing-2026-12-29/README.md).
 
 **In development · Windows translation and speech.** [The second round of checks](benchmarks/windows-quality-2026-12-29/README.md) covers automatic detection after links and timestamps, preservation of numbers during speech recognition and indentation in translations. Editing the source now clears obsolete copy and share actions.
