@@ -1085,7 +1085,7 @@ import SwiftUI
                 (text as NSString).draw(at: NSPoint(x: 30, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 44), .foregroundColor: NSColor.black])
                 return true
             }
-            model.requestScreenImage(try XCTUnwrap(picture.tiffRepresentation))
+            model.requestScreenImage(try XCTUnwrap(picture.cgImage(forProposedRect: nil, context: nil, hints: nil)))
             XCTAssertTrue(model.importingScreenImage)
             model.activateRequestedScreenImage()
             for _ in 0..<1200 where model.importingScreenImage || !model.camera.translation.complete {
@@ -1303,6 +1303,17 @@ import SwiftUI
         XCTAssertEqual(items.first as? String, "Translated text")
         XCTAssertEqual(items.last as? URL, url)
         XCTAssertEqual(MacSharePresenter.items(text: "Text only", file: nil).count, 1)
+    }
+    func testRegionCaptureKeepsNativeDetailUpToOCRLimit() {
+        let retina = ScreenRegionCapture.pixelSize(for: CGSize(width: 940, height: 325), scale: 2)
+        XCTAssertEqual(retina.width, 1880)
+        XCTAssertEqual(retina.height, 650)
+        let wide = ScreenRegionCapture.pixelSize(for: CGSize(width: 3000, height: 2000), scale: 2)
+        XCTAssertEqual(wide.width, CameraModel.maximumPixelSize)
+        XCTAssertEqual(wide.height, 2048)
+        let tall = ScreenRegionCapture.pixelSize(for: CGSize(width: 900, height: 3600), scale: 1)
+        XCTAssertEqual(tall.width, 768)
+        XCTAssertEqual(tall.height, CameraModel.maximumPixelSize)
     }
     func testCaptureRectangleUsesLocalCoordinatesAndClipsToDisplay() {
         let bounds = CGRect(x: 0, y: 0, width: 1000, height: 700)
@@ -2018,9 +2029,9 @@ import SwiftUI
             ("The library opens at nine." as NSString).draw(at: NSPoint(x: 30, y: 110), withAttributes: [.font: NSFont.systemFont(ofSize: 40), .foregroundColor: NSColor.black])
             return true
         }
-        let data = try XCTUnwrap(picture.tiffRepresentation)
+        let snapshot = try XCTUnwrap(picture.cgImage(forProposedRect: nil, context: nil, hints: nil))
         // Capture may finish before the main window is recreated.
-        model.requestScreenImage(data)
+        model.requestScreenImage(snapshot)
         XCTAssertTrue(model.importingScreenImage)
         let window = NSWindow(contentRect: NSRect(x: 50, y: 50, width: 1000, height: 820), styleMask: .titled, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -2041,7 +2052,7 @@ import SwiftUI
         XCTAssertEqual(defaults.string(forKey: "translationTarget"), "en")
         model.languages = LanguageSelection(sourceID: "en", targetID: "fr", automaticRequested: false)
         // A second capture while Image is already selected must still import.
-        model.requestScreenImage(data)
+        model.requestScreenImage(snapshot)
         for _ in 0..<2400 where model.importingScreenImage || model.camera.recognizing || model.camera.translation.working { try await Task.sleep(for: .milliseconds(25)) }
         XCTAssertEqual(model.screenImageRequestID, 2)
         XCTAssertTrue(model.camera.translation.complete)
@@ -2083,13 +2094,13 @@ import SwiftUI
         model.integration = MacIntegration(model:model,quickPreferences:MacQuickWindowPreferences(defaults:defaults))
         var copied:[String] = []
         model.integration.quickCopy = { copied.append($0); return true }
-        func picture(_ text:String) throws -> Data {
+        func picture(_ text:String) throws -> CGImage {
             let image = NSImage(size:NSSize(width:900,height:250),flipped:false) { rect in
                 NSColor.white.setFill();rect.fill()
                 (text as NSString).draw(at:NSPoint(x:28,y:108),withAttributes:[.font:NSFont.systemFont(ofSize:40),.foregroundColor:NSColor.black])
                 return true
             }
-            return try XCTUnwrap(image.tiffRepresentation)
+            return try XCTUnwrap(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
         }
         model.requestScreenImage(try picture("The library opens at nine."))
         model.activateRequestedScreenImage()

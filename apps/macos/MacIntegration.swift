@@ -880,10 +880,10 @@ extension AudioRecorder: MacQuickAudioCapture {
             switch result {
             case .success(nil): break
             case .failure(let error): self.showMessage(error.localizedDescription)
-            case .success(let data?):
+            case .success(let image?):
                 guard !self.unavailable else { self.busyNotice(); return }
                 self.showMain?()
-                model.requestScreenImage(data)
+                model.requestScreenImage(image)
             }
         }
     }

@@ -243,13 +243,13 @@ import OfflineCore
     @Published private(set) var screenImageRequestID = 0
     @Published private(set) var importingScreenImage = false
     private var screenImageTask: Task<Void, Never>?
-    private var pendingScreenImage: (data: Data, languages: LanguageSelection, generation: Int)?
-    func requestScreenImage(_ data: Data) {
+    private var pendingScreenImage: (image: CGImage, languages: LanguageSelection, generation: Int)?
+    func requestScreenImage(_ image: CGImage) {
         guard !isShuttingDown, !externalOperation, !session.isBusy, !recorder.isRecording,
               !recorder.starting, !finishing, !importingAudio, !changingTranslation,
               !camera.recognizing, !camera.opening, !camera.translation.working else { return }
         // Screen captures use the direction selected in the main window.
-        pendingScreenImage = (data, languages, camera.router.generation)
+        pendingScreenImage = (image, languages, camera.router.generation)
         importingScreenImage = true; externalOperation = true
         screenImageRequestID += 1
     }
@@ -262,7 +262,7 @@ import OfflineCore
             languages = request.languages
             await openCamera()
             guard !Task.isCancelled, !isShuttingDown, request.generation == camera.router.generation else { return }
-            camera.importData(request.data)
+            camera.importPixels(request.image)
         }
     }
     #endif
