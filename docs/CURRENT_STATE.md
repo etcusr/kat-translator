@@ -2,6 +2,10 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · In development.** Choose your main language in Settings → Quick setup on Mac, iPhone, iPad, Android or Windows. Kat suggests a supported device language until you save your choice. Changing the translation pair, detecting a source or checking required packages leaves your saved main language in place.
+
+On Mac and iOS, offline image translation can now identify a predominantly uppercase caption among smaller labels. For a Spanish image, choose Auto → Russian or Spanish ↔ Russian. Close lines of a centred caption can be translated together. The detected language and the quality of the translation are separate checks.
+
 **29 December 2026 · Mac 1.6.6 (141).** [Direct](publication/macos-direct-1.6.6-2026-12-29.md) is available through Sparkle and the website. [Mac App Store](publication/macos-1.6.6-2026-12-29.md) · WAITING_FOR_REVIEW · 2026-12-29 12:30 UTC.
 
 **29 December 2026 · [iOS 1.6.6 (155)](publication/ios-1.6.6-2026-12-29.md).** Submitted to Apple at 11:53 UTC. App Store Connect confirmed Waiting for Review with automatic release after approval. The previous public version was 1.6.5 (154). The development package updated 1.6.4 (150) on an iPhone 17 Pro in place. Launch, preferences, the empty history index and all 49 model and package verification records were checked.

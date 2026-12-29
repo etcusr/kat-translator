@@ -674,12 +674,12 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun LanguageSetupSheet(state:TranslatorState,done:()->Unit) {
+@Composable internal fun LanguageSetupSheet(state:TranslatorState,prepareCurrentPair:Boolean = false,done:()->Unit) {
     DisposableEffect(state) {
         state.enterCalibrationSetup()
         onDispose {state.leaveCalibrationSetup()}
     }
-    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.pairSource.takeUnless { id -> id=="auto" } ?: state.cameraSource,state.target)) }
+    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup) }
     var started by rememberSaveable { mutableStateOf(false) }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
     // Auto assembles translation by device class; an explicit choice is downloaded as selected.
@@ -688,11 +688,24 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     // Rechecking hides both language lists while the probe runs. Keep their filters with the draft.
     val primaryQuery = rememberSaveable { mutableStateOf("") }
     val targetQuery = rememberSaveable { mutableStateOf("") }
-    val plan = state.setupPlan(setup, recognizer)
+    // A missing model in the workspace calls for a package plan for that
+    // pair, never a change to the user's chosen primary or working direction.
+    val pairSource = state.pairSource.takeUnless { it == "auto" } ?: state.cameraSource
+    val scope = if (prepareCurrentPair) setup.forPairDownload(pairSource, state.target) else setup
+    val plan = state.setupPlan(scope, recognizer)
     val progress=plan.summary(states)
+    fun applyDraft() {
+        val saved = state.languageSetup
+        val switchPair = !prepareCurrentPair && (!state.setupCompleted ||
+            setup.primaryId != saved.primaryId || setup.targetIds != saved.targetIds)
+        state.applyLanguageSetup(setup, recognizer)
+        if (switchPair) {
+            state.chooseLanguage(setup.primaryId, true)
+            setup.targetIds.firstOrNull { it !in setup.primaryIds }?.let { state.chooseLanguage(it, false) }
+        }
+    }
     val download=rememberPackageDownload(state) {
-        state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
-        setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
+        applyDraft()
         started=true
     }
     SetupViewport { form ->
@@ -725,13 +738,15 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
             ChatPlanSettings(state,setup=true)
             if(state.planEnabled && !started) {
                 TextButton(onClick={
-                    state.applyLanguageSetup(setup, recognizer)
-                    state.chooseLanguage(setup.primaryId,true)
-                    setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
+                    applyDraft()
                     done()
                 },enabled=!state.busy && setup.pairs.isNotEmpty()) { Text(tr("Продолжить без скачивания моделей")) }
             }
             Note(tr("Выберите языки. Общие модели скачиваются один раз, остальные можно добавить позже."))
+            SetupPrimaryLanguage(setup.primaryId, !started, state.planEnabled) { setup = setup.selectPrimary(it) }
+            if (prepareCurrentPair && scope != setup) {
+                Note(tr("Скачать модели для перевода") + " · " + languageName(pairSource) + " → " + languageName(state.target))
+            }
             if(setup.recognition && !started)FluidRecommendation(state,"setup",setup.languages.toSet(),recognizer=="automatic")
             ToggleRow(tr("Перевод в обе стороны"),state.twoWay,enabled=!started && !state.busy,tag="setup.twoWay",action=state::changeTwoWay)
             val compact = setup.recognition && state.compactRecognition(recognizer)
@@ -812,19 +827,71 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                 else if(alreadyInstalled)FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     Pill(tr("Скачать"),"setup.download",false) {}
                     Pill(tr("Готово"),"setup.done",plan.isValid && !state.busy && !state.probing) {
-                        state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
-                        setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
+                        applyDraft()
                         done()
                     }
                 }
                 else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
-                else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
+                else FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
+                    if (!started && setup.primaryId != state.languageSetup.primaryId) {
+                        TextButton(onClick={ applyDraft(); done() }, enabled=!state.busy && setup.pairs.isNotEmpty(),
+                            modifier=Modifier.testTag("setup.save")) { Text(tr("Сохранить")) }
+                    }
+                }
             }
         }
     }
 }
 @Composable internal fun SetupDownloadButton(download: PackageDownloadRequest, ids: List<String>, maximum: Long, enabled: Boolean) {
     Pill(tr("Скачать"), "setup.download", enabled, download.reviewed(ids, maximum))
+}
+
+@Composable private fun SetupPrimaryLanguage(current: String, enabled: Boolean, online: Boolean, choose: (String) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = enabled, role = Role.Button) {
+        focus.clearFocus()
+        expanded = !expanded
+    }.testTag("setup.main"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SettingLabel(tr("Основной язык"), languageName(current), Modifier.widthIn(max = 160.dp))
+        if (enabled) KatIcon(if (expanded) "close" else "next", Muted, Modifier.size(16.dp))
+    }
+    if (expanded && enabled) {
+        var query by rememberSaveable { mutableStateOf("") }
+        val language = LocalUiLanguage.current
+        val index = remember(online, language) { LanguagePickerIndexCache.index(TranslationLanguages.choices(online), language) }
+        val matches = remember(index, query) { index.rankedMatches(query) }
+        val results = rememberLazyListState()
+        val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+        val reveal = remember { BringIntoViewRequester() }
+        LanguageSearchField(query, "setup.main.search") {
+            query = it
+            // SetupViewport may compose during measurement. Schedule the new
+            // first row for the next layout instead of forcing a nested pass.
+            results.requestScrollToItem(0)
+        }
+        LaunchedEffect(query, keyboard) {
+            if (query.isNotBlank()) {
+                withFrameNanos { }
+                reveal.bringIntoView()
+            }
+        }
+        LazyColumn(Modifier.fillMaxWidth().height(192.dp).bringIntoViewRequester(reveal), state = results) {
+            items(matches, key = { it.id }) { row ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(row.id == current, role = Role.RadioButton, onClick = {
+                    focus.clearFocus()
+                    choose(row.id)
+                    expanded = false
+                }).testTag("setup.main." + row.id), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LanguageFlag(row.id, "setup.main." + row.id + ".flag")
+                    Text(row.title, modifier = Modifier.weight(1f))
+                    if (row.id == current) KatIcon("check")
+                }
+            }
+        }
+    }
 }
 
 @Composable private fun SetupLanguageColumn(primary:Boolean,setup:PackageLanguageSetup,enabled:Boolean,compact:Boolean,online:Boolean,modifier:Modifier,search:MutableState<String>,change:(PackageLanguageSetup)->Unit) {
@@ -842,7 +909,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
             index.rankedMatches(query).filter { primary || it.id !in ownLanguages }
         }
         LaunchedEffect(query) {
-            if (focused && rows.isNotEmpty()) results.scrollToItem(0)
+            if (focused && rows.isNotEmpty()) results.requestScrollToItem(0)
         }
         LazyColumn(Modifier.height(230.dp), state = results) {
             items(rows,key={it.id}) { language ->
@@ -854,18 +921,16 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
                     LaunchedEffect(query, keyboard) { first.bringIntoView() }
                     Modifier.bringIntoViewRequester(first)
                 } else Modifier
-                Row(reveal.fillMaxWidth().heightIn(min=44.dp).clickable(enabled=enabled) {
+                Row(reveal.fillMaxWidth().heightIn(min=44.dp).clickable(enabled=enabled && (!primary || language.id != setup.primaryId)) {
                     focus.clearFocus()
-                    change(if(primary) {
-                        // Several own languages; at least one always stays selected.
-                        val own=if(selected)setup.primaryIds-language.id else setup.primaryIds+language.id
-                        if(own.isEmpty())setup else setup.copy(primaryId=own.first(),extraPrimaryIds=own.drop(1),targetIds=setup.targetIds-language.id)
-                    } else setup.copy(targetIds=if(selected)setup.targetIds-language.id else setup.targetIds+language.id))
+                    change(if(primary) setup.toggleOwn(language.id)
+                           else setup.copy(targetIds=if(selected)setup.targetIds-language.id else setup.targetIds+language.id))
                 }.testTag((if(primary)"setup.primary." else "setup.target.")+language.id),
                     verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                     LanguageFlag(language.id,(if(primary)"setup.primary." else "setup.target.")+language.id+".flag")
                     Column(Modifier.weight(1f)) {
                         Text(language.title,fontSize=14.sp)
+                        if (primary && language.id == setup.primaryId) Text(tr("Основной язык"), color=KatAccent, fontSize=11.sp)
                         if (compact && TinySpeechPack.entries.any { language.id in it.languages }) {
                             Text("tinyasr",color=KatAccent,fontSize=11.sp,modifier=Modifier.testTag("setup.tinyasr."+language.id))
                         }

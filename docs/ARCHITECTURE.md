@@ -2,6 +2,12 @@
 
 **English** | [Русский](ARCHITECTURE.ru.md)
 
+**Primary language in Quick setup.** Apple platforms read the saved `LanguageSetup.primaryID`. Only an absent or invalid profile uses `Locale.preferredLanguages`. Saving just the primary language preserves the active pair and the saved package options. Promoting a target swaps it with the old primary. Android stores `setup.primary` separately from additional languages and projects a temporary `forPairDownload` scope. Windows uses `SetupSelectionStore` for Settings. A package prompt has no writable profile.
+
+**Offline image language on Apple platforms.** Mac images, iOS camera frames and the screen shortcut use `ImageTextLayout.language`. If at least six uppercase letters account for two thirds or more of the letters, the detector works on a lowercase copy. The original OCR text remains available for editing and export. Two-way requests still reject a third language. Standard paragraph grouping can join closely spaced, centred uppercase lines with comparable heights. Structured tables and columns keep their own order.
+
+For Mac still images in standard reading order, Index 9B can translate a short attribution and a group of centred uppercase captions together. Kat sends them to the local model in sentence case, checks the line count and digits per line, then restores uppercase captions at the original coordinates. It retries the blocks individually if the group fails or the output cannot be aligned. Each grouped image has a separate cache key. Changing the primary language leaves the previous image result labelled with its actual target.
+
 **iOS speech boundaries.** In both searches for a word break, `SpeechPreparation` checks the surrounding digits with `TranslationNumberBoundary`. This keeps grouped digits together across narrow, nonbreaking and thin spaces. The same searches examine up to 24 characters on either side for timestamps with AM/PM and English dollar amounts. The tests exercise first-sentence playback and ordinary playback. See [iOS 1.6.6](publication/ios-1.6.6-2026-12-29.md).
 
 **iOS Quick Setup.** LanguageSetupView uses ScrollViewReader to align the focused language search field with the top of the form. Focus, compact vertical size class or accessibility text size moves the action panel into the scroll content. Otherwise the panel sits below the clipped viewport. AnyLayout preserves the language pickers when switching between two columns and a vertical stack.

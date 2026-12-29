@@ -101,9 +101,7 @@ private enum PreviewError: LocalizedError {
             modelURL: nil, mergeParagraphs: true, cpuOnly: true)
         try Task.checkCancellation()
         guard !observation.blocks.isEmpty else { throw PreviewError.noText }
-        let text = observation.blocks.map(\.text).joined(separator: "\n")
-        let detected = pair == nil ? TextLanguageDetection.detect(text) : pair?.detect(text)
-        guard let source = hint ?? detected, let target = pair?.other(than: source) ?? languages.runtimeTarget,
+        guard let source = hint ?? ImageTextLayout.language(in: observation.blocks, pair: pair), let target = pair?.other(than: source) ?? languages.runtimeTarget,
               source != target else { throw PipelineError.textNeedsLanguage }
         guard TranslationModel.voxNexus.supports(source: source, target: target),
               CompactPack.voxAvailable else { throw PreviewError.noModel }

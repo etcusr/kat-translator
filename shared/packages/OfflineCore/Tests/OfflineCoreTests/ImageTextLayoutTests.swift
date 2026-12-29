@@ -5,6 +5,30 @@ final class ImageTextLayoutTests: XCTestCase {
     private func line(_ text: String, _ y: Double, x: Double = 0.02, width: Double = 0.9, height: Double = 0.18) -> ImageTextBlock {
         ImageTextBlock(text: text, box: ImageTextBox(x: x, y: y, width: width, height: height))
     }
+    func testUppercaseCaptionAmongLabelsDetectsLanguageWithoutChangingText() throws {
+        let lines = [line("Diario local 12h", 0.01), line("EL PUEBLO DEL NORTE", 0.25),
+                     line("LOS VIAJEROS QUE VIVEN EN LA CAPITAL", 0.50), line("25.4K", 0.80)]
+        XCTAssertEqual(ImageTextLayout.language(in: lines, pair: nil), .spanish)
+        XCTAssertEqual(ImageTextLayout.language(in: lines, pair: try XCTUnwrap(LanguagePair(.russian, .spanish))), .spanish)
+        XCTAssertNil(ImageTextLayout.language(in: lines, pair: try XCTUnwrap(LanguagePair(.russian, .english))))
+        XCTAssertNil(ImageTextLayout.language(in: [line("125.5K", 0.1)], pair: nil))
+        XCTAssertEqual(lines[1].text, "EL PUEBLO DEL NORTE")
+    }
+
+    func testOnlyCloseCentredCaptionLinesAreJoined() throws {
+        let a = line("LOS VIAJEROS QUE VIVEN", 0.52, x: 0.21, width: 0.58, height: 0.045)
+        let b = line("EN LA CAPITAL", 0.57, x: 0.255, width: 0.49, height: 0.045)
+        let result = ImageTextLayout.paragraphs([b, a])
+        XCTAssertEqual(result.map(\.text), ["LOS VIAJEROS QUE VIVEN EN LA CAPITAL"])
+        XCTAssertEqual(try XCTUnwrap(result.first).box.height, 0.095, accuracy: 0.001)
+        for other in [line("EN LA CAPITAL", 0.61, x: 0.255, width: 0.49, height: 0.045),
+                      line("En la capital", 0.57, x: 0.255, width: 0.49, height: 0.045),
+                      line("EN LA CAPITAL", 0.57, x: 0.36, width: 0.49, height: 0.045),
+                      line("EN LA CAPITAL", 0.57, x: 0.255, width: 0.49, height: 0.026)] {
+            XCTAssertEqual(ImageTextLayout.paragraphs([a, other]).count, 2)
+        }
+    }
+
     func testOverlayPreservesRegionsAndOnlyAppliesUnambiguousEdits() throws {
         let blocks = [
             TranslatedImageBlock(original: "A", translation: "первый", box: line("A", 0.1).box),

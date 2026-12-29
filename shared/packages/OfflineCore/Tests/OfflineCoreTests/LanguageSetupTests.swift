@@ -2,6 +2,37 @@ import XCTest
 @testable import OfflineCore
 
 final class LanguageSetupTests: XCTestCase {
+    func testInitialSetupUsesSupportedDeviceLanguageAndScript() {
+        for (locale, id) in [("ru-RU", "ru"), ("en_US", "en"), ("th-TH", "th"), ("es-MX", "es"),
+                             ("sr-Latn-RS", "sr-Latn"), ("uz-Cyrl-UZ", "uz-Cyrl"), ("zh-Hant-TW", "zh"),
+                             ("nb-NO", "no"), ("fil-PH", "tl")] {
+            let setup = LanguageSetup.initial(preferredLanguages: [locale])
+            XCTAssertEqual(setup.primaryID, id, locale)
+            XCTAssertTrue(setup.isValid)
+        }
+        XCTAssertEqual(LanguageSetup.initial(preferredLanguages: ["xx-XX", "uk-UA", "fr-CA"]).primaryID, "fr")
+        XCTAssertTrue(LanguageSetup.initial(preferredLanguages: []).isValid)
+    }
+
+    func testExplicitPrimarySwapKeepsTargetsAndDownloadOptions() throws {
+        var setup = LanguageSetup(primaryID: "en", targetIDs: ["ru"], recognition: false, speech: false)
+        setup.selectPrimary("ru")
+        XCTAssertEqual(setup.primaryID, "ru")
+        XCTAssertEqual(setup.targetIDs, ["en"])
+        setup.targetIDs += ["es", "de"]
+        setup.selectPrimary("es")
+        XCTAssertEqual(setup.targetIDs, ["en", "ru", "de"])
+        setup.selectPrimary("fr")
+        setup.selectPrimary("auto")
+        setup.selectPrimary("xx")
+        XCTAssertEqual(setup.primaryID, "fr")
+        XCTAssertEqual(setup.targetIDs, ["en", "ru", "de"])
+        XCTAssertTrue(setup.isValid)
+        XCTAssertFalse(setup.recognition)
+        XCTAssertFalse(setup.speech)
+        XCTAssertEqual(try JSONDecoder().decode(LanguageSetup.self, from: JSONEncoder().encode(setup)), setup)
+    }
+
     func testAutoReusesOnlyCompleteInstalledProfilesAcrossTheWholeSetup() {
         var plan = LanguageSetup(primaryID: "en", targetIDs: ["de", "es", "de"])
         plan.twoWay = true

@@ -2,6 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
+- [Main language and image captions](benchmarks/primary-language-2026-12-29/README.md) · 29.12.2026
 - [Mac Direct 1.6.6 (141)](publication/macos-direct-1.6.6-2026-12-29.md) · [Mac App Store 1.6.6 (141)](publication/macos-1.6.6-2026-12-29.md) · 29.12.2026
 - [iOS 1.6.6 (155) · Quick Setup, dictation and upgrade checks](publication/ios-1.6.6-2026-12-29.md) · 29 December 2026
 - [Adaptive Auto model selection — shared product decision](AUTO_MODEL_SELECTION.md) · 25 December 2026

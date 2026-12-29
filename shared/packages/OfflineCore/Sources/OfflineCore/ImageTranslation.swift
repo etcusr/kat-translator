@@ -25,6 +25,8 @@ public struct TranslatedImageBlock: Sendable {
     public var showsTranslationPartials = false
     public var usesDocumentContext = false
     private var document: TranslationDocument?
+    private var pendingCaptions: ImageCaptionGroup?
+    private var contextPrefix = ""
     private var displayPartials = false
     public private(set) var model: TranslationModel = .index9B
     private var partialRequest: UUID?
@@ -80,7 +82,7 @@ public struct TranslatedImageBlock: Sendable {
     private var job: Task<Void, Never>?
     private var closing: Task<Void, Never>?
     public init(backend: any TranslationBackend) { self.backend = backend }
-    private func key(_ text: String, _ source: SpeechLanguage, _ target: SpeechLanguage) -> String { (document?.id.uuidString ?? "") + source.rawValue + ">" + target.rawValue + ":" + text }
+    private func key(_ text: String, _ source: SpeechLanguage, _ target: SpeechLanguage) -> String { contextPrefix + source.rawValue + ">" + target.rawValue + ":" + text }
     public func prepare(_ url: URL, model: TranslationModel = .index9B) async {
         if let closing { await closing.value }
         guard job == nil, !ready else { return }
@@ -98,7 +100,8 @@ public struct TranslatedImageBlock: Sendable {
         guard closing == nil, !answer.blocks.isEmpty else { return }
         if job != nil { generation += 1; job?.cancel(); backend.cancel() }
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
-        document = nil; error = nil; protectedKeys = nil; weights = [:]
+        document = nil; pendingCaptions = nil; contextPrefix = ""
+        error = nil; protectedKeys = nil; weights = [:]
         self.source = answer.language; self.target = target
         blocks = answer.blocks.map { ImageTextBlock(text: $0.original, box: $0.box) }
         review = []
@@ -116,13 +119,16 @@ public struct TranslatedImageBlock: Sendable {
         submit(blocks, source: source, target: target, recognitionSeconds: recognitionSeconds)
     }
 
-    public func submit(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage? = nil, recognitionSeconds: Double? = nil) {
+    public func submit(_ blocks: [ImageTextBlock], source: SpeechLanguage, target: SpeechLanguage? = nil,
+                       recognitionSeconds: Double? = nil, contextualCaptions: Bool = false) {
         guard ready, closing == nil else { return }
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
         displayPartials = showsTranslationPartials && model == .index9B
         timing = nil; self.recognitionSeconds = recognitionSeconds; translationSeconds = 0
         self.blocks = blocks.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.box.width > 0 && $0.box.height > 0 }
         document = usesDocumentContext ? TranslationDocument(text: self.blocks.map(\.text).joined(separator: "\n\n")) : nil
+        pendingCaptions = contextualCaptions && model == .index9B && document == nil ? ImageCaptionGroup(self.blocks) : nil
+        contextPrefix = document?.id.uuidString ?? (pendingCaptions == nil ? "" : UUID().uuidString)
         self.source = source; self.target = target ?? source.opposite; error = nil
         protectedKeys = nil
         weights = [:]
@@ -178,6 +184,24 @@ public struct TranslatedImageBlock: Sendable {
             defer { partialRequest = nil; partialTranslation = nil; progress = nil; working = false; job = nil }
             while id == generation, !Task.isCancelled, !complete,
                   let block = blocks.first(where: { cache[key($0.text, source, target)] == nil }) {
+                if let group = pendingCaptions {
+                    pendingCaptions = nil
+                    let requested = scene
+                    let result = try? await backend.translate(text: group.input, source: source, target: target)
+                    guard id == generation, !Task.isCancelled else { return }
+                    guard requested == scene, let result else { continue }
+                    translationSeconds += max(0, result.processingSeconds)
+                    guard let lines = group.aligned(result.text) else { continue }
+                    for (original, text) in zip(group.originals, lines) {
+                        let id = key(original, source, target)
+                        cache[id] = text
+                        order.append(id)
+                    }
+                    trimCache()
+                    publish()
+                    updateProgress()
+                    continue
+                }
                 let language = source, destination = target, cacheKey = key(block.text, source, target), requestScene = scene
                 do {
                     let request = UUID(), display = displayPartials
@@ -241,6 +265,7 @@ public struct TranslatedImageBlock: Sendable {
 
     public func clearScene() {
         scene += 1; partialRequest = nil; partialTranslation = nil; progress = nil
+        pendingCaptions = nil; contextPrefix = ""
         blocks = []; document = nil; protectedKeys = nil; weights = [:]; totalCharacters = 0
         recognitionSeconds = nil; translationSeconds = 0; error = nil
         trimCache()

@@ -1694,6 +1694,16 @@
     "es": "Planifica paquetes locales para el idioma principal y los destinos seleccionados. Nada se descarga ni cambia hasta que elijas una acción.",
     "tr": "Ana diliniz ve seçilen hedef diller için yerel paketleri planlayın. Bir işlem seçene kadar hiçbir şey indirilmez veya değiştirilmez."
   },
+  "Save languages": {
+    "ru": "Сохранить языки",
+    "es": "Guardar idiomas",
+    "tr": "Dilleri kaydet"
+  },
+  "Languages saved": {
+    "ru": "Языки сохранены",
+    "es": "Idiomas guardados",
+    "tr": "Diller kaydedildi"
+  },
   "Add target language": {
     "ru": "Добавить язык перевода",
     "es": "Añadir idioma de destino",

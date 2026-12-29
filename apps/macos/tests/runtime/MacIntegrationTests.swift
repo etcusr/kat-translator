@@ -304,6 +304,38 @@ import SwiftUI
         await scene.close()
     }
 
+    func testPrimaryLanguageIsIndependentOfPairAndPackageDraft() throws {
+        let defaults = UserDefaults.standard
+        let keys = ["languageSetup", "translationSource", "translationTarget", "automaticLanguage"]
+        let original = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, original) { defaults.set(value, forKey: key) } }
+        let packages = PackageDownloadCoordinator.shared
+        defaults.removeObject(forKey: "languageSetup")
+        defaults.set("es", forKey: "translationSource")
+        defaults.set("de", forKey: "translationTarget")
+        let initial = LanguageSetup.initial(preferredLanguages: Locale.preferredLanguages)
+        XCTAssertEqual(packages.languageSetup, initial)
+        XCTAssertNil(packages.savedLanguageSetup)
+        let camera = CameraModel(packages: packages)
+        packages.saveLanguageSetup(LanguageSetup(primaryID: "en", targetIDs: ["ru", "de"],
+                                                recognition: false, speech: false))
+        packages.savePrimaryLanguage("ru")
+        XCTAssertEqual(defaults.string(forKey: "translationSource"), "es")
+        XCTAssertEqual(defaults.string(forKey: "translationTarget"), "de")
+        defaults.set(true, forKey: "automaticLanguage")
+        defaults.set("fr", forKey: "translationSource")
+        defaults.set("en", forKey: "translationTarget")
+        camera.configure(AppModel.savedLanguages())
+        XCTAssertEqual(camera.primaryLanguage, .russian)
+        XCTAssertEqual(CameraModel(packages: packages).primaryLanguage, .russian)
+        let value = try JSONDecoder().decode(LanguageSetup.self, from: XCTUnwrap(defaults.data(forKey: "languageSetup")))
+        XCTAssertEqual(value, LanguageSetup(primaryID: "ru", targetIDs: ["en", "de"], recognition: false, speech: false))
+        packages.savePrimaryLanguage("auto")
+        XCTAssertEqual(packages.languageSetup, value)
+        packages.savePrimaryLanguage("tr")
+        XCTAssertEqual(camera.primaryLanguage, .turkish)
+    }
+
     func testImageToPrimaryUsesPixelsKeepsPairAndRequiresResubmission() async throws {
         let defaults = UserDefaults.standard
         let keys = ["macOnlineImageToPrimary", "macImageShowsOverlay", "languageSetup"]

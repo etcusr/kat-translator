@@ -28,7 +28,11 @@ public struct LanguagePair: Sendable, Equatable {
 
     /// Keep a third language out of a two-way request, even with a fixed target.
     public func detect(_ input: String) -> SpeechLanguage? {
-        let text = TextLanguageDetection.sample(input)
+        detectSample(TextLanguageDetection.sample(input))
+    }
+
+    /// The image path has already removed timestamps and URLs before folding case.
+    func detectSample(_ text: String) -> SpeechLanguage? {
         var count = 0, latin = 0, cyrillic = 0
         for scalar in text.unicodeScalars where CharacterSet.letters.contains(scalar) {
             count += 1

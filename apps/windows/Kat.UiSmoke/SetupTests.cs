@@ -1,5 +1,6 @@
 using Kat.Core;
 using Kat.Desktop;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Automation;
@@ -10,9 +11,16 @@ internal static partial class Program
 {
     static void SetupInteractions(MainWindow main)
     {
+        foreach(var (locale,expected) in new[]{("es-MX","es"),("sr-Latn-RS","sr-Latn"),
+            ("uz-Cyrl-UZ","uz-Cyrl"),("zh-Hant-TW","zh"),("nb-NO","no"),("fil-PH","tl"),("und","ru")})
+            Check(SetupSelection.InitialPrimary(locale,"ru-RU")==expected,"Wrong setup language for "+locale);
         // Enter from Settings. This path is editable and never auto-starts a
         // package check or download. No changes are applied to the workspace.
-        var window=new DesktopPanels(main,"Settings"){Width=380,Height=310,FontSize=20};
+        var directory=Directory.CreateTempSubdirectory("kat-setup-");
+        var profile=new SetupSelectionStore(directory.FullName);
+        profile.Save(new("es",["ru"],true,false,true,false));
+        var original=(main.CurrentSourceCode,main.CurrentTargetCode,main.RuntimeSettings);
+        var window=new DesktopPanels(main,"Settings",setupProfile:profile){Width=380,Height=310,FontSize=20};
         T Find<T>(string id) where T:FrameworkElement=>Descendants(window).OfType<T>()
             .Single(e=>AutomationProperties.GetAutomationId(e)==id);
         static Language Lang(string code)=>IndexLanguages.All.Single(l=>l.Code==code);
@@ -44,12 +52,26 @@ internal static partial class Program
                     !add.ItemsSource.Any(l=>l.Code==src||list.Contains(l.Code))&&!apply.IsEnabled,
                     "Wrong setup pair, ordering or verification state: "+src+" / "+string.Join(",",Order()));
             }
+            Pair("es","ru");
+            var saveLanguages=Find<Button>("SetupSaveLanguages");
+            Check(!saveLanguages.IsEnabled&&source.Caption==UiText.T("Your main language"),"Saved primary language was not restored.");
+            Choose(source,"ru");Pair("ru","es");
+            Check(saveLanguages.IsEnabled,"Choosing the only target must allow saving the exchanged pair.");
+            Click(saveLanguages);Flush();
+            Check(profile.Load() is {Primary:"ru",Targets:["es"]},"Lost the previous primary while saving a single-target swap.");
+            Choose(source,"es");Pair("es","ru");
+            Click(saveLanguages);Flush();
             source.SelectedItem=Lang("en");target.SelectedItem=Lang("ru");Flush();
             apply.IsEnabled=true;
             Choose(target,"fr");Pair("en","fr");
             Choose(add,"de");Pair("en","fr","de");
             Choose(target,"de");Pair("en","de","fr");
             Choose(source,"de");Pair("de","en","fr");
+            Check(saveLanguages.IsEnabled&&profile.Load()?.Primary=="es","Editing silently changed the saved primary.");
+            Click(saveLanguages);Flush();
+            Check(!saveLanguages.IsEnabled&&profile.Load() is {Primary:"de",Targets:["en","fr"],Index:true,Speech:false,Images:true,Voices:false}
+                &&original==(main.CurrentSourceCode,main.CurrentTargetCode,main.RuntimeSettings),
+                "Saving languages without packages changed the workspace or erased stored options.");
             Click(Find<Button>("SetupRemove.en"));Pair("de","fr");
             Check(!Find<Button>("SetupRemove.fr").IsEnabled,"Removed the only remaining target.");
 
@@ -82,7 +104,17 @@ internal static partial class Program
                 "Returning from package management lost the setup draft or scroll position.");
             window.Width=740;Flush();
             Check(Math.Abs(target.TranslatePoint(new Point(),source).Y)<1,"Wide setup did not restore the pair row.");
-            Console.WriteLine("SETUP_INTERACTIONS_PASS replace, add, promote, swap, remove, consent, six offsets, 380/740.");
-        }finally{window.Close();Flush();}
+            Click(Find<Button>("PanelBack"));Flush();
+            Click(Find<Button>("SettingsSetup"));Flush();
+            Check(Equals(Find<LanguageSelect>("SetupPrimary").SelectedItem,Lang("de"))&&Order().SequenceEqual(new[]{"en","fr"}),
+                "Closing an unsaved draft replaced the stored language plan.");
+            // Construct without showing. A loaded prompt runs real package checks.
+            foreach(var request in new QuickSetupRequest?[]{null,new("auto","es",false,false,true)}){
+                var prompt=new DesktopPanels(main,"Quick setup",quickSetup:request,setupProfile:profile);
+                try{Check(prompt.SetupProfile==null,"A current-pair prompt can overwrite the saved setup.");}
+                finally{prompt.Close();}
+            }
+            Console.WriteLine("SETUP_INTERACTIONS_PASS primary, profile isolation, replace, add, promote, swap, remove, consent, six offsets, 380/740.");
+        }finally{window.Close();Flush();directory.Delete(true);}
     }
 }

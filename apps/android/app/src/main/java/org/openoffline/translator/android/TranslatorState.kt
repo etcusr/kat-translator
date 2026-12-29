@@ -2390,13 +2390,36 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
     override fun onCleared() { closed.set(true);cancelled.set(true);chat.cancel();systemSpeech.close();mlKitOcr.close();recordingPreview?.cancel();main.removeCallbacks(ticker);main.removeCallbacks(playbackTicker);main.removeCallbacks(memoryTicker);discardRecorderIfStarted();player.stop();filePlayer?.release();engine?.cancel();vox?.cancel();media.cancel();worker.execute { releaseTranslation();media.close() };worker.shutdown();voiceLoader.shutdownNow() }
 }
 
-internal fun readLanguageSetup(prefs: android.content.SharedPreferences) = PackageLanguageSetup(
-    prefs.getString("setup.primary", "ru")!!,
-    prefs.getString("setup.targets", "en")!!.split(",").filter { it.isNotBlank() },
-    prefs.getBoolean("setup.recognition", true),
-    prefs.getBoolean("setup.speech", true),
-    prefs.getString("setup.extraPrimaries", "")!!.split(",").filter { it.isNotBlank() },
-)
+internal fun initialSetupLanguage(saved: String?, vararg locales: java.util.Locale): String {
+    if (saved != null && saved in TranslationLanguages.byId) return saved
+    for (locale in locales) {
+        // The catalog uses no/tl. Some Android releases also return legacy Java identifiers.
+        val code = when (val language = locale.language) {
+            "nb" -> "no"
+            "fil" -> "tl"
+            "iw" -> "he"
+            "in" -> "id"
+            "ji" -> "yi"
+            else -> language
+        }
+        val variant = code + "-" + locale.script
+        if (variant in IndexLanguages.byId) return variant
+        if (code in IndexLanguages.byId) return code
+    }
+    return "en"
+}
+
+internal fun readLanguageSetup(prefs: android.content.SharedPreferences): PackageLanguageSetup {
+    val locales = android.os.LocaleList.getDefault()
+    val primary = initialSetupLanguage(prefs.getString("setup.primary", null), *Array(locales.size()) { locales[it] })
+    return PackageLanguageSetup(
+        primary,
+        prefs.getString("setup.targets", if (primary == "en") "ru" else "en")!!.split(",").filter { it.isNotBlank() },
+        prefs.getBoolean("setup.recognition", true),
+        prefs.getBoolean("setup.speech", true),
+        prefs.getString("setup.extraPrimaries", "")!!.split(",").filter { it.isNotBlank() },
+    )
+}
 
 internal fun translationPlanIdFor(model: String, strongDevice: Boolean): String =
     if (model != AUTO_TRANSLATION) checkNotNull(translationPackageFor(model))
