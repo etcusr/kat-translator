@@ -23,12 +23,24 @@ internal static class ImageInput
         using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
         if(file.Length<16||file.Length>32*1024*1024)throw new InvalidDataException("Image file exceeds size limit.");
         // Local stream only; approved WIC formats, check dimensions before pixel copy.
+        Span<byte> header=stackalloc byte[21];
+        int count=file.Read(header);file.Position=0;
+        bool webp=IsStillWebP(header[..count]);
         var decoder=BitmapDecoder.Create(file,BitmapCreateOptions.PreservePixelFormat|BitmapCreateOptions.DelayCreation,BitmapCacheOption.None);
-        if(decoder is not (PngBitmapDecoder or JpegBitmapDecoder or BmpBitmapDecoder)||decoder.Frames.Count!=1)
-            throw new InvalidDataException("Use one PNG, JPEG or BMP image.");
+        bool supported=decoder is PngBitmapDecoder or JpegBitmapDecoder or BmpBitmapDecoder||
+            webp&&decoder.CodecInfo.ContainerFormat==new Guid("e094b0e2-67f2-45b3-b0ea-115337ca7cf3");
+        if(!supported||decoder.Frames.Count!=1)
+            throw new InvalidDataException("Use one PNG, JPEG, BMP or supported static WebP image.");
         var frame=decoder.Frames[0];
         return FromBitmap(frame,decoder is JpegBitmapDecoder?Orientation(frame):1,cancel);
     }
+
+    // WIC can expose only the first frame of an animated WebP. Reject its
+    // animation flag even if the decoder advertises a single frame.
+    internal static bool IsStillWebP(ReadOnlySpan<byte> header)=>
+        header.Length>=21&&header[..4].SequenceEqual("RIFF"u8)&&header[8..12].SequenceEqual("WEBP"u8)&&
+        (header[12..16].SequenceEqual("VP8 "u8)||header[12..16].SequenceEqual("VP8L"u8)||
+            header[12..16].SequenceEqual("VP8X"u8)&&(header[20]&2)==0);
 
     private static int Orientation(BitmapFrame frame)
     {
