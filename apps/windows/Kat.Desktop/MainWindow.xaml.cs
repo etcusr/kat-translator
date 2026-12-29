@@ -1009,8 +1009,12 @@ public partial class MainWindow : Window
         }
         async Task<string> Offline(CancellationToken cancel)
         {
+            if(probe.Passthrough){
+                cancel.ThrowIfCancellationRequested();
+                source=probe.LocalSource??selectedSource;
+                passthrough=true;return original;
+            }
             await ResolveLocal(true,cancel);
-            if(probe.Passthrough){passthrough=true;return original;}
             var actual=ResolveTranslation(source.Code,target.Code);
             if(actual is not {Ready:true}){
                 needsSetup=true;useIndex=actual?.Backend==TranslationBackend.Index9B;

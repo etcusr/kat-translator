@@ -21,6 +21,24 @@ internal static class IndexAcceptance
         Split(string.Join(" ",Enumerable.Range(1900,200)));
         Split(string.Join(" ",Enumerable.Repeat("1 2 3 4 5",200)));
         Split("123\t456");
+        foreach(string value in new[]{"− 12 345,67 ₽","$ 19.99","USD 123.45","300 kg","5\u202fкВт·ч",
+            "50 %","№ 42","9 °C","９ ％","80\u00a0km/h","20\u2009EUR"})
+        {
+            if(VoxTranslator.Split(value)!=null)
+                throw new Exception($"Separated amount or unit: {value}");
+            var split=Split($"Please keep {value} together");
+            if(!split.left.Contains(value)&&!split.right.Contains(value))
+                throw new Exception($"Separated amount inside a sentence: {value}");
+            if(!SpeechService.Parts($"Please check the following value {value} before placing another order","en")
+                .Any(part=>part.Contains(value)))
+                throw new Exception($"Separated amount in speech: {value}");
+        }
+        if(Split("1 € 2 €").left!="1 €"||Split("USD 1 USD 2").left!="USD 1"||
+           Split("$ 12 345 $ 1").left!="$ 12 345")
+            throw new Exception("Mixed adjacent currency amounts.");
+        Split("99\tkg");
+        Split("USD\n123");
+        Split("42 minutes");
         if(Split("She said “Wait.” Then we walked back home.").left!="She said “Wait.”"||
            Split("First line\r\nSecond line follows.").separator!="\r\n"||
            Split("पहला वाक्य।दूसरा वाक्य।").left!="पहला वाक्य।"||
@@ -54,10 +72,15 @@ internal static class IndexAcceptance
                 throw new Exception("Lost structural paragraph separator");
         if(!VoxTranslator.Paragraphs("one\r\ntwo").SequenceEqual(new[]{"one\r\ntwo"}))
             throw new Exception("A single CRLF must not split a paragraph");
-        foreach(string value in new[]{"09:15","−12.50%","  \n","https://example.org/x?a=1","name+1@example.org","✅"})
+        const string contacts="https://example.org/invoice?a=2\r\nbill+b@example.org\t00042";
+        foreach(string value in new[]{"09:15","−12.50%","  \n","https://example.org/x?a=1","name+1@example.org","✅",contacts})
             if(!VoxTranslator.Verbatim(value))throw new Exception("Standalone data entered inference.");
-        foreach(string value in new[]{"https://example.org。请继续","name@example.org is my address","𠀀","$5 today","12 кг","1.2.3-beta"})
+        foreach(string value in new[]{"https://example.org。请继续","name@example.org is my address","𠀀","$5 today","12 кг","1.2.3-beta",contacts+"\nPay now"})
             if(VoxTranslator.Verbatim(value))throw new Exception("Prose bypassed translation.");
+        string url="https://example.org/"+string.Concat(Enumerable.Repeat("AB-12",500));
+        var retry=Split("Pay today. "+url);
+        if(retry.right!=url||!VoxTranslator.Verbatim(retry.right)||VoxTranslator.Verbatim(retry.left))
+            throw new Exception("Long URL retry lost a literal address or skipped prose.");
         string[] indented={"\t ","one","  \r\n\r\n\t","two","\n"};
         if(!VoxTranslator.Paragraphs(string.Concat(indented)).SequenceEqual(indented))
             throw new Exception("Paragraph indentation or final line break sent to the model");

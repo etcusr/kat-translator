@@ -51,7 +51,8 @@ internal static class BoundaryAcceptance
         using var engine=new VoxTranslator();
         await engine.LoadAsync(model,CancellationToken.None);
         string[] data=["https://example.org/how-to-order?order=AB-407&lang=en#section",
-            "support+orders@example.org","004 007 010","−12.50%","09:05 – 12:45","2026-03-05","192.0.2.1:8080","📍 ✅"];
+            "support+orders@example.org","004 007 010","−12.50%","09:05 – 12:45","2026-03-05","192.0.2.1:8080","📍 ✅",
+            "https://example.org/invoice?a=2\r\nbill+b@example.org\t00042"];
         int matched=0;
         var clock=System.Diagnostics.Stopwatch.StartNew();
         foreach(var value in data){

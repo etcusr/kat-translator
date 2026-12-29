@@ -139,14 +139,8 @@ public sealed class IndexTranslator:IDisposable
         DecodeBuffers? buffers=null;
         // TranslationRuntime::prompt tokenizes these three fields separately.
         // Count the fixed wrapper once and the source only once per preflight.
-        int wrapper=ot_mt_count(context,prefix,"",Suffix);
-        if(wrapper<=0)throw new InvalidOperationException("Index tokenization failed.");
-        foreach(string piece in VoxTranslator.Paragraphs(input))
-        {
-            token.ThrowIfCancellationRequested();
-            if(VoxTranslator.Verbatim(piece)){done.Append(piece);continue;}
-            await Piece(piece);
-        }
+        int wrapper=0;
+        foreach(string piece in VoxTranslator.Paragraphs(input))await Piece(piece);
         token.ThrowIfCancellationRequested();
         string result=done.ToString();
         // Short completions can finish between two polls. Also restore the
@@ -158,6 +152,13 @@ public sealed class IndexTranslator:IDisposable
         async Task Piece(string text)
         {
             token.ThrowIfCancellationRequested();
+            // A retry can isolate literal data from a longer paragraph.
+            if(VoxTranslator.Verbatim(text)){done.Append(text);return;}
+            if(wrapper==0)
+            {
+                wrapper=ot_mt_count(context,prefix,"",Suffix);
+                if(wrapper<=0)throw new InvalidOperationException("Index tokenization failed.");
+            }
             int source=ot_mt_count(context,"",text,"");
             if(source<0)throw new InvalidOperationException("Index tokenization failed.");
             if(Fits(wrapper+source,source))

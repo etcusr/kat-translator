@@ -67,6 +67,17 @@ internal static class TranslationModelRoutingAcceptance
         var unavailable=await TranslationModelRouting.ProbeTextAsync(input,auto,en,both,true,default,false,
             (_,_,_)=>throw new DllNotFoundException());
         if(unavailable!=new TranslationTextProbe(both,null,false))throw new Exception("Missing LID suppressed Auto.");
+        const string data=" \thttps://example.org/invoice?order=42\r\nhelp@example.org\t−12.50%  ";
+        foreach(var value in new[]{data,"№ 123 456",new string('7',100000)}){
+            foreach(var selection in new[]{auto,fi,ru}){
+                var pass=await TranslationModelRouting.ProbeTextAsync(value,selection,en,both,true,default,false,Detect);
+                if(pass!=new TranslationTextProbe(local,selection,true))throw new Exception("Data-only input requires a language or a model.");
+            }
+        }
+        if(await TranslationModelRouting.ProbeTextAsync(data,auto,en,remote,true,default,false,Detect)!=new TranslationTextProbe(remote,null,false)||
+           await TranslationModelRouting.ProbeTextAsync(data,ru,en,local,true,default,true,Detect)!=new TranslationTextProbe(local,ru,true)||
+           (await TranslationModelRouting.ProbeTextAsync(data+" Please check",ru,en,both,true,default,false,Detect)).Passthrough||reads!=5)
+            throw new Exception("Literal routing changed explicit Online, skipped prose or invoked LID.");
         foreach(string bad in new[]{"a\0b","\ud800",new string('x',100001)}){
             try{
                 await TranslationModelRouting.ProbeTextAsync(bad,en,en,local,true,default);

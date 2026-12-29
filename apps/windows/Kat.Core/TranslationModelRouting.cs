@@ -25,7 +25,18 @@ public static class TranslationModelRouting
     {
         token.ThrowIfCancellationRequested();
         Language? local=source.Code=="auto"?null:source;
-        if(access==TranslationAccess.Online||twoWay)return new(access,local,false);
+        if(access==TranslationAccess.Online)return new(access,local,false);
+        // A list of literal data has no reliable source language. Keep the
+        // user's selector, including Auto, without loading LID or a translator.
+        // Explicit Online still follows its own authorization and validation.
+        if(input.Length<=100_000&&IndexLanguages.Supports(target.Code)&&
+           (source.Code=="auto"||IndexLanguages.Supports(source.Code))&&
+           (input.Length<=4096?VoxTranslator.Verbatim(input):await Task.Run(()=>VoxTranslator.Verbatim(input),token).ConfigureAwait(false))){
+            token.ThrowIfCancellationRequested();
+            ValidatePassthrough(input);
+            return new(TranslationAccess.Offline,source,true);
+        }
+        if(twoWay)return new(access,local,false);
         if(local==null){
             try{local=await detect(input,token,includeIndex).ConfigureAwait(false);}
             catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException
@@ -33,17 +44,18 @@ public static class TranslationModelRouting
             token.ThrowIfCancellationRequested();
         }
         bool unchanged=local!=null&&local.Code==target.Code&&IndexLanguages.Supports(target.Code);
-        if(unchanged){
-            // Same bounds as the local translators, even when no native
-            // context needs to be loaded to return the original unchanged.
-            if(input.Length>100_000)throw new PlanException(PlanProblem.TooLarge);
-            if(input.Contains('\0')||string.IsNullOrWhiteSpace(input))throw new PlanException(PlanProblem.Invalid);
-            try{_=StrictUtf8.GetByteCount(input);}
-            catch(System.Text.EncoderFallbackException){throw new PlanException(PlanProblem.Invalid);}
-        }
+        if(unchanged)ValidatePassthrough(input);
         if(unchanged||!VoxPackage.Supports(target.Code)||(local!=null&&!VoxPackage.Supports(local.Code)))
             access=TranslationAccess.Offline;
         return new(access,local,unchanged);
+    }
+
+    private static void ValidatePassthrough(string input)
+    {
+        if(input.Length>100_000)throw new PlanException(PlanProblem.TooLarge);
+        if(input.Contains('\0')||string.IsNullOrWhiteSpace(input))throw new PlanException(PlanProblem.Invalid);
+        try{_=StrictUtf8.GetByteCount(input);}
+        catch(System.Text.EncoderFallbackException){throw new PlanException(PlanProblem.Invalid);}
     }
 
     public static bool Supports(TranslationBackend backend,string source,string target)
