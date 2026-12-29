@@ -204,6 +204,12 @@ Android `kat_media` включает общий модуль `Privacy/InferenceP
 | Android native | `apps/android/inference/src/main/cpp` | JNI, CMake, scoped Mali optimizations |
 | Общий каталог | `assets/catalogs` | URL/revision/размер/SHA, manifests, notices и platform capabilities |
 
+## Текст и речь в Windows
+
+Основное окно и Alt+1 в `apps/windows/Kat.Desktop` различают выбранную пару и фактическое направление готового перевода. `Kat.Core/TextLanguageDetector.cs` готовит образец для fastText из оригинала. VoxNexus и Index используют общие правила абзацев, неизменяемых данных и деления текста из `VoxTranslator.cs`. Для онлайн-перевода `PlanWire.Paragraphs` восстанавливает расположение строк и проверяет число блоков перед приёмом результата.
+
+`LiveVoice`, `LongRecordingRecognition` и `NemoRecognizer` используют `RecordingTranscript`. При вынужденном делении записи повторы ищутся только на стыке с непосредственно предшествующим отрезком. Паузы и пустые результаты распознавания прерывают сравнение. [Проверки Windows и ограничения](benchmarks/windows-quality-2026-12-29/README.ru.md).
+
 ## Контракты, которые важно сохранить
 
 - OPUS Tiny, Big и отдельные направления выведены из приложения. Если раньше был выбран OPUS, после обновления включается «Авто». При запуске Kat удаляет установленные пакеты OPUS и остатки их загрузок. История, другие модели, аудиозаписи и исходные архивы для импорта сохраняются. Выбор неподдерживаемой пары не включает сетевой перевод.

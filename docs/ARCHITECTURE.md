@@ -204,6 +204,12 @@ Overall component map. Current versions and limitations: [CURRENT_STATE](CURRENT
 | Android native | `apps/android/inference/src/main/cpp` | JNI, CMake, scoped Mali optimizations |
 | Shared catalog | `assets/catalogs` | URL/revision/size/SHA, manifests, notices and platform capabilities |
 
+## Windows text and voice
+
+The main and Alt+1 windows in `apps/windows/Kat.Desktop` keep the selected pair and the direction of a completed translation separate. `Kat.Core/TextLanguageDetector.cs` samples the original for fastText. VoxNexus and Index share paragraph, literal data and split rules in `VoxTranslator.cs`. Online translation uses `PlanWire.Paragraphs` for line layout and validates the final block count before accepting a result.
+
+`LiveVoice`, `LongRecordingRecognition` and `NemoRecognizer` share `RecordingTranscript`. A forced audio cut allows deduplication against the immediately preceding clip only. Pauses and empty recognitions end that overlap. [Windows checks and limitations](benchmarks/windows-quality-2026-12-29/README.md).
+
 ## Contracts that must be preserved
 
 - OPUS Tiny, Big and direction packages are retired. Saved OPUS selections return to Auto. On launch Kat removes installed OPUS packages and unfinished downloads. History, other models, audio and original import archives are preserved. An unsupported pair never enables network translation.

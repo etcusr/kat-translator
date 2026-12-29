@@ -14,6 +14,8 @@
 
 **In development after 0.1.2 (49).** In the Alt+1 window, open the language picker and type a code such as `ru` or a language name. Enter selects an exact code or the only match. The footer shows your configured translate shortcut. If a voice is unavailable, hover over the speaker icon for details. [Windows tests](../../docs/benchmarks/windows-interaction-2026-12-29/README.md).
 
+**Text and speech in development builds.** After a failed translation of selected text, Alt+1 shows the editor and lets you retry. Changing the input or language pair clears the old text result. When a two-way translation reverses direction, the speaker uses the actual source language. [Windows quality checks](../../docs/benchmarks/windows-quality-2026-12-29/README.md).
+
 ## Updates and data
 
 Kat automatically checks for a newer version once a day while it is running. You can turn this off or check manually under **Settings → About**. A declined version can be offered again after one week. Kat verifies the signed release information and the downloaded installer before opening it. In build 47, close Settings, choose Quit Kat from the menu and confirm installation in Windows. Starting with build 48, Kat asks to quit when it opens the installer. Save your work before agreeing. Windows still requires confirmation to install.
