@@ -65,4 +65,30 @@ class KatImeTranslationTest {
         }
         assertEquals(listOf("Да", "Да"), calls)
     }
+
+    @Test fun flagWrongTimeWithoutAddingTheWarningToEditorText() {
+        val changed = translateImeVox("Meet at 7:15 PM.", "en", "ru", false, {}) { _, _ ->
+            "Встреча в 7:15 утра."
+        }
+        assertTrue(changed.checkAmounts)
+        assertEquals("Встреча в 7:15 утра.", changed.text)
+        val same = translateImeVox("Meet at 7:15 PM.", "en", "ru", false, {}) { _, _ ->
+            "Встреча в 19:15."
+        }
+        assertFalse(same.checkAmounts)
+    }
+
+    @Test fun travelUsesOriginalSpacingAndNeverInventsAUnitForMillilitres() {
+        val money = translateImeVox("500 đồng", "vi", "ru", false, {}) { _, _ -> "500 мл" }
+        assertEquals("500 мл", money.text)
+        assertTrue(money.checkAmounts)
+        val lines = translateImeVox("  полкило риса\r\n\tполкило риса  ", "ru", "vi", false, {}) { part, whole ->
+            if (whole) null else {
+                assertEquals("500 граммов риса", part)
+                "500 gam gạo"
+            }
+        }
+        assertEquals("  500 gam gạo\r\n\t500 gam gạo  ", lines.text)
+        assertFalse(lines.checkAmounts)
+    }
 }

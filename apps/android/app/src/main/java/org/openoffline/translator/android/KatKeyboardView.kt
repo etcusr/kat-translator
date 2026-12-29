@@ -269,7 +269,7 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
     }
 
     fun results(original: String, from: String, to: String, fromVoice: Boolean,
-                translation: String? = null, error: String? = null) {
+                translation: String? = null, error: String? = null, checkAmounts: Boolean = false) {
         reset()
         cancelKey()
         heading(from.uppercase() + "   →   " + to.uppercase(), white)
@@ -282,8 +282,16 @@ internal class KatKeyboardView(val ime: KatInputMethodService) : LinearLayout(im
         val card = resultCard()
         card.resultRow(from, original, false, fromVoice)
         card.divider()
-        if (translation != null) card.resultRow(to, translation, true, true)
-        else card.status(error ?: "Перевожу…", error == null)
+        if (translation != null) {
+            if (checkAmounts) card.addView(TextView(ime).apply {
+                text = tr("Сверьте с оригиналом сумму, валюту, вес или время.")
+                textSize = 14f
+                setTextColor(0xffffd477.toInt())
+                setPadding(dp(13), dp(6), dp(13), 0)
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            }, LayoutParams(-1, -2))
+            card.resultRow(to, translation, true, true)
+        } else card.status(error ?: "Перевожу…", error == null)
     }
 
     /** Short drafts fit two compact rows. Long drafts scroll independently inside either row. */

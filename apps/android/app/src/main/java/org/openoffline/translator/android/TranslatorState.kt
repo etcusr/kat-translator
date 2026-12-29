@@ -1042,14 +1042,13 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         // Finished sentences are spoken while Index writes the rest (Piper family and Supertonic; OmniVoice
         // and Wayu are too large to run beside Index). Synthesis runs on the voice thread after the preload.
         val localVox = preparedTranslation == null && resolveModel(source,language) == "vox"
-        val travel = localVox && VoxTravel.supports(source,language)
-        val currencyAssociation = localVox && VoxCurrencyAssociation.needsCheck(original)
-        val numericReview = if(localVox) VoxNumericReview.expected(original,source,language) else null
+        val checks = if(localVox) VoxTranslationReview(original,source,language) else null
+        val travel = checks?.travel == true
         // Keep the transcript and history verbatim. Check the final text before handing it to TTS.
         val request = if(travel && sourceParagraphs!=null) sourceParagraphs.join(sourceParagraphs.parts.map { VoxTravel.prepare(it,source,language,false) })
             else if(travel) VoxTravel.prepare(original,source,language,workspace=="voice") else original
         val paragraphs=if(sourceParagraphs!=null) ParagraphTranslation.of(request) else null
-        val feed=if(speak && !longPreview && paragraphs==null && !travel && !currencyAssociation && numericReview==null && preparedTranslation==null && !memorySaving && streamableVoice(language))SentenceFeed() else null
+        val feed=if(speak && !longPreview && paragraphs==null && checks?.needsFinalText != true && preparedTranslation==null && !memorySaving && streamableVoice(language))SentenceFeed() else null
         val streamKey="$workspace:target:streaming"
         val speechJob=feed?.let { sentences -> voiceLoader.submit(java.util.concurrent.Callable { synthesizeAndPlay(sentences.sentences(),language,streamKey,false,startSeconds=2) }) }
         val stream:(String)->Unit={ partial ->
@@ -1078,10 +1077,9 @@ class TranslatorState(app:Application):AndroidViewModel(app) {
         } }
             catch(e:Exception) { feed?.abort();if(feed!=null)ui { stopPlayback() };ui { if(streamingOutput)outputs[workspace]="";streamingOutput=false;offlineTextPreview=null };throw e }
             finally { if(feed==null)preload?.get() }
-        val translated=if(travel) VoxAmounts.restoreDong(request,raw,language) else raw
-        val review=(travel && VoxAmounts.mismatch(request,translated)) ||
-            (currencyAssociation && VoxCurrencyAssociation.mismatch(original,translated)) ||
-            numericReview?.mismatch(translated)==true
+        val checked=checks?.finish(request,raw)
+        val translated=checked?.text ?: raw
+        val review=checked?.checkAmounts == true
         if(cancelled.get())feed?.abort() else feed?.finish(translated)
         checkCancelled()
         ui { if(!cancelled.get()) {

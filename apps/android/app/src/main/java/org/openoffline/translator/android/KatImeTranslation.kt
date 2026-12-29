@@ -50,3 +50,22 @@ internal fun translateImeDraft(
         append(text, cursor, text.length)
     }
 }
+
+private val editorLines = Regex("""[^\r\n\u2028\u2029]+""")
+
+internal fun translateImeVox(
+    text: String, from: String, to: String, speech: Boolean, guard: () -> Unit,
+    translate: (String, Boolean) -> String?,
+): VoxTranslationReview.Result {
+    val review = VoxTranslationReview(text, from, to)
+    // Keep indentation and the editor's original line endings outside the glossary.
+    val request = if (!review.travel) text else editorLines.replace(text) { match ->
+        guard()
+        val line = match.value
+        val trimmed = line.trim()
+        if (trimmed.isEmpty()) line else line.takeWhile { it.isWhitespace() } +
+            VoxTravel.prepare(trimmed, from, to, speech) + line.takeLastWhile { it.isWhitespace() }
+    }
+    val raw = translateImeDraft(request, from, to, guard, translate)
+    return review.finish(request, raw)
+}

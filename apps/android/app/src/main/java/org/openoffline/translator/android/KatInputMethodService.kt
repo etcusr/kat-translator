@@ -321,7 +321,7 @@ class KatInputMethodService : InputMethodService() {
                 action.transcript.reviewRequired -> "Проверьте распознанный текст. Перевод приостановлен."
                 translation == null -> "Не удалось перевести. Проверьте модель в Kat."
                 else -> null
-            })
+            }, checkAmounts = engine.checkAmounts)
     }
 
     private fun translate(action: Action, text: String) {
@@ -335,7 +335,8 @@ class KatInputMethodService : InputMethodService() {
                 val target = engine.targetCode
                 action.display {
                     val preview = editor?.forPreview(translated) ?: return@display
-                    keyboard?.results(text, engine.sourceCode, target, false, translation = preview)
+                    keyboard?.results(text, engine.sourceCode, target, false, translation = preview,
+                        checkAmounts = engine.checkAmounts)
                 }
             } catch (_: Exception) {
                 action.display {

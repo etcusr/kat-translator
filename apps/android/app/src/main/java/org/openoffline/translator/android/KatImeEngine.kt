@@ -44,6 +44,8 @@ internal class KatImeEngine(private val app: Application) : Closeable {
         private set
     var targetCode = voiceTarget
         private set
+    var checkAmounts = false
+        private set
     var reviewRequired = false
         private set
 
@@ -200,7 +202,7 @@ internal class KatImeEngine(private val app: Application) : Closeable {
             try {
                 return translation.withVox(retain, { packages.acquire(id) },
                     { VoxEngine(checkNotNull(packages.installedPath(id)).path).also { voxLoads++ } }, ::guard) { runtime ->
-                    translateImeDraft(text, from, to, ::guard) { part, whole ->
+                    val checked = translateImeVox(text, from, to, fromVoice, ::guard) { part, whole ->
                         val clock = VoxSpokenClock.prepare(part, from, to, allowUnpunctuatedEnd = whole)
                         val prepared = VoxDecimalInput.prepare(clock, from, to, completeInput = whole)
                         guard()
@@ -210,6 +212,9 @@ internal class KatImeEngine(private val app: Application) : Closeable {
                             VoxExactCount.restore(scale, part, from, to, completeInput = whole)
                         }
                     }
+                    // One warning covers the assembled dictation, even if a later phrase is correct.
+                    if (checked.checkAmounts) checkAmounts = true
+                    checked.text
                 }
             } finally {
                 // A cold open can itself consume the free-memory margin.
