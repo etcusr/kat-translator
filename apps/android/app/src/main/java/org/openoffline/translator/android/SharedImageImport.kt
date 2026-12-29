@@ -10,6 +10,7 @@ import android.os.Process
 import androidx.core.content.IntentCompat
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.nio.ByteBuffer
 
 /** The system shares one explicitly granted image; no clipboard, path or
@@ -40,29 +41,35 @@ internal fun Context.canReadIncomingImage(uri:Uri):Boolean {
     } catch(_:Exception){false}
 }
 
+/** Hand the finished buffer to the decoder without a second copy of the entire image.
+ * The stream never escapes, and slicing excludes unused capacity from the decoder input. */
+internal fun readImageBytes(input:InputStream,maxBytes:Int,checkCancelled:()->Unit):ByteBuffer {
+    val output=object:ByteArrayOutputStream() {
+        fun buffer():ByteBuffer = ByteBuffer.wrap(buf,0,count).slice()
+    }
+    val chunk=ByteArray(65536)
+    while(true) {
+        checkCancelled()
+        val count=input.read(chunk)
+        if(count<0)break
+        if(count==0) throw IOException("Unable to read image")
+        if(output.size()>maxBytes-count) throw IOException("Image too large")
+        output.write(chunk,0,count)
+    }
+    checkCancelled()
+    if(output.size()==0)throw IOException("Empty image")
+    return output.buffer()
+}
+
 /** Read the granted object once, without persisting it. Bound compressed bytes
  * and decoded dimensions, then validate actual image format with ImageDecoder. */
 internal fun decodeIncomingImage(context:Context,uri:Uri,checkCancelled:()->Unit):Bitmap {
-    val maxBytes=50*1024*1024
     if(!context.canReadIncomingImage(uri)) throw IOException("Image unavailable")
-    val bytes=ByteArrayOutputStream().use { output ->
-        val input=context.contentResolver.openInputStream(uri) ?: throw IOException("Image unavailable")
-        input.use {
-            val chunk=ByteArray(65536)
-            while(true) {
-                checkCancelled()
-                val count=it.read(chunk)
-                if(count<0)break
-                if(count==0) throw IOException("Unable to read image")
-                if(output.size()>maxBytes-count) throw IOException("Image too large")
-                output.write(chunk,0,count)
-            }
-        }
-        checkCancelled()
-        output.toByteArray()
+    val input=context.contentResolver.openInputStream(uri) ?: throw IOException("Image unavailable")
+    val bytes=input.use {
+        readImageBytes(it,50*1024*1024,checkCancelled)
     }
-    if(bytes.isEmpty())throw IOException("Empty image")
-    return ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder,info,_ ->
+    return ImageDecoder.decodeBitmap(ImageDecoder.createSource(bytes)) { decoder,info,_ ->
         val w=info.size.width;val h=info.size.height
         if(w<=0 || h<=0 || w>16384 || h>16384 || w.toLong()*h>64L*1024*1024)throw IOException("Image too large")
         decoder.allocator=ImageDecoder.ALLOCATOR_SOFTWARE

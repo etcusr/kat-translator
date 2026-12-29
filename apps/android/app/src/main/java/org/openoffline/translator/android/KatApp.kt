@@ -65,6 +65,9 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import org.openoffline.translator.android.history.HistorySearch
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.openoffline.translator.inference.OfflineMedia
 import org.openoffline.translator.android.packages.*
@@ -72,7 +75,6 @@ import org.openoffline.translator.android.updates.AppUpdateBadge
 import org.openoffline.translator.android.updates.AppUpdateOffer
 import org.openoffline.translator.android.updates.AppUpdateSettings
 import java.io.File
-import java.text.BreakIterator
 import java.text.DateFormat
 import java.util.Date
 
@@ -96,7 +98,16 @@ internal val LocalUiLanguage=compositionLocalOf { "en" }
 @Composable internal fun tr(ru:String,en:String?=null,vararg args:Any?)=UiStrings.text(ru,en,LocalUiLanguage.current,*args)
 @Composable internal fun languageName(id:String)=TranslationLanguages.byId[id]?.let { UiStrings.languageName(it.id,it.russian,it.english,LocalUiLanguage.current) } ?: tr("Авто","Auto")
 private fun flag(id:String)=languageFlagSymbol(id)
-private fun countCharacters(text:String):Int { val iterator=BreakIterator.getCharacterInstance();iterator.setText(text);var n=0;while(iterator.next()!=BreakIterator.DONE)n++;return n }
+@Composable private fun characterCount(text:String):String {
+    if(text.length<=1024)return remember(text) { visibleTextLength(text).toString() }
+    // Long translations can update several times per second. Count only the current draft.
+    var count by remember(text) { mutableStateOf("…") }
+    LaunchedEffect(text) {
+        delay(100)
+        count=withContext(Dispatchers.Default) { visibleTextLength(text) { ensureActive() }.toString() }
+    }
+    return count
+}
 private fun copy(context:Context,text:String) { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Kat translator",text)) }
 private fun share(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
@@ -111,13 +122,15 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, keyboardEntry:Boolean=false, onSharedClose:()->Unit={}, keepAwake:(Boolean)->Unit) {
+@Composable fun KatApp(state:TranslatorState, openedWithText:Boolean, keyboardEntry:Boolean=false, onSharedClose:()->Unit={},
+    editableSelection:String?=null, replaceSelection:()->Unit={}, keepAwake:(Boolean)->Unit) {
     val restored by state.packages.restored.collectAsState()
     val packageStates by state.packages.states.collectAsState()
     var sheet by rememberSaveable { mutableStateOf(if (keyboardEntry) "settings.keyboard" else "") }
     // A repeat check may release the current model. Keep the results interactive
     // and only warm up the final model once the user leaves the wizard.
-    LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,state.preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
+    val preparationKey=state.preparationKey
+    LaunchedEffect(restored,packageStates,state.automaticLoad,state.memorySaving,preparationKey,state.setupCompleted,state.busy,state.probing,sheet) {
         // Let an Activity result (audio/photo picker, permission) finish first on
         // return; automatic warming must never consume the pending real request.
         if(sheet.isEmpty() && !state.busy) {
@@ -128,7 +141,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     // Existing foreground-service downloads keep running. Only a verified partial
     // left by an interrupted previously approved unmetered transfer can resume;
     // a new model, paused/cancelled transfer or metered network never starts here.
-    LaunchedEffect(restored,state.foregroundActive,state.preparationKey,state.busy,state.recording,state.probing,sheet) {
+    LaunchedEffect(restored,state.foregroundActive,preparationKey,state.busy,state.recording,state.probing,sheet) {
         if(restored && state.foregroundActive && sheet.isEmpty() && !state.busy && !state.recording) {
             while(state.hasApprovedResumableDownloads() && state.foregroundActive && !state.busy && !state.recording) {
                 state.tryResumeApprovedDownloads()
@@ -161,7 +174,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
     var retentionDraft by rememberSaveable { mutableStateOf<List<Int>?>(null) }
     val context=LocalContext.current;val focus=LocalFocusManager.current;val keyboard=LocalSoftwareKeyboardController.current
     fun leaveInput() { focus.clearFocus(force=true);keyboard?.hide() }
-    fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setHistoryLimits(it[0],it[1],cleanup);state.setMediaLimits("audio",it[2],it[3],cleanup);state.setMediaLimits("image",it[4],it[5],cleanup) } }
+    fun saveRetention(cleanup:Boolean=true) { retentionDraft?.let { state.setRetention(it[0],it[1],it[2],it[3],it[4],it[5],cleanup) } }
     fun open(value:String) { if(sheet=="history")state.stopHistoryPlayback();if(value !in visitedPages)visitedPages=visitedPages+value;if(value=="settings" && retentionDraft==null)retentionDraft=listOf(state.historyCount,state.historyDays,state.audioCount,state.audioDays,state.imageCount,state.imageDays);leaveInput();if(sheet.isNotEmpty() && sheet!=value)sheetStack=sheetStack+sheet;sheet=value }
     fun closeSheet(back:Boolean=false) {
         leaveInput()
@@ -227,6 +240,9 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             LanguageControls(state,::open)
                             TextPanel(state,true) { open("original") }
                             TextPanel(state,false,pronounce={open("pronunciation")}) { open("translation") }
+                            if(editableSelection != null && state.replacementFor(editableSelection) != null) {
+                                Pill(tr("Заменить выделение"),"text.replaceSelection",true,replaceSelection)
+                            }
                             if(state.planEnabled)Note(state.chatNotice ?: "ChatGPT")
                             PlaybackControls(state);ErrorText(state)
                         }
@@ -237,7 +253,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                             verticalArrangement=Arrangement.spacedBy(4.dp)) {
                             if(WindowInsets.ime.getBottom(LocalDensity.current)>0)GlyphButton("keyboard",tr("Скрыть клавиатуру"),"keyboard.hide") { leaveInput() }
                             val ready=state.planEnabled || state.resolvedPairModel!=null
-                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",state.input.isNotBlank() || !ready) { leaveInput();if(ready)state.translate() else open("setup") }
+                            Pill(if(ready)tr("Перевести") else tr("Скачать модели"),"text.translate",!state.busy && !state.recording && (state.input.isNotBlank() || !ready)) { leaveInput();if(ready)state.translate() else open("setup") }
                         }
                     } else VoiceWorkspace(state,::open) { original -> open(if(original)"original" else "translation") }
                 }
@@ -312,7 +328,7 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                                 val content=if(sheet=="original")state.input else state.output
                                 SelectionContainer { Text(content,fontSize=22.sp,lineHeight=30.sp,modifier=Modifier.testTag("reader.text")) }
                                 if(sheet=="translation" && content.isNotBlank() && !state.busy && !state.recording) PronunciationAction { open("pronunciation") }
-                                Text(tr("Символов: %@", "Characters: %@", (countCharacters(content))),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
+                                Text(tr("Символов: %@", "Characters: %@", characterCount(content)),color=Muted,fontSize=12.sp,modifier=Modifier.align(Alignment.End).testTag("reader.count"))
                             }
                             "pronunciation" -> {
                                 val original = if(state.mode=="camera") {
@@ -452,11 +468,11 @@ internal fun shareFile(context:Context,file:File,mime:String) {
                     LanguageButton(state.target,false,Modifier.fillMaxWidth(),enabled) { open("target") }
                 }
                 GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
-                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+                    enabled,size=swapSize) { state.swap() }
             } else {
                 LanguageButton(state.currentSource,true,Modifier.weight(1f),enabled) { open("source") }
                 GlyphButton("swap",tr("Поменять языки местами"),"language.swap",
-                    if(camera)enabled else !state.recording,size=swapSize) { state.swap() }
+                    enabled,size=swapSize) { state.swap() }
                 LanguageButton(state.target,false,Modifier.weight(1f),enabled) { open("target") }
             }
         }
@@ -464,16 +480,17 @@ internal fun shareFile(context:Context,file:File,mime:String) {
 }
 @Composable private fun LanguageControls(state:TranslatorState,open:(String)->Unit) {
     LanguagePairControls(state,open)
+    val quality = state.qualitySwitch
     AdditionalTranslationOptions("translation.additional", activeTwoWay = state.dialog != null,
         activeSpeech = state.automaticSpeech,
-        activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+        activeQuality = quality.visible && quality.checked,
         activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
         if (state.currentSource != "auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay,
             enabled = !state.busy && !state.recording, tag = "language.twoWay", action = state::changeTwoWay)
         ToggleRow(tr("Автоматически озвучивать"), state.automaticSpeech,
             tag = "language.automaticSpeech", action = state::changeAutomaticSpeech)
-        if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
-            enabled=state.qualitySwitch.enabled,tag="translation.highAccuracy",action=state::changeTranslationAccuracy)
+        if(quality.visible) ToggleRow(tr("Более точный перевод"),quality.checked,
+            enabled=quality.enabled,tag="translation.highAccuracy",action=state::changeTranslationAccuracy)
         if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"translation.tone")
     }
     if(state.currentSource=="auto" && state.detectedSource!=null)Note(tr("Распознанный язык","Detected language")+": "+languageName(state.detectedSource!!))
@@ -533,7 +550,8 @@ internal fun shareFile(context:Context,file:File,mime:String) {
         else SelectionContainer { Text(if(content.isEmpty()) { if(original)tr("Здесь появится распознанный текст","Recognized text will appear here") else tr("Здесь появится перевод") } else content,color=if(content.isEmpty())Muted else Color.White,fontSize=17.sp,modifier=Modifier.fillMaxWidth().heightIn(min=72.dp).testTag(if(original)"voice.original.text" else "text.translation.text")) }
         if(!original && !state.busy && !state.recording && content.isNotBlank()) PronunciationAction(pronounce)
         if(!original && state.showTechnical)state.timing?.let { TimingSummary(it) }
-        Text("${countCharacters(displayed)} "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
+        val characters = characterCount(displayed)
+        Text("$characters "+tr("символов","characters"),fontSize=11.sp,color=Muted,modifier=Modifier.align(Alignment.End).testTag("text.$suffix.count"))
     }
 }
 @Composable private fun VoiceWorkspace(state:TranslatorState,open:(String)->Unit,reader:(Boolean)->Unit) {
@@ -836,6 +854,19 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         Note(label)
     }
 }
+@Composable internal fun LanguageSearchField(
+    query:String, tag:String, modifier:Modifier=Modifier, placeholder:String=tr("Название или код языка"), onChange:(String)->Unit
+) {
+    Row(modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp))
+        .heightIn(min=48.dp).padding(start=12.dp,end=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        KatIcon("search",Muted,Modifier.size(18.dp))
+        BasicTextField(query,onChange,modifier=Modifier.weight(1f).padding(vertical=10.dp).testTag(tag).semantics { contentDescription=placeholder },textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(placeholder,color=Muted,fontSize=KatType.languageSearch);inner() })
+        if(query.isNotEmpty()) GlyphButton("close", tr("Очистить поиск"), "$tag.clear", size=48) {
+            onChange("")
+        }
+    }
+}
+
 @Composable private fun LanguageSheet(state:TranslatorState,source:Boolean,openVoice:(String)->Unit,done:()->Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var legend by rememberSaveable { mutableStateOf(false) }
@@ -850,7 +881,7 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage, LanguagePickerIndex.Order.DISPLAY)
     }
     val favorites = state.favorites
-    val groups = remember(index, query, favorites) { index.groups(query, favorites) }
+    val groups = remember(index, query, favorites) { index.sections(query, favorites) }
     val availableById = remember(catalog) { catalog.filter { it.unavailableReason == null }.associateBy { it.id } }
     val recognitionIDs = remember(catalog) {
         catalog.asSequence().filter { it.category == PackageCategory.RECOGNITION && it.unavailableReason == null }
@@ -865,15 +896,19 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
     // results over the explanatory card when typing on a small screen.
     val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val showOverview = query.isBlank() && !keyboardVisible
+    val autoTitle = tr("Авто")
+    val showAuto = source && state.mode == "text" && (query.isBlank() ||
+        query.trim().equals("auto", ignoreCase=true) || query.trim().equals(autoTitle, ignoreCase=true))
     val listState = rememberLazyListState()
     LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
+    val searchScope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(horizontal=20.dp)) {
-        Row(Modifier.padding(vertical=12.dp).fillMaxWidth().background(Grouped,RoundedCornerShape(10.dp)).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            KatIcon("search",Muted,Modifier.size(18.dp))
-            BasicTextField(query,{query=it},modifier=Modifier.weight(1f).testTag("language.search"),textStyle=LabelStyle.copy(color=Color.White,fontSize=KatType.languageSearch),singleLine=true,cursorBrush=SolidColor(KatAccent),decorationBox={ inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
+        LanguageSearchField(query,"language.search") {
+            query=it
+            if (it.isEmpty()) searchScope.launch { listState.scrollToItem(0) }
         }
         LazyColumn(Modifier.weight(1f).testTag("language.list"),state=listState,verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            if(showOverview && source && state.mode=="text")item {
+            if(showAuto)item {
                 Row(Modifier.fillMaxWidth().heightIn(min=56.dp).clickable { state.chooseLanguage("auto",true);done() }.testTag("language.row.auto"),verticalAlignment=Alignment.CenterVertically) {
                     Text("◎",fontSize=23.sp,modifier=Modifier.width(36.dp));Text(tr("Авто"),fontSize=KatType.languageRowTitle,modifier=Modifier.weight(1f));if(state.source=="auto")KatIcon("check")
                 }
@@ -893,9 +928,9 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
                     }
                 }
             }
-            if(groups.isEmpty)item { Note(tr("Язык не найден")) }
+            if(groups.isEmpty && !showAuto)item { Note(tr("Язык не найден")) }
             listOf(groups.favorites to favoriteTitle,groups.others to allTitle).forEach { (languages,title) ->
-                if(languages.isNotEmpty())item { Text(title,color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=16.dp,bottom=8.dp)) }
+                if(query.isBlank() && languages.isNotEmpty())item { Text(title,color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=16.dp,bottom=8.dp)) }
                 items(languages,key={it.id}) { language ->
                     val id=language.id
                     val recognition = id in recognitionIDs
@@ -971,13 +1006,14 @@ internal val GroupActionPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)
         }
         if(state.mode=="voice" && state.planEnabled) Text(if(state.onlineVoice)tr("Речь распознаётся на устройстве. В ChatGPT отправляется только текст.") else tr("Голос")+" · "+tr("Офлайн"),fontSize=12.sp,color=Muted)
         if(state.mode=="camera" && (state.currentSource!="auto" || state.planMode==PlanMode.ONLINE || state.qualitySwitch.visible)) {
+            val quality = state.qualitySwitch
             AdditionalTranslationOptions("camera.additional", activeTwoWay = state.dialog != null,
-                activeQuality = state.qualitySwitch.visible && state.qualitySwitch.checked,
+                activeQuality = quality.visible && quality.checked,
                 activeTone = state.effectiveTranslationTone.takeUnless { it==TranslationTone.NATURAL }) {
                 if(state.currentSource!="auto") ToggleRow(tr("Перевод в обе стороны"), state.twoWay, enabled = enabled,
                     tag = "camera.twoWay", action = state::changeTwoWay)
-                if(state.qualitySwitch.visible) ToggleRow(tr("Более точный перевод"),state.qualitySwitch.checked,
-                    enabled=state.qualitySwitch.enabled,tag="camera.highAccuracy",action=state::changeTranslationAccuracy)
+                if(quality.visible) ToggleRow(tr("Более точный перевод"),quality.checked,
+                    enabled=quality.enabled,tag="camera.highAccuracy",action=state::changeTranslationAccuracy)
                 if(state.planMode==PlanMode.ONLINE) TranslationTonePicker(state,"camera.tone")
             }
         }
@@ -1326,28 +1362,75 @@ private const val settingsPrefix = "settings."
     IosSlider(days,0,365,tr("Хранение в днях","Retention in days"),"settings.${kind}Days",changeDays)
 }
 @Composable private fun HistorySheet(state:TranslatorState,delete:(String)->Unit,viewImage:(String)->Unit) {
+    val rows=state.history
+    var query by remember { mutableStateOf("") }
+    val term=query.trim()
+    val list=key(term) { rememberLazyListState() }
+    val dates=remember(java.util.Locale.getDefault()) { DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT) }
+    var matches by remember(rows,term) { mutableStateOf<List<HistorySearch.Hit>?>(null) }
+    LaunchedEffect(rows,term) {
+        if(term.isNotEmpty()) {
+            delay(100)
+            matches=withContext(Dispatchers.Default) { HistorySearch.find(rows,term) { ensureActive() } }
+        }
+    }
+    val hits=matches
+    val count=if(term.isEmpty())rows.size else hits?.size ?: 0
+    fun row(index:Int)=hits?.get(index)?.entry ?: rows[index]
+    Column(Modifier.fillMaxSize()) {
+        if(rows.isNotEmpty() || query.isNotEmpty()) {
+            LanguageSearchField(query,"history.search",Modifier.padding(horizontal=20.dp),tr("Поиск по истории")) { query=it }
+        }
+        LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("history.list"),state=list,
+            contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
+            if(rows.isEmpty())item {
+                Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally,
+                    verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    KatIcon("history",Muted,Modifier.size(44.dp))
+                    Text(tr("История пока пуста"),fontSize=22.sp,fontWeight=FontWeight.SemiBold)
+                    Note(tr("Сохранение текста, аудио и изображений можно включить в настройках."))
+                }
+            } else if(hits?.isEmpty()==true)item {
+                Box(Modifier.testTag("history.empty")) { Note(tr("Совпадений нет")) }
+            }
+            items(count,key={row(it).id}) { index ->
+                HistoryRow(state,row(index),hits?.get(index),dates,delete,viewImage)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable private fun HistoryRow(
+    state:TranslatorState, entry:TranslationEntry, hit:HistorySearch.Hit?, dates:DateFormat,
+    delete:(String)->Unit, viewImage:(String)->Unit
+) {
     val context=LocalContext.current
-    LazyColumn(Modifier.fillMaxSize().testTag("history.list"),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
-    if(state.history.isEmpty())item { Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)) {
-        KatIcon("history",Muted,Modifier.size(44.dp));Text(tr("История пока пуста"),fontSize=22.sp,fontWeight=FontWeight.SemiBold);Note(tr("Сохранение текста, аудио и изображений можно включить в настройках."))
-    }
-    }
-    items(state.history,key={it.id}) { entry -> Group("") {
+    Group("") {
         Row(verticalAlignment=Alignment.CenterVertically) {
             Text(if(entry.translated.isBlank() && entry.originalAudio!=null)tr("Запись оригинала")+" · "+languageName(entry.source) else languageName(entry.source)+" → "+languageName(entry.target),fontSize=15.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f))
-            Text(DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(Date(entry.time)),fontSize=11.sp,color=Muted)
+            Text(dates.format(Date(entry.time)),fontSize=11.sp,color=Muted)
         }
         state.historyFile(entry.image)?.let { file ->
             HistoryImage(file,Modifier.fillMaxWidth().height(180.dp).clickable { viewImage(file.name) },thumbnail=true)
             TextButton(onClick={shareFile(context,file,"image/png")},modifier=Modifier.testTag("history.shareImage.${entry.id}")) { Text(tr("Поделиться изображением")) }
         }
         if(entry.original.isNotEmpty() || entry.translated.isNotEmpty()) {
+            var expanded by rememberSaveable(entry.id) { mutableStateOf(false) }
+            val long=maxOf(entry.original.length,entry.translated.length)>HistorySearch.PREVIEW
             SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text(entry.original,color=Muted,modifier=Modifier.testTag("history.original.${entry.id}"))
-                if(entry.translated.isNotEmpty())Text(entry.translated,modifier=Modifier.testTag("history.translation.${entry.id}"))
+                if(entry.original.isNotEmpty())Text(if(expanded)entry.original else HistorySearch.preview(entry.original,hit?.original ?: -1),
+                    color=Muted,modifier=Modifier.testTag("history.original.${entry.id}"))
+                if(entry.translated.isNotEmpty())Text(if(expanded)entry.translated else HistorySearch.preview(entry.translated,hit?.translation ?: -1),
+                    modifier=Modifier.testTag("history.translation.${entry.id}"))
             } }
-            if(entry.translated.isNotEmpty())TextButton(onClick={copy(context,entry.translated)}) { Text(tr("Скопировать перевод")) }
-            if(entry.original.isNotEmpty())TextButton(onClick={copy(context,entry.original)}) { Text(tr("Скопировать оригинал")) }
+            if(long)TextButton(onClick={expanded=!expanded},modifier=Modifier.testTag("history.expand.${entry.id}")) {
+                Text(if(expanded)tr("Свернуть") else tr("Показать полностью"))
+            }
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(entry.translated.isNotEmpty())TextButton(onClick={copy(context,entry.translated)}) { Text(tr("Скопировать перевод")) }
+                if(entry.original.isNotEmpty())TextButton(onClick={copy(context,entry.original)}) { Text(tr("Скопировать оригинал")) }
+            }
         } else Note(tr("Текст не сохранён или удалён по настройкам хранения"))
         listOf(entry.audio to tr("Послушать"),entry.originalAudio to tr("Воспроизвести запись оригинала")).forEach { (name,title) ->
             state.historyFile(name)?.let { file ->
@@ -1357,17 +1440,19 @@ private const val settingsPrefix = "settings."
             }
         }
         TextButton(onClick={delete(entry.id)},modifier=Modifier.testTag("history.delete.${entry.id}")) { Text(tr("Удалить запись"),color=Color(0xFFFF6961)) }
-    } }
     }
 }
+
 @Composable private fun HistoryImage(file:File?,modifier:Modifier=Modifier,thumbnail:Boolean=false) {
-    val bitmap by produceState<android.graphics.Bitmap?>(null,file?.path) {
+    val bitmap by produceState<android.graphics.Bitmap?>(null,file?.path,thumbnail) {
+        value=null
         value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             file?.let {
                 val bounds=android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds=true }
                 android.graphics.BitmapFactory.decodeFile(it.path,bounds)
                 var sample=1
-                while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2048)sample*=2
+                val limit=if(thumbnail)1024 else 2048
+                while(maxOf(bounds.outWidth,bounds.outHeight)/sample>limit)sample*=2
                 android.graphics.BitmapFactory.decodeFile(it.path,android.graphics.BitmapFactory.Options().apply { inSampleSize=sample })
             }
         }

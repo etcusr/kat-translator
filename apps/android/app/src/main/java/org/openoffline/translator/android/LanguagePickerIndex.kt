@@ -52,6 +52,38 @@ internal class LanguagePickerIndex(
         return if (term.isEmpty()) rows else rows.filter { row -> row.searchNames.any { it.contains(term) } }
     }
 
+    /** Stable order within each tier. A code is more specific than a substring
+     * of an unrelated name, even if the unrelated language is a favorite. */
+    fun rankedMatches(query: String): List<Row> {
+        val term = normalize(query.trim()).replace('_', '-')
+        if (term.isEmpty()) return rows
+        if ('-' in term) {
+            rows.firstOrNull { it.id.equals(term, ignoreCase = true) }?.let { return listOf(it) }
+            // Accept regional language tags pasted from system settings, while
+            // keeping catalog variants such as sr-Latn distinct from sr.
+            if (regionalTag.matches(term)) {
+                val regional = term.substringBeforeLast('-')
+                rows.firstOrNull { it.id.equals(regional, ignoreCase = true) }?.let { return listOf(it) }
+            }
+        }
+        val exact = ArrayList<Row>()
+        val prefix = ArrayList<Row>()
+        val other = ArrayList<Row>()
+        for (row in rows) {
+            val names = row.searchNames
+            when {
+                row.id.equals(term, ignoreCase = true) -> exact.add(0, row)
+                term in names -> exact.add(row)
+                names.any { it.startsWith(term) } -> prefix.add(row)
+                names.any { it.contains(term) } -> other.add(row)
+            }
+        }
+        return exact.apply { addAll(prefix); addAll(other) }
+    }
+
+    fun sections(query: String, favoriteIDs: Set<String>): Groups =
+        if (query.isBlank()) groups(query, favoriteIDs) else Groups(emptyList(), rankedMatches(query))
+
     fun groups(query: String, favoriteIDs: Set<String>): Groups {
         val favorites = ArrayList<Row>()
         val others = ArrayList<Row>()
@@ -62,6 +94,7 @@ internal class LanguagePickerIndex(
     }
 
     companion object {
+        private val regionalTag = Regex("[a-z]{2,3}(?:-[a-z]{4})?-(?:[a-z]{2}|[0-9]{3})")
         private val marks = Regex("\\p{M}+")
         private fun normalize(value: String) = Normalizer.normalize(value, Normalizer.Form.NFD)
             .replace(marks, "").lowercase(Locale.ROOT)

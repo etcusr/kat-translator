@@ -5,7 +5,7 @@ import java.util.Locale
 /** Conservative parity with Apple VoxReview: flag swapped explicit amounts,
  * not reordered pairs. An ambiguous currency/number adjacency is not a match. */
 internal object VoxCurrencyAssociation {
-    private val digits = Regex("""(?<!\d)(?:(?<!\p{L})[+-])?\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,:/]\d+)*""")
+    internal val digits = Regex("""(?<!\d)(?:(?<!\p{L})[+−-]\h*)?\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,:/]\d+)*""")
     private val currencyToken = Regex("""[$€₽₫£¥]|[\p{L}\p{M}]+""")
     private val numeric = Regex("""^[+-]?\d+(?:\.\d+)?$""")
     private val currencyNames = mapOf(
@@ -18,8 +18,26 @@ internal object VoxCurrencyAssociation {
         "£" to "£", "gbp" to "£", "¥" to "¥",
     )
 
-    internal fun normalizeNumber(token:String):String? {
-        var number=token.filterNot(Char::isWhitespace).replace(',','.')
+    private fun previousOnLine(text:String, start:Int):Int {
+        var index=start-1
+        while(index>=0 && (text[index]=='\t' || text[index].category==CharCategory.SPACE_SEPARATOR))index--
+        return index
+    }
+
+    internal fun normalizeNumber(text:String, match:MatchResult, prefixStart:Int?):String? {
+        val token=match.value
+        // A sign can precede either the number or the currency prefix.
+        // A dash following another number, as in $10 -$12, separates a range.
+        val inner=match.range.first.takeIf { token.first() in "+−-" }
+        val outer=prefixStart?.let { previousOnLine(text,it) }?.takeIf {
+            it>=0 && text[it] in "+−-" && text.getOrNull(it-1)?.isLetter()!=true
+        }
+        if(inner!=null && outer!=null)return null
+        val sign=inner ?: outer
+        val negative=sign!=null && text[sign]!='+' && text.getOrNull(previousOnLine(text,sign))?.isDigit()!=true
+        val unsigned=if(inner==null)token else token.drop(1)
+        var number=unsigned.filterNot(Char::isWhitespace).replace(',','.')
+        if(negative)number="-$number"
         val parts=number.split('.')
         val leadingDigits=parts[0].removePrefix("+").removePrefix("-")
         val separators=token.filter { it=='.' || it==',' }.toSet()
@@ -63,14 +81,16 @@ internal object VoxCurrencyAssociation {
             }
             val (i,n)=adjacent.singleOrNull() ?: return null
             if(!used.add(i))return null
-            val amount=normalizeNumber(n.value) ?: return null
+            val amount=normalizeNumber(text,n,marker.first.takeIf { it<n.range.first }) ?: return null
             "$symbol:$amount"
         }.sorted()
     }
 
-    fun needsCheck(source:String):Boolean = amounts(source,isoOnly=true)!=null || amounts(source)!=null
+    fun needsCheck(source:String):Boolean = source.any(Char::isDigit) &&
+        (amounts(source,isoOnly=true)!=null || amounts(source)!=null)
 
     fun mismatch(source:String,translation:String):Boolean {
+        if(source.none(Char::isDigit) || translation.none(Char::isDigit))return false
         val isoLeft=amounts(source,isoOnly=true)
         val isoRight=amounts(translation,isoOnly=true)
         if(isoLeft!=null && isoRight!=null && isoLeft!=isoRight)return true

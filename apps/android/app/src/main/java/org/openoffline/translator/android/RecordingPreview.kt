@@ -37,12 +37,22 @@ class RecordingPreview(val source:String,val target:String,val verify:Boolean,va
     @Synchronized fun cancel() { cancelled=true;suspended=true }
     @Synchronized fun prepared()=Prepared(committed,language,blocks.toList())
     companion object {
-        fun completeSentence(text:String)=text.trimEnd().lastOrNull() in setOf('.','!','?','。','！','？')
+        private const val TERMINAL = ".!?。！？؟۔।॥"
+        private const val CLOSING = ")]}»\"'”’」』）】"
+
+        /** Ignore closing quotes for the boundary check, never for the transcript. */
+        private fun ending(text:String) = text.indexOfLast { !it.isWhitespace() && it !in CLOSING }
+        fun completeSentence(text:String):Boolean {
+            val end=ending(text)
+            // ASR marks a trailing fragment with either “…” or three periods.
+            return end>=0 && text[end] in TERMINAL && !text.startsWith("...",end-2)
+        }
         /** Unpunctuated phrase text as a sentence: capital first letter and a final period, so the translator sees a boundary. */
         fun sentence(text:String):String {
             val trimmed=text.trim();if(trimmed.isEmpty())return trimmed
             val capital=trimmed.replaceFirstChar { it.titlecase() }
-            return if(completeSentence(capital) || capital.last() in setOf(',',';',':','…'))capital else "$capital."
+            val end=ending(capital)
+            return if(end<0 || capital[end] in TERMINAL || capital[end] in ",;:…،؛，；：")capital else "$capital."
         }
     }
 }

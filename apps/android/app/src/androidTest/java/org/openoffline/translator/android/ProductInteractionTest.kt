@@ -64,6 +64,49 @@ class ProductInteractionTest {
         ui.onNodeWithTag("reader.text").assertTextEquals(draft)
     }
 
+    @Test fun voiceSearchDoesNotChangeSelectionOrOfferABulkDownloadWhileFiltered() {
+        val prior=ui.runOnIdle { state().selectedVoice("ru") }
+        ui.onNodeWithTag("toolbar.settings").performClick()
+        ui.onNodeWithTag("settings.open.voices").performScrollTo().performClick()
+        ui.onNodeWithTag("voices.search").performTextReplacement("русский")
+        ui.onNodeWithTag("voices.language.ru").assertIsDisplayed()
+        ui.onNodeWithTag("voices.downloadAll").assertDoesNotExist()
+        ui.onNodeWithTag("voices.search").performTextReplacement("no-such-language")
+        ui.onNodeWithTag("voices.language.ru").assertDoesNotExist()
+        ui.onNodeWithTag("voices.search.clear").performClick()
+        ui.onNodeWithTag("voices.coverage").assertIsDisplayed()
+        ui.runOnIdle { assertEquals(prior,state().selectedVoice("ru")) }
+    }
+
+    @Test fun exactCodeAndAutomaticDetectionAreVisibleWhileSearching() {
+        ui.onNodeWithTag("mode.text").performClick()
+        ui.onNodeWithTag("language.source").performScrollTo().performClick()
+        val search = ui.onNodeWithTag("language.search")
+        search.performTextReplacement("de")
+        ui.onNodeWithTag("language.row.de").assertIsDisplayed()
+        search.performTextReplacement("en_US")
+        ui.onNodeWithTag("language.row.en").assertIsDisplayed()
+        search.performTextReplacement("auto")
+        ui.onNodeWithTag("language.row.auto").assertIsDisplayed()
+        ui.onNodeWithTag("sheet.close").performClick()
+    }
+
+    @Test fun clearingLanguageSearchKeepsThePickerAndCurrentChoice() {
+        ui.waitUntil(60_000) { ui.onAllNodesWithTag("mode.text").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithTag("mode.text").performClick()
+        val before = ui.runOnIdle { state().target }
+        ui.onNodeWithTag("language.target").performScrollTo().performClick()
+        val search = ui.onNodeWithTag("language.search")
+        search.performTextReplacement("no-such-language")
+        ui.onNodeWithTag("language.search.clear").assertIsDisplayed().performClick()
+        // A keyboard can leave composing annotations on an empty field. Check the actual draft.
+        assertEquals("", search.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text)
+        ui.onNodeWithTag("language.search.clear").assertDoesNotExist()
+        ui.onNodeWithTag("language.list").performScrollToNode(hasTestTag("language.row.ja"))
+        ui.onNodeWithTag("language.row.ja").assertIsDisplayed()
+        ui.runOnIdle { assertEquals(before, state().target) }
+    }
+
     @Test fun languageSearchSelectionAndFavoriteAreRestoredWhenReopened() {
         var source = ""; var target = ""; var favorite = false
         ui.runOnIdle { source=state().source;target=state().target;favorite="ja" in state().favorites;state().selectTranslation("index") }

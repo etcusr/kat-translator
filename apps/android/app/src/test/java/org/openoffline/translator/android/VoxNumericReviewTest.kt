@@ -118,6 +118,28 @@ class VoxNumericReviewTest {
         compare("Вес 1 234 кг.", "The weight is 1,234 kg.", "ru", "en", false)
     }
 
+    @Test fun signedAmountsRecognizeUnicodeMinusAndCurrencyPrefixes() {
+        compare("Change −12 kg.", "Изменение -12 кг.", "en", "ru", false)
+        compare("Изменение −12 кг.", "Change 12 kg.", "ru", "en", true)
+        compare("Balance -$12.50.", "Баланс −12,50 долларов.", "en", "ru", false)
+        compare("Баланс 12,50 долларов.", "Balance −$12.50.", "ru", "en", true)
+        compare("Balance $-12.", "Баланс -12 долларов.", "en", "ru", false)
+        compare("Balance -€12.", "Баланс 12 евро.", "en", "ru", true)
+        compare("Balance −$12.", "Баланс − 12 долларов.", "en", "ru", false)
+        compare("Balance − 12 dollars.", "Баланс 12 долларов.", "en", "ru", true)
+        compare("Balance − $12.", "Баланс $− 12.", "en", "ru", false)
+        compare("Balance +$12.", "Баланс 12 долларов.", "en", "ru", false)
+        compare("Price $10 -$12.", "Цена $10–$12.", "en", "ru", false)
+        compare("Price $10 - $12.", "Цена $10–$12.", "en", "ru", false)
+        compare("Price $10 -$12.", "Цена $10–$13.", "en", "ru", true)
+    }
+
+    @Test fun spelledUnitsAreStillReviewedAlongsideDigitPrices() {
+        assertEquals("I paid 25 dollars for 2 tickets.",VoxSpokenAmount.review("I paid 25 dollars for two tickets.","en","ru"))
+        assertEquals("Я купил 2 билета за 25 долларов.",VoxSpokenAmount.review("Я купил два билета за 25 долларов.","ru","en"))
+        assertEquals("25 долларов\\n2 билета",VoxSpokenAmount.review("25 долларов\\n2 билета","ru","en"))
+    }
+
     @Test fun explicitWholeHourAndDaypart() {
         compare("The restaurant closes at 9 p.m.","Ресторан закрывается в 21:00.","en","ru",false)
         compare("The restaurant closes at 9 p.m.","Ресторан закрывается в 09:00.","en","ru",true)
@@ -133,6 +155,19 @@ class VoxNumericReviewTest {
         assertNull(VoxNumericReview.expected("order 1915","en","ru"))
         assertNull(VoxNumericReview.expected("Wait five hours.","en","ru"))
     }
+    @Test fun explicitMinutesRespectDaypartsOnTheSameLine() {
+        compare("В 7:15 вечера.", "At 7:15 PM.", "ru", "en", false)
+        compare("В 7:15 вечера.", "At 7:15 AM.", "ru", "en", true)
+        compare("At 7:15 in the evening.", "В 19:15.", "en", "ru", false)
+        compare("At 7:15 in the evening.", "В 7:15 утра.", "en", "ru", true)
+        compare("At 12:05 a.m.", "В 12:05 ночи.", "en", "ru", false)
+        compare("At 12:05 p.m.", "В 12:05 ночи.", "en", "ru", true)
+        compare("At 1:15 in the afternoon.", "В 1:15 дня.", "en", "ru", false)
+        compare("At 7:15\nPM meeting", "В 7:15", "en", "ru", false)
+        compare("В 7:15\nвечера", "At 7:15", "ru", "en", false)
+        assertEquals("В 7:15 вечера.",VoxSpokenClock.prepare("В 7:15 вечера.","ru","en"))
+    }
+
     @Test fun equivalentAndReversedExplicitBounds() {
         compare("No less than 5 minutes.","Не менее 5 минут.","en","ru",false)
         compare("No less than 5 minutes.","Не более 5 минут.","en","ru",true)

@@ -275,7 +275,7 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
     val states by state.packages.states.collectAsState()
     val restored by state.packages.restored.collectAsState()
     val download=rememberDownload(state)
-    val plan=state.setupPlan(state.languageSetup.withActivePair(state.source,state.target));val progress=plan.summary(states)
+    val plan=state.setupPlan(state.languageSetup.withActivePair(state.pairSource,state.target));val progress=plan.summary(states)
     val catalog=state.packages.catalog
     // The recognition settings link shows just the speech packages, with the same actions.
     val speech = listOf(FluidExperimentPackage.BACKEND, "tinyasr", "whisper", "gigaam", "parakeet", "coreml").flatMap { backend ->
@@ -423,28 +423,68 @@ internal fun fluidRecommendationTitle(phase:PackagePhase,recommended:Boolean,lan
 @Composable internal fun VoiceSettingsSheet(state:TranslatorState,initialLanguage:String?=null) {
     DisposableEffect(state) { onDispose { state.stopPreview() } }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
-    val download=rememberDownload(state);val plan=state.voiceDownloadPlan();val progress=plan.summary(states)
-    val voices=state.packages.catalog.filter { it.category==PackageCategory.VOICE }
-    // Voice coverage is independent of translation; Balinese remains a standalone voice.
-    val languages=(IndexLanguages.all.map { it.id }+voices.flatMap { it.languages }).distinct().filter { language -> voices.any { it.supports(language) } }
+    val download=rememberDownload(state)
+    val byLanguage=state.voicesByLanguage
+    // Do not re-read every preference on each progress update or search keystroke.
+    val installed by remember(state) { derivedStateOf {
+        states.filterValues { it.phase==PackagePhase.INSTALLED }.keys
+    } }
+    val choices by remember(state,installed) { derivedStateOf { state.voiceSelection() } }
+    val current=remember(choices,byLanguage) { PackageVoiceDownloads.plan(state.packages.catalog,choices) }
+    // A shared voice finishing first can change the defaults for other languages.
+    // Keep progress and Pause attached to the original batch until it stops.
+    var batch by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    val active=remember(batch,state) { state.packages.catalog.filter { it.id in batch } }
+    val plan=if(active.any { states[it.id]?.busy==true }) current.copy(packages=active) else current
+    val progress=plan.summary(states)
+    val uiLanguage=LocalUiLanguage.current
+    val index=remember(uiLanguage) { LanguagePickerIndexCache.index(TranslationLanguages.online,uiLanguage,LanguagePickerIndex.Order.DISPLAY) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val languages=remember(index,byLanguage,query,state.pairSource,state.target) {
+        voiceLanguageOrder(index,byLanguage.keys,query,state.pairSource,state.target)
+    }
     val scroll=rememberLazyListState()
-    LaunchedEffect(initialLanguage,languages) { languages.indexOfFirst { it==initialLanguage }.takeIf { it>=0 }?.let { scroll.scrollToItem(it+1) } }
-    LazyColumn(Modifier.fillMaxSize().testTag("voices.list"),state=scroll,contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
-        item { Group(tr("Все языки")) {
-            val ready=languages.count { lang -> val selected=voices.firstOrNull { it.id==state.selectedVoice(lang) && it.supports(lang) } ?: voices.first { it.supports(lang) };states[selected.id]?.phase==PackagePhase.INSTALLED }
+    val overview=query.isBlank()
+    LaunchedEffect(query,initialLanguage) {
+        val anchor=if(overview) initialLanguage?.let(languages::indexOf) ?: -1 else -1
+        scroll.scrollToItem(if(anchor>=0)anchor+1 else 0)
+    }
+    Column(Modifier.fillMaxSize()) {
+        LanguageSearchField(query,"voices.search",Modifier.padding(horizontal=20.dp)) { query=it }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("voices.list"),state=scroll,
+            contentPadding=PaddingValues(start=20.dp,end=20.dp,bottom=20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
+        if(overview)item { Group(tr("Все языки")) {
+            val ready=choices.values.count { it in installed }
             Text(tr("Готово языков: %@ из %@", "Languages ready: %@ of %@", (ready), (languages.size)),modifier=Modifier.testTag("voices.coverage"))
             if(progress.busy) { CatProgress(progress.fraction);Note(bytes(progress.receivedBytes)+tr(" из ")+bytes(progress.totalBytes));TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание голосов")) } }
-            else if(!progress.ready) { TextButton(contentPadding=GroupActionPadding,onClick={download(plan.ids)},enabled=restored,modifier=Modifier.testTag("voices.downloadAll")) { Text(tr("Скачать недостающие голоса")) };Note(bytes(progress.remainingBytes)) }
+            else if(!progress.ready) { TextButton(contentPadding=GroupActionPadding,onClick={batch=plan.ids;download(batch)},enabled=restored && plan.ids.isNotEmpty(),modifier=Modifier.testTag("voices.downloadAll")) { Text(tr("Скачать недостающие голоса")) };Note(bytes(progress.remainingBytes)) }
             SettingsHelp("voices") {
                 Note(tr("Образцы доступны до скачивания и смены голоса."))
                 Note(tr("Supertonic и OmniVoice — общие пакеты для нескольких языков. Остальные голоса скачиваются отдельно. Ваш выбор голоса сохраняется."))
             }
             ErrorText(state)
         } }
-        items(languages,key={it}) { language -> Group(if(language=="ban")tr("Балийский","Balinese") else IndexLanguages.byId[language]?.let { state.languageName(it.id) } ?: language) { voices.filter { it.supports(language) }.forEach { PackagePanel(state,it,states[it.id],download,language) } } }
-        item { Note(tr("Голос скачивается только по нажатию. Образец создан этой же моделью заранее; время синтеза на вашем телефоне измеряется отдельно.")) }
+        if(languages.isEmpty())item { Note(tr("Язык не найден")) }
+        items(languages,key={it}) { language ->
+            Box(Modifier.fillMaxWidth().testTag("voices.language.$language")) {
+                Group(if(language=="ban")tr("Балийский","Balinese") else state.languageName(language)) {
+                    byLanguage.getValue(language).forEach { PackagePanel(state,it,states[it.id],download,language) }
+                }
+            }
+        }
+        if(languages.isNotEmpty()) item { Note(tr("Голос скачивается только по нажатию. Образец создан этой же моделью заранее; время синтеза на вашем телефоне измеряется отдельно.")) }
+        }
     }
 }
+
+/** Voice coverage also includes languages outside the offline translation catalog. */
+internal fun voiceLanguageOrder(index:LanguagePickerIndex, supported:Set<String>, query:String,
+                                source:String, target:String):List<String> {
+    val result=index.rankedMatches(query).map { it.id }.filter { it in supported }
+    if(query.isNotBlank())return result
+    return (listOf(source,target)+result+supported).distinct().filter { it in supported }
+}
+
 /** Include active, paused and interrupted tasks, not the whole model library.
  * Stable ordering avoids moving the tapped controls within a phase group. */
 internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<String,PackageStatus>) =
@@ -620,12 +660,26 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     }
 }
 
+/** Keep the action panel pinned only if the form still has room to scroll.
+ * In split screen or with a large font, give the form and actions one scroll range. */
+@Composable private fun SetupViewport(content: @Composable ColumnScope.(Modifier) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val scroll = rememberScrollState()
+        val together = maxHeight < 360.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val scrolling = Modifier.verticalScroll(scroll)
+        Column(Modifier.fillMaxSize().then(if (together) scrolling else Modifier)) {
+            content(if (together) Modifier.fillMaxWidth() else Modifier.weight(1f).then(scrolling))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun LanguageSetupSheet(state:TranslatorState,done:()->Unit) {
     DisposableEffect(state) {
         state.enterCalibrationSetup()
         onDispose {state.leaveCalibrationSetup()}
     }
-    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.cameraSource,state.target)) }
+    var setup by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.listSaver(save={listOf(it.primaryId,it.targetIds.joinToString(","),it.recognition,it.speech,it.extraPrimaryIds.joinToString(","))},restore={PackageLanguageSetup(it[0] as String,(it[1] as String).split(",").filter { id -> id.isNotEmpty() },it[2] as Boolean,it[3] as Boolean,(it[4] as String).split(",").filter { id -> id.isNotEmpty() })})) { mutableStateOf(state.languageSetup.forSelectedPair(state.pairSource.takeUnless { id -> id=="auto" } ?: state.cameraSource,state.target)) }
     var started by rememberSaveable { mutableStateOf(false) }
     val states by state.packages.states.collectAsState();val restored by state.packages.restored.collectAsState()
     // Auto assembles translation by device class; an explicit choice is downloaded as selected.
@@ -641,8 +695,8 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
         started=true
     }
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
+    SetupViewport { form ->
+        Column(form.padding(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
             DeviceCheck(state,plan,started)
             if(state.probing)return@Column
             if(setup.recognition && recognizer=="automatic" && !started) {
@@ -741,28 +795,31 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         }
         // Leave space for search matches above the keyboard. Selecting a row clears focus.
         val searching = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-        if(!state.probing && !state.calibrating && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped).padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            if(started)CatProgress(progress.fraction)
-            // Everything for this plan is installed and no download was started: Download is inactive.
-            val alreadyInstalled=restored && !started && progress.ready
-            val maximum = remember(plan.ids, restored, states) {
-                if (restored && !progress.busy && !progress.ready) state.packages.maximumDownloadBytes(plan.ids) else 0L
-            }
-            Text(if(!restored)tr("Проверяю модели…") else if(alreadyInstalled)tr("Всё нужное уже скачано","Everything needed is already downloaded")
-                else if(maximum > 0 && maximum != progress.remainingBytes)tr("Будет скачано до ", "Download up to ")+bytes(maximum)
-                else tr("Осталось скачать: ")+bytes(progress.remainingBytes)+" · "+tr("всего: ","total: ")+bytes(progress.totalBytes),modifier=Modifier.testTag("setup.bytes"))
-            Note(tr("Уже установленные файлы не скачиваются повторно."))
-            if(progress.busy)TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание")) }
-            else if(alreadyInstalled)Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Pill(tr("Скачать"),"setup.download",false) {}
-                Pill(tr("Готово"),"setup.done",plan.isValid && !state.busy && !state.probing) {
-                    state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
-                    setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
-                    done()
+        if(!state.probing && !state.calibrating && (started || !searching))Column(Modifier.fillMaxWidth().background(Grouped)) {
+            HorizontalDivider(color=Muted.copy(alpha=.35f))
+            Column(Modifier.fillMaxWidth().padding(16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(started)CatProgress(progress.fraction)
+                // Everything for this plan is installed and no download was started: Download is inactive.
+                val alreadyInstalled=restored && !started && progress.ready
+                val maximum = remember(plan.ids, restored, states) {
+                    if (restored && !progress.busy && !progress.ready) state.packages.maximumDownloadBytes(plan.ids) else 0L
                 }
+                Text(if(!restored)tr("Проверяю модели…") else if(alreadyInstalled)tr("Всё нужное уже скачано","Everything needed is already downloaded")
+                    else if(maximum > 0 && maximum != progress.remainingBytes)tr("Будет скачано до ", "Download up to ")+bytes(maximum)
+                    else tr("Осталось скачать: ")+bytes(progress.remainingBytes)+" · "+tr("всего: ","total: ")+bytes(progress.totalBytes),modifier=Modifier.testTag("setup.bytes"))
+                Note(tr("Уже установленные файлы не скачиваются повторно."))
+                if(progress.busy)TextButton(contentPadding=GroupActionPadding,onClick={plan.ids.forEach(state.packages::pause)}) { Text(tr("Приостановить скачивание")) }
+                else if(alreadyInstalled)FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Pill(tr("Скачать"),"setup.download",false) {}
+                    Pill(tr("Готово"),"setup.done",plan.isValid && !state.busy && !state.probing) {
+                        state.applyLanguageSetup(setup, recognizer);state.chooseLanguage(setup.primaryId,true)
+                        setup.targetIds.firstOrNull { it!=setup.primaryId }?.let { state.chooseLanguage(it,false) }
+                        done()
+                    }
+                }
+                else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
+                else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
             }
-            else if(started && progress.ready)Pill(tr("Готово"),"setup.download",plan.isValid && restored && !state.busy && !state.probing,done)
-            else SetupDownloadButton(download, plan.ids, maximum, plan.isValid && restored && !state.busy && !state.probing)
         }
     }
 }
@@ -782,7 +839,7 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
         val index = remember(online, uiLanguage) { LanguagePickerIndexCache.index(TranslationLanguages.choices(online), uiLanguage) }
         val ownLanguages = setup.primaryIds
         val rows = remember(index, query, primary, ownLanguages) {
-            index.matches(query).filter { primary || it.id !in ownLanguages }
+            index.rankedMatches(query).filter { primary || it.id !in ownLanguages }
         }
         LaunchedEffect(query) {
             if (focused && rows.isNotEmpty()) results.scrollToItem(0)
@@ -861,13 +918,13 @@ internal fun pendingDownloadPackages(catalog:List<OfflinePackage>,states:Map<Str
     val index = remember(pack, uiLanguage) {
         LanguagePickerIndexCache.index(IndexLanguages.all.filter { pack.supports(it.id) }, uiLanguage, LanguagePickerIndex.Order.LOCALIZED)
     }
-    val matches = remember(index, query) { index.matches(query) }
+    val matches = remember(index, query) { index.rankedMatches(query) }
     val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val results = rememberLazyListState()
+    LaunchedEffect(query) { results.scrollToItem(0) }
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal=16.dp,vertical=8.dp)) {
-            BasicTextField(query,{query=it},singleLine=true,textStyle=TextStyle(color=Color.White,fontSize=KatType.languageSearch),modifier=Modifier.fillMaxWidth().background(Grouped).padding(12.dp).testTag("model.languages.search"),decorationBox={inner -> if(query.isEmpty())Text(tr("Название или код языка"),color=Muted,fontSize=KatType.languageSearch);inner() })
-        }
-        LazyColumn(Modifier.weight(1f).testTag("model.languages.list"),contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        LanguageSearchField(query,"model.languages.search",Modifier.padding(horizontal=16.dp)) { query=it }
+        LazyColumn(Modifier.weight(1f).testTag("model.languages.list"),state=results,contentPadding=PaddingValues(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             // Search and results must not be squeezed out by the summary or the IME.
             if (!keyboardVisible && query.isBlank()) item(key = "summary") {
                 Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {

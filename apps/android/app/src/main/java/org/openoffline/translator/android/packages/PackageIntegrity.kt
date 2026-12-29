@@ -21,12 +21,16 @@ internal object PackageIntegrity {
         return file
     }
 
-    fun verify(file: File, size: Long, digest: String, check: () -> Unit = {}) {
+    private fun ioBuffer(largest: Long) = ByteArray(largest.coerceIn(1L, 1024L * 1024).toInt())
+
+    fun verify(file: File, size: Long, digest: String, check: () -> Unit = {}) =
+        verify(file, size, digest, ioBuffer(size), check)
+
+    private fun verify(file: File, size: Long, digest: String, buffer: ByteArray, check: () -> Unit) {
         if (!file.isFile || file.length() != size) throw PackageIntegrityException("Файл скачан не полностью")
         val stamp = file.lastModified()
         val hash = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered().use { input ->
-            val buffer = ByteArray(1024 * 1024)
+        file.inputStream().use { input ->
             while (true) { check(); val n = input.read(buffer); if (n < 0) break; hash.update(buffer, 0, n) }
         }
         if (file.length() != size || file.lastModified() != stamp || hex(hash.digest()) != digest)
@@ -34,7 +38,8 @@ internal object PackageIntegrity {
     }
 
     fun verifyDirectory(directory: File, files: List<PackageEntry>, check: () -> Unit = {}) {
-        files.forEach { verify(child(directory, it.path), it.byteCount, it.sha256, check) }
+        val buffer = ioBuffer(files.maxOfOrNull { it.byteCount } ?: return)
+        files.forEach { verify(child(directory, it.path), it.byteCount, it.sha256, buffer, check) }
     }
 
     fun extract(archive: File, destination: File, pack: OfflinePackage, check: () -> Unit = {}) {
@@ -42,8 +47,10 @@ internal object PackageIntegrity {
         check(destination.mkdirs()) { "Не удалось создать папку пакета" }
         var complete = false
         try {
-            BZip2CompressorInputStream(archive.inputStream().buffered(), true).use { input ->
-                extractTar(input, destination, pack, check)
+            archive.inputStream().buffered().use { source ->
+                BZip2CompressorInputStream(source, true).use { input ->
+                    extractTar(input, destination, pack, check)
+                }
             }
             complete = true
         } finally { if (!complete) destination.deleteRecursively() }
@@ -53,8 +60,7 @@ internal object PackageIntegrity {
         val expected = pack.files.associateBy { it.path }
         val seen = mutableSetOf<String>()
         var entries = 0
-        fun read(size: Int): ByteArray {
-            val bytes = ByteArray(size)
+        fun read(size: Int, bytes: ByteArray = ByteArray(size)): ByteArray {
             var offset = 0
             while (offset < size) {
                 check()
@@ -69,6 +75,7 @@ internal object PackageIntegrity {
             return bytes.copyOfRange(start, until).toString(Charsets.UTF_8)
         }
         fun invalid(message: String): Nothing = throw PackageIntegrityException(message)
+        val buffer = ioBuffer(pack.files.maxOfOrNull { it.byteCount } ?: 0L)
         while (true) {
             val header = read(512)
             if (header.all { it == 0.toByte() }) {
@@ -106,8 +113,11 @@ internal object PackageIntegrity {
             FileOutputStream(target).use { output ->
                 var remaining = size
                 while (remaining > 0) {
-                    val block = read(minOf(remaining, 1024 * 1024).toInt())
-                    output.write(block); hash.update(block); remaining -= block.size
+                    val count = minOf(remaining, buffer.size.toLong()).toInt()
+                    read(count, buffer)
+                    output.write(buffer, 0, count)
+                    hash.update(buffer, 0, count)
+                    remaining -= count
                 }
                 output.fd.sync()
             }

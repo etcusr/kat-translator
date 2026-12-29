@@ -22,8 +22,8 @@ internal object VoxAmounts {
     private val number = Regex("(?<![\\d.,])(?:\\d{1,3}(?:[ .,\\u00a0\\u202f]\\d{3}){1,3}|\\d{1,12})(?!\\d|[.,]\\d)")
     private val decimal = Regex("""(?<![\d.,])(?:\d{1,3}(?:[ .,\u00a0\u202f]\d{3})+|\d+)[.,]\d{1,2}(?!\d|[.,]\d)""")
     private val compoundAmount = Regex("""(?iu)\b(?:triệu|tỷ|tỉ|миллион\p{L}*|миллиард\p{L}*|млн|млрд)\b""")
-    private val unknownUnit = Regex("""^\s*(?:\p{Sc}|[A-Z]{3}\b|(?iu:иен\p{L}*|йен\p{L}*|фунт\p{L}*|сом\p{L}*|тенге|рупи\p{L}*|вон\p{L}*|yên|won|bảng|rupee|đ)(?!\p{L}))""")
-    private val otherUnit = Regex("""^\s*(?:кг|килограмм(?:а|ов)?|литр(?:а|ов)?|грамм(?:а|ов)?|км|час(?:а|ов)?|дн(?:я|ей)|kg|kilôgam|km|lít|ngày|giờ|phút|số|метр(?:а|ов)?)(?!\p{L})""",RegexOption.IGNORE_CASE)
+    private val codeBefore = Regex("""(?:^|[^\p{L}])(?:[A-Z]{3}|(?iu:номер|код|артикул|mã|số))\h*[:#№]?$""")
+    private val bareAmountEnd = Regex("""^\s*(?:$|[.,!?;…](?=\s|$)|[»”")\]])""")
     private val thousand = Regex("^\\s*(тысяч(?:и|а|у)?|тыс\\.?|nghìn|ngàn)(?!\\p{L})",RegexOption.IGNORE_CASE)
     private val currency = Regex("(?<!\\p{L})(?:донг(?:а|ов|и)?|đồng|vnd|₫|рубл(?:ь|я|ей|и)|rúp|rub|₽|доллар(?:а|ов|ы)?|đô la|usd|[$]|евро|eur|euro|€|юан(?:ь|я|ей|и)|nhân dân tệ|cny|¥|бат(?:а|ов)?|baht|thb|฿)(?!\\p{L})",RegexOption.IGNORE_CASE)
     private val codes=setOf("VND","USD","RUB","EUR","CNY","THB")
@@ -80,17 +80,27 @@ internal object VoxAmounts {
         }
     }
 
+    // Both −500 VND and −₫500 carry a sign. A dash between figures is a range.
+    private fun amountPrefix(text:String, n:MatchResult):Pair<String?,Boolean> {
+        val raw=text.substring(maxOf(n.range.first-16,0),n.range.first).trimEnd()
+        val signed=raw.lastOrNull()?.let { it in "+−-" } == true
+        val prefix=if(signed)raw.dropLast(1).trimEnd() else raw
+        val marker=currency.findAll(prefix).lastOrNull()?.takeIf {
+            it.range.last==prefix.lastIndex && (it.value.length==1 || it.value.uppercase(Locale.ROOT) in codes)
+        }
+        val before=if(signed || marker==null)raw else prefix.substring(0,marker.range.first).trimEnd()
+        val negative=before.lastOrNull()?.let { it in "−-" } == true && before.dropLast(1).trimEnd().lastOrNull()?.isDigit()!=true
+        return marker?.value to negative
+    }
+
     private data class Value(val amount:Long,val kind:String)
     private fun values(text:String):List<Value> = buildList {
         for (n in number.findAll(text)) {
             val suffix=text.substring(n.range.last+1,minOf(text.length,n.range.last+38))
             val scale=thousand.find(suffix)?.value.orEmpty()
             val rest=suffix.drop(scale.length).trimStart()
-            val prefix=text.substring(maxOf(n.range.first-8,0),n.range.first).trimEnd()
-            val symbol=currency.find(rest)?.takeIf { it.range.first==0 }?.value
-                ?: currency.findAll(prefix).lastOrNull()?.takeIf {
-                    it.range.last==prefix.lastIndex && (it.value.length==1 || it.value.uppercase(Locale.ROOT) in codes)
-                }?.value
+            val (prefix,negative)=amountPrefix(text,n)
+            val symbol=currency.find(rest)?.takeIf { it.range.first==0 }?.value ?: prefix
             val v=n.value.filter { it in '0'..'9' }.toLongOrNull() ?: continue
             val kind=when {
                 symbol!=null -> currencyId(symbol)
@@ -99,7 +109,8 @@ internal object VoxAmounts {
                 gram.containsMatchIn(rest) -> "g"
                 else -> ""
             }
-            add(Value(if(scale.isEmpty())v else v*1000, kind))
+            val amount=if(scale.isEmpty())v else v*1000
+            add(Value(if(negative)-amount else amount, kind))
         }
     }
     private fun clocks(text:String) = clock.findAll(text).map { it.value.padStart(5,'0') }.sorted().toList()
@@ -109,7 +120,7 @@ internal object VoxAmounts {
     fun restoreDong(source: String, result: String, to: String): String {
         if (currency.containsMatchIn(result) || currency.findAll(source).count()!=1) return result
         val only=values(source).singleOrNull() ?: return result
-        if (only.kind!="VND" || decimal.containsMatchIn(source) || compoundAmount.containsMatchIn(source)) return result
+        if (only.kind!="VND" || only.amount<0 || decimal.containsMatchIn(source) || compoundAmount.containsMatchIn(source)) return result
         val out=values(result).singleOrNull() ?: return result
         if (only.amount!=out.amount || (out.kind!="" && out.kind!="K")) return result
         val n=number.find(result) ?: return result
@@ -117,7 +128,11 @@ internal object VoxAmounts {
         val pos=end+(thousand.find(result.substring(end))?.value?.length ?: 0)
         val suffix=result.substring(pos)
         val before=result.substring(0,n.range.first).trimEnd()
-        if (otherUnit.containsMatchIn(suffix) || unknownUnit.containsMatchIn(suffix) ||
+        // A following word could be any unit or count noun. Do not rely on a
+        // denylist, or turn e.g. "500 мл" and "JPY 500" into VND prices.
+        if (!bareAmountEnd.containsMatchIn(suffix) || codeBefore.containsMatchIn(before) ||
+            result.getOrNull(n.range.first-1)?.isLetterOrDigit()==true ||
+            before.lastOrNull()?.let { it in "#№" }==true ||
             before.lastOrNull()?.category==CharCategory.CURRENCY_SYMBOL ||
             decimal.containsMatchIn(result) || compoundAmount.containsMatchIn(result)) return result
         val unit=if(to=="vi") " đồng" else when {
@@ -138,7 +153,8 @@ internal object VoxAmounts {
         if (currency.containsMatchIn(source) || currency.containsMatchIn(translated)) {
             fun cents(text:String) = decimal.findAll(text).map {
                 val parts=it.value.split(Regex("[.,]"))
-                parts.dropLast(1).joinToString("").filter(Char::isDigit)+"."+parts.last().padEnd(2,'0')
+                val sign=if(amountPrefix(text,it).second)"-" else ""
+                sign+parts.dropLast(1).joinToString("").filter(Char::isDigit)+"."+parts.last().padEnd(2,'0')
             }.sorted().toList()
             if (cents(source)!=cents(translated)) return true
         } else if (expected.isEmpty() && actual.isEmpty()) return false
@@ -153,9 +169,9 @@ internal object VoxAmounts {
         for (item in expected.filter { it.kind!="" && it.kind!="K" }) {
             if (!actual.remove(item)) return true
         }
-        for (item in expected.filter { it.kind=="K" || (it.kind=="" && it.amount>=1000) }) {
+        for (item in expected.filter { it.kind=="K" || (it.kind=="" && kotlin.math.abs(it.amount)>=1000) }) {
             if (!actual.remove(Value(item.amount,"K")) && !actual.remove(Value(item.amount,""))) return true
         }
-        return actual.any { it.kind!="" || it.amount>=1000 }
+        return actual.any { it.kind!="" || kotlin.math.abs(it.amount)>=1000 }
     }
 }

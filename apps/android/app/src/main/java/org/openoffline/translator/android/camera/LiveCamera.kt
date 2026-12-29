@@ -1,5 +1,6 @@
 package org.openoffline.translator.android.camera
 
+import android.graphics.Color
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -31,6 +32,13 @@ data class CameraStatus(val active:Boolean=false,val capturing:Boolean=false,val
 
 /** One bounded upright OCR frame. Close in a worker finally block after reading its bitmap. */
 class CameraFrame internal constructor(val bitmap:Bitmap,val revision:Long,private val release:()->Unit):AutoCloseable {
+    // Build the small luminance grid on the camera thread before dispatch to main.
+    internal val sample = org.openoffline.translator.android.CameraSample(
+        bitmap.width, bitmap.height, revision, IntArray(24*24) { i ->
+            val color = bitmap.getPixel(i % 24 * bitmap.width / 24, i / 24 * bitmap.height / 24)
+            (Color.red(color)*77 + Color.green(color)*150 + Color.blue(color)*29)/256
+        }
+    )
     private val closed=AtomicBoolean(false)
     override fun close(){if(closed.compareAndSet(false,true)){bitmap.recycle();release()}}
 }

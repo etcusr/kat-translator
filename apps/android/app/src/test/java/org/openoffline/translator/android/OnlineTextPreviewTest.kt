@@ -44,6 +44,17 @@ class OnlineTextPreviewTest {
             PlanWire.parse("""data: {"type":"response.completed","response":{"status":"completed","output":[]}}"""+"\n","Hello","en")
         }
     }
+    @Test fun tooLongPreviewClearsInsteadOfLeavingStaleTextOnScreen() {
+        val stream=OnlineTextPreviewStream()
+        fun part(value:String)=org.json.JSONObject().put("type","response.output_text.delta").put("delta",value)
+        val prefix="""{"blocks":[{"translation":"Almost"""
+        assertEquals(OnlineTextPreviewStream.Update.Show("Almost"),stream.receive(part(prefix),0.0))
+        assertEquals(OnlineTextPreviewStream.Update.Show(null),
+            stream.receive(part("界".repeat(OnlineTextPreview.BYTE_LIMIT/3)),0.1))
+        assertEquals(OnlineTextPreviewStream.Update.Unchanged,stream.receive(part("more"),0.2))
+        assertEquals(OnlineTextPreviewStream.Update.Unchanged,stream.flush(0.3))
+    }
+
     @Test fun malformedAndUnrelatedContentRemainHidden() {
         assertNull(OnlineTextPreview.translationPrefix("""{"translation":"never"}"""))
         assertNull(OnlineTextPreview.translationPrefix("""{"blocks":[{"original":"never"""))

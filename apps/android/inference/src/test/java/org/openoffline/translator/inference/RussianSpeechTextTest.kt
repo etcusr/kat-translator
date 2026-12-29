@@ -5,6 +5,34 @@ import org.junit.Test
 
 /** Same cases as OfflineCore RussianSpeechTextTests on Apple. */
 class RussianSpeechTextTest {
+    @Test fun upperCaseEndingsAreRecognizedWithoutChangingAdjacentLanguages() {
+        assertEquals(
+            "Gate B. В тысяча девятьсот девяносто третьем ГОДУ, тридцать первое ДЕКАБРЯ, второй ЭТАЖ. Exit.",
+            RussianSpeechText.expandOrdinals("Gate B. В 1993-М ГОДУ, 31‑Е ДЕКАБРЯ, 2-Й ЭТАЖ. Exit.")
+        )
+        assertEquals(
+            "До тринадцатого, сотого и девять тысяч восемьсот тридцать четвёртого.",
+            RussianSpeechText.expandOrdinals("До 13-го, 100-го и 9834-го.")
+        )
+    }
+
+    @Test fun doesNotExpandExactOrdinalEndingsInsideMixedIdentifiersOrPaths() {
+        val tokens = listOf("SKU-15-го", "ID‑3-Я", "2026-02-15-го", "1/2-го", "15-го@example.org",
+            "https://kat.example/15-го", "https://kat.example/?q=15-го", "C:\\docs\\3-я", "3-я.txt", "15-го-ID")
+        for (token in tokens) {
+            assertEquals(token, "$token — до пятнадцатого.", RussianSpeechText.expandOrdinals("$token — до 15-го."))
+        }
+    }
+
+    @Test fun handlesTypographicHyphensAndSpacingWithoutReadingAcrossLinesOrInsideIds() {
+        assertEquals(
+            "На\u00a0третьем\u202fэтаже, второй этаж, шестнадцатое октября.",
+            RussianSpeechText.expandOrdinals("На\u00a03\u2011м\u202fэтаже, 2\u2010й этаж, 16\u2011е октября.")
+        )
+        val untouched = "А15-го, 15-гоX, ID_3-ю, 3-я_строка, 5-й\nэтаж, в\n3-м классе"
+        assertEquals(untouched, RussianSpeechText.expandOrdinals(untouched))
+    }
+
     @Test fun expandsKnownForms() {
         val cases = listOf(
             "Измените дату приезда с 15-го на 16-е октября." to "Измените дату приезда с пятнадцатого на шестнадцатое октября.",

@@ -2,6 +2,8 @@
 
 **English** | [Русский](CURRENT_STATE.ru.md)
 
+**29 December 2026 · Android 0.8.3 (43) release candidate.** Auto now chooses the offline model from the detected language. Editing a draft or clearing its result cancels the pending translation. Language search recognizes regional tags. The keyboard considers the script of pasted text, preserves paragraphs and flags conflicting amounts and times. With enough free memory, it keeps TinyASR and VoxNexus loaded between phrases in a single dictation. In short windows, Quick setup actions scroll with the form. History can search both sides of each entry. Offline Camera reuses repeated labels, and imported audio keeps its timing across decoder packets. Editable selections can receive a confirmed translation. Shared files survive opening another Kat window. Online translations are parsed as data arrives. [Pixel 9 Pro measurements and test limits (Russian)](benchmarks/android-quality-2026-12-29/README.ru.md).
+
 **29 December 2026 · Windows Direct Preview 0.1.3 (50).** The [ARM64 and x64 builds](https://github.com/etcusr/kat-translator/releases/tag/windows-preview-v0.1.3-50) reuse translations of repeated paragraphs within a request. The update feeds are signed. The installers have no Authenticode signature.
 
 **Models and setup.** Quick setup follows the selected pair, keeps edits across subpages and checks both playback directions. Model imports combine copying and source verification. Downloads support bounded recovery after partial transfers. Native-format PCM input uses small blocks. Optional Russian date repair skips ambiguous identifiers. [Verification](benchmarks/windows-transfer-2026-12-29/README.md).
@@ -454,7 +456,7 @@ The table shows the project defaults. A signed test build can supply its own ver
 
 | Target | Project default | Source |
 |---|---|---|
-| Android | **0.8.2 / code42** | `apps/android/app/build.gradle.kts` |
+| Android | **0.8.3 / code43** | `apps/android/app/build.gradle.kts` |
 | iPhone | **1.6.5 / build154** | `apps/ios/Info.plist` |
 | Mac modern | **1.6.0 / build134** | `apps/macos/Info.plist` |
 

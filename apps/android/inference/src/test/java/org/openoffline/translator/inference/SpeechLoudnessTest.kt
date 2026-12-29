@@ -5,6 +5,33 @@ import org.junit.Test
 import kotlin.math.abs
 
 class SpeechLoudnessTest {
+    @Test fun exportPreservesEverySignedPcm16ValueAndClampsOutOfRangeSamples() {
+        val samples = FloatArray(65536) { (it - 32768) / 32768f } + floatArrayOf(-2f, 1f, 2f)
+        val file = java.io.File.createTempFile("pcm-roundtrip", ".wav")
+        try {
+            SpeechPlayer.writeWav(file, SpeechAudio(samples, 16000))
+            val wav = java.nio.ByteBuffer.wrap(file.readBytes()).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            assertEquals(44 + samples.size * 2, wav.remaining())
+            assertEquals(wav.remaining() - 8, wav.getInt(4))
+            assertEquals(samples.size * 2, wav.getInt(40))
+            wav.position(44)
+            for (value in -32768..32767) assertEquals(value, wav.short.toInt())
+            assertEquals(-32768, wav.short.toInt())
+            assertEquals(32767, wav.short.toInt())
+            assertEquals(32767, wav.short.toInt())
+            assertFalse(wav.hasRemaining())
+        } finally { file.delete() }
+    }
+
+    @Test fun recordingGainChecksCancellationBetweenAnalysisWindows() {
+        val samples = FloatArray(16000) { .02f }
+        var checks = 0
+        assertNull(SpeechLoudness.recordingGain(samples,16000) { ++checks == 3 })
+        assertEquals(3, checks)
+        assertEquals(SpeechLoudness.recordingGain(samples,16000),
+            SpeechLoudness.recordingGain(samples,16000) { false })
+    }
+
     @Test fun leadingPaddingLeavesGuardAndPreservesAllSpeechAndLaterPauses() {
         val speech = floatArrayOf(.0015f, .01f, -.3f) + FloatArray(1100) + floatArrayOf(-.002f, .3f)
         val source = FloatArray(517) { .0004f } + speech
@@ -43,6 +70,10 @@ class SpeechLoudnessTest {
         assertEquals(.5f,SpeechLoudness.adjusted(.5f,1.0),0f)
         assertEquals(1.0,SpeechLoudness.gain(FloatArray(320) { .5f },16000)!!,0f.toDouble())
         assertNull(SpeechLoudness.gain(floatArrayOf(Float.NaN),16000))
+        // A bad partial window must invalidate the full recording, even after valid speech.
+        for(invalid in listOf(Float.NaN,Float.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY)) {
+            assertNull(SpeechLoudness.gain(FloatArray(320) { .02f } + invalid,16000))
+        }
         assertNull(SpeechLoudness.gain(floatArrayOf(.1f),0))
     }
     @Test fun sharedQuietRecordingReachesSpeechTargetWithoutChangingOriginalOrDuration() {

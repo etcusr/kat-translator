@@ -4,6 +4,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class VoxCurrencyAssociationTest {
+    @Test fun negativeAmountsKeepTheirSignAcrossSymbolPositions() {
+        val original="Refund −$12.50, deposit €8."
+        assertTrue(VoxCurrencyAssociation.needsCheck(original))
+        assertFalse(VoxCurrencyAssociation.mismatch(original,"Залог 8 евро, возврат -12,50 долларов."))
+        assertFalse(VoxCurrencyAssociation.mismatch(original,"Залог €8, возврат $-12.50."))
+        assertFalse(VoxCurrencyAssociation.mismatch(original,"Залог +€8, возврат − 12,50 долларов."))
+        assertFalse(VoxCurrencyAssociation.mismatch("Price $10 -$12 or €8.","Цена $10–$12 или €8."))
+        assertTrue(VoxCurrencyAssociation.mismatch("Price $10 -$12 or €8.","Цена $10–$13 или €8."))
+        assertTrue(VoxCurrencyAssociation.mismatch(original,"Залог 8 евро, возврат 12,50 долларов."))
+        assertFalse(VoxCurrencyAssociation.needsCheck("Доллары и евро без указания суммы."))
+    }
+
     @Test fun catchesOnlyMismatchedExplicitPairs() {
         val pairs = listOf(
             "I paid $12 and €30." to "Я заплатил 30 долларов и 12 евро.",

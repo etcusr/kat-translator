@@ -2,6 +2,9 @@ package org.openoffline.translator.android
 
 import org.openoffline.translator.inference.OcrBlock
 
+private fun OcrBlock.hasValidArea() = left in 0f..1f && right in 0f..1f &&
+    top in 0f..1f && bottom in 0f..1f && left < right && top < bottom
+
 /**
  * Project only an unambiguous sequence of adjacent two-cell rows into the text sheet.
  * OCR sorts by top, so a few pixels of baseline variation can put the second cell first.
@@ -9,7 +12,7 @@ import org.openoffline.translator.inference.OcrBlock
  */
 internal fun photoSheetText(blocks: List<OcrBlock>, translations: List<String>, output: String): String {
     if (blocks.size < 6 || blocks.size % 2 != 0 || translations.size != blocks.size ||
-        blocks.any { it.text.isBlank() || !singlePhotoWord(it.text) || it.left >= it.right || it.top >= it.bottom } ||
+        blocks.any { it.text.isBlank() || !singlePhotoWord(it.text) || !it.hasValidArea() } ||
         output != translations.joinToString("\n")) return output
 
     val rtl = sourceIsRtl(blocks) ?: return output
@@ -71,8 +74,7 @@ private fun sourceIsRtl(blocks: List<OcrBlock>): Boolean? {
 internal fun photoColumnText(blocks: List<OcrBlock>, translations: List<String>, output: String): String? {
     if (blocks.size !in 7..256 || blocks.size != translations.size ||
         translations.any { it.isBlank() } || output != translations.joinToString("\n")) return null
-    if (blocks.any { it.text.isBlank() || it.left !in 0f..1f || it.right !in 0f..1f ||
-            it.top !in 0f..1f || it.bottom !in 0f..1f || it.left >= it.right || it.top >= it.bottom }) return null
+    if (blocks.any { it.text.isBlank() || !it.hasValidArea() }) return null
     val heading = blocks.first()
     val body = blocks.indices.drop(1)
     if (heading.right - heading.left < .5f || body.any { blocks[it].top < heading.bottom }) return null

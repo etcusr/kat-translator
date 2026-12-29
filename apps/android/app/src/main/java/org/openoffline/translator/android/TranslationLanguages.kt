@@ -15,12 +15,21 @@ internal object TranslationLanguages {
     fun coversVox(from: String, to: String): Boolean =
         from in PackageCatalog.voxLanguages && to in PackageCatalog.voxLanguages
 
+    fun canPrepareVox(from: String, to: String): Boolean =
+        if (from == "auto") to in PackageCatalog.voxLanguages else coversVox(from, to)
+
     /** The same pair is routed identically on every device. A manual Index choice stays pinned. */
     fun resolveOffline(from: String, to: String, choice: String, installed: (String) -> Boolean): String? {
         if (!canUseOffline(from, to)) return null
-        if (choice == "index") return "index"
+        if (choice == "index") return "index".takeIf { installed(it) }
         if (coversVox(from, to) && installed("vox")) return "vox"
         return "index".takeIf { installed(it) }
+    }
+    // The Translate button and idle warmup run before we know the source.
+    // The real request must resolve again with the detected language.
+    fun initialModel(from: String, to: String, choice: String, installed: (String) -> Boolean): String? {
+        if (from == "auto" && choice != "index" && canPrepareVox(from, to) && installed("vox")) return "vox"
+        return resolveOffline(from, to, choice, installed)
     }
     fun choices(onlineEnabled: Boolean) = if (onlineEnabled) online else IndexLanguages.all
 }

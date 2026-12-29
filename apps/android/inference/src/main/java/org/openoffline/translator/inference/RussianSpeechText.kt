@@ -4,7 +4,7 @@ package org.openoffline.translator.inference
  * Russian speech text: ordinals written with a hyphenated ending ("16-е", "15-го", "2026-м")
  * are spelled out before synthesis when their grammatical form is known.
  * Ambiguous abbreviations are preserved unless adjacent words resolve them.
- * Mirrors the Apple implementation (OfflineCore/RussianSpeechText.swift) and its test cases.
+ * Uses the same base forms as OfflineCore/RussianSpeechText.swift.
  */
 object RussianSpeechText {
     private enum class Form {
@@ -12,7 +12,7 @@ object RussianSpeechText {
         FEMININE, FEMININE_ACCUSATIVE, FEMININE_OBLIQUE, PLURAL, PLURAL_GENITIVE, PLURAL_INSTRUMENTAL,
         AMBIGUOUS_Y, AMBIGUOUS_M, AMBIGUOUS_E
     }
-    private val endings = listOf(
+    private val endings = mapOf(
         "ыми" to Form.PLURAL_INSTRUMENTAL, "ими" to Form.PLURAL_INSTRUMENTAL, "ми" to Form.PLURAL_INSTRUMENTAL,
         "ого" to Form.GENITIVE, "его" to Form.GENITIVE, "го" to Form.GENITIVE,
         "ому" to Form.DATIVE, "ему" to Form.DATIVE, "му" to Form.DATIVE,
@@ -33,7 +33,13 @@ object RussianSpeechText {
         700 to "семисот", 800 to "восьмисот", 900 to "девятисот"
     )
     private val stressed = setOf(2, 6, 7, 8, 40)
-    private val pattern = Regex("(?<![0-9.,])([0-9]{1,4})-(" + endings.joinToString("|") { it.first } + ")(?![А-Яа-яЁё0-9])")
+    // In mixed text a hyphen can also belong to a code (SKU-15-го), a date or a URL.
+    private const val hyphens = "\u2010\u2011-"
+    private val pattern = Regex(
+        """(?<![\p{L}\p{M}\p{Nd}_.,/\\@=$hyphens])([0-9]{1,4})[$hyphens](""" +
+            endings.keys.joinToString("|") + """)(?![\p{L}\p{M}\p{Nd}_/\\@=$hyphens])""",
+        RegexOption.IGNORE_CASE
+    )
 
     // Bounded vocabulary, identical to Apple: suffix-only guesses misclassify words such as "линии".
     private val masculineNouns = setOf(
@@ -57,21 +63,29 @@ object RussianSpeechText {
     )
 
     fun expandOrdinals(text: String): String {
-        val result = StringBuilder(text)
-        for (match in pattern.findAll(text).toList().reversed()) {
-            val number = match.groupValues[1].toIntOrNull() ?: continue
-            val candidate = endings.firstOrNull { it.first == match.groupValues[2] }?.second ?: continue
-            val form = resolve(candidate, number, text.substring(0, match.range.first), text.substring(match.range.last + 1)) ?: continue
-            val words = ordinal(number, form) ?: continue
-            result.replace(match.range.first, match.range.last + 1, words)
+        if (text.none { it in '0'..'9' }) return text
+        return pattern.replace(text) { match ->
+            val after = match.range.last + 1
+            // Preserve a filename or host label, but not a sentence-final period.
+            if (text.getOrNull(after) == '.' && text.getOrNull(after + 1)?.isLetterOrDigit() == true)
+                return@replace match.value
+            val number = match.groupValues[1].toInt()
+            val candidate = endings[match.groupValues[2].lowercase()] ?: return@replace match.value
+            val form = resolve(candidate, number, text, match.range)
+            if (form == null) match.value else ordinal(number, form) ?: match.value
         }
-        return result.toString()
     }
 
-    private fun resolve(form: Form, number: Int, before: String, after: String): Form? {
+    private fun Char.isGap() = this == '\t' || category == CharCategory.SPACE_SEPARATOR
+
+    private fun resolve(form: Form, number: Int, text: String, range: IntRange): Form? {
+        if (form != Form.AMBIGUOUS_Y && form != Form.AMBIGUOUS_M && form != Form.AMBIGUOUS_E) return form
         // Do not infer agreement across punctuation, intervening adjectives, or a newline.
-        val following = after.dropWhile { it == ' ' || it == '\t' }
-        val nextWord = following.takeWhile { it.isLetter() }.lowercase()
+        var start = range.last + 1
+        while (start < text.length && text[start].isGap()) start++
+        var end = start
+        while (end < text.length && text[end].isLetter()) end++
+        val nextWord = text.substring(start, end).lowercase()
         return when (form) {
             Form.AMBIGUOUS_Y -> when {
                 nextWord in feminineObliqueNouns -> Form.FEMININE_OBLIQUE
@@ -80,7 +94,11 @@ object RussianSpeechText {
             }
             Form.AMBIGUOUS_M -> {
                 if (nextWord.isEmpty() || nextWord in setOf("и", "или", "а", "но")) return null
-                val preposition = before.dropLastWhile { it == ' ' || it == '\t' }.takeLastWhile { it.isLetter() }.lowercase()
+                var previousEnd = range.first
+                while (previousEnd > 0 && text[previousEnd - 1].isGap()) previousEnd--
+                var previousStart = previousEnd
+                while (previousStart > 0 && text[previousStart - 1].isLetter()) previousStart--
+                val preposition = text.substring(previousStart, previousEnd).lowercase()
                 when (preposition) {
                     "в", "во", "на", "о", "об", "обо", "при" -> Form.PREPOSITIONAL
                     "перед", "пред", "над", "под", "за", "с", "со", "между" -> Form.INSTRUMENTAL
@@ -93,43 +111,38 @@ object RussianSpeechText {
                 number !in 1..31 -> null
                 nextWord in months -> Form.NEUTER
                 // Conventional day-of-month reading of bare "16-е", including "17-е, а не 16-е".
-                following.isEmpty() || following.first() in ".,;:!?" -> Form.NEUTER
+                start == text.length || text[start] in ".,;:!?" -> Form.NEUTER
                 else -> null
             }
             else -> form
         }
     }
 
+    // Only whole thousands, hundreds and tens are prefixes. Reuse them across sentences.
+    private val thousands = listOf("", "тысяча", "две тысячи", "три тысячи", "четыре тысячи",
+        "пять тысяч", "шесть тысяч", "семь тысяч", "восемь тысяч", "девять тысяч")
+    private val hundreds = listOf("", "сто", "двести", "триста", "четыреста", "пятьсот",
+        "шестьсот", "семьсот", "восемьсот", "девятьсот")
+    private val tens = listOf("", "", "двадцать", "тридцать", "сорок", "пятьдесят",
+        "шестьдесят", "семьдесят", "восемьдесят", "девяносто")
+
     private fun ordinal(number: Int, form: Form): String? {
         if (number <= 0 || number >= 10_000) return null
-        val thousands = number / 1000 * 1000; val hundreds = number % 1000 / 100 * 100; val rest = number % 100
-        val prefix = mutableListOf<Int>(); val last: Int
-        if (rest == 0) {
-            if (hundreds == 0) return null // "2000-й" needs compound stems; leave it for the voice.
-            last = hundreds
-        } else if (rest < 20 || rest % 10 == 0) {
-            if (hundreds > 0) prefix += hundreds
-            last = rest
-        } else {
-            if (hundreds > 0) prefix += hundreds
-            prefix += rest / 10 * 10; last = rest % 10
+        val rest = number % 100
+        val last = when {
+            rest == 0 -> number % 1000
+            rest < 20 || rest % 10 == 0 -> rest
+            else -> rest % 10
         }
+        // Exact thousands need a compound stem, so leave those to the voice.
         val stem = stems[last] ?: return null
-        val cardinals = (if (thousands > 0) listOf(cardinal(thousands)) else emptyList()) + prefix.map(::cardinal)
-        if (cardinals.any { it == null }) return null
-        return (cardinals.filterNotNull() + (stem + ending(form, soft = last == 3, stressed = last in stressed))).joinToString(" ")
-    }
-
-    // Only whole thousands, hundreds and tens reach here; avoids locale-dependent spell-out.
-    private fun cardinal(value: Int): String? = when {
-        value >= 1000 -> {
-            val n = value / 1000
-            when (n) { 1 -> "тысяча"; 2 -> "две тысячи"; 3 -> "три тысячи"; 4 -> "четыре тысячи"
-                5 -> "пять тысяч"; 6 -> "шесть тысяч"; 7 -> "семь тысяч"; 8 -> "восемь тысяч"; 9 -> "девять тысяч"; else -> null }
+        return buildString {
+            if (number >= 1000) append(thousands[number / 1000]).append(' ')
+            if (rest != 0 && number % 1000 >= 100) append(hundreds[number / 100 % 10]).append(' ')
+            if (rest > last) append(tens[rest / 10]).append(' ')
+            append(stem)
+            append(ending(form, soft = last == 3, stressed = last in stressed))
         }
-        value >= 100 -> listOf("сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот").getOrNull(value / 100 - 1)
-        else -> mapOf(20 to "двадцать", 30 to "тридцать", 40 to "сорок", 50 to "пятьдесят", 60 to "шестьдесят",
-            70 to "семьдесят", 80 to "восемьдесят", 90 to "девяносто")[value]
     }
 
     private fun ending(form: Form, soft: Boolean, stressed: Boolean): String = if (soft) when (form) {

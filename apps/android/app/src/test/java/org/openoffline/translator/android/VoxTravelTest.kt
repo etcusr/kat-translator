@@ -95,4 +95,28 @@ class VoxTravelTest {
         }
         assertEquals("250 000",VoxAmounts.restoreDong("250.000","250 000","ru"))
     }
+
+    @Test fun neverTurnQuantitiesCodesOrSignChangesIntoDongPrices() {
+        for(result in listOf("500 мл","500m","500 °C","500 м²","500 kWh","500 ГБ","500 билетов",
+            "JPY 500","A500","№ 500","Код: 500","−500","- 500","500/шт.")) {
+            assertEquals(result,VoxAmounts.restoreDong("500 đồng",result,"ru"))
+        }
+        for(result in listOf("500 ml","500 chai","mã 500","500 cm")) {
+            assertEquals(result,VoxAmounts.restoreDong("500 донгов",result,"vi"))
+        }
+        assertEquals("500",VoxAmounts.restoreDong("−500 đồng","500","ru"))
+        assertEquals("Цена 500 донгов!",VoxAmounts.restoreDong("500 đồng","Цена 500!","ru"))
+        assertEquals("Giá 500 đồng.",VoxAmounts.restoreDong("500 донгов","Giá 500.","vi"))
+    }
+
+    @Test fun compareSignedPricesAcrossSeparatorsAndCurrencyPositions() {
+        assertTrue(VoxAmounts.mismatch("−500 đồng","500 донгов"))
+        assertFalse(VoxAmounts.mismatch("−500 đồng","- 500 донгов"))
+        assertFalse(VoxAmounts.mismatch("-₫500","−500 донгов"))
+        assertFalse(VoxAmounts.mismatch("USD −12,50","-12.5 долларов"))
+        assertTrue(VoxAmounts.mismatch("−$12.50","12,50 долларов"))
+        assertTrue(VoxAmounts.mismatch("−300.000 đồng","300 тысяч донгов"))
+        assertFalse(VoxAmounts.mismatch("-300.000 đồng","−300 тысяч донгов"))
+        assertFalse(VoxAmounts.mismatch("100-500 đồng","100–500 донгов"))
+    }
 }
